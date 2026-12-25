@@ -1,5 +1,9 @@
 > Module Ca3_cadre_b
 
+> Usage de Ca3_cadre_b_types
+
+> Usage de Cgian2_242_0_c
+
 > Usage de Ca3_2025_cadre_b
 
 > Usage de Ca3_2026_cadre_b
@@ -12,6 +16,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ca3_cadre_b_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -209,6 +215,355 @@ champ d'application DécompteTva:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application CodeDeCase:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca3_cadre_b_types.LigneDuCadreB
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.CodeDeCase
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.CodeDeCase
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CodeDeCase:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDuTaux:
+  entrée millésime contenu entier
+  entrée lieu contenu Ca3_cadre_b_types.Lieu
+  entrée taux contenu décimal
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.LigneDuTaux
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.LigneDuTaux
+  résultat ligne contenu optionnel de Ca3_cadre_b_types.LigneDuCadreB
+```
+
+```catala
+champ d'application LigneDuTaux:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.LigneDuTaux avec {
+      -- lieu: lieu
+      -- taux: taux
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.LigneDuTaux avec {
+      -- lieu: lieu
+      -- taux: taux
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDeLaTvaDesAcquisitionsIntracommunautaires:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires
+  résultat ligne contenu Ca3_cadre_b_types.LigneDuCadreB
+```
+
+```catala
+champ d'application LigneDeLaTvaDesAcquisitionsIntracommunautaires:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires avec {
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDeLaTvaDéductibleSurImportations:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.LigneDeLaTvaDéductibleSurImportations
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.LigneDeLaTvaDéductibleSurImportations
+  résultat ligne contenu Ca3_cadre_b_types.LigneDuCadreB
+```
+
+```catala
+champ d'application LigneDeLaTvaDéductibleSurImportations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.LigneDeLaTvaDéductibleSurImportations avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.LigneDeLaTvaDéductibleSurImportations avec {
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDeRégularisation:
+  entrée millésime contenu entier
+  entrée régularisation contenu Ca3_cadre_b_types.Régularisation
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.LigneDeRégularisation
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.LigneDeRégularisation
+  résultat ligne contenu optionnel de Ca3_cadre_b_types.LigneDuCadreB
+  résultat cadre_22a contenu booléen
+  résultat dont_tva_collectée contenu booléen
+```
+
+```catala
+champ d'application LigneDeRégularisation:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.LigneDeRégularisation avec {
+      -- régularisation: régularisation
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.LigneDeRégularisation avec {
+      -- régularisation: régularisation
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+  définition cadre_22a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_22a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_22a
+      -- Absent: impossible
+  définition dont_tva_collectée égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dont_tva_collectée
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.dont_tva_collectée
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application OùSeDéclarent:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.OùSeDéclarent
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.OùSeDéclarent
+  résultat ligne_du_remboursement contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat formulaire_de_la_demande contenu Ca3_cadre_b_types.Formulaire
+  résultat ligne_du_crédit contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_du_crédit_reporté contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_du_report_suivant contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat unité contenu Ca3_cadre_b_types.Unité
+  résultat total_du_crédit_d_accise contenu Ca3_cadre_b_types.LigneDeTotalDAccise
+  résultat ligne_du_crédit_d_accise_imputé contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat total_du_reliquat_d_accise contenu Ca3_cadre_b_types.LigneDeTotalDAccise
+  résultat total_de_l_accise_due contenu Ca3_cadre_b_types.LigneDeTotalDAccise
+  résultat ligne_de_l_accise_due contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_des_taxes_assimilées contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat annexe_des_taxes_assimilées contenu Ca3_cadre_b_types.Annexe
+  résultat ligne_de_la_tva_due contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_de_la_tva_nette_due contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_du_total_à_payer contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_du_crédit_transféré_au_groupe contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_acquittée_par_la_tête_de_groupe contenu Ca3_cadre_b_types.LigneDuCadreB
+```
+
+```catala
+champ d'application OùSeDéclarent:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.OùSeDéclarent avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.OùSeDéclarent avec {
+    }) sinon Absent
+  définition ligne_du_remboursement égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_remboursement
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_remboursement
+      -- Absent: impossible
+  définition formulaire_de_la_demande égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.formulaire_de_la_demande
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.formulaire_de_la_demande
+      -- Absent: impossible
+  définition ligne_du_crédit égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_crédit
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_crédit
+      -- Absent: impossible
+  définition ligne_du_crédit_reporté égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_crédit_reporté
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_crédit_reporté
+      -- Absent: impossible
+  définition ligne_du_report_suivant égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_report_suivant
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_report_suivant
+      -- Absent: impossible
+  définition unité égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.unité
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.unité
+      -- Absent: impossible
+  définition total_du_crédit_d_accise égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_du_crédit_d_accise
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_du_crédit_d_accise
+      -- Absent: impossible
+  définition ligne_du_crédit_d_accise_imputé égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_crédit_d_accise_imputé
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_crédit_d_accise_imputé
+      -- Absent: impossible
+  définition total_du_reliquat_d_accise égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_du_reliquat_d_accise
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_du_reliquat_d_accise
+      -- Absent: impossible
+  définition total_de_l_accise_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_de_l_accise_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_de_l_accise_due
+      -- Absent: impossible
+  définition ligne_de_l_accise_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_l_accise_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_l_accise_due
+      -- Absent: impossible
+  définition ligne_des_taxes_assimilées égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_des_taxes_assimilées
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_des_taxes_assimilées
+      -- Absent: impossible
+  définition annexe_des_taxes_assimilées égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.annexe_des_taxes_assimilées
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.annexe_des_taxes_assimilées
+      -- Absent: impossible
+  définition ligne_de_la_tva_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_la_tva_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_la_tva_due
+      -- Absent: impossible
+  définition ligne_de_la_tva_nette_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_la_tva_nette_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_la_tva_nette_due
+      -- Absent: impossible
+  définition ligne_du_total_à_payer égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_total_à_payer
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_total_à_payer
+      -- Absent: impossible
+  définition ligne_du_crédit_transféré_au_groupe égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_crédit_transféré_au_groupe
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_crédit_transféré_au_groupe
+      -- Absent: impossible
+  définition ligne_acquittée_par_la_tête_de_groupe égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_acquittée_par_la_tête_de_groupe
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_acquittée_par_la_tête_de_groupe
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application DemandeDeRemboursement:
+  entrée millésime contenu entier
+  entrée fin_d_année contenu booléen
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_b.DemandeDeRemboursement
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_b.DemandeDeRemboursement
+  résultat demande contenu Cgian2_242_0_c.Demande
+```
+
+```catala
+champ d'application DemandeDeRemboursement:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_b.DemandeDeRemboursement avec {
+      -- fin_d_année: fin_d_année
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_b.DemandeDeRemboursement avec {
+      -- fin_d_année: fin_d_année
+    }) sinon Absent
+  définition demande égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.demande
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.demande
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -308,4 +663,223 @@ champ d'application TestDécompteTva:
   assertion d_2026.ligne_z4 = m_2026.ligne_z4
   assertion d_2026.ligne_ab = m_2026.ligne_ab
   assertion d_2026.ligne_32 = m_2026.ligne_32
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodeDeCase:
+  résultat d_2025 contenu CodeDeCase
+  résultat m_2025 contenu Ca3_2025_cadre_b.CodeDeCase
+  résultat d_2026 contenu CodeDeCase
+  résultat m_2026 contenu Ca3_2026_cadre_b.CodeDeCase
+
+champ d'application TestCodeDeCase:
+  définition d_2025 égal à résultat de CodeDeCase avec {
+    -- millésime: 2025
+    -- ligne: Ca3_cadre_b_types.LigneDuCadreB.Ligne08
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.CodeDeCase avec {
+    -- ligne: Ca3_cadre_b_types.LigneDuCadreB.Ligne08
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CodeDeCase avec {
+    -- millésime: 2026
+    -- ligne: Ca3_cadre_b_types.LigneDuCadreB.Ligne08
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.CodeDeCase avec {
+    -- ligne: Ca3_cadre_b_types.LigneDuCadreB.Ligne08
+  }
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDuTaux:
+  résultat d_2025 contenu LigneDuTaux
+  résultat m_2025 contenu Ca3_2025_cadre_b.LigneDuTaux
+  résultat d_2026 contenu LigneDuTaux
+  résultat m_2026 contenu Ca3_2026_cadre_b.LigneDuTaux
+
+champ d'application TestLigneDuTaux:
+  définition d_2025 égal à résultat de LigneDuTaux avec {
+    -- millésime: 2025
+    -- lieu: Ca3_cadre_b_types.Lieu.FranceContinentale
+    -- taux: 0,5
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.LigneDuTaux avec {
+    -- lieu: Ca3_cadre_b_types.Lieu.FranceContinentale
+    -- taux: 0,5
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  définition d_2026 égal à résultat de LigneDuTaux avec {
+    -- millésime: 2026
+    -- lieu: Ca3_cadre_b_types.Lieu.FranceContinentale
+    -- taux: 0,5
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.LigneDuTaux avec {
+    -- lieu: Ca3_cadre_b_types.Lieu.FranceContinentale
+    -- taux: 0,5
+  }
+  assertion d_2026.ligne = m_2026.ligne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeLaTvaDesAcquisitionsIntracommunautaires:
+  résultat d_2025 contenu LigneDeLaTvaDesAcquisitionsIntracommunautaires
+  résultat m_2025 contenu Ca3_2025_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires
+  résultat d_2026 contenu LigneDeLaTvaDesAcquisitionsIntracommunautaires
+  résultat m_2026 contenu Ca3_2026_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires
+
+champ d'application TestLigneDeLaTvaDesAcquisitionsIntracommunautaires:
+  définition d_2025 égal à résultat de LigneDeLaTvaDesAcquisitionsIntracommunautaires avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires avec {
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  définition d_2026 égal à résultat de LigneDeLaTvaDesAcquisitionsIntracommunautaires avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.LigneDeLaTvaDesAcquisitionsIntracommunautaires avec {
+  }
+  assertion d_2026.ligne = m_2026.ligne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeLaTvaDéductibleSurImportations:
+  résultat d_2025 contenu LigneDeLaTvaDéductibleSurImportations
+  résultat m_2025 contenu Ca3_2025_cadre_b.LigneDeLaTvaDéductibleSurImportations
+  résultat d_2026 contenu LigneDeLaTvaDéductibleSurImportations
+  résultat m_2026 contenu Ca3_2026_cadre_b.LigneDeLaTvaDéductibleSurImportations
+
+champ d'application TestLigneDeLaTvaDéductibleSurImportations:
+  définition d_2025 égal à résultat de LigneDeLaTvaDéductibleSurImportations avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.LigneDeLaTvaDéductibleSurImportations avec {
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  définition d_2026 égal à résultat de LigneDeLaTvaDéductibleSurImportations avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.LigneDeLaTvaDéductibleSurImportations avec {
+  }
+  assertion d_2026.ligne = m_2026.ligne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeRégularisation:
+  résultat d_2025 contenu LigneDeRégularisation
+  résultat m_2025 contenu Ca3_2025_cadre_b.LigneDeRégularisation
+  résultat d_2026 contenu LigneDeRégularisation
+  résultat m_2026 contenu Ca3_2026_cadre_b.LigneDeRégularisation
+
+champ d'application TestLigneDeRégularisation:
+  définition d_2025 égal à résultat de LigneDeRégularisation avec {
+    -- millésime: 2025
+    -- régularisation: Ca3_cadre_b_types.Régularisation.ReversementDeTaxeDéduite
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.LigneDeRégularisation avec {
+    -- régularisation: Ca3_cadre_b_types.Régularisation.ReversementDeTaxeDéduite
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  assertion d_2025.cadre_22a = m_2025.cadre_22a
+  assertion d_2025.dont_tva_collectée = m_2025.dont_tva_collectée
+  définition d_2026 égal à résultat de LigneDeRégularisation avec {
+    -- millésime: 2026
+    -- régularisation: Ca3_cadre_b_types.Régularisation.ReversementDeTaxeDéduite
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.LigneDeRégularisation avec {
+    -- régularisation: Ca3_cadre_b_types.Régularisation.ReversementDeTaxeDéduite
+  }
+  assertion d_2026.ligne = m_2026.ligne
+  assertion d_2026.cadre_22a = m_2026.cadre_22a
+  assertion d_2026.dont_tva_collectée = m_2026.dont_tva_collectée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOùSeDéclarent:
+  résultat d_2025 contenu OùSeDéclarent
+  résultat m_2025 contenu Ca3_2025_cadre_b.OùSeDéclarent
+  résultat d_2026 contenu OùSeDéclarent
+  résultat m_2026 contenu Ca3_2026_cadre_b.OùSeDéclarent
+
+champ d'application TestOùSeDéclarent:
+  définition d_2025 égal à résultat de OùSeDéclarent avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.OùSeDéclarent avec {
+  }
+  assertion d_2025.ligne_du_remboursement = m_2025.ligne_du_remboursement
+  assertion d_2025.formulaire_de_la_demande = m_2025.formulaire_de_la_demande
+  assertion d_2025.ligne_du_crédit = m_2025.ligne_du_crédit
+  assertion d_2025.ligne_du_crédit_reporté = m_2025.ligne_du_crédit_reporté
+  assertion d_2025.ligne_du_report_suivant = m_2025.ligne_du_report_suivant
+  assertion d_2025.unité = m_2025.unité
+  assertion d_2025.total_du_crédit_d_accise = m_2025.total_du_crédit_d_accise
+  assertion d_2025.ligne_du_crédit_d_accise_imputé = m_2025.ligne_du_crédit_d_accise_imputé
+  assertion d_2025.total_du_reliquat_d_accise = m_2025.total_du_reliquat_d_accise
+  assertion d_2025.total_de_l_accise_due = m_2025.total_de_l_accise_due
+  assertion d_2025.ligne_de_l_accise_due = m_2025.ligne_de_l_accise_due
+  assertion d_2025.ligne_des_taxes_assimilées = m_2025.ligne_des_taxes_assimilées
+  assertion d_2025.annexe_des_taxes_assimilées = m_2025.annexe_des_taxes_assimilées
+  assertion d_2025.ligne_de_la_tva_due = m_2025.ligne_de_la_tva_due
+  assertion d_2025.ligne_de_la_tva_nette_due = m_2025.ligne_de_la_tva_nette_due
+  assertion d_2025.ligne_du_total_à_payer = m_2025.ligne_du_total_à_payer
+  assertion d_2025.ligne_du_crédit_transféré_au_groupe = m_2025.ligne_du_crédit_transféré_au_groupe
+  assertion d_2025.ligne_acquittée_par_la_tête_de_groupe = m_2025.ligne_acquittée_par_la_tête_de_groupe
+  définition d_2026 égal à résultat de OùSeDéclarent avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.OùSeDéclarent avec {
+  }
+  assertion d_2026.ligne_du_remboursement = m_2026.ligne_du_remboursement
+  assertion d_2026.formulaire_de_la_demande = m_2026.formulaire_de_la_demande
+  assertion d_2026.ligne_du_crédit = m_2026.ligne_du_crédit
+  assertion d_2026.ligne_du_crédit_reporté = m_2026.ligne_du_crédit_reporté
+  assertion d_2026.ligne_du_report_suivant = m_2026.ligne_du_report_suivant
+  assertion d_2026.unité = m_2026.unité
+  assertion d_2026.total_du_crédit_d_accise = m_2026.total_du_crédit_d_accise
+  assertion d_2026.ligne_du_crédit_d_accise_imputé = m_2026.ligne_du_crédit_d_accise_imputé
+  assertion d_2026.total_du_reliquat_d_accise = m_2026.total_du_reliquat_d_accise
+  assertion d_2026.total_de_l_accise_due = m_2026.total_de_l_accise_due
+  assertion d_2026.ligne_de_l_accise_due = m_2026.ligne_de_l_accise_due
+  assertion d_2026.ligne_des_taxes_assimilées = m_2026.ligne_des_taxes_assimilées
+  assertion d_2026.annexe_des_taxes_assimilées = m_2026.annexe_des_taxes_assimilées
+  assertion d_2026.ligne_de_la_tva_due = m_2026.ligne_de_la_tva_due
+  assertion d_2026.ligne_de_la_tva_nette_due = m_2026.ligne_de_la_tva_nette_due
+  assertion d_2026.ligne_du_total_à_payer = m_2026.ligne_du_total_à_payer
+  assertion d_2026.ligne_du_crédit_transféré_au_groupe = m_2026.ligne_du_crédit_transféré_au_groupe
+  assertion d_2026.ligne_acquittée_par_la_tête_de_groupe = m_2026.ligne_acquittée_par_la_tête_de_groupe
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDemandeDeRemboursement:
+  résultat d_2025 contenu DemandeDeRemboursement
+  résultat m_2025 contenu Ca3_2025_cadre_b.DemandeDeRemboursement
+  résultat d_2026 contenu DemandeDeRemboursement
+  résultat m_2026 contenu Ca3_2026_cadre_b.DemandeDeRemboursement
+
+champ d'application TestDemandeDeRemboursement:
+  définition d_2025 égal à résultat de DemandeDeRemboursement avec {
+    -- millésime: 2025
+    -- fin_d_année: vrai
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_b.DemandeDeRemboursement avec {
+    -- fin_d_année: vrai
+  }
+  assertion d_2025.demande = m_2025.demande
+  définition d_2026 égal à résultat de DemandeDeRemboursement avec {
+    -- millésime: 2026
+    -- fin_d_année: vrai
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_b.DemandeDeRemboursement avec {
+    -- fin_d_année: vrai
+  }
+  assertion d_2026.demande = m_2026.demande
 ```

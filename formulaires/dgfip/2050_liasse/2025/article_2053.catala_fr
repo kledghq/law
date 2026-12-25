@@ -1,5 +1,7 @@
 > Module F2050_2025_2053
 
+> Usage de F2050_2053_types
+
 > Usage de F2050_2025_arrondis
 
 ## Formulaire n° 2050-LIASSE 2025, tableau n° 2053-SD : Compte de résultat de l'exercice (suite)
@@ -312,87 +314,38 @@ montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
 son libellé la fait. Les renvois en pied de tableau n'y sont pas.
 
 ```catala-metadata
-# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
-# pied de tableau n'y sont pas).
-déclaration énumération CaseDuFormulaire:
-  -- HA
-  -- HB
-  -- HC
-  -- HD
-  -- HE
-  -- HF
-  -- HG
-  -- HH
-  -- HI
-  -- HJ
-  -- HK
-  -- HL
-  -- HM
-  -- HN
-
-déclaration énumération RôleDeLaCase:
-  # Un montant reporté par le déclarant.
-  -- Montant
-  # Un total imprimé, que le tableau fait.
-  -- Total
-  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
-  -- Résultat
-  # Le résultat de l'exercice (bénéfice ou perte).
-  -- RésultatDeLExercice
-  # Une case « dont » : une part du montant d'une autre case, qui n'entre
-  # dans aucun total.
-  -- Dont contenu CaseDuFormulaire
-
-déclaration énumération ColonneDeLaCase:
-  # La seule colonne du tableau.
-  -- ColonneUnique
-
-déclaration structure CaseDuTableau:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée rôle contenu RôleDeLaCase
-  donnée colonne contenu ColonneDeLaCase
-
-# Un terme d'une formule : la case et son signe.
-déclaration structure Terme:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée retranché contenu booléen
-
-déclaration structure Formule:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée termes contenu liste de Terme
-
 déclaration champ d'application CasesDuTableau:
-  résultat cases contenu liste de CaseDuTableau
+  résultat cases contenu liste de F2050_2053_types.CaseDuTableau
   # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
   # comme le libellé de la ligne les donne.
-  résultat formules contenu liste de Formule
+  résultat formules contenu liste de F2050_2053_types.Formule
   # La case du résultat de l'exercice, quand le tableau en a une.
-  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+  résultat résultat_de_l_exercice contenu optionnel de F2050_2053_types.CaseDuFormulaire
 ```
 
 ```catala
 champ d'application CasesDuTableau:
   définition cases égal à [
-    CaseDuTableau { -- case_du_tableau: HA -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HB -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HC -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HD -- rôle: Total -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HE -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HF -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HG -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HH -- rôle: Total -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HI -- rôle: Résultat -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HJ -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HK -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HL -- rôle: Total -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HM -- rôle: Total -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: HN -- rôle: RésultatDeLExercice -- colonne: ColonneUnique }
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HA -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HB -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HC -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HD -- rôle: Total -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HE -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HF -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HG -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HH -- rôle: Total -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HI -- rôle: Résultat -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HJ -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HK -- rôle: Montant -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HL -- rôle: Total -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HM -- rôle: Total -- colonne: ColonneUnique };
+    F2050_2053_types.CaseDuTableau { -- case_du_tableau: HN -- rôle: RésultatDeLExercice -- colonne: ColonneUnique }
   ]
   définition formules égal à [
     # « 4 – RÉSULTAT EXCEPTIONNEL (VII – VIII) | HI »
-    Formule { -- case_du_tableau: HI -- termes: [Terme { -- case_du_tableau: HD -- retranché: faux }; Terme { -- case_du_tableau: HH -- retranché: vrai }] };
+    F2050_2053_types.Formule { -- case_du_tableau: HI -- termes: [F2050_2053_types.Terme { -- case_du_tableau: HD -- retranché: faux }; F2050_2053_types.Terme { -- case_du_tableau: HH -- retranché: vrai }] };
     # « 5 – BÉNÉFICE OU PERTE (Total des produits – Total des charges) | HN »
-    Formule { -- case_du_tableau: HN -- termes: [Terme { -- case_du_tableau: HL -- retranché: faux }; Terme { -- case_du_tableau: HM -- retranché: vrai }] }
+    F2050_2053_types.Formule { -- case_du_tableau: HN -- termes: [F2050_2053_types.Terme { -- case_du_tableau: HL -- retranché: faux }; F2050_2053_types.Terme { -- case_du_tableau: HM -- retranché: vrai }] }
   ]
   définition résultat_de_l_exercice égal à Présent contenu HN
 ```
@@ -408,72 +361,6 @@ dont elle fait partie. Les détails des renvois (7) et (8) sont des listes
 libres, sans case.
 
 ```catala-metadata
-déclaration énumération CaseDeRenvoi:
-  # (1) Dont produits nets partiels sur opérations à long terme | HO
-  -- HO
-  # (2) Dont produits de locations immobilières | HY
-  -- HY
-  # (2) Dont produits d'exploitation afférents à des exercices antérieurs |
-  # 1G
-  -- Ligne1G
-  # (3) Dont crédit-bail mobilier | HP
-  -- HP
-  # (3) Dont crédit-bail immobilier | HQ
-  -- HQ
-  # (4) Dont charges d'exploitation afférentes à des exercices antérieurs |
-  # 1H
-  -- Ligne1H
-  # (5) Dont produits concernant les entreprises liées | 1J
-  -- Ligne1J
-  # (6) Dont intérêts concernant les entreprises liées | 1K
-  -- Ligne1K
-  # (6bis) Dont dons faits aux organismes d'intérêt général (article 238
-  # bis du CGI) | HX
-  -- HX
-  # (6 ter) Dont amortissements des souscriptions dans des PME innovantes
-  # (art. 217 octies du CGI) | RC
-  -- RC
-  # (6 ter) Dont amortissements exceptionnels de 25 % des constructions
-  # nouvelles (art. 39 quinquies D du CGI) | RD
-  -- RD
-  # (9) Dont transfert de charges | A1
-  -- A1
-  # (10) Dont cotisations personnelles de l'exploitant | A2
-  -- A2
-  # (10) dont montant des cotisations sociales obligatoires hors CSG/CRDS |
-  # A5
-  -- A5
-  # (11) Dont redevances pour concessions de brevets, de licences
-  # (produits) | A3
-  -- A3
-  # (12) Dont redevances pour concessions de brevets, de licences (charges)
-  # | A4
-  -- A4
-  # (13) Dont primes et cotisations complémentaires personnelles :
-  # facultatives | A6
-  -- A6
-  # (13) Dont primes et cotisations complémentaires personnelles :
-  # obligatoires | A9
-  -- A9
-  # (14) Dont montant de l'amortissement du fonds de commerce (en
-  # application de l'article 39, 1-2°, al. 3) | HS
-  -- HS
-  # dont cotisations facultatives Madelin | A7
-  -- A7
-  # dont cotisations facultatives aux nouveaux plans d'épargne retraite |
-  # A8
-  -- A8
-
-déclaration structure PartDUneCase:
-  donnée case_du_renvoi contenu CaseDeRenvoi
-  # Le montant de la case, arrondi à l'euro.
-  donnée montant contenu argent
-  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
-  # des cases quand le renvoi en appelle plusieurs).
-  donnée montant_de_la_case contenu argent
-  # La part tient dans la case : son montant ne dépasse pas celui de la case.
-  donnée comprise contenu booléen
-
 déclaration champ d'application Renvois:
   # Les cases « dont », que le déclarant donne, et la case dont chacune fait
   # partie.
@@ -563,11 +450,11 @@ déclaration champ d'application Renvois:
   # GA : dotations aux amortissements sur immobilisations (2052-SD).
   entrée ligne_ga contenu argent
   interne arrondi_de contenu argent dépend de montant contenu argent
-  interne part contenu PartDUneCase
-    dépend de case_du_renvoi contenu CaseDeRenvoi,
+  interne part contenu F2050_2053_types.PartDUneCase
+    dépend de case_du_renvoi contenu F2050_2053_types.CaseDeRenvoi,
               montant contenu argent,
               montant_de_la_case contenu argent
-  résultat renvois contenu liste de PartDUneCase
+  résultat renvois contenu liste de F2050_2053_types.PartDUneCase
   # Chaque part tient dans sa case.
   résultat renvois_compris contenu booléen
 ```
@@ -578,7 +465,7 @@ champ d'application Renvois:
     (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
 
   définition part de case_du_renvoi, montant, montant_de_la_case égal à
-    PartDUneCase {
+    F2050_2053_types.PartDUneCase {
       -- case_du_renvoi: case_du_renvoi
       -- montant: arrondi_de de montant
       -- montant_de_la_case: montant_de_la_case
@@ -622,70 +509,38 @@ des charges exceptionnelles du présent tableau, ou la case d'un autre renvoi
 (A2 et A6).
 
 ```catala-metadata
-# Les cases du tableau n° 2052-SD dont un renvoi est une part.
-déclaration énumération CaseDu2052:
-  -- FQ
-  -- FR
-  -- FW
-  -- GF
-  -- GJ
-  -- GK
-  -- GL
-  -- GR
-  -- FP
-  -- FZ
-  -- GE
-  -- GA
-
-# Une case dont un renvoi est une part : du tableau n° 2052-SD, du présent
-# tableau, ou d'un autre renvoi.
-déclaration énumération CaseDuPoste:
-  -- Du2052 contenu CaseDu2052
-  -- DuTableau contenu CaseDuFormulaire
-  -- DUnRenvoi contenu CaseDeRenvoi
-
-# Une case dont un renvoi est une part, et son signe.
-déclaration structure TermeDuRenvoi:
-  donnée case_du_tableau contenu CaseDuPoste
-  donnée retranché contenu booléen
-
-déclaration structure CasesDuRenvoi:
-  donnée case_du_renvoi contenu CaseDeRenvoi
-  # Les cases dont la case du renvoi est une part, avec leur signe.
-  donnée termes contenu liste de TermeDuRenvoi
-
 déclaration champ d'application CasesDesRenvois:
-  interne ajoutée contenu TermeDuRenvoi dépend de case_du_tableau contenu CaseDuPoste
-  résultat renvois contenu liste de CasesDuRenvoi
+  interne ajoutée contenu F2050_2053_types.TermeDuRenvoi dépend de case_du_tableau contenu F2050_2053_types.CaseDuPoste
+  résultat renvois contenu liste de F2050_2053_types.CasesDuRenvoi
 ```
 
 ```catala
 champ d'application CasesDesRenvois:
   définition ajoutée de case_du_tableau égal à
-    TermeDuRenvoi { -- case_du_tableau: case_du_tableau -- retranché: faux }
+    F2050_2053_types.TermeDuRenvoi { -- case_du_tableau: case_du_tableau -- retranché: faux }
 
   définition renvois égal à [
-    CasesDuRenvoi { -- case_du_renvoi: HO -- termes: [ajoutée de (Du2052 contenu FQ)] };
-    CasesDuRenvoi { -- case_du_renvoi: HY -- termes: [ajoutée de (Du2052 contenu FR)] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1G -- termes: [ajoutée de (Du2052 contenu FR)] };
-    CasesDuRenvoi { -- case_du_renvoi: HP -- termes: [ajoutée de (Du2052 contenu FW)] };
-    CasesDuRenvoi { -- case_du_renvoi: HQ -- termes: [ajoutée de (Du2052 contenu FW)] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1H -- termes: [ajoutée de (Du2052 contenu GF)] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1J -- termes: [ajoutée de (Du2052 contenu GJ); ajoutée de (Du2052 contenu GK); ajoutée de (Du2052 contenu GL)] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1K -- termes: [ajoutée de (Du2052 contenu GR)] };
-    CasesDuRenvoi { -- case_du_renvoi: HX -- termes: [ajoutée de (Du2052 contenu FW); ajoutée de (DuTableau contenu HG)] };
-    CasesDuRenvoi { -- case_du_renvoi: RC -- termes: [ajoutée de (DuTableau contenu HG)] };
-    CasesDuRenvoi { -- case_du_renvoi: RD -- termes: [ajoutée de (DuTableau contenu HG)] };
-    CasesDuRenvoi { -- case_du_renvoi: A1 -- termes: [ajoutée de (Du2052 contenu FP)] };
-    CasesDuRenvoi { -- case_du_renvoi: A2 -- termes: [ajoutée de (Du2052 contenu FZ)] };
-    CasesDuRenvoi { -- case_du_renvoi: A5 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
-    CasesDuRenvoi { -- case_du_renvoi: A3 -- termes: [ajoutée de (Du2052 contenu FQ)] };
-    CasesDuRenvoi { -- case_du_renvoi: A4 -- termes: [ajoutée de (Du2052 contenu GE)] };
-    CasesDuRenvoi { -- case_du_renvoi: A6 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
-    CasesDuRenvoi { -- case_du_renvoi: A9 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
-    CasesDuRenvoi { -- case_du_renvoi: HS -- termes: [ajoutée de (Du2052 contenu GA)] };
-    CasesDuRenvoi { -- case_du_renvoi: A7 -- termes: [ajoutée de (DUnRenvoi contenu A6)] };
-    CasesDuRenvoi { -- case_du_renvoi: A8 -- termes: [ajoutée de (DUnRenvoi contenu A6)] }
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: HO -- termes: [ajoutée de (Du2052 contenu FQ)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: HY -- termes: [ajoutée de (Du2052 contenu FR)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1G -- termes: [ajoutée de (Du2052 contenu FR)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: HP -- termes: [ajoutée de (Du2052 contenu FW)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: HQ -- termes: [ajoutée de (Du2052 contenu FW)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1H -- termes: [ajoutée de (Du2052 contenu GF)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1J -- termes: [ajoutée de (Du2052 contenu GJ); ajoutée de (Du2052 contenu GK); ajoutée de (Du2052 contenu GL)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1K -- termes: [ajoutée de (Du2052 contenu GR)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: HX -- termes: [ajoutée de (Du2052 contenu FW); ajoutée de (DuTableau contenu HG)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: RC -- termes: [ajoutée de (DuTableau contenu HG)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: RD -- termes: [ajoutée de (DuTableau contenu HG)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A1 -- termes: [ajoutée de (Du2052 contenu FP)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A2 -- termes: [ajoutée de (Du2052 contenu FZ)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A5 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A3 -- termes: [ajoutée de (Du2052 contenu FQ)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A4 -- termes: [ajoutée de (Du2052 contenu GE)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A6 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A9 -- termes: [ajoutée de (DUnRenvoi contenu A2)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: HS -- termes: [ajoutée de (Du2052 contenu GA)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A7 -- termes: [ajoutée de (DUnRenvoi contenu A6)] };
+    F2050_2053_types.CasesDuRenvoi { -- case_du_renvoi: A8 -- termes: [ajoutée de (DUnRenvoi contenu A6)] }
   ]
 ```
 
@@ -717,65 +572,56 @@ produits sur exercices antérieurs qu'« en cours d'exercice » ; A1, « Dont tr
 liste est celle des exercices ouverts à compter du 1er janvier 2025.
 
 ```catala-metadata
-déclaration structure ComptesDuRenvoi:
-  donnée case_du_renvoi contenu CaseDeRenvoi
-  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
-  # case, avec leurs subdivisions.
-  donnée comptes contenu liste de entier
-  # Seule une part du solde va à la case, selon un fait que le numéro du
-  # compte ne dit pas.
-  donnée sous_condition contenu booléen
-
 déclaration champ d'application ComptesDesRenvois:
-  résultat renvois contenu liste de ComptesDuRenvoi
+  résultat renvois contenu liste de F2050_2053_types.ComptesDuRenvoi
 
 déclaration champ d'application RenvoisDuCompte:
   # Les nombres formés par les premiers chiffres du numéro (6122 : [6; 61;
   # 612; 6122]).
   entrée débuts_du_numéro contenu liste de entier
   interne tableau contenu ComptesDesRenvois
-  résultat renvois contenu liste de ComptesDuRenvoi
+  résultat renvois contenu liste de F2050_2053_types.ComptesDuRenvoi
 ```
 
 ```catala
 champ d'application ComptesDesRenvois:
   définition renvois égal à [
     # aucun compte de la liste ne porte les produits nets partiels sur opérations à long terme.
-    ComptesDuRenvoi { -- case_du_renvoi: HO -- comptes: [] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: HO -- comptes: [] -- sous_condition: faux };
     # 7083 « Locations diverses », 752 « Revenus des immeubles non affectés à des activités professionnelles » : la part des locations immobilières.
-    ComptesDuRenvoi { -- case_du_renvoi: HY -- comptes: [7083; 752] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: HY -- comptes: [7083; 752] -- sous_condition: vrai };
     # 772 n'enregistre les produits sur exercices antérieurs qu'« en cours d'exercice ».
-    ComptesDuRenvoi { -- case_du_renvoi: Ligne1G -- comptes: [] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: Ligne1G -- comptes: [] -- sous_condition: faux };
     # 6122 « Crédit-bail mobilier ».
-    ComptesDuRenvoi { -- case_du_renvoi: HP -- comptes: [6122] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: HP -- comptes: [6122] -- sous_condition: faux };
     # 6125 « Crédit-bail immobilier ».
-    ComptesDuRenvoi { -- case_du_renvoi: HQ -- comptes: [6125] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: HQ -- comptes: [6125] -- sous_condition: faux };
     # 672 n'enregistre les charges sur exercices antérieurs qu'« en cours d'exercice ».
-    ComptesDuRenvoi { -- case_du_renvoi: Ligne1H -- comptes: [] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: Ligne1H -- comptes: [] -- sous_condition: faux };
     # aucun compte de la liste ne nomme les entreprises liées.
-    ComptesDuRenvoi { -- case_du_renvoi: Ligne1J -- comptes: [] -- sous_condition: faux };
-    ComptesDuRenvoi { -- case_du_renvoi: Ligne1K -- comptes: [] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: Ligne1J -- comptes: [] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: Ligne1K -- comptes: [] -- sous_condition: faux };
     # 6238 « Divers (pourboires, dons courants) » : les dons aux organismes de l'article 238 bis.
-    ComptesDuRenvoi { -- case_du_renvoi: HX -- comptes: [6238] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: HX -- comptes: [6238] -- sous_condition: vrai };
     # 6871 « Dotations aux amortissements exceptionnels des immobilisations » : selon l'article qui les permet.
-    ComptesDuRenvoi { -- case_du_renvoi: RC -- comptes: [6871] -- sous_condition: vrai };
-    ComptesDuRenvoi { -- case_du_renvoi: RD -- comptes: [6871] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: RC -- comptes: [6871] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: RD -- comptes: [6871] -- sous_condition: vrai };
     # la liste n'a plus de compte de transferts de charges.
-    ComptesDuRenvoi { -- case_du_renvoi: A1 -- comptes: [] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A1 -- comptes: [] -- sous_condition: faux };
     # 646 « Cotisations sociales personnelles de l'exploitant ».
-    ComptesDuRenvoi { -- case_du_renvoi: A2 -- comptes: [646] -- sous_condition: faux };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A2 -- comptes: [646] -- sous_condition: faux };
     # les parts de 646 que les renvois distinguent (obligatoires, facultatives, Madelin, plans d'épargne retraite).
-    ComptesDuRenvoi { -- case_du_renvoi: A5 -- comptes: [646] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A5 -- comptes: [646] -- sous_condition: vrai };
     # 751 « Redevances pour concessions, brevets, licences, marques, procédés, solutions informatiques, droits et valeurs similaires » : la part des brevets et licences.
-    ComptesDuRenvoi { -- case_du_renvoi: A3 -- comptes: [751] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A3 -- comptes: [751] -- sous_condition: vrai };
     # 651, de même intitulé, en charges.
-    ComptesDuRenvoi { -- case_du_renvoi: A4 -- comptes: [651] -- sous_condition: vrai };
-    ComptesDuRenvoi { -- case_du_renvoi: A6 -- comptes: [646] -- sous_condition: vrai };
-    ComptesDuRenvoi { -- case_du_renvoi: A9 -- comptes: [646] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A4 -- comptes: [651] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A6 -- comptes: [646] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A9 -- comptes: [646] -- sous_condition: vrai };
     # 68111 « Immobilisations incorporelles et frais d'établissement » : la part du fonds commercial (2807).
-    ComptesDuRenvoi { -- case_du_renvoi: HS -- comptes: [68111] -- sous_condition: vrai };
-    ComptesDuRenvoi { -- case_du_renvoi: A7 -- comptes: [646] -- sous_condition: vrai };
-    ComptesDuRenvoi { -- case_du_renvoi: A8 -- comptes: [646] -- sous_condition: vrai }
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: HS -- comptes: [68111] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A7 -- comptes: [646] -- sous_condition: vrai };
+    F2050_2053_types.ComptesDuRenvoi { -- case_du_renvoi: A8 -- comptes: [646] -- sous_condition: vrai }
   ]
 
 champ d'application RenvoisDuCompte:
@@ -1016,10 +862,10 @@ champ d'application TestCasesDesRenvois:
   assertion nombre de r.renvois = 21
   # (6bis) : FW du tableau n° 2052-SD et HG du présent tableau.
   assertion existe c parmi r.renvois tel que c.case_du_renvoi = HX et
-    c.termes = [TermeDuRenvoi { -- case_du_tableau: Du2052 contenu FW -- retranché: faux }; TermeDuRenvoi { -- case_du_tableau: DuTableau contenu HG -- retranché: faux }]
+    c.termes = [F2050_2053_types.TermeDuRenvoi { -- case_du_tableau: Du2052 contenu FW -- retranché: faux }; F2050_2053_types.TermeDuRenvoi { -- case_du_tableau: DuTableau contenu HG -- retranché: faux }]
   assertion existe c parmi r.renvois tel que c.case_du_renvoi = Ligne1J et
-    c.termes = [TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GJ -- retranché: faux }; TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GK -- retranché: faux }; TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GL -- retranché: faux }]
+    c.termes = [F2050_2053_types.TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GJ -- retranché: faux }; F2050_2053_types.TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GK -- retranché: faux }; F2050_2053_types.TermeDuRenvoi { -- case_du_tableau: Du2052 contenu GL -- retranché: faux }]
   # Un renvoi part d'un autre : A8 de A6.
   assertion existe c parmi r.renvois tel que c.case_du_renvoi = A8 et
-    c.termes = [TermeDuRenvoi { -- case_du_tableau: DUnRenvoi contenu A6 -- retranché: faux }]
+    c.termes = [F2050_2053_types.TermeDuRenvoi { -- case_du_tableau: DUnRenvoi contenu A6 -- retranché: faux }]
 ```

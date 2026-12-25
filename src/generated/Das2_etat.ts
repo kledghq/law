@@ -17,67 +17,190 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as das2EtatTypes from "./Das2_etat_types.js"
 import * as das2_2025Etat from "./Das2_2025_etat.js"
 import * as das2_2026Etat from "./Das2_2026_etat.js"
 
-const $P0 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 18, 12, 18, 22, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P1 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 23, 32, 23, 44, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P2 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 33, 12, 33, 19, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P3 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 38, 3, 38, 49, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P4 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 40, 5, 43, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P5 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 45, 5, 48, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P6 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 50, 5, 55, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P7 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 50, 11, 50, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P8 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 53, 13, 53, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P9 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 55, 18, 55, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P10 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 64, 12, 64, 17, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P11 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 65, 12, 65, 22, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P12 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 70, 3, 70, 49, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P13 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 72, 5, 74, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P14 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 76, 5, 78, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P15 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 80, 5, 85, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P16 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 80, 11, 80, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P17 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 83, 13, 83, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P18 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 85, 18, 85, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P19 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 87, 5, 92, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P20 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 87, 11, 87, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P21 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 90, 13, 90, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P22 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 92, 18, 92, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P23 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 100, 12, 100, 13, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P24 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 103, 23, 103, 56, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P25 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 104, 3, 104, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P26 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 104, 13, 104, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P27 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 110, 12, 110, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P28 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 111, 12, 111, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P29 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 112, 12, 112, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P30 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 113, 12, 113, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P31 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 116, 28, 120, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P32 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 121, 28, 124, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P33 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 125, 3, 125, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P34 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 126, 28, 130, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P35 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 131, 28, 134, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P36 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 135, 3, 135, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P37 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 141, 12, 141, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P38 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 142, 12, 142, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P39 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 143, 12, 143, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P40 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 144, 12, 144, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P41 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 147, 28, 150, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P42 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 151, 28, 153, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P43 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 154, 3, 154, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P44 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 155, 3, 155, 50, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P45 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 156, 28, 159, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P46 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 160, 28, 162, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P47 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 163, 3, 163, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P48 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 164, 3, 164, 50, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
-const $P49 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 100, 12, 100, 19, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P50 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 105, 12, 105, 17, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P51 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 106, 12, 106, 22, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
-const $P52 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 100, 12, 100, 19, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
-const $P53 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 105, 12, 105, 17, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
-const $P54 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 106, 12, 106, 22, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P0 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 22, 12, 22, 22, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P1 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 27, 32, 27, 44, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P2 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 35, 12, 35, 30, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P3 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 36, 12, 36, 19, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P4 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 37, 12, 37, 17, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P5 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 38, 12, 38, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P6 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 43, 3, 43, 49, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P7 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 45, 5, 46, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P8 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 48, 5, 49, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P9 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 51, 5, 56, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P10 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 51, 11, 51, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P11 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 54, 13, 54, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P12 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 56, 18, 56, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P13 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 58, 5, 63, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P14 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 58, 11, 58, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P15 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 61, 13, 61, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P16 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 63, 18, 63, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P17 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 65, 5, 70, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P18 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 65, 11, 65, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P19 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 68, 13, 68, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P20 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 70, 18, 70, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P21 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 72, 5, 77, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P22 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 72, 11, 72, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P23 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 75, 13, 75, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P24 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 77, 18, 77, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P25 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 86, 12, 86, 16, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P26 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 91, 3, 91, 49, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P27 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 93, 5, 95, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P28 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 97, 5, 99, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P29 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 101, 5, 106, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P30 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 101, 11, 101, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P31 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 104, 13, 104, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P32 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 106, 18, 106, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P33 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 115, 12, 115, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P34 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 116, 12, 116, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P35 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 121, 3, 121, 49, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P36 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 123, 5, 125, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P37 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 127, 5, 129, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P38 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 131, 5, 136, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P39 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 131, 11, 131, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P40 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 134, 13, 134, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P41 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 136, 18, 136, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P42 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 138, 5, 143, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P43 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 138, 11, 138, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P44 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 141, 13, 141, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P45 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 143, 18, 143, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P46 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 153, 12, 153, 19, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P47 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 158, 3, 158, 49, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P48 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 160, 5, 163, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P49 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 165, 5, 168, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P50 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 170, 5, 175, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P51 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 170, 11, 170, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P52 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 173, 13, 173, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P53 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 175, 18, 175, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P54 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 184, 12, 184, 17, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P55 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 185, 12, 185, 22, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P56 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 190, 3, 190, 49, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P57 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 192, 5, 194, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P58 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 196, 5, 198, 20, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P59 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 200, 5, 205, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P60 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 200, 11, 200, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P61 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 203, 13, 203, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P62 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 205, 18, 205, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P63 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 207, 5, 212, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P64 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 207, 11, 207, 21, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P65 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 210, 13, 210, 23, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P66 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 212, 18, 212, 28, ["Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P67 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 220, 12, 220, 13, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P68 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 223, 23, 223, 56, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P69 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 224, 3, 224, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P70 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 224, 13, 224, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P71 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 230, 12, 230, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P72 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 231, 12, 231, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P73 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 232, 12, 232, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P74 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 233, 12, 233, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P75 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 236, 28, 238, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P76 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 239, 28, 240, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P77 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 241, 3, 241, 66, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P78 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 242, 3, 242, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P79 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 242, 13, 242, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P80 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 243, 3, 243, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P81 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 243, 13, 243, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P82 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 244, 3, 244, 62, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P83 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 244, 13, 244, 62, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P84 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 245, 28, 247, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P85 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 248, 28, 249, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P86 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 250, 3, 250, 66, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P87 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 251, 3, 251, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P88 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 251, 13, 251, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P89 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 252, 3, 252, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P90 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 252, 13, 252, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P91 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 253, 3, 253, 62, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P92 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 253, 13, 253, 62, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P93 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 259, 12, 259, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P94 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 260, 12, 260, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P95 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 261, 12, 261, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P96 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 262, 12, 262, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P97 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 265, 28, 268, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P98 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 269, 28, 271, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P99 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 272, 3, 272, 38, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P100 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 272, 13, 272, 38, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P101 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 273, 28, 276, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P102 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 277, 28, 279, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P103 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 280, 3, 280, 38, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P104 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 280, 13, 280, 38, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P105 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 286, 12, 286, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P106 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 287, 12, 287, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P107 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 288, 12, 288, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P108 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 289, 12, 289, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P109 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 292, 28, 295, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P110 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 296, 28, 298, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P111 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 299, 3, 299, 46, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P112 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 299, 13, 299, 46, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P113 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 300, 3, 300, 48, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P114 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 301, 28, 304, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P115 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 305, 28, 307, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P116 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 308, 3, 308, 46, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P117 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 308, 13, 308, 46, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P118 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 309, 3, 309, 48, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P119 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 315, 12, 315, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P120 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 316, 12, 316, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P121 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 317, 12, 317, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P122 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 318, 12, 318, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P123 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 321, 28, 325, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P124 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 326, 28, 329, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P125 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 330, 3, 330, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P126 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 331, 28, 335, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P127 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 336, 28, 339, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P128 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 340, 3, 340, 44, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P129 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 346, 12, 346, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P130 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 347, 12, 347, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P131 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 348, 12, 348, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P132 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 349, 12, 349, 18, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P133 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 352, 28, 355, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P134 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 356, 28, 358, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P135 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 359, 3, 359, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P136 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 360, 3, 360, 50, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P137 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 361, 28, 364, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P138 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 365, 28, 367, 4, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P139 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 368, 3, 368, 40, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P140 = R.pos("formulaires/dgfip/das2_t_sd/article_etat.catala_fr", 369, 3, 369, 50, ["Tests", "Formulaire n° DAS2-T-SD, état : État des sommes versées et remarques, par millésime"])
+const $P141 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 40, 12, 40, 30, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P142 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 41, 12, 41, 19, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P143 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 42, 12, 42, 17, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P144 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 43, 12, 43, 28, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P145 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 47, 12, 47, 16, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P146 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 51, 12, 51, 20, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P147 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 53, 12, 53, 21, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P148 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 61, 12, 61, 19, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P149 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 66, 12, 66, 17, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P150 = R.pos("formulaires/dgfip/das2_t_sd/2025/article_etat.catala_fr", 67, 12, 67, 22, ["Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques"])
+const $P151 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 40, 12, 40, 30, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P152 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 41, 12, 41, 19, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P153 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 42, 12, 42, 17, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P154 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 43, 12, 43, 28, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P155 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 47, 12, 47, 16, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P156 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 51, 12, 51, 20, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P157 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 53, 12, 53, 21, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P158 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 61, 12, 61, 19, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P159 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 66, 12, 66, 17, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
+const $P160 = R.pos("formulaires/dgfip/das2_t_sd/2026/article_etat.catala_fr", 67, 12, 67, 22, ["Formulaire n° DAS2-T-SD 2026, état : État des sommes versées et remarques"])
 
 export interface MillesimesDisponibles {
   readonly millesimes: readonly (R.Integer)[];
+}
+
+export interface ColonnesDeLEtat {
+  readonly anneeDeVersement: R.Integer;
+  readonly natures: readonly (das2EtatTypes.Nature)[];
+  readonly zones: readonly (das2EtatTypes.Zone)[];
+  readonly zonesTotalisees: readonly (das2EtatTypes.Zone)[];
+}
+
+export interface CaseNat {
+  readonly code: das2EtatTypes.CodeNat;
+}
+
+export interface ZoneDeLEtat {
+  readonly assiette: das2EtatTypes.Assiette;
+  readonly totalisee: boolean;
 }
 
 export interface MontantADeclarer {
@@ -91,6 +214,27 @@ export interface SommesAIndiquer {
 
 export interface TestMillesimesDisponibles {
   readonly r: MillesimesDisponibles;
+}
+
+export interface TestColonnesDeLEtat {
+  readonly d2025: ColonnesDeLEtat;
+  readonly m2025: das2_2025Etat.ColonnesDeLEtat;
+  readonly d2026: ColonnesDeLEtat;
+  readonly m2026: das2_2026Etat.ColonnesDeLEtat;
+}
+
+export interface TestCaseNat {
+  readonly d2025: CaseNat;
+  readonly m2025: das2_2025Etat.CaseNat;
+  readonly d2026: CaseNat;
+  readonly m2026: das2_2026Etat.CaseNat;
+}
+
+export interface TestZoneDeLEtat {
+  readonly d2025: ZoneDeLEtat;
+  readonly m2025: das2_2025Etat.ZoneDeLEtat;
+  readonly d2026: ZoneDeLEtat;
+  readonly m2026: das2_2026Etat.ZoneDeLEtat;
 }
 
 export interface TestMontantADeclarer {
@@ -110,6 +254,20 @@ export interface TestSommesAIndiquer {
 export interface MillesimesDisponiblesIn {
 }
 
+export interface ColonnesDeLEtatIn {
+  readonly millesimeIn: R.Integer;
+}
+
+export interface CaseNatIn {
+  readonly millesimeIn: R.Integer;
+  readonly natureIn: das2EtatTypes.Nature;
+}
+
+export interface ZoneDeLEtatIn {
+  readonly millesimeIn: R.Integer;
+  readonly zoneIn: das2EtatTypes.Zone;
+}
+
 export interface MontantADeclarerIn {
   readonly millesimeIn: R.Integer;
   readonly sommesToutesTaxesComprisesIn: R.Money;
@@ -124,13 +282,22 @@ export interface SommesAIndiquerIn {
 export interface TestMillesimesDisponiblesIn {
 }
 
+export interface TestColonnesDeLEtatIn {
+}
+
+export interface TestCaseNatIn {
+}
+
+export interface TestZoneDeLEtatIn {
+}
+
 export interface TestMontantADeclarerIn {
 }
 
 export interface TestSommesAIndiquerIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160];
 
 export function millesimesDisponibles(millesimesDisponiblesIn: MillesimesDisponiblesIn): MillesimesDisponibles {
   let millesimes!: readonly (R.Integer)[];
@@ -145,6 +312,392 @@ export function millesimesDisponibles(millesimesDisponiblesIn: MillesimesDisponi
     millesimes = arg[0];
   }
   return { millesimes: millesimes };
+}
+
+export function colonnesDeLEtat(colonnesDeLEtatIn: ColonnesDeLEtatIn): ColonnesDeLEtat {
+  let millesime!: R.Integer;
+  let champ2025!: R.Option<readonly [R.Option<das2_2025Etat.ColonnesDeLEtat>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<das2_2025Etat.ColonnesDeLEtat>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<das2_2026Etat.ColonnesDeLEtat>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<das2_2026Etat.ColonnesDeLEtat>;
+  let anneeDeVersement!: R.Integer;
+  let anneeDeVersement__1!: R.Integer;
+  let anneeDeVersement1!: R.Option<das2_2025Etat.ColonnesDeLEtat>;
+  let arg!: any;
+  let anneeDeVersement1__1!: R.Option<das2_2026Etat.ColonnesDeLEtat>;
+  let r!: any;
+  let anneeDeVersement__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let natures!: readonly (das2EtatTypes.Nature)[];
+  let natures__1!: readonly (das2EtatTypes.Nature)[];
+  let natures1!: R.Option<das2_2025Etat.ColonnesDeLEtat>;
+  let natures1__1!: R.Option<das2_2026Etat.ColonnesDeLEtat>;
+  let natures__2!: R.Option<readonly [readonly (das2EtatTypes.Nature)[], R.SourcePosition]>;
+  let zones!: readonly (das2EtatTypes.Zone)[];
+  let zones__1!: readonly (das2EtatTypes.Zone)[];
+  let zones1!: R.Option<das2_2025Etat.ColonnesDeLEtat>;
+  let zones1__1!: R.Option<das2_2026Etat.ColonnesDeLEtat>;
+  let zones__2!: R.Option<readonly [readonly (das2EtatTypes.Zone)[], R.SourcePosition]>;
+  let zonesTotalisees!: readonly (das2EtatTypes.Zone)[];
+  let zonesTotalisees__1!: readonly (das2EtatTypes.Zone)[];
+  let zonesTotalisees1!: R.Option<das2_2025Etat.ColonnesDeLEtat>;
+  let zonesTotalisees1__1!: R.Option<das2_2026Etat.ColonnesDeLEtat>;
+  let zonesTotalisees__2!: R.Option<readonly [readonly (das2EtatTypes.Zone)[], R.SourcePosition]>;
+  millesime = colonnesDeLEtatIn.millesimeIn;
+  if ((millesime === BigInt(2025))) {
+    result = das2_2025Etat.colonnesDeLEtat({  });
+    result1 = { anneeDeVersement: result.anneeDeVersement, natures: result.natures, zones: result.zones, zonesTotalisees: result.zonesTotalisees };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[7]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = das2_2026Etat.colonnesDeLEtat({  });
+    result1 = { anneeDeVersement: result.anneeDeVersement, natures: result.natures, zones: result.zones, zonesTotalisees: result.zonesTotalisees };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[8]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    anneeDeVersement1 = arg[0];
+  }
+  if (anneeDeVersement1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[11]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      anneeDeVersement1__1 = arg[0];
+    }
+    if (anneeDeVersement1__1.tag === "Absent") {
+      R.error("Impossible", loc[12]);
+    }
+    else if (anneeDeVersement1__1.tag === "Present") {
+      r = anneeDeVersement1__1.value;
+      anneeDeVersement__1 = r.anneeDeVersement;
+    }
+  }
+  else if (anneeDeVersement1.tag === "Present") {
+    r = anneeDeVersement1.value;
+    anneeDeVersement__1 = r.anneeDeVersement;
+  }
+  anneeDeVersement__2 = R.present([anneeDeVersement__1, loc[9]] as const);
+  if (anneeDeVersement__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (anneeDeVersement__2.tag === "Present") {
+    arg = anneeDeVersement__2.value;
+    anneeDeVersement = arg[0];
+  }
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    natures1 = arg[0];
+  }
+  if (natures1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[15]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      natures1__1 = arg[0];
+    }
+    if (natures1__1.tag === "Absent") {
+      R.error("Impossible", loc[16]);
+    }
+    else if (natures1__1.tag === "Present") {
+      r = natures1__1.value;
+      natures__1 = r.natures;
+    }
+  }
+  else if (natures1.tag === "Present") {
+    r = natures1.value;
+    natures__1 = r.natures;
+  }
+  natures__2 = R.present([natures__1, loc[13]] as const);
+  if (natures__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (natures__2.tag === "Present") {
+    arg = natures__2.value;
+    natures = arg[0];
+  }
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    zones1 = arg[0];
+  }
+  if (zones1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[19]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      zones1__1 = arg[0];
+    }
+    if (zones1__1.tag === "Absent") {
+      R.error("Impossible", loc[20]);
+    }
+    else if (zones1__1.tag === "Present") {
+      r = zones1__1.value;
+      zones__1 = r.zones;
+    }
+  }
+  else if (zones1.tag === "Present") {
+    r = zones1.value;
+    zones__1 = r.zones;
+  }
+  zones__2 = R.present([zones__1, loc[17]] as const);
+  if (zones__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (zones__2.tag === "Present") {
+    arg = zones__2.value;
+    zones = arg[0];
+  }
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    zonesTotalisees1 = arg[0];
+  }
+  if (zonesTotalisees1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[23]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      zonesTotalisees1__1 = arg[0];
+    }
+    if (zonesTotalisees1__1.tag === "Absent") {
+      R.error("Impossible", loc[24]);
+    }
+    else if (zonesTotalisees1__1.tag === "Present") {
+      r = zonesTotalisees1__1.value;
+      zonesTotalisees__1 = r.zonesTotalisees;
+    }
+  }
+  else if (zonesTotalisees1.tag === "Present") {
+    r = zonesTotalisees1.value;
+    zonesTotalisees__1 = r.zonesTotalisees;
+  }
+  zonesTotalisees__2 = R.present([zonesTotalisees__1, loc[21]] as const);
+  if (zonesTotalisees__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (zonesTotalisees__2.tag === "Present") {
+    arg = zonesTotalisees__2.value;
+    zonesTotalisees = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[6]);
+  }
+  return { anneeDeVersement: anneeDeVersement, natures: natures, zones: zones, zonesTotalisees: zonesTotalisees };
+}
+
+export function caseNat(caseNatIn: CaseNatIn): CaseNat {
+  let millesime!: R.Integer;
+  let nature!: das2EtatTypes.Nature;
+  let champ2025!: R.Option<readonly [R.Option<das2_2025Etat.CaseNat>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<das2_2025Etat.CaseNat>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<das2_2026Etat.CaseNat>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<das2_2026Etat.CaseNat>;
+  let code!: das2EtatTypes.CodeNat;
+  let code__1!: das2EtatTypes.CodeNat;
+  let code1!: R.Option<das2_2025Etat.CaseNat>;
+  let arg!: any;
+  let code1__1!: R.Option<das2_2026Etat.CaseNat>;
+  let r!: any;
+  let code__2!: R.Option<readonly [das2EtatTypes.CodeNat, R.SourcePosition]>;
+  millesime = caseNatIn.millesimeIn;
+  nature = caseNatIn.natureIn;
+  if ((millesime === BigInt(2025))) {
+    result = das2_2025Etat.caseNat({ natureIn: nature });
+    result1 = { code: result.code };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[27]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = das2_2026Etat.caseNat({ natureIn: nature });
+    result1 = { code: result.code };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[28]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    code1 = arg[0];
+  }
+  if (code1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[31]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      code1__1 = arg[0];
+    }
+    if (code1__1.tag === "Absent") {
+      R.error("Impossible", loc[32]);
+    }
+    else if (code1__1.tag === "Present") {
+      r = code1__1.value;
+      code__1 = r.code;
+    }
+  }
+  else if (code1.tag === "Present") {
+    r = code1.value;
+    code__1 = r.code;
+  }
+  code__2 = R.present([code__1, loc[29]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[26]);
+  }
+  return { code: code };
+}
+
+export function zoneDeLEtat(zoneDeLEtatIn: ZoneDeLEtatIn): ZoneDeLEtat {
+  let millesime!: R.Integer;
+  let zone!: das2EtatTypes.Zone;
+  let champ2025!: R.Option<readonly [R.Option<das2_2025Etat.ZoneDeLEtat>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<das2_2025Etat.ZoneDeLEtat>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<das2_2026Etat.ZoneDeLEtat>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<das2_2026Etat.ZoneDeLEtat>;
+  let assiette!: das2EtatTypes.Assiette;
+  let assiette__1!: das2EtatTypes.Assiette;
+  let assiette1!: R.Option<das2_2025Etat.ZoneDeLEtat>;
+  let arg!: any;
+  let assiette1__1!: R.Option<das2_2026Etat.ZoneDeLEtat>;
+  let r!: any;
+  let assiette__2!: R.Option<readonly [das2EtatTypes.Assiette, R.SourcePosition]>;
+  let totalisee!: boolean;
+  let totalisee__1!: boolean;
+  let totalisee1!: R.Option<das2_2025Etat.ZoneDeLEtat>;
+  let totalisee1__1!: R.Option<das2_2026Etat.ZoneDeLEtat>;
+  let totalisee__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  millesime = zoneDeLEtatIn.millesimeIn;
+  zone = zoneDeLEtatIn.zoneIn;
+  if ((millesime === BigInt(2025))) {
+    result = das2_2025Etat.zoneDeLEtat({ zoneIn: zone });
+    result1 = { assiette: result.assiette, totalisee: result.totalisee };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[36]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = das2_2026Etat.zoneDeLEtat({ zoneIn: zone });
+    result1 = { assiette: result.assiette, totalisee: result.totalisee };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[37]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    assiette1 = arg[0];
+  }
+  if (assiette1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[40]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      assiette1__1 = arg[0];
+    }
+    if (assiette1__1.tag === "Absent") {
+      R.error("Impossible", loc[41]);
+    }
+    else if (assiette1__1.tag === "Present") {
+      r = assiette1__1.value;
+      assiette__1 = r.assiette;
+    }
+  }
+  else if (assiette1.tag === "Present") {
+    r = assiette1.value;
+    assiette__1 = r.assiette;
+  }
+  assiette__2 = R.present([assiette__1, loc[38]] as const);
+  if (assiette__2.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (assiette__2.tag === "Present") {
+    arg = assiette__2.value;
+    assiette = arg[0];
+  }
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    totalisee1 = arg[0];
+  }
+  if (totalisee1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[44]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      totalisee1__1 = arg[0];
+    }
+    if (totalisee1__1.tag === "Absent") {
+      R.error("Impossible", loc[45]);
+    }
+    else if (totalisee1__1.tag === "Present") {
+      r = totalisee1__1.value;
+      totalisee__1 = r.totalisee;
+    }
+  }
+  else if (totalisee1.tag === "Present") {
+    r = totalisee1.value;
+    totalisee__1 = r.totalisee;
+  }
+  totalisee__2 = R.present([totalisee__1, loc[42]] as const);
+  if (totalisee__2.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (totalisee__2.tag === "Present") {
+    arg = totalisee__2.value;
+    totalisee = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[35]);
+  }
+  return { assiette: assiette, totalisee: totalisee };
 }
 
 export function montantADeclarer(montantADeclarerIn: MontantADeclarerIn): MontantADeclarer {
@@ -174,7 +727,7 @@ export function montantADeclarer(montantADeclarerIn: MontantADeclarerIn): Montan
   } else {
      champ2025__1 = R.absent;
   }
-  champ2025 = R.present([champ2025__1, loc[4]] as const);
+  champ2025 = R.present([champ2025__1, loc[48]] as const);
   if ((millesime === BigInt(2026))) {
     result = das2_2026Etat.montantADeclarer({ sommesToutesTaxesComprisesIn: sommesToutesTaxesComprises, retenueALaSourceIn: retenueALaSource });
     result1 = { montant: result.montant };
@@ -182,9 +735,9 @@ export function montantADeclarer(montantADeclarerIn: MontantADeclarerIn): Montan
   } else {
      champ2026__1 = R.absent;
   }
-  champ2026 = R.present([champ2026__1, loc[5]] as const);
+  champ2026 = R.present([champ2026__1, loc[49]] as const);
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[51]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -192,14 +745,14 @@ export function montantADeclarer(montantADeclarerIn: MontantADeclarerIn): Montan
   }
   if (montant1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[8]);
+      R.error("NoValue", loc[52]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       montant1__1 = arg[0];
     }
     if (montant1__1.tag === "Absent") {
-      R.error("Impossible", loc[9]);
+      R.error("Impossible", loc[53]);
     }
     else if (montant1__1.tag === "Present") {
       r = montant1__1.value;
@@ -210,9 +763,9 @@ export function montantADeclarer(montantADeclarerIn: MontantADeclarerIn): Montan
     r = montant1.value;
     montant__1 = r.montant;
   }
-  montant__2 = R.present([montant__1, loc[6]] as const);
+  montant__2 = R.present([montant__1, loc[50]] as const);
   if (montant__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[46]);
   }
   else if (montant__2.tag === "Present") {
     arg = montant__2.value;
@@ -220,7 +773,7 @@ export function montantADeclarer(montantADeclarerIn: MontantADeclarerIn): Montan
   }
   if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
     millesime;
-    R.error("AssertionFailed", loc[3]);
+    R.error("AssertionFailed", loc[47]);
   }
   return { montant: montant };
 }
@@ -255,7 +808,7 @@ export function sommesAIndiquer(sommesAIndiquerIn: SommesAIndiquerIn): SommesAIn
   } else {
      champ2025__1 = R.absent;
   }
-  champ2025 = R.present([champ2025__1, loc[13]] as const);
+  champ2025 = R.present([champ2025__1, loc[57]] as const);
   if ((millesime === BigInt(2026))) {
     result = das2_2026Etat.sommesAIndiquer({ sommesDeLAnneeIn: sommesDeLAnnee });
     result1 = { seuil: result.seuil, aIndiquer: result.aIndiquer };
@@ -263,9 +816,9 @@ export function sommesAIndiquer(sommesAIndiquerIn: SommesAIndiquerIn): SommesAIn
   } else {
      champ2026__1 = R.absent;
   }
-  champ2026 = R.present([champ2026__1, loc[14]] as const);
+  champ2026 = R.present([champ2026__1, loc[58]] as const);
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[60]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -273,14 +826,14 @@ export function sommesAIndiquer(sommesAIndiquerIn: SommesAIndiquerIn): SommesAIn
   }
   if (seuil1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[17]);
+      R.error("NoValue", loc[61]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       seuil1__1 = arg[0];
     }
     if (seuil1__1.tag === "Absent") {
-      R.error("Impossible", loc[18]);
+      R.error("Impossible", loc[62]);
     }
     else if (seuil1__1.tag === "Present") {
       r = seuil1__1.value;
@@ -291,16 +844,16 @@ export function sommesAIndiquer(sommesAIndiquerIn: SommesAIndiquerIn): SommesAIn
     r = seuil1.value;
     seuil__1 = r.seuil;
   }
-  seuil__2 = R.present([seuil__1, loc[15]] as const);
+  seuil__2 = R.present([seuil__1, loc[59]] as const);
   if (seuil__2.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[54]);
   }
   else if (seuil__2.tag === "Present") {
     arg = seuil__2.value;
     seuil = arg[0];
   }
   if (champ2025.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[64]);
   }
   else if (champ2025.tag === "Present") {
     arg = champ2025.value;
@@ -308,14 +861,14 @@ export function sommesAIndiquer(sommesAIndiquerIn: SommesAIndiquerIn): SommesAIn
   }
   if (aIndiquer1.tag === "Absent") {
     if (champ2026.tag === "Absent") {
-      R.error("NoValue", loc[21]);
+      R.error("NoValue", loc[65]);
     }
     else if (champ2026.tag === "Present") {
       arg = champ2026.value;
       aIndiquer1__1 = arg[0];
     }
     if (aIndiquer1__1.tag === "Absent") {
-      R.error("Impossible", loc[22]);
+      R.error("Impossible", loc[66]);
     }
     else if (aIndiquer1__1.tag === "Present") {
       r = aIndiquer1__1.value;
@@ -326,9 +879,9 @@ export function sommesAIndiquer(sommesAIndiquerIn: SommesAIndiquerIn): SommesAIn
     r = aIndiquer1.value;
     aIndiquer__1 = r.aIndiquer;
   }
-  aIndiquer__2 = R.present([aIndiquer__1, loc[19]] as const);
+  aIndiquer__2 = R.present([aIndiquer__1, loc[63]] as const);
   if (aIndiquer__2.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[55]);
   }
   else if (aIndiquer__2.tag === "Present") {
     arg = aIndiquer__2.value;
@@ -336,7 +889,7 @@ export function sommesAIndiquer(sommesAIndiquerIn: SommesAIndiquerIn): SommesAIn
   }
   if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
     millesime;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { seuil: seuil, aIndiquer: aIndiquer };
 }
@@ -349,19 +902,272 @@ export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMille
   let arg!: readonly [MillesimesDisponibles, R.SourcePosition];
   result = millesimesDisponibles({  });
   result1 = { millesimes: result.millesimes };
-  r__1 = R.present([result1, loc[24]] as const);
+  r__1 = R.present([result1, loc[68]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[67]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[26], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
+  if ((!R.eq(loc[70], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[69]);
   }
   return { r: r };
+}
+
+export function testColonnesDeLEtat(testColonnesDeLEtatIn: TestColonnesDeLEtatIn): TestColonnesDeLEtat {
+  let d2025!: ColonnesDeLEtat;
+  let result!: ColonnesDeLEtat;
+  let result1!: ColonnesDeLEtat;
+  let d2025__1!: R.Option<readonly [ColonnesDeLEtat, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: das2_2025Etat.ColonnesDeLEtat;
+  let result__1!: das2_2025Etat.ColonnesDeLEtat;
+  let result1__1!: das2_2025Etat.ColonnesDeLEtat;
+  let m2025__1!: R.Option<readonly [das2_2025Etat.ColonnesDeLEtat, R.SourcePosition]>;
+  let d2026!: ColonnesDeLEtat;
+  let result__2!: ColonnesDeLEtat;
+  let result1__2!: ColonnesDeLEtat;
+  let d2026__1!: R.Option<readonly [ColonnesDeLEtat, R.SourcePosition]>;
+  let m2026!: das2_2026Etat.ColonnesDeLEtat;
+  let result__3!: das2_2026Etat.ColonnesDeLEtat;
+  let result1__3!: das2_2026Etat.ColonnesDeLEtat;
+  let m2026__1!: R.Option<readonly [das2_2026Etat.ColonnesDeLEtat, R.SourcePosition]>;
+  result = colonnesDeLEtat({ millesimeIn: BigInt(2025) });
+  result1 = { anneeDeVersement: result.anneeDeVersement, natures: result.natures, zones: result.zones, zonesTotalisees: result.zonesTotalisees };
+  d2025__1 = R.present([result1, loc[75]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = das2_2025Etat.colonnesDeLEtat({  });
+  result1__1 = { anneeDeVersement: result__1.anneeDeVersement, natures: result__1.natures, zones: result__1.zones, zonesTotalisees: result__1.zonesTotalisees };
+  m2025__1 = R.present([result1__1, loc[76]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[72]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = colonnesDeLEtat({ millesimeIn: BigInt(2026) });
+  result1__2 = { anneeDeVersement: result__2.anneeDeVersement, natures: result__2.natures, zones: result__2.zones, zonesTotalisees: result__2.zonesTotalisees };
+  d2026__1 = R.present([result1__2, loc[84]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[73]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = das2_2026Etat.colonnesDeLEtat({  });
+  result1__3 = { anneeDeVersement: result__3.anneeDeVersement, natures: result__3.natures, zones: result__3.zones, zonesTotalisees: result__3.zonesTotalisees };
+  m2026__1 = R.present([result1__3, loc[85]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[74]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!(d2025.anneeDeVersement === m2025.anneeDeVersement))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!R.eq(loc[79], d2025.natures, m2025.natures))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!R.eq(loc[81], d2025.zones, m2025.zones))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[80]);
+  }
+  if ((!R.eq(loc[83], d2025.zonesTotalisees, m2025.zonesTotalisees))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[82]);
+  }
+  if ((!(d2026.anneeDeVersement === m2026.anneeDeVersement))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[86]);
+  }
+  if ((!R.eq(loc[88], d2026.natures, m2026.natures))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[87]);
+  }
+  if ((!R.eq(loc[90], d2026.zones, m2026.zones))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[89]);
+  }
+  if ((!R.eq(loc[92], d2026.zonesTotalisees, m2026.zonesTotalisees))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[91]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testCaseNat(testCaseNatIn: TestCaseNatIn): TestCaseNat {
+  let d2025!: CaseNat;
+  let result!: CaseNat;
+  let result1!: CaseNat;
+  let d2025__1!: R.Option<readonly [CaseNat, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: das2_2025Etat.CaseNat;
+  let result__1!: das2_2025Etat.CaseNat;
+  let result1__1!: das2_2025Etat.CaseNat;
+  let m2025__1!: R.Option<readonly [das2_2025Etat.CaseNat, R.SourcePosition]>;
+  let d2026!: CaseNat;
+  let result__2!: CaseNat;
+  let result1__2!: CaseNat;
+  let d2026__1!: R.Option<readonly [CaseNat, R.SourcePosition]>;
+  let m2026!: das2_2026Etat.CaseNat;
+  let result__3!: das2_2026Etat.CaseNat;
+  let result1__3!: das2_2026Etat.CaseNat;
+  let m2026__1!: R.Option<readonly [das2_2026Etat.CaseNat, R.SourcePosition]>;
+  result = caseNat({ millesimeIn: BigInt(2025), natureIn: R.inj("HonorairesEtVacations", R.UNIT, 0) });
+  result1 = { code: result.code };
+  d2025__1 = R.present([result1, loc[97]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[93]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = das2_2025Etat.caseNat({ natureIn: R.inj("HonorairesEtVacations", R.UNIT, 0) });
+  result1__1 = { code: result__1.code };
+  m2025__1 = R.present([result1__1, loc[98]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[94]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = caseNat({ millesimeIn: BigInt(2026), natureIn: R.inj("HonorairesEtVacations", R.UNIT, 0) });
+  result1__2 = { code: result__2.code };
+  d2026__1 = R.present([result1__2, loc[101]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[95]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = das2_2026Etat.caseNat({ natureIn: R.inj("HonorairesEtVacations", R.UNIT, 0) });
+  result1__3 = { code: result__3.code };
+  m2026__1 = R.present([result1__3, loc[102]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[96]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!R.eq(loc[100], d2025.code, m2025.code))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[99]);
+  }
+  if ((!R.eq(loc[104], d2026.code, m2026.code))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[103]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testZoneDeLEtat(testZoneDeLEtatIn: TestZoneDeLEtatIn): TestZoneDeLEtat {
+  let d2025!: ZoneDeLEtat;
+  let result!: ZoneDeLEtat;
+  let result1!: ZoneDeLEtat;
+  let d2025__1!: R.Option<readonly [ZoneDeLEtat, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: das2_2025Etat.ZoneDeLEtat;
+  let result__1!: das2_2025Etat.ZoneDeLEtat;
+  let result1__1!: das2_2025Etat.ZoneDeLEtat;
+  let m2025__1!: R.Option<readonly [das2_2025Etat.ZoneDeLEtat, R.SourcePosition]>;
+  let d2026!: ZoneDeLEtat;
+  let result__2!: ZoneDeLEtat;
+  let result1__2!: ZoneDeLEtat;
+  let d2026__1!: R.Option<readonly [ZoneDeLEtat, R.SourcePosition]>;
+  let m2026!: das2_2026Etat.ZoneDeLEtat;
+  let result__3!: das2_2026Etat.ZoneDeLEtat;
+  let result1__3!: das2_2026Etat.ZoneDeLEtat;
+  let m2026__1!: R.Option<readonly [das2_2026Etat.ZoneDeLEtat, R.SourcePosition]>;
+  result = zoneDeLEtat({ millesimeIn: BigInt(2025), zoneIn: R.inj("Zone4Montant", R.UNIT, 0) });
+  result1 = { assiette: result.assiette, totalisee: result.totalisee };
+  d2025__1 = R.present([result1, loc[109]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[105]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = das2_2025Etat.zoneDeLEtat({ zoneIn: R.inj("Zone4Montant", R.UNIT, 0) });
+  result1__1 = { assiette: result__1.assiette, totalisee: result__1.totalisee };
+  m2025__1 = R.present([result1__1, loc[110]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[106]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = zoneDeLEtat({ millesimeIn: BigInt(2026), zoneIn: R.inj("Zone4Montant", R.UNIT, 0) });
+  result1__2 = { assiette: result__2.assiette, totalisee: result__2.totalisee };
+  d2026__1 = R.present([result1__2, loc[114]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[107]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = das2_2026Etat.zoneDeLEtat({ zoneIn: R.inj("Zone4Montant", R.UNIT, 0) });
+  result1__3 = { assiette: result__3.assiette, totalisee: result__3.totalisee };
+  m2026__1 = R.present([result1__3, loc[115]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[108]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!R.eq(loc[112], d2025.assiette, m2025.assiette))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!(d2025.totalisee === m2025.totalisee))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[113]);
+  }
+  if ((!R.eq(loc[117], d2026.assiette, m2026.assiette))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[116]);
+  }
+  if ((!(d2026.totalisee === m2026.totalisee))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[118]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
 
 export function testMontantADeclarer(testMontantADeclarerIn: TestMontantADeclarerIn): TestMontantADeclarer {
@@ -384,9 +1190,9 @@ export function testMontantADeclarer(testMontantADeclarerIn: TestMontantADeclare
   let m2026__1!: R.Option<readonly [das2_2026Etat.MontantADeclarer, R.SourcePosition]>;
   result = montantADeclarer({ millesimeIn: BigInt(2025), sommesToutesTaxesComprisesIn: BigInt(3000000000), retenueALaSourceIn: BigInt(3000000000) });
   result1 = { montant: result.montant };
-  d2025__1 = R.present([result1, loc[31]] as const);
+  d2025__1 = R.present([result1, loc[123]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[119]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -394,9 +1200,9 @@ export function testMontantADeclarer(testMontantADeclarerIn: TestMontantADeclare
   }
   result__1 = das2_2025Etat.montantADeclarer({ sommesToutesTaxesComprisesIn: BigInt(3000000000), retenueALaSourceIn: BigInt(3000000000) });
   result1__1 = { montant: result__1.montant };
-  m2025__1 = R.present([result1__1, loc[32]] as const);
+  m2025__1 = R.present([result1__1, loc[124]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[120]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -404,9 +1210,9 @@ export function testMontantADeclarer(testMontantADeclarerIn: TestMontantADeclare
   }
   result__2 = montantADeclarer({ millesimeIn: BigInt(2026), sommesToutesTaxesComprisesIn: BigInt(3000000000), retenueALaSourceIn: BigInt(3000000000) });
   result1__2 = { montant: result__2.montant };
-  d2026__1 = R.present([result1__2, loc[34]] as const);
+  d2026__1 = R.present([result1__2, loc[126]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[121]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -414,9 +1220,9 @@ export function testMontantADeclarer(testMontantADeclarerIn: TestMontantADeclare
   }
   result__3 = das2_2026Etat.montantADeclarer({ sommesToutesTaxesComprisesIn: BigInt(3000000000), retenueALaSourceIn: BigInt(3000000000) });
   result1__3 = { montant: result__3.montant };
-  m2026__1 = R.present([result1__3, loc[35]] as const);
+  m2026__1 = R.present([result1__3, loc[127]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[122]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -425,12 +1231,12 @@ export function testMontantADeclarer(testMontantADeclarerIn: TestMontantADeclare
   if ((!(d2025.montant === m2025.montant))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[125]);
   }
   if ((!(d2026.montant === m2026.montant))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[128]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -455,9 +1261,9 @@ export function testSommesAIndiquer(testSommesAIndiquerIn: TestSommesAIndiquerIn
   let m2026__1!: R.Option<readonly [das2_2026Etat.SommesAIndiquer, R.SourcePosition]>;
   result = sommesAIndiquer({ millesimeIn: BigInt(2025), sommesDeLAnneeIn: BigInt(3000000000) });
   result1 = { seuil: result.seuil, aIndiquer: result.aIndiquer };
-  d2025__1 = R.present([result1, loc[41]] as const);
+  d2025__1 = R.present([result1, loc[133]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[129]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -465,9 +1271,9 @@ export function testSommesAIndiquer(testSommesAIndiquerIn: TestSommesAIndiquerIn
   }
   result__1 = das2_2025Etat.sommesAIndiquer({ sommesDeLAnneeIn: BigInt(3000000000) });
   result1__1 = { seuil: result__1.seuil, aIndiquer: result__1.aIndiquer };
-  m2025__1 = R.present([result1__1, loc[42]] as const);
+  m2025__1 = R.present([result1__1, loc[134]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[130]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -475,9 +1281,9 @@ export function testSommesAIndiquer(testSommesAIndiquerIn: TestSommesAIndiquerIn
   }
   result__2 = sommesAIndiquer({ millesimeIn: BigInt(2026), sommesDeLAnneeIn: BigInt(3000000000) });
   result1__2 = { seuil: result__2.seuil, aIndiquer: result__2.aIndiquer };
-  d2026__1 = R.present([result1__2, loc[45]] as const);
+  d2026__1 = R.present([result1__2, loc[137]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[131]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -485,9 +1291,9 @@ export function testSommesAIndiquer(testSommesAIndiquerIn: TestSommesAIndiquerIn
   }
   result__3 = das2_2026Etat.sommesAIndiquer({ sommesDeLAnneeIn: BigInt(3000000000) });
   result1__3 = { seuil: result__3.seuil, aIndiquer: result__3.aIndiquer };
-  m2026__1 = R.present([result1__3, loc[46]] as const);
+  m2026__1 = R.present([result1__3, loc[138]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[132]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -496,22 +1302,22 @@ export function testSommesAIndiquer(testSommesAIndiquerIn: TestSommesAIndiquerIn
   if ((!(d2025.seuil === m2025.seuil))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[135]);
   }
   if ((!(d2025.aIndiquer === m2025.aIndiquer))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[136]);
   }
   if ((!(d2026.seuil === m2026.seuil))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[139]);
   }
   if ((!(d2026.aIndiquer === m2026.aIndiquer))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[140]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -529,25 +1335,158 @@ export const __tests: Record<string, () => unknown> = {
     testMillesimesDisponiblesTest = testMillesimesDisponibles1;
     return testMillesimesDisponiblesTest;
   },
+  "TestColonnesDeLÉtat": () => {
+    let testColonnesDeLEtat1!: TestColonnesDeLEtat;
+    let testColonnesDeLEtatTest!: TestColonnesDeLEtat;
+    testColonnesDeLEtat1 = testColonnesDeLEtat({  });
+    if ((!(testColonnesDeLEtat1.d2025.anneeDeVersement === BigInt(2025)))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[2], "Automatic test for année_de_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testColonnesDeLEtat1.d2025.natures, [R.inj("HonorairesEtVacations", R.UNIT, 0), R.inj("Commissions", R.UNIT, 1), R.inj("Courtages", R.UNIT, 2), R.inj("Ristournes", R.UNIT, 3), R.inj("JetonsDePresence", R.UNIT, 4), R.inj("DroitsDAuteur", R.UNIT, 5), R.inj("DroitsDInventeur", R.UNIT, 6), R.inj("AutresRemunerations", R.UNIT, 7)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[3], "Automatic test for natures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testColonnesDeLEtat1.d2025.zones, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone8TvaNetteSurDroitsDAuteur", R.UNIT, 4), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[4], "Automatic test for zones: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testColonnesDeLEtat1.d2025.zonesTotalisees, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[5], "Automatic test for zones_totalisées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testColonnesDeLEtat1.m2025.anneeDeVersement === BigInt(2025)))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[141], "Automatic test for année_de_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[142], testColonnesDeLEtat1.m2025.natures, [R.inj("HonorairesEtVacations", R.UNIT, 0), R.inj("Commissions", R.UNIT, 1), R.inj("Courtages", R.UNIT, 2), R.inj("Ristournes", R.UNIT, 3), R.inj("JetonsDePresence", R.UNIT, 4), R.inj("DroitsDAuteur", R.UNIT, 5), R.inj("DroitsDInventeur", R.UNIT, 6), R.inj("AutresRemunerations", R.UNIT, 7)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[142], "Automatic test for natures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[143], testColonnesDeLEtat1.m2025.zones, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone8TvaNetteSurDroitsDAuteur", R.UNIT, 4), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[143], "Automatic test for zones: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[144], testColonnesDeLEtat1.m2025.zonesTotalisees, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[144], "Automatic test for zones_totalisées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testColonnesDeLEtat1.d2026.anneeDeVersement === BigInt(2026)))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[2], "Automatic test for année_de_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testColonnesDeLEtat1.d2026.natures, [R.inj("HonorairesEtVacations", R.UNIT, 0), R.inj("Commissions", R.UNIT, 1), R.inj("Courtages", R.UNIT, 2), R.inj("Ristournes", R.UNIT, 3), R.inj("JetonsDePresence", R.UNIT, 4), R.inj("DroitsDAuteur", R.UNIT, 5), R.inj("DroitsDInventeur", R.UNIT, 6), R.inj("AutresRemunerations", R.UNIT, 7)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[3], "Automatic test for natures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testColonnesDeLEtat1.d2026.zones, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone8TvaNetteSurDroitsDAuteur", R.UNIT, 4), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[4], "Automatic test for zones: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testColonnesDeLEtat1.d2026.zonesTotalisees, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[5], "Automatic test for zones_totalisées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testColonnesDeLEtat1.m2026.anneeDeVersement === BigInt(2026)))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[151], "Automatic test for année_de_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[152], testColonnesDeLEtat1.m2026.natures, [R.inj("HonorairesEtVacations", R.UNIT, 0), R.inj("Commissions", R.UNIT, 1), R.inj("Courtages", R.UNIT, 2), R.inj("Ristournes", R.UNIT, 3), R.inj("JetonsDePresence", R.UNIT, 4), R.inj("DroitsDAuteur", R.UNIT, 5), R.inj("DroitsDInventeur", R.UNIT, 6), R.inj("AutresRemunerations", R.UNIT, 7)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[152], "Automatic test for natures: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[153], testColonnesDeLEtat1.m2026.zones, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone8TvaNetteSurDroitsDAuteur", R.UNIT, 4), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[153], "Automatic test for zones: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[154], testColonnesDeLEtat1.m2026.zonesTotalisees, [R.inj("Zone4Montant", R.UNIT, 0), R.inj("Zone5Montant", R.UNIT, 1), R.inj("Zone6AvantagesEnNature", R.UNIT, 2), R.inj("Zone7IndemnitesEtRemboursements", R.UNIT, 3), R.inj("Zone9RetenueALaSource", R.UNIT, 5)]))) {
+      testColonnesDeLEtat1;
+      R.error("AssertionFailed", loc[154], "Automatic test for zones_totalisées: inconsistency between interpreter and runtime detected");
+    }
+    testColonnesDeLEtatTest = testColonnesDeLEtat1;
+    return testColonnesDeLEtatTest;
+  },
+  "TestCaseNat": () => {
+    let testCaseNat1!: TestCaseNat;
+    let testCaseNatTest!: TestCaseNat;
+    testCaseNat1 = testCaseNat({  });
+    if ((!R.eq(loc[25], testCaseNat1.d2025.code, R.inj("CodeH", R.UNIT, 0)))) {
+      testCaseNat1;
+      R.error("AssertionFailed", loc[25], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[145], testCaseNat1.m2025.code, R.inj("CodeH", R.UNIT, 0)))) {
+      testCaseNat1;
+      R.error("AssertionFailed", loc[145], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testCaseNat1.d2026.code, R.inj("CodeH", R.UNIT, 0)))) {
+      testCaseNat1;
+      R.error("AssertionFailed", loc[25], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[155], testCaseNat1.m2026.code, R.inj("CodeH", R.UNIT, 0)))) {
+      testCaseNat1;
+      R.error("AssertionFailed", loc[155], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    testCaseNatTest = testCaseNat1;
+    return testCaseNatTest;
+  },
+  "TestZoneDeLÉtat": () => {
+    let testZoneDeLEtat1!: TestZoneDeLEtat;
+    let testZoneDeLEtatTest!: TestZoneDeLEtat;
+    testZoneDeLEtat1 = testZoneDeLEtat({  });
+    if ((!R.eq(loc[33], testZoneDeLEtat1.d2025.assiette, R.inj("SommesVerseesToutesTaxesComprises", R.UNIT, 0)))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[33], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZoneDeLEtat1.d2025.totalisee === true))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[34], "Automatic test for totalisée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[146], testZoneDeLEtat1.m2025.assiette, R.inj("SommesVerseesToutesTaxesComprises", R.UNIT, 0)))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[146], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZoneDeLEtat1.m2025.totalisee === true))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[147], "Automatic test for totalisée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[33], testZoneDeLEtat1.d2026.assiette, R.inj("SommesVerseesToutesTaxesComprises", R.UNIT, 0)))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[33], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZoneDeLEtat1.d2026.totalisee === true))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[34], "Automatic test for totalisée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[156], testZoneDeLEtat1.m2026.assiette, R.inj("SommesVerseesToutesTaxesComprises", R.UNIT, 0)))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[156], "Automatic test for assiette: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZoneDeLEtat1.m2026.totalisee === true))) {
+      testZoneDeLEtat1;
+      R.error("AssertionFailed", loc[157], "Automatic test for totalisée: inconsistency between interpreter and runtime detected");
+    }
+    testZoneDeLEtatTest = testZoneDeLEtat1;
+    return testZoneDeLEtatTest;
+  },
   "TestMontantÀDéclarer": () => {
     let testMontantADeclarer1!: TestMontantADeclarer;
     let testMontantADeclarerTest!: TestMontantADeclarer;
     testMontantADeclarer1 = testMontantADeclarer({  });
     if ((!(testMontantADeclarer1.d2025.montant === BigInt(0)))) {
       testMontantADeclarer1;
-      R.error("AssertionFailed", loc[2], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMontantADeclarer1.m2025.montant === BigInt(0)))) {
       testMontantADeclarer1;
-      R.error("AssertionFailed", loc[49], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[148], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMontantADeclarer1.d2026.montant === BigInt(0)))) {
       testMontantADeclarer1;
-      R.error("AssertionFailed", loc[2], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(testMontantADeclarer1.m2026.montant === BigInt(0)))) {
       testMontantADeclarer1;
-      R.error("AssertionFailed", loc[52], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[158], "Automatic test for montant: inconsistency between interpreter and runtime detected");
     }
     testMontantADeclarerTest = testMontantADeclarer1;
     return testMontantADeclarerTest;
@@ -558,35 +1497,35 @@ export const __tests: Record<string, () => unknown> = {
     testSommesAIndiquer1 = testSommesAIndiquer({  });
     if ((!(testSommesAIndiquer1.d2025.seuil === BigInt(240000)))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[10], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSommesAIndiquer1.d2025.aIndiquer === true))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[11], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[55], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSommesAIndiquer1.m2025.seuil === BigInt(240000)))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[50], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[149], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSommesAIndiquer1.m2025.aIndiquer === true))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[51], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[150], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSommesAIndiquer1.d2026.seuil === BigInt(240000)))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[10], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSommesAIndiquer1.d2026.aIndiquer === true))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[11], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[55], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSommesAIndiquer1.m2026.seuil === BigInt(240000)))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[53], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[159], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSommesAIndiquer1.m2026.aIndiquer === true))) {
       testSommesAIndiquer1;
-      R.error("AssertionFailed", loc[54], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[160], "Automatic test for à_indiquer: inconsistency between interpreter and runtime detected");
     }
     testSommesAIndiquerTest = testSommesAIndiquer1;
     return testSommesAIndiquerTest;

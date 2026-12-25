@@ -1,5 +1,7 @@
 > Module F2050_2026_2054
 
+> Usage de F2050_2054_types
+
 > Usage de F2050_2026_arrondis
 
 ## Formulaire n° 2050-LIASSE 2026, tableau n° 2054-SD : Immobilisations
@@ -398,183 +400,10 @@ un poste reste au déclarant : ni le tableau ni la notice ne donnent de
 comptes.
 
 ```catala-metadata
-déclaration énumération PosteDuTableau:
-  -- FraisDÉtablissement
-  -- AutresIncorporelles
-  -- Terrains
-  -- ConstructionsSurSolPropre
-  -- ConstructionsSurSolDAutrui
-  -- AménagementsDesConstructions
-  -- InstallationsTechniques
-  -- AménagementsDivers
-  -- MatérielDeTransport
-  -- MatérielDeBureau
-  -- AutresCorporelles
-  -- CorporellesEnCours
-  -- AvancesEtAcomptes
-  -- TotalCorporelles
-  -- MiseEnÉquivalence
-  -- AutresParticipations
-  -- AutresTitres
-  -- PrêtsEtAutres
-  -- TotalFinancières
-  -- TotalGénéral
-
-déclaration énumération ColonneDuTableau:
-  -- Début
-  -- Réévaluations
-  -- Augmentations
-  -- Virements
-  -- Cessions
-  -- Fin
-  -- ValeurDOrigine
-
-déclaration énumération CaseDuTableau:
-  -- CaseCZ
-  -- CaseD8
-  -- CaseD9
-  -- CaseIN
-  -- CaseC0
-  -- CaseD0
-  -- CaseD7
-  -- CaseKD
-  -- CaseKE
-  -- CaseKF
-  -- CaseIO
-  -- CaseLV
-  -- CaseLW
-  -- Case1X
-  -- CaseKG
-  -- CaseKH
-  -- CaseKI
-  -- CaseIP
-  -- CaseLX
-  -- CaseLY
-  -- CaseLZ
-  -- CaseKJ
-  -- CaseKK
-  -- CaseKL
-  -- CaseIQ
-  -- CaseMA
-  -- CaseMB
-  -- CaseMC
-  -- CaseKM
-  -- CaseKN
-  -- CaseKO
-  -- CaseIR
-  -- CaseMD
-  -- CaseME
-  -- CaseMF
-  -- CaseKP
-  -- CaseKQ
-  -- CaseKR
-  -- CaseIS
-  -- CaseMG
-  -- CaseMH
-  -- CaseMI
-  -- CaseKS
-  -- CaseKT
-  -- CaseKU
-  -- CaseIT
-  -- CaseMJ
-  -- CaseMK
-  -- CaseML
-  -- CaseKV
-  -- CaseKW
-  -- CaseKX
-  -- CaseIU
-  -- CaseMM
-  -- CaseMN
-  -- CaseMO
-  -- CaseKY
-  -- CaseKZ
-  -- CaseLA
-  -- CaseIV
-  -- CaseMP
-  -- CaseMQ
-  -- CaseMR
-  -- CaseLB
-  -- CaseLC
-  -- CaseLD
-  -- CaseIW
-  -- CaseMS
-  -- CaseMT
-  -- CaseMU
-  -- CaseLE
-  -- CaseLF
-  -- CaseLG
-  -- CaseIX
-  -- CaseMV
-  -- CaseMW
-  -- CaseMX
-  -- CaseLH
-  -- CaseLI
-  -- CaseLJ
-  -- CaseMY
-  -- CaseMZ
-  -- CaseNA
-  -- CaseNB
-  -- CaseLK
-  -- CaseLL
-  -- CaseLM
-  -- CaseNC
-  -- CaseND
-  -- CaseNE
-  -- CaseNF
-  -- CaseLN
-  -- CaseLO
-  -- CaseLP
-  -- CaseIY
-  -- CaseNG
-  -- CaseNH
-  -- CaseNI
-  -- Case8G
-  -- Case8M
-  -- Case8T
-  -- CaseIZ
-  -- Case0U
-  -- CaseM7
-  -- Case0W
-  -- Case8U
-  -- Case8V
-  -- Case8W
-  -- CaseI0
-  -- Case0X
-  -- Case0Y
-  -- Case0Z
-  -- Case1P
-  -- Case1R
-  -- Case1S
-  -- CaseI1
-  -- Case2B
-  -- Case2C
-  -- Case2D
-  -- Case1T
-  -- Case1U
-  -- Case1V
-  -- CaseI2
-  -- Case2E
-  -- Case2F
-  -- Case2G
-  -- CaseLQ
-  -- CaseLR
-  -- CaseLS
-  -- CaseI3
-  -- CaseNJ
-  -- CaseNK
-  -- Case2H
-  -- Case0G
-  -- Case0H
-  -- Case0J
-  -- CaseI4
-  -- Case0K
-  -- Case0L
-  -- Case0M
-
 déclaration champ d'application CaseDuPoste:
-  entrée poste contenu PosteDuTableau
-  entrée colonne contenu ColonneDuTableau
-  résultat case contenu CaseDuTableau
+  entrée poste contenu F2050_2054_types.PosteDuTableau
+  entrée colonne contenu F2050_2054_types.ColonneDuTableau
+  résultat case contenu F2050_2054_types.CaseDuTableau
 ```
 
 ```catala
@@ -755,28 +584,6 @@ déclarant donne chaque montant ; le champ l'arrondit à l'euro et dit si la
 part tient dans la colonne 1 de la ligne.
 
 ```catala-metadata
-déclaration énumération CaseDeComposants:
-  # Constructions sur sol propre, dont composants | L9
-  -- L9
-  # Constructions sur sol d'autrui, dont composants | M1
-  -- M1
-  # Installations générales, agencements et aménagements des constructions,
-  # dont composants | M2
-  -- M2
-  # Installations techniques, matériel et outillage industriels, dont
-  # composants | M3
-  -- M3
-
-déclaration structure PartDUneCase:
-  donnée case_du_renvoi contenu CaseDeComposants
-  # Le montant de la case, arrondi à l'euro.
-  donnée montant contenu argent
-  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
-  # des cases quand le renvoi en appelle plusieurs).
-  donnée montant_de_la_case contenu argent
-  # La part tient dans la case : son montant ne dépasse pas celui de la case.
-  donnée comprise contenu booléen
-
 déclaration champ d'application DontComposants:
   # Les cases « dont », que le déclarant donne, et la case dont chacune fait
   # partie.
@@ -803,11 +610,11 @@ déclaration champ d'application DontComposants:
   # début de l'exercice.
   entrée ligne_ks contenu argent
   interne arrondi_de contenu argent dépend de montant contenu argent
-  interne part contenu PartDUneCase
-    dépend de case_du_renvoi contenu CaseDeComposants,
+  interne part contenu F2050_2054_types.PartDUneCase
+    dépend de case_du_renvoi contenu F2050_2054_types.CaseDeComposants,
               montant contenu argent,
               montant_de_la_case contenu argent
-  résultat renvois contenu liste de PartDUneCase
+  résultat renvois contenu liste de F2050_2054_types.PartDUneCase
   # Chaque part tient dans sa case.
   résultat renvois_compris contenu booléen
 ```
@@ -818,7 +625,7 @@ champ d'application DontComposants:
     (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
 
   définition part de case_du_renvoi, montant, montant_de_la_case égal à
-    PartDUneCase {
+    F2050_2054_types.PartDUneCase {
       -- case_du_renvoi: case_du_renvoi
       -- montant: arrondi_de de montant
       -- montant_de_la_case: montant_de_la_case
@@ -844,22 +651,17 @@ elle est une part, la valeur brute au début de l'exercice de sa ligne : KJ
 pour L9, KM pour M1, KP pour M2, KS pour M3.
 
 ```catala-metadata
-déclaration structure CaseDesComposants:
-  donnée case_du_renvoi contenu CaseDeComposants
-  # La case de la valeur brute au début de l'exercice dont elle est une part.
-  donnée case_du_tableau contenu CaseDuTableau
-
 déclaration champ d'application CasesDesComposants:
-  résultat composants contenu liste de CaseDesComposants
+  résultat composants contenu liste de F2050_2054_types.CaseDesComposants
 ```
 
 ```catala
 champ d'application CasesDesComposants:
   définition composants égal à [
-    CaseDesComposants { -- case_du_renvoi: L9 -- case_du_tableau: CaseKJ };
-    CaseDesComposants { -- case_du_renvoi: M1 -- case_du_tableau: CaseKM };
-    CaseDesComposants { -- case_du_renvoi: M2 -- case_du_tableau: CaseKP };
-    CaseDesComposants { -- case_du_renvoi: M3 -- case_du_tableau: CaseKS }
+    F2050_2054_types.CaseDesComposants { -- case_du_renvoi: L9 -- case_du_tableau: CaseKJ };
+    F2050_2054_types.CaseDesComposants { -- case_du_renvoi: M1 -- case_du_tableau: CaseKM };
+    F2050_2054_types.CaseDesComposants { -- case_du_renvoi: M2 -- case_du_tableau: CaseKP };
+    F2050_2054_types.CaseDesComposants { -- case_du_renvoi: M3 -- case_du_tableau: CaseKS }
   ]
 ```
 
@@ -1008,5 +810,5 @@ champ d'application TestCasesDesComposants:
   définition r égal à résultat de CasesDesComposants
   assertion nombre de r.composants = 4
   assertion r.composants contient
-    CaseDesComposants { -- case_du_renvoi: M3 -- case_du_tableau: CaseKS }
+    F2050_2054_types.CaseDesComposants { -- case_du_renvoi: M3 -- case_du_tableau: CaseKS }
 ```

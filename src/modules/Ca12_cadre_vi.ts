@@ -2,14 +2,23 @@
 // of the module, without its test scopes. Do not edit.
 export {
   acomptesDeduits,
+  cadresDeLaDeclaration,
+  codeDeCase,
   millesimesDisponibles,
+  ouSeDeclarent,
   recapitulation,
 } from '../generated/Ca12_cadre_vi.js'
 export type {
   AcomptesDeduits,
   AcomptesDeduitsIn,
+  CadresDeLaDeclaration,
+  CadresDeLaDeclarationIn,
+  CodeDeCase,
+  CodeDeCaseIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
+  OuSeDeclarent,
+  OuSeDeclarentIn,
   Recapitulation,
   RecapitulationIn,
 } from '../generated/Ca12_cadre_vi.js'

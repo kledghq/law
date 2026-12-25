@@ -1,5 +1,7 @@
 > Module Cfe1447m_2025_declaration
 
+> Usage de Cfe1447m_declaration_types
+
 ## Formulaire n° 1447-M-SD 2025, déclaration : Déclaration modificative
 
 _Cerfa n° 14031*15, notice n° 51410#15, impots.gouv.fr, retrieved 2026-12-13: 1447-m-sd_5066.pdf, pages 1 à 3; 1447-m-sd_5078.pdf, pages 1 à 13._
@@ -64,6 +66,12 @@ Ce qui diffère, et qui n'est pas calculé ici :
 - adresse du SIE de SNCF Réseau.
 
 ```catala-metadata
+# Les cases 17, 18, 19, 20, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 33, D1, D2
+# et D3 sont décrites par les énumérations et les structures du module
+# Cfe1447m_declaration_types, les mêmes pour chaque millésime (MotifDuDépôt,
+# CadreB1, CadreB2, Occupation, MeubléLoué, BienDuCadreC, ExonérationDuCadreD,
+# ExonérationDemandée).
+
 déclaration champ d'application RecettesDeRéférence:
   # Chiffre d'affaires ou recettes hors taxes de la période de référence,
   # et sa durée en mois.
@@ -2036,157 +2044,18 @@ champ ActivitéSaisonnière), le détail des surfaces du cadre C et
 l'exonération unique du cadre D.
 
 ```catala-metadata
-déclaration énumération MotifDuDépôt:
-  -- AugmentationDeLaSurface
-  -- DiminutionDeLaSurface
-  -- VariationDuNombreDeSalariés
-  -- VariationDUnÉlémentDImposition
-  # Franchissement du seuil de 100 000 € (location nue).
-  -- FranchissementDuSeuilDeLocationNue
-  # Cessation ou fermeture d'installation à la date donnée.
-  -- Cessation contenu date
-  # Autre motif, précisé en texte (réduction artisan...).
-  -- AutreMotif
-
-# Cadre A1 Identification de l'entreprise et de l'établissement : 1
-# dénomination ou nom et prénom, 2 activités exercées, 3 adresse dans la
-# commune, 4 adresse d'envoi de l'avis, 5 numéro SIRET, 6 code de
-# l'activité (NACE), 8 comptable de l'entreprise : des textes ; 7
-# inscription au registre national des entreprises en tant qu'entreprise
-# du secteur des métiers et de l'artisanat : Oui ou Non.
-déclaration structure CadreB1:
-  # 1 Date de création de l'entreprise.
-  donnée date_de_création contenu date
-  # 2 Salariés au cours de l'année ; dont 3 apprentis sous contrat, 4
-  # handicapés physiques ; 5 dont affecté à une activité artisanale.
-  donnée salariés contenu décimal
-  donnée apprentis contenu décimal
-  donnée handicapés contenu décimal
-  donnée affectés_à_l_artisanat contenu décimal
-  # 6 Chiffre d'affaires HT ou recettes HT au cours de la période de
-  # référence.
-  donnée chiffre_d_affaires contenu argent
-  # 7 Recettes brutes HT de la location ou sous-location d'immeubles nus à
-  # usage autre que l'habitation au cours de la période de référence.
-  donnée recettes_de_location_nue contenu argent
-
-déclaration structure CadreB2:
-  # 8 établissement où est exercée l'activité à titre principal (case).
-  donnée établissement_principal contenu booléen
-  # 9 Activités à caractère saisonnier : durée d'exploitation en semaines.
-  donnée durée_saisonnière_en_semaines contenu optionnel de entier
-  # 10 Activité exercée à temps partiel ou pendant moins de 9 mois (case).
-  donnée temps_partiel contenu booléen
-  # 11 Éolienne produisant de l'énergie électrique (case, annexe n° 1519
-  # D-eol-SD) ; 12 date de raccordement au réseau.
-  donnée éolienne contenu booléen
-  donnée date_de_raccordement contenu optionnel de date
-  # 13 Prorata hydraulique relatif à la commune d'imposition, en %, deux
-  # chiffres après la virgule (annexe n° 1519 F-hydra-SD).
-  donnée prorata_hydraulique contenu optionnel de décimal
-
-déclaration énumération Occupation:
-  # 17 Propriétaire
-  -- Propriétaire
-  # 18 Locataire ; 19 nom et adresse du propriétaire (texte), copie du bail.
-  -- Locataire
-  # 20 Sous-locataire ; 21 propriétaire, 22 titulaire du bail (textes).
-  -- SousLocataire
-  # 23 En domiciliation commerciale ou à titre gratuit ; 24 propriétaire, 25
-  # société hébergeante (textes).
-  -- Domiciliation
-
-déclaration énumération MeubléLoué:
-  # 29 local d'habitation personnelle classé « meublé de tourisme »
-  -- MeubléDeTourisme
-  # 30 local d'habitation personnelle loué meublé autre que ceux visés aux
-  # 1° et 2° de l'art. 1459 du CGI
-  -- HabitationPersonnelle
-  # 31 autre local loué meublé
-  -- AutreLocal
-
-# Cadre C, un bien passible d'une taxe foncière. 1 nature du bien, 2
-# adresse et n° de parcelle, 3 situation (bâtiment, étage, escalier), 4
-# numéro de lot, 5 identité de l'occupant précédent, 26 SIREN des autres
-# utilisateurs des locaux partagés et répartition, 27 adresse des places de
-# parking, 28 SIREN de la SCM, SCP, SEL : des textes.
-déclaration structure BienDuCadreC:
-  # 6 Date de début d'occupation du bien ; 7 date de fin d'occupation.
-  donnée début_d_occupation contenu date
-  donnée fin_d_occupation contenu optionnel de date
-  # 8 Superficie totale des locaux en m².
-  donnée superficie_totale contenu décimal
-  # Affectation : 9 professionnel, 10 industriel, 11 commercial, 12
-  # d'habitation.
-  donnée professionnel contenu décimal
-  donnée industriel contenu décimal
-  donnée commercial contenu décimal
-  donnée habitation contenu décimal
-  # Utilisation des surfaces à usage professionnel : 13 magasin, 14
-  # entrepôt, 15 bureau, 16 autres.
-  donnée magasin contenu décimal
-  donnée entrepôt contenu décimal
-  donnée bureaux contenu décimal
-  donnée autres contenu décimal
-  # 17 à 25 : la situation de l'occupant.
-  donnée occupation contenu Occupation
-  # 27 Nombre de places de parking réservées à l'activité.
-  donnée places_de_parking contenu entier
-  # 28 Membre d'une SCM, SCP, SEL : surface occupée à titre privatif.
-  donnée surface_privative_scm contenu optionnel de décimal
-  # 29 à 31 : loueur en meublé.
-  donnée meublé contenu optionnel de MeubléLoué
-  # 32 Réduction de l'article 1518 A bis du CGI : pourcentage (100, 75, 50
-  # ou 25 %) ; 33 la 1re année d'entrée du bien dans la base d'imposition.
-  donnée pourcentage_de_réduction contenu optionnel de entier
-  donnée première_année contenu optionnel de entier
-
-déclaration énumération ExonérationDuCadreD:
-  # Cadre D1 : 1 CFE, 2 CVAE : création et extension d'établissement (art.
-  # 1478 bis du CGI), avec 3 le n° du bien du cadre C et 4 la proportion du
-  # local affectée à l'activité exonérée, en %.
-  -- CréationEtExtension contenu décimal
-  # 5a CFE, 6a CVAE : entreprises nouvelles (art. 1464 B du CGI) du régime
-  # de l'article 44 sexies du CGI ; 5b CFE, 6b CVAE : du régime de l'article
-  # 44 quindecies du CGI.
-  -- EntreprisesNouvelles44Sexies
-  -- EntreprisesNouvelles44Quindecies
-  # 7 : création et extension en zone France ruralités revitalisation (art.
-  # 1466 G du CGI).
-  -- FranceRuralitésRevitalisation
-  # Cadre D2 : 8 CFE, 9 CVAE : petites entreprises commerciales en quartier
-  # prioritaire de la politique de la ville (art. 1466 A-I septies du CGI),
-  # avec 10 le n° du bien et 11 la proportion du local, en % ; 12 CFE, 13
-  # CVAE : locations en meublé (art. 1459-3° du CGI), avec 14 le n° du bien.
-  -- QuartierPrioritaire contenu décimal
-  -- LocationsEnMeublé
-  # Cadre D3 (déclaration n° 1465-SD) : 15 CFE, 16 CVAE : zones d'aide à
-  # finalité régionale (art. 1465 du CGI) ; 17 CFE, 18 CVAE : zones d'aide à
-  # l'investissement des PME (art. 1465 B du CGI).
-  -- AideÀFinalitéRégionale
-  -- AideÀLInvestissementDesPME
-  # 19 CFE, 20 CVAE : zones de revitalisation rurale (art. 1465 A du CGI),
-  # jusqu'au 30/06/2024.
-  -- RevitalisationRurale
-
-déclaration structure ExonérationDemandée:
-  donnée exonération contenu ExonérationDuCadreD
-  # Les colonnes CFE et CVAE cochées.
-  donnée cfe contenu booléen
-  donnée cvae contenu booléen
-
 déclaration champ d'application CasesDeLaDéclaration:
-  entrée motifs contenu liste de MotifDuDépôt
+  entrée motifs contenu liste de Cfe1447m_declaration_types.MotifDuDépôt
   # Cadre A1, ligne 7.
   entrée inscrite_au_registre_de_l_artisanat contenu booléen
   # Cadre A2 Activité exercée de mon domicile ou en clientèle, sans autre
   # local (case) : la surface occupée pour l'activité, en m².
   entrée surface_au_domicile contenu optionnel de décimal
-  entrée cadre_b1 contenu CadreB1
-  entrée cadre_b2 contenu CadreB2
-  entrée biens contenu liste de BienDuCadreC
+  entrée cadre_b1 contenu Cfe1447m_declaration_types.CadreB1
+  entrée cadre_b2 contenu Cfe1447m_declaration_types.CadreB2
+  entrée biens contenu liste de Cfe1447m_declaration_types.BienDuCadreC
   # « une seule ligne de choix possible »
-  entrée exonération contenu optionnel de ExonérationDemandée
+  entrée exonération contenu optionnel de Cfe1447m_declaration_types.ExonérationDemandée
   interne recettes contenu RecettesDeRéférence
   interne location contenu RecettesDeRéférence
   # Cadre B1 : chaque « dont » tient dans les salariés.
@@ -2270,6 +2139,8 @@ champ d'application CasesDeLaDéclaration:
        -- AideÀFinalitéRégionale: vrai
        -- AideÀLInvestissementDesPME: vrai
        -- RevitalisationRurale: vrai
+       # Une exonération que le cadre D de 2025 n'imprime pas.
+       -- EntreprisesNouvelles: faux
       )
     -- Absent: vrai
 ```
@@ -2389,22 +2260,22 @@ champ d'application TestCasesDeLaDéclaration:
     -- motifs: [FranchissementDuSeuilDeLocationNue; AugmentationDeLaSurface]
     -- inscrite_au_registre_de_l_artisanat: faux
     -- surface_au_domicile: Absent
-    -- cadre_b1: CadreB1 {
+    -- cadre_b1: Cfe1447m_declaration_types.CadreB1 {
       -- date_de_création: |2020-03-01|
       -- salariés: 3,0 -- apprentis: 1,0 -- handicapés: 0,0 -- affectés_à_l_artisanat: 0,0
       -- chiffre_d_affaires: 30 000 000,50 € -- recettes_de_location_nue: 100 000 € }
-    -- cadre_b2: CadreB2 {
+    -- cadre_b2: Cfe1447m_declaration_types.CadreB2 {
       -- établissement_principal: vrai -- durée_saisonnière_en_semaines: Présent contenu 20
       -- temps_partiel: faux -- éolienne: faux -- date_de_raccordement: Absent
       -- prorata_hydraulique: Présent contenu 12,34 }
-    -- biens: [BienDuCadreC {
+    -- biens: [Cfe1447m_declaration_types.BienDuCadreC {
       -- début_d_occupation: |2020-03-01| -- fin_d_occupation: Absent -- superficie_totale: 120,0
       -- professionnel: 100,0 -- industriel: 0,0 -- commercial: 0,0 -- habitation: 20,0
       -- magasin: 60,0 -- entrepôt: 0,0 -- bureaux: 40,0 -- autres: 0,0
       -- occupation: Locataire -- places_de_parking: 2 -- surface_privative_scm: Absent
       -- meublé: Absent -- pourcentage_de_réduction: Présent contenu 75
       -- première_année: Présent contenu 2024 }]
-    -- exonération: Présent contenu ExonérationDemandée {
+    -- exonération: Présent contenu Cfe1447m_declaration_types.ExonérationDemandée {
       -- exonération: CréationEtExtension contenu 50,0 -- cfe: vrai -- cvae: faux }
   }
   assertion r.b1_salariés_cohérents
@@ -2421,22 +2292,22 @@ champ d'application TestCasesDeLaDéclaration:
     -- motifs: [FranchissementDuSeuilDeLocationNue; Cessation contenu |2026-06-30|]
     -- inscrite_au_registre_de_l_artisanat: vrai
     -- surface_au_domicile: Présent contenu 15,0
-    -- cadre_b1: CadreB1 {
+    -- cadre_b1: Cfe1447m_declaration_types.CadreB1 {
       -- date_de_création: |2010-01-01|
       -- salariés: 1,0 -- apprentis: 2,0 -- handicapés: 0,0 -- affectés_à_l_artisanat: 0,0
       -- chiffre_d_affaires: 5 000 € -- recettes_de_location_nue: 99 999 € }
-    -- cadre_b2: CadreB2 {
+    -- cadre_b2: Cfe1447m_declaration_types.CadreB2 {
       -- établissement_principal: faux -- durée_saisonnière_en_semaines: Présent contenu 42
       -- temps_partiel: vrai -- éolienne: faux -- date_de_raccordement: Absent
       -- prorata_hydraulique: Présent contenu 100,01 }
-    -- biens: [BienDuCadreC {
+    -- biens: [Cfe1447m_declaration_types.BienDuCadreC {
       -- début_d_occupation: |2020-03-01| -- fin_d_occupation: Absent -- superficie_totale: 120,0
       -- professionnel: 100,0 -- industriel: 0,0 -- commercial: 0,0 -- habitation: 0,0
       -- magasin: 60,0 -- entrepôt: 0,0 -- bureaux: 40,0 -- autres: 0,0
       -- occupation: Propriétaire -- places_de_parking: 0 -- surface_privative_scm: Absent
       -- meublé: Présent contenu AutreLocal -- pourcentage_de_réduction: Présent contenu 30
       -- première_année: Absent }]
-    -- exonération: Présent contenu ExonérationDemandée {
+    -- exonération: Présent contenu Cfe1447m_declaration_types.ExonérationDemandée {
       -- exonération: EntreprisesNouvelles44Sexies -- cfe: faux -- cvae: faux }
   }
   assertion non incohérent.b1_salariés_cohérents

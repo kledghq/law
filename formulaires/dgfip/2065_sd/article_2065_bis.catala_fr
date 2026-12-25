@@ -1,5 +1,7 @@
 > Module F2065_2065_bis
 
+> Usage de F2065_2065_bis_types
+
 > Usage de F2065_2025_2065_bis
 
 > Usage de F2065_2026_2065_bis
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2065_2065_bis_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -95,6 +99,230 @@ champ d'application MoinsValuesÀLongTerme:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application Annexe:
+  entrée millésime contenu entier
+  entrée ligne_a contenu argent
+  entrée ligne_b contenu argent
+  entrée ligne_c contenu argent
+  entrée ligne_d contenu argent
+  entrée ligne_e contenu argent
+  entrée ligne_f contenu argent
+  entrée ligne_g contenu argent
+  entrée ligne_h contenu argent
+  entrée ligne_i contenu argent
+  entrée ligne_j contenu argent
+  entrée rémunérations contenu liste de F2065_2065_bis_types.RémunérationDUnMembre
+  entrée salaires contenu argent
+  entrée rétrocessions contenu argent
+  entrée moins_values_0 contenu F2065_2065_bis_types.MoinsValuesDUnTaux
+  entrée moins_values_15 contenu F2065_2065_bis_types.MoinsValuesDUnTaux
+  entrée moins_values_19 contenu F2065_2065_bis_types.MoinsValuesDUnTaux
+  entrée dons contenu argent
+  entrée nombre_de_reçus contenu entier
+  interne champ_2025 contenu optionnel de F2065_2025_2065_bis.Annexe
+  interne champ_2026 contenu optionnel de F2065_2026_2065_bis.Annexe
+  résultat case_a contenu argent
+  résultat case_b contenu argent
+  résultat case_c contenu argent
+  résultat case_d contenu argent
+  résultat case_e contenu argent
+  résultat case_f contenu argent
+  résultat case_g contenu argent
+  résultat case_h contenu argent
+  résultat case_i contenu argent
+  résultat case_j contenu argent
+  résultat total_a_à_h contenu argent
+  résultat lignes_h contenu liste de F2065_2065_bis_types.RémunérationDUnMembre
+  résultat case_salaires_a contenu argent
+  résultat case_rétrocessions_b contenu argent
+  résultat mvlt_0 contenu MoinsValuesÀLongTerme
+  résultat mvlt_15 contenu MoinsValuesÀLongTerme
+  résultat mvlt_19 contenu MoinsValuesÀLongTerme
+  résultat case_dons contenu argent
+  résultat case_nombre_de_reçus contenu entier
+```
+
+```catala
+champ d'application Annexe:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2065_2025_2065_bis.Annexe avec {
+      -- ligne_a: ligne_a
+      -- ligne_b: ligne_b
+      -- ligne_c: ligne_c
+      -- ligne_d: ligne_d
+      -- ligne_e: ligne_e
+      -- ligne_f: ligne_f
+      -- ligne_g: ligne_g
+      -- ligne_h: ligne_h
+      -- ligne_i: ligne_i
+      -- ligne_j: ligne_j
+      -- rémunérations: rémunérations
+      -- salaires: salaires
+      -- rétrocessions: rétrocessions
+      -- moins_values_0: moins_values_0
+      -- moins_values_15: moins_values_15
+      -- moins_values_19: moins_values_19
+      -- dons: dons
+      -- nombre_de_reçus: nombre_de_reçus
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2065_2026_2065_bis.Annexe avec {
+      -- ligne_a: ligne_a
+      -- ligne_b: ligne_b
+      -- ligne_c: ligne_c
+      -- ligne_d: ligne_d
+      -- ligne_e: ligne_e
+      -- ligne_f: ligne_f
+      -- ligne_g: ligne_g
+      -- ligne_h: ligne_h
+      -- ligne_i: ligne_i
+      -- ligne_j: ligne_j
+      -- rémunérations: rémunérations
+      -- salaires: salaires
+      -- rétrocessions: rétrocessions
+      -- moins_values_0: moins_values_0
+      -- moins_values_15: moins_values_15
+      -- moins_values_19: moins_values_19
+      -- dons: dons
+      -- nombre_de_reçus: nombre_de_reçus
+    }) sinon Absent
+  définition case_a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_a
+      -- Absent: impossible
+  définition case_b égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_b
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_b
+      -- Absent: impossible
+  définition case_c égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_c
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_c
+      -- Absent: impossible
+  définition case_d égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_d
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_d
+      -- Absent: impossible
+  définition case_e égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_e
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_e
+      -- Absent: impossible
+  définition case_f égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_f
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_f
+      -- Absent: impossible
+  définition case_g égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_g
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_g
+      -- Absent: impossible
+  définition case_h égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_h
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_h
+      -- Absent: impossible
+  définition case_i égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_i
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_i
+      -- Absent: impossible
+  définition case_j égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_j
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_j
+      -- Absent: impossible
+  définition total_a_à_h égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_a_à_h
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_a_à_h
+      -- Absent: impossible
+  définition lignes_h égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes_h
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes_h
+      -- Absent: impossible
+  définition case_salaires_a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_salaires_a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_salaires_a
+      -- Absent: impossible
+  définition case_rétrocessions_b égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_rétrocessions_b
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_rétrocessions_b
+      -- Absent: impossible
+  définition mvlt_0 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_0.imputation_excessive -- restant_à_reporter: r.mvlt_0.restant_à_reporter }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_0.imputation_excessive -- restant_à_reporter: r.mvlt_0.restant_à_reporter }
+      -- Absent: impossible
+  définition mvlt_15 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_15.imputation_excessive -- restant_à_reporter: r.mvlt_15.restant_à_reporter }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_15.imputation_excessive -- restant_à_reporter: r.mvlt_15.restant_à_reporter }
+      -- Absent: impossible
+  définition mvlt_19 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_19.imputation_excessive -- restant_à_reporter: r.mvlt_19.restant_à_reporter }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_19.imputation_excessive -- restant_à_reporter: r.mvlt_19.restant_à_reporter }
+      -- Absent: impossible
+  définition case_dons égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_dons
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_dons
+      -- Absent: impossible
+  définition case_nombre_de_reçus égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_nombre_de_reçus
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_nombre_de_reçus
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -169,4 +397,141 @@ champ d'application TestMoinsValuesÀLongTerme:
   }
   assertion d_2026.imputation_excessive = m_2026.imputation_excessive
   assertion d_2026.restant_à_reporter = m_2026.restant_à_reporter
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnexe:
+  résultat d_2025 contenu Annexe
+  résultat m_2025 contenu F2065_2025_2065_bis.Annexe
+  résultat d_2026 contenu Annexe
+  résultat m_2026 contenu F2065_2026_2065_bis.Annexe
+
+champ d'application TestAnnexe:
+  définition d_2025 égal à résultat de Annexe avec {
+    -- millésime: 2025
+    -- ligne_a: 30 000 000 €
+    -- ligne_b: 30 000 000 €
+    -- ligne_c: 30 000 000 €
+    -- ligne_d: 30 000 000 €
+    -- ligne_e: 30 000 000 €
+    -- ligne_f: 30 000 000 €
+    -- ligne_g: 30 000 000 €
+    -- ligne_h: 30 000 000 €
+    -- ligne_i: 30 000 000 €
+    -- ligne_j: 30 000 000 €
+    -- rémunérations: [F2065_2065_bis_types.RémunérationDUnMembre { -- nombre_de_parts: 2 -- année: 2 -- traitements: 30 000 000 € -- frais_de_représentation_indemnités: 30 000 000 € -- frais_de_représentation_remboursements: 30 000 000 € -- frais_professionnels_indemnités: 30 000 000 € -- frais_professionnels_remboursements: 30 000 000 € }]
+    -- salaires: 30 000 000 €
+    -- rétrocessions: 30 000 000 €
+    -- moins_values_0: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_15: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_19: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- dons: 30 000 000 €
+    -- nombre_de_reçus: 2
+  }
+  définition m_2025 égal à résultat de F2065_2025_2065_bis.Annexe avec {
+    -- ligne_a: 30 000 000 €
+    -- ligne_b: 30 000 000 €
+    -- ligne_c: 30 000 000 €
+    -- ligne_d: 30 000 000 €
+    -- ligne_e: 30 000 000 €
+    -- ligne_f: 30 000 000 €
+    -- ligne_g: 30 000 000 €
+    -- ligne_h: 30 000 000 €
+    -- ligne_i: 30 000 000 €
+    -- ligne_j: 30 000 000 €
+    -- rémunérations: [F2065_2065_bis_types.RémunérationDUnMembre { -- nombre_de_parts: 2 -- année: 2 -- traitements: 30 000 000 € -- frais_de_représentation_indemnités: 30 000 000 € -- frais_de_représentation_remboursements: 30 000 000 € -- frais_professionnels_indemnités: 30 000 000 € -- frais_professionnels_remboursements: 30 000 000 € }]
+    -- salaires: 30 000 000 €
+    -- rétrocessions: 30 000 000 €
+    -- moins_values_0: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_15: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_19: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- dons: 30 000 000 €
+    -- nombre_de_reçus: 2
+  }
+  assertion d_2025.case_a = m_2025.case_a
+  assertion d_2025.case_b = m_2025.case_b
+  assertion d_2025.case_c = m_2025.case_c
+  assertion d_2025.case_d = m_2025.case_d
+  assertion d_2025.case_e = m_2025.case_e
+  assertion d_2025.case_f = m_2025.case_f
+  assertion d_2025.case_g = m_2025.case_g
+  assertion d_2025.case_h = m_2025.case_h
+  assertion d_2025.case_i = m_2025.case_i
+  assertion d_2025.case_j = m_2025.case_j
+  assertion d_2025.total_a_à_h = m_2025.total_a_à_h
+  assertion d_2025.lignes_h = m_2025.lignes_h
+  assertion d_2025.case_salaires_a = m_2025.case_salaires_a
+  assertion d_2025.case_rétrocessions_b = m_2025.case_rétrocessions_b
+  assertion d_2025.mvlt_0.imputation_excessive = m_2025.mvlt_0.imputation_excessive
+  assertion d_2025.mvlt_0.restant_à_reporter = m_2025.mvlt_0.restant_à_reporter
+  assertion d_2025.mvlt_15.imputation_excessive = m_2025.mvlt_15.imputation_excessive
+  assertion d_2025.mvlt_15.restant_à_reporter = m_2025.mvlt_15.restant_à_reporter
+  assertion d_2025.mvlt_19.imputation_excessive = m_2025.mvlt_19.imputation_excessive
+  assertion d_2025.mvlt_19.restant_à_reporter = m_2025.mvlt_19.restant_à_reporter
+  assertion d_2025.case_dons = m_2025.case_dons
+  assertion d_2025.case_nombre_de_reçus = m_2025.case_nombre_de_reçus
+  définition d_2026 égal à résultat de Annexe avec {
+    -- millésime: 2026
+    -- ligne_a: 30 000 000 €
+    -- ligne_b: 30 000 000 €
+    -- ligne_c: 30 000 000 €
+    -- ligne_d: 30 000 000 €
+    -- ligne_e: 30 000 000 €
+    -- ligne_f: 30 000 000 €
+    -- ligne_g: 30 000 000 €
+    -- ligne_h: 30 000 000 €
+    -- ligne_i: 30 000 000 €
+    -- ligne_j: 30 000 000 €
+    -- rémunérations: [F2065_2065_bis_types.RémunérationDUnMembre { -- nombre_de_parts: 2 -- année: 2 -- traitements: 30 000 000 € -- frais_de_représentation_indemnités: 30 000 000 € -- frais_de_représentation_remboursements: 30 000 000 € -- frais_professionnels_indemnités: 30 000 000 € -- frais_professionnels_remboursements: 30 000 000 € }]
+    -- salaires: 30 000 000 €
+    -- rétrocessions: 30 000 000 €
+    -- moins_values_0: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_15: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_19: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- dons: 30 000 000 €
+    -- nombre_de_reçus: 2
+  }
+  définition m_2026 égal à résultat de F2065_2026_2065_bis.Annexe avec {
+    -- ligne_a: 30 000 000 €
+    -- ligne_b: 30 000 000 €
+    -- ligne_c: 30 000 000 €
+    -- ligne_d: 30 000 000 €
+    -- ligne_e: 30 000 000 €
+    -- ligne_f: 30 000 000 €
+    -- ligne_g: 30 000 000 €
+    -- ligne_h: 30 000 000 €
+    -- ligne_i: 30 000 000 €
+    -- ligne_j: 30 000 000 €
+    -- rémunérations: [F2065_2065_bis_types.RémunérationDUnMembre { -- nombre_de_parts: 2 -- année: 2 -- traitements: 30 000 000 € -- frais_de_représentation_indemnités: 30 000 000 € -- frais_de_représentation_remboursements: 30 000 000 € -- frais_professionnels_indemnités: 30 000 000 € -- frais_professionnels_remboursements: 30 000 000 € }]
+    -- salaires: 30 000 000 €
+    -- rétrocessions: 30 000 000 €
+    -- moins_values_0: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_15: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- moins_values_19: F2065_2065_bis_types.MoinsValuesDUnTaux { -- à_l_ouverture: 30 000 000 € -- imputée: 30 000 000 € -- réalisée: 30 000 000 € }
+    -- dons: 30 000 000 €
+    -- nombre_de_reçus: 2
+  }
+  assertion d_2026.case_a = m_2026.case_a
+  assertion d_2026.case_b = m_2026.case_b
+  assertion d_2026.case_c = m_2026.case_c
+  assertion d_2026.case_d = m_2026.case_d
+  assertion d_2026.case_e = m_2026.case_e
+  assertion d_2026.case_f = m_2026.case_f
+  assertion d_2026.case_g = m_2026.case_g
+  assertion d_2026.case_h = m_2026.case_h
+  assertion d_2026.case_i = m_2026.case_i
+  assertion d_2026.case_j = m_2026.case_j
+  assertion d_2026.total_a_à_h = m_2026.total_a_à_h
+  assertion d_2026.lignes_h = m_2026.lignes_h
+  assertion d_2026.case_salaires_a = m_2026.case_salaires_a
+  assertion d_2026.case_rétrocessions_b = m_2026.case_rétrocessions_b
+  assertion d_2026.mvlt_0.imputation_excessive = m_2026.mvlt_0.imputation_excessive
+  assertion d_2026.mvlt_0.restant_à_reporter = m_2026.mvlt_0.restant_à_reporter
+  assertion d_2026.mvlt_15.imputation_excessive = m_2026.mvlt_15.imputation_excessive
+  assertion d_2026.mvlt_15.restant_à_reporter = m_2026.mvlt_15.restant_à_reporter
+  assertion d_2026.mvlt_19.imputation_excessive = m_2026.mvlt_19.imputation_excessive
+  assertion d_2026.mvlt_19.restant_à_reporter = m_2026.mvlt_19.restant_à_reporter
+  assertion d_2026.case_dons = m_2026.case_dons
+  assertion d_2026.case_nombre_de_reçus = m_2026.case_nombre_de_reçus
 ```

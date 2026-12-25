@@ -17,292 +17,211 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2065_2065Types from "./F2065_2065_types.js"
 import * as cgi1657 from "./Cgi_1657.js"
 import * as cgi219 from "./Cgi_219.js"
 import * as cgi234Quindecies from "./Cgi_234_quindecies.js"
 
-const $P0 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 43, 12, 43, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P1 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 44, 12, 44, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P2 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 45, 12, 45, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P3 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 46, 12, 46, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P4 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 53, 12, 53, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P5 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 54, 12, 54, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P6 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 55, 12, 55, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P7 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 56, 12, 56, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P8 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 64, 5, 65, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P9 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 69, 31, 69, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P10 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 69, 31, 69, 67, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P11 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 72, 5, 83, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P12 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 72, 8, 72, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P13 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 73, 15, 73, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P14 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 77, 22, 77, 78, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P15 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 77, 24, 77, 42, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P16 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 78, 17, 78, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P17 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 79, 19, 79, 37, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P18 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 82, 19, 82, 75, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P19 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 82, 21, 82, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P20 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 88, 5, 88, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P21 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 90, 5, 90, 58, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P22 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 95, 31, 95, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P23 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 97, 26, 97, 30, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P24 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 101, 5, 102, 69, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P25 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 104, 5, 104, 72, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P26 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 241, 11, 241, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P27 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 244, 12, 244, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P28 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 245, 12, 245, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P29 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 246, 12, 246, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P30 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 247, 12, 247, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P31 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 248, 12, 248, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P32 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 249, 12, 249, 31, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P33 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 250, 12, 250, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P34 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 251, 12, 251, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P35 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 252, 12, 252, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P36 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 253, 12, 253, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P37 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 254, 12, 254, 19, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P38 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 255, 12, 255, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P39 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 256, 12, 256, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P40 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 257, 12, 257, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P41 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 258, 12, 258, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P42 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 259, 12, 259, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P43 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 260, 12, 260, 29, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P44 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 261, 12, 261, 32, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P45 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 262, 12, 262, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P46 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 263, 12, 263, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P47 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 264, 12, 264, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P48 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 265, 12, 265, 60, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P49 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 266, 12, 266, 53, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P50 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 267, 12, 267, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P51 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 268, 12, 268, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P52 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 269, 12, 269, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P53 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 270, 12, 270, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P54 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 271, 12, 271, 56, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P55 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 272, 12, 272, 51, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P56 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 273, 12, 273, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P57 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 274, 12, 274, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P58 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 275, 12, 275, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P59 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 276, 12, 276, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P60 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 277, 12, 277, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P61 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 278, 12, 278, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P62 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 279, 12, 279, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P63 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 280, 12, 280, 28, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P64 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 281, 12, 281, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P65 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 282, 12, 282, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P66 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 283, 12, 283, 28, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P67 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 284, 12, 284, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P68 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 285, 12, 285, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P69 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 286, 12, 286, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P70 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 287, 12, 287, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P71 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 288, 12, 288, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P72 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 289, 12, 289, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P73 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 290, 12, 290, 47, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P74 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 297, 45, 297, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P75 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 298, 43, 298, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P76 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 300, 5, 300, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P77 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 301, 45, 301, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P78 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 303, 5, 303, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P79 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 304, 41, 304, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P80 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 305, 46, 305, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P81 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 307, 5, 307, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P82 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 308, 48, 308, 69, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P83 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 314, 5, 315, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P84 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 317, 5, 317, 72, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P85 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 319, 5, 327, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P86 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 319, 8, 319, 17, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P87 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 319, 8, 319, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P88 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 322, 30, 322, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P89 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 329, 5, 329, 13, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P90 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 329, 5, 329, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P91 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 331, 5, 331, 80, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P92 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 333, 5, 333, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P93 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 336, 43, 336, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P94 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 337, 43, 337, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P95 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 339, 5, 339, 43, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P96 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 340, 39, 340, 62, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P97 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 341, 42, 341, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P98 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 347, 5, 349, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P99 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 348, 45, 348, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P100 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 350, 51, 350, 83, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P101 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 351, 62, 351, 100, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P102 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 352, 69, 352, 112, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P103 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 353, 70, 353, 113, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P104 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 354, 63, 354, 109, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P105 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 355, 50, 355, 88, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P106 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 356, 62, 356, 102, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P107 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 357, 54, 357, 86, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P108 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 358, 49, 358, 89, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P109 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 359, 66, 359, 110, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P110 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 360, 61, 360, 112, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P111 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 361, 49, 361, 87, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P112 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 362, 46, 362, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P113 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 364, 5, 376, 31, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P114 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 377, 46, 377, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P115 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 381, 5, 386, 66, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P116 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 387, 30, 387, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P117 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 387, 30, 387, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P118 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 389, 5, 391, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P119 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 392, 30, 392, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P120 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 392, 30, 392, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P121 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 393, 38, 393, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P122 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 393, 38, 393, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P123 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 396, 5, 400, 55, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P124 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 401, 30, 401, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P125 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 401, 30, 401, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P126 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 402, 30, 402, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P127 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 402, 30, 402, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P128 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 403, 38, 403, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P129 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 403, 38, 403, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P130 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 406, 34, 406, 73, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P131 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 408, 5, 408, 55, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P132 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 413, 5, 413, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P133 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 415, 5, 417, 74, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P134 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 421, 5, 421, 30, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P135 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 423, 5, 423, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P136 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 426, 5, 426, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P137 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 432, 12, 432, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P138 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 433, 12, 433, 18, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P139 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 434, 12, 434, 23, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P140 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 435, 12, 435, 17, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P141 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 442, 26, 473, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P142 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 474, 3, 474, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P143 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 475, 3, 475, 62, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P144 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 476, 3, 476, 71, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P145 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 477, 3, 477, 57, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P146 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 478, 3, 478, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P147 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 479, 3, 479, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P148 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 480, 3, 480, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P149 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 481, 3, 481, 75, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P150 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 482, 3, 482, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P151 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 483, 3, 483, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P152 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 483, 13, 483, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P153 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 486, 28, 517, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P154 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 518, 3, 518, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P155 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 519, 3, 519, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P156 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 520, 3, 520, 43, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P157 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 521, 3, 521, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P158 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 522, 3, 522, 60, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P159 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 523, 3, 523, 50, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P160 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 524, 3, 524, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P161 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 525, 33, 556, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P162 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 557, 3, 557, 88, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P163 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 558, 3, 558, 64, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P164 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 561, 27, 592, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P165 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 593, 3, 593, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P166 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 594, 3, 594, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P167 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1163, 12, 1163, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P168 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1167, 23, 1172, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P169 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1173, 3, 1173, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P170 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1174, 3, 1174, 25, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P171 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1175, 3, 1175, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P172 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1179, 12, 1179, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P173 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1183, 23, 1188, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P174 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1189, 3, 1189, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P175 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1190, 3, 1190, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P176 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1191, 3, 1191, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P177 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1192, 3, 1192, 41, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P178 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1196, 12, 1196, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P179 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1200, 23, 1205, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P180 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1206, 3, 1206, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P181 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1207, 3, 1207, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P182 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1208, 3, 1208, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P183 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1212, 12, 1212, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P184 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1216, 23, 1221, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P185 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1222, 3, 1222, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P186 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1223, 3, 1223, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P187 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1227, 12, 1227, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P188 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1231, 23, 1236, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P189 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1237, 3, 1237, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P190 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1238, 3, 1238, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P191 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1242, 12, 1242, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P192 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1245, 23, 1249, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P193 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1250, 3, 1250, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P194 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1251, 3, 1251, 35, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P195 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1252, 3, 1252, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P196 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1256, 12, 1256, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P197 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1259, 23, 1263, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P198 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1264, 3, 1264, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-const $P199 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1265, 3, 1265, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
-
-export type RegimeDImposition =
-  | R.Enum<"RegimeSimplifieDImposition", R.Unit>
-  | R.Enum<"RegimeReelNormal", R.Unit>;
-export const RegimeDImposition = {
-  RegimeSimplifieDImposition: (v: R.Unit): RegimeDImposition => R.inj("RegimeSimplifieDImposition", v, 0),
-  RegimeReelNormal: (v: R.Unit): RegimeDImposition => R.inj("RegimeReelNormal", v, 1),
-} as const
-
-export type Dispositif =
-  | R.Enum<"EntrepriseNouvelle", R.Unit>
-  | R.Enum<"JeuneEntrepriseInnovante", R.Unit>
-  | R.Enum<"FranceRuralitesRevitalisation", R.Unit>
-  | R.Enum<"ZoneFrancheNouvelleGeneration", R.Unit>
-  | R.Enum<"ZoneDeRestructurationDeLaDefense", R.Unit>
-  | R.Enum<"BassinsUrbainsADynamiser", R.Unit>
-  | R.Enum<"ZoneDeRevitalisationRurale", R.Unit>
-  | R.Enum<"ZoneFrancheUrbaine", R.Unit>
-  | R.Enum<"BassinsDEmploiARedynamiser", R.Unit>
-  | R.Enum<"ZoneDeDeveloppementPrioritaire", R.Unit>
-  | R.Enum<"SocieteDInvestissementImmobilierCotee", R.Unit>
-  | R.Enum<"BeneficeOuDeficitExonere", R.Unit>
-  | R.Enum<"PlusValuesExonereesA15", R.Unit>;
-export const Dispositif = {
-  EntrepriseNouvelle: (v: R.Unit): Dispositif => R.inj("EntrepriseNouvelle", v, 0),
-  JeuneEntrepriseInnovante: (v: R.Unit): Dispositif => R.inj("JeuneEntrepriseInnovante", v, 1),
-  FranceRuralitesRevitalisation: (v: R.Unit): Dispositif => R.inj("FranceRuralitesRevitalisation", v, 2),
-  ZoneFrancheNouvelleGeneration: (v: R.Unit): Dispositif => R.inj("ZoneFrancheNouvelleGeneration", v, 3),
-  ZoneDeRestructurationDeLaDefense: (v: R.Unit): Dispositif => R.inj("ZoneDeRestructurationDeLaDefense", v, 4),
-  BassinsUrbainsADynamiser: (v: R.Unit): Dispositif => R.inj("BassinsUrbainsADynamiser", v, 5),
-  ZoneDeRevitalisationRurale: (v: R.Unit): Dispositif => R.inj("ZoneDeRevitalisationRurale", v, 6),
-  ZoneFrancheUrbaine: (v: R.Unit): Dispositif => R.inj("ZoneFrancheUrbaine", v, 7),
-  BassinsDEmploiARedynamiser: (v: R.Unit): Dispositif => R.inj("BassinsDEmploiARedynamiser", v, 8),
-  ZoneDeDeveloppementPrioritaire: (v: R.Unit): Dispositif => R.inj("ZoneDeDeveloppementPrioritaire", v, 9),
-  SocieteDInvestissementImmobilierCotee: (v: R.Unit): Dispositif => R.inj("SocieteDInvestissementImmobilierCotee", v, 10),
-  BeneficeOuDeficitExonere: (v: R.Unit): Dispositif => R.inj("BeneficeOuDeficitExonere", v, 11),
-  PlusValuesExonereesA15: (v: R.Unit): Dispositif => R.inj("PlusValuesExonereesA15", v, 12),
-} as const
-
-export type MentionARecopier =
-  | R.Enum<"DesignationDeLaSociete", R.Unit>
-  | R.Enum<"AdresseDuSiegeSocial", R.Unit>
-  | R.Enum<"Siret", R.Unit>
-  | R.Enum<"Mel", R.Unit>
-  | R.Enum<"AdresseDuPrincipalEtablissement", R.Unit>
-  | R.Enum<"AncienneAdresse", R.Unit>
-  | R.Enum<"SocieteMere", R.Unit>
-  | R.Enum<"SiretDeLaSocieteMere", R.Unit>
-  | R.Enum<"ActivitesExercees", R.Unit>
-  | R.Enum<"LogicielUtilise", R.Unit>
-  | R.Enum<"ProfessionnelDeLExpertiseComptable", R.Unit>
-  | R.Enum<"TelephoneDuProfessionnel", R.Unit>
-  | R.Enum<"Conseil", R.Unit>
-  | R.Enum<"TelephoneDuConseil", R.Unit>
-  | R.Enum<"IdentiteDuDeclarant", R.Unit>
-  | R.Enum<"QualiteEtNomDuSignataire", R.Unit>
-  | R.Enum<"Signature", R.Unit>
-  | R.Enum<"LieuDeLExamen", R.Unit>
-  | R.Enum<"Prestataire", R.Unit>
-  | R.Enum<"TimbreADateDuService", R.Unit>;
-export const MentionARecopier = {
-  DesignationDeLaSociete: (v: R.Unit): MentionARecopier => R.inj("DesignationDeLaSociete", v, 0),
-  AdresseDuSiegeSocial: (v: R.Unit): MentionARecopier => R.inj("AdresseDuSiegeSocial", v, 1),
-  Siret: (v: R.Unit): MentionARecopier => R.inj("Siret", v, 2),
-  Mel: (v: R.Unit): MentionARecopier => R.inj("Mel", v, 3),
-  AdresseDuPrincipalEtablissement: (v: R.Unit): MentionARecopier => R.inj("AdresseDuPrincipalEtablissement", v, 4),
-  AncienneAdresse: (v: R.Unit): MentionARecopier => R.inj("AncienneAdresse", v, 5),
-  SocieteMere: (v: R.Unit): MentionARecopier => R.inj("SocieteMere", v, 6),
-  SiretDeLaSocieteMere: (v: R.Unit): MentionARecopier => R.inj("SiretDeLaSocieteMere", v, 7),
-  ActivitesExercees: (v: R.Unit): MentionARecopier => R.inj("ActivitesExercees", v, 8),
-  LogicielUtilise: (v: R.Unit): MentionARecopier => R.inj("LogicielUtilise", v, 9),
-  ProfessionnelDeLExpertiseComptable: (v: R.Unit): MentionARecopier => R.inj("ProfessionnelDeLExpertiseComptable", v, 10),
-  TelephoneDuProfessionnel: (v: R.Unit): MentionARecopier => R.inj("TelephoneDuProfessionnel", v, 11),
-  Conseil: (v: R.Unit): MentionARecopier => R.inj("Conseil", v, 12),
-  TelephoneDuConseil: (v: R.Unit): MentionARecopier => R.inj("TelephoneDuConseil", v, 13),
-  IdentiteDuDeclarant: (v: R.Unit): MentionARecopier => R.inj("IdentiteDuDeclarant", v, 14),
-  QualiteEtNomDuSignataire: (v: R.Unit): MentionARecopier => R.inj("QualiteEtNomDuSignataire", v, 15),
-  Signature: (v: R.Unit): MentionARecopier => R.inj("Signature", v, 16),
-  LieuDeLExamen: (v: R.Unit): MentionARecopier => R.inj("LieuDeLExamen", v, 17),
-  Prestataire: (v: R.Unit): MentionARecopier => R.inj("Prestataire", v, 18),
-  TimbreADateDuService: (v: R.Unit): MentionARecopier => R.inj("TimbreADateDuService", v, 19),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 45, 12, 45, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P1 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 46, 12, 46, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P2 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 47, 12, 47, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P3 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 48, 12, 48, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P4 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 55, 12, 55, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P5 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 56, 12, 56, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P6 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 57, 12, 57, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P7 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 58, 12, 58, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P8 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 66, 5, 67, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P9 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 71, 31, 71, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P10 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 71, 31, 71, 67, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P11 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 74, 5, 85, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P12 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 74, 8, 74, 26, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P13 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 75, 15, 75, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P14 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 79, 22, 79, 78, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P15 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 79, 24, 79, 42, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P16 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 80, 17, 80, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P17 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 81, 19, 81, 37, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P18 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 84, 19, 84, 75, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P19 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 84, 21, 84, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P20 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 90, 5, 90, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P21 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 92, 5, 92, 58, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P22 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 97, 31, 97, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P23 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 99, 26, 99, 30, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P24 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 103, 5, 104, 69, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P25 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 106, 5, 106, 72, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P26 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 170, 11, 170, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P27 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 173, 12, 173, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P28 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 174, 12, 174, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P29 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 175, 12, 175, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P30 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 176, 12, 176, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P31 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 177, 12, 177, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P32 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 178, 12, 178, 31, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P33 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 179, 12, 179, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P34 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 180, 12, 180, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P35 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 181, 12, 181, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P36 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 182, 12, 182, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P37 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 183, 12, 183, 19, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P38 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 184, 12, 184, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P39 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 185, 12, 185, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P40 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 186, 12, 186, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P41 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 187, 12, 187, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P42 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 188, 12, 188, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P43 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 189, 12, 189, 29, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P44 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 190, 12, 190, 32, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P45 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 191, 12, 191, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P46 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 192, 12, 192, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P47 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 193, 12, 193, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P48 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 194, 12, 194, 60, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P49 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 195, 12, 195, 53, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P50 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 196, 12, 196, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P51 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 197, 12, 197, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P52 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 198, 12, 198, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P53 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 199, 12, 199, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P54 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 200, 12, 200, 56, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P55 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 201, 12, 201, 51, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P56 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 202, 12, 202, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P57 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 203, 12, 203, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P58 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 204, 12, 204, 45, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P59 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 205, 12, 205, 36, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P60 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 206, 12, 206, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P61 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 207, 12, 207, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P62 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 208, 12, 208, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P63 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 209, 12, 209, 28, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P64 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 210, 12, 210, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P65 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 211, 12, 211, 20, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P66 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 212, 12, 212, 28, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P67 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 213, 12, 213, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P68 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 214, 12, 214, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P69 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 215, 12, 215, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P70 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 216, 12, 216, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P71 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 217, 12, 217, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P72 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 218, 12, 218, 46, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P73 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 219, 12, 219, 47, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P74 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 226, 45, 226, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P75 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 227, 43, 227, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P76 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 229, 5, 229, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P77 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 230, 45, 230, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P78 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 232, 5, 232, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P79 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 233, 41, 233, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P80 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 234, 46, 234, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P81 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 236, 5, 236, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P82 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 237, 48, 237, 69, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P83 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 243, 5, 244, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P84 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 246, 5, 246, 72, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P85 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 248, 5, 256, 24, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P86 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 248, 8, 248, 17, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P87 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 248, 8, 248, 44, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P88 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 251, 30, 251, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P89 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 258, 5, 258, 13, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P90 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 258, 5, 258, 39, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P91 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 260, 5, 260, 80, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P92 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 262, 5, 262, 40, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P93 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 265, 43, 265, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P94 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 266, 43, 266, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P95 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 268, 5, 268, 43, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P96 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 269, 39, 269, 62, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P97 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 270, 42, 270, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P98 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 276, 5, 278, 21, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P99 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 277, 45, 277, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P100 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 279, 51, 279, 83, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P101 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 280, 62, 280, 100, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P102 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 281, 69, 281, 112, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P103 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 282, 70, 282, 113, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P104 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 283, 63, 283, 109, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P105 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 284, 50, 284, 88, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P106 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 285, 62, 285, 102, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P107 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 286, 54, 286, 86, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P108 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 287, 49, 287, 89, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P109 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 288, 66, 288, 110, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P110 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 289, 61, 289, 112, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P111 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 290, 49, 290, 87, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P112 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 291, 46, 291, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P113 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 293, 5, 305, 31, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P114 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 306, 46, 306, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P115 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 310, 5, 315, 66, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P116 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 316, 30, 316, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P117 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 316, 30, 316, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P118 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 318, 5, 320, 65, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P119 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 321, 30, 321, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P120 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 321, 30, 321, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P121 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 322, 38, 322, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P122 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 322, 38, 322, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P123 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 325, 5, 329, 55, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P124 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 330, 30, 330, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P125 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 330, 30, 330, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P126 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 331, 30, 331, 33, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P127 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 331, 30, 331, 38, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P128 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 332, 38, 332, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P129 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 332, 38, 332, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P130 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 335, 34, 335, 73, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P131 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 337, 5, 337, 55, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P132 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 342, 5, 342, 41, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P133 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 344, 5, 346, 74, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P134 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 350, 5, 350, 30, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P135 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 352, 5, 352, 34, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P136 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 355, 5, 355, 35, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P137 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 361, 12, 361, 16, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P138 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 362, 12, 362, 18, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P139 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 363, 12, 363, 23, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P140 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 364, 12, 364, 17, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P141 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 371, 26, 402, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P142 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 403, 3, 403, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P143 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 404, 3, 404, 62, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P144 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 405, 3, 405, 71, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P145 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 406, 3, 406, 57, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P146 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 407, 3, 407, 54, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P147 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 408, 3, 408, 59, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P148 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 409, 3, 409, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P149 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 410, 3, 410, 75, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P150 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 411, 3, 411, 52, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P151 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 412, 3, 412, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P152 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 412, 13, 412, 82, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P153 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 415, 28, 446, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P154 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 447, 3, 447, 49, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P155 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 448, 3, 448, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P156 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 449, 3, 449, 43, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P157 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 450, 3, 450, 70, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P158 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 451, 3, 451, 60, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P159 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 452, 3, 452, 50, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P160 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 453, 3, 453, 68, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P161 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 454, 33, 485, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P162 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 486, 3, 486, 88, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P163 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 487, 3, 487, 64, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P164 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 490, 27, 521, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P165 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 522, 3, 522, 48, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P166 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 523, 3, 523, 63, ["Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P167 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1092, 12, 1092, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P168 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1096, 23, 1101, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P169 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1102, 3, 1102, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P170 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1103, 3, 1103, 25, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P171 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1104, 3, 1104, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P172 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1108, 12, 1108, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P173 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1112, 23, 1117, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P174 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1118, 3, 1118, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P175 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1119, 3, 1119, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P176 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1120, 3, 1120, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P177 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1121, 3, 1121, 41, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P178 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1125, 12, 1125, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P179 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1129, 23, 1134, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P180 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1135, 3, 1135, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P181 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1136, 3, 1136, 34, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P182 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1137, 3, 1137, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P183 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1141, 12, 1141, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P184 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1145, 23, 1150, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P185 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1151, 3, 1151, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P186 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1152, 3, 1152, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P187 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1156, 12, 1156, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P188 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1160, 23, 1165, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P189 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1166, 3, 1166, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P190 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1167, 3, 1167, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P191 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1171, 12, 1171, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P192 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1174, 23, 1178, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P193 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1179, 3, 1179, 24, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P194 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1180, 3, 1180, 35, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P195 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1181, 3, 1181, 42, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P196 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1185, 12, 1185, 13, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P197 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1188, 23, 1192, 4, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P198 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1193, 3, 1193, 28, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
+const $P199 = R.pos("formulaires/dgfip/2065_sd/2026/article_2065.catala_fr", 1194, 3, 1194, 33, ["Tests", "Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés"])
 
 export interface ContributionExceptionnelleGrandesEntreprises {
   readonly redevable: boolean;
@@ -316,11 +235,6 @@ export interface ContributionTransportMaritime {
   readonly taux: R.Decimal;
   readonly base: R.Money;
   readonly contribution: R.Money;
-}
-
-export interface AbattementOuExoneration {
-  readonly dispositif: Dispositif;
-  readonly montant: R.Money;
 }
 
 export interface Declaration {
@@ -425,7 +339,7 @@ export interface DeclarationIn {
   readonly exerciceOuvertLeIn: R.CDate;
   readonly exerciceClosLeIn: R.CDate;
   readonly dureeExerciceIn: cgi219.DureeExercice;
-  readonly regimeIn: RegimeDImposition;
+  readonly regimeIn: f2065_2065Types.RegimeDImposition;
   readonly resultatDEnsembleDuGroupeIn: boolean;
   readonly pmeInnovanteIn: boolean;
   readonly taxationAuTonnageIn: boolean;
@@ -441,7 +355,7 @@ export interface DeclarationIn {
   readonly pvExonerees238QuindeciesIn: R.Money;
   readonly autresPv19In: R.Money;
   readonly pvLongTerme0In: R.Money;
-  readonly abattementsIn: readonly (AbattementOuExoneration)[];
+  readonly abattementsIn: readonly (f2065_2065Types.AbattementOuExoneration)[];
   readonly option244QuaterWIn: boolean;
   readonly cesChiffreDAffairesExercicePrecedentIn: R.Money;
   readonly cesImpotExerciceIn: R.Money;
@@ -682,7 +596,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let exerciceOuvertLe!: R.CDate;
   let exerciceClosLe!: R.CDate;
   let dureeExercice!: cgi219.DureeExercice;
-  let regime!: RegimeDImposition;
+  let regime!: f2065_2065Types.RegimeDImposition;
   let resultatDEnsembleDuGroupe!: boolean;
   let pmeInnovante!: boolean;
   let taxationAuTonnage!: boolean;
@@ -698,7 +612,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let pvExonerees238Quindecies!: R.Money;
   let autresPv19!: R.Money;
   let pvLongTerme0!: R.Money;
-  let abattements!: readonly (AbattementOuExoneration)[];
+  let abattements!: readonly (f2065_2065Types.AbattementOuExoneration)[];
   let option244QuaterW!: boolean;
   let cesChiffreDAffairesExercicePrecedent!: R.Money;
   let cesImpotExercice!: R.Money;
@@ -715,7 +629,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let result1!: cgi219.TexteApplicable;
   let benefice!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let benefice__1!: R.Money;
-  let abattement!: ((a0: Dispositif) => R.Money);
+  let abattement!: ((a0: f2065_2065Types.Dispositif) => R.Money);
   let ces!: R.Option<readonly [ContributionExceptionnelleGrandesEntreprises, R.SourcePosition]>;
   let result__1!: ContributionExceptionnelleGrandesEntreprises;
   let result1__1!: ContributionExceptionnelleGrandesEntreprises;
@@ -871,15 +785,15 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
      benefice__1 = BigInt(0);
   }
   benefice = R.present([benefice__1, loc[84]] as const);
-  abattement = (dispositif: Dispositif): R.Money => {
-                 let abattement__1!: ((a0: AbattementOuExoneration) => R.Money);
-                 let abattement__2!: ((a0: AbattementOuExoneration) => boolean);
+  abattement = (dispositif: f2065_2065Types.Dispositif): R.Money => {
+                 let abattement__1!: ((a0: f2065_2065Types.AbattementOuExoneration) => R.Money);
+                 let abattement__2!: ((a0: f2065_2065Types.AbattementOuExoneration) => boolean);
                  let abattement__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                  let arg!: readonly [R.Money, R.SourcePosition];
-                 abattement__1 = (a: AbattementOuExoneration): R.Money => {
+                 abattement__1 = (a: f2065_2065Types.AbattementOuExoneration): R.Money => {
                                    return a.montant;
                  };
-                 abattement__2 = (a__1: AbattementOuExoneration): boolean => {
+                 abattement__2 = (a__1: f2065_2065Types.AbattementOuExoneration): boolean => {
                                    return R.eq(loc[99], a__1.dispositif, dispositif);
                  };
                  abattement__3 = R.present([R.roundMoney(moneyFr.somme(R.map(abattement__1, R.filter(abattement__2, abattements)))), loc[98]] as const);
@@ -2636,3 +2550,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2065_2065_types.js'

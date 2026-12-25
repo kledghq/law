@@ -3,13 +3,22 @@
 export {
   etatDesCreances,
   etatDesDettes,
+  lignesDuCompte,
+  lignesDuTableau,
   millesimesDisponibles,
+  renvoisDuTableau,
 } from '../generated/F2050_2057.js'
 export type {
   EtatDesCreances,
   EtatDesCreancesIn,
   EtatDesDettes,
   EtatDesDettesIn,
+  LignesDuCompte,
+  LignesDuCompteIn,
+  LignesDuTableau,
+  LignesDuTableauIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
+  RenvoisDuTableau,
+  RenvoisDuTableauIn,
 } from '../generated/F2050_2057.js'

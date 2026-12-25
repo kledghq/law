@@ -1,5 +1,7 @@
 > Module Ca12_2025_cadre_vi
 
+> Usage de Ca12_cadre_vi_types
+
 > Usage de Ca12_2025_arrondis
 
 > Usage de Ca12_2025_cadre_i
@@ -92,67 +94,32 @@ déclaration champ d'application Récapitulation:
   résultat acompte_de_juillet contenu argent
   résultat acompte_de_décembre contenu argent
 
-déclaration énumération LigneDuCadreVI:
-  -- LigneX5
-  -- Ligne50
-  -- Ligne54
-  -- Ligne51
-  -- Ligne52
-  -- LigneZ5
-  -- LigneY5
-  -- Ligne56
-
 déclaration champ d'application CodeDeCase:
-  entrée ligne contenu LigneDuCadreVI
+  entrée ligne contenu Ca12_cadre_vi_types.LigneDuCadreVI
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
 
-déclaration énumération Ligne:
-  # La ligne, son numéro précédé de L (L50 : ligne 50).
-  -- L24
-  -- L33
-  -- L35
-  -- L49
-  -- L50
-  -- L51
-  -- L54
-  -- L55
-  -- L56
-  -- L57
-  -- LX4
-  -- LX5
-  -- LY4
-  -- LY5
-  -- LZ4
-  -- LZ5
-
-déclaration énumération Cadre:
-  -- CadreVII
-
-déclaration énumération Unité:
-  -- Euro
-
 déclaration champ d'application OùSeDéclarent:
-  résultat cadre_de_la_demande contenu Cadre
-  résultat ligne_du_remboursement contenu Ligne
+  résultat cadre_de_la_demande contenu Ca12_cadre_vi_types.Cadre
+  résultat ligne_du_remboursement contenu Ca12_cadre_vi_types.Ligne
   # Le solde excédentaire, plafond du remboursement, et la ligne du cadre
   # III dont il est le report.
-  résultat ligne_du_solde_excédentaire contenu Ligne
-  résultat ligne_du_décompte contenu Ligne
-  résultat ligne_du_crédit_reporté contenu Ligne
-  résultat ligne_du_report_suivant contenu Ligne
-  résultat unité contenu Unité
-  résultat total_du_crédit_d_accise contenu Ligne
-  résultat ligne_du_crédit_d_accise_imputé contenu Ligne
-  résultat total_du_reliquat_d_accise contenu Ligne
-  résultat total_de_l_accise_due contenu Ligne
-  résultat ligne_de_l_accise_due contenu Ligne
-  résultat ligne_des_taxes_assimilées contenu Ligne
-  résultat ligne_de_la_base_des_acomptes contenu Ligne
+  résultat ligne_du_solde_excédentaire contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_décompte contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_crédit_reporté contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_report_suivant contenu Ca12_cadre_vi_types.Ligne
+  résultat unité contenu Ca12_cadre_vi_types.Unité
+  résultat total_du_crédit_d_accise contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_crédit_d_accise_imputé contenu Ca12_cadre_vi_types.Ligne
+  résultat total_du_reliquat_d_accise contenu Ca12_cadre_vi_types.Ligne
+  résultat total_de_l_accise_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_de_l_accise_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_des_taxes_assimilées contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_de_la_base_des_acomptes contenu Ca12_cadre_vi_types.Ligne
   # Ligne 33 (solde dû, cadre III), 54 (TVA nette due), 56 (total à payer).
-  résultat ligne_de_la_tva_due contenu Ligne
-  résultat ligne_de_la_tva_nette_due contenu Ligne
-  résultat ligne_du_total_à_payer contenu Ligne
+  résultat ligne_de_la_tva_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_de_la_tva_nette_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_total_à_payer contenu Ca12_cadre_vi_types.Ligne
 ```
 
 ### Formulaire

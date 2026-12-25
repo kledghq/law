@@ -1,5 +1,7 @@
 > Module Ca12_2026_cadre_iv
 
+> Usage de Ca12_cadre_iv_types
+
 ## Formulaire n° 3517-S-SD 2026, cadre IV : Décompte des taxes assimilées
 
 _Cerfa n° 11417*27, notice n° 51306#18, impots.gouv.fr, retrieved 2026-12-12: 3517-s-sd_5291.pdf, pages 3 à 5; 3517-s-sd_5424.pdf, pages 6 à 9._
@@ -48,29 +50,6 @@ de la taxe sur la publicité imprimée : ligne 47, case 4213, dont le champ
 TaxeÀTaux calcule le montant (Ligne47).
 
 ```catala-metadata
-# Lignes dont le formulaire imprime le taux, et la ligne 94.
-déclaration énumération LigneÀTaux:
-  -- Ligne36
-  -- Ligne38A
-  -- Ligne38B
-  -- Ligne46
-  -- Ligne47
-  -- Ligne67
-  -- Ligne68
-  -- Ligne69
-  -- Ligne70
-  -- Ligne71
-  -- Ligne72
-  -- Ligne73
-  -- Ligne73A
-  -- Ligne76A
-  -- Ligne78A
-  -- Ligne76B
-  -- Ligne78B
-  -- Ligne79
-  -- Ligne80A
-  -- Ligne94
-
 # Lignes dont la base est le total des abonnements (a) et des paiements à
 # l'acte (b).
 déclaration énumération LigneAbonnementsEtActes:
@@ -79,27 +58,13 @@ déclaration énumération LigneAbonnementsEtActes:
   -- Ligne43A
   -- Ligne43B
 
-# Lignes dont le taux est dans la notice (« cf. notice pour les taux
-# applicables »).
-déclaration énumération LigneJeux:
-  -- Ligne74
-  -- Ligne75
-  -- Ligne77A
-  -- Ligne77B
-  -- Ligne80
-
-# Lignes à tarif unitaire.
-déclaration énumération LigneParUnité:
-  -- Ligne44
-  -- Ligne64
-
 déclaration champ d'application TaxesAssimilées:
   # Montant de la taxe de chaque ligne servie, lignes 36 à 94, avant arrondi.
   entrée taxes contenu liste de argent
   résultat total_lignes_36_à_94 contenu argent
 
 déclaration champ d'application TaxeÀTaux:
-  entrée ligne contenu LigneÀTaux
+  entrée ligne contenu Ca12_cadre_iv_types.LigneÀTaux
   entrée base_imposable contenu argent
   résultat taux contenu décimal
   résultat taxe_brute contenu argent
@@ -114,7 +79,7 @@ déclaration champ d'application TaxeSurAbonnementsEtPaiementsÀLActe:
   résultat taxe_brute contenu argent
 
 déclaration champ d'application PrélèvementJeux:
-  entrée ligne contenu LigneJeux
+  entrée ligne contenu Ca12_cadre_iv_types.LigneJeux
   # Date des enjeux ou des opérations taxées, qui fixe le taux.
   entrée date_des_opérations contenu date
   entrée base_imposable contenu argent
@@ -122,7 +87,7 @@ déclaration champ d'application PrélèvementJeux:
   résultat taxe_brute contenu argent
 
 déclaration champ d'application TaxeParUnité:
-  entrée ligne contenu LigneParUnité
+  entrée ligne contenu Ca12_cadre_iv_types.LigneParUnité
   # Nombre d'actes (ligne 44) ou d'établissements (ligne 64).
   entrée quantité contenu entier
   résultat tarif contenu argent
@@ -166,23 +131,13 @@ déclaration arrondi_fiscal contenu argent
   dépend de montant contenu argent
   égal à arrondi de montant
 
-déclaration énumération TaxeSurLesVéhiculesDeTourisme:
-  # CIBS, a du 1° de l'art. L421-94.
-  -- ÉmissionsDeDioxydeDeCarbone
-  # CIBS, b du 1° de l'art. L421-94.
-  -- ÉmissionsDePolluantsAtmosphériques
-
-déclaration énumération LigneDuVéhicule:
-  -- Ligne70B
-  -- Ligne70C
-
 déclaration champ d'application LigneDeTaxeSurLesVéhicules:
-  entrée taxe contenu TaxeSurLesVéhiculesDeTourisme
-  résultat ligne contenu LigneDuVéhicule
+  entrée taxe contenu Ca12_cadre_iv_types.TaxeSurLesVéhiculesDeTourisme
+  résultat ligne contenu Ca12_cadre_iv_types.LigneDuVéhicule
   résultat code contenu entier
 déclaration champ d'application LigneDeTaxeSurLaPublicitéImprimée:
   # Parmi les lignes dont le formulaire imprime le taux.
-  résultat ligne contenu LigneÀTaux
+  résultat ligne contenu Ca12_cadre_iv_types.LigneÀTaux
   résultat code contenu entier
 ```
 
@@ -1002,6 +957,14 @@ champ d'application TaxeÀTaux:
     # 94, taxe sur la mise en relation par voie électronique en vue de
     # fournir certaines prestations de transport : base imposable, case 4322.
     -- Ligne94: 0,46 %
+    # Lignes 42, 43, 43 A et 43 B : en 2026, sur le total des abonnements et
+    # des paiements à l'acte (TaxeSurAbonnementsEtPaiementsÀLActe) ; ligne 4N :
+    # le formulaire de 2026 n'en donne pas le taux.
+    -- Ca12_cadre_iv_types.LigneÀTaux.Ligne42: impossible
+    -- Ca12_cadre_iv_types.LigneÀTaux.Ligne43: impossible
+    -- Ca12_cadre_iv_types.LigneÀTaux.Ligne43A: impossible
+    -- Ca12_cadre_iv_types.LigneÀTaux.Ligne43B: impossible
+    -- Ligne4N: impossible
   définition taxe_brute égal à arrondi_fiscal de ((arrondi_fiscal de base_imposable) * taux)
 
 champ d'application TaxeSurAbonnementsEtPaiementsÀLActe:

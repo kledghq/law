@@ -1,5 +1,7 @@
 > Module F2050_2025_2058_a
 
+> Usage de F2050_2058_a_types
+
 > Usage de F2050_2025_arrondis
 
 ## Formulaire n° 2050-LIASSE 2025, tableau n° 2058-A-SD : Détermination du résultat fiscal
@@ -112,77 +114,9 @@ déclaration champ d'application RésultatFiscal:
   résultat ligne_xn contenu argent
   résultat ligne_xo contenu argent
 
-déclaration énumération Retraitement:
-  # Impôt sur les sociétés comptabilisé en charge.
-  -- ImpôtSurLesSociétés
-  # Taxe sur les véhicules des sociétés (entreprises à l'IS).
-  -- TaxeSurLesVéhiculesDesSociétés
-  # Amortissements excédentaires (art. 39-4 du CGI) et autres amortissements
-  # non déductibles.
-  -- AmortissementsExcédentaires
-  # Rémunérations et avantages personnels non déductibles.
-  -- AvantagesPersonnelsNonDéductibles
-  -- AmendesEtPénalités
-  # Intérêts excédentaires des comptes courants d'associés (art. 39-1-3° et
-  # 212 bis du CGI).
-  -- IntérêtsExcédentairesDesComptesCourants
-  # Créance de report en arrière du déficit (art. 220 quinquies), à déduire.
-  -- CréanceDeReportEnArrière
-  # Provisions et charges à payer non déductibles, dotées dans l'exercice.
-  -- ProvisionsNonDéductibles
-  # Reprises de provisions non déductibles, antérieurement taxées.
-  -- ReprisesDeProvisionsNonDéductibles
-  # Produits de participation du régime des sociétés mères (art. 145 et 216
-  # du CGI), à déduire.
-  -- ProduitsDesSociétésMères
-  # Quote-part de frais et charges restant imposable sur ces produits.
-  -- QuotePartDeFraisEtCharges
-  # Dégrèvement ou excédent d'impôt sur les sociétés comptabilisé en produit,
-  # à déduire.
-  -- DégrèvementDImpôtSurLesSociétés
-  # Taxe sur les actifs non professionnels (art. 235 ter C du CGI), non
-  # déductible (son IX).
-  -- TaxeSurLesActifsNonProfessionnels
-  # Plus-value nette à long terme sur titres de participation imposée au taux
-  # de 0 %, à déduire.
-  -- PlusValueNetteParticipations
-  # Moins-value nette à long terme relevant du taux de 0 %, à réintégrer.
-  -- MoinsValueNetteParticipations
-  # Quote-part de frais et charges de 12 % du montant brut des plus-values
-  # relevant du taux de 0 %, à réintégrer.
-  -- QuotePartSurPlusValues
-  # Réintégration extra-comptable que le tableau ne nomme pas
-  # (« réintégrations diverses »).
-  -- RéintégrationDiverse
-  # Déduction extra-comptable que le tableau ne nomme pas (« déductions
-  # diverses »).
-  -- DéductionDiverse
-  # Résultats bénéficiaires d'une entité établie dans un pays à fiscalité
-  # privilégiée (art. 209 B du CGI), à réintégrer.
-  -- BénéficesArticle209B
-  # Autres charges et dépenses somptuaires (art. 39-4 du CGI).
-  -- DépensesSomptuaires
-
-déclaration énumération LigneDuTableau:
-  -- LigneI7
-  -- LigneWD
-  -- LigneWE
-  -- LigneWF
-  -- LigneWG
-  -- LigneWJ
-  -- LigneXZ
-  -- LigneXG
-  -- LigneWI
-  -- LigneWU
-  -- LigneXA
-  -- LigneWH
-  -- LigneZN
-  -- LigneWQ
-  -- LigneL7
-
 déclaration champ d'application LigneDuRetraitement:
-  entrée retraitement contenu Retraitement
-  résultat ligne contenu LigneDuTableau
+  entrée retraitement contenu F2050_2058_a_types.Retraitement
+  résultat ligne contenu F2050_2058_a_types.LigneDuTableau
   # La case ZI, « dont » de XG, pour la créance de report en arrière.
   résultat dont_zi contenu booléen
   # La case 2A de la ligne XA, pour la quote-part de frais et charges.
@@ -1213,51 +1147,6 @@ LigneDuRetraitement). Le déclarant donne chaque montant ; le champ
 l'arrondit à l'euro et dit si la part tient dans sa case.
 
 ```catala-metadata
-déclaration énumération CaseDont:
-  # Part des loyers dispensés de réintégration (art. 239 sexies D du CGI)
-  # | RB
-  -- RB
-  # Réintégrations diverses, dont zone d'entreprises (activité exonérée)
-  # | SW
-  -- SW
-  # Réintégrations diverses, dont intérêts excédentaires (art. 39-1-3° et
-  # 212 du CGI) | SU
-  -- SU
-  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies)
-  # | X9
-  -- X9
-  # Déductions diverses, dont déduction exceptionnelle simulateur de
-  # conduite (art. 39 decies E) | YH
-  -- YH
-  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies A)
-  # | YA
-  -- YA
-  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies C)
-  # | YC
-  -- YC
-  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies B)
-  # | YB
-  -- YB
-  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies D)
-  # | YD
-  -- YD
-  # Déductions diverses, dont déductions exceptionnelles (art. 39 decies F)
-  # | YI
-  -- YI
-  # Déductions diverses, dont déduction exceptionnelle (art. 39 decies G)
-  # | YL
-  -- YL
-
-déclaration structure PartDUneCase:
-  donnée case_du_renvoi contenu CaseDont
-  # Le montant de la case, arrondi à l'euro.
-  donnée montant contenu argent
-  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
-  # des cases quand le renvoi en appelle plusieurs).
-  donnée montant_de_la_case contenu argent
-  # La part tient dans la case : son montant ne dépasse pas celui de la case.
-  donnée comprise contenu booléen
-
 déclaration champ d'application CasesDont:
   # Les déductions exceptionnelles des articles 39 decies, 39 decies A à 39
   # decies G (cases X9 à YL) s'y donnent ; les exonérations et abattements
@@ -1307,11 +1196,11 @@ déclaration champ d'application CasesDont:
   # XG : déductions diverses à détailler sur feuillet séparé.
   entrée ligne_xg contenu argent
   interne arrondi_de contenu argent dépend de montant contenu argent
-  interne part contenu PartDUneCase
-    dépend de case_du_renvoi contenu CaseDont,
+  interne part contenu F2050_2058_a_types.PartDUneCase
+    dépend de case_du_renvoi contenu F2050_2058_a_types.CaseDont,
               montant contenu argent,
               montant_de_la_case contenu argent
-  résultat renvois contenu liste de PartDUneCase
+  résultat renvois contenu liste de F2050_2058_a_types.PartDUneCase
   # Chaque part tient dans sa case.
   résultat renvois_compris contenu booléen
 ```
@@ -1322,7 +1211,7 @@ champ d'application CasesDont:
     (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
 
   définition part de case_du_renvoi, montant, montant_de_la_case égal à
-    PartDUneCase {
+    F2050_2058_a_types.PartDUneCase {
       -- case_du_renvoi: case_du_renvoi
       -- montant: arrondi_de de montant
       -- montant_de_la_case: montant_de_la_case
@@ -1353,71 +1242,19 @@ Le champ d'application CasesDesListes donne les cases que le champ
 RésultatFiscal prend dans chacune de ses listes, dans leur ordre.
 
 ```catala-metadata
-# Les cases que le champ RésultatFiscal prend dans ses listes (la case ØV,
-# « 0V » dans la notice, est Case0V ; 1F est Case1F).
-déclaration énumération CaseDUneListe:
-  -- WD
-  -- WE
-  -- WF
-  -- WG
-  -- RA
-  -- WI
-  -- WJ
-  -- XX
-  -- XZ
-  -- WL
-  -- L7
-  -- XY
-  -- I7
-  -- I8
-  -- ZN
-  -- WN
-  -- WO
-  -- XR
-  -- WQ
-  -- Y1
-  -- Y3
-  -- HT
-  -- L2
-  -- L5
-  -- Case0V
-  -- K3
-  -- PA
-  -- PP
-  -- Case1F
-  -- XC
-  -- PC
-  -- PB
-  -- WT
-  -- WU
-  -- WV
-  -- WH
-  -- WP
-  -- WW
-  -- XB
-  -- I6
-  -- WZ
-  -- XA
-  -- ZX
-  -- ZY
-  -- XD
-  -- XS
-  -- XG
-  -- Y2
-
 déclaration champ d'application CasesDesListes:
   # La liste charges_non_admises (sous-total XE).
-  résultat charges_non_admises contenu liste de CaseDUneListe
+  résultat charges_non_admises contenu liste de F2050_2058_a_types.CaseDUneListe
   # La liste provisions_amendes_charges_financières (sous-total XW).
-  résultat provisions_amendes_charges_financières contenu liste de CaseDUneListe
+  résultat provisions_amendes_charges_financières contenu liste de F2050_2058_a_types.CaseDUneListe
   # La liste quotes_parts (sous-total K7).
-  résultat quotes_parts contenu liste de CaseDUneListe
+  résultat quotes_parts contenu liste de F2050_2058_a_types.CaseDUneListe
   # La liste autres_réintégrations.
-  résultat autres_réintégrations contenu liste de CaseDUneListe
+  résultat autres_réintégrations contenu liste de F2050_2058_a_types.CaseDUneListe
   # La liste abattements_et_exonérations (sous-total XF).
-  résultat abattements_et_exonérations contenu liste de CaseDUneListe
+  résultat abattements_et_exonérations contenu liste de F2050_2058_a_types.CaseDUneListe
   # La liste autres_déductions.
-  résultat autres_déductions contenu liste de CaseDUneListe
+  résultat autres_déductions contenu liste de F2050_2058_a_types.CaseDUneListe
 ```
 
 ```catala

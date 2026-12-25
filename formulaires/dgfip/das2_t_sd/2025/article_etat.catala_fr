@@ -1,5 +1,7 @@
 > Module Das2_2025_etat
 
+> Usage de Das2_etat_types
+
 ## Formulaire n° DAS2-T-SD 2025, état : État des sommes versées et remarques
 
 _Cerfa n° 10144*30, impots.gouv.fr, retrieved 2026-12-14: das2_5236.pdf, pages 1 à 2._
@@ -33,61 +35,20 @@ nature de chaque somme et la répartition entre les zones 4 et 5 d'un
 bénéficiaire qui perçoit des sommes de deux natures restent au déclarant.
 
 ```catala-metadata
-# Case « Nat. » des zones 4 et 5.
-déclaration énumération Nature:
-  -- HonorairesEtVacations
-  -- Commissions
-  -- Courtages
-  -- Ristournes
-  -- JetonsDePrésence
-  -- DroitsDAuteur
-  -- DroitsDInventeur
-  -- AutresRémunérations
-
-# Le code porté dans la case « Nat. ».
-déclaration énumération CodeNat:
-  -- CodeH
-  -- CodeC
-  -- CodeCO
-  -- CodeR
-  -- CodeJP
-  -- CodeDA
-  -- CodeDI
-  -- CodeAR
-
-# Zones de montant d'un bénéficiaire.
-déclaration énumération Zone:
-  -- Zone4Montant
-  -- Zone5Montant
-  -- Zone6AvantagesEnNature
-  -- Zone7IndemnitésEtRemboursements
-  -- Zone8TvaNetteSurDroitsDAuteur
-  -- Zone9RetenueÀLaSource
-
-# La somme qu'une zone reçoit.
-déclaration énumération Assiette:
-  # Zones 4 à 7 : « MONTANT DES SOMMES VERSÉES (toutes taxes comprises) »,
-  # après déduction de la retenue à la source.
-  -- SommesVerséesToutesTaxesComprises
-  # Zone 8.
-  -- TvaNetteVerséeAuTrésor
-  # Zone 9, case M.
-  -- MontantDeLaRetenue
-
 déclaration champ d'application ColonnesDeLÉtat:
   # « PAYÉS PENDANT L'ANNÉE 2025 »
   résultat année_de_versement contenu entier
-  résultat natures contenu liste de Nature
-  résultat zones contenu liste de Zone
-  résultat zones_totalisées contenu liste de Zone
+  résultat natures contenu liste de Das2_etat_types.Nature
+  résultat zones contenu liste de Das2_etat_types.Zone
+  résultat zones_totalisées contenu liste de Das2_etat_types.Zone
 
 déclaration champ d'application CaseNat:
-  entrée nature contenu Nature
-  résultat code contenu CodeNat
+  entrée nature contenu Das2_etat_types.Nature
+  résultat code contenu Das2_etat_types.CodeNat
 
 déclaration champ d'application ZoneDeLÉtat:
-  entrée zone contenu Zone
-  résultat assiette contenu Assiette
+  entrée zone contenu Das2_etat_types.Zone
+  résultat assiette contenu Das2_etat_types.Assiette
   # La ligne « Totaux généraux des sommes versées » reprend la zone.
   résultat totalisée contenu booléen
 

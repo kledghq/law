@@ -17,153 +17,76 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2050_2058BTypes from "./F2050_2058_b_types.js"
 import * as f2050_2026Arrondis from "./F2050_2026_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 40, 11, 40, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 41, 12, 41, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 42, 12, 42, 32, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 43, 12, 43, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 44, 12, 44, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 45, 12, 45, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 52, 11, 52, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 53, 12, 53, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 54, 12, 54, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 96, 12, 96, 18, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 116, 12, 116, 17, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 122, 5, 122, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 125, 30, 125, 77, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 129, 5, 129, 67, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 130, 42, 130, 56, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 133, 30, 133, 52, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 136, 30, 136, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 140, 5, 140, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 144, 5, 144, 92, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 146, 5, 146, 91, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 253, 5, 267, 68, ["Formulaire", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 276, 27, 276, 89, ["Formulaire", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 423, 11, 423, 21, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 424, 12, 424, 20, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 425, 12, 425, 20, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 427, 12, 427, 32, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 433, 5, 433, 97, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 434, 30, 434, 66, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 435, 30, 435, 60, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 438, 5, 438, 41, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 446, 12, 446, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 451, 23, 457, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 458, 3, 458, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 459, 3, 459, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 460, 3, 460, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 461, 3, 461, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 465, 12, 465, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 468, 23, 474, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 475, 3, 475, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 476, 3, 476, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 477, 3, 477, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 478, 3, 478, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 482, 12, 482, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 485, 23, 491, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 492, 3, 492, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 496, 12, 496, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 499, 23, 502, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 503, 3, 503, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 504, 3, 504, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 508, 12, 508, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 509, 12, 509, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 512, 29, 513, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 514, 3, 514, 41, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 515, 29, 516, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 517, 3, 517, 41, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 518, 3, 519, 63, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 518, 13, 519, 63, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 523, 12, 523, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 526, 23, 526, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 527, 3, 527, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 528, 3, 528, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 528, 13, 528, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 534, 12, 534, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 537, 23, 541, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 542, 3, 542, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 543, 3, 543, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 544, 3, 544, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
-
-export type NatureDuCadreIII =
-  | R.Enum<"CongesAPayer", R.Unit>
-  | R.Enum<"ProvisionsPourRisquesEtCharges", R.Unit>
-  | R.Enum<"ProvisionsPourDepreciation", R.Unit>
-  | R.Enum<"ChargesAPayer", R.Unit>;
-export const NatureDuCadreIII = {
-  CongesAPayer: (v: R.Unit): NatureDuCadreIII => R.inj("CongesAPayer", v, 0),
-  ProvisionsPourRisquesEtCharges: (v: R.Unit): NatureDuCadreIII => R.inj("ProvisionsPourRisquesEtCharges", v, 1),
-  ProvisionsPourDepreciation: (v: R.Unit): NatureDuCadreIII => R.inj("ProvisionsPourDepreciation", v, 2),
-  ChargesAPayer: (v: R.Unit): NatureDuCadreIII => R.inj("ChargesAPayer", v, 3),
-} as const
-
-export type CaseDuCadreIII =
-  | R.Enum<"CaseZV", R.Unit>
-  | R.Enum<"CaseZW", R.Unit>
-  | R.Enum<"Case8X", R.Unit>
-  | R.Enum<"Case8Y", R.Unit>
-  | R.Enum<"Case8Z", R.Unit>
-  | R.Enum<"Case9A", R.Unit>
-  | R.Enum<"Case9B", R.Unit>
-  | R.Enum<"Case9C", R.Unit>
-  | R.Enum<"Case9D", R.Unit>
-  | R.Enum<"Case9E", R.Unit>
-  | R.Enum<"Case9F", R.Unit>
-  | R.Enum<"Case9G", R.Unit>
-  | R.Enum<"Case9H", R.Unit>
-  | R.Enum<"Case9J", R.Unit>
-  | R.Enum<"Case9K", R.Unit>
-  | R.Enum<"Case9L", R.Unit>
-  | R.Enum<"Case9M", R.Unit>
-  | R.Enum<"Case9N", R.Unit>
-  | R.Enum<"Case9P", R.Unit>
-  | R.Enum<"Case9R", R.Unit>
-  | R.Enum<"Case9S", R.Unit>
-  | R.Enum<"Case9T", R.Unit>;
-export const CaseDuCadreIII = {
-  CaseZV: (v: R.Unit): CaseDuCadreIII => R.inj("CaseZV", v, 0),
-  CaseZW: (v: R.Unit): CaseDuCadreIII => R.inj("CaseZW", v, 1),
-  Case8X: (v: R.Unit): CaseDuCadreIII => R.inj("Case8X", v, 2),
-  Case8Y: (v: R.Unit): CaseDuCadreIII => R.inj("Case8Y", v, 3),
-  Case8Z: (v: R.Unit): CaseDuCadreIII => R.inj("Case8Z", v, 4),
-  Case9A: (v: R.Unit): CaseDuCadreIII => R.inj("Case9A", v, 5),
-  Case9B: (v: R.Unit): CaseDuCadreIII => R.inj("Case9B", v, 6),
-  Case9C: (v: R.Unit): CaseDuCadreIII => R.inj("Case9C", v, 7),
-  Case9D: (v: R.Unit): CaseDuCadreIII => R.inj("Case9D", v, 8),
-  Case9E: (v: R.Unit): CaseDuCadreIII => R.inj("Case9E", v, 9),
-  Case9F: (v: R.Unit): CaseDuCadreIII => R.inj("Case9F", v, 10),
-  Case9G: (v: R.Unit): CaseDuCadreIII => R.inj("Case9G", v, 11),
-  Case9H: (v: R.Unit): CaseDuCadreIII => R.inj("Case9H", v, 12),
-  Case9J: (v: R.Unit): CaseDuCadreIII => R.inj("Case9J", v, 13),
-  Case9K: (v: R.Unit): CaseDuCadreIII => R.inj("Case9K", v, 14),
-  Case9L: (v: R.Unit): CaseDuCadreIII => R.inj("Case9L", v, 15),
-  Case9M: (v: R.Unit): CaseDuCadreIII => R.inj("Case9M", v, 16),
-  Case9N: (v: R.Unit): CaseDuCadreIII => R.inj("Case9N", v, 17),
-  Case9P: (v: R.Unit): CaseDuCadreIII => R.inj("Case9P", v, 18),
-  Case9R: (v: R.Unit): CaseDuCadreIII => R.inj("Case9R", v, 19),
-  Case9S: (v: R.Unit): CaseDuCadreIII => R.inj("Case9S", v, 20),
-  Case9T: (v: R.Unit): CaseDuCadreIII => R.inj("Case9T", v, 21),
-} as const
-
-export type CaseDesDeficits =
-  | R.Enum<"CaseK4", R.Unit>
-  | R.Enum<"CaseK4Bis", R.Unit>
-  | R.Enum<"CaseK4Ter", R.Unit>
-  | R.Enum<"CaseK5", R.Unit>
-  | R.Enum<"CaseK6", R.Unit>
-  | R.Enum<"CaseYJ", R.Unit>
-  | R.Enum<"CaseYK", R.Unit>;
-export const CaseDesDeficits = {
-  CaseK4: (v: R.Unit): CaseDesDeficits => R.inj("CaseK4", v, 0),
-  CaseK4Bis: (v: R.Unit): CaseDesDeficits => R.inj("CaseK4Bis", v, 1),
-  CaseK4Ter: (v: R.Unit): CaseDesDeficits => R.inj("CaseK4Ter", v, 2),
-  CaseK5: (v: R.Unit): CaseDesDeficits => R.inj("CaseK5", v, 3),
-  CaseK6: (v: R.Unit): CaseDesDeficits => R.inj("CaseK6", v, 4),
-  CaseYJ: (v: R.Unit): CaseDesDeficits => R.inj("CaseYJ", v, 5),
-  CaseYK: (v: R.Unit): CaseDesDeficits => R.inj("CaseYK", v, 6),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 42, 11, 42, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 43, 12, 43, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 44, 12, 44, 32, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 45, 12, 45, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 46, 12, 46, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 47, 12, 47, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 54, 11, 54, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 55, 12, 55, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 56, 12, 56, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 62, 12, 62, 18, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 66, 12, 66, 17, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 72, 5, 72, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 75, 30, 75, 77, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 79, 5, 79, 67, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 80, 42, 80, 56, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 83, 30, 83, 52, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 86, 30, 86, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 90, 5, 90, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 94, 5, 94, 92, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 96, 5, 96, 91, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 203, 5, 217, 87, ["Formulaire", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 226, 27, 226, 89, ["Formulaire", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 373, 11, 373, 21, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 374, 12, 374, 20, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 375, 12, 375, 20, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 377, 12, 377, 32, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 383, 5, 383, 97, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 384, 30, 384, 66, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 385, 30, 385, 60, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 388, 5, 388, 41, ["Cadre II et méthode par composants", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 396, 12, 396, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 401, 23, 407, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 408, 3, 408, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 409, 3, 409, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 410, 3, 410, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 411, 3, 411, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 415, 12, 415, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 418, 23, 424, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 425, 3, 425, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 426, 3, 426, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 427, 3, 427, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 428, 3, 428, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 432, 12, 432, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 435, 23, 441, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 442, 3, 442, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 446, 12, 446, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 449, 23, 452, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 453, 3, 453, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 454, 3, 454, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 458, 12, 458, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 459, 12, 459, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 462, 29, 463, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 464, 3, 464, 41, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 465, 29, 466, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 467, 3, 467, 41, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 468, 3, 469, 82, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 468, 13, 469, 82, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 473, 12, 473, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 476, 23, 476, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 477, 3, 477, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 478, 3, 478, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 478, 13, 478, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 484, 12, 484, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 487, 23, 491, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 492, 3, 492, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 493, 3, 493, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_b.catala_fr", 494, 3, 494, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles"])
 
 export interface SuiviDesDeficits {
   readonly ligneK5: R.Money;
@@ -178,17 +101,12 @@ export interface ProvisionsNonDeductibles {
   readonly ligneYo: R.Money;
 }
 
-export interface LigneDuCadreIII {
-  readonly dotation: CaseDuCadreIII;
-  readonly reprise: CaseDuCadreIII;
-}
-
 export interface CasesDuCadreIII {
-  readonly lignes: readonly (LigneDuCadreIII)[];
+  readonly lignes: readonly (f2050_2058BTypes.LigneDuCadreIII)[];
 }
 
 export interface CasesDesDeficits {
-  readonly cases: readonly (CaseDesDeficits)[];
+  readonly cases: readonly (f2050_2058BTypes.CaseDesDeficits)[];
 }
 
 export interface CadreIIEtComposants {
@@ -240,7 +158,7 @@ export interface ProvisionsNonDeductiblesIn {
 }
 
 export interface CasesDuCadreIIIIn {
-  readonly natureIn: NatureDuCadreIII;
+  readonly natureIn: f2050_2058BTypes.NatureDuCadreIII;
 }
 
 export interface CasesDesDeficitsIn {
@@ -412,11 +330,11 @@ export function provisionsNonDeductibles(provisionsNonDeductiblesIn: ProvisionsN
 }
 
 export function casesDuCadreIII(casesDuCadreIIIIn: CasesDuCadreIIIIn): CasesDuCadreIII {
-  let nature!: NatureDuCadreIII;
-  let lignes!: readonly (LigneDuCadreIII)[];
-  let lignes__1!: readonly (LigneDuCadreIII)[];
-  let lignes__2!: R.Option<readonly [readonly (LigneDuCadreIII)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (LigneDuCadreIII)[], R.SourcePosition];
+  let nature!: f2050_2058BTypes.NatureDuCadreIII;
+  let lignes!: readonly (f2050_2058BTypes.LigneDuCadreIII)[];
+  let lignes__1!: readonly (f2050_2058BTypes.LigneDuCadreIII)[];
+  let lignes__2!: R.Option<readonly [readonly (f2050_2058BTypes.LigneDuCadreIII)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2050_2058BTypes.LigneDuCadreIII)[], R.SourcePosition];
   nature = casesDuCadreIIIIn.natureIn;
   if (nature.tag === "CongesAPayer") {
     lignes__1 = [{ dotation: R.inj("CaseZV", R.UNIT, 0), reprise: R.inj("CaseZW", R.UNIT, 1) }];
@@ -442,9 +360,9 @@ export function casesDuCadreIII(casesDuCadreIIIIn: CasesDuCadreIIIIn): CasesDuCa
 }
 
 export function casesDesDeficits(casesDesDeficitsIn: CasesDesDeficitsIn): CasesDesDeficits {
-  let cases!: readonly (CaseDesDeficits)[];
-  let cases__1!: R.Option<readonly [readonly (CaseDesDeficits)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (CaseDesDeficits)[], R.SourcePosition];
+  let cases!: readonly (f2050_2058BTypes.CaseDesDeficits)[];
+  let cases__1!: R.Option<readonly [readonly (f2050_2058BTypes.CaseDesDeficits)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2050_2058BTypes.CaseDesDeficits)[], R.SourcePosition];
   cases__1 = R.present([[R.inj("CaseK4", R.UNIT, 0), R.inj("CaseK4Bis", R.UNIT, 1), R.inj("CaseK4Ter", R.UNIT, 2), R.inj("CaseK5", R.UNIT, 3), R.inj("CaseK6", R.UNIT, 4), R.inj("CaseYJ", R.UNIT, 5), R.inj("CaseYK", R.UNIT, 6)], loc[21]] as const);
   if (cases__1.tag === "Absent") {
     R.error("NoValue", loc[10]);
@@ -644,7 +562,7 @@ export function testCasesDuCadreIII(testCasesDuCadreIIIIn: TestCasesDuCadreIIIIn
   let result__1!: CasesDuCadreIII;
   let result1__1!: CasesDuCadreIII;
   let charges__1!: R.Option<readonly [CasesDuCadreIII, R.SourcePosition]>;
-  let testCasesDuCadreIII__1!: ((a0: LigneDuCadreIII) => boolean);
+  let testCasesDuCadreIII__1!: ((a0: f2050_2058BTypes.LigneDuCadreIII) => boolean);
   result = casesDuCadreIII({ natureIn: R.inj("ProvisionsPourRisquesEtCharges", R.UNIT, 1) });
   result1 = { lignes: result.lignes };
   risques__1 = R.present([result1, loc[51]] as const);
@@ -673,7 +591,7 @@ export function testCasesDuCadreIII(testCasesDuCadreIIIIn: TestCasesDuCadreIIIIn
     charges;
     R.error("AssertionFailed", loc[54]);
   }
-  testCasesDuCadreIII__1 = (x: LigneDuCadreIII): boolean => {
+  testCasesDuCadreIII__1 = (x: f2050_2058BTypes.LigneDuCadreIII): boolean => {
                              return R.eq(loc[56], { dotation: R.inj("Case9S", R.UNIT, 20), reprise: R.inj("Case9T", R.UNIT, 21) }, x);
   };
   if ((!(R.find(testCasesDuCadreIII__1, charges.lignes).tag === "Present"))) {
@@ -689,7 +607,7 @@ export function testCasesDesDeficits(testCasesDesDeficitsIn: TestCasesDesDeficit
   let result1!: CasesDesDeficits;
   let r__1!: R.Option<readonly [CasesDesDeficits, R.SourcePosition]>;
   let arg!: readonly [CasesDesDeficits, R.SourcePosition];
-  let testCasesDesDeficits__1!: ((a0: CaseDesDeficits) => boolean);
+  let testCasesDesDeficits__1!: ((a0: f2050_2058BTypes.CaseDesDeficits) => boolean);
   result = casesDesDeficits({  });
   result1 = { cases: result.cases };
   r__1 = R.present([result1, loc[58]] as const);
@@ -704,7 +622,7 @@ export function testCasesDesDeficits(testCasesDesDeficitsIn: TestCasesDesDeficit
     r;
     R.error("AssertionFailed", loc[59]);
   }
-  testCasesDesDeficits__1 = (x: CaseDesDeficits): boolean => {
+  testCasesDesDeficits__1 = (x: f2050_2058BTypes.CaseDesDeficits): boolean => {
                               return R.eq(loc[61], R.inj("CaseK4Ter", R.UNIT, 2), x);
   };
   if ((!(R.find(testCasesDesDeficits__1, r.cases).tag === "Present"))) {
@@ -890,3 +808,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2050_2058_b_types.js'

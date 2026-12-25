@@ -17,330 +17,133 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2033_2033DTypes from "./F2033_2033_d_types.js"
 import * as f2033_2026Arrondis from "./F2033_2026_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 47, 11, 47, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P1 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 48, 12, 48, 23, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P2 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 49, 12, 49, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P3 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 50, 12, 50, 29, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P4 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 51, 12, 51, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P5 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 58, 11, 58, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P6 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 59, 12, 59, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P7 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 60, 12, 60, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P8 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 65, 11, 65, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P9 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 66, 12, 66, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P10 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 73, 11, 73, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P11 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 74, 12, 74, 32, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P12 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 75, 12, 75, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P13 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 76, 12, 76, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P14 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 87, 11, 87, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P15 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 88, 12, 88, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P16 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 89, 12, 89, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P17 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 90, 12, 90, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P18 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 91, 12, 91, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P19 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 92, 12, 92, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P20 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 93, 12, 93, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P21 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 94, 12, 94, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P22 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 95, 12, 95, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P23 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 96, 12, 96, 25, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 116, 12, 116, 17, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 142, 11, 142, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 143, 12, 143, 19, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 144, 12, 144, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 145, 12, 145, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 151, 5, 151, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 154, 5, 154, 88, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 156, 5, 156, 96, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P32 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 158, 5, 158, 94, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P33 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 159, 31, 159, 84, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 163, 5, 163, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P35 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 166, 5, 166, 92, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 168, 5, 168, 91, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P37 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 172, 5, 172, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P38 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 176, 5, 176, 92, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 180, 5, 180, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P40 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 186, 5, 186, 84, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 187, 42, 187, 57, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P42 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 190, 31, 190, 66, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 349, 27, 349, 96, ["Formulaire", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P44 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 659, 5, 659, 97, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P45 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 663, 31, 663, 69, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P46 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 664, 31, 664, 57, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P47 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 665, 31, 665, 74, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P48 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 668, 31, 668, 58, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P49 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 669, 31, 669, 77, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P50 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 670, 31, 670, 68, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P51 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 671, 31, 671, 58, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P52 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 672, 31, 672, 70, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P53 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 674, 5, 674, 51, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P54 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 681, 5, 681, 97, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P55 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 689, 5, 705, 67, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P56 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 709, 31, 709, 71, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P57 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 710, 31, 710, 77, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P58 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 860, 12, 860, 18, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P59 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 868, 12, 868, 18, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P60 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 873, 28, 907, 4, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P61 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 910, 29, 910, 56, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P62 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 915, 5, 921, 49, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P63 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 915, 22, 915, 29, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P64 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 929, 12, 929, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P65 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 932, 23, 936, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P66 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 937, 3, 937, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P67 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 938, 3, 938, 44, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P68 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 939, 3, 939, 42, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P69 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 940, 3, 940, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P70 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 944, 12, 944, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P71 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 947, 23, 950, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P72 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 951, 3, 951, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P73 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 952, 3, 952, 32, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P74 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 956, 12, 956, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P75 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 959, 23, 961, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P76 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 962, 3, 962, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P77 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 966, 12, 966, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P78 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 970, 23, 975, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P79 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 976, 3, 976, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P80 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 977, 3, 977, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P81 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 978, 3, 978, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P82 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 982, 12, 982, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P83 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 985, 23, 990, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P84 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 991, 3, 991, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P85 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 992, 3, 992, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P86 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 996, 12, 996, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P87 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 999, 23, 1004, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P88 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1005, 3, 1005, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P89 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1009, 12, 1009, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P90 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1013, 23, 1022, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P91 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1023, 3, 1023, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P92 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1024, 3, 1024, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P93 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1025, 3, 1025, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P94 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1026, 3, 1026, 28, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P95 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1030, 12, 1030, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P96 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1033, 23, 1033, 51, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P97 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1034, 3, 1034, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P98 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1035, 3, 1035, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P99 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1035, 13, 1035, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P100 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1039, 12, 1039, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P101 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1040, 12, 1040, 19, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P102 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1043, 32, 1049, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P103 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1050, 3, 1050, 46, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P104 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1051, 3, 1051, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P105 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1052, 3, 1052, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P106 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1053, 29, 1059, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P107 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1060, 3, 1060, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P108 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1061, 3, 1061, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P109 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1062, 3, 1062, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P110 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1068, 12, 1068, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P111 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1069, 12, 1069, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P112 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1072, 23, 1072, 50, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P113 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1073, 3, 1073, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P114 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1074, 23, 1074, 116, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P115 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1075, 3, 1075, 81, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P116 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1075, 45, 1075, 81, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P117 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1081, 12, 1081, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P118 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1084, 23, 1084, 116, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P119 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1086, 3, 1086, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P120 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1087, 3, 1087, 79, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P121 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1088, 3, 1088, 102, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P122 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1088, 45, 1088, 70, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-const $P123 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 1088, 74, 1088, 102, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
-
-export type CaseDesDeficits =
-  | R.Enum<"Case982", R.Unit>
-  | R.Enum<"Case982Bis", R.Unit>
-  | R.Enum<"Case982Ter", R.Unit>
-  | R.Enum<"Case983", R.Unit>
-  | R.Enum<"Case984", R.Unit>
-  | R.Enum<"Case860", R.Unit>
-  | R.Enum<"Case870", R.Unit>;
-export const CaseDesDeficits = {
-  Case982: (v: R.Unit): CaseDesDeficits => R.inj("Case982", v, 0),
-  Case982Bis: (v: R.Unit): CaseDesDeficits => R.inj("Case982Bis", v, 1),
-  Case982Ter: (v: R.Unit): CaseDesDeficits => R.inj("Case982Ter", v, 2),
-  Case983: (v: R.Unit): CaseDesDeficits => R.inj("Case983", v, 3),
-  Case984: (v: R.Unit): CaseDesDeficits => R.inj("Case984", v, 4),
-  Case860: (v: R.Unit): CaseDesDeficits => R.inj("Case860", v, 5),
-  Case870: (v: R.Unit): CaseDesDeficits => R.inj("Case870", v, 6),
-} as const
-
-export type CaseDuFormulaire =
-  | R.Enum<"Case600", R.Unit>
-  | R.Enum<"Case602", R.Unit>
-  | R.Enum<"Case604", R.Unit>
-  | R.Enum<"Case606", R.Unit>
-  | R.Enum<"Case601", R.Unit>
-  | R.Enum<"Case603", R.Unit>
-  | R.Enum<"Case605", R.Unit>
-  | R.Enum<"Case607", R.Unit>
-  | R.Enum<"Case610", R.Unit>
-  | R.Enum<"Case612", R.Unit>
-  | R.Enum<"Case614", R.Unit>
-  | R.Enum<"Case616", R.Unit>
-  | R.Enum<"Case620", R.Unit>
-  | R.Enum<"Case622", R.Unit>
-  | R.Enum<"Case624", R.Unit>
-  | R.Enum<"Case626", R.Unit>
-  | R.Enum<"Case630", R.Unit>
-  | R.Enum<"Case632", R.Unit>
-  | R.Enum<"Case634", R.Unit>
-  | R.Enum<"Case636", R.Unit>
-  | R.Enum<"Case640", R.Unit>
-  | R.Enum<"Case642", R.Unit>
-  | R.Enum<"Case644", R.Unit>
-  | R.Enum<"Case646", R.Unit>
-  | R.Enum<"Case650", R.Unit>
-  | R.Enum<"Case652", R.Unit>
-  | R.Enum<"Case654", R.Unit>
-  | R.Enum<"Case656", R.Unit>
-  | R.Enum<"Case660", R.Unit>
-  | R.Enum<"Case662", R.Unit>
-  | R.Enum<"Case664", R.Unit>
-  | R.Enum<"Case666", R.Unit>
-  | R.Enum<"Case680", R.Unit>
-  | R.Enum<"Case682", R.Unit>
-  | R.Enum<"Case684", R.Unit>
-  | R.Enum<"Case686", R.Unit>
-  | R.Enum<"Case681", R.Unit>
-  | R.Enum<"Case683", R.Unit>
-  | R.Enum<"Case700", R.Unit>
-  | R.Enum<"Case705", R.Unit>
-  | R.Enum<"Case710", R.Unit>
-  | R.Enum<"Case715", R.Unit>
-  | R.Enum<"Case720", R.Unit>
-  | R.Enum<"Case725", R.Unit>
-  | R.Enum<"Case730", R.Unit>
-  | R.Enum<"Case735", R.Unit>
-  | R.Enum<"Case740", R.Unit>
-  | R.Enum<"Case745", R.Unit>
-  | R.Enum<"Case750", R.Unit>
-  | R.Enum<"Case755", R.Unit>
-  | R.Enum<"Case760", R.Unit>
-  | R.Enum<"Case765", R.Unit>
-  | R.Enum<"Case770", R.Unit>
-  | R.Enum<"Case775", R.Unit>;
-export const CaseDuFormulaire = {
-  Case600: (v: R.Unit): CaseDuFormulaire => R.inj("Case600", v, 0),
-  Case602: (v: R.Unit): CaseDuFormulaire => R.inj("Case602", v, 1),
-  Case604: (v: R.Unit): CaseDuFormulaire => R.inj("Case604", v, 2),
-  Case606: (v: R.Unit): CaseDuFormulaire => R.inj("Case606", v, 3),
-  Case601: (v: R.Unit): CaseDuFormulaire => R.inj("Case601", v, 4),
-  Case603: (v: R.Unit): CaseDuFormulaire => R.inj("Case603", v, 5),
-  Case605: (v: R.Unit): CaseDuFormulaire => R.inj("Case605", v, 6),
-  Case607: (v: R.Unit): CaseDuFormulaire => R.inj("Case607", v, 7),
-  Case610: (v: R.Unit): CaseDuFormulaire => R.inj("Case610", v, 8),
-  Case612: (v: R.Unit): CaseDuFormulaire => R.inj("Case612", v, 9),
-  Case614: (v: R.Unit): CaseDuFormulaire => R.inj("Case614", v, 10),
-  Case616: (v: R.Unit): CaseDuFormulaire => R.inj("Case616", v, 11),
-  Case620: (v: R.Unit): CaseDuFormulaire => R.inj("Case620", v, 12),
-  Case622: (v: R.Unit): CaseDuFormulaire => R.inj("Case622", v, 13),
-  Case624: (v: R.Unit): CaseDuFormulaire => R.inj("Case624", v, 14),
-  Case626: (v: R.Unit): CaseDuFormulaire => R.inj("Case626", v, 15),
-  Case630: (v: R.Unit): CaseDuFormulaire => R.inj("Case630", v, 16),
-  Case632: (v: R.Unit): CaseDuFormulaire => R.inj("Case632", v, 17),
-  Case634: (v: R.Unit): CaseDuFormulaire => R.inj("Case634", v, 18),
-  Case636: (v: R.Unit): CaseDuFormulaire => R.inj("Case636", v, 19),
-  Case640: (v: R.Unit): CaseDuFormulaire => R.inj("Case640", v, 20),
-  Case642: (v: R.Unit): CaseDuFormulaire => R.inj("Case642", v, 21),
-  Case644: (v: R.Unit): CaseDuFormulaire => R.inj("Case644", v, 22),
-  Case646: (v: R.Unit): CaseDuFormulaire => R.inj("Case646", v, 23),
-  Case650: (v: R.Unit): CaseDuFormulaire => R.inj("Case650", v, 24),
-  Case652: (v: R.Unit): CaseDuFormulaire => R.inj("Case652", v, 25),
-  Case654: (v: R.Unit): CaseDuFormulaire => R.inj("Case654", v, 26),
-  Case656: (v: R.Unit): CaseDuFormulaire => R.inj("Case656", v, 27),
-  Case660: (v: R.Unit): CaseDuFormulaire => R.inj("Case660", v, 28),
-  Case662: (v: R.Unit): CaseDuFormulaire => R.inj("Case662", v, 29),
-  Case664: (v: R.Unit): CaseDuFormulaire => R.inj("Case664", v, 30),
-  Case666: (v: R.Unit): CaseDuFormulaire => R.inj("Case666", v, 31),
-  Case680: (v: R.Unit): CaseDuFormulaire => R.inj("Case680", v, 32),
-  Case682: (v: R.Unit): CaseDuFormulaire => R.inj("Case682", v, 33),
-  Case684: (v: R.Unit): CaseDuFormulaire => R.inj("Case684", v, 34),
-  Case686: (v: R.Unit): CaseDuFormulaire => R.inj("Case686", v, 35),
-  Case681: (v: R.Unit): CaseDuFormulaire => R.inj("Case681", v, 36),
-  Case683: (v: R.Unit): CaseDuFormulaire => R.inj("Case683", v, 37),
-  Case700: (v: R.Unit): CaseDuFormulaire => R.inj("Case700", v, 38),
-  Case705: (v: R.Unit): CaseDuFormulaire => R.inj("Case705", v, 39),
-  Case710: (v: R.Unit): CaseDuFormulaire => R.inj("Case710", v, 40),
-  Case715: (v: R.Unit): CaseDuFormulaire => R.inj("Case715", v, 41),
-  Case720: (v: R.Unit): CaseDuFormulaire => R.inj("Case720", v, 42),
-  Case725: (v: R.Unit): CaseDuFormulaire => R.inj("Case725", v, 43),
-  Case730: (v: R.Unit): CaseDuFormulaire => R.inj("Case730", v, 44),
-  Case735: (v: R.Unit): CaseDuFormulaire => R.inj("Case735", v, 45),
-  Case740: (v: R.Unit): CaseDuFormulaire => R.inj("Case740", v, 46),
-  Case745: (v: R.Unit): CaseDuFormulaire => R.inj("Case745", v, 47),
-  Case750: (v: R.Unit): CaseDuFormulaire => R.inj("Case750", v, 48),
-  Case755: (v: R.Unit): CaseDuFormulaire => R.inj("Case755", v, 49),
-  Case760: (v: R.Unit): CaseDuFormulaire => R.inj("Case760", v, 50),
-  Case765: (v: R.Unit): CaseDuFormulaire => R.inj("Case765", v, 51),
-  Case770: (v: R.Unit): CaseDuFormulaire => R.inj("Case770", v, 52),
-  Case775: (v: R.Unit): CaseDuFormulaire => R.inj("Case775", v, 53),
-} as const
-
-export type LigneDuTableau =
-  | R.Enum<"AmortissementsDerogatoires", R.Unit>
-  | R.Enum<"MajorationsExceptionnelles", R.Unit>
-  | R.Enum<"AutresProvisionsReglementees", R.Unit>
-  | R.Enum<"ProvisionsPourRisquesEtCharges", R.Unit>
-  | R.Enum<"DepreciationSurImmobilisations", R.Unit>
-  | R.Enum<"DepreciationSurStocks", R.Unit>
-  | R.Enum<"DepreciationSurComptesClients", R.Unit>
-  | R.Enum<"AutresProvisionsPourDepreciation", R.Unit>
-  | R.Enum<"TotalDuReleve", R.Unit>
-  | R.Enum<"FondsCommercial", R.Unit>
-  | R.Enum<"AutresImmobilisationsIncorporelles", R.Unit>
-  | R.Enum<"Terrains", R.Unit>
-  | R.Enum<"Constructions", R.Unit>
-  | R.Enum<"InstallationsTechniques", R.Unit>
-  | R.Enum<"InstallationsGenerales", R.Unit>
-  | R.Enum<"MaterielDeTransport", R.Unit>
-  | R.Enum<"AutresImmobilisationsCorporelles", R.Unit>
-  | R.Enum<"TotalDesAmortissementsDerogatoires", R.Unit>;
-export const LigneDuTableau = {
-  AmortissementsDerogatoires: (v: R.Unit): LigneDuTableau => R.inj("AmortissementsDerogatoires", v, 0),
-  MajorationsExceptionnelles: (v: R.Unit): LigneDuTableau => R.inj("MajorationsExceptionnelles", v, 1),
-  AutresProvisionsReglementees: (v: R.Unit): LigneDuTableau => R.inj("AutresProvisionsReglementees", v, 2),
-  ProvisionsPourRisquesEtCharges: (v: R.Unit): LigneDuTableau => R.inj("ProvisionsPourRisquesEtCharges", v, 3),
-  DepreciationSurImmobilisations: (v: R.Unit): LigneDuTableau => R.inj("DepreciationSurImmobilisations", v, 4),
-  DepreciationSurStocks: (v: R.Unit): LigneDuTableau => R.inj("DepreciationSurStocks", v, 5),
-  DepreciationSurComptesClients: (v: R.Unit): LigneDuTableau => R.inj("DepreciationSurComptesClients", v, 6),
-  AutresProvisionsPourDepreciation: (v: R.Unit): LigneDuTableau => R.inj("AutresProvisionsPourDepreciation", v, 7),
-  TotalDuReleve: (v: R.Unit): LigneDuTableau => R.inj("TotalDuReleve", v, 8),
-  FondsCommercial: (v: R.Unit): LigneDuTableau => R.inj("FondsCommercial", v, 9),
-  AutresImmobilisationsIncorporelles: (v: R.Unit): LigneDuTableau => R.inj("AutresImmobilisationsIncorporelles", v, 10),
-  Terrains: (v: R.Unit): LigneDuTableau => R.inj("Terrains", v, 11),
-  Constructions: (v: R.Unit): LigneDuTableau => R.inj("Constructions", v, 12),
-  InstallationsTechniques: (v: R.Unit): LigneDuTableau => R.inj("InstallationsTechniques", v, 13),
-  InstallationsGenerales: (v: R.Unit): LigneDuTableau => R.inj("InstallationsGenerales", v, 14),
-  MaterielDeTransport: (v: R.Unit): LigneDuTableau => R.inj("MaterielDeTransport", v, 15),
-  AutresImmobilisationsCorporelles: (v: R.Unit): LigneDuTableau => R.inj("AutresImmobilisationsCorporelles", v, 16),
-  TotalDesAmortissementsDerogatoires: (v: R.Unit): LigneDuTableau => R.inj("TotalDesAmortissementsDerogatoires", v, 17),
-} as const
-
-export type RoleDeLaLigne =
-  | R.Enum<"Montant", R.Unit>
-  | R.Enum<"Total", R.Unit>
-  | R.Enum<"Dont", LigneDuTableau>;
-export const RoleDeLaLigne = {
-  Montant: (v: R.Unit): RoleDeLaLigne => R.inj("Montant", v, 0),
-  Total: (v: R.Unit): RoleDeLaLigne => R.inj("Total", v, 1),
-  Dont: (v: LigneDuTableau): RoleDeLaLigne => R.inj("Dont", v, 2),
-} as const
-
-export type CadreDuTableau =
-  | R.Enum<"CadreA", R.Unit>
-  | R.Enum<"CadreB", R.Unit>;
-export const CadreDuTableau = {
-  CadreA: (v: R.Unit): CadreDuTableau => R.inj("CadreA", v, 0),
-  CadreB: (v: R.Unit): CadreDuTableau => R.inj("CadreB", v, 1),
-} as const
-
-export type SoldeRetenu =
-  | R.Enum<"TousSoldes", R.Unit>
-  | R.Enum<"SoldeDebiteur", R.Unit>
-  | R.Enum<"SoldeCrediteur", R.Unit>;
-export const SoldeRetenu = {
-  TousSoldes: (v: R.Unit): SoldeRetenu => R.inj("TousSoldes", v, 0),
-  SoldeDebiteur: (v: R.Unit): SoldeRetenu => R.inj("SoldeDebiteur", v, 1),
-  SoldeCrediteur: (v: R.Unit): SoldeRetenu => R.inj("SoldeCrediteur", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 49, 11, 49, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P1 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 50, 12, 50, 23, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P2 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 51, 12, 51, 31, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P3 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 52, 12, 52, 29, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P4 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 53, 12, 53, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P5 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 60, 11, 60, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P6 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 61, 12, 61, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P7 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 62, 12, 62, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P8 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 67, 11, 67, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P9 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 68, 12, 68, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P10 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 75, 11, 75, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P11 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 76, 12, 76, 32, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P12 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 77, 12, 77, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P13 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 78, 12, 78, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P14 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 89, 11, 89, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P15 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 90, 12, 90, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P16 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 91, 12, 91, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P17 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 92, 12, 92, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P18 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 93, 12, 93, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P19 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 94, 12, 94, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P20 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 95, 12, 95, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P21 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 96, 12, 96, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P22 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 97, 12, 97, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P23 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 98, 12, 98, 25, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 102, 12, 102, 17, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 128, 11, 128, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 129, 12, 129, 19, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 130, 12, 130, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 131, 12, 131, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 137, 5, 137, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 140, 5, 140, 88, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 142, 5, 142, 96, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P32 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 144, 5, 144, 94, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P33 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 145, 31, 145, 84, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 149, 5, 149, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P35 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 152, 5, 152, 92, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 154, 5, 154, 91, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P37 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 158, 5, 158, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P38 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 162, 5, 162, 92, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 166, 5, 166, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P40 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 172, 5, 172, 84, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 173, 42, 173, 57, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P42 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 176, 31, 176, 66, ["Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 335, 27, 335, 96, ["Formulaire", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P44 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 645, 5, 645, 97, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P45 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 649, 31, 649, 69, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P46 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 650, 31, 650, 57, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P47 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 651, 31, 651, 74, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P48 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 654, 31, 654, 58, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P49 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 655, 31, 655, 77, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P50 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 656, 31, 656, 68, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P51 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 657, 31, 657, 58, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P52 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 658, 31, 658, 70, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P53 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 660, 5, 660, 51, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P54 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 667, 5, 667, 97, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P55 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 675, 5, 691, 67, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P56 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 695, 31, 695, 71, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P57 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 696, 31, 696, 77, ["Notice", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P58 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 723, 12, 723, 18, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P59 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 731, 12, 731, 18, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P60 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 736, 28, 770, 4, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P61 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 773, 29, 773, 56, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P62 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 778, 5, 784, 49, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P63 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 778, 22, 778, 29, ["Lignes du tableau et comptes", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P64 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 792, 12, 792, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P65 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 795, 23, 799, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P66 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 800, 3, 800, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P67 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 801, 3, 801, 44, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P68 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 802, 3, 802, 42, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P69 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 803, 3, 803, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P70 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 807, 12, 807, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P71 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 810, 23, 813, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P72 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 814, 3, 814, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P73 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 815, 3, 815, 32, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P74 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 819, 12, 819, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P75 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 822, 23, 824, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P76 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 825, 3, 825, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P77 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 829, 12, 829, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P78 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 833, 23, 838, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P79 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 839, 3, 839, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P80 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 840, 3, 840, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P81 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 841, 3, 841, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P82 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 845, 12, 845, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P83 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 848, 23, 853, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P84 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 854, 3, 854, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P85 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 855, 3, 855, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P86 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 859, 12, 859, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P87 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 862, 23, 867, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P88 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 868, 3, 868, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P89 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 872, 12, 872, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P90 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 876, 23, 885, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P91 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 886, 3, 886, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P92 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 887, 3, 887, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P93 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 888, 3, 888, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P94 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 889, 3, 889, 28, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P95 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 893, 12, 893, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P96 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 896, 23, 896, 51, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P97 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 897, 3, 897, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P98 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 898, 3, 898, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P99 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 898, 13, 898, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P100 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 902, 12, 902, 22, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P101 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 903, 12, 903, 19, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P102 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 906, 32, 912, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P103 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 913, 3, 913, 46, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P104 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 914, 3, 914, 48, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P105 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 915, 3, 915, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P106 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 916, 29, 922, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P107 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 923, 3, 923, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P108 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 924, 3, 924, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P109 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 925, 3, 925, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P110 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 931, 12, 931, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P111 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 932, 12, 932, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P112 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 935, 23, 935, 50, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P113 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 936, 3, 936, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P114 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 937, 23, 937, 116, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P115 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 938, 3, 938, 81, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P116 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 938, 45, 938, 81, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P117 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 944, 12, 944, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P118 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 947, 23, 947, 116, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P119 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 949, 3, 949, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P120 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 950, 3, 950, 79, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P121 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 951, 3, 951, 102, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P122 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 951, 45, 951, 70, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
+const $P123 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_d.catala_fr", 951, 74, 951, 102, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers"])
 
 export interface Provisions {
   readonly totalDebut: R.Money;
@@ -377,7 +180,7 @@ export interface Divers {
 }
 
 export interface CasesDesDeficits {
-  readonly cases: readonly (CaseDesDeficits)[];
+  readonly cases: readonly (f2033_2033DTypes.CaseDesDeficits)[];
 }
 
 export interface RevenuBrutSocial {
@@ -386,23 +189,12 @@ export interface RevenuBrutSocial {
   readonly ligne693: R.Money;
 }
 
-export interface Ligne {
-  readonly ligne: LigneDuTableau;
-  readonly cadre: CadreDuTableau;
-  readonly cases: readonly (CaseDuFormulaire)[];
-  readonly role: RoleDeLaLigne;
-  readonly comptes: readonly (R.Integer)[];
-  readonly sauf: readonly (R.Integer)[];
-  readonly solde: SoldeRetenu;
-  readonly sousCondition: boolean;
-}
-
 export interface LignesDuTableau {
-  readonly lignes: readonly (Ligne)[];
+  readonly lignes: readonly (f2033_2033DTypes.Ligne)[];
 }
 
 export interface LignesDuCompte {
-  readonly lignes: readonly (Ligne)[];
+  readonly lignes: readonly (f2033_2033DTypes.Ligne)[];
 }
 
 export interface TestProvisions {
@@ -910,9 +702,9 @@ export function divers(diversIn: DiversIn): Divers {
 }
 
 export function casesDesDeficits(casesDesDeficitsIn: CasesDesDeficitsIn): CasesDesDeficits {
-  let cases!: readonly (CaseDesDeficits)[];
-  let cases__1!: R.Option<readonly [readonly (CaseDesDeficits)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (CaseDesDeficits)[], R.SourcePosition];
+  let cases!: readonly (f2033_2033DTypes.CaseDesDeficits)[];
+  let cases__1!: R.Option<readonly [readonly (f2033_2033DTypes.CaseDesDeficits)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2033_2033DTypes.CaseDesDeficits)[], R.SourcePosition];
   cases__1 = R.present([[R.inj("Case982", R.UNIT, 0), R.inj("Case982Bis", R.UNIT, 1), R.inj("Case982Ter", R.UNIT, 2), R.inj("Case983", R.UNIT, 3), R.inj("Case984", R.UNIT, 4), R.inj("Case860", R.UNIT, 5), R.inj("Case870", R.UNIT, 6)], loc[43]] as const);
   if (cases__1.tag === "Absent") {
     R.error("NoValue", loc[24]);
@@ -1035,9 +827,9 @@ export function revenuBrutSocial(revenuBrutSocialIn: RevenuBrutSocialIn): Revenu
 }
 
 export function lignesDuTableau(lignesDuTableauIn: LignesDuTableauIn): LignesDuTableau {
-  let lignes!: readonly (Ligne)[];
-  let lignes__1!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (Ligne)[], R.SourcePosition];
+  let lignes!: readonly (f2033_2033DTypes.Ligne)[];
+  let lignes__1!: R.Option<readonly [readonly (f2033_2033DTypes.Ligne)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2033_2033DTypes.Ligne)[], R.SourcePosition];
   lignes__1 = R.present([[{ ligne: R.inj("AmortissementsDerogatoires", R.UNIT, 0), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case600", R.UNIT, 0), R.inj("Case602", R.UNIT, 1), R.inj("Case604", R.UNIT, 2), R.inj("Case606", R.UNIT, 3)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("MajorationsExceptionnelles", R.UNIT, 1), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case601", R.UNIT, 4), R.inj("Case603", R.UNIT, 5), R.inj("Case605", R.UNIT, 6), R.inj("Case607", R.UNIT, 7)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("AutresProvisionsReglementees", R.UNIT, 2), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case610", R.UNIT, 8), R.inj("Case612", R.UNIT, 9), R.inj("Case614", R.UNIT, 10), R.inj("Case616", R.UNIT, 11)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(14)], sauf: [BigInt(145)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("ProvisionsPourRisquesEtCharges", R.UNIT, 3), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case620", R.UNIT, 12), R.inj("Case622", R.UNIT, 13), R.inj("Case624", R.UNIT, 14), R.inj("Case626", R.UNIT, 15)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(15)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("DepreciationSurImmobilisations", R.UNIT, 4), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case630", R.UNIT, 16), R.inj("Case632", R.UNIT, 17), R.inj("Case634", R.UNIT, 18), R.inj("Case636", R.UNIT, 19)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(29)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("DepreciationSurStocks", R.UNIT, 5), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case640", R.UNIT, 20), R.inj("Case642", R.UNIT, 21), R.inj("Case644", R.UNIT, 22), R.inj("Case646", R.UNIT, 23)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(39)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("DepreciationSurComptesClients", R.UNIT, 6), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case650", R.UNIT, 24), R.inj("Case652", R.UNIT, 25), R.inj("Case654", R.UNIT, 26), R.inj("Case656", R.UNIT, 27)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(491)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("AutresProvisionsPourDepreciation", R.UNIT, 7), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case660", R.UNIT, 28), R.inj("Case662", R.UNIT, 29), R.inj("Case664", R.UNIT, 30), R.inj("Case666", R.UNIT, 31)], role: R.inj("Montant", R.UNIT, 0), comptes: [BigInt(495), BigInt(496), BigInt(59)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("TotalDuReleve", R.UNIT, 8), cadre: R.inj("CadreA", R.UNIT, 0), cases: [R.inj("Case680", R.UNIT, 32), R.inj("Case682", R.UNIT, 33), R.inj("Case684", R.UNIT, 34), R.inj("Case686", R.UNIT, 35)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { ligne: R.inj("FondsCommercial", R.UNIT, 9), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case681", R.UNIT, 36), R.inj("Case683", R.UNIT, 37)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("AutresImmobilisationsIncorporelles", R.UNIT, 10), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case700", R.UNIT, 38), R.inj("Case705", R.UNIT, 39)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("Terrains", R.UNIT, 11), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case710", R.UNIT, 40), R.inj("Case715", R.UNIT, 41)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("Constructions", R.UNIT, 12), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case720", R.UNIT, 42), R.inj("Case725", R.UNIT, 43)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("InstallationsTechniques", R.UNIT, 13), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case730", R.UNIT, 44), R.inj("Case735", R.UNIT, 45)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("InstallationsGenerales", R.UNIT, 14), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case740", R.UNIT, 46), R.inj("Case745", R.UNIT, 47)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("MaterielDeTransport", R.UNIT, 15), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case750", R.UNIT, 48), R.inj("Case755", R.UNIT, 49)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("AutresImmobilisationsCorporelles", R.UNIT, 16), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case760", R.UNIT, 50), R.inj("Case765", R.UNIT, 51)], role: R.inj("Dont", R.inj("AmortissementsDerogatoires", R.UNIT, 0), 2), comptes: [BigInt(145)], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { ligne: R.inj("TotalDesAmortissementsDerogatoires", R.UNIT, 17), cadre: R.inj("CadreB", R.UNIT, 1), cases: [R.inj("Case770", R.UNIT, 52), R.inj("Case775", R.UNIT, 53)], role: R.inj("Total", R.UNIT, 1), comptes: [], sauf: [], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }], loc[60]] as const);
   if (lignes__1.tag === "Absent") {
     R.error("NoValue", loc[58]);
@@ -1055,21 +847,21 @@ export function lignesDuCompte(lignesDuCompteIn: LignesDuCompteIn): LignesDuComp
   let tableau!: R.Option<readonly [LignesDuTableau, R.SourcePosition]>;
   let result!: LignesDuTableau;
   let result1!: LignesDuTableau;
-  let lignes!: readonly (Ligne)[];
-  let lignes__1!: ((a0: Ligne) => boolean);
+  let lignes!: readonly (f2033_2033DTypes.Ligne)[];
+  let lignes__1!: ((a0: f2033_2033DTypes.Ligne) => boolean);
   let lignes__2!: LignesDuTableau;
   let arg!: any;
-  let lignes__3!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
+  let lignes__3!: R.Option<readonly [readonly (f2033_2033DTypes.Ligne)[], R.SourcePosition]>;
   debutsDuNumero = lignesDuCompteIn.debutsDuNumeroIn;
   soldeDebiteur = lignesDuCompteIn.soldeDebiteurIn;
   result = lignesDuTableau({  });
   result1 = { lignes: result.lignes };
   tableau = R.present([result1, loc[61]] as const);
-  lignes__1 = (l: Ligne): boolean => {
+  lignes__1 = (l: f2033_2033DTypes.Ligne): boolean => {
                 let lignes1!: ((a0: R.Integer) => boolean);
                 let lignes1__2!: ((a0: R.Integer) => boolean);
                 let lignes1__3!: boolean;
-                let lignes13!: SoldeRetenu;
+                let lignes13!: f2033_2033DTypes.SoldeRetenu;
                 lignes1 = (n: R.Integer): boolean => {
                             let lignes1__1!: ((a0: R.Integer) => boolean);
                             lignes1__1 = (x: R.Integer): boolean => {
@@ -1321,7 +1113,7 @@ export function testCasesDesDeficits(testCasesDesDeficitsIn: TestCasesDesDeficit
   let result1!: CasesDesDeficits;
   let r__1!: R.Option<readonly [CasesDesDeficits, R.SourcePosition]>;
   let arg!: readonly [CasesDesDeficits, R.SourcePosition];
-  let testCasesDesDeficits__1!: ((a0: CaseDesDeficits) => boolean);
+  let testCasesDesDeficits__1!: ((a0: f2033_2033DTypes.CaseDesDeficits) => boolean);
   result = casesDesDeficits({  });
   result1 = { cases: result.cases };
   r__1 = R.present([result1, loc[96]] as const);
@@ -1336,7 +1128,7 @@ export function testCasesDesDeficits(testCasesDesDeficitsIn: TestCasesDesDeficit
     r;
     R.error("AssertionFailed", loc[97]);
   }
-  testCasesDesDeficits__1 = (x: CaseDesDeficits): boolean => {
+  testCasesDesDeficits__1 = (x: f2033_2033DTypes.CaseDesDeficits): boolean => {
                               return R.eq(loc[99], R.inj("Case982Ter", R.UNIT, 2), x);
   };
   if ((!(R.find(testCasesDesDeficits__1, r.cases).tag === "Present"))) {
@@ -1413,7 +1205,7 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
   let result__1!: LignesDuCompte;
   let result1__1!: LignesDuCompte;
   let c__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
-  let testLignesDuTableau__1!: ((a0: Ligne) => boolean);
+  let testLignesDuTableau__1!: ((a0: f2033_2033DTypes.Ligne) => boolean);
   result = lignesDuTableau({  });
   result1 = { lignes: result.lignes };
   r__1 = R.present([result1, loc[112]] as const);
@@ -1438,7 +1230,7 @@ export function testLignesDuTableau(testLignesDuTableauIn: TestLignesDuTableauIn
     r;
     R.error("AssertionFailed", loc[113]);
   }
-  testLignesDuTableau__1 = (l: Ligne): boolean => {
+  testLignesDuTableau__1 = (l: f2033_2033DTypes.Ligne): boolean => {
                              return R.eq(loc[116], l.ligne, R.inj("AmortissementsDerogatoires", R.UNIT, 0));
   };
   if ((!(R.find(testLignesDuTableau__1, c.lignes).tag === "Present"))) {
@@ -1454,8 +1246,8 @@ export function testCadreIB(testCadreIBIn: TestCadreIBIn): TestCadreIB {
   let result1!: LignesDuCompte;
   let c__1!: R.Option<readonly [LignesDuCompte, R.SourcePosition]>;
   let arg!: readonly [LignesDuCompte, R.SourcePosition];
-  let testCadreIB__1!: ((a0: Ligne) => boolean);
-  let testCadreIB__2!: ((a0: Ligne) => boolean);
+  let testCadreIB__1!: ((a0: f2033_2033DTypes.Ligne) => boolean);
+  let testCadreIB__2!: ((a0: f2033_2033DTypes.Ligne) => boolean);
   result = lignesDuCompte({ debutsDuNumeroIn: [BigInt(1), BigInt(14), BigInt(145)], soldeDebiteurIn: false });
   result1 = { lignes: result.lignes };
   c__1 = R.present([result1, loc[118]] as const);
@@ -1470,14 +1262,14 @@ export function testCadreIB(testCadreIBIn: TestCadreIBIn): TestCadreIB {
     c;
     R.error("AssertionFailed", loc[119]);
   }
-  testCadreIB__1 = (l: Ligne): boolean => {
+  testCadreIB__1 = (l: f2033_2033DTypes.Ligne): boolean => {
                      return l.sousCondition;
   };
   if ((!(R.length(R.filter(testCadreIB__1, c.lignes)) === BigInt(8)))) {
     c;
     R.error("AssertionFailed", loc[120]);
   }
-  testCadreIB__2 = (l__1: Ligne): boolean => {
+  testCadreIB__2 = (l__1: f2033_2033DTypes.Ligne): boolean => {
                      return (R.eq(loc[122], l__1.ligne, R.inj("FondsCommercial", R.UNIT, 9)) && R.eq(loc[123], l__1.cases, [R.inj("Case681", R.UNIT, 36), R.inj("Case683", R.UNIT, 37)]));
   };
   if ((!(R.find(testCadreIB__2, c.lignes).tag === "Present"))) {
@@ -1708,3 +1500,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2033_2033_d_types.js'

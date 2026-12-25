@@ -1,0 +1,53 @@
+> Module Solde2572_releve_types
+
+## Formulaire n° 2572-SD, relevé : Relevé de solde, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Solde2572_2025_releve, Solde2572_2026_releve) les prend ici, de sorte qu'un
+champ d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- CodeImprimé : IIA05, IIC24, millésime 2026 seulement ;
+- CodeImprimé : IIA07, IIC26, millésime 2025 seulement.
+
+```catala-metadata
+déclaration énumération LigneDuRelevé:
+  # Les résultats du champ RelevéDeSolde, sous leurs noms de 2026.
+  -- RIA01
+  -- RIA02
+  -- RIA05
+  -- RIIA05
+  -- RIIA06
+  -- RIIB22
+  -- RIIB23
+  -- RIIC24
+  -- RIIC25
+  -- RIID01
+  -- RIIIA01
+  -- RIIIA03
+  -- RIVA02
+
+déclaration énumération CodeImprimé:
+  -- IA01
+  -- IA02
+  -- IA05
+  # Millésime 2026 seulement.
+  -- IIA05
+  -- IIA06
+  # Millésime 2025 seulement.
+  -- IIA07
+  -- IIB22
+  -- IIB23
+  # Millésime 2026 seulement.
+  -- IIC24
+  -- IIC25
+  # Millésime 2025 seulement.
+  -- IIC26
+  -- IID01
+  -- IIIA01
+  -- IIIA03
+  -- IVA02
+```

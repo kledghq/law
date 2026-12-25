@@ -1,5 +1,31 @@
 > Module Ca12_cadre_vi
 
+> Usage de Ca12_cadre_i
+
+> Usage de Ca12_cadre_ii
+
+> Usage de Ca12_cadre_iii
+
+> Usage de Ca12_cadre_vi_types
+
+> Usage de Ca12_cadre_vii
+
+> Usage de Ca12_2025_cadre_i
+
+> Usage de Ca12_2025_cadre_ii
+
+> Usage de Ca12_2025_cadre_iii
+
+> Usage de Ca12_2025_cadre_vii
+
+> Usage de Ca12_2026_cadre_i
+
+> Usage de Ca12_2026_cadre_ii
+
+> Usage de Ca12_2026_cadre_iii
+
+> Usage de Ca12_2026_cadre_vii
+
 > Usage de Ca12_2025_cadre_vi
 
 > Usage de Ca12_2026_cadre_vi
@@ -12,6 +38,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ca12_cadre_vi_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -195,6 +223,189 @@ champ d'application Récapitulation:
 ```
 
 ```catala-metadata
+déclaration champ d'application CodeDeCase:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca12_cadre_vi_types.LigneDuCadreVI
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_vi.CodeDeCase
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_vi.CodeDeCase
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CodeDeCase:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_vi.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_vi.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application OùSeDéclarent:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_vi.OùSeDéclarent
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_vi.OùSeDéclarent
+  résultat cadre_de_la_demande contenu Ca12_cadre_vi_types.Cadre
+  résultat ligne_du_remboursement contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_solde_excédentaire contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_décompte contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_crédit_reporté contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_report_suivant contenu Ca12_cadre_vi_types.Ligne
+  résultat unité contenu Ca12_cadre_vi_types.Unité
+  résultat total_du_crédit_d_accise contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_crédit_d_accise_imputé contenu Ca12_cadre_vi_types.Ligne
+  résultat total_du_reliquat_d_accise contenu Ca12_cadre_vi_types.Ligne
+  résultat total_de_l_accise_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_de_l_accise_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_des_taxes_assimilées contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_de_la_base_des_acomptes contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_de_la_tva_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_de_la_tva_nette_due contenu Ca12_cadre_vi_types.Ligne
+  résultat ligne_du_total_à_payer contenu Ca12_cadre_vi_types.Ligne
+```
+
+```catala
+champ d'application OùSeDéclarent:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_vi.OùSeDéclarent avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_vi.OùSeDéclarent avec {
+    }) sinon Absent
+  définition cadre_de_la_demande égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_de_la_demande
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_de_la_demande
+      -- Absent: impossible
+  définition ligne_du_remboursement égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_remboursement
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_remboursement
+      -- Absent: impossible
+  définition ligne_du_solde_excédentaire égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_solde_excédentaire
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_solde_excédentaire
+      -- Absent: impossible
+  définition ligne_du_décompte égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_décompte
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_décompte
+      -- Absent: impossible
+  définition ligne_du_crédit_reporté égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_crédit_reporté
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_crédit_reporté
+      -- Absent: impossible
+  définition ligne_du_report_suivant égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_report_suivant
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_report_suivant
+      -- Absent: impossible
+  définition unité égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.unité
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.unité
+      -- Absent: impossible
+  définition total_du_crédit_d_accise égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_du_crédit_d_accise
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_du_crédit_d_accise
+      -- Absent: impossible
+  définition ligne_du_crédit_d_accise_imputé égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_crédit_d_accise_imputé
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_crédit_d_accise_imputé
+      -- Absent: impossible
+  définition total_du_reliquat_d_accise égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_du_reliquat_d_accise
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_du_reliquat_d_accise
+      -- Absent: impossible
+  définition total_de_l_accise_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_de_l_accise_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_de_l_accise_due
+      -- Absent: impossible
+  définition ligne_de_l_accise_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_l_accise_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_l_accise_due
+      -- Absent: impossible
+  définition ligne_des_taxes_assimilées égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_des_taxes_assimilées
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_des_taxes_assimilées
+      -- Absent: impossible
+  définition ligne_de_la_base_des_acomptes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_la_base_des_acomptes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_la_base_des_acomptes
+      -- Absent: impossible
+  définition ligne_de_la_tva_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_la_tva_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_la_tva_due
+      -- Absent: impossible
+  définition ligne_de_la_tva_nette_due égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_la_tva_nette_due
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_la_tva_nette_due
+      -- Absent: impossible
+  définition ligne_du_total_à_payer égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_du_total_à_payer
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_du_total_à_payer
+      -- Absent: impossible
+```
+
+```catala-metadata
 déclaration champ d'application AcomptesDéduits:
   entrée millésime contenu entier
   entrée année_de_juillet contenu optionnel de entier
@@ -242,6 +453,124 @@ champ d'application AcomptesDéduits:
     -- Absent:
       selon champ_2026 sous forme
       -- Présent contenu r: r.ligne_58_cohérente
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CadresDeLaDéclaration:
+  entrée millésime contenu entier
+  entrée taxes_lignes_5a_à_13 contenu liste de argent
+  entrée remboursements_provisionnels contenu argent
+  entrée tva_à_reverser contenu argent
+  entrée sommes_à_ajouter contenu argent
+  entrée déductions_sur_factures contenu argent
+  entrée déductions_forfaitaires contenu argent
+  entrée tva_sur_immobilisations contenu argent
+  entrée crédit_antérieur contenu argent
+  entrée compléments_de_déductions contenu argent
+  entrée sommes_à_imputer contenu argent
+  entrée acomptes_payés contenu argent
+  entrée acomptes_restant_à_payer contenu argent
+  entrée remboursement_demandé contenu argent
+  entrée cession_décès_ou_entrée_dans_un_groupe contenu booléen
+  entrée ligne_11 contenu argent
+  entrée ligne_12 contenu argent
+  entrée crédit_à_imputer_sur_acomptes contenu argent
+  entrée crédit_accise_constaté contenu argent
+  entrée accise_due contenu argent
+  entrée taxes_assimilées contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_vi.CadresDeLaDéclaration
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_vi.CadresDeLaDéclaration
+  résultat cadre_i contenu Ca12_cadre_i.TvaBrute
+  résultat cadre_ii contenu Ca12_cadre_ii.TvaDéductible
+  résultat cadre_iii contenu Ca12_cadre_iii.TvaNette
+  résultat cadre_vii contenu Ca12_cadre_vii.DemandeDeRemboursement
+  résultat cadre_vi contenu Récapitulation
+```
+
+```catala
+champ d'application CadresDeLaDéclaration:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_vi.CadresDeLaDéclaration avec {
+      -- taxes_lignes_5a_à_13: taxes_lignes_5a_à_13
+      -- remboursements_provisionnels: remboursements_provisionnels
+      -- tva_à_reverser: tva_à_reverser
+      -- sommes_à_ajouter: sommes_à_ajouter
+      -- déductions_sur_factures: déductions_sur_factures
+      -- déductions_forfaitaires: déductions_forfaitaires
+      -- tva_sur_immobilisations: tva_sur_immobilisations
+      -- crédit_antérieur: crédit_antérieur
+      -- compléments_de_déductions: compléments_de_déductions
+      -- sommes_à_imputer: sommes_à_imputer
+      -- acomptes_payés: acomptes_payés
+      -- acomptes_restant_à_payer: acomptes_restant_à_payer
+      -- remboursement_demandé: remboursement_demandé
+      -- cession_décès_ou_entrée_dans_un_groupe: cession_décès_ou_entrée_dans_un_groupe
+      -- ligne_11: ligne_11
+      -- ligne_12: ligne_12
+      -- crédit_à_imputer_sur_acomptes: crédit_à_imputer_sur_acomptes
+      -- crédit_accise_constaté: crédit_accise_constaté
+      -- accise_due: accise_due
+      -- taxes_assimilées: taxes_assimilées
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_vi.CadresDeLaDéclaration avec {
+      -- taxes_lignes_5a_à_13: taxes_lignes_5a_à_13
+      -- remboursements_provisionnels: remboursements_provisionnels
+      -- tva_à_reverser: tva_à_reverser
+      -- sommes_à_ajouter: sommes_à_ajouter
+      -- déductions_sur_factures: déductions_sur_factures
+      -- déductions_forfaitaires: déductions_forfaitaires
+      -- tva_sur_immobilisations: tva_sur_immobilisations
+      -- crédit_antérieur: crédit_antérieur
+      -- compléments_de_déductions: compléments_de_déductions
+      -- sommes_à_imputer: sommes_à_imputer
+      -- acomptes_payés: acomptes_payés
+      -- acomptes_restant_à_payer: acomptes_restant_à_payer
+      -- remboursement_demandé: remboursement_demandé
+      -- cession_décès_ou_entrée_dans_un_groupe: cession_décès_ou_entrée_dans_un_groupe
+      -- ligne_11: ligne_11
+      -- ligne_12: ligne_12
+      -- crédit_à_imputer_sur_acomptes: crédit_à_imputer_sur_acomptes
+      -- crédit_accise_constaté: crédit_accise_constaté
+      -- accise_due: accise_due
+      -- taxes_assimilées: taxes_assimilées
+    }) sinon Absent
+  définition cadre_i égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Ca12_cadre_i.TvaBrute { -- montant_négatif: r.cadre_i.Ca12_2025_cadre_i.TvaBrute.montant_négatif -- ligne_16: r.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_16 -- ligne_17: r.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_17 -- ligne_18: r.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_18 -- ligne_ad: r.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_ad -- ligne_19: r.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_19 }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Ca12_cadre_i.TvaBrute { -- montant_négatif: r.cadre_i.Ca12_2026_cadre_i.TvaBrute.montant_négatif -- ligne_16: r.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_16 -- ligne_17: r.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_17 -- ligne_18: r.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_18 -- ligne_ad: r.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_ad -- ligne_19: r.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_19 }
+      -- Absent: impossible
+  définition cadre_ii égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Ca12_cadre_ii.TvaDéductible { -- ligne_20: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_20 -- ligne_21: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_21 -- ligne_22: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_22 -- ligne_23: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_23 -- ligne_24: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_24 -- ligne_25: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_25 -- ligne_ae: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_ae -- ligne_26: r.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_26 }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Ca12_cadre_ii.TvaDéductible { -- ligne_20: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_20 -- ligne_21: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_21 -- ligne_22: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_22 -- ligne_23: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_23 -- ligne_24: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_24 -- ligne_25: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_25 -- ligne_ae: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_ae -- ligne_26: r.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_26 }
+      -- Absent: impossible
+  définition cadre_iii égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Ca12_cadre_iii.TvaNette { -- ligne_28: r.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_28 -- ligne_29: r.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_29 -- ligne_30: r.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_30 -- ligne_33: r.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_33 -- ligne_34: r.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_34 -- ligne_35: r.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_35 }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Ca12_cadre_iii.TvaNette { -- ligne_28: r.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_28 -- ligne_29: r.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_29 -- ligne_30: r.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_30 -- ligne_33: r.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_33 -- ligne_34: r.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_34 -- ligne_35: r.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_35 }
+      -- Absent: impossible
+  définition cadre_vii égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Ca12_cadre_vii.DemandeDeRemboursement { -- case_a: r.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_a -- case_b: r.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_b -- case_c: r.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_c -- case_d: r.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_d -- case_e: r.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_e -- crédit_non_remboursable: r.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.crédit_non_remboursable }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Ca12_cadre_vii.DemandeDeRemboursement { -- case_a: r.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_a -- case_b: r.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_b -- case_c: r.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_c -- case_d: r.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_d -- case_e: r.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_e -- crédit_non_remboursable: r.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.crédit_non_remboursable }
+      -- Absent: impossible
+  définition cadre_vi égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Récapitulation { -- ligne_49: r.cadre_vi.ligne_49 -- ligne_50: r.cadre_vi.ligne_50 -- ligne_51: r.cadre_vi.ligne_51 -- ligne_52: r.cadre_vi.ligne_52 -- ligne_x5: r.cadre_vi.ligne_x5 -- ligne_y5: r.cadre_vi.ligne_y5 -- ligne_54: r.cadre_vi.ligne_54 -- ligne_55: r.cadre_vi.ligne_55 -- ligne_z5: r.cadre_vi.ligne_z5 -- ligne_x4: r.cadre_vi.ligne_x4 -- ligne_z4: r.cadre_vi.ligne_z4 -- ligne_56: r.cadre_vi.ligne_56 -- ligne_57: r.cadre_vi.ligne_57 -- acompte_de_juillet: r.cadre_vi.acompte_de_juillet -- acompte_de_décembre: r.cadre_vi.acompte_de_décembre }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Récapitulation { -- ligne_49: r.cadre_vi.ligne_49 -- ligne_50: r.cadre_vi.ligne_50 -- ligne_51: r.cadre_vi.ligne_51 -- ligne_52: r.cadre_vi.ligne_52 -- ligne_x5: r.cadre_vi.ligne_x5 -- ligne_y5: r.cadre_vi.ligne_y5 -- ligne_54: r.cadre_vi.ligne_54 -- ligne_55: r.cadre_vi.ligne_55 -- ligne_z5: r.cadre_vi.ligne_z5 -- ligne_x4: r.cadre_vi.ligne_x4 -- ligne_z4: r.cadre_vi.ligne_z4 -- ligne_56: r.cadre_vi.ligne_56 -- ligne_57: r.cadre_vi.ligne_57 -- acompte_de_juillet: r.cadre_vi.acompte_de_juillet -- acompte_de_décembre: r.cadre_vi.acompte_de_décembre }
       -- Absent: impossible
 ```
 
@@ -354,6 +683,88 @@ champ d'application TestRécapitulation:
 
 ```catala
 #[test]
+déclaration champ d'application TestCodeDeCase:
+  résultat d_2025 contenu CodeDeCase
+  résultat m_2025 contenu Ca12_2025_cadre_vi.CodeDeCase
+  résultat d_2026 contenu CodeDeCase
+  résultat m_2026 contenu Ca12_2026_cadre_vi.CodeDeCase
+
+champ d'application TestCodeDeCase:
+  définition d_2025 égal à résultat de CodeDeCase avec {
+    -- millésime: 2025
+    -- ligne: Ca12_cadre_vi_types.LigneDuCadreVI.LigneX5
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_vi.CodeDeCase avec {
+    -- ligne: Ca12_cadre_vi_types.LigneDuCadreVI.LigneX5
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CodeDeCase avec {
+    -- millésime: 2026
+    -- ligne: Ca12_cadre_vi_types.LigneDuCadreVI.LigneX5
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_vi.CodeDeCase avec {
+    -- ligne: Ca12_cadre_vi_types.LigneDuCadreVI.LigneX5
+  }
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOùSeDéclarent:
+  résultat d_2025 contenu OùSeDéclarent
+  résultat m_2025 contenu Ca12_2025_cadre_vi.OùSeDéclarent
+  résultat d_2026 contenu OùSeDéclarent
+  résultat m_2026 contenu Ca12_2026_cadre_vi.OùSeDéclarent
+
+champ d'application TestOùSeDéclarent:
+  définition d_2025 égal à résultat de OùSeDéclarent avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_vi.OùSeDéclarent avec {
+  }
+  assertion d_2025.cadre_de_la_demande = m_2025.cadre_de_la_demande
+  assertion d_2025.ligne_du_remboursement = m_2025.ligne_du_remboursement
+  assertion d_2025.ligne_du_solde_excédentaire = m_2025.ligne_du_solde_excédentaire
+  assertion d_2025.ligne_du_décompte = m_2025.ligne_du_décompte
+  assertion d_2025.ligne_du_crédit_reporté = m_2025.ligne_du_crédit_reporté
+  assertion d_2025.ligne_du_report_suivant = m_2025.ligne_du_report_suivant
+  assertion d_2025.unité = m_2025.unité
+  assertion d_2025.total_du_crédit_d_accise = m_2025.total_du_crédit_d_accise
+  assertion d_2025.ligne_du_crédit_d_accise_imputé = m_2025.ligne_du_crédit_d_accise_imputé
+  assertion d_2025.total_du_reliquat_d_accise = m_2025.total_du_reliquat_d_accise
+  assertion d_2025.total_de_l_accise_due = m_2025.total_de_l_accise_due
+  assertion d_2025.ligne_de_l_accise_due = m_2025.ligne_de_l_accise_due
+  assertion d_2025.ligne_des_taxes_assimilées = m_2025.ligne_des_taxes_assimilées
+  assertion d_2025.ligne_de_la_base_des_acomptes = m_2025.ligne_de_la_base_des_acomptes
+  assertion d_2025.ligne_de_la_tva_due = m_2025.ligne_de_la_tva_due
+  assertion d_2025.ligne_de_la_tva_nette_due = m_2025.ligne_de_la_tva_nette_due
+  assertion d_2025.ligne_du_total_à_payer = m_2025.ligne_du_total_à_payer
+  définition d_2026 égal à résultat de OùSeDéclarent avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_vi.OùSeDéclarent avec {
+  }
+  assertion d_2026.cadre_de_la_demande = m_2026.cadre_de_la_demande
+  assertion d_2026.ligne_du_remboursement = m_2026.ligne_du_remboursement
+  assertion d_2026.ligne_du_solde_excédentaire = m_2026.ligne_du_solde_excédentaire
+  assertion d_2026.ligne_du_décompte = m_2026.ligne_du_décompte
+  assertion d_2026.ligne_du_crédit_reporté = m_2026.ligne_du_crédit_reporté
+  assertion d_2026.ligne_du_report_suivant = m_2026.ligne_du_report_suivant
+  assertion d_2026.unité = m_2026.unité
+  assertion d_2026.total_du_crédit_d_accise = m_2026.total_du_crédit_d_accise
+  assertion d_2026.ligne_du_crédit_d_accise_imputé = m_2026.ligne_du_crédit_d_accise_imputé
+  assertion d_2026.total_du_reliquat_d_accise = m_2026.total_du_reliquat_d_accise
+  assertion d_2026.total_de_l_accise_due = m_2026.total_de_l_accise_due
+  assertion d_2026.ligne_de_l_accise_due = m_2026.ligne_de_l_accise_due
+  assertion d_2026.ligne_des_taxes_assimilées = m_2026.ligne_des_taxes_assimilées
+  assertion d_2026.ligne_de_la_base_des_acomptes = m_2026.ligne_de_la_base_des_acomptes
+  assertion d_2026.ligne_de_la_tva_due = m_2026.ligne_de_la_tva_due
+  assertion d_2026.ligne_de_la_tva_nette_due = m_2026.ligne_de_la_tva_nette_due
+  assertion d_2026.ligne_du_total_à_payer = m_2026.ligne_du_total_à_payer
+```
+
+```catala
+#[test]
 déclaration champ d'application TestAcomptesDéduits:
   résultat d_2025 contenu AcomptesDéduits
   résultat m_2025 contenu Ca12_2025_cadre_vi.AcomptesDéduits
@@ -389,4 +800,187 @@ champ d'application TestAcomptesDéduits:
   assertion d_2026.ligne_58_juillet = m_2026.ligne_58_juillet
   assertion d_2026.ligne_58_décembre = m_2026.ligne_58_décembre
   assertion d_2026.ligne_58_cohérente = m_2026.ligne_58_cohérente
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadresDeLaDéclaration:
+  résultat d_2025 contenu CadresDeLaDéclaration
+  résultat m_2025 contenu Ca12_2025_cadre_vi.CadresDeLaDéclaration
+  résultat d_2026 contenu CadresDeLaDéclaration
+  résultat m_2026 contenu Ca12_2026_cadre_vi.CadresDeLaDéclaration
+
+champ d'application TestCadresDeLaDéclaration:
+  définition d_2025 égal à résultat de CadresDeLaDéclaration avec {
+    -- millésime: 2025
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+    -- déductions_sur_factures: 30 000 000 €
+    -- déductions_forfaitaires: 30 000 000 €
+    -- tva_sur_immobilisations: 30 000 000 €
+    -- crédit_antérieur: 30 000 000 €
+    -- compléments_de_déductions: 30 000 000 €
+    -- sommes_à_imputer: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- cession_décès_ou_entrée_dans_un_groupe: vrai
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_vi.CadresDeLaDéclaration avec {
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+    -- déductions_sur_factures: 30 000 000 €
+    -- déductions_forfaitaires: 30 000 000 €
+    -- tva_sur_immobilisations: 30 000 000 €
+    -- crédit_antérieur: 30 000 000 €
+    -- compléments_de_déductions: 30 000 000 €
+    -- sommes_à_imputer: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- cession_décès_ou_entrée_dans_un_groupe: vrai
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  assertion d_2025.cadre_i.Ca12_cadre_i.TvaBrute.montant_négatif = m_2025.cadre_i.Ca12_2025_cadre_i.TvaBrute.montant_négatif
+  assertion d_2025.cadre_i.Ca12_cadre_i.TvaBrute.ligne_16 = m_2025.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_16
+  assertion d_2025.cadre_i.Ca12_cadre_i.TvaBrute.ligne_17 = m_2025.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_17
+  assertion d_2025.cadre_i.Ca12_cadre_i.TvaBrute.ligne_18 = m_2025.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_18
+  assertion d_2025.cadre_i.Ca12_cadre_i.TvaBrute.ligne_ad = m_2025.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_ad
+  assertion d_2025.cadre_i.Ca12_cadre_i.TvaBrute.ligne_19 = m_2025.cadre_i.Ca12_2025_cadre_i.TvaBrute.ligne_19
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_20 = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_20
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_21 = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_21
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_22 = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_22
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_23 = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_23
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_24 = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_24
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_25 = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_25
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_ae = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_ae
+  assertion d_2025.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_26 = m_2025.cadre_ii.Ca12_2025_cadre_ii.TvaDéductible.ligne_26
+  assertion d_2025.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_28 = m_2025.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_28
+  assertion d_2025.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_29 = m_2025.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_29
+  assertion d_2025.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_30 = m_2025.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_30
+  assertion d_2025.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_33 = m_2025.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_33
+  assertion d_2025.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_34 = m_2025.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_34
+  assertion d_2025.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_35 = m_2025.cadre_iii.Ca12_2025_cadre_iii.TvaNette.ligne_35
+  assertion d_2025.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_a = m_2025.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_a
+  assertion d_2025.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_b = m_2025.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_b
+  assertion d_2025.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_c = m_2025.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_c
+  assertion d_2025.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_d = m_2025.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_d
+  assertion d_2025.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_e = m_2025.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.case_e
+  assertion d_2025.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.crédit_non_remboursable = m_2025.cadre_vii.Ca12_2025_cadre_vii.DemandeDeRemboursement.crédit_non_remboursable
+  assertion d_2025.cadre_vi.ligne_49 = m_2025.cadre_vi.ligne_49
+  assertion d_2025.cadre_vi.ligne_50 = m_2025.cadre_vi.ligne_50
+  assertion d_2025.cadre_vi.ligne_51 = m_2025.cadre_vi.ligne_51
+  assertion d_2025.cadre_vi.ligne_52 = m_2025.cadre_vi.ligne_52
+  assertion d_2025.cadre_vi.ligne_x5 = m_2025.cadre_vi.ligne_x5
+  assertion d_2025.cadre_vi.ligne_y5 = m_2025.cadre_vi.ligne_y5
+  assertion d_2025.cadre_vi.ligne_54 = m_2025.cadre_vi.ligne_54
+  assertion d_2025.cadre_vi.ligne_55 = m_2025.cadre_vi.ligne_55
+  assertion d_2025.cadre_vi.ligne_z5 = m_2025.cadre_vi.ligne_z5
+  assertion d_2025.cadre_vi.ligne_x4 = m_2025.cadre_vi.ligne_x4
+  assertion d_2025.cadre_vi.ligne_z4 = m_2025.cadre_vi.ligne_z4
+  assertion d_2025.cadre_vi.ligne_56 = m_2025.cadre_vi.ligne_56
+  assertion d_2025.cadre_vi.ligne_57 = m_2025.cadre_vi.ligne_57
+  assertion d_2025.cadre_vi.acompte_de_juillet = m_2025.cadre_vi.acompte_de_juillet
+  assertion d_2025.cadre_vi.acompte_de_décembre = m_2025.cadre_vi.acompte_de_décembre
+  définition d_2026 égal à résultat de CadresDeLaDéclaration avec {
+    -- millésime: 2026
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+    -- déductions_sur_factures: 30 000 000 €
+    -- déductions_forfaitaires: 30 000 000 €
+    -- tva_sur_immobilisations: 30 000 000 €
+    -- crédit_antérieur: 30 000 000 €
+    -- compléments_de_déductions: 30 000 000 €
+    -- sommes_à_imputer: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- cession_décès_ou_entrée_dans_un_groupe: vrai
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_vi.CadresDeLaDéclaration avec {
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+    -- déductions_sur_factures: 30 000 000 €
+    -- déductions_forfaitaires: 30 000 000 €
+    -- tva_sur_immobilisations: 30 000 000 €
+    -- crédit_antérieur: 30 000 000 €
+    -- compléments_de_déductions: 30 000 000 €
+    -- sommes_à_imputer: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- cession_décès_ou_entrée_dans_un_groupe: vrai
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  assertion d_2026.cadre_i.Ca12_cadre_i.TvaBrute.montant_négatif = m_2026.cadre_i.Ca12_2026_cadre_i.TvaBrute.montant_négatif
+  assertion d_2026.cadre_i.Ca12_cadre_i.TvaBrute.ligne_16 = m_2026.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_16
+  assertion d_2026.cadre_i.Ca12_cadre_i.TvaBrute.ligne_17 = m_2026.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_17
+  assertion d_2026.cadre_i.Ca12_cadre_i.TvaBrute.ligne_18 = m_2026.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_18
+  assertion d_2026.cadre_i.Ca12_cadre_i.TvaBrute.ligne_ad = m_2026.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_ad
+  assertion d_2026.cadre_i.Ca12_cadre_i.TvaBrute.ligne_19 = m_2026.cadre_i.Ca12_2026_cadre_i.TvaBrute.ligne_19
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_20 = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_20
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_21 = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_21
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_22 = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_22
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_23 = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_23
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_24 = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_24
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_25 = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_25
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_ae = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_ae
+  assertion d_2026.cadre_ii.Ca12_cadre_ii.TvaDéductible.ligne_26 = m_2026.cadre_ii.Ca12_2026_cadre_ii.TvaDéductible.ligne_26
+  assertion d_2026.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_28 = m_2026.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_28
+  assertion d_2026.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_29 = m_2026.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_29
+  assertion d_2026.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_30 = m_2026.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_30
+  assertion d_2026.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_33 = m_2026.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_33
+  assertion d_2026.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_34 = m_2026.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_34
+  assertion d_2026.cadre_iii.Ca12_cadre_iii.TvaNette.ligne_35 = m_2026.cadre_iii.Ca12_2026_cadre_iii.TvaNette.ligne_35
+  assertion d_2026.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_a = m_2026.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_a
+  assertion d_2026.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_b = m_2026.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_b
+  assertion d_2026.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_c = m_2026.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_c
+  assertion d_2026.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_d = m_2026.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_d
+  assertion d_2026.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.case_e = m_2026.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.case_e
+  assertion d_2026.cadre_vii.Ca12_cadre_vii.DemandeDeRemboursement.crédit_non_remboursable = m_2026.cadre_vii.Ca12_2026_cadre_vii.DemandeDeRemboursement.crédit_non_remboursable
+  assertion d_2026.cadre_vi.ligne_49 = m_2026.cadre_vi.ligne_49
+  assertion d_2026.cadre_vi.ligne_50 = m_2026.cadre_vi.ligne_50
+  assertion d_2026.cadre_vi.ligne_51 = m_2026.cadre_vi.ligne_51
+  assertion d_2026.cadre_vi.ligne_52 = m_2026.cadre_vi.ligne_52
+  assertion d_2026.cadre_vi.ligne_x5 = m_2026.cadre_vi.ligne_x5
+  assertion d_2026.cadre_vi.ligne_y5 = m_2026.cadre_vi.ligne_y5
+  assertion d_2026.cadre_vi.ligne_54 = m_2026.cadre_vi.ligne_54
+  assertion d_2026.cadre_vi.ligne_55 = m_2026.cadre_vi.ligne_55
+  assertion d_2026.cadre_vi.ligne_z5 = m_2026.cadre_vi.ligne_z5
+  assertion d_2026.cadre_vi.ligne_x4 = m_2026.cadre_vi.ligne_x4
+  assertion d_2026.cadre_vi.ligne_z4 = m_2026.cadre_vi.ligne_z4
+  assertion d_2026.cadre_vi.ligne_56 = m_2026.cadre_vi.ligne_56
+  assertion d_2026.cadre_vi.ligne_57 = m_2026.cadre_vi.ligne_57
+  assertion d_2026.cadre_vi.acompte_de_juillet = m_2026.cadre_vi.acompte_de_juillet
+  assertion d_2026.cadre_vi.acompte_de_décembre = m_2026.cadre_vi.acompte_de_décembre
 ```

@@ -2,12 +2,18 @@
 // of the module, without its test scopes. Do not edit.
 export {
   amendeTaxeAutoliquideeNonDeclaree,
+  codeDeCase,
+  ligneDeLOperation,
   millesimesDisponibles,
   operationsRealisees,
 } from '../generated/Ca3_cadre_a.js'
 export type {
   AmendeTaxeAutoliquideeNonDeclaree,
   AmendeTaxeAutoliquideeNonDeclareeIn,
+  CodeDeCase,
+  CodeDeCaseIn,
+  LigneDeLOperation,
+  LigneDeLOperationIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   OperationsRealisees,

@@ -1,5 +1,7 @@
 > Module F2050_2054
 
+> Usage de F2050_2054_types
+
 > Usage de F2050_2025_2054
 
 > Usage de F2050_2026_2054
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2050_2054_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -131,6 +135,282 @@ champ d'application PostesDImmobilisations:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application Immobilisations:
+  entrée millésime contenu entier
+  entrée incorporelles_début contenu liste de argent
+  entrée incorporelles_réévaluations contenu liste de argent
+  entrée incorporelles_acquisitions contenu liste de argent
+  entrée incorporelles_virements contenu liste de argent
+  entrée incorporelles_cessions contenu liste de argent
+  entrée incorporelles_origine contenu liste de argent
+  entrée corporelles_début contenu liste de argent
+  entrée corporelles_réévaluations contenu liste de argent
+  entrée corporelles_acquisitions contenu liste de argent
+  entrée corporelles_virements contenu liste de argent
+  entrée corporelles_cessions contenu liste de argent
+  entrée corporelles_origine contenu liste de argent
+  entrée financières_début contenu liste de argent
+  entrée financières_réévaluations contenu liste de argent
+  entrée financières_acquisitions contenu liste de argent
+  entrée financières_virements contenu liste de argent
+  entrée financières_cessions contenu liste de argent
+  entrée financières_origine contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2054.Immobilisations
+  interne champ_2026 contenu optionnel de F2050_2026_2054.Immobilisations
+  résultat incorporelles contenu PostesDImmobilisations
+  résultat corporelles contenu PostesDImmobilisations
+  résultat financières contenu PostesDImmobilisations
+  résultat valeur_négative contenu booléen
+  résultat ligne_0g contenu argent
+  résultat ligne_0h contenu argent
+  résultat ligne_0j contenu argent
+  résultat ligne_i4 contenu argent
+  résultat ligne_0k contenu argent
+  résultat ligne_0l contenu argent
+  résultat ligne_0m contenu argent
+```
+
+```catala
+champ d'application Immobilisations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2054.Immobilisations avec {
+      -- incorporelles_début: incorporelles_début
+      -- incorporelles_réévaluations: incorporelles_réévaluations
+      -- incorporelles_acquisitions: incorporelles_acquisitions
+      -- incorporelles_virements: incorporelles_virements
+      -- incorporelles_cessions: incorporelles_cessions
+      -- incorporelles_origine: incorporelles_origine
+      -- corporelles_début: corporelles_début
+      -- corporelles_réévaluations: corporelles_réévaluations
+      -- corporelles_acquisitions: corporelles_acquisitions
+      -- corporelles_virements: corporelles_virements
+      -- corporelles_cessions: corporelles_cessions
+      -- corporelles_origine: corporelles_origine
+      -- financières_début: financières_début
+      -- financières_réévaluations: financières_réévaluations
+      -- financières_acquisitions: financières_acquisitions
+      -- financières_virements: financières_virements
+      -- financières_cessions: financières_cessions
+      -- financières_origine: financières_origine
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2054.Immobilisations avec {
+      -- incorporelles_début: incorporelles_début
+      -- incorporelles_réévaluations: incorporelles_réévaluations
+      -- incorporelles_acquisitions: incorporelles_acquisitions
+      -- incorporelles_virements: incorporelles_virements
+      -- incorporelles_cessions: incorporelles_cessions
+      -- incorporelles_origine: incorporelles_origine
+      -- corporelles_début: corporelles_début
+      -- corporelles_réévaluations: corporelles_réévaluations
+      -- corporelles_acquisitions: corporelles_acquisitions
+      -- corporelles_virements: corporelles_virements
+      -- corporelles_cessions: corporelles_cessions
+      -- corporelles_origine: corporelles_origine
+      -- financières_début: financières_début
+      -- financières_réévaluations: financières_réévaluations
+      -- financières_acquisitions: financières_acquisitions
+      -- financières_virements: financières_virements
+      -- financières_cessions: financières_cessions
+      -- financières_origine: financières_origine
+    }) sinon Absent
+  définition incorporelles égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDImmobilisations { -- fin: r.incorporelles.fin -- valeur_négative: r.incorporelles.valeur_négative -- total_début: r.incorporelles.total_début -- total_réévaluations: r.incorporelles.total_réévaluations -- total_acquisitions: r.incorporelles.total_acquisitions -- total_virements: r.incorporelles.total_virements -- total_cessions: r.incorporelles.total_cessions -- total_fin: r.incorporelles.total_fin -- total_origine: r.incorporelles.total_origine }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDImmobilisations { -- fin: r.incorporelles.fin -- valeur_négative: r.incorporelles.valeur_négative -- total_début: r.incorporelles.total_début -- total_réévaluations: r.incorporelles.total_réévaluations -- total_acquisitions: r.incorporelles.total_acquisitions -- total_virements: r.incorporelles.total_virements -- total_cessions: r.incorporelles.total_cessions -- total_fin: r.incorporelles.total_fin -- total_origine: r.incorporelles.total_origine }
+      -- Absent: impossible
+  définition corporelles égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDImmobilisations { -- fin: r.corporelles.fin -- valeur_négative: r.corporelles.valeur_négative -- total_début: r.corporelles.total_début -- total_réévaluations: r.corporelles.total_réévaluations -- total_acquisitions: r.corporelles.total_acquisitions -- total_virements: r.corporelles.total_virements -- total_cessions: r.corporelles.total_cessions -- total_fin: r.corporelles.total_fin -- total_origine: r.corporelles.total_origine }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDImmobilisations { -- fin: r.corporelles.fin -- valeur_négative: r.corporelles.valeur_négative -- total_début: r.corporelles.total_début -- total_réévaluations: r.corporelles.total_réévaluations -- total_acquisitions: r.corporelles.total_acquisitions -- total_virements: r.corporelles.total_virements -- total_cessions: r.corporelles.total_cessions -- total_fin: r.corporelles.total_fin -- total_origine: r.corporelles.total_origine }
+      -- Absent: impossible
+  définition financières égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDImmobilisations { -- fin: r.financières.fin -- valeur_négative: r.financières.valeur_négative -- total_début: r.financières.total_début -- total_réévaluations: r.financières.total_réévaluations -- total_acquisitions: r.financières.total_acquisitions -- total_virements: r.financières.total_virements -- total_cessions: r.financières.total_cessions -- total_fin: r.financières.total_fin -- total_origine: r.financières.total_origine }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDImmobilisations { -- fin: r.financières.fin -- valeur_négative: r.financières.valeur_négative -- total_début: r.financières.total_début -- total_réévaluations: r.financières.total_réévaluations -- total_acquisitions: r.financières.total_acquisitions -- total_virements: r.financières.total_virements -- total_cessions: r.financières.total_cessions -- total_fin: r.financières.total_fin -- total_origine: r.financières.total_origine }
+      -- Absent: impossible
+  définition valeur_négative égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.valeur_négative
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.valeur_négative
+      -- Absent: impossible
+  définition ligne_0g égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0g
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0g
+      -- Absent: impossible
+  définition ligne_0h égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0h
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0h
+      -- Absent: impossible
+  définition ligne_0j égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0j
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0j
+      -- Absent: impossible
+  définition ligne_i4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_i4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_i4
+      -- Absent: impossible
+  définition ligne_0k égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0k
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0k
+      -- Absent: impossible
+  définition ligne_0l égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0l
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0l
+      -- Absent: impossible
+  définition ligne_0m égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0m
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0m
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CaseDuPoste:
+  entrée millésime contenu entier
+  entrée poste contenu F2050_2054_types.PosteDuTableau
+  entrée colonne contenu F2050_2054_types.ColonneDuTableau
+  interne champ_2025 contenu optionnel de F2050_2025_2054.CaseDuPoste
+  interne champ_2026 contenu optionnel de F2050_2026_2054.CaseDuPoste
+  résultat case contenu F2050_2054_types.CaseDuTableau
+```
+
+```catala
+champ d'application CaseDuPoste:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2054.CaseDuPoste avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2054.CaseDuPoste avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition case égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application DontComposants:
+  entrée millésime contenu entier
+  entrée ligne_l9 contenu argent
+  entrée ligne_m1 contenu argent
+  entrée ligne_m2 contenu argent
+  entrée ligne_m3 contenu argent
+  entrée ligne_kj contenu argent
+  entrée ligne_km contenu argent
+  entrée ligne_kp contenu argent
+  entrée ligne_ks contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2054.DontComposants
+  interne champ_2026 contenu optionnel de F2050_2026_2054.DontComposants
+  résultat renvois contenu liste de F2050_2054_types.PartDUneCase
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application DontComposants:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2054.DontComposants avec {
+      -- ligne_l9: ligne_l9
+      -- ligne_m1: ligne_m1
+      -- ligne_m2: ligne_m2
+      -- ligne_m3: ligne_m3
+      -- ligne_kj: ligne_kj
+      -- ligne_km: ligne_km
+      -- ligne_kp: ligne_kp
+      -- ligne_ks: ligne_ks
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2054.DontComposants avec {
+      -- ligne_l9: ligne_l9
+      -- ligne_m1: ligne_m1
+      -- ligne_m2: ligne_m2
+      -- ligne_m3: ligne_m3
+      -- ligne_kj: ligne_kj
+      -- ligne_km: ligne_km
+      -- ligne_kp: ligne_kp
+      -- ligne_ks: ligne_ks
+    }) sinon Absent
+  définition renvois égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois
+      -- Absent: impossible
+  définition renvois_compris égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois_compris
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois_compris
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDesComposants:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2054.CasesDesComposants
+  interne champ_2026 contenu optionnel de F2050_2026_2054.CasesDesComposants
+  résultat composants contenu liste de F2050_2054_types.CaseDesComposants
+```
+
+```catala
+champ d'application CasesDesComposants:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2054.CasesDesComposants avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2054.CasesDesComposants avec {
+    }) sinon Absent
+  définition composants égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.composants
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.composants
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -204,4 +484,278 @@ champ d'application TestPostesDImmobilisations:
   assertion d_2026.total_cessions = m_2026.total_cessions
   assertion d_2026.total_fin = m_2026.total_fin
   assertion d_2026.total_origine = m_2026.total_origine
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImmobilisations:
+  résultat d_2025 contenu Immobilisations
+  résultat m_2025 contenu F2050_2025_2054.Immobilisations
+  résultat d_2026 contenu Immobilisations
+  résultat m_2026 contenu F2050_2026_2054.Immobilisations
+
+champ d'application TestImmobilisations:
+  définition d_2025 égal à résultat de Immobilisations avec {
+    -- millésime: 2025
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_réévaluations: [30 000 000 €]
+    -- incorporelles_acquisitions: [30 000 000 €]
+    -- incorporelles_virements: [30 000 000 €]
+    -- incorporelles_cessions: [30 000 000 €]
+    -- incorporelles_origine: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_réévaluations: [30 000 000 €]
+    -- corporelles_acquisitions: [30 000 000 €]
+    -- corporelles_virements: [30 000 000 €]
+    -- corporelles_cessions: [30 000 000 €]
+    -- corporelles_origine: [30 000 000 €]
+    -- financières_début: [30 000 000 €]
+    -- financières_réévaluations: [30 000 000 €]
+    -- financières_acquisitions: [30 000 000 €]
+    -- financières_virements: [30 000 000 €]
+    -- financières_cessions: [30 000 000 €]
+    -- financières_origine: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2054.Immobilisations avec {
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_réévaluations: [30 000 000 €]
+    -- incorporelles_acquisitions: [30 000 000 €]
+    -- incorporelles_virements: [30 000 000 €]
+    -- incorporelles_cessions: [30 000 000 €]
+    -- incorporelles_origine: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_réévaluations: [30 000 000 €]
+    -- corporelles_acquisitions: [30 000 000 €]
+    -- corporelles_virements: [30 000 000 €]
+    -- corporelles_cessions: [30 000 000 €]
+    -- corporelles_origine: [30 000 000 €]
+    -- financières_début: [30 000 000 €]
+    -- financières_réévaluations: [30 000 000 €]
+    -- financières_acquisitions: [30 000 000 €]
+    -- financières_virements: [30 000 000 €]
+    -- financières_cessions: [30 000 000 €]
+    -- financières_origine: [30 000 000 €]
+  }
+  assertion d_2025.incorporelles.fin = m_2025.incorporelles.fin
+  assertion d_2025.incorporelles.valeur_négative = m_2025.incorporelles.valeur_négative
+  assertion d_2025.incorporelles.total_début = m_2025.incorporelles.total_début
+  assertion d_2025.incorporelles.total_réévaluations = m_2025.incorporelles.total_réévaluations
+  assertion d_2025.incorporelles.total_acquisitions = m_2025.incorporelles.total_acquisitions
+  assertion d_2025.incorporelles.total_virements = m_2025.incorporelles.total_virements
+  assertion d_2025.incorporelles.total_cessions = m_2025.incorporelles.total_cessions
+  assertion d_2025.incorporelles.total_fin = m_2025.incorporelles.total_fin
+  assertion d_2025.incorporelles.total_origine = m_2025.incorporelles.total_origine
+  assertion d_2025.corporelles.fin = m_2025.corporelles.fin
+  assertion d_2025.corporelles.valeur_négative = m_2025.corporelles.valeur_négative
+  assertion d_2025.corporelles.total_début = m_2025.corporelles.total_début
+  assertion d_2025.corporelles.total_réévaluations = m_2025.corporelles.total_réévaluations
+  assertion d_2025.corporelles.total_acquisitions = m_2025.corporelles.total_acquisitions
+  assertion d_2025.corporelles.total_virements = m_2025.corporelles.total_virements
+  assertion d_2025.corporelles.total_cessions = m_2025.corporelles.total_cessions
+  assertion d_2025.corporelles.total_fin = m_2025.corporelles.total_fin
+  assertion d_2025.corporelles.total_origine = m_2025.corporelles.total_origine
+  assertion d_2025.financières.fin = m_2025.financières.fin
+  assertion d_2025.financières.valeur_négative = m_2025.financières.valeur_négative
+  assertion d_2025.financières.total_début = m_2025.financières.total_début
+  assertion d_2025.financières.total_réévaluations = m_2025.financières.total_réévaluations
+  assertion d_2025.financières.total_acquisitions = m_2025.financières.total_acquisitions
+  assertion d_2025.financières.total_virements = m_2025.financières.total_virements
+  assertion d_2025.financières.total_cessions = m_2025.financières.total_cessions
+  assertion d_2025.financières.total_fin = m_2025.financières.total_fin
+  assertion d_2025.financières.total_origine = m_2025.financières.total_origine
+  assertion d_2025.valeur_négative = m_2025.valeur_négative
+  assertion d_2025.ligne_0g = m_2025.ligne_0g
+  assertion d_2025.ligne_0h = m_2025.ligne_0h
+  assertion d_2025.ligne_0j = m_2025.ligne_0j
+  assertion d_2025.ligne_i4 = m_2025.ligne_i4
+  assertion d_2025.ligne_0k = m_2025.ligne_0k
+  assertion d_2025.ligne_0l = m_2025.ligne_0l
+  assertion d_2025.ligne_0m = m_2025.ligne_0m
+  définition d_2026 égal à résultat de Immobilisations avec {
+    -- millésime: 2026
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_réévaluations: [30 000 000 €]
+    -- incorporelles_acquisitions: [30 000 000 €]
+    -- incorporelles_virements: [30 000 000 €]
+    -- incorporelles_cessions: [30 000 000 €]
+    -- incorporelles_origine: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_réévaluations: [30 000 000 €]
+    -- corporelles_acquisitions: [30 000 000 €]
+    -- corporelles_virements: [30 000 000 €]
+    -- corporelles_cessions: [30 000 000 €]
+    -- corporelles_origine: [30 000 000 €]
+    -- financières_début: [30 000 000 €]
+    -- financières_réévaluations: [30 000 000 €]
+    -- financières_acquisitions: [30 000 000 €]
+    -- financières_virements: [30 000 000 €]
+    -- financières_cessions: [30 000 000 €]
+    -- financières_origine: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2054.Immobilisations avec {
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_réévaluations: [30 000 000 €]
+    -- incorporelles_acquisitions: [30 000 000 €]
+    -- incorporelles_virements: [30 000 000 €]
+    -- incorporelles_cessions: [30 000 000 €]
+    -- incorporelles_origine: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_réévaluations: [30 000 000 €]
+    -- corporelles_acquisitions: [30 000 000 €]
+    -- corporelles_virements: [30 000 000 €]
+    -- corporelles_cessions: [30 000 000 €]
+    -- corporelles_origine: [30 000 000 €]
+    -- financières_début: [30 000 000 €]
+    -- financières_réévaluations: [30 000 000 €]
+    -- financières_acquisitions: [30 000 000 €]
+    -- financières_virements: [30 000 000 €]
+    -- financières_cessions: [30 000 000 €]
+    -- financières_origine: [30 000 000 €]
+  }
+  assertion d_2026.incorporelles.fin = m_2026.incorporelles.fin
+  assertion d_2026.incorporelles.valeur_négative = m_2026.incorporelles.valeur_négative
+  assertion d_2026.incorporelles.total_début = m_2026.incorporelles.total_début
+  assertion d_2026.incorporelles.total_réévaluations = m_2026.incorporelles.total_réévaluations
+  assertion d_2026.incorporelles.total_acquisitions = m_2026.incorporelles.total_acquisitions
+  assertion d_2026.incorporelles.total_virements = m_2026.incorporelles.total_virements
+  assertion d_2026.incorporelles.total_cessions = m_2026.incorporelles.total_cessions
+  assertion d_2026.incorporelles.total_fin = m_2026.incorporelles.total_fin
+  assertion d_2026.incorporelles.total_origine = m_2026.incorporelles.total_origine
+  assertion d_2026.corporelles.fin = m_2026.corporelles.fin
+  assertion d_2026.corporelles.valeur_négative = m_2026.corporelles.valeur_négative
+  assertion d_2026.corporelles.total_début = m_2026.corporelles.total_début
+  assertion d_2026.corporelles.total_réévaluations = m_2026.corporelles.total_réévaluations
+  assertion d_2026.corporelles.total_acquisitions = m_2026.corporelles.total_acquisitions
+  assertion d_2026.corporelles.total_virements = m_2026.corporelles.total_virements
+  assertion d_2026.corporelles.total_cessions = m_2026.corporelles.total_cessions
+  assertion d_2026.corporelles.total_fin = m_2026.corporelles.total_fin
+  assertion d_2026.corporelles.total_origine = m_2026.corporelles.total_origine
+  assertion d_2026.financières.fin = m_2026.financières.fin
+  assertion d_2026.financières.valeur_négative = m_2026.financières.valeur_négative
+  assertion d_2026.financières.total_début = m_2026.financières.total_début
+  assertion d_2026.financières.total_réévaluations = m_2026.financières.total_réévaluations
+  assertion d_2026.financières.total_acquisitions = m_2026.financières.total_acquisitions
+  assertion d_2026.financières.total_virements = m_2026.financières.total_virements
+  assertion d_2026.financières.total_cessions = m_2026.financières.total_cessions
+  assertion d_2026.financières.total_fin = m_2026.financières.total_fin
+  assertion d_2026.financières.total_origine = m_2026.financières.total_origine
+  assertion d_2026.valeur_négative = m_2026.valeur_négative
+  assertion d_2026.ligne_0g = m_2026.ligne_0g
+  assertion d_2026.ligne_0h = m_2026.ligne_0h
+  assertion d_2026.ligne_0j = m_2026.ligne_0j
+  assertion d_2026.ligne_i4 = m_2026.ligne_i4
+  assertion d_2026.ligne_0k = m_2026.ligne_0k
+  assertion d_2026.ligne_0l = m_2026.ligne_0l
+  assertion d_2026.ligne_0m = m_2026.ligne_0m
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCaseDuPoste:
+  résultat d_2025 contenu CaseDuPoste
+  résultat m_2025 contenu F2050_2025_2054.CaseDuPoste
+  résultat d_2026 contenu CaseDuPoste
+  résultat m_2026 contenu F2050_2026_2054.CaseDuPoste
+
+champ d'application TestCaseDuPoste:
+  définition d_2025 égal à résultat de CaseDuPoste avec {
+    -- millésime: 2025
+    -- poste: F2050_2054_types.PosteDuTableau.FraisDÉtablissement
+    -- colonne: F2050_2054_types.ColonneDuTableau.Début
+  }
+  définition m_2025 égal à résultat de F2050_2025_2054.CaseDuPoste avec {
+    -- poste: F2050_2054_types.PosteDuTableau.FraisDÉtablissement
+    -- colonne: F2050_2054_types.ColonneDuTableau.Début
+  }
+  assertion d_2025.case = m_2025.case
+  définition d_2026 égal à résultat de CaseDuPoste avec {
+    -- millésime: 2026
+    -- poste: F2050_2054_types.PosteDuTableau.FraisDÉtablissement
+    -- colonne: F2050_2054_types.ColonneDuTableau.Début
+  }
+  définition m_2026 égal à résultat de F2050_2026_2054.CaseDuPoste avec {
+    -- poste: F2050_2054_types.PosteDuTableau.FraisDÉtablissement
+    -- colonne: F2050_2054_types.ColonneDuTableau.Début
+  }
+  assertion d_2026.case = m_2026.case
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDontComposants:
+  résultat d_2025 contenu DontComposants
+  résultat m_2025 contenu F2050_2025_2054.DontComposants
+  résultat d_2026 contenu DontComposants
+  résultat m_2026 contenu F2050_2026_2054.DontComposants
+
+champ d'application TestDontComposants:
+  définition d_2025 égal à résultat de DontComposants avec {
+    -- millésime: 2025
+    -- ligne_l9: 30 000 000 €
+    -- ligne_m1: 30 000 000 €
+    -- ligne_m2: 30 000 000 €
+    -- ligne_m3: 30 000 000 €
+    -- ligne_kj: 30 000 000 €
+    -- ligne_km: 30 000 000 €
+    -- ligne_kp: 30 000 000 €
+    -- ligne_ks: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2054.DontComposants avec {
+    -- ligne_l9: 30 000 000 €
+    -- ligne_m1: 30 000 000 €
+    -- ligne_m2: 30 000 000 €
+    -- ligne_m3: 30 000 000 €
+    -- ligne_kj: 30 000 000 €
+    -- ligne_km: 30 000 000 €
+    -- ligne_kp: 30 000 000 €
+    -- ligne_ks: 30 000 000 €
+  }
+  assertion d_2025.renvois = m_2025.renvois
+  assertion d_2025.renvois_compris = m_2025.renvois_compris
+  définition d_2026 égal à résultat de DontComposants avec {
+    -- millésime: 2026
+    -- ligne_l9: 30 000 000 €
+    -- ligne_m1: 30 000 000 €
+    -- ligne_m2: 30 000 000 €
+    -- ligne_m3: 30 000 000 €
+    -- ligne_kj: 30 000 000 €
+    -- ligne_km: 30 000 000 €
+    -- ligne_kp: 30 000 000 €
+    -- ligne_ks: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2054.DontComposants avec {
+    -- ligne_l9: 30 000 000 €
+    -- ligne_m1: 30 000 000 €
+    -- ligne_m2: 30 000 000 €
+    -- ligne_m3: 30 000 000 €
+    -- ligne_kj: 30 000 000 €
+    -- ligne_km: 30 000 000 €
+    -- ligne_kp: 30 000 000 €
+    -- ligne_ks: 30 000 000 €
+  }
+  assertion d_2026.renvois = m_2026.renvois
+  assertion d_2026.renvois_compris = m_2026.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesComposants:
+  résultat d_2025 contenu CasesDesComposants
+  résultat m_2025 contenu F2050_2025_2054.CasesDesComposants
+  résultat d_2026 contenu CasesDesComposants
+  résultat m_2026 contenu F2050_2026_2054.CasesDesComposants
+
+champ d'application TestCasesDesComposants:
+  définition d_2025 égal à résultat de CasesDesComposants avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2054.CasesDesComposants avec {
+  }
+  assertion d_2025.composants = m_2025.composants
+  définition d_2026 égal à résultat de CasesDesComposants avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2054.CasesDesComposants avec {
+  }
+  assertion d_2026.composants = m_2026.composants
 ```

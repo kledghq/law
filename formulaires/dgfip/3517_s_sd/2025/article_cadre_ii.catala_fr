@@ -1,5 +1,7 @@
 > Module Ca12_2025_cadre_ii
 
+> Usage de Ca12_cadre_ii_types
+
 ## Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible
 
 _Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 2; 3517-s-sd_4980.pdf, pages 4 à 5._
@@ -46,41 +48,14 @@ déclaration champ d'application TvaDéductible:
   résultat ligne_ae contenu argent
   résultat ligne_26 contenu argent
 
-déclaration énumération LigneDuCadreII:
-  -- Ligne20
-  -- Ligne21
-  -- Ligne23
-  -- Ligne24
-  -- Ligne25
-  -- LigneAE
-  -- Ligne2E
-
 déclaration champ d'application CodeDeCase:
-  entrée ligne contenu LigneDuCadreII
+  entrée ligne contenu Ca12_cadre_ii_types.LigneDuCadreII
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
 
-déclaration énumération Régularisation:
-  # Factures d'avoirs fournisseurs, déductions opérées à tort : ligne 18
-  # (cadre I).
-  -- ReversementDeTaxeDéduite
-  # Complément de taxe déductible, déduction omise, variation du pourcentage
-  # de déduction, transferts de droits reçus : ligne 25.
-  -- ComplémentDeDéduction
-  # Taxe acquittée à tort, sur chèques impayés, ou à l'occasion de ventes ou
-  # services impayés, résiliés, annulés : ligne 25.
-  -- TaxeCollectéeÀRécupérer
-  -- CoefficientDeTaxationForfaitaire
-
-déclaration énumération LigneDeRégularisation:
-  -- Ligne18DuCadreI
-  -- Ligne25DuCadreII
-  # Le cadre de la ligne 25 A, qui n'a pas de case de montant.
-  -- CadreDeLaLigne25A
-
 déclaration champ d'application LigneDeLaRégularisation:
-  entrée régularisation contenu Régularisation
-  résultat ligne contenu LigneDeRégularisation
+  entrée régularisation contenu Ca12_cadre_ii_types.Régularisation
+  résultat ligne contenu Ca12_cadre_ii_types.LigneDeRégularisation
 ```
 
 ### Formulaire

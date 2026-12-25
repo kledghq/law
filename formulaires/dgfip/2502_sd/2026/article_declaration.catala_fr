@@ -1,5 +1,7 @@
 > Module Ts2502_2026_declaration
 
+> Usage de Ts2502_declaration_types
+
 ## Formulaire n° 2502-SD 2026, déclaration : Liquidation et régularisation
 
 _Cerfa n° 11824*26, notice n° 50937#25, impots.gouv.fr, retrieved 2026-12-12: 2502-sd_5581.pdf, pages 1 à 2; 2502-sd_5582.pdf, pages 1 à 3._
@@ -26,11 +28,6 @@ La ventilation des salaires entre les bases (fractions jusqu'à 9 229 €, de
 l'excédent (lignes 22 à 23) sont laissés au déclarant.
 
 ```catala-metadata
-déclaration énumération Périodicité:
-  -- Annuelle
-  -- Trimestrielle
-  -- Mensuelle
-
 déclaration champ d'application Liquidation:
   # Lignes 01 à 05 : bases A, A1, A2 (métropole), B et C (DOM).
   entrée base_a contenu argent
@@ -69,7 +66,7 @@ déclaration champ d'application Liquidation:
   résultat ligne_n contenu argent
   résultat ligne_p contenu argent
   résultat ligne_q contenu argent
-  résultat périodicité_de_l_année_suivante contenu Périodicité
+  résultat périodicité_de_l_année_suivante contenu Ts2502_declaration_types.Périodicité
 ```
 
 ### Formulaire

@@ -51,6 +51,18 @@ for f in "$out"/*.ts; do
 done
 rm -f "$subst"
 
+# A part of a form held in several millésimes takes its enumerations and
+# structures from the module of the types of the part
+# (formulaires/<service>/<form>/article_<part>_types.catala_fr): the module of
+# each millésime exports them too, as if it declared them.
+for f in $(grep -rlE '^> Usage de [A-Za-z0-9_]+_types$' "$root/formulaires" --include='*.catala_fr'); do
+  case "$f" in */[0-9][0-9][0-9][0-9]/article_*) ;; *) continue ;; esac
+  m=$(head -1 "$f" | sed -E 's/> Module ([A-Za-z0-9_]+).*/\1/')
+  for t in $(sed -nE 's/^> Usage de ([A-Za-z0-9_]+_types)$/\1/p' "$f"); do
+    printf "export * from './%s.js'\n" "$t" >> "$out/$m.ts"
+  done
+done
+
 # Hand-written parts of the stdlib, importing the published runtime
 # (@kledg/catala-runtime, a dependency of this package).
 # (stdlib/typescript/date_internal.ts is the module Date_internal.)

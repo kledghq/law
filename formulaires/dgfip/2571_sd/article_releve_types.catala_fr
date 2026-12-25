@@ -1,0 +1,35 @@
+> Module Acompte2571_releve_types
+
+## Formulaire n° 2571-SD, relevé : Relevé d’acompte, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Acompte2571_2025_releve, Acompte2571_2026_releve) les prend ici, de sorte
+qu'un champ d'application qui choisit le millésime (module de la partie, à
+côté de celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération Imputation:
+  -- CréditDImpôtCompétitivitéEmploi
+  -- ReportEnArrièreDeDéficit
+  -- CréditDImpôtInvestissementCorse
+  -- CréditDImpôtRecherche
+  -- RéductionDImpôtMécénat
+  -- RéductionDImpôtOutreMer
+  -- CréditDImpôtRechercheCollaborative
+  -- CréanceLogementLocatifIntermédiaire
+  -- RéductionDImpôtPrêtÀTauxZéroMobilité
+  -- ExcédentDuPrécédentExercice
+
+déclaration énumération LigneDuRelevé:
+  -- LigneA07
+  -- LigneA08
+  -- LigneA09
+  -- LigneA10
+  -- LigneA11
+  -- LigneA12
+  -- LigneA13
+  -- LigneA14
+  -- LigneA15
+  -- LigneA16
+```

@@ -1,5 +1,7 @@
 > Module F2050_2026_2050
 
+> Usage de F2050_2050_types
+
 > Usage de F2050_2026_arrondis
 
 ## Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif
@@ -343,191 +345,86 @@ montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
 son libellé la fait. Les renvois en pied de tableau n'y sont pas.
 
 ```catala-metadata
-# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
-# pied de tableau n'y sont pas).
-déclaration énumération CaseDuFormulaire:
-  -- AA
-  -- AB
-  -- AC
-  -- CX
-  -- CQ
-  -- AF
-  -- AG
-  -- AH
-  -- AI
-  -- AJ
-  -- AK
-  -- AL
-  -- AM
-  -- AN
-  -- AO
-  -- AP
-  -- AQ
-  -- AR
-  -- AS
-  -- AT
-  -- AU
-  -- AV
-  -- AW
-  -- CS
-  -- CT
-  -- CU
-  -- CV
-  -- BB
-  -- BC
-  -- BD
-  -- BE
-  -- BF
-  -- BG
-  -- BH
-  -- BI
-  -- BJ
-  -- BK
-  -- BL
-  -- BM
-  -- BN
-  -- BO
-  -- BP
-  -- BQ
-  -- BR
-  -- BS
-  -- BT
-  -- BU
-  -- BV
-  -- BW
-  -- BX
-  -- BY
-  -- BZ
-  -- CA
-  -- CB
-  -- CC
-  -- CD
-  -- CE
-  -- CF
-  -- CG
-  -- CH
-  -- CI
-  -- CJ
-  -- CK
-  -- CW
-  -- CM
-  -- CN
-  -- CO
-  -- Case1A
-
-déclaration énumération RôleDeLaCase:
-  # Un montant reporté par le déclarant.
-  -- Montant
-  # Un total imprimé, que le tableau fait.
-  -- Total
-  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
-  -- Résultat
-  # Le résultat de l'exercice (bénéfice ou perte).
-  -- RésultatDeLExercice
-  # Une case « dont » : une part du montant d'une autre case, qui n'entre
-  # dans aucun total.
-  -- Dont contenu CaseDuFormulaire
-
-déclaration énumération ColonneDeLaCase:
-  # Colonne 1, brut.
-  -- Brut
-  # Colonne 2, amortissements, provisions (dépréciations).
-  -- AmortissementsEtDépréciations
-
-déclaration structure CaseDuTableau:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée rôle contenu RôleDeLaCase
-  donnée colonne contenu ColonneDeLaCase
-
-# Un terme d'une formule : la case et son signe.
-déclaration structure Terme:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée retranché contenu booléen
-
-déclaration structure Formule:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée termes contenu liste de Terme
-
 déclaration champ d'application CasesDuTableau:
-  résultat cases contenu liste de CaseDuTableau
+  résultat cases contenu liste de F2050_2050_types.CaseDuTableau
   # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
   # comme le libellé de la ligne les donne.
-  résultat formules contenu liste de Formule
+  résultat formules contenu liste de F2050_2050_types.Formule
   # La case du résultat de l'exercice, quand le tableau en a une.
-  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+  résultat résultat_de_l_exercice contenu optionnel de F2050_2050_types.CaseDuFormulaire
 ```
 
 ```catala
 champ d'application CasesDuTableau:
   définition cases égal à [
-    CaseDuTableau { -- case_du_tableau: AA -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AB -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AC -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CX -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CQ -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AF -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AG -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AH -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AI -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AJ -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AK -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AL -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AM -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AN -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AO -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AP -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AQ -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AR -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AS -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AT -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AU -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: AV -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: AW -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CS -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CT -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CU -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CV -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BB -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BC -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BD -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BE -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BF -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BG -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BH -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BI -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BJ -- rôle: Total -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BK -- rôle: Total -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BL -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BM -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BN -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BO -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BP -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BQ -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BR -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BS -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BT -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BU -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BV -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BW -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BX -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: BY -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: BZ -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CA -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CB -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CC -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CD -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CE -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CF -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CG -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CH -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CI -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CJ -- rôle: Total -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CK -- rôle: Total -- colonne: AmortissementsEtDépréciations };
-    CaseDuTableau { -- case_du_tableau: CW -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CM -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CN -- rôle: Montant -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: CO -- rôle: Total -- colonne: Brut };
-    CaseDuTableau { -- case_du_tableau: Case1A -- rôle: Total -- colonne: AmortissementsEtDépréciations }
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AA -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AB -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AC -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CX -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CQ -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AF -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AG -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AH -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AI -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AJ -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AK -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AL -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AM -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AN -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AO -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AP -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AQ -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AR -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AS -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AT -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AU -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AV -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: AW -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CS -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CT -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CU -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CV -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BB -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BC -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BD -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BE -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BF -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BG -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BH -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BI -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BJ -- rôle: Total -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BK -- rôle: Total -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BL -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BM -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BN -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BO -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BP -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BQ -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BR -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BS -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BT -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BU -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BV -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BW -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BX -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BY -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: BZ -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CA -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CB -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CC -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CD -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CE -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CF -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CG -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CH -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CI -- rôle: Montant -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CJ -- rôle: Total -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CK -- rôle: Total -- colonne: AmortissementsEtDépréciations };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CW -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CM -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CN -- rôle: Montant -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: CO -- rôle: Total -- colonne: Brut };
+    F2050_2050_types.CaseDuTableau { -- case_du_tableau: Case1A -- rôle: Total -- colonne: AmortissementsEtDépréciations }
   ]
   définition formules égal à []
   définition résultat_de_l_exercice égal à Absent
@@ -543,22 +440,6 @@ part tient dans le net (colonne 1 moins colonne 2) des postes qui portent le
 renvoi. La clause de réserve de propriété n'a pas de case.
 
 ```catala-metadata
-déclaration énumération CaseDeRenvoi:
-  # (2) Part à moins d'1 an des immobilisations financières nettes | CP
-  -- CP
-  # (3) Part à plus d'1 an des créances | CR
-  -- CR
-
-déclaration structure PartDUneCase:
-  donnée case_du_renvoi contenu CaseDeRenvoi
-  # Le montant de la case, arrondi à l'euro.
-  donnée montant contenu argent
-  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
-  # des cases quand le renvoi en appelle plusieurs).
-  donnée montant_de_la_case contenu argent
-  # La part tient dans la case : son montant ne dépasse pas celui de la case.
-  donnée comprise contenu booléen
-
 déclaration champ d'application Renvois:
   # Les cases « dont », que le déclarant donne, et la case dont chacune fait
   # partie.
@@ -598,11 +479,11 @@ déclaration champ d'application Renvois:
   entrée ligne_ch contenu argent
   entrée ligne_ci contenu argent
   interne arrondi_de contenu argent dépend de montant contenu argent
-  interne part contenu PartDUneCase
-    dépend de case_du_renvoi contenu CaseDeRenvoi,
+  interne part contenu F2050_2050_types.PartDUneCase
+    dépend de case_du_renvoi contenu F2050_2050_types.CaseDeRenvoi,
               montant contenu argent,
               montant_de_la_case contenu argent
-  résultat renvois contenu liste de PartDUneCase
+  résultat renvois contenu liste de F2050_2050_types.PartDUneCase
   # Chaque part tient dans sa case.
   résultat renvois_compris contenu booléen
 ```
@@ -613,7 +494,7 @@ champ d'application Renvois:
     (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
 
   définition part de case_du_renvoi, montant, montant_de_la_case égal à
-    PartDUneCase {
+    F2050_2050_types.PartDUneCase {
       -- case_du_renvoi: case_du_renvoi
       -- montant: arrondi_de de montant
       -- montant_de_la_case: montant_de_la_case
@@ -639,30 +520,25 @@ le renvoi (2) ; le net des créances BX, BZ et des charges constatées
 d'avance CH pour le renvoi (3).
 
 ```catala-metadata
-déclaration structure CasesDuRenvoi:
-  donnée case_du_renvoi contenu CaseDeRenvoi
-  # Les cases dont la case du renvoi est une part, avec leur signe.
-  donnée termes contenu liste de Terme
-
 déclaration champ d'application CasesDesRenvois:
-  interne ajoutée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
-  interne retranchée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
-  résultat renvois contenu liste de CasesDuRenvoi
+  interne ajoutée contenu F2050_2050_types.Terme dépend de case_du_tableau contenu F2050_2050_types.CaseDuFormulaire
+  interne retranchée contenu F2050_2050_types.Terme dépend de case_du_tableau contenu F2050_2050_types.CaseDuFormulaire
+  résultat renvois contenu liste de F2050_2050_types.CasesDuRenvoi
 ```
 
 ```catala
 champ d'application CasesDesRenvois:
   définition ajoutée de case_du_tableau égal à
-    Terme { -- case_du_tableau: case_du_tableau -- retranché: faux }
+    F2050_2050_types.Terme { -- case_du_tableau: case_du_tableau -- retranché: faux }
   définition retranchée de case_du_tableau égal à
-    Terme { -- case_du_tableau: case_du_tableau -- retranché: vrai }
+    F2050_2050_types.Terme { -- case_du_tableau: case_du_tableau -- retranché: vrai }
 
   définition renvois égal à [
-    CasesDuRenvoi { -- case_du_renvoi: CP -- termes: [
+    F2050_2050_types.CasesDuRenvoi { -- case_du_renvoi: CP -- termes: [
       ajoutée de CS; retranchée de CT; ajoutée de CU; retranchée de CV;
       ajoutée de BB; retranchée de BC; ajoutée de BD; retranchée de BE;
       ajoutée de BF; retranchée de BG; ajoutée de BH; retranchée de BI] };
-    CasesDuRenvoi { -- case_du_renvoi: CR -- termes: [
+    F2050_2050_types.CasesDuRenvoi { -- case_du_renvoi: CR -- termes: [
       ajoutée de BX; retranchée de BY; ajoutée de BZ; retranchée de CA;
       ajoutée de CH; retranchée de CI] }
   ]
@@ -786,11 +662,11 @@ champ d'application TestCasesDesRenvois:
   assertion nombre de r.renvois = 2
   # CR : BX - BY + BZ - CA + CH - CI.
   assertion existe c parmi r.renvois tel que c.case_du_renvoi = CR et c.termes = [
-    Terme { -- case_du_tableau: BX -- retranché: faux };
-    Terme { -- case_du_tableau: BY -- retranché: vrai };
-    Terme { -- case_du_tableau: BZ -- retranché: faux };
-    Terme { -- case_du_tableau: CA -- retranché: vrai };
-    Terme { -- case_du_tableau: CH -- retranché: faux };
-    Terme { -- case_du_tableau: CI -- retranché: vrai }]
+    F2050_2050_types.Terme { -- case_du_tableau: BX -- retranché: faux };
+    F2050_2050_types.Terme { -- case_du_tableau: BY -- retranché: vrai };
+    F2050_2050_types.Terme { -- case_du_tableau: BZ -- retranché: faux };
+    F2050_2050_types.Terme { -- case_du_tableau: CA -- retranché: vrai };
+    F2050_2050_types.Terme { -- case_du_tableau: CH -- retranché: faux };
+    F2050_2050_types.Terme { -- case_du_tableau: CI -- retranché: vrai }]
   assertion existe c parmi r.renvois tel que c.case_du_renvoi = CP et nombre de c.termes = 12
 ```

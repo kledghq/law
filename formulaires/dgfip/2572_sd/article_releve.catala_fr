@@ -1,0 +1,1006 @@
+> Module Solde2572_releve
+
+> Usage de Solde2572_releve_types
+
+> Usage de Solde2572_2025_releve
+
+> Usage de Solde2572_2026_releve
+
+## Formulaire n° 2572-SD, relevé : Relevé de solde, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Solde2572_2025_releve, Solde2572_2026_releve). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Solde2572_releve_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+RelevéDeSolde : les millésimes n'ont pas tous les mêmes cases. Le champ prend
+et donne celles de chacun. Un montant (ou un nombre, une liste) qu'un
+millésime ne prend pas doit y être nul : assiette_ces (millésime 2026
+seulement), taux_ces (millésime 2026 seulement), crédits_étrangers_ces
+(millésime 2026 seulement), versement_anticipé_ces (millésime 2026 seulement),
+assiette_ctm (millésime 2026 seulement), versement_anticipé_ctm (millésime
+2026 seulement). Un résultat qu'un millésime n'a pas y est absent : v_a04
+(millésime 2026 seulement), v_a06 (millésime 2026 seulement), vi_a04
+(millésime 2026 seulement), case_a0 (millésime 2026 seulement), case_a3
+(millésime 2026 seulement), case_a2 (millésime 2026 seulement), case_a4
+(millésime 2026 seulement).
+
+```catala-metadata
+déclaration champ d'application RelevéDeSolde:
+  entrée millésime contenu entier
+  entrée base_taux_normal contenu argent
+  entrée base_taux_réduit contenu argent
+  entrée impôt_plus_values contenu argent
+  entrée impôt_taux_particulier contenu argent
+  entrée créances_non_reportables contenu liste de argent
+  entrée créances_reportables contenu liste de argent
+  entrée créances_restituables contenu liste de argent
+  entrée versements_is contenu argent
+  entrée base_contribution_sociale contenu argent
+  entrée crédits_étrangers_contribution_sociale contenu argent
+  entrée versements_contribution_sociale contenu argent
+  entrée recettes_revenus_locatifs contenu argent
+  entrée versements_revenus_locatifs contenu argent
+  entrée assiette_ces contenu argent
+  entrée taux_ces contenu décimal
+  entrée crédits_étrangers_ces contenu argent
+  entrée versement_anticipé_ces contenu argent
+  entrée assiette_ctm contenu argent
+  entrée versement_anticipé_ctm contenu argent
+  entrée excédent_à_imputer_sur_premier_acompte contenu argent
+  entrée imputation_sur_échéance_future contenu argent
+  interne champ_2025 contenu optionnel de Solde2572_2025_releve.RelevéDeSolde
+  interne champ_2026 contenu optionnel de Solde2572_2026_releve.RelevéDeSolde
+  résultat i_a01 contenu argent
+  résultat i_a02 contenu argent
+  résultat i_a05 contenu argent
+  résultat ii_a05 contenu argent
+  résultat ii_a06 contenu argent
+  résultat ii_b22 contenu argent
+  résultat ii_b23 contenu argent
+  résultat ii_c24 contenu argent
+  résultat ii_c25 contenu argent
+  résultat ii_d01 contenu argent
+  résultat iii_a01 contenu argent
+  résultat iii_a03 contenu argent
+  résultat iv_a02 contenu argent
+  résultat v_a04 contenu optionnel de argent
+  résultat v_a06 contenu optionnel de argent
+  résultat vi_a04 contenu optionnel de argent
+  résultat case_01 contenu argent
+  résultat case_06 contenu argent
+  résultat case_03 contenu argent
+  résultat case_08 contenu argent
+  résultat case_04 contenu argent
+  résultat case_09 contenu argent
+  résultat case_a0 contenu optionnel de argent
+  résultat case_a3 contenu optionnel de argent
+  résultat case_a2 contenu optionnel de argent
+  résultat case_a4 contenu optionnel de argent
+  résultat case_05 contenu argent
+  résultat case_10 contenu argent
+  résultat case_11 contenu argent
+  résultat case_12 contenu argent
+  résultat case_13 contenu argent
+  résultat case_14 contenu argent
+```
+
+```catala
+champ d'application RelevéDeSolde:
+  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime != 2025 ou assiette_ces = 0 €
+  assertion millésime != 2025 ou taux_ces = 0,0
+  assertion millésime != 2025 ou crédits_étrangers_ces = 0 €
+  assertion millésime != 2025 ou versement_anticipé_ces = 0 €
+  assertion millésime != 2025 ou assiette_ctm = 0 €
+  assertion millésime != 2025 ou versement_anticipé_ctm = 0 €
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Solde2572_2025_releve.RelevéDeSolde avec {
+      -- base_taux_normal: base_taux_normal
+      -- base_taux_réduit: base_taux_réduit
+      -- impôt_plus_values: impôt_plus_values
+      -- impôt_taux_particulier: impôt_taux_particulier
+      -- créances_non_reportables: créances_non_reportables
+      -- créances_reportables: créances_reportables
+      -- créances_restituables: créances_restituables
+      -- versements_is: versements_is
+      -- base_contribution_sociale: base_contribution_sociale
+      -- crédits_étrangers_contribution_sociale: crédits_étrangers_contribution_sociale
+      -- versements_contribution_sociale: versements_contribution_sociale
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- versements_revenus_locatifs: versements_revenus_locatifs
+      -- excédent_à_imputer_sur_premier_acompte: excédent_à_imputer_sur_premier_acompte
+      -- imputation_sur_échéance_future: imputation_sur_échéance_future
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Solde2572_2026_releve.RelevéDeSolde avec {
+      -- base_taux_normal: base_taux_normal
+      -- base_taux_réduit: base_taux_réduit
+      -- impôt_plus_values: impôt_plus_values
+      -- impôt_taux_particulier: impôt_taux_particulier
+      -- créances_non_reportables: créances_non_reportables
+      -- créances_reportables: créances_reportables
+      -- créances_restituables: créances_restituables
+      -- versements_is: versements_is
+      -- base_contribution_sociale: base_contribution_sociale
+      -- crédits_étrangers_contribution_sociale: crédits_étrangers_contribution_sociale
+      -- versements_contribution_sociale: versements_contribution_sociale
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- versements_revenus_locatifs: versements_revenus_locatifs
+      -- assiette_ces: assiette_ces
+      -- taux_ces: taux_ces
+      -- crédits_étrangers_ces: crédits_étrangers_ces
+      -- versement_anticipé_ces: versement_anticipé_ces
+      -- assiette_ctm: assiette_ctm
+      -- versement_anticipé_ctm: versement_anticipé_ctm
+      -- excédent_à_imputer_sur_premier_acompte: excédent_à_imputer_sur_premier_acompte
+      -- imputation_sur_échéance_future: imputation_sur_échéance_future
+    }) sinon Absent
+  définition i_a01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.i_a01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.i_a01
+      -- Absent: impossible
+  définition i_a02 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.i_a02
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.i_a02
+      -- Absent: impossible
+  définition i_a05 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.i_a05
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.i_a05
+      -- Absent: impossible
+  définition ii_a05 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_a05
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_a05
+      -- Absent: impossible
+  définition ii_a06 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_a06
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_a06
+      -- Absent: impossible
+  définition ii_b22 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_b22
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_b22
+      -- Absent: impossible
+  définition ii_b23 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_b23
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_b23
+      -- Absent: impossible
+  définition ii_c24 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_c24
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_c24
+      -- Absent: impossible
+  définition ii_c25 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_c25
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_c25
+      -- Absent: impossible
+  définition ii_d01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_d01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_d01
+      -- Absent: impossible
+  définition iii_a01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.iii_a01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.iii_a01
+      -- Absent: impossible
+  définition iii_a03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.iii_a03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.iii_a03
+      -- Absent: impossible
+  définition iv_a02 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.iv_a02
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.iv_a02
+      -- Absent: impossible
+  définition v_a04 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.v_a04)
+      -- Absent: impossible
+  définition v_a06 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.v_a06)
+      -- Absent: impossible
+  définition vi_a04 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.vi_a04)
+      -- Absent: impossible
+  définition case_01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_01
+      -- Absent: impossible
+  définition case_06 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_06
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_06
+      -- Absent: impossible
+  définition case_03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_03
+      -- Absent: impossible
+  définition case_08 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_08
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_08
+      -- Absent: impossible
+  définition case_04 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_04
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_04
+      -- Absent: impossible
+  définition case_09 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_09
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_09
+      -- Absent: impossible
+  définition case_a0 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.case_a0)
+      -- Absent: impossible
+  définition case_a3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.case_a3)
+      -- Absent: impossible
+  définition case_a2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.case_a2)
+      -- Absent: impossible
+  définition case_a4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.case_a4)
+      -- Absent: impossible
+  définition case_05 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_05
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_05
+      -- Absent: impossible
+  définition case_10 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_10
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_10
+      -- Absent: impossible
+  définition case_11 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_11
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_11
+      -- Absent: impossible
+  définition case_12 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_12
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_12
+      -- Absent: impossible
+  définition case_13 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_13
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_13
+      -- Absent: impossible
+  définition case_14 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_14
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_14
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CodeDeLaLigne:
+  entrée millésime contenu entier
+  entrée ligne contenu Solde2572_releve_types.LigneDuRelevé
+  interne champ_2025 contenu optionnel de Solde2572_2025_releve.CodeDeLaLigne
+  interne champ_2026 contenu optionnel de Solde2572_2026_releve.CodeDeLaLigne
+  résultat code contenu Solde2572_releve_types.CodeImprimé
+```
+
+```catala
+champ d'application CodeDeLaLigne:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Solde2572_2025_releve.CodeDeLaLigne avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Solde2572_2026_releve.CodeDeLaLigne avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+LignesComplémentaires : les millésimes n'ont pas tous les mêmes cases. Le
+champ prend et donne celles de chacun. Un montant (ou un nombre, une liste)
+qu'un millésime ne prend pas doit y être nul : assiette_ces (millésime 2026
+seulement), taux_ces (millésime 2026 seulement), crédits_étrangers_ces
+(millésime 2026 seulement), versement_anticipé_ces (millésime 2026 seulement),
+assiette_ctm (millésime 2026 seulement), versement_anticipé_ctm (millésime
+2026 seulement), chiffre_d_affaires_ces (millésime 2026 seulement),
+chiffre_d_affaires_ctm (millésime 2026 seulement). Un résultat qu'un millésime
+n'a pas y est absent : type_de_créance_restituable_à_indiquer (millésime 2025
+seulement), ii_c23 (millésime 2026 seulement), v_a01 (millésime 2026
+seulement), ligne_a6 (millésime 2026 seulement), ligne_a7 (millésime 2026
+seulement), v_a07 (millésime 2026 seulement), v_a08 (millésime 2026
+seulement), vi_a01 (millésime 2026 seulement), vi_a05 (millésime 2026
+seulement), vi_a06 (millésime 2026 seulement).
+
+```catala-metadata
+déclaration champ d'application LignesComplémentaires:
+  entrée millésime contenu entier
+  entrée base_taux_normal contenu argent
+  entrée base_taux_réduit contenu argent
+  entrée impôt_plus_values contenu argent
+  entrée impôt_taux_particulier contenu argent
+  entrée créances_non_reportables contenu liste de argent
+  entrée créances_reportables contenu liste de argent
+  entrée créances_restituables contenu liste de argent
+  entrée versements_is contenu argent
+  entrée base_contribution_sociale contenu argent
+  entrée crédits_étrangers_contribution_sociale contenu argent
+  entrée versements_contribution_sociale contenu argent
+  entrée recettes_revenus_locatifs contenu argent
+  entrée versements_revenus_locatifs contenu argent
+  entrée assiette_ces contenu argent
+  entrée taux_ces contenu décimal
+  entrée crédits_étrangers_ces contenu argent
+  entrée versement_anticipé_ces contenu argent
+  entrée assiette_ctm contenu argent
+  entrée versement_anticipé_ctm contenu argent
+  entrée excédent_à_imputer_sur_premier_acompte contenu argent
+  entrée imputation_sur_échéance_future contenu argent
+  entrée nouvelle_créance_reportable contenu argent
+  entrée nouvelle_créance_restituable contenu argent
+  entrée montant_exclu_des_acomptes contenu argent
+  entrée chiffre_d_affaires_ces contenu argent
+  entrée chiffre_d_affaires_ctm contenu argent
+  interne champ_2025 contenu optionnel de Solde2572_2025_releve.LignesComplémentaires
+  interne champ_2026 contenu optionnel de Solde2572_2026_releve.LignesComplémentaires
+  résultat ii_b21 contenu booléen
+  résultat type_de_créance_restituable_à_indiquer contenu optionnel de booléen
+  résultat ii_c23 contenu optionnel de booléen
+  résultat ii_d02 contenu argent
+  résultat ii_e01 contenu argent
+  résultat ligne_36 contenu argent
+  résultat ligne_19 contenu argent
+  résultat iv_a03 contenu argent
+  résultat iv_a04 contenu argent
+  résultat v_a01 contenu optionnel de argent
+  résultat ligne_a6 contenu optionnel de argent
+  résultat ligne_a7 contenu optionnel de argent
+  résultat v_a07 contenu optionnel de argent
+  résultat v_a08 contenu optionnel de argent
+  résultat vi_a01 contenu optionnel de argent
+  résultat vi_a05 contenu optionnel de argent
+  résultat vi_a06 contenu optionnel de argent
+```
+
+```catala
+champ d'application LignesComplémentaires:
+  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime != 2025 ou assiette_ces = 0 €
+  assertion millésime != 2025 ou taux_ces = 0,0
+  assertion millésime != 2025 ou crédits_étrangers_ces = 0 €
+  assertion millésime != 2025 ou versement_anticipé_ces = 0 €
+  assertion millésime != 2025 ou assiette_ctm = 0 €
+  assertion millésime != 2025 ou versement_anticipé_ctm = 0 €
+  assertion millésime != 2025 ou chiffre_d_affaires_ces = 0 €
+  assertion millésime != 2025 ou chiffre_d_affaires_ctm = 0 €
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Solde2572_2025_releve.LignesComplémentaires avec {
+      -- base_taux_normal: base_taux_normal
+      -- base_taux_réduit: base_taux_réduit
+      -- impôt_plus_values: impôt_plus_values
+      -- impôt_taux_particulier: impôt_taux_particulier
+      -- créances_non_reportables: créances_non_reportables
+      -- créances_reportables: créances_reportables
+      -- créances_restituables: créances_restituables
+      -- versements_is: versements_is
+      -- base_contribution_sociale: base_contribution_sociale
+      -- crédits_étrangers_contribution_sociale: crédits_étrangers_contribution_sociale
+      -- versements_contribution_sociale: versements_contribution_sociale
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- versements_revenus_locatifs: versements_revenus_locatifs
+      -- excédent_à_imputer_sur_premier_acompte: excédent_à_imputer_sur_premier_acompte
+      -- imputation_sur_échéance_future: imputation_sur_échéance_future
+      -- nouvelle_créance_reportable: nouvelle_créance_reportable
+      -- nouvelle_créance_restituable: nouvelle_créance_restituable
+      -- montant_exclu_des_acomptes: montant_exclu_des_acomptes
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Solde2572_2026_releve.LignesComplémentaires avec {
+      -- base_taux_normal: base_taux_normal
+      -- base_taux_réduit: base_taux_réduit
+      -- impôt_plus_values: impôt_plus_values
+      -- impôt_taux_particulier: impôt_taux_particulier
+      -- créances_non_reportables: créances_non_reportables
+      -- créances_reportables: créances_reportables
+      -- créances_restituables: créances_restituables
+      -- versements_is: versements_is
+      -- base_contribution_sociale: base_contribution_sociale
+      -- crédits_étrangers_contribution_sociale: crédits_étrangers_contribution_sociale
+      -- versements_contribution_sociale: versements_contribution_sociale
+      -- recettes_revenus_locatifs: recettes_revenus_locatifs
+      -- versements_revenus_locatifs: versements_revenus_locatifs
+      -- assiette_ces: assiette_ces
+      -- taux_ces: taux_ces
+      -- crédits_étrangers_ces: crédits_étrangers_ces
+      -- versement_anticipé_ces: versement_anticipé_ces
+      -- assiette_ctm: assiette_ctm
+      -- versement_anticipé_ctm: versement_anticipé_ctm
+      -- excédent_à_imputer_sur_premier_acompte: excédent_à_imputer_sur_premier_acompte
+      -- imputation_sur_échéance_future: imputation_sur_échéance_future
+      -- nouvelle_créance_reportable: nouvelle_créance_reportable
+      -- nouvelle_créance_restituable: nouvelle_créance_restituable
+      -- montant_exclu_des_acomptes: montant_exclu_des_acomptes
+      -- chiffre_d_affaires_ces: chiffre_d_affaires_ces
+      -- chiffre_d_affaires_ctm: chiffre_d_affaires_ctm
+    }) sinon Absent
+  définition ii_b21 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_b21
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_b21
+      -- Absent: impossible
+  définition type_de_créance_restituable_à_indiquer égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Présent contenu (r.type_de_créance_restituable_à_indiquer)
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Absent
+      -- Absent: impossible
+  définition ii_c23 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.ii_c23)
+      -- Absent: impossible
+  définition ii_d02 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_d02
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_d02
+      -- Absent: impossible
+  définition ii_e01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ii_e01
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ii_e01
+      -- Absent: impossible
+  définition ligne_36 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_36
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_36
+      -- Absent: impossible
+  définition ligne_19 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_19
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_19
+      -- Absent: impossible
+  définition iv_a03 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.iv_a03
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.iv_a03
+      -- Absent: impossible
+  définition iv_a04 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.iv_a04
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.iv_a04
+      -- Absent: impossible
+  définition v_a01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.v_a01)
+      -- Absent: impossible
+  définition ligne_a6 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.ligne_a6)
+      -- Absent: impossible
+  définition ligne_a7 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.ligne_a7)
+      -- Absent: impossible
+  définition v_a07 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.v_a07)
+      -- Absent: impossible
+  définition v_a08 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.v_a08)
+      -- Absent: impossible
+  définition vi_a01 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.vi_a01)
+      -- Absent: impossible
+  définition vi_a05 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.vi_a05)
+      -- Absent: impossible
+  définition vi_a06 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Présent contenu (r.vi_a06)
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRelevéDeSolde:
+  résultat d_2025 contenu RelevéDeSolde
+  résultat m_2025 contenu Solde2572_2025_releve.RelevéDeSolde
+  résultat d_2026 contenu RelevéDeSolde
+  résultat m_2026 contenu Solde2572_2026_releve.RelevéDeSolde
+
+champ d'application TestRelevéDeSolde:
+  définition d_2025 égal à résultat de RelevéDeSolde avec {
+    -- millésime: 2025
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- assiette_ces: 0 €
+    -- taux_ces: 0,0
+    -- crédits_étrangers_ces: 0 €
+    -- versement_anticipé_ces: 0 €
+    -- assiette_ctm: 0 €
+    -- versement_anticipé_ctm: 0 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Solde2572_2025_releve.RelevéDeSolde avec {
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+  }
+  assertion d_2025.i_a01 = m_2025.i_a01
+  assertion d_2025.i_a02 = m_2025.i_a02
+  assertion d_2025.i_a05 = m_2025.i_a05
+  assertion d_2025.ii_a05 = m_2025.ii_a05
+  assertion d_2025.ii_a06 = m_2025.ii_a06
+  assertion d_2025.ii_b22 = m_2025.ii_b22
+  assertion d_2025.ii_b23 = m_2025.ii_b23
+  assertion d_2025.ii_c24 = m_2025.ii_c24
+  assertion d_2025.ii_c25 = m_2025.ii_c25
+  assertion d_2025.ii_d01 = m_2025.ii_d01
+  assertion d_2025.iii_a01 = m_2025.iii_a01
+  assertion d_2025.iii_a03 = m_2025.iii_a03
+  assertion d_2025.iv_a02 = m_2025.iv_a02
+  assertion d_2025.v_a04 sous forme Absent
+  assertion d_2025.v_a06 sous forme Absent
+  assertion d_2025.vi_a04 sous forme Absent
+  assertion d_2025.case_01 = m_2025.case_01
+  assertion d_2025.case_06 = m_2025.case_06
+  assertion d_2025.case_03 = m_2025.case_03
+  assertion d_2025.case_08 = m_2025.case_08
+  assertion d_2025.case_04 = m_2025.case_04
+  assertion d_2025.case_09 = m_2025.case_09
+  assertion d_2025.case_a0 sous forme Absent
+  assertion d_2025.case_a3 sous forme Absent
+  assertion d_2025.case_a2 sous forme Absent
+  assertion d_2025.case_a4 sous forme Absent
+  assertion d_2025.case_05 = m_2025.case_05
+  assertion d_2025.case_10 = m_2025.case_10
+  assertion d_2025.case_11 = m_2025.case_11
+  assertion d_2025.case_12 = m_2025.case_12
+  assertion d_2025.case_13 = m_2025.case_13
+  assertion d_2025.case_14 = m_2025.case_14
+  définition d_2026 égal à résultat de RelevéDeSolde avec {
+    -- millésime: 2026
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- assiette_ces: 30 000 000 €
+    -- taux_ces: 0,5
+    -- crédits_étrangers_ces: 30 000 000 €
+    -- versement_anticipé_ces: 30 000 000 €
+    -- assiette_ctm: 30 000 000 €
+    -- versement_anticipé_ctm: 30 000 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Solde2572_2026_releve.RelevéDeSolde avec {
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- assiette_ces: 30 000 000 €
+    -- taux_ces: 0,5
+    -- crédits_étrangers_ces: 30 000 000 €
+    -- versement_anticipé_ces: 30 000 000 €
+    -- assiette_ctm: 30 000 000 €
+    -- versement_anticipé_ctm: 30 000 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+  }
+  assertion d_2026.i_a01 = m_2026.i_a01
+  assertion d_2026.i_a02 = m_2026.i_a02
+  assertion d_2026.i_a05 = m_2026.i_a05
+  assertion d_2026.ii_a05 = m_2026.ii_a05
+  assertion d_2026.ii_a06 = m_2026.ii_a06
+  assertion d_2026.ii_b22 = m_2026.ii_b22
+  assertion d_2026.ii_b23 = m_2026.ii_b23
+  assertion d_2026.ii_c24 = m_2026.ii_c24
+  assertion d_2026.ii_c25 = m_2026.ii_c25
+  assertion d_2026.ii_d01 = m_2026.ii_d01
+  assertion d_2026.iii_a01 = m_2026.iii_a01
+  assertion d_2026.iii_a03 = m_2026.iii_a03
+  assertion d_2026.iv_a02 = m_2026.iv_a02
+  assertion d_2026.v_a04 = Présent contenu m_2026.v_a04
+  assertion d_2026.v_a06 = Présent contenu m_2026.v_a06
+  assertion d_2026.vi_a04 = Présent contenu m_2026.vi_a04
+  assertion d_2026.case_01 = m_2026.case_01
+  assertion d_2026.case_06 = m_2026.case_06
+  assertion d_2026.case_03 = m_2026.case_03
+  assertion d_2026.case_08 = m_2026.case_08
+  assertion d_2026.case_04 = m_2026.case_04
+  assertion d_2026.case_09 = m_2026.case_09
+  assertion d_2026.case_a0 = Présent contenu m_2026.case_a0
+  assertion d_2026.case_a3 = Présent contenu m_2026.case_a3
+  assertion d_2026.case_a2 = Présent contenu m_2026.case_a2
+  assertion d_2026.case_a4 = Présent contenu m_2026.case_a4
+  assertion d_2026.case_05 = m_2026.case_05
+  assertion d_2026.case_10 = m_2026.case_10
+  assertion d_2026.case_11 = m_2026.case_11
+  assertion d_2026.case_12 = m_2026.case_12
+  assertion d_2026.case_13 = m_2026.case_13
+  assertion d_2026.case_14 = m_2026.case_14
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodeDeLaLigne:
+  résultat d_2025 contenu CodeDeLaLigne
+  résultat m_2025 contenu Solde2572_2025_releve.CodeDeLaLigne
+  résultat d_2026 contenu CodeDeLaLigne
+  résultat m_2026 contenu Solde2572_2026_releve.CodeDeLaLigne
+
+champ d'application TestCodeDeLaLigne:
+  définition d_2025 égal à résultat de CodeDeLaLigne avec {
+    -- millésime: 2025
+    -- ligne: Solde2572_releve_types.LigneDuRelevé.RIA01
+  }
+  définition m_2025 égal à résultat de Solde2572_2025_releve.CodeDeLaLigne avec {
+    -- ligne: Solde2572_releve_types.LigneDuRelevé.RIA01
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CodeDeLaLigne avec {
+    -- millésime: 2026
+    -- ligne: Solde2572_releve_types.LigneDuRelevé.RIA01
+  }
+  définition m_2026 égal à résultat de Solde2572_2026_releve.CodeDeLaLigne avec {
+    -- ligne: Solde2572_releve_types.LigneDuRelevé.RIA01
+  }
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesComplémentaires:
+  résultat d_2025 contenu LignesComplémentaires
+  résultat m_2025 contenu Solde2572_2025_releve.LignesComplémentaires
+  résultat d_2026 contenu LignesComplémentaires
+  résultat m_2026 contenu Solde2572_2026_releve.LignesComplémentaires
+
+champ d'application TestLignesComplémentaires:
+  définition d_2025 égal à résultat de LignesComplémentaires avec {
+    -- millésime: 2025
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- assiette_ces: 0 €
+    -- taux_ces: 0,0
+    -- crédits_étrangers_ces: 0 €
+    -- versement_anticipé_ces: 0 €
+    -- assiette_ctm: 0 €
+    -- versement_anticipé_ctm: 0 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+    -- nouvelle_créance_reportable: 30 000 000 €
+    -- nouvelle_créance_restituable: 30 000 000 €
+    -- montant_exclu_des_acomptes: 30 000 000 €
+    -- chiffre_d_affaires_ces: 0 €
+    -- chiffre_d_affaires_ctm: 0 €
+  }
+  définition m_2025 égal à résultat de Solde2572_2025_releve.LignesComplémentaires avec {
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+    -- nouvelle_créance_reportable: 30 000 000 €
+    -- nouvelle_créance_restituable: 30 000 000 €
+    -- montant_exclu_des_acomptes: 30 000 000 €
+  }
+  assertion d_2025.ii_b21 = m_2025.ii_b21
+  assertion d_2025.type_de_créance_restituable_à_indiquer = Présent contenu m_2025.type_de_créance_restituable_à_indiquer
+  assertion d_2025.ii_c23 sous forme Absent
+  assertion d_2025.ii_d02 = m_2025.ii_d02
+  assertion d_2025.ii_e01 = m_2025.ii_e01
+  assertion d_2025.ligne_36 = m_2025.ligne_36
+  assertion d_2025.ligne_19 = m_2025.ligne_19
+  assertion d_2025.iv_a03 = m_2025.iv_a03
+  assertion d_2025.iv_a04 = m_2025.iv_a04
+  assertion d_2025.v_a01 sous forme Absent
+  assertion d_2025.ligne_a6 sous forme Absent
+  assertion d_2025.ligne_a7 sous forme Absent
+  assertion d_2025.v_a07 sous forme Absent
+  assertion d_2025.v_a08 sous forme Absent
+  assertion d_2025.vi_a01 sous forme Absent
+  assertion d_2025.vi_a05 sous forme Absent
+  assertion d_2025.vi_a06 sous forme Absent
+  définition d_2026 égal à résultat de LignesComplémentaires avec {
+    -- millésime: 2026
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- assiette_ces: 30 000 000 €
+    -- taux_ces: 0,5
+    -- crédits_étrangers_ces: 30 000 000 €
+    -- versement_anticipé_ces: 30 000 000 €
+    -- assiette_ctm: 30 000 000 €
+    -- versement_anticipé_ctm: 30 000 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+    -- nouvelle_créance_reportable: 30 000 000 €
+    -- nouvelle_créance_restituable: 30 000 000 €
+    -- montant_exclu_des_acomptes: 30 000 000 €
+    -- chiffre_d_affaires_ces: 30 000 000 €
+    -- chiffre_d_affaires_ctm: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Solde2572_2026_releve.LignesComplémentaires avec {
+    -- base_taux_normal: 30 000 000 €
+    -- base_taux_réduit: 30 000 000 €
+    -- impôt_plus_values: 30 000 000 €
+    -- impôt_taux_particulier: 30 000 000 €
+    -- créances_non_reportables: [30 000 000 €]
+    -- créances_reportables: [30 000 000 €]
+    -- créances_restituables: [30 000 000 €]
+    -- versements_is: 30 000 000 €
+    -- base_contribution_sociale: 30 000 000 €
+    -- crédits_étrangers_contribution_sociale: 30 000 000 €
+    -- versements_contribution_sociale: 30 000 000 €
+    -- recettes_revenus_locatifs: 30 000 000 €
+    -- versements_revenus_locatifs: 30 000 000 €
+    -- assiette_ces: 30 000 000 €
+    -- taux_ces: 0,5
+    -- crédits_étrangers_ces: 30 000 000 €
+    -- versement_anticipé_ces: 30 000 000 €
+    -- assiette_ctm: 30 000 000 €
+    -- versement_anticipé_ctm: 30 000 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 30 000 000 €
+    -- imputation_sur_échéance_future: 30 000 000 €
+    -- nouvelle_créance_reportable: 30 000 000 €
+    -- nouvelle_créance_restituable: 30 000 000 €
+    -- montant_exclu_des_acomptes: 30 000 000 €
+    -- chiffre_d_affaires_ces: 30 000 000 €
+    -- chiffre_d_affaires_ctm: 30 000 000 €
+  }
+  assertion d_2026.ii_b21 = m_2026.ii_b21
+  assertion d_2026.type_de_créance_restituable_à_indiquer sous forme Absent
+  assertion d_2026.ii_c23 = Présent contenu m_2026.ii_c23
+  assertion d_2026.ii_d02 = m_2026.ii_d02
+  assertion d_2026.ii_e01 = m_2026.ii_e01
+  assertion d_2026.ligne_36 = m_2026.ligne_36
+  assertion d_2026.ligne_19 = m_2026.ligne_19
+  assertion d_2026.iv_a03 = m_2026.iv_a03
+  assertion d_2026.iv_a04 = m_2026.iv_a04
+  assertion d_2026.v_a01 = Présent contenu m_2026.v_a01
+  assertion d_2026.ligne_a6 = Présent contenu m_2026.ligne_a6
+  assertion d_2026.ligne_a7 = Présent contenu m_2026.ligne_a7
+  assertion d_2026.v_a07 = Présent contenu m_2026.v_a07
+  assertion d_2026.v_a08 = Présent contenu m_2026.v_a08
+  assertion d_2026.vi_a01 = Présent contenu m_2026.vi_a01
+  assertion d_2026.vi_a05 = Présent contenu m_2026.vi_a05
+  assertion d_2026.vi_a06 = Présent contenu m_2026.vi_a06
+```

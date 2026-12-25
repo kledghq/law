@@ -1,5 +1,7 @@
 > Module A3310_taxes
 
+> Usage de A3310_taxes_types
+
 > Usage de A3310_2025_taxes
 
 > Usage de A3310_2026_taxes
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+A3310_taxes_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -110,6 +114,148 @@ champ d'application TaxeProduitsPhytopharmaceutiques:
     -- Absent:
       selon champ_2026 sous forme
       -- Présent contenu r: r.ligne_90a
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDeTaxeSurLesVéhicules:
+  entrée millésime contenu entier
+  entrée taxe contenu A3310_taxes_types.TaxeSurLesVéhiculesDeTourisme
+  interne champ_2025 contenu optionnel de A3310_2025_taxes.LigneDeTaxeSurLesVéhicules
+  interne champ_2026 contenu optionnel de A3310_2026_taxes.LigneDeTaxeSurLesVéhicules
+  résultat ligne contenu A3310_taxes_types.LigneDuVéhicule
+  résultat code contenu entier
+```
+
+```catala
+champ d'application LigneDeTaxeSurLesVéhicules:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de A3310_2025_taxes.LigneDeTaxeSurLesVéhicules avec {
+      -- taxe: taxe
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de A3310_2026_taxes.LigneDeTaxeSurLesVéhicules avec {
+      -- taxe: taxe
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+TotalDeLAnnexe : les millésimes n'ont pas tous les mêmes cases. Le champ prend
+et donne celles de chacun. Un montant (ou un nombre, une liste) qu'un
+millésime ne prend pas doit y être nul : base_ligne_51 (millésime 2025
+seulement). Un résultat qu'un millésime n'a pas y est absent : ligne_51
+(millésime 2025 seulement).
+
+```catala-metadata
+déclaration champ d'application TotalDeLAnnexe:
+  entrée millésime contenu entier
+  entrée base_ligne_47 contenu argent
+  entrée base_ligne_51 contenu argent
+  entrée base_ligne_90a_a contenu argent
+  entrée base_ligne_90a_b contenu argent
+  entrée autres_taxes contenu liste de argent
+  interne champ_2025 contenu optionnel de A3310_2025_taxes.TotalDeLAnnexe
+  interne champ_2026 contenu optionnel de A3310_2026_taxes.TotalDeLAnnexe
+  résultat ligne_47 contenu argent
+  résultat ligne_51 contenu optionnel de argent
+  résultat ligne_90a contenu argent
+  résultat total_lignes_47_à_133 contenu argent
+```
+
+```catala
+champ d'application TotalDeLAnnexe:
+  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime != 2026 ou base_ligne_51 = 0 €
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de A3310_2025_taxes.TotalDeLAnnexe avec {
+      -- base_ligne_47: base_ligne_47
+      -- base_ligne_51: base_ligne_51
+      -- base_ligne_90a_a: base_ligne_90a_a
+      -- base_ligne_90a_b: base_ligne_90a_b
+      -- autres_taxes: autres_taxes
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de A3310_2026_taxes.TotalDeLAnnexe avec {
+      -- base_ligne_47: base_ligne_47
+      -- base_ligne_90a_a: base_ligne_90a_a
+      -- base_ligne_90a_b: base_ligne_90a_b
+      -- autres_taxes: autres_taxes
+    }) sinon Absent
+  définition ligne_47 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_47
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_47
+      -- Absent: impossible
+  définition ligne_51 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Présent contenu (r.ligne_51)
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: Absent
+      -- Absent: impossible
+  définition ligne_90a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_90a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_90a
+      -- Absent: impossible
+  définition total_lignes_47_à_133 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_lignes_47_à_133
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_lignes_47_à_133
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de A3310_2025_taxes.LigneDeTaxeSurLaPublicitéImprimée
+  interne champ_2026 contenu optionnel de A3310_2026_taxes.LigneDeTaxeSurLaPublicitéImprimée
+  résultat ligne contenu A3310_taxes_types.LigneDeLaPublicitéImprimée
+  résultat code contenu entier
+```
+
+```catala
+champ d'application LigneDeTaxeSurLaPublicitéImprimée:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de A3310_2025_taxes.LigneDeTaxeSurLaPublicitéImprimée avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de A3310_2026_taxes.LigneDeTaxeSurLaPublicitéImprimée avec {
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
       -- Absent: impossible
 ```
 
@@ -259,6 +405,108 @@ champ d'application TestTaxeProduitsPhytopharmaceutiques:
     -- base_b: 30 000 000 €
   }
   assertion d_2026.ligne_90a = m_2026.ligne_90a
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeTaxeSurLesVéhicules:
+  résultat d_2025 contenu LigneDeTaxeSurLesVéhicules
+  résultat m_2025 contenu A3310_2025_taxes.LigneDeTaxeSurLesVéhicules
+  résultat d_2026 contenu LigneDeTaxeSurLesVéhicules
+  résultat m_2026 contenu A3310_2026_taxes.LigneDeTaxeSurLesVéhicules
+
+champ d'application TestLigneDeTaxeSurLesVéhicules:
+  définition d_2025 égal à résultat de LigneDeTaxeSurLesVéhicules avec {
+    -- millésime: 2025
+    -- taxe: A3310_taxes_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  définition m_2025 égal à résultat de A3310_2025_taxes.LigneDeTaxeSurLesVéhicules avec {
+    -- taxe: A3310_taxes_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de LigneDeTaxeSurLesVéhicules avec {
+    -- millésime: 2026
+    -- taxe: A3310_taxes_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  définition m_2026 égal à résultat de A3310_2026_taxes.LigneDeTaxeSurLesVéhicules avec {
+    -- taxe: A3310_taxes_types.TaxeSurLesVéhiculesDeTourisme.ÉmissionsDeDioxydeDeCarbone
+  }
+  assertion d_2026.ligne = m_2026.ligne
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTotalDeLAnnexe:
+  résultat d_2025 contenu TotalDeLAnnexe
+  résultat m_2025 contenu A3310_2025_taxes.TotalDeLAnnexe
+  résultat d_2026 contenu TotalDeLAnnexe
+  résultat m_2026 contenu A3310_2026_taxes.TotalDeLAnnexe
+
+champ d'application TestTotalDeLAnnexe:
+  définition d_2025 égal à résultat de TotalDeLAnnexe avec {
+    -- millésime: 2025
+    -- base_ligne_47: 30 000 000 €
+    -- base_ligne_51: 30 000 000 €
+    -- base_ligne_90a_a: 30 000 000 €
+    -- base_ligne_90a_b: 30 000 000 €
+    -- autres_taxes: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de A3310_2025_taxes.TotalDeLAnnexe avec {
+    -- base_ligne_47: 30 000 000 €
+    -- base_ligne_51: 30 000 000 €
+    -- base_ligne_90a_a: 30 000 000 €
+    -- base_ligne_90a_b: 30 000 000 €
+    -- autres_taxes: [30 000 000 €]
+  }
+  assertion d_2025.ligne_47 = m_2025.ligne_47
+  assertion d_2025.ligne_51 = Présent contenu m_2025.ligne_51
+  assertion d_2025.ligne_90a = m_2025.ligne_90a
+  assertion d_2025.total_lignes_47_à_133 = m_2025.total_lignes_47_à_133
+  définition d_2026 égal à résultat de TotalDeLAnnexe avec {
+    -- millésime: 2026
+    -- base_ligne_47: 30 000 000 €
+    -- base_ligne_51: 0 €
+    -- base_ligne_90a_a: 30 000 000 €
+    -- base_ligne_90a_b: 30 000 000 €
+    -- autres_taxes: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de A3310_2026_taxes.TotalDeLAnnexe avec {
+    -- base_ligne_47: 30 000 000 €
+    -- base_ligne_90a_a: 30 000 000 €
+    -- base_ligne_90a_b: 30 000 000 €
+    -- autres_taxes: [30 000 000 €]
+  }
+  assertion d_2026.ligne_47 = m_2026.ligne_47
+  assertion d_2026.ligne_51 sous forme Absent
+  assertion d_2026.ligne_90a = m_2026.ligne_90a
+  assertion d_2026.total_lignes_47_à_133 = m_2026.total_lignes_47_à_133
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeTaxeSurLaPublicitéImprimée:
+  résultat d_2025 contenu LigneDeTaxeSurLaPublicitéImprimée
+  résultat m_2025 contenu A3310_2025_taxes.LigneDeTaxeSurLaPublicitéImprimée
+  résultat d_2026 contenu LigneDeTaxeSurLaPublicitéImprimée
+  résultat m_2026 contenu A3310_2026_taxes.LigneDeTaxeSurLaPublicitéImprimée
+
+champ d'application TestLigneDeTaxeSurLaPublicitéImprimée:
+  définition d_2025 égal à résultat de LigneDeTaxeSurLaPublicitéImprimée avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de A3310_2025_taxes.LigneDeTaxeSurLaPublicitéImprimée avec {
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de LigneDeTaxeSurLaPublicitéImprimée avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de A3310_2026_taxes.LigneDeTaxeSurLaPublicitéImprimée avec {
+  }
+  assertion d_2026.ligne = m_2026.ligne
+  assertion d_2026.code = m_2026.code
 ```
 
 ```catala

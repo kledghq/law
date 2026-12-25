@@ -2,14 +2,26 @@
 // of the module, without its test scopes. Do not edit.
 export {
   bilanSimplifie,
+  casesDesRenvois,
+  casesDuTableau,
   immobilisationsAcquisesEtCedees,
   millesimesDisponibles,
+  renvois,
+  resultatDeLExercice,
 } from '../generated/F2033_2033_a.js'
 export type {
   BilanSimplifie,
   BilanSimplifieIn,
+  CasesDesRenvois,
+  CasesDesRenvoisIn,
+  CasesDuTableau,
+  CasesDuTableauIn,
   ImmobilisationsAcquisesEtCedees,
   ImmobilisationsAcquisesEtCedeesIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
+  Renvois,
+  RenvoisIn,
+  ResultatDeLExercice,
+  ResultatDeLExerciceIn,
 } from '../generated/F2033_2033_a.js'

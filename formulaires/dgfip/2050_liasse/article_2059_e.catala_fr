@@ -1,5 +1,7 @@
 > Module F2050_2059_e
 
+> Usage de F2050_2059_e_types
+
 > Usage de F2050_2025_2059_e
 
 > Usage de F2050_2026_2059_e
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2050_2059_e_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -98,6 +102,80 @@ champ d'application ValeurAjoutée:
     -- Absent:
       selon champ_2026 sous forme
       -- Présent contenu r: r.dépôt_1330_cvae
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDuCompte:
+  entrée millésime contenu entier
+  entrée débuts_du_numéro contenu liste de entier
+  entrée solde_débiteur contenu booléen
+  interne champ_2025 contenu optionnel de F2050_2025_2059_e.CasesDuCompte
+  interne champ_2026 contenu optionnel de F2050_2026_2059_e.CasesDuCompte
+  résultat cases contenu liste de F2050_2059_e_types.CaseDuCompte
+```
+
+```catala
+champ d'application CasesDuCompte:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_e.CasesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_e.CasesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition cases égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cases
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cases
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDesTotaux:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2059_e.CasesDesTotaux
+  interne champ_2026 contenu optionnel de F2050_2026_2059_e.CasesDesTotaux
+  résultat chiffre_d_affaires contenu liste de F2050_2059_e_types.CaseDeLaValeurAjoutée
+  résultat autres_produits contenu liste de F2050_2059_e_types.CaseDeLaValeurAjoutée
+  résultat charges contenu liste de F2050_2059_e_types.CaseDeLaValeurAjoutée
+```
+
+```catala
+champ d'application CasesDesTotaux:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_e.CasesDesTotaux avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_e.CasesDesTotaux avec {
+    }) sinon Absent
+  définition chiffre_d_affaires égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.chiffre_d_affaires
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.chiffre_d_affaires
+      -- Absent: impossible
+  définition autres_produits égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.autres_produits
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.autres_produits
+      -- Absent: impossible
+  définition charges égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.charges
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.charges
       -- Absent: impossible
 ```
 
@@ -275,6 +353,64 @@ champ d'application TestValeurAjoutée:
   assertion d_2026.ligne_og = m_2026.ligne_og
   assertion d_2026.report_cadre_c = m_2026.report_cadre_c
   assertion d_2026.dépôt_1330_cvae = m_2026.dépôt_1330_cvae
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuCompte:
+  résultat d_2025 contenu CasesDuCompte
+  résultat m_2025 contenu F2050_2025_2059_e.CasesDuCompte
+  résultat d_2026 contenu CasesDuCompte
+  résultat m_2026 contenu F2050_2026_2059_e.CasesDuCompte
+
+champ d'application TestCasesDuCompte:
+  définition d_2025 égal à résultat de CasesDuCompte avec {
+    -- millésime: 2025
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_e.CasesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2025.cases = m_2025.cases
+  définition d_2026 égal à résultat de CasesDuCompte avec {
+    -- millésime: 2026
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_e.CasesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2026.cases = m_2026.cases
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesTotaux:
+  résultat d_2025 contenu CasesDesTotaux
+  résultat m_2025 contenu F2050_2025_2059_e.CasesDesTotaux
+  résultat d_2026 contenu CasesDesTotaux
+  résultat m_2026 contenu F2050_2026_2059_e.CasesDesTotaux
+
+champ d'application TestCasesDesTotaux:
+  définition d_2025 égal à résultat de CasesDesTotaux avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_e.CasesDesTotaux avec {
+  }
+  assertion d_2025.chiffre_d_affaires = m_2025.chiffre_d_affaires
+  assertion d_2025.autres_produits = m_2025.autres_produits
+  assertion d_2025.charges = m_2025.charges
+  définition d_2026 égal à résultat de CasesDesTotaux avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_e.CasesDesTotaux avec {
+  }
+  assertion d_2026.chiffre_d_affaires = m_2026.chiffre_d_affaires
+  assertion d_2026.autres_produits = m_2026.autres_produits
+  assertion d_2026.charges = m_2026.charges
 ```
 
 ```catala

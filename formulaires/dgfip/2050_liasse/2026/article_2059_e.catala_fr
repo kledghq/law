@@ -1,5 +1,7 @@
 > Module F2050_2026_2059_e
 
+> Usage de F2050_2059_e_types
+
 > Usage de F2050_2026_arrondis
 
 > Usage de Cgi_1586_quinquies
@@ -44,45 +46,6 @@ déclaration champ d'application ValeurAjoutée:
   résultat report_cadre_c contenu argent
   résultat dépôt_1330_cvae contenu booléen
 
-# Les cases des totaux 1, 2 et 3 du tableau, dans l'ordre des listes de
-# ValeurAjoutée ; la notice rattache des comptes à toutes, sauf XT et OU.
-déclaration énumération CaseDeLaValeurAjoutée:
-  -- OA
-  -- OK
-  -- OL
-  -- OH
-  -- OE
-  -- OF
-  -- OD
-  -- XT
-  -- ON
-  -- OQ
-  -- OR
-  -- OS
-  -- OZ
-  -- OW
-  -- OU
-  -- O9
-  -- OY
-
-déclaration énumération SoldeRetenu:
-  -- TousSoldes
-  -- SoldeDébiteur
-  -- SoldeCréditeur
-
-# Un rattachement de la notice : la case, les comptes qu'elle cite, le sens
-# du solde, et si la notice y met une condition que le numéro du compte ne
-# dit pas (activité normale et courante, location de plus de six mois...).
-déclaration structure Rattachement:
-  donnée case_du_tableau contenu CaseDeLaValeurAjoutée
-  donnée comptes contenu liste de entier
-  donnée solde contenu SoldeRetenu
-  donnée sous_condition contenu booléen
-
-déclaration structure CaseDuCompte:
-  donnée case_du_tableau contenu CaseDeLaValeurAjoutée
-  donnée sous_condition contenu booléen
-
 déclaration champ d'application CasesDuCompte:
   # Les nombres formés par les premiers chiffres du numéro, du premier
   # chiffre au numéro entier (706 : [7; 70; 706]).
@@ -90,8 +53,8 @@ déclaration champ d'application CasesDuCompte:
   # Le solde est débiteur (faux : créditeur) ; pour les comptes 603 et 713,
   # le solde des deux comptes ensemble, comme le dit la notice.
   entrée solde_débiteur contenu booléen
-  interne rattachements contenu liste de Rattachement
-  résultat cases contenu liste de CaseDuCompte
+  interne rattachements contenu liste de F2050_2059_e_types.Rattachement
+  résultat cases contenu liste de F2050_2059_e_types.CaseDuCompte
 ```
 
 ```catala
@@ -127,43 +90,43 @@ champ d'application CasesDuCompte:
   # ne rattache à aucun compte n'y figure pas.
   définition rattachements égal à [
     # « comptes 701 à 709 du plan comptable général (PCG) ».
-    Rattachement { -- case_du_tableau: OA -- comptes: [701; 702; 703; 704; 705; 706; 707; 708; 709] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OA -- comptes: [701; 702; 703; 704; 705; 706; 707; 708; 709] -- solde: TousSoldes -- sous_condition: faux };
     # « au compte 751 du PCG ».
-    Rattachement { -- case_du_tableau: OK -- comptes: [751] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OK -- comptes: [751] -- solde: TousSoldes -- sous_condition: faux };
     # « la différence positive entre le montant du compte 757 [...] et celui du compte 657 », cession par cession, si elle se rapporte à une activité normale et courante.
-    Rattachement { -- case_du_tableau: OL -- comptes: [757] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OL -- comptes: [757] -- solde: TousSoldes -- sous_condition: vrai };
     # « comptes 752 à 758 du PCG, à l'exception du compte 755 ».
-    Rattachement { -- case_du_tableau: OH -- comptes: [752; 753; 754; 756; 758] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OH -- comptes: [752; 753; 754; 756; 758] -- solde: TousSoldes -- sous_condition: faux };
     # « au compte 757 les plus-values de cession [...] qui ne se rapportent pas à une activité normale et courante ».
-    Rattachement { -- case_du_tableau: OH -- comptes: [757] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OH -- comptes: [757] -- solde: TousSoldes -- sous_condition: vrai };
     # « comptes 721 [...] et 722 », « à hauteur des charges [...] qui peuvent être déduites ».
-    Rattachement { -- case_du_tableau: OE -- comptes: [721; 722] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OE -- comptes: [721; 722] -- solde: TousSoldes -- sous_condition: vrai };
     # « au compte 741 du PCG ».
-    Rattachement { -- case_du_tableau: OF -- comptes: [741] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OF -- comptes: [741] -- solde: TousSoldes -- sous_condition: faux };
     # « par exemple, le compte 742 Subventions d'équilibre » « dès lors qu'elles permettent [...] de compenser ».
-    Rattachement { -- case_du_tableau: OF -- comptes: [742] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OF -- comptes: [742] -- solde: TousSoldes -- sous_condition: vrai };
     # « solde créditeur [...] des comptes 603 et 713 ».
-    Rattachement { -- case_du_tableau: OD -- comptes: [603; 713] -- solde: SoldeCréditeur -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OD -- comptes: [603; 713] -- solde: SoldeCréditeur -- sous_condition: faux };
     # « comptes 601 à 609 du PCG, à l'exception du compte 603 ».
-    Rattachement { -- case_du_tableau: ON -- comptes: [601; 602; 604; 605; 606; 607; 608; 609] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: ON -- comptes: [601; 602; 604; 605; 606; 607; 608; 609] -- solde: TousSoldes -- sous_condition: faux };
     # « solde débiteur [...] des comptes 603 et 713 ».
-    Rattachement { -- case_du_tableau: OQ -- comptes: [603; 713] -- solde: SoldeDébiteur -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OQ -- comptes: [603; 713] -- solde: SoldeDébiteur -- sous_condition: faux };
     # « comptes 611 et 613 à 629 du PCG ».
-    Rattachement { -- case_du_tableau: OR -- comptes: [611; 614; 615; 616; 617; 618; 619; 621; 622; 623; 624; 625; 626; 627; 628; 629] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OR -- comptes: [611; 614; 615; 616; 617; 618; 619; 621; 622; 623; 624; 625; 626; 627; 628; 629] -- solde: TousSoldes -- sous_condition: faux };
     # « 613 Locations », sauf les loyers que la ligne OS exclut.
-    Rattachement { -- case_du_tableau: OR -- comptes: [613] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OR -- comptes: [613] -- solde: TousSoldes -- sous_condition: vrai };
     # « comptes 612 et 613 », sauf les biens pris en location pour plus de six mois, en crédit-bail ou en location-gérance.
-    Rattachement { -- case_du_tableau: OS -- comptes: [612; 613] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OS -- comptes: [612; 613] -- solde: TousSoldes -- sous_condition: vrai };
     # « comptes 631 à 638 » « en principe, pas déductibles », sauf les taxes sur le chiffre d'affaires et les contributions indirectes.
-    Rattachement { -- case_du_tableau: OZ -- comptes: [631; 632; 633; 634; 635; 636; 637; 638] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OZ -- comptes: [631; 632; 633; 634; 635; 636; 637; 638] -- solde: TousSoldes -- sous_condition: vrai };
     # « comptes 651 à 658 du PCG », « à l'exception [...] du compte 655 ».
-    Rattachement { -- case_du_tableau: OW -- comptes: [651; 652; 653; 654; 656; 658] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OW -- comptes: [651; 652; 653; 654; 656; 658] -- solde: TousSoldes -- sous_condition: faux };
     # le compte 657 est dans la plage 651 à 658, et la ligne OY le reprend cession par cession.
-    Rattachement { -- case_du_tableau: OW -- comptes: [657] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OW -- comptes: [657] -- solde: TousSoldes -- sous_condition: vrai };
     # « au compte 681 », pour les seuls biens donnés en location de plus de six mois, en crédit-bail ou en location-gérance.
-    Rattachement { -- case_du_tableau: O9 -- comptes: [681] -- solde: TousSoldes -- sous_condition: vrai };
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: O9 -- comptes: [681] -- solde: TousSoldes -- sous_condition: vrai };
     # « la différence positive entre le montant du compte 657 et celui du compte 757 », cession par cession.
-    Rattachement { -- case_du_tableau: OY -- comptes: [657] -- solde: TousSoldes -- sous_condition: vrai }
+    F2050_2059_e_types.Rattachement { -- case_du_tableau: OY -- comptes: [657] -- solde: TousSoldes -- sous_condition: vrai }
   ]
 
   définition cases égal à
@@ -174,7 +137,7 @@ champ d'application CasesDuCompte:
             -- TousSoldes: vrai
             -- SoldeDébiteur: solde_débiteur
             -- SoldeCréditeur: non solde_débiteur))
-    en CaseDuCompte { -- case_du_tableau: r.case_du_tableau -- sous_condition: r.sous_condition }
+    en F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: r.case_du_tableau -- sous_condition: r.sous_condition }
 ```
 
 ### Formulaire
@@ -908,11 +871,11 @@ ValeurAjoutée additionne, dans l'ordre de ses listes : OA, OK et OL au « Total
 ```catala-metadata
 déclaration champ d'application CasesDesTotaux:
   # Les cases de la liste chiffre_d_affaires de ValeurAjoutée.
-  résultat chiffre_d_affaires contenu liste de CaseDeLaValeurAjoutée
+  résultat chiffre_d_affaires contenu liste de F2050_2059_e_types.CaseDeLaValeurAjoutée
   # Les cases de la liste autres_produits.
-  résultat autres_produits contenu liste de CaseDeLaValeurAjoutée
+  résultat autres_produits contenu liste de F2050_2059_e_types.CaseDeLaValeurAjoutée
   # Les cases de la liste charges.
-  résultat charges contenu liste de CaseDeLaValeurAjoutée
+  résultat charges contenu liste de F2050_2059_e_types.CaseDeLaValeurAjoutée
 ```
 
 ```catala
@@ -1088,7 +1051,7 @@ champ d'application CasesDuCompteTestVentes:
     -- solde_débiteur: vrai
   }
   assertion r.cases = [
-    CaseDuCompte { -- case_du_tableau: OA -- sous_condition: faux }
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OA -- sous_condition: faux }
   ]
 
 #[test]
@@ -1101,7 +1064,7 @@ champ d'application CasesDuCompteTestRabaisAccordés:
     -- solde_débiteur: vrai
   }
   assertion r.cases = [
-    CaseDuCompte { -- case_du_tableau: OA -- sous_condition: faux }
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OA -- sous_condition: faux }
   ]
 
 #[test]
@@ -1114,8 +1077,8 @@ champ d'application CasesDuCompteTestPlusValueDeCession:
     -- solde_débiteur: faux
   }
   assertion r.cases = [
-    CaseDuCompte { -- case_du_tableau: OL -- sous_condition: vrai };
-    CaseDuCompte { -- case_du_tableau: OH -- sous_condition: vrai }
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OL -- sous_condition: vrai };
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OH -- sous_condition: vrai }
   ]
 
 #[test]
@@ -1128,7 +1091,7 @@ champ d'application CasesDuCompteTestStocksCréditeurs:
     -- solde_débiteur: faux
   }
   assertion r.cases = [
-    CaseDuCompte { -- case_du_tableau: OD -- sous_condition: faux }
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OD -- sous_condition: faux }
   ]
 
 #[test]
@@ -1141,7 +1104,7 @@ champ d'application CasesDuCompteTestStocksDébiteurs:
     -- solde_débiteur: vrai
   }
   assertion r.cases = [
-    CaseDuCompte { -- case_du_tableau: OQ -- sous_condition: faux }
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OQ -- sous_condition: faux }
   ]
 
 #[test]
@@ -1154,8 +1117,8 @@ champ d'application CasesDuCompteTestLocations:
     -- solde_débiteur: vrai
   }
   assertion r.cases = [
-    CaseDuCompte { -- case_du_tableau: OR -- sous_condition: vrai };
-    CaseDuCompte { -- case_du_tableau: OS -- sous_condition: vrai }
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OR -- sous_condition: vrai };
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OS -- sous_condition: vrai }
   ]
 
 #[test]
@@ -1168,7 +1131,7 @@ champ d'application CasesDuCompteTestHonoraires:
     -- solde_débiteur: vrai
   }
   assertion r.cases = [
-    CaseDuCompte { -- case_du_tableau: OR -- sous_condition: faux }
+    F2050_2059_e_types.CaseDuCompte { -- case_du_tableau: OR -- sous_condition: faux }
   ]
 
 #[test]

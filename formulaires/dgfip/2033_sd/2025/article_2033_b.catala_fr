@@ -1,5 +1,7 @@
 > Module F2033_2025_2033_b
 
+> Usage de F2033_2033_b_types
+
 > Usage de F2033_2025_arrondis
 
 ## Formulaire n° 2033-SD 2025, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)
@@ -120,74 +122,11 @@ déclaration champ d'application RésultatFiscal:
   résultat ligne_370 contenu argent
   résultat ligne_372 contenu argent
 
-déclaration énumération Retraitement:
-  # Impôt sur les sociétés comptabilisé en charge.
-  -- ImpôtSurLesSociétés
-  # Taxe sur les véhicules des sociétés (entreprises à l'IS).
-  -- TaxeSurLesVéhiculesDesSociétés
-  # Amortissements excédentaires (art. 39-4 du CGI) et autres amortissements
-  # non déductibles.
-  -- AmortissementsExcédentaires
-  # Rémunérations et avantages personnels non déductibles.
-  -- AvantagesPersonnelsNonDéductibles
-  -- AmendesEtPénalités
-  # Intérêts excédentaires des comptes courants d'associés (art. 39-1-3° et
-  # 212 bis du CGI).
-  -- IntérêtsExcédentairesDesComptesCourants
-  # Créance de report en arrière du déficit (art. 220 quinquies), à déduire.
-  -- CréanceDeReportEnArrière
-  # Provisions et charges à payer non déductibles, dotées dans l'exercice.
-  -- ProvisionsNonDéductibles
-  # Reprises de provisions non déductibles, antérieurement taxées.
-  -- ReprisesDeProvisionsNonDéductibles
-  # Produits de participation du régime des sociétés mères (art. 145 et 216
-  # du CGI), à déduire.
-  -- ProduitsDesSociétésMères
-  # Quote-part de frais et charges restant imposable sur ces produits.
-  -- QuotePartDeFraisEtCharges
-  # Dégrèvement ou excédent d'impôt sur les sociétés comptabilisé en produit,
-  # à déduire.
-  -- DégrèvementDImpôtSurLesSociétés
-  # Taxe sur les actifs non professionnels (art. 235 ter C du CGI), non
-  # déductible (son IX).
-  -- TaxeSurLesActifsNonProfessionnels
-  # Plus-value nette à long terme sur titres de participation imposée au taux
-  # de 0 %, à déduire.
-  -- PlusValueNetteParticipations
-  # Moins-value nette à long terme relevant du taux de 0 %, à réintégrer.
-  -- MoinsValueNetteParticipations
-  # Quote-part de frais et charges de 12 % du montant brut des plus-values
-  # relevant du taux de 0 %, à réintégrer.
-  -- QuotePartSurPlusValues
-  # Réintégration extra-comptable que le tableau ne nomme pas
-  # (« réintégrations diverses »).
-  -- RéintégrationDiverse
-  # Déduction extra-comptable que le tableau ne nomme pas (« déductions
-  # diverses »).
-  -- DéductionDiverse
-  # Résultats bénéficiaires d'une entité établie dans un pays à fiscalité
-  # privilégiée (art. 209 B du CGI), à réintégrer.
-  -- BénéficesArticle209B
-  # Charges et dépenses somptuaires (art. 39-4 du CGI).
-  -- DépensesSomptuaires
-
-déclaration énumération LigneDuTableau:
-  -- Ligne316
-  -- Ligne318
-  -- Ligne322
-  -- Ligne324
-  -- Ligne330
-  -- Ligne350
-
-déclaration énumération LigneDont:
-  -- Ligne247
-  -- Ligne346
-
 déclaration champ d'application LigneDuRetraitement:
-  entrée retraitement contenu Retraitement
-  résultat ligne contenu LigneDuTableau
+  entrée retraitement contenu F2033_2033_b_types.Retraitement
+  résultat ligne contenu F2033_2033_b_types.LigneDuTableau
   # La case « dont » où le montant se reporte aussi.
-  résultat dont contenu optionnel de LigneDont
+  résultat dont contenu optionnel de F2033_2033_b_types.LigneDont
   # Une réintégration (faux : une déduction).
   résultat réintégration contenu booléen
 ```
@@ -1177,131 +1116,60 @@ montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
 son libellé la fait. Les renvois en pied de tableau n'y sont pas.
 
 ```catala-metadata
-# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
-# pied de tableau n'y sont pas).
-déclaration énumération CaseDuFormulaire:
-  -- Case209
-  -- Case210
-  -- Case215
-  -- Case214
-  -- Case217
-  -- Case218
-  -- Case222
-  -- Case224
-  -- Case226
-  -- Case230
-  -- Case232
-  -- Case234
-  -- Case236
-  -- Case238
-  -- Case240
-  -- Case242
-  -- Case243
-  -- Case244
-  -- Case250
-  -- Case252
-  -- Case255
-  -- Case254
-  -- Case256
-  -- Case259
-  -- Case260
-  -- Case262
-  -- Case264
-  -- Case270
-  -- Case280
-  -- Case290
-  -- Case294
-  -- Case347
-  -- Case348
-  -- Case300
-  -- Case306
-  -- Case310
-
-déclaration énumération RôleDeLaCase:
-  # Un montant reporté par le déclarant.
-  -- Montant
-  # Un total imprimé, que le tableau fait.
-  -- Total
-  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
-  -- Résultat
-  # Le résultat de l'exercice (bénéfice ou perte).
-  -- RésultatDeLExercice
-  # Une case « dont » : une part du montant d'une autre case, qui n'entre
-  # dans aucun total.
-  -- Dont contenu CaseDuFormulaire
-
-déclaration énumération ColonneDeLaCase:
-  # La seule colonne du tableau.
-  -- ColonneUnique
-
-déclaration structure CaseDuTableau:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée rôle contenu RôleDeLaCase
-  donnée colonne contenu ColonneDeLaCase
-
-# Un terme d'une formule : la case et son signe.
-déclaration structure Terme:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée retranché contenu booléen
-
-déclaration structure Formule:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée termes contenu liste de Terme
-
 déclaration champ d'application CasesDuTableau:
-  résultat cases contenu liste de CaseDuTableau
+  résultat cases contenu liste de F2033_2033_b_types.CaseDuTableau
   # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
   # comme le libellé de la ligne les donne.
-  résultat formules contenu liste de Formule
+  résultat formules contenu liste de F2033_2033_b_types.Formule
   # La case du résultat de l'exercice, quand le tableau en a une.
-  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+  résultat résultat_de_l_exercice contenu optionnel de F2033_2033_b_types.CaseDuFormulaire
 ```
 
 ```catala
 champ d'application CasesDuTableau:
   définition cases égal à [
-    CaseDuTableau { -- case_du_tableau: Case209 -- rôle: Dont contenu Case210 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case210 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case215 -- rôle: Dont contenu Case214 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case214 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case217 -- rôle: Dont contenu Case218 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case218 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case222 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case224 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case226 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case230 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case232 -- rôle: Total -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case234 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case236 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case238 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case240 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case242 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case243 -- rôle: Dont contenu Case244 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case244 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case250 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case252 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case255 -- rôle: Dont contenu Case254 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case254 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case256 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case259 -- rôle: Dont contenu Case262 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case260 -- rôle: Dont contenu Case262 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case262 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case264 -- rôle: Total -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case270 -- rôle: Résultat -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case280 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case290 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case294 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case347 -- rôle: Dont contenu Case300 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case348 -- rôle: Dont contenu Case300 -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case300 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case306 -- rôle: Montant -- colonne: ColonneUnique };
-    CaseDuTableau { -- case_du_tableau: Case310 -- rôle: RésultatDeLExercice -- colonne: ColonneUnique }
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case209 -- rôle: Dont contenu Case210 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case210 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case215 -- rôle: Dont contenu Case214 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case214 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case217 -- rôle: Dont contenu Case218 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case218 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case222 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case224 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case226 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case230 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case232 -- rôle: Total -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case234 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case236 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case238 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case240 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case242 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case243 -- rôle: Dont contenu Case244 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case244 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case250 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case252 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case255 -- rôle: Dont contenu Case254 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case254 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case256 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case259 -- rôle: Dont contenu Case262 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case260 -- rôle: Dont contenu Case262 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case262 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case264 -- rôle: Total -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case270 -- rôle: Résultat -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case280 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case290 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case294 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case347 -- rôle: Dont contenu Case300 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case348 -- rôle: Dont contenu Case300 -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case300 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case306 -- rôle: Montant -- colonne: ColonneUnique };
+    F2033_2033_b_types.CaseDuTableau { -- case_du_tableau: Case310 -- rôle: RésultatDeLExercice -- colonne: ColonneUnique }
   ]
   définition formules égal à [
     # « 1 – RÉSULTAT D'EXPLOITATION (I – II) | 270 »
-    Formule { -- case_du_tableau: Case270 -- termes: [Terme { -- case_du_tableau: Case232 -- retranché: faux }; Terme { -- case_du_tableau: Case264 -- retranché: vrai }] };
+    F2033_2033_b_types.Formule { -- case_du_tableau: Case270 -- termes: [F2033_2033_b_types.Terme { -- case_du_tableau: Case232 -- retranché: faux }; F2033_2033_b_types.Terme { -- case_du_tableau: Case264 -- retranché: vrai }] };
     # « 2 – BÉNÉFICES OU PERTES : Produits (I + III + IV) – Charges (II + V + VI + VII) | 310 »
-    Formule { -- case_du_tableau: Case310 -- termes: [Terme { -- case_du_tableau: Case232 -- retranché: faux }; Terme { -- case_du_tableau: Case280 -- retranché: faux }; Terme { -- case_du_tableau: Case290 -- retranché: faux }; Terme { -- case_du_tableau: Case264 -- retranché: vrai }; Terme { -- case_du_tableau: Case294 -- retranché: vrai }; Terme { -- case_du_tableau: Case300 -- retranché: vrai }; Terme { -- case_du_tableau: Case306 -- retranché: vrai }] }
+    F2033_2033_b_types.Formule { -- case_du_tableau: Case310 -- termes: [F2033_2033_b_types.Terme { -- case_du_tableau: Case232 -- retranché: faux }; F2033_2033_b_types.Terme { -- case_du_tableau: Case280 -- retranché: faux }; F2033_2033_b_types.Terme { -- case_du_tableau: Case290 -- retranché: faux }; F2033_2033_b_types.Terme { -- case_du_tableau: Case264 -- retranché: vrai }; F2033_2033_b_types.Terme { -- case_du_tableau: Case294 -- retranché: vrai }; F2033_2033_b_types.Terme { -- case_du_tableau: Case300 -- retranché: vrai }; F2033_2033_b_types.Terme { -- case_du_tableau: Case306 -- retranché: vrai }] }
   ]
   définition résultat_de_l_exercice égal à Présent contenu Case310
 ```
@@ -1320,43 +1188,6 @@ Le déclarant donne chaque montant ; le champ l'arrondit à l'euro et dit si
 la part tient dans sa case.
 
 ```catala-metadata
-déclaration énumération CaseDont:
-  # Divers, dont écarts de valeurs liquidatives sur OPC | 248
-  -- Ligne248
-  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies) | 655
-  -- Ligne655
-  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies A)
-  # | 643
-  -- Ligne643
-  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies B)
-  # | 645
-  -- Ligne645
-  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies C)
-  # | 647
-  -- Ligne647
-  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies D)
-  # | 648
-  -- Ligne648
-  # Divers à déduire, dont déduction exceptionnelle simulateur de conduite
-  # (art. 39 decies E) | 641
-  -- Ligne641
-  # Divers à déduire, dont déductions exceptionnelles (art. 39 decies F)
-  # | 990
-  -- Ligne990
-  # Divers à déduire, dont déduction exceptionnelle (art. 39 decies G)
-  # | 649
-  -- Ligne649
-
-déclaration structure PartDUneCase:
-  donnée case_du_renvoi contenu CaseDont
-  # Le montant de la case, arrondi à l'euro.
-  donnée montant contenu argent
-  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
-  # des cases quand le renvoi en appelle plusieurs).
-  donnée montant_de_la_case contenu argent
-  # La part tient dans la case : son montant ne dépasse pas celui de la case.
-  donnée comprise contenu booléen
-
 déclaration champ d'application CasesDont:
   # Les cases « dont », que le déclarant donne, et la case dont chacune fait
   # partie.
@@ -1393,11 +1224,11 @@ déclaration champ d'application CasesDont:
   # 350 : déductions diverses.
   entrée ligne_350 contenu argent
   interne arrondi_de contenu argent dépend de montant contenu argent
-  interne part contenu PartDUneCase
-    dépend de case_du_renvoi contenu CaseDont,
+  interne part contenu F2033_2033_b_types.PartDUneCase
+    dépend de case_du_renvoi contenu F2033_2033_b_types.CaseDont,
               montant contenu argent,
               montant_de_la_case contenu argent
-  résultat renvois contenu liste de PartDUneCase
+  résultat renvois contenu liste de F2033_2033_b_types.PartDUneCase
   # Chaque part tient dans sa case.
   résultat renvois_compris contenu booléen
 ```
@@ -1408,7 +1239,7 @@ champ d'application CasesDont:
     (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
 
   définition part de case_du_renvoi, montant, montant_de_la_case égal à
-    PartDUneCase {
+    F2033_2033_b_types.PartDUneCase {
       -- case_du_renvoi: case_du_renvoi
       -- montant: arrondi_de de montant
       -- montant_de_la_case: montant_de_la_case
@@ -1509,29 +1340,15 @@ RésultatComptable (cadre A) et RésultatFiscal (cadre B) prennent dans
 chacune de leurs listes, dans leur ordre.
 
 ```catala-metadata
-# Les cases du cadre B que le champ RésultatFiscal prend dans ses listes.
-déclaration énumération CaseDuCadreB:
-  -- Case316
-  -- Case318
-  -- Case322
-  -- Case324
-  -- Case330
-  -- Case251
-  -- Case998
-  -- Case999
-  -- Case997
-  -- Case342
-  -- Case350
-
 déclaration champ d'application CasesDesListes:
   # La liste produits_d_exploitation de RésultatComptable (cadre A).
-  résultat produits_d_exploitation contenu liste de CaseDuFormulaire
+  résultat produits_d_exploitation contenu liste de F2033_2033_b_types.CaseDuFormulaire
   # La liste charges_d_exploitation de RésultatComptable.
-  résultat charges_d_exploitation contenu liste de CaseDuFormulaire
+  résultat charges_d_exploitation contenu liste de F2033_2033_b_types.CaseDuFormulaire
   # La liste réintégrations de RésultatFiscal (cadre B).
-  résultat réintégrations contenu liste de CaseDuCadreB
+  résultat réintégrations contenu liste de F2033_2033_b_types.CaseDuCadreB
   # La liste déductions de RésultatFiscal.
-  résultat déductions contenu liste de CaseDuCadreB
+  résultat déductions contenu liste de F2033_2033_b_types.CaseDuCadreB
 ```
 
 ```catala

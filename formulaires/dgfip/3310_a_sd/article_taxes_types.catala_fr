@@ -1,0 +1,24 @@
+> Module A3310_taxes_types
+
+## Formulaire n° 3310-A-SD, taxes assimilées : Décompte des taxes assimilées, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(A3310_2025_taxes, A3310_2026_taxes) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération TaxeSurLesVéhiculesDeTourisme:
+  # CIBS, a du 1° de l'art. L421-94.
+  -- ÉmissionsDeDioxydeDeCarbone
+  # CIBS, b du 1° de l'art. L421-94.
+  -- ÉmissionsDePolluantsAtmosphériques
+
+déclaration énumération LigneDuVéhicule:
+  -- Ligne117
+  -- Ligne118
+
+déclaration énumération LigneDeLaPublicitéImprimée:
+  -- Ligne47
+```

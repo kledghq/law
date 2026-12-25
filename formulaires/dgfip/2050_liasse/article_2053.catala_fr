@@ -1,0 +1,580 @@
+> Module F2050_2053
+
+> Usage de F2050_2053_types
+
+> Usage de F2050_2025_2053
+
+> Usage de F2050_2026_2053
+
+## Formulaire n° 2050-LIASSE, tableau n° 2053-SD : Compte de résultat de l'exercice (suite), par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2053, F2050_2026_2053). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2050_2053_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application CasesDuTableau:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2053.CasesDuTableau
+  interne champ_2026 contenu optionnel de F2050_2026_2053.CasesDuTableau
+  résultat cases contenu liste de F2050_2053_types.CaseDuTableau
+  résultat formules contenu liste de F2050_2053_types.Formule
+  résultat résultat_de_l_exercice contenu optionnel de F2050_2053_types.CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2053.CasesDuTableau avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2053.CasesDuTableau avec {
+    }) sinon Absent
+  définition cases égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cases
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cases
+      -- Absent: impossible
+  définition formules égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.formules
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.formules
+      -- Absent: impossible
+  définition résultat_de_l_exercice égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.résultat_de_l_exercice
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.résultat_de_l_exercice
+      -- Absent: impossible
+```
+
+Renvois : les millésimes n'ont pas tous les mêmes cases. Le champ prend et
+donne celles de chacun. Un montant (ou un nombre, une liste) qu'un millésime
+ne prend pas doit y être nul : ligne_a1 (millésime 2025 seulement), ligne_a6
+(millésime 2025 seulement), ligne_a9 (millésime 2025 seulement), ligne_a10
+(millésime 2026 seulement), ligne_a11 (millésime 2026 seulement), ligne_a7
+(millésime 2025 seulement), ligne_hg (millésime 2025 seulement), ligne_fp
+(millésime 2025 seulement). Une case qu'un millésime imprime sans que son
+champ la prenne n'y sert pas : ligne_hh (millésime 2026 seulement).
+
+```catala-metadata
+déclaration champ d'application Renvois:
+  entrée millésime contenu entier
+  entrée ligne_ho contenu argent
+  entrée ligne_hy contenu argent
+  entrée ligne_1g contenu argent
+  entrée ligne_hp contenu argent
+  entrée ligne_hq contenu argent
+  entrée ligne_1h contenu argent
+  entrée ligne_1j contenu argent
+  entrée ligne_1k contenu argent
+  entrée ligne_hx contenu argent
+  entrée ligne_rc contenu argent
+  entrée ligne_rd contenu argent
+  entrée ligne_a1 contenu argent
+  entrée ligne_a2 contenu argent
+  entrée ligne_a5 contenu argent
+  entrée ligne_a3 contenu argent
+  entrée ligne_a4 contenu argent
+  entrée ligne_a6 contenu argent
+  entrée ligne_a9 contenu argent
+  entrée ligne_a8 contenu argent
+  entrée ligne_a10 contenu argent
+  entrée ligne_a11 contenu argent
+  entrée ligne_hs contenu argent
+  entrée ligne_a7 contenu argent
+  entrée ligne_fq contenu argent
+  entrée ligne_fr contenu argent
+  entrée ligne_fw contenu argent
+  entrée ligne_gf contenu argent
+  entrée ligne_gj contenu argent
+  entrée ligne_gk contenu argent
+  entrée ligne_gl contenu argent
+  entrée ligne_gr contenu argent
+  entrée ligne_hg contenu argent
+  entrée ligne_fp contenu argent
+  entrée ligne_hh contenu argent
+  entrée ligne_fz contenu argent
+  entrée ligne_ge contenu argent
+  entrée ligne_ga contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2053.Renvois
+  interne champ_2026 contenu optionnel de F2050_2026_2053.Renvois
+  résultat renvois contenu liste de F2050_2053_types.PartDUneCase
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application Renvois:
+  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime != 2026 ou ligne_a1 = 0 €
+  assertion millésime != 2026 ou ligne_a6 = 0 €
+  assertion millésime != 2026 ou ligne_a9 = 0 €
+  assertion millésime != 2025 ou ligne_a10 = 0 €
+  assertion millésime != 2025 ou ligne_a11 = 0 €
+  assertion millésime != 2026 ou ligne_a7 = 0 €
+  assertion millésime != 2026 ou ligne_hg = 0 €
+  assertion millésime != 2026 ou ligne_fp = 0 €
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2053.Renvois avec {
+      -- ligne_ho: ligne_ho
+      -- ligne_hy: ligne_hy
+      -- ligne_1g: ligne_1g
+      -- ligne_hp: ligne_hp
+      -- ligne_hq: ligne_hq
+      -- ligne_1h: ligne_1h
+      -- ligne_1j: ligne_1j
+      -- ligne_1k: ligne_1k
+      -- ligne_hx: ligne_hx
+      -- ligne_rc: ligne_rc
+      -- ligne_rd: ligne_rd
+      -- ligne_a1: ligne_a1
+      -- ligne_a2: ligne_a2
+      -- ligne_a5: ligne_a5
+      -- ligne_a3: ligne_a3
+      -- ligne_a4: ligne_a4
+      -- ligne_a6: ligne_a6
+      -- ligne_a9: ligne_a9
+      -- ligne_a8: ligne_a8
+      -- ligne_hs: ligne_hs
+      -- ligne_a7: ligne_a7
+      -- ligne_fq: ligne_fq
+      -- ligne_fr: ligne_fr
+      -- ligne_fw: ligne_fw
+      -- ligne_gf: ligne_gf
+      -- ligne_gj: ligne_gj
+      -- ligne_gk: ligne_gk
+      -- ligne_gl: ligne_gl
+      -- ligne_gr: ligne_gr
+      -- ligne_hg: ligne_hg
+      -- ligne_fp: ligne_fp
+      -- ligne_fz: ligne_fz
+      -- ligne_ge: ligne_ge
+      -- ligne_ga: ligne_ga
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2053.Renvois avec {
+      -- ligne_ho: ligne_ho
+      -- ligne_hy: ligne_hy
+      -- ligne_1g: ligne_1g
+      -- ligne_hp: ligne_hp
+      -- ligne_hq: ligne_hq
+      -- ligne_1h: ligne_1h
+      -- ligne_1j: ligne_1j
+      -- ligne_1k: ligne_1k
+      -- ligne_hx: ligne_hx
+      -- ligne_rc: ligne_rc
+      -- ligne_rd: ligne_rd
+      -- ligne_a2: ligne_a2
+      -- ligne_a5: ligne_a5
+      -- ligne_a3: ligne_a3
+      -- ligne_a4: ligne_a4
+      -- ligne_a8: ligne_a8
+      -- ligne_a10: ligne_a10
+      -- ligne_a11: ligne_a11
+      -- ligne_hs: ligne_hs
+      -- ligne_fq: ligne_fq
+      -- ligne_fr: ligne_fr
+      -- ligne_fw: ligne_fw
+      -- ligne_gf: ligne_gf
+      -- ligne_gj: ligne_gj
+      -- ligne_gk: ligne_gk
+      -- ligne_gl: ligne_gl
+      -- ligne_gr: ligne_gr
+      -- ligne_hh: ligne_hh
+      -- ligne_fz: ligne_fz
+      -- ligne_ge: ligne_ge
+      -- ligne_ga: ligne_ga
+    }) sinon Absent
+  définition renvois égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois
+      -- Absent: impossible
+  définition renvois_compris égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois_compris
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois_compris
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDesRenvois:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2053.CasesDesRenvois
+  interne champ_2026 contenu optionnel de F2050_2026_2053.CasesDesRenvois
+  résultat renvois contenu liste de F2050_2053_types.CasesDuRenvoi
+```
+
+```catala
+champ d'application CasesDesRenvois:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2053.CasesDesRenvois avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2053.CasesDesRenvois avec {
+    }) sinon Absent
+  définition renvois égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ComptesDesRenvois:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2053.ComptesDesRenvois
+  interne champ_2026 contenu optionnel de F2050_2026_2053.ComptesDesRenvois
+  résultat renvois contenu liste de F2050_2053_types.ComptesDuRenvoi
+```
+
+```catala
+champ d'application ComptesDesRenvois:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2053.ComptesDesRenvois avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2053.ComptesDesRenvois avec {
+    }) sinon Absent
+  définition renvois égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application RenvoisDuCompte:
+  entrée millésime contenu entier
+  entrée débuts_du_numéro contenu liste de entier
+  interne champ_2025 contenu optionnel de F2050_2025_2053.RenvoisDuCompte
+  interne champ_2026 contenu optionnel de F2050_2026_2053.RenvoisDuCompte
+  résultat renvois contenu liste de F2050_2053_types.ComptesDuRenvoi
+```
+
+```catala
+champ d'application RenvoisDuCompte:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2053.RenvoisDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2053.RenvoisDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+    }) sinon Absent
+  définition renvois égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat d_2025 contenu CasesDuTableau
+  résultat m_2025 contenu F2050_2025_2053.CasesDuTableau
+  résultat d_2026 contenu CasesDuTableau
+  résultat m_2026 contenu F2050_2026_2053.CasesDuTableau
+
+champ d'application TestCasesDuTableau:
+  définition d_2025 égal à résultat de CasesDuTableau avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2053.CasesDuTableau avec {
+  }
+  assertion d_2025.cases = m_2025.cases
+  assertion d_2025.formules = m_2025.formules
+  assertion d_2025.résultat_de_l_exercice = m_2025.résultat_de_l_exercice
+  définition d_2026 égal à résultat de CasesDuTableau avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2053.CasesDuTableau avec {
+  }
+  assertion d_2026.cases = m_2026.cases
+  assertion d_2026.formules = m_2026.formules
+  assertion d_2026.résultat_de_l_exercice = m_2026.résultat_de_l_exercice
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenvois:
+  résultat d_2025 contenu Renvois
+  résultat m_2025 contenu F2050_2025_2053.Renvois
+  résultat d_2026 contenu Renvois
+  résultat m_2026 contenu F2050_2026_2053.Renvois
+
+champ d'application TestRenvois:
+  définition d_2025 égal à résultat de Renvois avec {
+    -- millésime: 2025
+    -- ligne_ho: 30 000 000 €
+    -- ligne_hy: 30 000 000 €
+    -- ligne_1g: 30 000 000 €
+    -- ligne_hp: 30 000 000 €
+    -- ligne_hq: 30 000 000 €
+    -- ligne_1h: 30 000 000 €
+    -- ligne_1j: 30 000 000 €
+    -- ligne_1k: 30 000 000 €
+    -- ligne_hx: 30 000 000 €
+    -- ligne_rc: 30 000 000 €
+    -- ligne_rd: 30 000 000 €
+    -- ligne_a1: 30 000 000 €
+    -- ligne_a2: 30 000 000 €
+    -- ligne_a5: 30 000 000 €
+    -- ligne_a3: 30 000 000 €
+    -- ligne_a4: 30 000 000 €
+    -- ligne_a6: 30 000 000 €
+    -- ligne_a9: 30 000 000 €
+    -- ligne_a8: 30 000 000 €
+    -- ligne_a10: 0 €
+    -- ligne_a11: 0 €
+    -- ligne_hs: 30 000 000 €
+    -- ligne_a7: 30 000 000 €
+    -- ligne_fq: 30 000 000 €
+    -- ligne_fr: 30 000 000 €
+    -- ligne_fw: 30 000 000 €
+    -- ligne_gf: 30 000 000 €
+    -- ligne_gj: 30 000 000 €
+    -- ligne_gk: 30 000 000 €
+    -- ligne_gl: 30 000 000 €
+    -- ligne_gr: 30 000 000 €
+    -- ligne_hg: 30 000 000 €
+    -- ligne_fp: 30 000 000 €
+    -- ligne_hh: 0 €
+    -- ligne_fz: 30 000 000 €
+    -- ligne_ge: 30 000 000 €
+    -- ligne_ga: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2053.Renvois avec {
+    -- ligne_ho: 30 000 000 €
+    -- ligne_hy: 30 000 000 €
+    -- ligne_1g: 30 000 000 €
+    -- ligne_hp: 30 000 000 €
+    -- ligne_hq: 30 000 000 €
+    -- ligne_1h: 30 000 000 €
+    -- ligne_1j: 30 000 000 €
+    -- ligne_1k: 30 000 000 €
+    -- ligne_hx: 30 000 000 €
+    -- ligne_rc: 30 000 000 €
+    -- ligne_rd: 30 000 000 €
+    -- ligne_a1: 30 000 000 €
+    -- ligne_a2: 30 000 000 €
+    -- ligne_a5: 30 000 000 €
+    -- ligne_a3: 30 000 000 €
+    -- ligne_a4: 30 000 000 €
+    -- ligne_a6: 30 000 000 €
+    -- ligne_a9: 30 000 000 €
+    -- ligne_a8: 30 000 000 €
+    -- ligne_hs: 30 000 000 €
+    -- ligne_a7: 30 000 000 €
+    -- ligne_fq: 30 000 000 €
+    -- ligne_fr: 30 000 000 €
+    -- ligne_fw: 30 000 000 €
+    -- ligne_gf: 30 000 000 €
+    -- ligne_gj: 30 000 000 €
+    -- ligne_gk: 30 000 000 €
+    -- ligne_gl: 30 000 000 €
+    -- ligne_gr: 30 000 000 €
+    -- ligne_hg: 30 000 000 €
+    -- ligne_fp: 30 000 000 €
+    -- ligne_fz: 30 000 000 €
+    -- ligne_ge: 30 000 000 €
+    -- ligne_ga: 30 000 000 €
+  }
+  assertion d_2025.renvois = m_2025.renvois
+  assertion d_2025.renvois_compris = m_2025.renvois_compris
+  définition d_2026 égal à résultat de Renvois avec {
+    -- millésime: 2026
+    -- ligne_ho: 30 000 000 €
+    -- ligne_hy: 30 000 000 €
+    -- ligne_1g: 30 000 000 €
+    -- ligne_hp: 30 000 000 €
+    -- ligne_hq: 30 000 000 €
+    -- ligne_1h: 30 000 000 €
+    -- ligne_1j: 30 000 000 €
+    -- ligne_1k: 30 000 000 €
+    -- ligne_hx: 30 000 000 €
+    -- ligne_rc: 30 000 000 €
+    -- ligne_rd: 30 000 000 €
+    -- ligne_a1: 0 €
+    -- ligne_a2: 30 000 000 €
+    -- ligne_a5: 30 000 000 €
+    -- ligne_a3: 30 000 000 €
+    -- ligne_a4: 30 000 000 €
+    -- ligne_a6: 0 €
+    -- ligne_a9: 0 €
+    -- ligne_a8: 30 000 000 €
+    -- ligne_a10: 30 000 000 €
+    -- ligne_a11: 30 000 000 €
+    -- ligne_hs: 30 000 000 €
+    -- ligne_a7: 0 €
+    -- ligne_fq: 30 000 000 €
+    -- ligne_fr: 30 000 000 €
+    -- ligne_fw: 30 000 000 €
+    -- ligne_gf: 30 000 000 €
+    -- ligne_gj: 30 000 000 €
+    -- ligne_gk: 30 000 000 €
+    -- ligne_gl: 30 000 000 €
+    -- ligne_gr: 30 000 000 €
+    -- ligne_hg: 0 €
+    -- ligne_fp: 0 €
+    -- ligne_hh: 30 000 000 €
+    -- ligne_fz: 30 000 000 €
+    -- ligne_ge: 30 000 000 €
+    -- ligne_ga: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2053.Renvois avec {
+    -- ligne_ho: 30 000 000 €
+    -- ligne_hy: 30 000 000 €
+    -- ligne_1g: 30 000 000 €
+    -- ligne_hp: 30 000 000 €
+    -- ligne_hq: 30 000 000 €
+    -- ligne_1h: 30 000 000 €
+    -- ligne_1j: 30 000 000 €
+    -- ligne_1k: 30 000 000 €
+    -- ligne_hx: 30 000 000 €
+    -- ligne_rc: 30 000 000 €
+    -- ligne_rd: 30 000 000 €
+    -- ligne_a2: 30 000 000 €
+    -- ligne_a5: 30 000 000 €
+    -- ligne_a3: 30 000 000 €
+    -- ligne_a4: 30 000 000 €
+    -- ligne_a8: 30 000 000 €
+    -- ligne_a10: 30 000 000 €
+    -- ligne_a11: 30 000 000 €
+    -- ligne_hs: 30 000 000 €
+    -- ligne_fq: 30 000 000 €
+    -- ligne_fr: 30 000 000 €
+    -- ligne_fw: 30 000 000 €
+    -- ligne_gf: 30 000 000 €
+    -- ligne_gj: 30 000 000 €
+    -- ligne_gk: 30 000 000 €
+    -- ligne_gl: 30 000 000 €
+    -- ligne_gr: 30 000 000 €
+    -- ligne_hh: 30 000 000 €
+    -- ligne_fz: 30 000 000 €
+    -- ligne_ge: 30 000 000 €
+    -- ligne_ga: 30 000 000 €
+  }
+  assertion d_2026.renvois = m_2026.renvois
+  assertion d_2026.renvois_compris = m_2026.renvois_compris
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesRenvois:
+  résultat d_2025 contenu CasesDesRenvois
+  résultat m_2025 contenu F2050_2025_2053.CasesDesRenvois
+  résultat d_2026 contenu CasesDesRenvois
+  résultat m_2026 contenu F2050_2026_2053.CasesDesRenvois
+
+champ d'application TestCasesDesRenvois:
+  définition d_2025 égal à résultat de CasesDesRenvois avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2053.CasesDesRenvois avec {
+  }
+  assertion d_2025.renvois = m_2025.renvois
+  définition d_2026 égal à résultat de CasesDesRenvois avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2053.CasesDesRenvois avec {
+  }
+  assertion d_2026.renvois = m_2026.renvois
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComptesDesRenvois:
+  résultat d_2025 contenu ComptesDesRenvois
+  résultat m_2025 contenu F2050_2025_2053.ComptesDesRenvois
+  résultat d_2026 contenu ComptesDesRenvois
+  résultat m_2026 contenu F2050_2026_2053.ComptesDesRenvois
+
+champ d'application TestComptesDesRenvois:
+  définition d_2025 égal à résultat de ComptesDesRenvois avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2053.ComptesDesRenvois avec {
+  }
+  assertion d_2025.renvois = m_2025.renvois
+  définition d_2026 égal à résultat de ComptesDesRenvois avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2053.ComptesDesRenvois avec {
+  }
+  assertion d_2026.renvois = m_2026.renvois
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenvoisDuCompte:
+  résultat d_2025 contenu RenvoisDuCompte
+  résultat m_2025 contenu F2050_2025_2053.RenvoisDuCompte
+  résultat d_2026 contenu RenvoisDuCompte
+  résultat m_2026 contenu F2050_2026_2053.RenvoisDuCompte
+
+champ d'application TestRenvoisDuCompte:
+  définition d_2025 égal à résultat de RenvoisDuCompte avec {
+    -- millésime: 2025
+    -- débuts_du_numéro: [2]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2053.RenvoisDuCompte avec {
+    -- débuts_du_numéro: [2]
+  }
+  assertion d_2025.renvois = m_2025.renvois
+  définition d_2026 égal à résultat de RenvoisDuCompte avec {
+    -- millésime: 2026
+    -- débuts_du_numéro: [2]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2053.RenvoisDuCompte avec {
+    -- débuts_du_numéro: [2]
+  }
+  assertion d_2026.renvois = m_2026.renvois
+```

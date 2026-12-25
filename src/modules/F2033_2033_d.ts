@@ -2,8 +2,11 @@
 // of the module, without its test scopes. Do not edit.
 export {
   amortissementsDerogatoires,
+  casesDesDeficits,
   deficitsReportables,
   divers,
+  lignesDuCompte,
+  lignesDuTableau,
   millesimesDisponibles,
   provisions,
   provisionsNonDeductibles,
@@ -11,10 +14,16 @@ export {
 export type {
   AmortissementsDerogatoires,
   AmortissementsDerogatoiresIn,
+  CasesDesDeficits,
+  CasesDesDeficitsIn,
   DeficitsReportables,
   DeficitsReportablesIn,
   Divers,
   DiversIn,
+  LignesDuCompte,
+  LignesDuCompteIn,
+  LignesDuTableau,
+  LignesDuTableauIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   Provisions,

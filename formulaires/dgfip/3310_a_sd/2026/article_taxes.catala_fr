@@ -1,5 +1,7 @@
 > Module A3310_2026_taxes
 
+> Usage de A3310_taxes_types
+
 ## Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées
 
 _Cerfa n° 10960*36, notice n° 50449#29, impots.gouv.fr, retrieved 2026-12-12: 3310-a-sd_5392.pdf, pages 1 à 6; 3310-ca3-sd_5426.pdf, pages 13 à 18._
@@ -46,19 +48,9 @@ déclaration champ d'application TaxeProduitsPhytopharmaceutiques:
   entrée base_b contenu argent
   résultat ligne_90a contenu argent
 
-déclaration énumération TaxeSurLesVéhiculesDeTourisme:
-  # CIBS, a du 1° de l'art. L421-94.
-  -- ÉmissionsDeDioxydeDeCarbone
-  # CIBS, b du 1° de l'art. L421-94.
-  -- ÉmissionsDePolluantsAtmosphériques
-
-déclaration énumération LigneDuVéhicule:
-  -- Ligne117
-  -- Ligne118
-
 déclaration champ d'application LigneDeTaxeSurLesVéhicules:
-  entrée taxe contenu TaxeSurLesVéhiculesDeTourisme
-  résultat ligne contenu LigneDuVéhicule
+  entrée taxe contenu A3310_taxes_types.TaxeSurLesVéhiculesDeTourisme
+  résultat ligne contenu A3310_taxes_types.LigneDuVéhicule
   résultat code contenu entier
 
 déclaration champ d'application TotalDeLAnnexe:
@@ -73,11 +65,8 @@ déclaration champ d'application TotalDeLAnnexe:
   résultat ligne_90a contenu argent
   résultat total_lignes_47_à_133 contenu argent
 
-déclaration énumération LigneDeLaPublicitéImprimée:
-  -- Ligne47
-
 déclaration champ d'application LigneDeTaxeSurLaPublicitéImprimée:
-  résultat ligne contenu LigneDeLaPublicitéImprimée
+  résultat ligne contenu A3310_taxes_types.LigneDeLaPublicitéImprimée
   résultat code contenu entier
 ```
 

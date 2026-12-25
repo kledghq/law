@@ -1,0 +1,194 @@
+> Module F2050_2057_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2057-SD : État des échéances des créances et des dettes à la clôture de l'exercice, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2057, F2050_2026_2057) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération CaseDuFormulaire:
+  -- UL
+  -- UM
+  -- UN
+  -- UP
+  -- UR
+  -- US
+  -- UT
+  -- UV
+  -- UW
+  -- VA
+  -- UX
+  -- Z1
+  -- UO
+  -- UY
+  -- UZ
+  -- VM
+  -- VB
+  -- VN
+  -- VP
+  -- VC
+  -- VR
+  -- VS
+  -- VT
+  -- VU
+  -- VV
+  -- Case7Y
+  -- Case7Z
+  -- VG
+  -- VH
+  -- Case8A
+  -- Case8B
+  -- Case8C
+  -- Case8D
+  -- Case8E
+  -- VW
+  -- VX
+  -- VQ
+  -- Case8J
+  -- VI
+  -- Case8K
+  -- Z2
+  -- Case8L
+  -- VY
+  -- VZ
+
+déclaration énumération LigneDuTableau:
+  # « Créances rattachées à des participations »
+  -- CréancesRattachéesÀDesParticipations
+  # « Prêts »
+  -- Prêts
+  # « Autres immobilisations financières »
+  -- AutresImmobilisationsFinancières
+  # « Clients douteux ou litigieux »
+  -- ClientsDouteux
+  # « Autres créances clients »
+  -- AutresCréancesClients
+  # « Créance représentative de titres prêtés ou remis en garantie »
+  -- CréanceReprésentativeDeTitresPrêtés
+  # « Provisions pour dépréciation antérieurement constituée »
+  -- ProvisionsSurTitresPrêtés
+  # « Personnel et comptes rattachés »
+  -- Personnel
+  # « Sécurité sociale et autres organismes sociaux »
+  -- SécuritéSociale
+  # « État et autres collectivités publiques : Impôts sur les bénéfices »
+  -- ImpôtsSurLesBénéfices
+  # « État et autres collectivités publiques : Taxe sur la valeur ajoutée »
+  -- TaxeSurLaValeurAjoutée
+  # « État et autres collectivités publiques : Autres impôts, taxes et versements assimilés »
+  -- AutresImpôts
+  # « État et autres collectivités publiques : Divers »
+  -- ÉtatDivers
+  # « Groupe et associés »
+  -- GroupeEtAssociés
+  # « Débiteurs divers »
+  -- DébiteursDivers
+  # « Charges constatées d'avance »
+  -- ChargesConstatéesDAvance
+  # « TOTAUX »
+  -- TotalDesCréances
+  # « Emprunts obligataires convertibles »
+  -- EmpruntsObligatairesConvertibles
+  # « Autres emprunts obligataires »
+  -- AutresEmpruntsObligataires
+  # « Emprunts et dettes auprès des établissements de crédit à 1 an maximum à l'origine »
+  -- EmpruntsÀUnAnAuPlusÀLOrigine
+  # « Emprunts et dettes auprès des établissements de crédit à plus d'1 an à l'origine »
+  -- EmpruntsÀPlusDUnAnÀLOrigine
+  # « Emprunts et dettes financières divers »
+  -- EmpruntsEtDettesFinancièresDivers
+  # « Fournisseurs et comptes rattachés »
+  -- Fournisseurs
+  # « Personnel et comptes rattachés »
+  -- PersonnelDettes
+  # « Sécurité sociale et autres organismes sociaux »
+  -- SécuritéSocialeDettes
+  # « Impôts sur les bénéfices »
+  -- ImpôtsSurLesBénéficesDettes
+  # « Taxe sur la valeur ajoutée »
+  -- TaxeSurLaValeurAjoutéeDettes
+  # « Obligations cautionnées »
+  -- ObligationsCautionnées
+  # « Autres impôts, taxes et assimilés »
+  -- AutresImpôtsDettes
+  # « Dettes sur immobilisations et comptes rattachés »
+  -- DettesSurImmobilisations
+  # « Groupe et associés »
+  -- GroupeEtAssociésDettes
+  # « Autres dettes »
+  -- AutresDettes
+  # « Dette représentative de titres empruntés ou remis en garantie »
+  -- DetteReprésentativeDeTitresEmpruntés
+  # « Produits constatés d'avance »
+  -- ProduitsConstatésDAvance
+  # « TOTAUX »
+  -- TotalDesDettes
+
+déclaration énumération RôleDeLaLigne:
+  -- Montant
+  -- Total
+  # Une part du montant d'une autre ligne.
+  -- Dont contenu LigneDuTableau
+
+déclaration énumération CadreDuTableau:
+  -- CadreA
+  -- CadreB
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+déclaration structure Ligne:
+  donnée ligne contenu LigneDuTableau
+  donnée cadre contenu CadreDuTableau
+  # Les cases de la ligne, dans l'ordre des colonnes.
+  donnée cases contenu liste de CaseDuFormulaire
+  donnée rôle contenu RôleDeLaLigne
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
+  donnée sous_condition contenu booléen
+  # Les comptes que le tableau de passage cite à cette ligne et à une autre :
+  # chacune de leurs subdivisions va à la ligne du poste auquel elle se
+  # rapporte (PCG, art. 821-1, renvoi (c)).
+  donnée selon_ce_qu_ils_concernent contenu liste de entier
+
+# Les cases des renvois, au pied de chaque cadre.
+déclaration énumération CaseDeRenvoi:
+  # « Prêts accordés en cours d'exercice »
+  -- VD
+  # « Remboursements obtenus en cours d'exercice »
+  -- VE
+  # « Prêts et avances consentis aux associés (personnes physiques) »
+  -- VF
+  # « Emprunts souscrits en cours d'exercice »
+  -- VJ
+  # « Emprunts remboursés en cours d'exercice »
+  -- VK
+  # « Montant des divers emprunts et dettes contractés auprès des associés, personnes physiques »
+  -- VL
+
+déclaration énumération MontantDuRenvoi:
+  # Les prêts accordés, les emprunts souscrits, au cours de l'exercice.
+  -- AccordésOuSouscrits
+  # Les remboursements obtenus ou faits au cours de l'exercice.
+  -- Remboursés
+  # Le montant à la clôture.
+  -- MontantÀLaClôture
+
+déclaration structure Renvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les lignes où le formulaire appelle le renvoi.
+  donnée lignes contenu liste de LigneDuTableau
+  donnée montant contenu MontantDuRenvoi
+  # Le renvoi ne retient que la part qui concerne des associés personnes
+  # physiques.
+  donnée associés_personnes_physiques contenu booléen
+```

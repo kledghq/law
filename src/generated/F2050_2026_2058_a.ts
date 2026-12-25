@@ -17,396 +17,193 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2050_2058ATypes from "./F2050_2058_a_types.js"
 import * as f2050_2026Arrondis from "./F2050_2026_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 85, 11, 85, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 88, 12, 88, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 89, 12, 89, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 90, 12, 90, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 91, 12, 91, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 92, 12, 92, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 93, 12, 93, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 94, 12, 94, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 95, 12, 95, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 96, 12, 96, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 97, 12, 97, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 98, 12, 98, 37, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 99, 12, 99, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 100, 12, 100, 30, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 101, 12, 101, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 102, 12, 102, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 103, 12, 103, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 175, 12, 175, 17, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 177, 12, 177, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 179, 12, 179, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 181, 12, 181, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 182, 12, 182, 25, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 188, 5, 188, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 192, 5, 193, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 195, 5, 196, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 201, 5, 201, 102, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 206, 5, 206, 121, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 211, 5, 211, 95, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 213, 5, 213, 104, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 217, 5, 218, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 218, 7, 218, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 222, 5, 222, 110, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 224, 5, 224, 100, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 227, 30, 227, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 227, 52, 227, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 231, 30, 231, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 232, 30, 232, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 237, 5, 239, 78, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 241, 5, 248, 39, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 253, 5, 254, 56, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 256, 5, 259, 51, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 263, 30, 263, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 264, 30, 264, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1097, 5, 1144, 36, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1145, 29, 1145, 77, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1146, 29, 1146, 78, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1147, 29, 1147, 75, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1149, 5, 1156, 28, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1264, 11, 1264, 21, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1265, 11, 1265, 15, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1269, 12, 1269, 19, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1271, 12, 1271, 27, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1277, 5, 1277, 97, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1280, 5, 1285, 6, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1287, 29, 1299, 4, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1302, 5, 1302, 56, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1365, 12, 1365, 31, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1367, 12, 1367, 50, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1369, 12, 1369, 24, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1371, 12, 1371, 33, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1373, 12, 1373, 39, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1375, 12, 1375, 29, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1380, 41, 1380, 61, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1381, 60, 1381, 76, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1382, 34, 1382, 42, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1383, 43, 1383, 83, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1384, 49, 1384, 101, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1385, 39, 1385, 103, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1393, 12, 1393, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1399, 23, 1411, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1412, 3, 1412, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1413, 3, 1413, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P72 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1414, 3, 1414, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P73 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1415, 3, 1415, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P74 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1416, 3, 1416, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P75 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1417, 3, 1417, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P76 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1418, 3, 1418, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P77 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1419, 3, 1419, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P78 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1420, 3, 1420, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P79 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1421, 3, 1421, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P80 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1422, 3, 1422, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P81 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1423, 3, 1423, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P82 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1427, 12, 1427, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P83 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1432, 23, 1444, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P84 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1445, 3, 1445, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P85 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1446, 3, 1446, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P86 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1447, 3, 1447, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P87 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1451, 12, 1451, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P88 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1455, 23, 1467, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P89 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1468, 3, 1468, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P90 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1469, 3, 1469, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P91 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1470, 3, 1470, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P92 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1474, 12, 1474, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P93 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1480, 23, 1492, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P94 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1493, 3, 1493, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P95 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1494, 3, 1494, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P96 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1495, 3, 1495, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P97 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1496, 3, 1496, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P98 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1497, 3, 1497, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P99 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1498, 3, 1498, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P100 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1499, 3, 1499, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P101 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1500, 3, 1500, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P102 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1501, 3, 1501, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P103 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1505, 12, 1505, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P104 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1508, 23, 1520, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P105 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1521, 3, 1521, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P106 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1522, 3, 1522, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P107 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1526, 12, 1526, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P108 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1527, 12, 1527, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P109 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1530, 29, 1531, 42, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P110 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1532, 29, 1533, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P111 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1534, 3, 1534, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P112 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1535, 3, 1535, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P113 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1536, 3, 1536, 32, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P114 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1537, 3, 1537, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P115 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1538, 3, 1538, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P116 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1539, 3, 1539, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P117 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1543, 12, 1543, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P118 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1544, 12, 1544, 20, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P119 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1545, 12, 1545, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P120 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1546, 12, 1546, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P121 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1547, 12, 1547, 16, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P122 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1550, 32, 1551, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P123 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1552, 3, 1552, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P124 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1552, 13, 1552, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P125 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1553, 30, 1554, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P126 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1555, 3, 1555, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P127 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1555, 13, 1555, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P128 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1556, 32, 1557, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P129 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1558, 3, 1558, 65, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P130 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1558, 13, 1558, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P131 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1559, 32, 1560, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P132 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1561, 3, 1561, 61, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P133 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1561, 13, 1561, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P134 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1562, 26, 1563, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P135 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1564, 3, 1564, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P136 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1564, 13, 1564, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P137 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1570, 12, 1570, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P138 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1571, 12, 1571, 23, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P139 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1572, 12, 1572, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P140 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1575, 32, 1576, 54, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P141 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1577, 33, 1578, 55, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P142 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1579, 32, 1580, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P143 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1581, 3, 1581, 80, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P144 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1582, 3, 1582, 78, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P145 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1583, 3, 1584, 32, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P146 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1590, 12, 1590, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P147 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1593, 23, 1608, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P148 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1609, 3, 1609, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P149 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1610, 3, 1611, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P150 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1611, 5, 1611, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P151 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1612, 3, 1612, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P152 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1616, 12, 1616, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P153 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1619, 23, 1634, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P154 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1635, 3, 1636, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P155 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1636, 5, 1636, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P156 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1637, 3, 1637, 30, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P157 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1643, 12, 1643, 23, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P158 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1644, 12, 1644, 24, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P159 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1645, 12, 1645, 15, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P160 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1648, 33, 1649, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P161 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1650, 34, 1651, 42, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P162 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1652, 25, 1653, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P163 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1654, 3, 1654, 78, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P164 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1655, 3, 1655, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P165 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1656, 3, 1656, 84, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P166 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1657, 3, 1657, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P167 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1658, 3, 1658, 62, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P168 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1664, 12, 1664, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P169 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1667, 23, 1668, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P170 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1669, 3, 1669, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P171 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1675, 12, 1675, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P172 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1678, 23, 1678, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P173 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1679, 3, 1679, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P174 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1679, 13, 1679, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P175 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1680, 3, 1680, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P176 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1681, 3, 1681, 41, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P177 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1682, 3, 1682, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P178 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1683, 3, 1683, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P179 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1684, 3, 1684, 47, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P180 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1685, 3, 1685, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P181 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1685, 13, 1685, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P182 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1686, 3, 1686, 44, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-const $P183 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1686, 13, 1686, 44, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
-
-export type Retraitement =
-  | R.Enum<"ImpotSurLesSocietes", R.Unit>
-  | R.Enum<"TaxeSurLesVehiculesDesSocietes", R.Unit>
-  | R.Enum<"AmortissementsExcedentaires", R.Unit>
-  | R.Enum<"AvantagesPersonnelsNonDeductibles", R.Unit>
-  | R.Enum<"AmendesEtPenalites", R.Unit>
-  | R.Enum<"InteretsExcedentairesDesComptesCourants", R.Unit>
-  | R.Enum<"CreanceDeReportEnArriere", R.Unit>
-  | R.Enum<"ProvisionsNonDeductibles", R.Unit>
-  | R.Enum<"ReprisesDeProvisionsNonDeductibles", R.Unit>
-  | R.Enum<"ProduitsDesSocietesMeres", R.Unit>
-  | R.Enum<"QuotePartDeFraisEtCharges", R.Unit>
-  | R.Enum<"DegrevementDImpotSurLesSocietes", R.Unit>
-  | R.Enum<"TaxeSurLesActifsNonProfessionnels", R.Unit>
-  | R.Enum<"PlusValueNetteParticipations", R.Unit>
-  | R.Enum<"MoinsValueNetteParticipations", R.Unit>
-  | R.Enum<"QuotePartSurPlusValues", R.Unit>
-  | R.Enum<"ReintegrationDiverse", R.Unit>
-  | R.Enum<"DeductionDiverse", R.Unit>
-  | R.Enum<"BeneficesArticle209B", R.Unit>
-  | R.Enum<"DepensesSomptuaires", R.Unit>;
-export const Retraitement = {
-  ImpotSurLesSocietes: (v: R.Unit): Retraitement => R.inj("ImpotSurLesSocietes", v, 0),
-  TaxeSurLesVehiculesDesSocietes: (v: R.Unit): Retraitement => R.inj("TaxeSurLesVehiculesDesSocietes", v, 1),
-  AmortissementsExcedentaires: (v: R.Unit): Retraitement => R.inj("AmortissementsExcedentaires", v, 2),
-  AvantagesPersonnelsNonDeductibles: (v: R.Unit): Retraitement => R.inj("AvantagesPersonnelsNonDeductibles", v, 3),
-  AmendesEtPenalites: (v: R.Unit): Retraitement => R.inj("AmendesEtPenalites", v, 4),
-  InteretsExcedentairesDesComptesCourants: (v: R.Unit): Retraitement => R.inj("InteretsExcedentairesDesComptesCourants", v, 5),
-  CreanceDeReportEnArriere: (v: R.Unit): Retraitement => R.inj("CreanceDeReportEnArriere", v, 6),
-  ProvisionsNonDeductibles: (v: R.Unit): Retraitement => R.inj("ProvisionsNonDeductibles", v, 7),
-  ReprisesDeProvisionsNonDeductibles: (v: R.Unit): Retraitement => R.inj("ReprisesDeProvisionsNonDeductibles", v, 8),
-  ProduitsDesSocietesMeres: (v: R.Unit): Retraitement => R.inj("ProduitsDesSocietesMeres", v, 9),
-  QuotePartDeFraisEtCharges: (v: R.Unit): Retraitement => R.inj("QuotePartDeFraisEtCharges", v, 10),
-  DegrevementDImpotSurLesSocietes: (v: R.Unit): Retraitement => R.inj("DegrevementDImpotSurLesSocietes", v, 11),
-  TaxeSurLesActifsNonProfessionnels: (v: R.Unit): Retraitement => R.inj("TaxeSurLesActifsNonProfessionnels", v, 12),
-  PlusValueNetteParticipations: (v: R.Unit): Retraitement => R.inj("PlusValueNetteParticipations", v, 13),
-  MoinsValueNetteParticipations: (v: R.Unit): Retraitement => R.inj("MoinsValueNetteParticipations", v, 14),
-  QuotePartSurPlusValues: (v: R.Unit): Retraitement => R.inj("QuotePartSurPlusValues", v, 15),
-  ReintegrationDiverse: (v: R.Unit): Retraitement => R.inj("ReintegrationDiverse", v, 16),
-  DeductionDiverse: (v: R.Unit): Retraitement => R.inj("DeductionDiverse", v, 17),
-  BeneficesArticle209B: (v: R.Unit): Retraitement => R.inj("BeneficesArticle209B", v, 18),
-  DepensesSomptuaires: (v: R.Unit): Retraitement => R.inj("DepensesSomptuaires", v, 19),
-} as const
-
-export type LigneDuTableau =
-  | R.Enum<"LigneI7", R.Unit>
-  | R.Enum<"LigneWD", R.Unit>
-  | R.Enum<"LigneWE", R.Unit>
-  | R.Enum<"LigneWF", R.Unit>
-  | R.Enum<"LigneWG", R.Unit>
-  | R.Enum<"LigneWJ", R.Unit>
-  | R.Enum<"LigneXZ", R.Unit>
-  | R.Enum<"LigneXG", R.Unit>
-  | R.Enum<"LigneWI", R.Unit>
-  | R.Enum<"LigneWU", R.Unit>
-  | R.Enum<"LigneXA", R.Unit>
-  | R.Enum<"LigneWH", R.Unit>
-  | R.Enum<"LigneZN", R.Unit>
-  | R.Enum<"LigneWQ", R.Unit>
-  | R.Enum<"LigneL7", R.Unit>;
-export const LigneDuTableau = {
-  LigneI7: (v: R.Unit): LigneDuTableau => R.inj("LigneI7", v, 0),
-  LigneWD: (v: R.Unit): LigneDuTableau => R.inj("LigneWD", v, 1),
-  LigneWE: (v: R.Unit): LigneDuTableau => R.inj("LigneWE", v, 2),
-  LigneWF: (v: R.Unit): LigneDuTableau => R.inj("LigneWF", v, 3),
-  LigneWG: (v: R.Unit): LigneDuTableau => R.inj("LigneWG", v, 4),
-  LigneWJ: (v: R.Unit): LigneDuTableau => R.inj("LigneWJ", v, 5),
-  LigneXZ: (v: R.Unit): LigneDuTableau => R.inj("LigneXZ", v, 6),
-  LigneXG: (v: R.Unit): LigneDuTableau => R.inj("LigneXG", v, 7),
-  LigneWI: (v: R.Unit): LigneDuTableau => R.inj("LigneWI", v, 8),
-  LigneWU: (v: R.Unit): LigneDuTableau => R.inj("LigneWU", v, 9),
-  LigneXA: (v: R.Unit): LigneDuTableau => R.inj("LigneXA", v, 10),
-  LigneWH: (v: R.Unit): LigneDuTableau => R.inj("LigneWH", v, 11),
-  LigneZN: (v: R.Unit): LigneDuTableau => R.inj("LigneZN", v, 12),
-  LigneWQ: (v: R.Unit): LigneDuTableau => R.inj("LigneWQ", v, 13),
-  LigneL7: (v: R.Unit): LigneDuTableau => R.inj("LigneL7", v, 14),
-} as const
-
-export type CaseDont =
-  | R.Enum<"RB", R.Unit>
-  | R.Enum<"SW", R.Unit>
-  | R.Enum<"SU", R.Unit>
-  | R.Enum<"X9", R.Unit>
-  | R.Enum<"YH", R.Unit>
-  | R.Enum<"YA", R.Unit>
-  | R.Enum<"YC", R.Unit>
-  | R.Enum<"YB", R.Unit>
-  | R.Enum<"YD", R.Unit>
-  | R.Enum<"YI", R.Unit>
-  | R.Enum<"YL", R.Unit>;
-export const CaseDont = {
-  RB: (v: R.Unit): CaseDont => R.inj("RB", v, 0),
-  SW: (v: R.Unit): CaseDont => R.inj("SW", v, 1),
-  SU: (v: R.Unit): CaseDont => R.inj("SU", v, 2),
-  X9: (v: R.Unit): CaseDont => R.inj("X9", v, 3),
-  YH: (v: R.Unit): CaseDont => R.inj("YH", v, 4),
-  YA: (v: R.Unit): CaseDont => R.inj("YA", v, 5),
-  YC: (v: R.Unit): CaseDont => R.inj("YC", v, 6),
-  YB: (v: R.Unit): CaseDont => R.inj("YB", v, 7),
-  YD: (v: R.Unit): CaseDont => R.inj("YD", v, 8),
-  YI: (v: R.Unit): CaseDont => R.inj("YI", v, 9),
-  YL: (v: R.Unit): CaseDont => R.inj("YL", v, 10),
-} as const
-
-export type CaseDUneListe =
-  | R.Enum<"WD", R.Unit>
-  | R.Enum<"WE", R.Unit>
-  | R.Enum<"WF", R.Unit>
-  | R.Enum<"WG", R.Unit>
-  | R.Enum<"RA", R.Unit>
-  | R.Enum<"WI", R.Unit>
-  | R.Enum<"WJ", R.Unit>
-  | R.Enum<"XX", R.Unit>
-  | R.Enum<"XZ", R.Unit>
-  | R.Enum<"WL", R.Unit>
-  | R.Enum<"L7", R.Unit>
-  | R.Enum<"XY", R.Unit>
-  | R.Enum<"I7", R.Unit>
-  | R.Enum<"I8", R.Unit>
-  | R.Enum<"ZN", R.Unit>
-  | R.Enum<"WN", R.Unit>
-  | R.Enum<"WO", R.Unit>
-  | R.Enum<"XR", R.Unit>
-  | R.Enum<"WQ", R.Unit>
-  | R.Enum<"Y1", R.Unit>
-  | R.Enum<"Y3", R.Unit>
-  | R.Enum<"HT", R.Unit>
-  | R.Enum<"L2", R.Unit>
-  | R.Enum<"L5", R.Unit>
-  | R.Enum<"Case0V", R.Unit>
-  | R.Enum<"K3", R.Unit>
-  | R.Enum<"PA", R.Unit>
-  | R.Enum<"PP", R.Unit>
-  | R.Enum<"Case1F", R.Unit>
-  | R.Enum<"XC", R.Unit>
-  | R.Enum<"PC", R.Unit>
-  | R.Enum<"PB", R.Unit>
-  | R.Enum<"WT", R.Unit>
-  | R.Enum<"WU", R.Unit>
-  | R.Enum<"WV", R.Unit>
-  | R.Enum<"WH", R.Unit>
-  | R.Enum<"WP", R.Unit>
-  | R.Enum<"WW", R.Unit>
-  | R.Enum<"XB", R.Unit>
-  | R.Enum<"I6", R.Unit>
-  | R.Enum<"WZ", R.Unit>
-  | R.Enum<"XA", R.Unit>
-  | R.Enum<"ZX", R.Unit>
-  | R.Enum<"ZY", R.Unit>
-  | R.Enum<"XD", R.Unit>
-  | R.Enum<"XS", R.Unit>
-  | R.Enum<"XG", R.Unit>
-  | R.Enum<"Y2", R.Unit>;
-export const CaseDUneListe = {
-  WD: (v: R.Unit): CaseDUneListe => R.inj("WD", v, 0),
-  WE: (v: R.Unit): CaseDUneListe => R.inj("WE", v, 1),
-  WF: (v: R.Unit): CaseDUneListe => R.inj("WF", v, 2),
-  WG: (v: R.Unit): CaseDUneListe => R.inj("WG", v, 3),
-  RA: (v: R.Unit): CaseDUneListe => R.inj("RA", v, 4),
-  WI: (v: R.Unit): CaseDUneListe => R.inj("WI", v, 5),
-  WJ: (v: R.Unit): CaseDUneListe => R.inj("WJ", v, 6),
-  XX: (v: R.Unit): CaseDUneListe => R.inj("XX", v, 7),
-  XZ: (v: R.Unit): CaseDUneListe => R.inj("XZ", v, 8),
-  WL: (v: R.Unit): CaseDUneListe => R.inj("WL", v, 9),
-  L7: (v: R.Unit): CaseDUneListe => R.inj("L7", v, 10),
-  XY: (v: R.Unit): CaseDUneListe => R.inj("XY", v, 11),
-  I7: (v: R.Unit): CaseDUneListe => R.inj("I7", v, 12),
-  I8: (v: R.Unit): CaseDUneListe => R.inj("I8", v, 13),
-  ZN: (v: R.Unit): CaseDUneListe => R.inj("ZN", v, 14),
-  WN: (v: R.Unit): CaseDUneListe => R.inj("WN", v, 15),
-  WO: (v: R.Unit): CaseDUneListe => R.inj("WO", v, 16),
-  XR: (v: R.Unit): CaseDUneListe => R.inj("XR", v, 17),
-  WQ: (v: R.Unit): CaseDUneListe => R.inj("WQ", v, 18),
-  Y1: (v: R.Unit): CaseDUneListe => R.inj("Y1", v, 19),
-  Y3: (v: R.Unit): CaseDUneListe => R.inj("Y3", v, 20),
-  HT: (v: R.Unit): CaseDUneListe => R.inj("HT", v, 21),
-  L2: (v: R.Unit): CaseDUneListe => R.inj("L2", v, 22),
-  L5: (v: R.Unit): CaseDUneListe => R.inj("L5", v, 23),
-  Case0V: (v: R.Unit): CaseDUneListe => R.inj("Case0V", v, 24),
-  K3: (v: R.Unit): CaseDUneListe => R.inj("K3", v, 25),
-  PA: (v: R.Unit): CaseDUneListe => R.inj("PA", v, 26),
-  PP: (v: R.Unit): CaseDUneListe => R.inj("PP", v, 27),
-  Case1F: (v: R.Unit): CaseDUneListe => R.inj("Case1F", v, 28),
-  XC: (v: R.Unit): CaseDUneListe => R.inj("XC", v, 29),
-  PC: (v: R.Unit): CaseDUneListe => R.inj("PC", v, 30),
-  PB: (v: R.Unit): CaseDUneListe => R.inj("PB", v, 31),
-  WT: (v: R.Unit): CaseDUneListe => R.inj("WT", v, 32),
-  WU: (v: R.Unit): CaseDUneListe => R.inj("WU", v, 33),
-  WV: (v: R.Unit): CaseDUneListe => R.inj("WV", v, 34),
-  WH: (v: R.Unit): CaseDUneListe => R.inj("WH", v, 35),
-  WP: (v: R.Unit): CaseDUneListe => R.inj("WP", v, 36),
-  WW: (v: R.Unit): CaseDUneListe => R.inj("WW", v, 37),
-  XB: (v: R.Unit): CaseDUneListe => R.inj("XB", v, 38),
-  I6: (v: R.Unit): CaseDUneListe => R.inj("I6", v, 39),
-  WZ: (v: R.Unit): CaseDUneListe => R.inj("WZ", v, 40),
-  XA: (v: R.Unit): CaseDUneListe => R.inj("XA", v, 41),
-  ZX: (v: R.Unit): CaseDUneListe => R.inj("ZX", v, 42),
-  ZY: (v: R.Unit): CaseDUneListe => R.inj("ZY", v, 43),
-  XD: (v: R.Unit): CaseDUneListe => R.inj("XD", v, 44),
-  XS: (v: R.Unit): CaseDUneListe => R.inj("XS", v, 45),
-  XG: (v: R.Unit): CaseDUneListe => R.inj("XG", v, 46),
-  Y2: (v: R.Unit): CaseDUneListe => R.inj("Y2", v, 47),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 87, 11, 87, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 90, 12, 90, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 91, 12, 91, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 92, 12, 92, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 93, 12, 93, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 94, 12, 94, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 95, 12, 95, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 96, 12, 96, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 97, 12, 97, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 98, 12, 98, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 99, 12, 99, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 100, 12, 100, 37, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 101, 12, 101, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 102, 12, 102, 30, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 103, 12, 103, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 104, 12, 104, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 105, 12, 105, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 109, 12, 109, 17, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 111, 12, 111, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 113, 12, 113, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 115, 12, 115, 19, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 116, 12, 116, 25, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 122, 5, 122, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 126, 5, 127, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 129, 5, 130, 14, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 135, 5, 135, 102, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 140, 5, 140, 121, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 145, 5, 145, 95, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 147, 5, 147, 104, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 151, 5, 152, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 152, 7, 152, 38, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 156, 5, 156, 110, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 158, 5, 158, 100, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 161, 30, 161, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 161, 52, 161, 79, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 165, 30, 165, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 166, 30, 166, 88, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 171, 5, 173, 78, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 175, 5, 182, 39, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 187, 5, 188, 56, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 190, 5, 193, 51, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 197, 30, 197, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 198, 30, 198, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1031, 5, 1078, 36, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1079, 29, 1079, 77, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1080, 29, 1080, 78, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1081, 29, 1081, 75, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1083, 5, 1090, 28, ["Notice", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1153, 11, 1153, 21, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1154, 11, 1154, 15, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1158, 12, 1158, 19, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1160, 12, 1160, 27, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1166, 5, 1166, 97, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1169, 5, 1174, 6, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1176, 29, 1188, 4, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1191, 5, 1191, 56, ["Cases « dont »", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1202, 12, 1202, 31, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1204, 12, 1204, 50, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1206, 12, 1206, 24, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1208, 12, 1208, 33, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1210, 12, 1210, 39, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1212, 12, 1212, 29, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1217, 41, 1217, 61, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1218, 60, 1218, 76, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1219, 34, 1219, 42, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1220, 43, 1220, 83, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1221, 49, 1221, 101, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1222, 39, 1222, 103, ["Cases des listes", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1230, 12, 1230, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1236, 23, 1248, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1249, 3, 1249, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1250, 3, 1250, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1251, 3, 1251, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1252, 3, 1252, 31, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1253, 3, 1253, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1254, 3, 1254, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1255, 3, 1255, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1256, 3, 1256, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1257, 3, 1257, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1258, 3, 1258, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1259, 3, 1259, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1260, 3, 1260, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1264, 12, 1264, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1269, 23, 1281, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1282, 3, 1282, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1283, 3, 1283, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1284, 3, 1284, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1288, 12, 1288, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1292, 23, 1304, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1305, 3, 1305, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1306, 3, 1306, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1307, 3, 1307, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1311, 12, 1311, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1317, 23, 1329, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1330, 3, 1330, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1331, 3, 1331, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1332, 3, 1332, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1333, 3, 1333, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1334, 3, 1334, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1335, 3, 1335, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1336, 3, 1336, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1337, 3, 1337, 29, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P102 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1338, 3, 1338, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P103 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1342, 12, 1342, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P104 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1345, 23, 1357, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P105 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1358, 3, 1358, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P106 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1359, 3, 1359, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P107 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1363, 12, 1363, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P108 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1364, 12, 1364, 19, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P109 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1367, 29, 1368, 42, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P110 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1369, 29, 1370, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P111 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1371, 3, 1371, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P112 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1372, 3, 1372, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P113 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1373, 3, 1373, 32, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P114 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1374, 3, 1374, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P115 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1375, 3, 1375, 28, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P116 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1376, 3, 1376, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P117 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1380, 12, 1380, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P118 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1381, 12, 1381, 20, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P119 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1382, 12, 1382, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P120 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1383, 12, 1383, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P121 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1384, 12, 1384, 16, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P122 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1387, 32, 1388, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P123 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1389, 3, 1389, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P124 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1389, 13, 1389, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P125 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1390, 30, 1391, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P126 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1392, 3, 1392, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P127 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1392, 13, 1392, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P128 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1393, 32, 1394, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P129 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1395, 3, 1395, 65, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P130 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1395, 13, 1395, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P131 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1396, 32, 1397, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P132 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1398, 3, 1398, 61, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P133 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1398, 13, 1398, 39, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P134 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1399, 26, 1400, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P135 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1401, 3, 1401, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P136 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1401, 13, 1401, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P137 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1407, 12, 1407, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P138 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1408, 12, 1408, 23, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P139 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1409, 12, 1409, 22, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P140 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1412, 32, 1413, 54, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P141 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1414, 33, 1415, 55, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P142 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1416, 32, 1417, 48, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P143 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1418, 3, 1418, 80, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P144 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1419, 3, 1419, 78, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P145 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1420, 3, 1421, 32, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P146 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1427, 12, 1427, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P147 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1430, 23, 1445, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P148 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1446, 3, 1446, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P149 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1447, 3, 1448, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P150 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1448, 5, 1448, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P151 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1449, 3, 1449, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P152 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1453, 12, 1453, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P153 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1456, 23, 1471, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P154 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1472, 3, 1473, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P155 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1473, 5, 1473, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P156 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1474, 3, 1474, 30, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P157 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1480, 12, 1480, 23, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P158 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1481, 12, 1481, 24, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P159 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1482, 12, 1482, 15, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P160 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1485, 33, 1486, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P161 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1487, 34, 1488, 42, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P162 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1489, 25, 1490, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P163 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1491, 3, 1491, 78, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P164 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1492, 3, 1492, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P165 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1493, 3, 1493, 84, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P166 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1494, 3, 1494, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P167 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1495, 3, 1495, 62, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P168 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1501, 12, 1501, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P169 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1504, 23, 1505, 45, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P170 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1506, 3, 1506, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P171 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1512, 12, 1512, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P172 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1515, 23, 1515, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P173 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1516, 3, 1516, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P174 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1516, 13, 1516, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P175 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1517, 3, 1517, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P176 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1518, 3, 1518, 41, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P177 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1519, 3, 1519, 51, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P178 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1520, 3, 1520, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P179 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1521, 3, 1521, 47, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P180 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1522, 3, 1522, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P181 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1522, 13, 1522, 58, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P182 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1523, 3, 1523, 44, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
+const $P183 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2058_a.catala_fr", 1523, 13, 1523, 44, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2058-A-SD : Détermination du résultat fiscal"])
 
 export interface ResultatFiscal {
   readonly ligneWa: R.Money;
@@ -428,32 +225,25 @@ export interface ResultatFiscal {
 }
 
 export interface LigneDuRetraitement {
-  readonly ligne: LigneDuTableau;
+  readonly ligne: f2050_2058ATypes.LigneDuTableau;
   readonly dontZi: boolean;
   readonly case2a: boolean;
   readonly dontM8: boolean;
   readonly reintegration: boolean;
 }
 
-export interface PartDUneCase {
-  readonly caseDuRenvoi: CaseDont;
-  readonly montant: R.Money;
-  readonly montantDeLaCase: R.Money;
-  readonly comprise: boolean;
-}
-
 export interface CasesDont {
-  readonly renvois: readonly (PartDUneCase)[];
+  readonly renvois: readonly (f2050_2058ATypes.PartDUneCase)[];
   readonly renvoisCompris: boolean;
 }
 
 export interface CasesDesListes {
-  readonly chargesNonAdmises: readonly (CaseDUneListe)[];
-  readonly provisionsAmendesChargesFinancieres: readonly (CaseDUneListe)[];
-  readonly quotesParts: readonly (CaseDUneListe)[];
-  readonly autresReintegrations: readonly (CaseDUneListe)[];
-  readonly abattementsEtExonerations: readonly (CaseDUneListe)[];
-  readonly autresDeductions: readonly (CaseDUneListe)[];
+  readonly chargesNonAdmises: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  readonly provisionsAmendesChargesFinancieres: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  readonly quotesParts: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  readonly autresReintegrations: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  readonly abattementsEtExonerations: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  readonly autresDeductions: readonly (f2050_2058ATypes.CaseDUneListe)[];
 }
 
 export interface TestBenefice {
@@ -532,7 +322,7 @@ export interface ResultatFiscalIn {
 }
 
 export interface LigneDuRetraitementIn {
-  readonly retraitementIn: Retraitement;
+  readonly retraitementIn: f2050_2058ATypes.Retraitement;
 }
 
 export interface CasesDontIn {
@@ -911,10 +701,10 @@ export function resultatFiscal(resultatFiscalIn: ResultatFiscalIn): ResultatFisc
 }
 
 export function ligneDuRetraitement(ligneDuRetraitementIn: LigneDuRetraitementIn): LigneDuRetraitement {
-  let retraitement!: Retraitement;
-  let ligne!: LigneDuTableau;
-  let ligne__1!: LigneDuTableau;
-  let ligne__2!: R.Option<readonly [LigneDuTableau, R.SourcePosition]>;
+  let retraitement!: f2050_2058ATypes.Retraitement;
+  let ligne!: f2050_2058ATypes.LigneDuTableau;
+  let ligne__1!: f2050_2058ATypes.LigneDuTableau;
+  let ligne__2!: R.Option<readonly [f2050_2058ATypes.LigneDuTableau, R.SourcePosition]>;
   let arg!: any;
   let dontZi!: boolean;
   let dontZi__1!: boolean;
@@ -1288,12 +1078,12 @@ export function casesDont(casesDontIn: CasesDontIn): CasesDont {
   let ligneWq!: R.Money;
   let ligneXg!: R.Money;
   let arrondiDe!: ((a0: R.Money) => R.Money);
-  let part!: ((a0: CaseDont, a1: R.Money, a2: R.Money) => PartDUneCase);
-  let renvois!: readonly (PartDUneCase)[];
-  let renvois__1!: R.Option<readonly [readonly (PartDUneCase)[], R.SourcePosition]>;
+  let part!: ((a0: f2050_2058ATypes.CaseDont, a1: R.Money, a2: R.Money) => f2050_2058ATypes.PartDUneCase);
+  let renvois!: readonly (f2050_2058ATypes.PartDUneCase)[];
+  let renvois__1!: R.Option<readonly [readonly (f2050_2058ATypes.PartDUneCase)[], R.SourcePosition]>;
   let arg!: any;
   let renvoisCompris!: boolean;
-  let renvoisCompris__1!: ((a0: PartDUneCase) => boolean);
+  let renvoisCompris__1!: ((a0: f2050_2058ATypes.PartDUneCase) => boolean);
   let renvoisCompris__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   ligneRb = casesDontIn.ligneRbIn;
   ligneSw = casesDontIn.ligneSwIn;
@@ -1325,9 +1115,9 @@ export function casesDont(casesDontIn: CasesDontIn): CasesDont {
                   return arg[0];
                 }
   };
-  part = (caseDuRenvoi: CaseDont, montant__1: R.Money, montantDeLaCase: R.Money): PartDUneCase => {
-           let part__1!: R.Option<readonly [PartDUneCase, R.SourcePosition]>;
-           let arg!: readonly [PartDUneCase, R.SourcePosition];
+  part = (caseDuRenvoi: f2050_2058ATypes.CaseDont, montant__1: R.Money, montantDeLaCase: R.Money): f2050_2058ATypes.PartDUneCase => {
+           let part__1!: R.Option<readonly [f2050_2058ATypes.PartDUneCase, R.SourcePosition]>;
+           let arg!: readonly [f2050_2058ATypes.PartDUneCase, R.SourcePosition];
            part__1 = R.present([{ caseDuRenvoi: caseDuRenvoi, montant: arrondiDe(montant__1), montantDeLaCase: montantDeLaCase, comprise: (arrondiDe(montant__1) <= montantDeLaCase) }, loc[53]] as const);
            if (part__1.tag === "Absent") {
              R.error("NoValue", loc[49]);
@@ -1345,7 +1135,7 @@ export function casesDont(casesDontIn: CasesDontIn): CasesDont {
     arg = renvois__1.value;
     renvois = arg[0];
   }
-  renvoisCompris__1 = (r: PartDUneCase): boolean => {
+  renvoisCompris__1 = (r: f2050_2058ATypes.PartDUneCase): boolean => {
                         return (!r.comprise);
   };
   renvoisCompris__2 = R.present([(!(R.find(renvoisCompris__1, renvois).tag === "Present")), loc[55]] as const);
@@ -1360,19 +1150,19 @@ export function casesDont(casesDontIn: CasesDontIn): CasesDont {
 }
 
 export function casesDesListes(casesDesListesIn: CasesDesListesIn): CasesDesListes {
-  let chargesNonAdmises!: readonly (CaseDUneListe)[];
-  let chargesNonAdmises__1!: R.Option<readonly [readonly (CaseDUneListe)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (CaseDUneListe)[], R.SourcePosition];
-  let provisionsAmendesChargesFinancieres!: readonly (CaseDUneListe)[];
-  let provisionsAmendesChargesFinancieres__1!: R.Option<readonly [readonly (CaseDUneListe)[], R.SourcePosition]>;
-  let quotesParts!: readonly (CaseDUneListe)[];
-  let quotesParts__1!: R.Option<readonly [readonly (CaseDUneListe)[], R.SourcePosition]>;
-  let autresReintegrations!: readonly (CaseDUneListe)[];
-  let autresReintegrations__1!: R.Option<readonly [readonly (CaseDUneListe)[], R.SourcePosition]>;
-  let abattementsEtExonerations!: readonly (CaseDUneListe)[];
-  let abattementsEtExonerations__1!: R.Option<readonly [readonly (CaseDUneListe)[], R.SourcePosition]>;
-  let autresDeductions!: readonly (CaseDUneListe)[];
-  let autresDeductions__1!: R.Option<readonly [readonly (CaseDUneListe)[], R.SourcePosition]>;
+  let chargesNonAdmises!: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  let chargesNonAdmises__1!: R.Option<readonly [readonly (f2050_2058ATypes.CaseDUneListe)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2050_2058ATypes.CaseDUneListe)[], R.SourcePosition];
+  let provisionsAmendesChargesFinancieres!: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  let provisionsAmendesChargesFinancieres__1!: R.Option<readonly [readonly (f2050_2058ATypes.CaseDUneListe)[], R.SourcePosition]>;
+  let quotesParts!: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  let quotesParts__1!: R.Option<readonly [readonly (f2050_2058ATypes.CaseDUneListe)[], R.SourcePosition]>;
+  let autresReintegrations!: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  let autresReintegrations__1!: R.Option<readonly [readonly (f2050_2058ATypes.CaseDUneListe)[], R.SourcePosition]>;
+  let abattementsEtExonerations!: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  let abattementsEtExonerations__1!: R.Option<readonly [readonly (f2050_2058ATypes.CaseDUneListe)[], R.SourcePosition]>;
+  let autresDeductions!: readonly (f2050_2058ATypes.CaseDUneListe)[];
+  let autresDeductions__1!: R.Option<readonly [readonly (f2050_2058ATypes.CaseDUneListe)[], R.SourcePosition]>;
   chargesNonAdmises__1 = R.present([[R.inj("WD", R.UNIT, 0), R.inj("WE", R.UNIT, 1), R.inj("WF", R.UNIT, 2), R.inj("WG", R.UNIT, 3), R.inj("RA", R.UNIT, 4)], loc[62]] as const);
   if (chargesNonAdmises__1.tag === "Absent") {
     R.error("NoValue", loc[56]);
@@ -1646,9 +1436,9 @@ export function testLignesDesRetraitements(testLignesDesRetraitementsIn: TestLig
   let result1__1!: LigneDuRetraitement;
   let creance__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
   let testLignesDesRetraitements__1!: boolean;
-  let testLignesDesRetraitements1!: LigneDuTableau;
+  let testLignesDesRetraitements1!: f2050_2058ATypes.LigneDuTableau;
   let testLignesDesRetraitements__2!: boolean;
-  let testLignesDesRetraitements2!: LigneDuTableau;
+  let testLignesDesRetraitements2!: f2050_2058ATypes.LigneDuTableau;
   result = ligneDuRetraitement({ retraitementIn: R.inj("AmendesEtPenalites", R.UNIT, 4) });
   result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, dontM8: result.dontM8, reintegration: result.reintegration };
   amendes__1 = R.present([result1, loc[109]] as const);
@@ -1898,11 +1688,11 @@ export function testLongTerme(testLongTermeIn: TestLongTermeIn): TestLongTerme {
   let result1__2!: LigneDuRetraitement;
   let quotePart__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
   let testLongTerme__1!: boolean;
-  let testLongTerme1!: LigneDuTableau;
+  let testLongTerme1!: f2050_2058ATypes.LigneDuTableau;
   let testLongTerme__2!: boolean;
-  let testLongTerme2!: LigneDuTableau;
+  let testLongTerme2!: f2050_2058ATypes.LigneDuTableau;
   let testLongTerme__3!: boolean;
-  let testLongTerme3!: LigneDuTableau;
+  let testLongTerme3!: f2050_2058ATypes.LigneDuTableau;
   result = ligneDuRetraitement({ retraitementIn: R.inj("PlusValueNetteParticipations", R.UNIT, 13) });
   result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, dontM8: result.dontM8, reintegration: result.reintegration };
   plusValue__1 = R.present([result1, loc[140]] as const);
@@ -2092,7 +1882,7 @@ export function testCasesDontDepassement(testCasesDontDepassementIn: TestCasesDo
   let result1!: CasesDont;
   let r__1!: R.Option<readonly [CasesDont, R.SourcePosition]>;
   let arg!: readonly [CasesDont, R.SourcePosition];
-  let testCasesDontDepassement__1!: ((a0: PartDUneCase) => boolean);
+  let testCasesDontDepassement__1!: ((a0: f2050_2058ATypes.PartDUneCase) => boolean);
   result = casesDont({ ligneRbIn: BigInt(0), ligneSwIn: BigInt(0), ligneSuIn: BigInt(0), ligneX9In: BigInt(0), ligneYhIn: BigInt(0), ligneYaIn: BigInt(0), ligneYcIn: BigInt(0), ligneYbIn: BigInt(0), ligneYdIn: BigInt(0), ligneYiIn: BigInt(0), ligneYlIn: BigInt(100000), ligneRaIn: BigInt(0), ligneWqIn: BigInt(0), ligneXgIn: BigInt(40000) });
   result1 = { renvois: result.renvois, renvoisCompris: result.renvoisCompris };
   r__1 = R.present([result1, loc[147]] as const);
@@ -2107,7 +1897,7 @@ export function testCasesDontDepassement(testCasesDontDepassementIn: TestCasesDo
     r;
     R.error("AssertionFailed", loc[148]);
   }
-  testCasesDontDepassement__1 = (p: PartDUneCase): boolean => {
+  testCasesDontDepassement__1 = (p: f2050_2058ATypes.PartDUneCase): boolean => {
                                   return (R.eq(loc[150], p.caseDuRenvoi, R.inj("YL", R.UNIT, 10)) && ((p.montant === BigInt(100000)) && (!p.comprise)));
   };
   if ((!(R.find(testCasesDontDepassement__1, r.renvois).tag === "Present"))) {
@@ -2127,7 +1917,7 @@ export function testCasesDontAuDelaDe2Puissance31(testCasesDontAuDelaDe2Puissanc
   let result1!: CasesDont;
   let r__1!: R.Option<readonly [CasesDont, R.SourcePosition]>;
   let arg!: readonly [CasesDont, R.SourcePosition];
-  let testCasesDontAuDelaDe2Puissance31__1!: ((a0: PartDUneCase) => boolean);
+  let testCasesDontAuDelaDe2Puissance31__1!: ((a0: f2050_2058ATypes.PartDUneCase) => boolean);
   result = casesDont({ ligneRbIn: BigInt(3000000050), ligneSwIn: BigInt(0), ligneSuIn: BigInt(0), ligneX9In: BigInt(0), ligneYhIn: BigInt(0), ligneYaIn: BigInt(0), ligneYcIn: BigInt(0), ligneYbIn: BigInt(0), ligneYdIn: BigInt(0), ligneYiIn: BigInt(0), ligneYlIn: BigInt(0), ligneRaIn: BigInt(3000000100), ligneWqIn: BigInt(0), ligneXgIn: BigInt(0) });
   result1 = { renvois: result.renvois, renvoisCompris: result.renvoisCompris };
   r__1 = R.present([result1, loc[153]] as const);
@@ -2138,7 +1928,7 @@ export function testCasesDontAuDelaDe2Puissance31(testCasesDontAuDelaDe2Puissanc
     arg = r__1.value;
     r = arg[0];
   }
-  testCasesDontAuDelaDe2Puissance31__1 = (p: PartDUneCase): boolean => {
+  testCasesDontAuDelaDe2Puissance31__1 = (p: f2050_2058ATypes.PartDUneCase): boolean => {
                                            return (R.eq(loc[155], p.caseDuRenvoi, R.inj("RB", R.UNIT, 0)) && ((p.montant === BigInt(3000000100)) && p.comprise));
   };
   if ((!(R.find(testCasesDontAuDelaDe2Puissance31__1, r.renvois).tag === "Present"))) {
@@ -2167,11 +1957,11 @@ export function testDiversEt209B(testDiversEt209BIn: TestDiversEt209BIn): TestDi
   let result1__2!: LigneDuRetraitement;
   let cfc__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
   let testDiversEt209B__1!: boolean;
-  let testDiversEt209B1!: LigneDuTableau;
+  let testDiversEt209B1!: f2050_2058ATypes.LigneDuTableau;
   let testDiversEt209B__2!: boolean;
-  let testDiversEt209B2!: LigneDuTableau;
+  let testDiversEt209B2!: f2050_2058ATypes.LigneDuTableau;
   let testDiversEt209B__3!: boolean;
-  let testDiversEt209B3!: LigneDuTableau;
+  let testDiversEt209B3!: f2050_2058ATypes.LigneDuTableau;
   result = ligneDuRetraitement({ retraitementIn: R.inj("ReintegrationDiverse", R.UNIT, 16) });
   result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, dontM8: result.dontM8, reintegration: result.reintegration };
   diversPlus__1 = R.present([result1, loc[160]] as const);
@@ -2370,7 +2160,7 @@ export function testDepensesSomptuaires(testDepensesSomptuairesIn: TestDepensesS
   let r__1!: R.Option<readonly [LigneDuRetraitement, R.SourcePosition]>;
   let arg!: readonly [LigneDuRetraitement, R.SourcePosition];
   let testDepensesSomptuaires__1!: boolean;
-  let testDepensesSomptuaires1!: LigneDuTableau;
+  let testDepensesSomptuaires1!: f2050_2058ATypes.LigneDuTableau;
   result = ligneDuRetraitement({ retraitementIn: R.inj("DepensesSomptuaires", R.UNIT, 19) });
   result1 = { ligne: result.ligne, dontZi: result.dontZi, case2a: result.case2a, dontM8: result.dontM8, reintegration: result.reintegration };
   r__1 = R.present([result1, loc[169]] as const);
@@ -2440,8 +2230,8 @@ export function testCasesDesListes(testCasesDesListesIn: TestCasesDesListesIn): 
   let result1!: CasesDesListes;
   let r__1!: R.Option<readonly [CasesDesListes, R.SourcePosition]>;
   let arg!: readonly [CasesDesListes, R.SourcePosition];
-  let testCasesDesListes__1!: ((a0: CaseDUneListe) => boolean);
-  let testCasesDesListes__2!: ((a0: CaseDUneListe) => boolean);
+  let testCasesDesListes__1!: ((a0: f2050_2058ATypes.CaseDUneListe) => boolean);
+  let testCasesDesListes__2!: ((a0: f2050_2058ATypes.CaseDUneListe) => boolean);
   result = casesDesListes({  });
   result1 = { chargesNonAdmises: result.chargesNonAdmises, provisionsAmendesChargesFinancieres: result.provisionsAmendesChargesFinancieres, quotesParts: result.quotesParts, autresReintegrations: result.autresReintegrations, abattementsEtExonerations: result.abattementsEtExonerations, autresDeductions: result.autresDeductions };
   r__1 = R.present([result1, loc[172]] as const);
@@ -2476,14 +2266,14 @@ export function testCasesDesListes(testCasesDesListesIn: TestCasesDesListesIn): 
     r;
     R.error("AssertionFailed", loc[179]);
   }
-  testCasesDesListes__1 = (x: CaseDUneListe): boolean => {
+  testCasesDesListes__1 = (x: f2050_2058ATypes.CaseDUneListe): boolean => {
                             return R.eq(loc[181], R.inj("Case0V", R.UNIT, 24), x);
   };
   if ((!(R.find(testCasesDesListes__1, r.abattementsEtExonerations).tag === "Present"))) {
     r;
     R.error("AssertionFailed", loc[180]);
   }
-  testCasesDesListes__2 = (x__1: CaseDUneListe): boolean => {
+  testCasesDesListes__2 = (x__1: f2050_2058ATypes.CaseDUneListe): boolean => {
                             return R.eq(loc[183], R.inj("XG", R.UNIT, 46), x__1);
   };
   if ((!(R.find(testCasesDesListes__2, r.autresDeductions).tag === "Present"))) {
@@ -3228,3 +3018,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2050_2058_a_types.js'

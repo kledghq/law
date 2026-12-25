@@ -17,80 +17,145 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ca12CadreITypes from "./Ca12_cadre_i_types.js"
 import * as ca12_2025CadreI from "./Ca12_2025_cadre_i.js"
 import * as ca12_2026CadreI from "./Ca12_2026_cadre_i.js"
 
-const $P0 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 18, 12, 18, 22, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P1 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 23, 32, 23, 44, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P2 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 35, 12, 35, 27, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P3 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 36, 12, 36, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P4 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 37, 12, 37, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P5 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 38, 12, 38, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P6 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 39, 12, 39, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P7 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P8 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 45, 3, 45, 49, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P9 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 47, 5, 52, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P10 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 54, 5, 59, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P11 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 61, 5, 66, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P12 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 61, 11, 61, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P13 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 64, 13, 64, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P14 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 66, 18, 66, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P15 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 68, 5, 73, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P16 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 68, 11, 68, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P17 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 71, 13, 71, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P18 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 73, 18, 73, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P19 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 75, 5, 80, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P20 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 75, 11, 75, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P21 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 78, 13, 78, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P22 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 80, 18, 80, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P23 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 82, 5, 87, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P24 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 82, 11, 82, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P25 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 85, 13, 85, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P26 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 87, 18, 87, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P27 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 89, 5, 94, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P28 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 89, 11, 89, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P29 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 92, 13, 92, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P30 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 94, 18, 94, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P31 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 96, 5, 101, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P32 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 96, 11, 96, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P33 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 99, 13, 99, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P34 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 101, 18, 101, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P35 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 109, 12, 109, 13, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P36 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 112, 23, 112, 56, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P37 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 113, 3, 113, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P38 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 113, 13, 113, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P39 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 119, 12, 119, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P40 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 120, 12, 120, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P41 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 121, 12, 121, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P42 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 122, 12, 122, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P43 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 125, 28, 131, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P44 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 132, 28, 137, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P45 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 138, 3, 138, 60, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P46 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 139, 3, 139, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P47 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 140, 3, 140, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P48 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 141, 3, 141, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P49 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 142, 3, 142, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P50 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 143, 3, 143, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P51 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 144, 28, 150, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P52 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 151, 28, 156, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P53 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 157, 3, 157, 60, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P54 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 158, 3, 158, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P55 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 159, 3, 159, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P56 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 160, 3, 160, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P57 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 161, 3, 161, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P58 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 162, 3, 162, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
-const $P59 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 40, 12, 40, 27, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P60 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P61 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P62 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P63 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P64 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P65 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 37, 12, 37, 27, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
-const $P66 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 38, 12, 38, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
-const $P67 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 39, 12, 39, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
-const $P68 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
-const $P69 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
-const $P70 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P0 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 22, 12, 22, 22, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P1 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 27, 32, 27, 44, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P2 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 39, 12, 39, 27, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P3 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P4 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P5 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P6 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P7 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P8 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 49, 3, 49, 49, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P9 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 51, 5, 56, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P10 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 58, 5, 63, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P11 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 65, 5, 70, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P12 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 65, 11, 65, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P13 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 68, 13, 68, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P14 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 70, 18, 70, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P15 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 72, 5, 77, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P16 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 72, 11, 72, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P17 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 75, 13, 75, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P18 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 77, 18, 77, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P19 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 79, 5, 84, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P20 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 79, 11, 79, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P21 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 82, 13, 82, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P22 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 84, 18, 84, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P23 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 86, 5, 91, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P24 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 86, 11, 86, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P25 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 89, 13, 89, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P26 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 91, 18, 91, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P27 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 93, 5, 98, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P28 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 93, 11, 93, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P29 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 96, 13, 96, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P30 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 98, 18, 98, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P31 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 100, 5, 105, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P32 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 100, 11, 100, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P33 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 103, 13, 103, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P34 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 105, 18, 105, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P35 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 114, 12, 114, 16, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P36 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 119, 3, 119, 49, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P37 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 121, 5, 123, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P38 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 125, 5, 127, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P39 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 129, 5, 134, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P40 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 129, 11, 129, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P41 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 132, 13, 132, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P42 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 134, 18, 134, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P43 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 142, 12, 142, 17, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P44 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 147, 3, 147, 49, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P45 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 149, 5, 150, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P46 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 152, 5, 153, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P47 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 155, 5, 160, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P48 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 155, 11, 155, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P49 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 158, 13, 158, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P50 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 160, 18, 160, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P51 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 171, 12, 171, 17, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P52 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 176, 3, 176, 49, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P53 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 178, 5, 182, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P54 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 184, 5, 188, 20, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P55 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 190, 5, 195, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P56 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 190, 11, 190, 21, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P57 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 193, 13, 193, 23, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P58 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 195, 18, 195, 28, ["Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P59 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 203, 12, 203, 13, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P60 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 206, 23, 206, 56, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P61 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 207, 3, 207, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P62 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 207, 13, 207, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P63 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 213, 12, 213, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P64 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 214, 12, 214, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P65 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 215, 12, 215, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P66 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 216, 12, 216, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P67 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 219, 28, 225, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P68 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 226, 28, 231, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P69 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 232, 3, 232, 60, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P70 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 233, 3, 233, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P71 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 234, 3, 234, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P72 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 235, 3, 235, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P73 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 236, 3, 236, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P74 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 237, 3, 237, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P75 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 238, 28, 244, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P76 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 245, 28, 250, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P77 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 251, 3, 251, 60, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P78 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 252, 3, 252, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P79 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 253, 3, 253, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P80 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 254, 3, 254, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P81 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 255, 3, 255, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P82 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 256, 3, 256, 46, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P83 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 262, 12, 262, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P84 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 263, 12, 263, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P85 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 264, 12, 264, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P86 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 265, 12, 265, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P87 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 268, 28, 271, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P88 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 272, 28, 274, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P89 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 275, 3, 275, 38, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P90 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 276, 28, 279, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P91 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 280, 28, 282, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P92 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 283, 3, 283, 38, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P93 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 289, 12, 289, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P94 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 290, 12, 290, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P95 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 291, 12, 291, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P96 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 292, 12, 292, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P97 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 295, 28, 297, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P98 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 298, 28, 299, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P99 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 300, 3, 300, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P100 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 300, 13, 300, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P101 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 301, 28, 303, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P102 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 304, 28, 305, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P103 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 306, 3, 306, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P104 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 306, 13, 306, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P105 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 312, 12, 312, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P106 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 313, 12, 313, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P107 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 314, 12, 314, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P108 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 315, 12, 315, 18, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P109 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 318, 28, 323, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P110 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 324, 28, 328, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P111 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 329, 3, 329, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P112 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 329, 13, 329, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P113 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 330, 28, 335, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P114 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 336, 28, 340, 4, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P115 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 341, 3, 341, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P116 = R.pos("formulaires/dgfip/3517_s_sd/article_cadre_i.catala_fr", 341, 13, 341, 40, ["Tests", "Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime"])
+const $P117 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 42, 12, 42, 27, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P118 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P119 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P120 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P121 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 46, 12, 46, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P122 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 47, 12, 47, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P123 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 52, 12, 52, 16, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P124 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 56, 12, 56, 17, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P125 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 64, 12, 64, 17, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P126 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 39, 12, 39, 27, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P127 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P128 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P129 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P130 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P131 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P132 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 49, 12, 49, 16, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P133 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 53, 12, 53, 17, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
+const $P134 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_i.catala_fr", 61, 12, 61, 17, ["Formulaire n° 3517-S-SD 2026, cadre I : TVA brute"])
 
 export interface MillesimesDisponibles {
   readonly millesimes: readonly (R.Integer)[];
@@ -105,6 +170,18 @@ export interface TvaBrute {
   readonly ligne19: R.Money;
 }
 
+export interface CodeDeCase {
+  readonly code: R.Integer;
+}
+
+export interface LigneDesCessionsDImmobilisations {
+  readonly ligne: ca12CadreITypes.LigneDuCadreI;
+}
+
+export interface LigneDuTaux {
+  readonly ligne: R.Option<ca12CadreITypes.LigneDuCadreI>;
+}
+
 export interface TestMillesimesDisponibles {
   readonly r: MillesimesDisponibles;
 }
@@ -114,6 +191,27 @@ export interface TestTvaBrute {
   readonly m2025: ca12_2025CadreI.TvaBrute;
   readonly d2026: TvaBrute;
   readonly m2026: ca12_2026CadreI.TvaBrute;
+}
+
+export interface TestCodeDeCase {
+  readonly d2025: CodeDeCase;
+  readonly m2025: ca12_2025CadreI.CodeDeCase;
+  readonly d2026: CodeDeCase;
+  readonly m2026: ca12_2026CadreI.CodeDeCase;
+}
+
+export interface TestLigneDesCessionsDImmobilisations {
+  readonly d2025: LigneDesCessionsDImmobilisations;
+  readonly m2025: ca12_2025CadreI.LigneDesCessionsDImmobilisations;
+  readonly d2026: LigneDesCessionsDImmobilisations;
+  readonly m2026: ca12_2026CadreI.LigneDesCessionsDImmobilisations;
+}
+
+export interface TestLigneDuTaux {
+  readonly d2025: LigneDuTaux;
+  readonly m2025: ca12_2025CadreI.LigneDuTaux;
+  readonly d2026: LigneDuTaux;
+  readonly m2026: ca12_2026CadreI.LigneDuTaux;
 }
 
 export interface MillesimesDisponiblesIn {
@@ -127,13 +225,38 @@ export interface TvaBruteIn {
   readonly sommesAAjouterIn: R.Money;
 }
 
+export interface CodeDeCaseIn {
+  readonly millesimeIn: R.Integer;
+  readonly ligneIn: ca12CadreITypes.LigneDuCadreI;
+}
+
+export interface LigneDesCessionsDImmobilisationsIn {
+  readonly millesimeIn: R.Integer;
+}
+
+export interface LigneDuTauxIn {
+  readonly millesimeIn: R.Integer;
+  readonly lieuIn: ca12CadreITypes.Lieu;
+  readonly corseIn: boolean;
+  readonly tauxIn: R.Decimal;
+}
+
 export interface TestMillesimesDisponiblesIn {
 }
 
 export interface TestTvaBruteIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70];
+export interface TestCodeDeCaseIn {
+}
+
+export interface TestLigneDesCessionsDImmobilisationsIn {
+}
+
+export interface TestLigneDuTauxIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134];
 
 export function millesimesDisponibles(millesimesDisponiblesIn: MillesimesDisponiblesIn): MillesimesDisponibles {
   let millesimes!: readonly (R.Integer)[];
@@ -432,6 +555,236 @@ export function tvaBrute(tvaBruteIn: TvaBruteIn): TvaBrute {
   return { montantNegatif: montantNegatif, ligne16: ligne16, ligne17: ligne17, ligne18: ligne18, ligneAd: ligneAd, ligne19: ligne19 };
 }
 
+export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
+  let millesime!: R.Integer;
+  let ligne!: ca12CadreITypes.LigneDuCadreI;
+  let champ2025!: R.Option<readonly [R.Option<ca12_2025CadreI.CodeDeCase>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<ca12_2025CadreI.CodeDeCase>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<ca12_2026CadreI.CodeDeCase>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<ca12_2026CadreI.CodeDeCase>;
+  let code!: R.Integer;
+  let code__1!: R.Integer;
+  let code1!: R.Option<ca12_2025CadreI.CodeDeCase>;
+  let arg!: any;
+  let code1__1!: R.Option<ca12_2026CadreI.CodeDeCase>;
+  let r!: any;
+  let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  millesime = codeDeCaseIn.millesimeIn;
+  ligne = codeDeCaseIn.ligneIn;
+  if ((millesime === BigInt(2025))) {
+    result = ca12_2025CadreI.codeDeCase({ ligneIn: ligne });
+    result1 = { code: result.code };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[37]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = ca12_2026CadreI.codeDeCase({ ligneIn: ligne });
+    result1 = { code: result.code };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[38]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    code1 = arg[0];
+  }
+  if (code1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[41]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      code1__1 = arg[0];
+    }
+    if (code1__1.tag === "Absent") {
+      R.error("Impossible", loc[42]);
+    }
+    else if (code1__1.tag === "Present") {
+      r = code1__1.value;
+      code__1 = r.code;
+    }
+  }
+  else if (code1.tag === "Present") {
+    r = code1.value;
+    code__1 = r.code;
+  }
+  code__2 = R.present([code__1, loc[39]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[36]);
+  }
+  return { code: code };
+}
+
+export function ligneDesCessionsDImmobilisations(ligneDesCessionsDImmobilisationsIn: LigneDesCessionsDImmobilisationsIn): LigneDesCessionsDImmobilisations {
+  let millesime!: R.Integer;
+  let champ2025!: R.Option<readonly [R.Option<ca12_2025CadreI.LigneDesCessionsDImmobilisations>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<ca12_2025CadreI.LigneDesCessionsDImmobilisations>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<ca12_2026CadreI.LigneDesCessionsDImmobilisations>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<ca12_2026CadreI.LigneDesCessionsDImmobilisations>;
+  let ligne!: ca12CadreITypes.LigneDuCadreI;
+  let ligne__1!: ca12CadreITypes.LigneDuCadreI;
+  let ligne1!: R.Option<ca12_2025CadreI.LigneDesCessionsDImmobilisations>;
+  let arg!: any;
+  let ligne1__1!: R.Option<ca12_2026CadreI.LigneDesCessionsDImmobilisations>;
+  let r!: any;
+  let ligne__2!: R.Option<readonly [ca12CadreITypes.LigneDuCadreI, R.SourcePosition]>;
+  millesime = ligneDesCessionsDImmobilisationsIn.millesimeIn;
+  if ((millesime === BigInt(2025))) {
+    result = ca12_2025CadreI.ligneDesCessionsDImmobilisations({  });
+    result1 = { ligne: result.ligne };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[45]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = ca12_2026CadreI.ligneDesCessionsDImmobilisations({  });
+    result1 = { ligne: result.ligne };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[46]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    ligne1 = arg[0];
+  }
+  if (ligne1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[49]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      ligne1__1 = arg[0];
+    }
+    if (ligne1__1.tag === "Absent") {
+      R.error("Impossible", loc[50]);
+    }
+    else if (ligne1__1.tag === "Present") {
+      r = ligne1__1.value;
+      ligne__1 = r.ligne;
+    }
+  }
+  else if (ligne1.tag === "Present") {
+    r = ligne1.value;
+    ligne__1 = r.ligne;
+  }
+  ligne__2 = R.present([ligne__1, loc[47]] as const);
+  if (ligne__2.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (ligne__2.tag === "Present") {
+    arg = ligne__2.value;
+    ligne = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[44]);
+  }
+  return { ligne: ligne };
+}
+
+export function ligneDuTaux(ligneDuTauxIn: LigneDuTauxIn): LigneDuTaux {
+  let millesime!: R.Integer;
+  let lieu!: ca12CadreITypes.Lieu;
+  let corse!: boolean;
+  let taux!: R.Decimal;
+  let champ2025!: R.Option<readonly [R.Option<ca12_2025CadreI.LigneDuTaux>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<ca12_2025CadreI.LigneDuTaux>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<ca12_2026CadreI.LigneDuTaux>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<ca12_2026CadreI.LigneDuTaux>;
+  let ligne!: R.Option<ca12CadreITypes.LigneDuCadreI>;
+  let ligne__1!: R.Option<ca12CadreITypes.LigneDuCadreI>;
+  let ligne1!: R.Option<ca12_2025CadreI.LigneDuTaux>;
+  let arg!: any;
+  let ligne1__1!: R.Option<ca12_2026CadreI.LigneDuTaux>;
+  let r!: any;
+  let ligne__2!: R.Option<readonly [R.Option<ca12CadreITypes.LigneDuCadreI>, R.SourcePosition]>;
+  millesime = ligneDuTauxIn.millesimeIn;
+  lieu = ligneDuTauxIn.lieuIn;
+  corse = ligneDuTauxIn.corseIn;
+  taux = ligneDuTauxIn.tauxIn;
+  if ((millesime === BigInt(2025))) {
+    result = ca12_2025CadreI.ligneDuTaux({ lieuIn: lieu, corseIn: corse, tauxIn: taux });
+    result1 = { ligne: result.ligne };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[53]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = ca12_2026CadreI.ligneDuTaux({ lieuIn: lieu, corseIn: corse, tauxIn: taux });
+    result1 = { ligne: result.ligne };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[54]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    ligne1 = arg[0];
+  }
+  if (ligne1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[57]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      ligne1__1 = arg[0];
+    }
+    if (ligne1__1.tag === "Absent") {
+      R.error("Impossible", loc[58]);
+    }
+    else if (ligne1__1.tag === "Present") {
+      r = ligne1__1.value;
+      ligne__1 = r.ligne;
+    }
+  }
+  else if (ligne1.tag === "Present") {
+    r = ligne1.value;
+    ligne__1 = r.ligne;
+  }
+  ligne__2 = R.present([ligne__1, loc[55]] as const);
+  if (ligne__2.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (ligne__2.tag === "Present") {
+    arg = ligne__2.value;
+    ligne = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[52]);
+  }
+  return { ligne: ligne };
+}
+
 export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMillesimesDisponiblesIn): TestMillesimesDisponibles {
   let r!: MillesimesDisponibles;
   let result!: MillesimesDisponibles;
@@ -440,17 +793,17 @@ export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMille
   let arg!: readonly [MillesimesDisponibles, R.SourcePosition];
   result = millesimesDisponibles({  });
   result1 = { millesimes: result.millesimes };
-  r__1 = R.present([result1, loc[36]] as const);
+  r__1 = R.present([result1, loc[60]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[59]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[38], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
+  if ((!R.eq(loc[62], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[61]);
   }
   return { r: r };
 }
@@ -475,9 +828,9 @@ export function testTvaBrute(testTvaBruteIn: TestTvaBruteIn): TestTvaBrute {
   let m2026__1!: R.Option<readonly [ca12_2026CadreI.TvaBrute, R.SourcePosition]>;
   result = tvaBrute({ millesimeIn: BigInt(2025), taxesLignes5aA13In: [BigInt(3000000000)], remboursementsProvisionnelsIn: BigInt(3000000000), tvaAReverserIn: BigInt(3000000000), sommesAAjouterIn: BigInt(3000000000) });
   result1 = { montantNegatif: result.montantNegatif, ligne16: result.ligne16, ligne17: result.ligne17, ligne18: result.ligne18, ligneAd: result.ligneAd, ligne19: result.ligne19 };
-  d2025__1 = R.present([result1, loc[43]] as const);
+  d2025__1 = R.present([result1, loc[67]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[63]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -485,9 +838,9 @@ export function testTvaBrute(testTvaBruteIn: TestTvaBruteIn): TestTvaBrute {
   }
   result__1 = ca12_2025CadreI.tvaBrute({ taxesLignes5aA13In: [BigInt(3000000000)], remboursementsProvisionnelsIn: BigInt(3000000000), tvaAReverserIn: BigInt(3000000000), sommesAAjouterIn: BigInt(3000000000) });
   result1__1 = { montantNegatif: result__1.montantNegatif, ligne16: result__1.ligne16, ligne17: result__1.ligne17, ligne18: result__1.ligne18, ligneAd: result__1.ligneAd, ligne19: result__1.ligne19 };
-  m2025__1 = R.present([result1__1, loc[44]] as const);
+  m2025__1 = R.present([result1__1, loc[68]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[64]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -495,9 +848,9 @@ export function testTvaBrute(testTvaBruteIn: TestTvaBruteIn): TestTvaBrute {
   }
   result__2 = tvaBrute({ millesimeIn: BigInt(2026), taxesLignes5aA13In: [BigInt(3000000000)], remboursementsProvisionnelsIn: BigInt(3000000000), tvaAReverserIn: BigInt(3000000000), sommesAAjouterIn: BigInt(3000000000) });
   result1__2 = { montantNegatif: result__2.montantNegatif, ligne16: result__2.ligne16, ligne17: result__2.ligne17, ligne18: result__2.ligne18, ligneAd: result__2.ligneAd, ligne19: result__2.ligne19 };
-  d2026__1 = R.present([result1__2, loc[51]] as const);
+  d2026__1 = R.present([result1__2, loc[75]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[65]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -505,9 +858,9 @@ export function testTvaBrute(testTvaBruteIn: TestTvaBruteIn): TestTvaBrute {
   }
   result__3 = ca12_2026CadreI.tvaBrute({ taxesLignes5aA13In: [BigInt(3000000000)], remboursementsProvisionnelsIn: BigInt(3000000000), tvaAReverserIn: BigInt(3000000000), sommesAAjouterIn: BigInt(3000000000) });
   result1__3 = { montantNegatif: result__3.montantNegatif, ligne16: result__3.ligne16, ligne17: result__3.ligne17, ligne18: result__3.ligne18, ligneAd: result__3.ligneAd, ligne19: result__3.ligne19 };
-  m2026__1 = R.present([result1__3, loc[52]] as const);
+  m2026__1 = R.present([result1__3, loc[76]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[66]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -516,62 +869,275 @@ export function testTvaBrute(testTvaBruteIn: TestTvaBruteIn): TestTvaBrute {
   if ((!(d2025.montantNegatif === m2025.montantNegatif))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(d2025.ligne16 === m2025.ligne16))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(d2025.ligne17 === m2025.ligne17))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(d2025.ligne18 === m2025.ligne18))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(d2025.ligneAd === m2025.ligneAd))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(d2025.ligne19 === m2025.ligne19))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(d2026.montantNegatif === m2026.montantNegatif))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(d2026.ligne16 === m2026.ligne16))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(d2026.ligne17 === m2026.ligne17))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!(d2026.ligne18 === m2026.ligne18))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(d2026.ligneAd === m2026.ligneAd))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!(d2026.ligne19 === m2026.ligne19))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[82]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testCodeDeCase(testCodeDeCaseIn: TestCodeDeCaseIn): TestCodeDeCase {
+  let d2025!: CodeDeCase;
+  let result!: CodeDeCase;
+  let result1!: CodeDeCase;
+  let d2025__1!: R.Option<readonly [CodeDeCase, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: ca12_2025CadreI.CodeDeCase;
+  let result__1!: ca12_2025CadreI.CodeDeCase;
+  let result1__1!: ca12_2025CadreI.CodeDeCase;
+  let m2025__1!: R.Option<readonly [ca12_2025CadreI.CodeDeCase, R.SourcePosition]>;
+  let d2026!: CodeDeCase;
+  let result__2!: CodeDeCase;
+  let result1__2!: CodeDeCase;
+  let d2026__1!: R.Option<readonly [CodeDeCase, R.SourcePosition]>;
+  let m2026!: ca12_2026CadreI.CodeDeCase;
+  let result__3!: ca12_2026CadreI.CodeDeCase;
+  let result1__3!: ca12_2026CadreI.CodeDeCase;
+  let m2026__1!: R.Option<readonly [ca12_2026CadreI.CodeDeCase, R.SourcePosition]>;
+  result = codeDeCase({ millesimeIn: BigInt(2025), ligneIn: R.inj("Ligne01", R.UNIT, 0) });
+  result1 = { code: result.code };
+  d2025__1 = R.present([result1, loc[87]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[83]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = ca12_2025CadreI.codeDeCase({ ligneIn: R.inj("Ligne01", R.UNIT, 0) });
+  result1__1 = { code: result__1.code };
+  m2025__1 = R.present([result1__1, loc[88]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = codeDeCase({ millesimeIn: BigInt(2026), ligneIn: R.inj("Ligne01", R.UNIT, 0) });
+  result1__2 = { code: result__2.code };
+  d2026__1 = R.present([result1__2, loc[90]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[85]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = ca12_2026CadreI.codeDeCase({ ligneIn: R.inj("Ligne01", R.UNIT, 0) });
+  result1__3 = { code: result__3.code };
+  m2026__1 = R.present([result1__3, loc[91]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[86]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!(d2025.code === m2025.code))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[89]);
+  }
+  if ((!(d2026.code === m2026.code))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[92]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testLigneDesCessionsDImmobilisations(testLigneDesCessionsDImmobilisationsIn: TestLigneDesCessionsDImmobilisationsIn): TestLigneDesCessionsDImmobilisations {
+  let d2025!: LigneDesCessionsDImmobilisations;
+  let result!: LigneDesCessionsDImmobilisations;
+  let result1!: LigneDesCessionsDImmobilisations;
+  let d2025__1!: R.Option<readonly [LigneDesCessionsDImmobilisations, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: ca12_2025CadreI.LigneDesCessionsDImmobilisations;
+  let result__1!: ca12_2025CadreI.LigneDesCessionsDImmobilisations;
+  let result1__1!: ca12_2025CadreI.LigneDesCessionsDImmobilisations;
+  let m2025__1!: R.Option<readonly [ca12_2025CadreI.LigneDesCessionsDImmobilisations, R.SourcePosition]>;
+  let d2026!: LigneDesCessionsDImmobilisations;
+  let result__2!: LigneDesCessionsDImmobilisations;
+  let result1__2!: LigneDesCessionsDImmobilisations;
+  let d2026__1!: R.Option<readonly [LigneDesCessionsDImmobilisations, R.SourcePosition]>;
+  let m2026!: ca12_2026CadreI.LigneDesCessionsDImmobilisations;
+  let result__3!: ca12_2026CadreI.LigneDesCessionsDImmobilisations;
+  let result1__3!: ca12_2026CadreI.LigneDesCessionsDImmobilisations;
+  let m2026__1!: R.Option<readonly [ca12_2026CadreI.LigneDesCessionsDImmobilisations, R.SourcePosition]>;
+  result = ligneDesCessionsDImmobilisations({ millesimeIn: BigInt(2025) });
+  result1 = { ligne: result.ligne };
+  d2025__1 = R.present([result1, loc[97]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[93]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = ca12_2025CadreI.ligneDesCessionsDImmobilisations({  });
+  result1__1 = { ligne: result__1.ligne };
+  m2025__1 = R.present([result1__1, loc[98]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[94]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = ligneDesCessionsDImmobilisations({ millesimeIn: BigInt(2026) });
+  result1__2 = { ligne: result__2.ligne };
+  d2026__1 = R.present([result1__2, loc[101]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[95]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = ca12_2026CadreI.ligneDesCessionsDImmobilisations({  });
+  result1__3 = { ligne: result__3.ligne };
+  m2026__1 = R.present([result1__3, loc[102]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[96]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!R.eq(loc[100], d2025.ligne, m2025.ligne))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[99]);
+  }
+  if ((!R.eq(loc[104], d2026.ligne, m2026.ligne))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[103]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testLigneDuTaux(testLigneDuTauxIn: TestLigneDuTauxIn): TestLigneDuTaux {
+  let d2025!: LigneDuTaux;
+  let result!: LigneDuTaux;
+  let result1!: LigneDuTaux;
+  let d2025__1!: R.Option<readonly [LigneDuTaux, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: ca12_2025CadreI.LigneDuTaux;
+  let result__1!: ca12_2025CadreI.LigneDuTaux;
+  let result1__1!: ca12_2025CadreI.LigneDuTaux;
+  let m2025__1!: R.Option<readonly [ca12_2025CadreI.LigneDuTaux, R.SourcePosition]>;
+  let d2026!: LigneDuTaux;
+  let result__2!: LigneDuTaux;
+  let result1__2!: LigneDuTaux;
+  let d2026__1!: R.Option<readonly [LigneDuTaux, R.SourcePosition]>;
+  let m2026!: ca12_2026CadreI.LigneDuTaux;
+  let result__3!: ca12_2026CadreI.LigneDuTaux;
+  let result1__3!: ca12_2026CadreI.LigneDuTaux;
+  let m2026__1!: R.Option<readonly [ca12_2026CadreI.LigneDuTaux, R.SourcePosition]>;
+  result = ligneDuTaux({ millesimeIn: BigInt(2025), lieuIn: R.inj("FranceMetropolitaine", R.UNIT, 0), corseIn: true, tauxIn: R.Decimal.of("1/2") });
+  result1 = { ligne: result.ligne };
+  d2025__1 = R.present([result1, loc[109]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[105]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = ca12_2025CadreI.ligneDuTaux({ lieuIn: R.inj("FranceMetropolitaine", R.UNIT, 0), corseIn: true, tauxIn: R.Decimal.of("1/2") });
+  result1__1 = { ligne: result__1.ligne };
+  m2025__1 = R.present([result1__1, loc[110]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[106]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = ligneDuTaux({ millesimeIn: BigInt(2026), lieuIn: R.inj("FranceMetropolitaine", R.UNIT, 0), corseIn: true, tauxIn: R.Decimal.of("1/2") });
+  result1__2 = { ligne: result__2.ligne };
+  d2026__1 = R.present([result1__2, loc[113]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[107]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = ca12_2026CadreI.ligneDuTaux({ lieuIn: R.inj("FranceMetropolitaine", R.UNIT, 0), corseIn: true, tauxIn: R.Decimal.of("1/2") });
+  result1__3 = { ligne: result__3.ligne };
+  m2026__1 = R.present([result1__3, loc[114]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[108]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!R.eq(loc[112], d2025.ligne, m2025.ligne))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!R.eq(loc[116], d2026.ligne, m2026.ligne))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[115]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -619,27 +1185,27 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testTvaBrute1.m2025.montantNegatif === false))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[59], "Automatic test for montant_négatif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[117], "Automatic test for montant_négatif: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2025.ligne16 === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[60], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[118], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2025.ligne17 === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[61], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[119], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2025.ligne18 === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[62], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[120], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2025.ligneAd === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[63], "Automatic test for ligne_ad: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for ligne_ad: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2025.ligne19 === BigInt(12000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[64], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.d2026.montantNegatif === false))) {
       testTvaBrute1;
@@ -667,30 +1233,99 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testTvaBrute1.m2026.montantNegatif === false))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[65], "Automatic test for montant_négatif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[126], "Automatic test for montant_négatif: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2026.ligne16 === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[66], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[127], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2026.ligne17 === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[67], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[128], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2026.ligne18 === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[68], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[129], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2026.ligneAd === BigInt(3000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[69], "Automatic test for ligne_ad: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[130], "Automatic test for ligne_ad: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTvaBrute1.m2026.ligne19 === BigInt(12000000000)))) {
       testTvaBrute1;
-      R.error("AssertionFailed", loc[70], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[131], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     testTvaBruteTest = testTvaBrute1;
     return testTvaBruteTest;
+  },
+  "TestCodeDeCase": () => {
+    let testCodeDeCase1!: TestCodeDeCase;
+    let testCodeDeCaseTest!: TestCodeDeCase;
+    testCodeDeCase1 = testCodeDeCase({  });
+    if ((!(testCodeDeCase1.d2025.code === BigInt(37)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[35], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodeDeCase1.m2025.code === BigInt(37)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[123], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodeDeCase1.d2026.code === BigInt(37)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[35], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodeDeCase1.m2026.code === BigInt(37)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[132], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    testCodeDeCaseTest = testCodeDeCase1;
+    return testCodeDeCaseTest;
+  },
+  "TestLigneDesCessionsDImmobilisations": () => {
+    let testLigneDesCessionsDImmobilisations1!: TestLigneDesCessionsDImmobilisations;
+    let testLigneDesCessionsDImmobilisationsTest!: TestLigneDesCessionsDImmobilisations;
+    testLigneDesCessionsDImmobilisations1 = testLigneDesCessionsDImmobilisations({  });
+    if ((!R.eq(loc[43], testLigneDesCessionsDImmobilisations1.d2025.ligne, R.inj("Ligne11", R.UNIT, 20)))) {
+      testLigneDesCessionsDImmobilisations1;
+      R.error("AssertionFailed", loc[43], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[124], testLigneDesCessionsDImmobilisations1.m2025.ligne, R.inj("Ligne11", R.UNIT, 20)))) {
+      testLigneDesCessionsDImmobilisations1;
+      R.error("AssertionFailed", loc[124], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[43], testLigneDesCessionsDImmobilisations1.d2026.ligne, R.inj("Ligne11", R.UNIT, 20)))) {
+      testLigneDesCessionsDImmobilisations1;
+      R.error("AssertionFailed", loc[43], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[133], testLigneDesCessionsDImmobilisations1.m2026.ligne, R.inj("Ligne11", R.UNIT, 20)))) {
+      testLigneDesCessionsDImmobilisations1;
+      R.error("AssertionFailed", loc[133], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    testLigneDesCessionsDImmobilisationsTest = testLigneDesCessionsDImmobilisations1;
+    return testLigneDesCessionsDImmobilisationsTest;
+  },
+  "TestLigneDuTaux": () => {
+    let testLigneDuTaux1!: TestLigneDuTaux;
+    let testLigneDuTauxTest!: TestLigneDuTaux;
+    testLigneDuTaux1 = testLigneDuTaux({  });
+    if ((!R.eq(loc[51], testLigneDuTaux1.d2025.ligne, R.absent))) {
+      testLigneDuTaux1;
+      R.error("AssertionFailed", loc[51], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[125], testLigneDuTaux1.m2025.ligne, R.absent))) {
+      testLigneDuTaux1;
+      R.error("AssertionFailed", loc[125], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[51], testLigneDuTaux1.d2026.ligne, R.absent))) {
+      testLigneDuTaux1;
+      R.error("AssertionFailed", loc[51], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[134], testLigneDuTaux1.m2026.ligne, R.absent))) {
+      testLigneDuTaux1;
+      R.error("AssertionFailed", loc[134], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    testLigneDuTauxTest = testLigneDuTaux1;
+    return testLigneDuTauxTest;
   },
 }
 

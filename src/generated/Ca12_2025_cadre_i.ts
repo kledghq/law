@@ -17,126 +17,61 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ca12CadreITypes from "./Ca12_cadre_i_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 40, 12, 40, 27, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 78, 12, 78, 16, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 82, 12, 82, 17, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 96, 12, 96, 17, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 416, 5, 418, 30, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 422, 5, 423, 32, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 424, 30, 424, 71, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 425, 30, 425, 57, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 426, 30, 426, 59, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 429, 30, 429, 71, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 436, 5, 464, 20, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 475, 5, 494, 19, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 502, 27, 502, 34, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 509, 12, 509, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 513, 23, 518, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 519, 3, 519, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 520, 3, 520, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 521, 3, 521, 34, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 525, 12, 525, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 528, 23, 533, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 534, 3, 534, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 535, 3, 535, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 539, 12, 539, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 540, 12, 540, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 541, 12, 541, 18, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 542, 12, 542, 17, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 543, 12, 543, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 544, 12, 544, 19, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 547, 25, 547, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 548, 25, 548, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 549, 28, 550, 65, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 551, 27, 552, 65, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 553, 25, 554, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 555, 29, 556, 65, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 557, 3, 557, 26, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 558, 3, 558, 27, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 559, 3, 559, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 559, 13, 559, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 560, 3, 560, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 560, 13, 560, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 561, 3, 561, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P46 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 561, 13, 561, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P47 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 562, 3, 562, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P48 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 562, 13, 562, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P49 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 566, 12, 566, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P50 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 569, 23, 569, 67, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P51 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 570, 3, 570, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P52 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 570, 13, 570, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-
-export type LigneDuCadreI =
-  | R.Enum<"Ligne01", R.Unit>
-  | R.Enum<"Ligne02", R.Unit>
-  | R.Enum<"Ligne03", R.Unit>
-  | R.Enum<"Ligne3A", R.Unit>
-  | R.Enum<"Ligne3B", R.Unit>
-  | R.Enum<"Ligne04", R.Unit>
-  | R.Enum<"Ligne4B", R.Unit>
-  | R.Enum<"Ligne4D", R.Unit>
-  | R.Enum<"Ligne5A", R.Unit>
-  | R.Enum<"Ligne5B", R.Unit>
-  | R.Enum<"Ligne06", R.Unit>
-  | R.Enum<"Ligne6C", R.Unit>
-  | R.Enum<"Ligne07", R.Unit>
-  | R.Enum<"Ligne08", R.Unit>
-  | R.Enum<"Ligne09", R.Unit>
-  | R.Enum<"Ligne9A", R.Unit>
-  | R.Enum<"Ligne10", R.Unit>
-  | R.Enum<"LigneAA", R.Unit>
-  | R.Enum<"LigneAB", R.Unit>
-  | R.Enum<"LigneAC", R.Unit>
-  | R.Enum<"Ligne11", R.Unit>
-  | R.Enum<"Ligne12", R.Unit>
-  | R.Enum<"Ligne13", R.Unit>
-  | R.Enum<"Ligne17", R.Unit>
-  | R.Enum<"Ligne18", R.Unit>
-  | R.Enum<"LigneAD", R.Unit>;
-export const LigneDuCadreI = {
-  Ligne01: (v: R.Unit): LigneDuCadreI => R.inj("Ligne01", v, 0),
-  Ligne02: (v: R.Unit): LigneDuCadreI => R.inj("Ligne02", v, 1),
-  Ligne03: (v: R.Unit): LigneDuCadreI => R.inj("Ligne03", v, 2),
-  Ligne3A: (v: R.Unit): LigneDuCadreI => R.inj("Ligne3A", v, 3),
-  Ligne3B: (v: R.Unit): LigneDuCadreI => R.inj("Ligne3B", v, 4),
-  Ligne04: (v: R.Unit): LigneDuCadreI => R.inj("Ligne04", v, 5),
-  Ligne4B: (v: R.Unit): LigneDuCadreI => R.inj("Ligne4B", v, 6),
-  Ligne4D: (v: R.Unit): LigneDuCadreI => R.inj("Ligne4D", v, 7),
-  Ligne5A: (v: R.Unit): LigneDuCadreI => R.inj("Ligne5A", v, 8),
-  Ligne5B: (v: R.Unit): LigneDuCadreI => R.inj("Ligne5B", v, 9),
-  Ligne06: (v: R.Unit): LigneDuCadreI => R.inj("Ligne06", v, 10),
-  Ligne6C: (v: R.Unit): LigneDuCadreI => R.inj("Ligne6C", v, 11),
-  Ligne07: (v: R.Unit): LigneDuCadreI => R.inj("Ligne07", v, 12),
-  Ligne08: (v: R.Unit): LigneDuCadreI => R.inj("Ligne08", v, 13),
-  Ligne09: (v: R.Unit): LigneDuCadreI => R.inj("Ligne09", v, 14),
-  Ligne9A: (v: R.Unit): LigneDuCadreI => R.inj("Ligne9A", v, 15),
-  Ligne10: (v: R.Unit): LigneDuCadreI => R.inj("Ligne10", v, 16),
-  LigneAA: (v: R.Unit): LigneDuCadreI => R.inj("LigneAA", v, 17),
-  LigneAB: (v: R.Unit): LigneDuCadreI => R.inj("LigneAB", v, 18),
-  LigneAC: (v: R.Unit): LigneDuCadreI => R.inj("LigneAC", v, 19),
-  Ligne11: (v: R.Unit): LigneDuCadreI => R.inj("Ligne11", v, 20),
-  Ligne12: (v: R.Unit): LigneDuCadreI => R.inj("Ligne12", v, 21),
-  Ligne13: (v: R.Unit): LigneDuCadreI => R.inj("Ligne13", v, 22),
-  Ligne17: (v: R.Unit): LigneDuCadreI => R.inj("Ligne17", v, 23),
-  Ligne18: (v: R.Unit): LigneDuCadreI => R.inj("Ligne18", v, 24),
-  LigneAD: (v: R.Unit): LigneDuCadreI => R.inj("LigneAD", v, 25),
-} as const
-
-export type Lieu =
-  | R.Enum<"FranceMetropolitaine", R.Unit>
-  | R.Enum<"Dom", R.Unit>
-  | R.Enum<"ProduitsPetroliers", R.Unit>;
-export const Lieu = {
-  FranceMetropolitaine: (v: R.Unit): Lieu => R.inj("FranceMetropolitaine", v, 0),
-  Dom: (v: R.Unit): Lieu => R.inj("Dom", v, 1),
-  ProduitsPetroliers: (v: R.Unit): Lieu => R.inj("ProduitsPetroliers", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 42, 12, 42, 27, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 46, 12, 46, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 47, 12, 47, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 52, 12, 52, 16, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 56, 12, 56, 17, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 64, 12, 64, 17, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 384, 5, 386, 30, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 390, 5, 391, 32, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 392, 30, 392, 71, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 393, 30, 393, 57, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 394, 30, 394, 59, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 397, 30, 397, 71, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 404, 5, 432, 20, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 443, 5, 462, 19, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 470, 27, 470, 34, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 477, 12, 477, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 481, 23, 486, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 487, 3, 487, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 488, 3, 488, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 489, 3, 489, 34, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 493, 12, 493, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 496, 23, 501, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 502, 3, 502, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 503, 3, 503, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 507, 12, 507, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 508, 12, 508, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 509, 12, 509, 18, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 510, 12, 510, 17, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 511, 12, 511, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 512, 12, 512, 19, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 515, 25, 515, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 516, 25, 516, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 517, 28, 518, 65, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 519, 27, 520, 65, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 521, 25, 522, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 523, 29, 524, 65, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 525, 3, 525, 26, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 526, 3, 526, 27, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 527, 3, 527, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 527, 13, 527, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 528, 3, 528, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 528, 13, 528, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 529, 3, 529, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P46 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 529, 13, 529, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P47 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 530, 3, 530, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P48 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 530, 13, 530, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P49 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 534, 12, 534, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P50 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 537, 23, 537, 67, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P51 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 538, 3, 538, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P52 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 538, 13, 538, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
 
 export interface TvaBrute {
   readonly montantNegatif: boolean;
@@ -152,11 +87,11 @@ export interface CodeDeCase {
 }
 
 export interface LigneDesCessionsDImmobilisations {
-  readonly ligne: LigneDuCadreI;
+  readonly ligne: ca12CadreITypes.LigneDuCadreI;
 }
 
 export interface LigneDuTaux {
-  readonly ligne: R.Option<LigneDuCadreI>;
+  readonly ligne: R.Option<ca12CadreITypes.LigneDuCadreI>;
 }
 
 export interface TestTvaBrute {
@@ -188,14 +123,14 @@ export interface TvaBruteIn {
 }
 
 export interface CodeDeCaseIn {
-  readonly ligneIn: LigneDuCadreI;
+  readonly ligneIn: ca12CadreITypes.LigneDuCadreI;
 }
 
 export interface LigneDesCessionsDImmobilisationsIn {
 }
 
 export interface LigneDuTauxIn {
-  readonly lieuIn: Lieu;
+  readonly lieuIn: ca12CadreITypes.Lieu;
   readonly corseIn: boolean;
   readonly tauxIn: R.Decimal;
 }
@@ -296,7 +231,7 @@ export function tvaBrute(tvaBruteIn: TvaBruteIn): TvaBrute {
 }
 
 export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
-  let ligne!: LigneDuCadreI;
+  let ligne!: ca12CadreITypes.LigneDuCadreI;
   let code!: R.Integer;
   let code__1!: R.Integer;
   let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
@@ -392,9 +327,9 @@ export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
 }
 
 export function ligneDesCessionsDImmobilisations(ligneDesCessionsDImmobilisationsIn: LigneDesCessionsDImmobilisationsIn): LigneDesCessionsDImmobilisations {
-  let ligne!: LigneDuCadreI;
-  let ligne__1!: R.Option<readonly [LigneDuCadreI, R.SourcePosition]>;
-  let arg!: readonly [LigneDuCadreI, R.SourcePosition];
+  let ligne!: ca12CadreITypes.LigneDuCadreI;
+  let ligne__1!: R.Option<readonly [ca12CadreITypes.LigneDuCadreI, R.SourcePosition]>;
+  let arg!: readonly [ca12CadreITypes.LigneDuCadreI, R.SourcePosition];
   ligne__1 = R.present([R.inj("Ligne11", R.UNIT, 20), loc[17]] as const);
   if (ligne__1.tag === "Absent") {
     R.error("NoValue", loc[7]);
@@ -407,13 +342,13 @@ export function ligneDesCessionsDImmobilisations(ligneDesCessionsDImmobilisation
 }
 
 export function ligneDuTaux(ligneDuTauxIn: LigneDuTauxIn): LigneDuTaux {
-  let lieu!: Lieu;
+  let lieu!: ca12CadreITypes.Lieu;
   let corse!: boolean;
   let taux!: R.Decimal;
-  let ligne!: R.Option<LigneDuCadreI>;
-  let ligne__1!: R.Option<LigneDuCadreI>;
-  let ligne__2!: R.Option<readonly [R.Option<LigneDuCadreI>, R.SourcePosition]>;
-  let arg!: readonly [R.Option<LigneDuCadreI>, R.SourcePosition];
+  let ligne!: R.Option<ca12CadreITypes.LigneDuCadreI>;
+  let ligne__1!: R.Option<ca12CadreITypes.LigneDuCadreI>;
+  let ligne__2!: R.Option<readonly [R.Option<ca12CadreITypes.LigneDuCadreI>, R.SourcePosition]>;
+  let arg!: readonly [R.Option<ca12CadreITypes.LigneDuCadreI>, R.SourcePosition];
   lieu = ligneDuTauxIn.lieuIn;
   corse = ligneDuTauxIn.corseIn;
   taux = ligneDuTauxIn.tauxIn;
@@ -783,3 +718,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Ca12_cadre_i_types.js'

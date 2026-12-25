@@ -162,6 +162,9 @@ describe('1447-M-SD: motifs and cadres A1 to D3', () => {
     expect(r.cadres1447M?.cDue).toBe(true)
   })
   it('a 2025 exemption line is refused on 2026', () => {
-    expect(() => cfeDeclaration1447({ millesime: 2026, form: 'M', receiptsCents: 0, cadres1447M: { ...cadres, exemption: { kind: 'ruralRevitalisation', cfe: true } } })).toThrow(RangeError)
+    // The exemptions of both millésimes are one enumeration (Cfe1447m_declaration_types):
+    // the 2026 cadre D does not print this one, so it is not a valid demand there.
+    const r = held(cfeDeclaration1447({ millesime: 2026, form: 'M', receiptsCents: 0, cadres1447M: { ...cadres, exemption: { kind: 'ruralRevitalisation', cfe: true } } }))
+    expect(r.cadres1447M?.exemptionValid).toBe(false)
   })
 })

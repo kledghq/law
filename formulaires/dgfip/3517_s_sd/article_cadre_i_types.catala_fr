@@ -1,0 +1,45 @@
+> Module Ca12_cadre_i_types
+
+## Formulaire n° 3517-S-SD, cadre I : TVA brute, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca12_2025_cadre_i, Ca12_2026_cadre_i) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération LigneDuCadreI:
+  -- Ligne01
+  -- Ligne02
+  -- Ligne03
+  -- Ligne3A
+  -- Ligne3B
+  -- Ligne04
+  -- Ligne4B
+  -- Ligne4D
+  -- Ligne5A
+  -- Ligne5B
+  -- Ligne06
+  -- Ligne6C
+  -- Ligne07
+  -- Ligne08
+  -- Ligne09
+  -- Ligne9A
+  -- Ligne10
+  -- LigneAA
+  -- LigneAB
+  -- LigneAC
+  -- Ligne11
+  -- Ligne12
+  -- Ligne13
+  -- Ligne17
+  -- Ligne18
+  -- LigneAD
+
+déclaration énumération Lieu:
+  -- FranceMétropolitaine
+  -- Dom
+  # Mises à la consommation de produits pétroliers.
+  -- ProduitsPétroliers
+```

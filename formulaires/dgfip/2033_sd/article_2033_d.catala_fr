@@ -1,5 +1,7 @@
 > Module F2033_2033_d
 
+> Usage de F2033_2033_d_types
+
 > Usage de F2033_2025_2033_d
 
 > Usage de F2033_2026_2033_d
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2033_2033_d_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -319,6 +323,90 @@ champ d'application Divers:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application CasesDesDéficits:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.CasesDesDéficits
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.CasesDesDéficits
+  résultat cases contenu liste de F2033_2033_d_types.CaseDesDéficits
+```
+
+```catala
+champ d'application CasesDesDéficits:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.CasesDesDéficits avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.CasesDesDéficits avec {
+    }) sinon Absent
+  définition cases égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cases
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cases
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LignesDuTableau:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.LignesDuTableau
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.LignesDuTableau
+  résultat lignes contenu liste de F2033_2033_d_types.Ligne
+```
+
+```catala
+champ d'application LignesDuTableau:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.LignesDuTableau avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.LignesDuTableau avec {
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LignesDuCompte:
+  entrée millésime contenu entier
+  entrée débuts_du_numéro contenu liste de entier
+  entrée solde_débiteur contenu booléen
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.LignesDuCompte
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.LignesDuCompte
+  résultat lignes contenu liste de F2033_2033_d_types.Ligne
+```
+
+```catala
+champ d'application LignesDuCompte:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -544,4 +632,81 @@ champ d'application TestDivers:
   assertion d_2026.ligne_398 = m_2026.ligne_398
   assertion d_2026.ligne_397 = m_2026.ligne_397
   assertion d_2026.dont_excessif = m_2026.dont_excessif
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesDéficits:
+  résultat d_2025 contenu CasesDesDéficits
+  résultat m_2025 contenu F2033_2025_2033_d.CasesDesDéficits
+  résultat d_2026 contenu CasesDesDéficits
+  résultat m_2026 contenu F2033_2026_2033_d.CasesDesDéficits
+
+champ d'application TestCasesDesDéficits:
+  définition d_2025 égal à résultat de CasesDesDéficits avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.CasesDesDéficits avec {
+  }
+  assertion d_2025.cases = m_2025.cases
+  définition d_2026 égal à résultat de CasesDesDéficits avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.CasesDesDéficits avec {
+  }
+  assertion d_2026.cases = m_2026.cases
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuTableau:
+  résultat d_2025 contenu LignesDuTableau
+  résultat m_2025 contenu F2033_2025_2033_d.LignesDuTableau
+  résultat d_2026 contenu LignesDuTableau
+  résultat m_2026 contenu F2033_2026_2033_d.LignesDuTableau
+
+champ d'application TestLignesDuTableau:
+  définition d_2025 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.LignesDuTableau avec {
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.LignesDuTableau avec {
+  }
+  assertion d_2026.lignes = m_2026.lignes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuCompte:
+  résultat d_2025 contenu LignesDuCompte
+  résultat m_2025 contenu F2033_2025_2033_d.LignesDuCompte
+  résultat d_2026 contenu LignesDuCompte
+  résultat m_2026 contenu F2033_2026_2033_d.LignesDuCompte
+
+champ d'application TestLignesDuCompte:
+  définition d_2025 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2025
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2026
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2026.lignes = m_2026.lignes
 ```

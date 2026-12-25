@@ -17,25 +17,20 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ca12ImportationsTypes from "./Ca12_importations_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 23, 12, 23, 28, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 24, 12, 24, 22, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 31, 38, 31, 42, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 32, 32, 32, 61, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 48, 12, 48, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 51, 23, 51, 61, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 52, 3, 52, 35, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 53, 3, 53, 66, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
-
-export type Formulaire =
-  | R.Enum<"DeclarationDuRegimeReelNormal", R.Unit>;
-export const Formulaire = {
-  DeclarationDuRegimeReelNormal: (v: R.Unit): Formulaire => R.inj("DeclarationDuRegimeReelNormal", v, 0),
-} as const
+const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 21, 12, 21, 28, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
+const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 22, 12, 22, 22, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
+const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 29, 38, 29, 42, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
+const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 30, 32, 30, 61, ["Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
+const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 46, 12, 46, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
+const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 49, 23, 49, 61, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
+const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 50, 3, 50, 35, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
+const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_importations.catala_fr", 51, 3, 51, 66, ["Tests", "Formulaire n° 3517-S-SD 2026, importations : Entreprises réalisant des importations"])
 
 export interface DeclarationDesImportations {
   readonly ligneDeLaCa12: boolean;
-  readonly formulaire: Formulaire;
+  readonly formulaire: ca12ImportationsTypes.Formulaire;
 }
 
 export interface TestImportations {
@@ -54,8 +49,8 @@ export function declarationDesImportations(declarationDesImportationsIn: Declara
   let ligneDeLaCa12!: boolean;
   let ligneDeLaCa12__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let arg!: any;
-  let formulaire!: Formulaire;
-  let formulaire__1!: R.Option<readonly [Formulaire, R.SourcePosition]>;
+  let formulaire!: ca12ImportationsTypes.Formulaire;
+  let formulaire__1!: R.Option<readonly [ca12ImportationsTypes.Formulaire, R.SourcePosition]>;
   ligneDeLaCa12__1 = R.present([false, loc[2]] as const);
   if (ligneDeLaCa12__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
@@ -82,7 +77,7 @@ export function testImportations(testImportationsIn: TestImportationsIn): TestIm
   let r__1!: R.Option<readonly [DeclarationDesImportations, R.SourcePosition]>;
   let arg!: readonly [DeclarationDesImportations, R.SourcePosition];
   let testImportations__1!: boolean;
-  let testImportations1!: Formulaire;
+  let testImportations1!: ca12ImportationsTypes.Formulaire;
   result = declarationDesImportations({  });
   result1 = { ligneDeLaCa12: result.ligneDeLaCa12, formulaire: result.formulaire };
   r__1 = R.present([result1, loc[5]] as const);
@@ -127,3 +122,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Ca12_importations_types.js'

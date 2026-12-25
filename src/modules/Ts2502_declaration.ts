@@ -2,11 +2,14 @@
 // of the module, without its test scopes. Do not edit.
 export {
   excedentDeVersement,
+  liquidation,
   millesimesDisponibles,
 } from '../generated/Ts2502_declaration.js'
 export type {
   ExcedentDeVersement,
   ExcedentDeVersementIn,
+  Liquidation,
+  LiquidationIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
 } from '../generated/Ts2502_declaration.js'

@@ -1,5 +1,7 @@
 > Module Cvae1330_2025_declaration
 
+> Usage de Cvae1330_declaration_types
+
 ## Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés
 
 _Cerfa n° 14030*14, notice n° 51409#13, impots.gouv.fr, retrieved 2026-12-13: 1330-cvae-sd_5053.pdf, pages 1 à 3; 1330-cvae-sd_5056.pdf, pages 1 à 16._
@@ -1290,17 +1292,6 @@ suit, la valeur ajoutée (A2), le chiffre d'affaires de référence du groupe
 (B6) et la répartition des salariés (cadre III, A4 à A8 et B1 à B4).
 
 ```catala-metadata
-# Un établissement de l'entreprise (cadre III A) ou un lieu d'exercice de
-# salariés employés plus de trois mois hors de l'entreprise (cadre III B).
-# Le numéro du département (A4, B1), la commune de localisation en toutes
-# lettres (A5, B2), le code INSEE de la commune (A6, B3) et le code NIC de
-# l'établissement, les 5 derniers caractères de son SIRET (A7), sont des
-# textes que le déclarant donne : ils ne sont pas écrits ici.
-déclaration structure LieuDEmploi:
-  # Nombre de salariés (A8, B4) : chaque salarié compté pour 1, quelle que
-  # soit la quotité de travail et la période d'activité.
-  donnée nombre_de_salariés contenu entier
-
 déclaration champ d'application CasesDeLaDéclaration:
   # Date de cessation | WW : la date de la cessation d'activité, de la
   # cession, de la transmission universelle du patrimoine ou du jugement
@@ -1315,9 +1306,9 @@ déclaration champ d'application CasesDeLaDéclaration:
   # du CGI), la déclarante comprise ; liste vide hors d'un groupe.
   entrée chiffres_d_affaires_du_groupe contenu liste de argent
   # Cadre III A : les établissements (A4 à A8).
-  entrée établissements contenu liste de LieuDEmploi
+  entrée établissements contenu liste de Cvae1330_declaration_types.LieuDEmploi
   # Cadre III B : les lieux d'exercice hors de l'entreprise (B1 à B4).
-  entrée lieux_hors_de_l_entreprise contenu liste de LieuDEmploi
+  entrée lieux_hors_de_l_entreprise contenu liste de Cvae1330_declaration_types.LieuDEmploi
   résultat case_ww contenu optionnel de date
   résultat date_limite_de_dépôt_après_cessation contenu optionnel de date
   résultat case_a2 contenu argent
@@ -1452,7 +1443,7 @@ champ d'application TestCasesDeLaDéclaration:
     -- date_de_cessation: Absent
     -- valeur_ajoutée: 120 000,50 €
     -- chiffres_d_affaires_du_groupe: []
-    -- établissements: [LieuDEmploi { -- nombre_de_salariés: 4 }]
+    -- établissements: [Cvae1330_declaration_types.LieuDEmploi { -- nombre_de_salariés: 4 }]
     -- lieux_hors_de_l_entreprise: []
   }
   assertion mono.case_a2 = 120 001 €
@@ -1465,9 +1456,9 @@ champ d'application TestCasesDeLaDéclaration:
     -- date_de_cessation: Présent contenu |2026-03-15|
     -- valeur_ajoutée: 25 000 000,40 €
     -- chiffres_d_affaires_du_groupe: [5 000 000 €; 30 000 000 €]
-    -- établissements: [LieuDEmploi { -- nombre_de_salariés: 4 };
-                        LieuDEmploi { -- nombre_de_salariés: 2 }]
-    -- lieux_hors_de_l_entreprise: [LieuDEmploi { -- nombre_de_salariés: 3 }]
+    -- établissements: [Cvae1330_declaration_types.LieuDEmploi { -- nombre_de_salariés: 4 };
+                        Cvae1330_declaration_types.LieuDEmploi { -- nombre_de_salariés: 2 }]
+    -- lieux_hors_de_l_entreprise: [Cvae1330_declaration_types.LieuDEmploi { -- nombre_de_salariés: 3 }]
   }
   assertion groupe.case_a2 = 25 000 000 €
   assertion groupe.case_b6 = Présent contenu 35 000 000 €
@@ -1484,7 +1475,7 @@ champ d'application TestCasesDeLaDéclaration:
     -- valeur_ajoutée: 0 €
     -- chiffres_d_affaires_du_groupe: [5 000 000 €; 2 629 999 €]
     -- établissements: []
-    -- lieux_hors_de_l_entreprise: [LieuDEmploi { -- nombre_de_salariés: 1 }]
+    -- lieux_hors_de_l_entreprise: [Cvae1330_declaration_types.LieuDEmploi { -- nombre_de_salariés: 1 }]
   }
   assertion petit_groupe.case_b6 = Absent
   assertion petit_groupe.répartition_des_salariés_due

@@ -1,5 +1,7 @@
 > Module F2033_2033_c
 
+> Usage de F2033_2033_c_types
+
 > Usage de F2033_2025_2033_c
 
 > Usage de F2033_2026_2033_c
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2033_2033_c_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -294,6 +298,70 @@ champ d'application PlusValues:
 ```
 
 ```catala-metadata
+déclaration champ d'application CaseDesImmobilisations:
+  entrée millésime contenu entier
+  entrée poste contenu F2033_2033_c_types.PosteDesImmobilisations
+  entrée colonne contenu F2033_2033_c_types.ColonneDuCadre
+  interne champ_2025 contenu optionnel de F2033_2025_2033_c.CaseDesImmobilisations
+  interne champ_2026 contenu optionnel de F2033_2026_2033_c.CaseDesImmobilisations
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CaseDesImmobilisations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_c.CaseDesImmobilisations avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_c.CaseDesImmobilisations avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CaseDesAmortissements:
+  entrée millésime contenu entier
+  entrée poste contenu F2033_2033_c_types.PosteDesAmortissements
+  entrée colonne contenu F2033_2033_c_types.ColonneDuCadre
+  interne champ_2025 contenu optionnel de F2033_2025_2033_c.CaseDesAmortissements
+  interne champ_2026 contenu optionnel de F2033_2026_2033_c.CaseDesAmortissements
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CaseDesAmortissements:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_c.CaseDesAmortissements avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_c.CaseDesAmortissements avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+```catala-metadata
 déclaration champ d'application PlusValuesTaxablesÀ19PourCent:
   entrée millésime contenu entier
   entrée plus_values contenu argent
@@ -501,6 +569,68 @@ champ d'application TestPlusValues:
   assertion d_2026.ligne_596 = m_2026.ligne_596
   assertion d_2026.ligne_597 = m_2026.ligne_597
   assertion d_2026.ligne_599 = m_2026.ligne_599
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCaseDesImmobilisations:
+  résultat d_2025 contenu CaseDesImmobilisations
+  résultat m_2025 contenu F2033_2025_2033_c.CaseDesImmobilisations
+  résultat d_2026 contenu CaseDesImmobilisations
+  résultat m_2026 contenu F2033_2026_2033_c.CaseDesImmobilisations
+
+champ d'application TestCaseDesImmobilisations:
+  définition d_2025 égal à résultat de CaseDesImmobilisations avec {
+    -- millésime: 2025
+    -- poste: F2033_2033_c_types.PosteDesImmobilisations.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_c.CaseDesImmobilisations avec {
+    -- poste: F2033_2033_c_types.PosteDesImmobilisations.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CaseDesImmobilisations avec {
+    -- millésime: 2026
+    -- poste: F2033_2033_c_types.PosteDesImmobilisations.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_c.CaseDesImmobilisations avec {
+    -- poste: F2033_2033_c_types.PosteDesImmobilisations.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCaseDesAmortissements:
+  résultat d_2025 contenu CaseDesAmortissements
+  résultat m_2025 contenu F2033_2025_2033_c.CaseDesAmortissements
+  résultat d_2026 contenu CaseDesAmortissements
+  résultat m_2026 contenu F2033_2026_2033_c.CaseDesAmortissements
+
+champ d'application TestCaseDesAmortissements:
+  définition d_2025 égal à résultat de CaseDesAmortissements avec {
+    -- millésime: 2025
+    -- poste: F2033_2033_c_types.PosteDesAmortissements.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_c.CaseDesAmortissements avec {
+    -- poste: F2033_2033_c_types.PosteDesAmortissements.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CaseDesAmortissements avec {
+    -- millésime: 2026
+    -- poste: F2033_2033_c_types.PosteDesAmortissements.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_c.CaseDesAmortissements avec {
+    -- poste: F2033_2033_c_types.PosteDesAmortissements.FondsCommercial
+    -- colonne: F2033_2033_c_types.ColonneDuCadre.Début
+  }
+  assertion d_2026.code = m_2026.code
 ```
 
 ```catala

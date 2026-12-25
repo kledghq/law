@@ -1,0 +1,58 @@
+> Module Ca3_cadre_a_types
+
+## Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca3_2025_cadre_a, Ca3_2026_cadre_a) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération LigneDuCadreA:
+  -- LigneA1
+  -- LigneA2
+  -- LigneA3
+  -- LigneA4
+  -- LigneA5
+  -- LigneB1
+  -- LigneB2
+  -- LigneB3
+  -- LigneB4
+  -- LigneB5
+  -- LigneE1
+  -- LigneE2
+  -- LigneE3
+  -- LigneE4
+  -- LigneE5
+  -- LigneE6
+  -- LigneF1
+  -- LigneF2
+  -- LigneF3
+  -- LigneF4
+  -- LigneF5
+  -- LigneF6
+  -- LigneF7
+  -- LigneF8
+  -- LigneF9
+
+déclaration énumération OpérationParticulière:
+  # Cession d'immobilisation.
+  -- CessionDImmobilisation
+  # Importation autre que de produits pétroliers.
+  -- Importation
+  # Achat de prestations de services à un prestataire non établi en France,
+  # imposables en France (articles 259-1° et 283-2 du CGI).
+  -- AchatDePrestationsÀUnNonÉtabli
+  # Acquisition intracommunautaire taxable.
+  -- AcquisitionIntracommunautaire
+  # Achat de biens ou de prestations de l'article 259 A du CGI à un
+  # assujetti non établi en France (article 283-1, second alinéa).
+  -- AchatÀUnNonÉtabliArticle283_1
+  # Prestation de services rendue à un preneur établi à l'étranger.
+  -- PrestationÀUnPreneurÉtabliÀLÉtranger
+  # Vente à distance taxable dans l'État membre d'arrivée.
+  -- VenteÀDistanceTaxableDansUnAutreÉtat
+  # Livraison intracommunautaire exonérée à une personne assujettie.
+  -- LivraisonIntracommunautaire
+```

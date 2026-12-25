@@ -1,0 +1,75 @@
+> Module Ca12_cadre_iv_types
+
+## Formulaire n° 3517-S-SD, cadre IV : Décompte des taxes assimilées, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca12_2025_cadre_iv, Ca12_2026_cadre_iv) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- LigneÀTaux : Ligne42, Ligne43, Ligne43A, Ligne43B, Ligne4N, millésime 2025
+  seulement ;
+- LigneÀTaux : Ligne94, millésime 2026 seulement.
+
+```catala-metadata
+# Lignes dont le formulaire imprime le taux, et la ligne 94.
+déclaration énumération LigneÀTaux:
+  -- Ligne36
+  -- Ligne38A
+  -- Ligne38B
+  # Millésime 2025 seulement.
+  -- Ligne42
+  # Millésime 2025 seulement.
+  -- Ligne43
+  # Millésime 2025 seulement.
+  -- Ligne43A
+  # Millésime 2025 seulement.
+  -- Ligne43B
+  -- Ligne46
+  -- Ligne47
+  # Millésime 2025 seulement.
+  -- Ligne4N
+  -- Ligne67
+  -- Ligne68
+  -- Ligne69
+  -- Ligne70
+  -- Ligne71
+  -- Ligne72
+  -- Ligne73
+  -- Ligne73A
+  -- Ligne76A
+  -- Ligne78A
+  -- Ligne76B
+  -- Ligne78B
+  -- Ligne79
+  -- Ligne80A
+  # Millésime 2026 seulement.
+  -- Ligne94
+
+# Lignes dont le taux est dans la notice (« cf. notice pour les taux
+# applicables »).
+déclaration énumération LigneJeux:
+  -- Ligne74
+  -- Ligne75
+  -- Ligne77A
+  -- Ligne77B
+  -- Ligne80
+
+# Lignes à tarif unitaire.
+déclaration énumération LigneParUnité:
+  -- Ligne44
+  -- Ligne64
+
+déclaration énumération TaxeSurLesVéhiculesDeTourisme:
+  # CIBS, a du 1° de l'art. L421-94.
+  -- ÉmissionsDeDioxydeDeCarbone
+  # CIBS, b du 1° de l'art. L421-94.
+  -- ÉmissionsDePolluantsAtmosphériques
+
+déclaration énumération LigneDuVéhicule:
+  -- Ligne70B
+  -- Ligne70C
+```

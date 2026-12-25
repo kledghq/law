@@ -1,5 +1,7 @@
 > Module F2050_2025_2051
 
+> Usage de F2050_2051_types
+
 > Usage de F2050_2025_arrondis
 
 ## Formulaire n° 2050-LIASSE 2025, tableau n° 2051-SD : Bilan, passif avant répartition
@@ -25,22 +27,9 @@ conversion passif » (2026 : « Écart de conversion passif et différences
 d'évaluation »). Les totaux se calculent de la même façon.
 
 ```catala-metadata
-déclaration énumération CaseDesCapitauxPropres:
-  -- CaseDA
-  -- CaseDB
-  -- CaseDC
-  -- CaseDD
-  -- CaseDE
-  -- CaseDF
-  -- CaseDG
-  -- CaseDH
-  -- CaseDI
-  -- CaseDJ
-  -- CaseDK
-
 # La case du poste « RÉSULTAT DE L'EXERCICE (bénéfice ou perte) ».
 déclaration champ d'application RésultatDeLExercice:
-  résultat case contenu CaseDesCapitauxPropres
+  résultat case contenu F2050_2051_types.CaseDesCapitauxPropres
 
 déclaration champ d'application BilanPassif:
   # Cases DA, DB, DC, DD, DE, DF, DG, DH, DI, DJ et DK.
@@ -309,123 +298,53 @@ montant d'une autre case ; et, pour chaque case « RÉSULTAT », les cases dont
 son libellé la fait. Les renvois en pied de tableau n'y sont pas.
 
 ```catala-metadata
-# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
-# pied de tableau n'y sont pas).
-déclaration énumération CaseDuFormulaire:
-  -- DA
-  -- DB
-  -- EK
-  -- DC
-  -- DD
-  -- DE
-  -- B1
-  -- DF
-  -- EJ
-  -- DG
-  -- DH
-  -- DI
-  -- DJ
-  -- DK
-  -- DL
-  -- DM
-  -- DN
-  -- DO
-  -- DP
-  -- DQ
-  -- DR
-  -- DS
-  -- DT
-  -- DU
-  -- EI
-  -- DV
-  -- DW
-  -- DX
-  -- DY
-  -- DZ
-  -- EA
-  -- EB
-  -- EC
-  -- ED
-  -- EE
-
-déclaration énumération RôleDeLaCase:
-  # Un montant reporté par le déclarant.
-  -- Montant
-  # Un total imprimé, que le tableau fait.
-  -- Total
-  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
-  -- Résultat
-  # Le résultat de l'exercice (bénéfice ou perte).
-  -- RésultatDeLExercice
-  # Une case « dont » : une part du montant d'une autre case, qui n'entre
-  # dans aucun total.
-  -- Dont contenu CaseDuFormulaire
-
-déclaration énumération ColonneDeLaCase:
-  # Passif.
-  -- Passif
-
-déclaration structure CaseDuTableau:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée rôle contenu RôleDeLaCase
-  donnée colonne contenu ColonneDeLaCase
-
-# Un terme d'une formule : la case et son signe.
-déclaration structure Terme:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée retranché contenu booléen
-
-déclaration structure Formule:
-  donnée case_du_tableau contenu CaseDuFormulaire
-  donnée termes contenu liste de Terme
-
 déclaration champ d'application CasesDuTableau:
-  résultat cases contenu liste de CaseDuTableau
+  résultat cases contenu liste de F2050_2051_types.CaseDuTableau
   # Les cases « RÉSULTAT » du tableau et les cases dont elles se font,
   # comme le libellé de la ligne les donne.
-  résultat formules contenu liste de Formule
+  résultat formules contenu liste de F2050_2051_types.Formule
   # La case du résultat de l'exercice, quand le tableau en a une.
-  résultat résultat_de_l_exercice contenu optionnel de CaseDuFormulaire
+  résultat résultat_de_l_exercice contenu optionnel de F2050_2051_types.CaseDuFormulaire
 ```
 
 ```catala
 champ d'application CasesDuTableau:
   définition cases égal à [
-    CaseDuTableau { -- case_du_tableau: DA -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DB -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: EK -- rôle: Dont contenu DC -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DC -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DD -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DE -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: B1 -- rôle: Dont contenu DF -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DF -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: EJ -- rôle: Dont contenu DG -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DG -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DH -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DI -- rôle: RésultatDeLExercice -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DJ -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DK -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DL -- rôle: Total -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DM -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DN -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DO -- rôle: Total -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DP -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DQ -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DR -- rôle: Total -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DS -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DT -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DU -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: EI -- rôle: Dont contenu DV -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DV -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DW -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DX -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DY -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: DZ -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: EA -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: EB -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: EC -- rôle: Total -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: ED -- rôle: Montant -- colonne: Passif };
-    CaseDuTableau { -- case_du_tableau: EE -- rôle: Total -- colonne: Passif }
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DA -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DB -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: EK -- rôle: Dont contenu DC -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DC -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DD -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DE -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: B1 -- rôle: Dont contenu DF -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DF -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: EJ -- rôle: Dont contenu DG -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DG -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DH -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DI -- rôle: RésultatDeLExercice -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DJ -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DK -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DL -- rôle: Total -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DM -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DN -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DO -- rôle: Total -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DP -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DQ -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DR -- rôle: Total -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DS -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DT -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DU -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: EI -- rôle: Dont contenu DV -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DV -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DW -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DX -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DY -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: DZ -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: EA -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: EB -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: EC -- rôle: Total -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: ED -- rôle: Montant -- colonne: Passif };
+    F2050_2051_types.CaseDuTableau { -- case_du_tableau: EE -- rôle: Total -- colonne: Passif }
   ]
   définition formules égal à []
   définition résultat_de_l_exercice égal à Présent contenu DI
@@ -439,33 +358,6 @@ porte le renvoi. Le déclarant donne chaque montant ; le champ l'arrondit à
 l'euro et dit si la part tient dans le poste.
 
 ```catala-metadata
-déclaration énumération CaseDeRenvoi:
-  # (1) Écart de réévaluation incorporé au capital | 1B
-  -- Ligne1B
-  # (2) dont réserve spéciale de réévaluation (1959) | 1C
-  -- Ligne1C
-  # (2) dont écart de réévaluation libre | 1D
-  -- Ligne1D
-  # (2) dont réserve de réévaluation (1976) | 1E
-  -- Ligne1E
-  # (3) Dont réserve spéciale des plus-values à long terme | EF
-  -- EF
-  # (4) Dettes et produits constatés d'avance à moins d'un an | EG
-  -- EG
-  # (5) Dont concours bancaires courants, et soldes créditeurs de banques
-  # et CCP | EH
-  -- EH
-
-déclaration structure PartDUneCase:
-  donnée case_du_renvoi contenu CaseDeRenvoi
-  # Le montant de la case, arrondi à l'euro.
-  donnée montant contenu argent
-  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
-  # des cases quand le renvoi en appelle plusieurs).
-  donnée montant_de_la_case contenu argent
-  # La part tient dans la case : son montant ne dépasse pas celui de la case.
-  donnée comprise contenu booléen
-
 déclaration champ d'application Renvois:
   # Les cases « dont », que le déclarant donne, et la case dont chacune fait
   # partie.
@@ -500,11 +392,11 @@ déclaration champ d'application Renvois:
   # DU : emprunts et dettes auprès des établissements de crédit.
   entrée ligne_du contenu argent
   interne arrondi_de contenu argent dépend de montant contenu argent
-  interne part contenu PartDUneCase
-    dépend de case_du_renvoi contenu CaseDeRenvoi,
+  interne part contenu F2050_2051_types.PartDUneCase
+    dépend de case_du_renvoi contenu F2050_2051_types.CaseDeRenvoi,
               montant contenu argent,
               montant_de_la_case contenu argent
-  résultat renvois contenu liste de PartDUneCase
+  résultat renvois contenu liste de F2050_2051_types.PartDUneCase
   # Chaque part tient dans sa case.
   résultat renvois_compris contenu booléen
 ```
@@ -515,7 +407,7 @@ champ d'application Renvois:
     (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
 
   définition part de case_du_renvoi, montant, montant_de_la_case égal à
-    PartDUneCase {
+    F2050_2051_types.PartDUneCase {
       -- case_du_renvoi: case_du_renvoi
       -- montant: arrondi_de de montant
       -- montant_de_la_case: montant_de_la_case
@@ -545,29 +437,24 @@ les trois cases du renvoi (2) ; DD et DF pour le renvoi (3) ; EC pour le
 renvoi (4) ; DU pour le renvoi (5).
 
 ```catala-metadata
-déclaration structure CasesDuRenvoi:
-  donnée case_du_renvoi contenu CaseDeRenvoi
-  # Les cases dont la case du renvoi est une part, avec leur signe.
-  donnée termes contenu liste de Terme
-
 déclaration champ d'application CasesDesRenvois:
-  interne ajoutée contenu Terme dépend de case_du_tableau contenu CaseDuFormulaire
-  résultat renvois contenu liste de CasesDuRenvoi
+  interne ajoutée contenu F2050_2051_types.Terme dépend de case_du_tableau contenu F2050_2051_types.CaseDuFormulaire
+  résultat renvois contenu liste de F2050_2051_types.CasesDuRenvoi
 ```
 
 ```catala
 champ d'application CasesDesRenvois:
   définition ajoutée de case_du_tableau égal à
-    Terme { -- case_du_tableau: case_du_tableau -- retranché: faux }
+    F2050_2051_types.Terme { -- case_du_tableau: case_du_tableau -- retranché: faux }
 
   définition renvois égal à [
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1B -- termes: [ajoutée de DA] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1C -- termes: [ajoutée de DC] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1D -- termes: [ajoutée de DC] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1E -- termes: [ajoutée de DC] };
-    CasesDuRenvoi { -- case_du_renvoi: EF -- termes: [ajoutée de DD; ajoutée de DF] };
-    CasesDuRenvoi { -- case_du_renvoi: EG -- termes: [ajoutée de EC] };
-    CasesDuRenvoi { -- case_du_renvoi: EH -- termes: [ajoutée de DU] }
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1B -- termes: [ajoutée de DA] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1C -- termes: [ajoutée de DC] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1D -- termes: [ajoutée de DC] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1E -- termes: [ajoutée de DC] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: EF -- termes: [ajoutée de DD; ajoutée de DF] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: EG -- termes: [ajoutée de EC] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: EH -- termes: [ajoutée de DU] }
   ]
 ```
 
@@ -713,12 +600,12 @@ champ d'application TestCasesDesRenvois:
   assertion nombre de r.renvois = 7
   # Le renvoi (3), EF, est une part de DD + DF ; le (5), EH, de DU.
   assertion r.renvois = [
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1B -- termes: [Terme { -- case_du_tableau: DA -- retranché: faux }] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1C -- termes: [Terme { -- case_du_tableau: DC -- retranché: faux }] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1D -- termes: [Terme { -- case_du_tableau: DC -- retranché: faux }] };
-    CasesDuRenvoi { -- case_du_renvoi: Ligne1E -- termes: [Terme { -- case_du_tableau: DC -- retranché: faux }] };
-    CasesDuRenvoi { -- case_du_renvoi: EF -- termes: [Terme { -- case_du_tableau: DD -- retranché: faux }; Terme { -- case_du_tableau: DF -- retranché: faux }] };
-    CasesDuRenvoi { -- case_du_renvoi: EG -- termes: [Terme { -- case_du_tableau: EC -- retranché: faux }] };
-    CasesDuRenvoi { -- case_du_renvoi: EH -- termes: [Terme { -- case_du_tableau: DU -- retranché: faux }] }
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1B -- termes: [F2050_2051_types.Terme { -- case_du_tableau: DA -- retranché: faux }] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1C -- termes: [F2050_2051_types.Terme { -- case_du_tableau: DC -- retranché: faux }] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1D -- termes: [F2050_2051_types.Terme { -- case_du_tableau: DC -- retranché: faux }] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: Ligne1E -- termes: [F2050_2051_types.Terme { -- case_du_tableau: DC -- retranché: faux }] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: EF -- termes: [F2050_2051_types.Terme { -- case_du_tableau: DD -- retranché: faux }; F2050_2051_types.Terme { -- case_du_tableau: DF -- retranché: faux }] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: EG -- termes: [F2050_2051_types.Terme { -- case_du_tableau: EC -- retranché: faux }] };
+    F2050_2051_types.CasesDuRenvoi { -- case_du_renvoi: EH -- termes: [F2050_2051_types.Terme { -- case_du_tableau: DU -- retranché: faux }] }
   ]
 ```

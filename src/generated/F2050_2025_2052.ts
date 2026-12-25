@@ -17,253 +17,116 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2050_2052Types from "./F2050_2052_types.js"
 import * as f2050_2025Arrondis from "./F2050_2025_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 56, 11, 56, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 58, 12, 58, 29, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 59, 12, 59, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 60, 12, 60, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 61, 12, 61, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 62, 12, 62, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 63, 12, 63, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 64, 12, 64, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 65, 12, 65, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 66, 12, 66, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 67, 12, 67, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 68, 12, 68, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 74, 5, 74, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 78, 5, 79, 41, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 78, 36, 78, 66, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 83, 5, 83, 96, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 85, 5, 85, 96, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 86, 30, 86, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 90, 5, 90, 113, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 91, 30, 91, 65, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 91, 41, 91, 65, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 95, 5, 95, 105, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 98, 30, 98, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 103, 5, 103, 102, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 105, 5, 105, 102, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 106, 30, 106, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 110, 5, 111, 26, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 523, 12, 523, 17, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 526, 12, 526, 20, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 528, 12, 528, 34, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 533, 27, 583, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 584, 30, 591, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 592, 44, 592, 50, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 634, 12, 634, 21, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 639, 35, 677, 4, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 681, 5, 688, 6, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 682, 25, 682, 38, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 699, 12, 699, 25, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 701, 12, 701, 25, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 703, 12, 703, 42, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 705, 12, 705, 34, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 707, 12, 707, 31, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 709, 12, 709, 31, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 714, 35, 714, 47, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 715, 35, 715, 47, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 716, 52, 716, 72, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 717, 44, 717, 96, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 718, 41, 718, 65, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 719, 41, 719, 57, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 727, 12, 727, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 732, 23, 741, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 742, 3, 742, 65, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 742, 13, 742, 65, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 743, 3, 743, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 744, 3, 744, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 745, 3, 745, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 746, 3, 746, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 747, 3, 747, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 748, 3, 748, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 749, 3, 749, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 750, 3, 750, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 751, 3, 751, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 752, 3, 752, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 756, 12, 756, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 763, 23, 772, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 773, 3, 773, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 774, 3, 774, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 775, 3, 775, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 776, 3, 776, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 777, 3, 777, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 783, 12, 783, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 786, 23, 786, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 787, 3, 787, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 788, 3, 788, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 788, 44, 788, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 789, 3, 789, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 789, 13, 789, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 790, 3, 790, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 796, 12, 796, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 799, 23, 799, 102, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 800, 3, 802, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 800, 13, 802, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 806, 12, 806, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 809, 23, 809, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 810, 3, 812, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 810, 13, 812, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 816, 12, 816, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P87 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 819, 23, 819, 102, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P88 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 820, 3, 823, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P89 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 820, 13, 823, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P90 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 827, 12, 827, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P91 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 830, 23, 830, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P92 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 831, 3, 831, 29, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P93 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 831, 13, 831, 29, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P94 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 837, 12, 837, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P95 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 840, 23, 840, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P96 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 841, 3, 841, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P97 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 841, 13, 841, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P98 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 842, 3, 842, 42, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P99 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 843, 3, 843, 59, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P100 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 844, 3, 844, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P101 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 845, 3, 845, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P102 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 846, 3, 846, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P103 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 847, 3, 847, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P104 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 847, 13, 847, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P105 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 848, 3, 848, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-const $P106 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 848, 13, 848, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
-
-export type CaseDuFormulaire =
-  | R.Enum<"FA", R.Unit>
-  | R.Enum<"FB", R.Unit>
-  | R.Enum<"FC", R.Unit>
-  | R.Enum<"FD", R.Unit>
-  | R.Enum<"FE", R.Unit>
-  | R.Enum<"FF", R.Unit>
-  | R.Enum<"FG", R.Unit>
-  | R.Enum<"FH", R.Unit>
-  | R.Enum<"FI", R.Unit>
-  | R.Enum<"FJ", R.Unit>
-  | R.Enum<"FK", R.Unit>
-  | R.Enum<"FL", R.Unit>
-  | R.Enum<"FM", R.Unit>
-  | R.Enum<"FN", R.Unit>
-  | R.Enum<"FO", R.Unit>
-  | R.Enum<"FP", R.Unit>
-  | R.Enum<"FQ", R.Unit>
-  | R.Enum<"FR", R.Unit>
-  | R.Enum<"FS", R.Unit>
-  | R.Enum<"FT", R.Unit>
-  | R.Enum<"FU", R.Unit>
-  | R.Enum<"FV", R.Unit>
-  | R.Enum<"FW", R.Unit>
-  | R.Enum<"FX", R.Unit>
-  | R.Enum<"FY", R.Unit>
-  | R.Enum<"FZ", R.Unit>
-  | R.Enum<"GA", R.Unit>
-  | R.Enum<"GB", R.Unit>
-  | R.Enum<"GC", R.Unit>
-  | R.Enum<"GD", R.Unit>
-  | R.Enum<"GE", R.Unit>
-  | R.Enum<"GF", R.Unit>
-  | R.Enum<"GG", R.Unit>
-  | R.Enum<"GH", R.Unit>
-  | R.Enum<"GI", R.Unit>
-  | R.Enum<"GJ", R.Unit>
-  | R.Enum<"GK", R.Unit>
-  | R.Enum<"GL", R.Unit>
-  | R.Enum<"GM", R.Unit>
-  | R.Enum<"GN", R.Unit>
-  | R.Enum<"GO", R.Unit>
-  | R.Enum<"GP", R.Unit>
-  | R.Enum<"GQ", R.Unit>
-  | R.Enum<"GR", R.Unit>
-  | R.Enum<"GS", R.Unit>
-  | R.Enum<"GT", R.Unit>
-  | R.Enum<"GU", R.Unit>
-  | R.Enum<"GV", R.Unit>
-  | R.Enum<"GW", R.Unit>;
-export const CaseDuFormulaire = {
-  FA: (v: R.Unit): CaseDuFormulaire => R.inj("FA", v, 0),
-  FB: (v: R.Unit): CaseDuFormulaire => R.inj("FB", v, 1),
-  FC: (v: R.Unit): CaseDuFormulaire => R.inj("FC", v, 2),
-  FD: (v: R.Unit): CaseDuFormulaire => R.inj("FD", v, 3),
-  FE: (v: R.Unit): CaseDuFormulaire => R.inj("FE", v, 4),
-  FF: (v: R.Unit): CaseDuFormulaire => R.inj("FF", v, 5),
-  FG: (v: R.Unit): CaseDuFormulaire => R.inj("FG", v, 6),
-  FH: (v: R.Unit): CaseDuFormulaire => R.inj("FH", v, 7),
-  FI: (v: R.Unit): CaseDuFormulaire => R.inj("FI", v, 8),
-  FJ: (v: R.Unit): CaseDuFormulaire => R.inj("FJ", v, 9),
-  FK: (v: R.Unit): CaseDuFormulaire => R.inj("FK", v, 10),
-  FL: (v: R.Unit): CaseDuFormulaire => R.inj("FL", v, 11),
-  FM: (v: R.Unit): CaseDuFormulaire => R.inj("FM", v, 12),
-  FN: (v: R.Unit): CaseDuFormulaire => R.inj("FN", v, 13),
-  FO: (v: R.Unit): CaseDuFormulaire => R.inj("FO", v, 14),
-  FP: (v: R.Unit): CaseDuFormulaire => R.inj("FP", v, 15),
-  FQ: (v: R.Unit): CaseDuFormulaire => R.inj("FQ", v, 16),
-  FR: (v: R.Unit): CaseDuFormulaire => R.inj("FR", v, 17),
-  FS: (v: R.Unit): CaseDuFormulaire => R.inj("FS", v, 18),
-  FT: (v: R.Unit): CaseDuFormulaire => R.inj("FT", v, 19),
-  FU: (v: R.Unit): CaseDuFormulaire => R.inj("FU", v, 20),
-  FV: (v: R.Unit): CaseDuFormulaire => R.inj("FV", v, 21),
-  FW: (v: R.Unit): CaseDuFormulaire => R.inj("FW", v, 22),
-  FX: (v: R.Unit): CaseDuFormulaire => R.inj("FX", v, 23),
-  FY: (v: R.Unit): CaseDuFormulaire => R.inj("FY", v, 24),
-  FZ: (v: R.Unit): CaseDuFormulaire => R.inj("FZ", v, 25),
-  GA: (v: R.Unit): CaseDuFormulaire => R.inj("GA", v, 26),
-  GB: (v: R.Unit): CaseDuFormulaire => R.inj("GB", v, 27),
-  GC: (v: R.Unit): CaseDuFormulaire => R.inj("GC", v, 28),
-  GD: (v: R.Unit): CaseDuFormulaire => R.inj("GD", v, 29),
-  GE: (v: R.Unit): CaseDuFormulaire => R.inj("GE", v, 30),
-  GF: (v: R.Unit): CaseDuFormulaire => R.inj("GF", v, 31),
-  GG: (v: R.Unit): CaseDuFormulaire => R.inj("GG", v, 32),
-  GH: (v: R.Unit): CaseDuFormulaire => R.inj("GH", v, 33),
-  GI: (v: R.Unit): CaseDuFormulaire => R.inj("GI", v, 34),
-  GJ: (v: R.Unit): CaseDuFormulaire => R.inj("GJ", v, 35),
-  GK: (v: R.Unit): CaseDuFormulaire => R.inj("GK", v, 36),
-  GL: (v: R.Unit): CaseDuFormulaire => R.inj("GL", v, 37),
-  GM: (v: R.Unit): CaseDuFormulaire => R.inj("GM", v, 38),
-  GN: (v: R.Unit): CaseDuFormulaire => R.inj("GN", v, 39),
-  GO: (v: R.Unit): CaseDuFormulaire => R.inj("GO", v, 40),
-  GP: (v: R.Unit): CaseDuFormulaire => R.inj("GP", v, 41),
-  GQ: (v: R.Unit): CaseDuFormulaire => R.inj("GQ", v, 42),
-  GR: (v: R.Unit): CaseDuFormulaire => R.inj("GR", v, 43),
-  GS: (v: R.Unit): CaseDuFormulaire => R.inj("GS", v, 44),
-  GT: (v: R.Unit): CaseDuFormulaire => R.inj("GT", v, 45),
-  GU: (v: R.Unit): CaseDuFormulaire => R.inj("GU", v, 46),
-  GV: (v: R.Unit): CaseDuFormulaire => R.inj("GV", v, 47),
-  GW: (v: R.Unit): CaseDuFormulaire => R.inj("GW", v, 48),
-} as const
-
-export type RoleDeLaCase =
-  | R.Enum<"Montant", R.Unit>
-  | R.Enum<"Total", R.Unit>
-  | R.Enum<"Resultat", R.Unit>
-  | R.Enum<"ResultatDeLExercice", R.Unit>
-  | R.Enum<"Dont", CaseDuFormulaire>;
-export const RoleDeLaCase = {
-  Montant: (v: R.Unit): RoleDeLaCase => R.inj("Montant", v, 0),
-  Total: (v: R.Unit): RoleDeLaCase => R.inj("Total", v, 1),
-  Resultat: (v: R.Unit): RoleDeLaCase => R.inj("Resultat", v, 2),
-  ResultatDeLExercice: (v: R.Unit): RoleDeLaCase => R.inj("ResultatDeLExercice", v, 3),
-  Dont: (v: CaseDuFormulaire): RoleDeLaCase => R.inj("Dont", v, 4),
-} as const
-
-export type ColonneDeLaCase =
-  | R.Enum<"France", R.Unit>
-  | R.Enum<"Exportations", R.Unit>
-  | R.Enum<"TotalDesColonnes", R.Unit>
-  | R.Enum<"ColonneUnique", R.Unit>;
-export const ColonneDeLaCase = {
-  France: (v: R.Unit): ColonneDeLaCase => R.inj("France", v, 0),
-  Exportations: (v: R.Unit): ColonneDeLaCase => R.inj("Exportations", v, 1),
-  TotalDesColonnes: (v: R.Unit): ColonneDeLaCase => R.inj("TotalDesColonnes", v, 2),
-  ColonneUnique: (v: R.Unit): ColonneDeLaCase => R.inj("ColonneUnique", v, 3),
-} as const
-
-export type RubriqueDesVentes =
-  | R.Enum<"Marchandises", R.Unit>
-  | R.Enum<"Biens", R.Unit>
-  | R.Enum<"Services", R.Unit>;
-export const RubriqueDesVentes = {
-  Marchandises: (v: R.Unit): RubriqueDesVentes => R.inj("Marchandises", v, 0),
-  Biens: (v: R.Unit): RubriqueDesVentes => R.inj("Biens", v, 1),
-  Services: (v: R.Unit): RubriqueDesVentes => R.inj("Services", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 58, 11, 58, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P1 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 60, 12, 60, 29, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P2 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 61, 12, 61, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P3 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 62, 12, 62, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 63, 12, 63, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 64, 12, 64, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 65, 12, 65, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 66, 12, 66, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 67, 12, 67, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 68, 12, 68, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 69, 12, 69, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 70, 12, 70, 20, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 76, 5, 76, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 80, 5, 81, 41, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 80, 36, 80, 66, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 85, 5, 85, 96, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 87, 5, 87, 96, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 88, 30, 88, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 92, 5, 92, 113, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 93, 30, 93, 65, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 93, 41, 93, 65, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 97, 5, 97, 105, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 100, 30, 100, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 105, 5, 105, 102, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 107, 5, 107, 102, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 108, 30, 108, 49, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 112, 5, 113, 26, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 435, 12, 435, 17, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 438, 12, 438, 20, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 440, 12, 440, 34, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 445, 27, 495, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 496, 30, 503, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 504, 44, 504, 50, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 523, 12, 523, 21, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 528, 35, 566, 4, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 570, 5, 577, 6, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 571, 25, 571, 38, ["Rubriques des ventes par compte", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 588, 12, 588, 25, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 590, 12, 590, 25, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 592, 12, 592, 42, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 594, 12, 594, 34, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 596, 12, 596, 31, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 598, 12, 598, 31, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 603, 35, 603, 47, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 604, 35, 604, 47, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 605, 52, 605, 72, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 606, 44, 606, 96, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 607, 41, 607, 65, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 608, 41, 608, 57, ["Cases des listes", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 616, 12, 616, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 621, 23, 630, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 631, 3, 631, 65, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 631, 13, 631, 65, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 632, 3, 632, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 633, 3, 633, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 634, 3, 634, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 635, 3, 635, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 636, 3, 636, 38, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 637, 3, 637, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 638, 3, 638, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 639, 3, 639, 34, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 640, 3, 640, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 641, 3, 641, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 645, 12, 645, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 652, 23, 661, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 662, 3, 662, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 663, 3, 663, 41, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 664, 3, 664, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 665, 3, 665, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 666, 3, 666, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 672, 12, 672, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 675, 23, 675, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P72 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 676, 3, 676, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P73 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 677, 3, 677, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P74 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 677, 44, 677, 66, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P75 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 678, 3, 678, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P76 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 678, 13, 678, 46, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P77 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 679, 3, 679, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P78 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 685, 12, 685, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P79 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 688, 23, 688, 102, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P80 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 689, 3, 691, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P81 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 689, 13, 691, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P82 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 695, 12, 695, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P83 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 698, 23, 698, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P84 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 699, 3, 701, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P85 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 699, 13, 701, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P86 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 705, 12, 705, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P87 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 708, 23, 708, 102, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P88 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 709, 3, 712, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P89 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 709, 13, 712, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P90 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 716, 12, 716, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P91 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 719, 23, 719, 96, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P92 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 720, 3, 720, 29, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P93 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 720, 13, 720, 29, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P94 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 726, 12, 726, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P95 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 729, 23, 729, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P96 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 730, 3, 730, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P97 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 730, 13, 730, 43, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P98 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 731, 3, 731, 42, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P99 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 732, 3, 732, 59, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P100 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 733, 3, 733, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P101 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 734, 3, 734, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P102 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 735, 3, 735, 48, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P103 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 736, 3, 736, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P104 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 736, 13, 736, 49, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P105 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 737, 3, 737, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
+const $P106 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2052.catala_fr", 737, 13, 737, 68, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)"])
 
 export interface CompteDeResultat {
   readonly totauxDesVentes: readonly (R.Money)[];
@@ -279,52 +142,23 @@ export interface CompteDeResultat {
   readonly ligneGw: R.Money;
 }
 
-export interface CaseDuTableau {
-  readonly caseDuTableau: CaseDuFormulaire;
-  readonly role: RoleDeLaCase;
-  readonly colonne: ColonneDeLaCase;
-}
-
-export interface Terme {
-  readonly caseDuTableau: CaseDuFormulaire;
-  readonly retranche: boolean;
-}
-
-export interface Formule {
-  readonly caseDuTableau: CaseDuFormulaire;
-  readonly termes: readonly (Terme)[];
-}
-
 export interface CasesDuTableau {
-  readonly cases: readonly (CaseDuTableau)[];
-  readonly formules: readonly (Formule)[];
-  readonly resultatDeLExercice: R.Option<CaseDuFormulaire>;
-}
-
-export interface RattachementDesVentes {
-  readonly rubrique: RubriqueDesVentes;
-  readonly comptes: readonly (R.Integer)[];
-  readonly enDeduction: boolean;
-  readonly sousCondition: boolean;
-}
-
-export interface RubriqueDuCompte {
-  readonly rubrique: RubriqueDesVentes;
-  readonly enDeduction: boolean;
-  readonly sousCondition: boolean;
+  readonly cases: readonly (f2050_2052Types.CaseDuTableau)[];
+  readonly formules: readonly (f2050_2052Types.Formule)[];
+  readonly resultatDeLExercice: R.Option<f2050_2052Types.CaseDuFormulaire>;
 }
 
 export interface RubriquesDesVentes {
-  readonly rubriques: readonly (RubriqueDuCompte)[];
+  readonly rubriques: readonly (f2050_2052Types.RubriqueDuCompte)[];
 }
 
 export interface CasesDesListes {
-  readonly ventesFrance: readonly (CaseDuFormulaire)[];
-  readonly ventesExport: readonly (CaseDuFormulaire)[];
-  readonly autresProduitsDExploitation: readonly (CaseDuFormulaire)[];
-  readonly chargesDExploitation: readonly (CaseDuFormulaire)[];
-  readonly produitsFinanciers: readonly (CaseDuFormulaire)[];
-  readonly chargesFinancieres: readonly (CaseDuFormulaire)[];
+  readonly ventesFrance: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  readonly ventesExport: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  readonly autresProduitsDExploitation: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  readonly chargesDExploitation: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  readonly produitsFinanciers: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  readonly chargesFinancieres: readonly (f2050_2052Types.CaseDuFormulaire)[];
 }
 
 export interface TestCompteDeResultat {
@@ -597,14 +431,14 @@ export function compteDeResultat(compteDeResultatIn: CompteDeResultatIn): Compte
 }
 
 export function casesDuTableau(casesDuTableauIn: CasesDuTableauIn): CasesDuTableau {
-  let cases!: readonly (CaseDuTableau)[];
-  let cases__1!: R.Option<readonly [readonly (CaseDuTableau)[], R.SourcePosition]>;
+  let cases!: readonly (f2050_2052Types.CaseDuTableau)[];
+  let cases__1!: R.Option<readonly [readonly (f2050_2052Types.CaseDuTableau)[], R.SourcePosition]>;
   let arg!: any;
-  let formules!: readonly (Formule)[];
-  let formules__1!: R.Option<readonly [readonly (Formule)[], R.SourcePosition]>;
-  let resultatDeLExercice!: R.Option<CaseDuFormulaire>;
-  let resultatDeLExercice__1!: R.Option<readonly [R.Option<CaseDuFormulaire>, R.SourcePosition]>;
-  cases__1 = R.present([[{ caseDuTableau: R.inj("FA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FC", R.UNIT, 2), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FD", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FE", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FF", R.UNIT, 5), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FI", R.UNIT, 8), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FJ", R.UNIT, 9), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FK", R.UNIT, 10), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FL", R.UNIT, 11), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FQ", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FR", R.UNIT, 17), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FS", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FT", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FU", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FV", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FW", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FX", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FY", R.UNIT, 24), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FZ", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GA", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GB", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GC", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GD", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GE", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GF", R.UNIT, 31), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GG", R.UNIT, 32), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GH", R.UNIT, 33), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GI", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GJ", R.UNIT, 35), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GK", R.UNIT, 36), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GL", R.UNIT, 37), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GM", R.UNIT, 38), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GN", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GO", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GP", R.UNIT, 41), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GQ", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GR", R.UNIT, 43), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GS", R.UNIT, 44), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GT", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GU", R.UNIT, 46), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GV", R.UNIT, 47), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GW", R.UNIT, 48), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }], loc[30]] as const);
+  let formules!: readonly (f2050_2052Types.Formule)[];
+  let formules__1!: R.Option<readonly [readonly (f2050_2052Types.Formule)[], R.SourcePosition]>;
+  let resultatDeLExercice!: R.Option<f2050_2052Types.CaseDuFormulaire>;
+  let resultatDeLExercice__1!: R.Option<readonly [R.Option<f2050_2052Types.CaseDuFormulaire>, R.SourcePosition]>;
+  cases__1 = R.present([[{ caseDuTableau: R.inj("FA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FC", R.UNIT, 2), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FD", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FE", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FF", R.UNIT, 5), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FI", R.UNIT, 8), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FJ", R.UNIT, 9), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FK", R.UNIT, 10), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FL", R.UNIT, 11), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FQ", R.UNIT, 17), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FR", R.UNIT, 18), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FS", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FT", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FU", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FV", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FW", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FX", R.UNIT, 24), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FY", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FZ", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GA", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GB", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GC", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GD", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GE", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GF", R.UNIT, 33), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GG", R.UNIT, 34), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GH", R.UNIT, 35), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GI", R.UNIT, 36), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GJ", R.UNIT, 37), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GK", R.UNIT, 38), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GL", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GM", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GN", R.UNIT, 41), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GO", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GP", R.UNIT, 44), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GQ", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GR", R.UNIT, 46), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GS", R.UNIT, 47), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GT", R.UNIT, 49), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GU", R.UNIT, 50), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GV", R.UNIT, 51), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GW", R.UNIT, 52), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }], loc[30]] as const);
   if (cases__1.tag === "Absent") {
     R.error("NoValue", loc[27]);
   }
@@ -612,7 +446,7 @@ export function casesDuTableau(casesDuTableauIn: CasesDuTableauIn): CasesDuTable
     arg = cases__1.value;
     cases = arg[0];
   }
-  formules__1 = R.present([[{ caseDuTableau: R.inj("GG", R.UNIT, 32), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 17), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 31), retranche: true }] }, { caseDuTableau: R.inj("GV", R.UNIT, 47), termes: [{ caseDuTableau: R.inj("GP", R.UNIT, 41), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 46), retranche: true }] }, { caseDuTableau: R.inj("GW", R.UNIT, 48), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 17), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 31), retranche: true }, { caseDuTableau: R.inj("GH", R.UNIT, 33), retranche: false }, { caseDuTableau: R.inj("GI", R.UNIT, 34), retranche: true }, { caseDuTableau: R.inj("GP", R.UNIT, 41), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 46), retranche: true }] }], loc[31]] as const);
+  formules__1 = R.present([[{ caseDuTableau: R.inj("GG", R.UNIT, 34), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 18), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 33), retranche: true }] }, { caseDuTableau: R.inj("GV", R.UNIT, 51), termes: [{ caseDuTableau: R.inj("GP", R.UNIT, 44), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 50), retranche: true }] }, { caseDuTableau: R.inj("GW", R.UNIT, 52), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 18), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 33), retranche: true }, { caseDuTableau: R.inj("GH", R.UNIT, 35), retranche: false }, { caseDuTableau: R.inj("GI", R.UNIT, 36), retranche: true }, { caseDuTableau: R.inj("GP", R.UNIT, 44), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 50), retranche: true }] }], loc[31]] as const);
   if (formules__1.tag === "Absent") {
     R.error("NoValue", loc[28]);
   }
@@ -633,19 +467,19 @@ export function casesDuTableau(casesDuTableauIn: CasesDuTableauIn): CasesDuTable
 
 export function rubriquesDesVentes(rubriquesDesVentesIn: RubriquesDesVentesIn): RubriquesDesVentes {
   let debutsDuNumero!: readonly (R.Integer)[];
-  let rattachements!: R.Option<readonly [readonly (RattachementDesVentes)[], R.SourcePosition]>;
-  let rubriques!: readonly (RubriqueDuCompte)[];
-  let rubriques__1!: ((a0: RattachementDesVentes) => RubriqueDuCompte);
-  let rubriques__2!: ((a0: RattachementDesVentes) => boolean);
-  let rubriques__3!: readonly (RattachementDesVentes)[];
+  let rattachements!: R.Option<readonly [readonly (f2050_2052Types.RattachementDesVentes)[], R.SourcePosition]>;
+  let rubriques!: readonly (f2050_2052Types.RubriqueDuCompte)[];
+  let rubriques__1!: ((a0: f2050_2052Types.RattachementDesVentes) => f2050_2052Types.RubriqueDuCompte);
+  let rubriques__2!: ((a0: f2050_2052Types.RattachementDesVentes) => boolean);
+  let rubriques__3!: readonly (f2050_2052Types.RattachementDesVentes)[];
   let arg!: any;
-  let rubriques__4!: R.Option<readonly [readonly (RubriqueDuCompte)[], R.SourcePosition]>;
+  let rubriques__4!: R.Option<readonly [readonly (f2050_2052Types.RubriqueDuCompte)[], R.SourcePosition]>;
   debutsDuNumero = rubriquesDesVentesIn.debutsDuNumeroIn;
   rattachements = R.present([[{ rubrique: R.inj("Marchandises", R.UNIT, 0), comptes: [BigInt(707)], enDeduction: false, sousCondition: false }, { rubrique: R.inj("Biens", R.UNIT, 1), comptes: [BigInt(701), BigInt(702), BigInt(703)], enDeduction: false, sousCondition: false }, { rubrique: R.inj("Biens", R.UNIT, 1), comptes: [BigInt(704)], enDeduction: false, sousCondition: true }, { rubrique: R.inj("Services", R.UNIT, 2), comptes: [BigInt(704)], enDeduction: false, sousCondition: true }, { rubrique: R.inj("Services", R.UNIT, 2), comptes: [BigInt(705), BigInt(706), BigInt(7081), BigInt(7082), BigInt(7083), BigInt(7084), BigInt(7085), BigInt(7086)], enDeduction: false, sousCondition: false }, { rubrique: R.inj("Services", R.UNIT, 2), comptes: [BigInt(7087), BigInt(7088)], enDeduction: false, sousCondition: true }, { rubrique: R.inj("Marchandises", R.UNIT, 0), comptes: [BigInt(7097)], enDeduction: true, sousCondition: false }, { rubrique: R.inj("Biens", R.UNIT, 1), comptes: [BigInt(7091), BigInt(7092)], enDeduction: true, sousCondition: false }, { rubrique: R.inj("Biens", R.UNIT, 1), comptes: [BigInt(7094)], enDeduction: true, sousCondition: true }, { rubrique: R.inj("Services", R.UNIT, 2), comptes: [BigInt(7094)], enDeduction: true, sousCondition: true }, { rubrique: R.inj("Services", R.UNIT, 2), comptes: [BigInt(7095), BigInt(7096)], enDeduction: true, sousCondition: false }, { rubrique: R.inj("Services", R.UNIT, 2), comptes: [BigInt(7098)], enDeduction: true, sousCondition: true }], loc[34]] as const);
-  rubriques__1 = (r: RattachementDesVentes): RubriqueDuCompte => {
+  rubriques__1 = (r: f2050_2052Types.RattachementDesVentes): f2050_2052Types.RubriqueDuCompte => {
                    return { rubrique: r.rubrique, enDeduction: r.enDeduction, sousCondition: r.sousCondition };
   };
-  rubriques__2 = (r__1: RattachementDesVentes): boolean => {
+  rubriques__2 = (r__1: f2050_2052Types.RattachementDesVentes): boolean => {
                    let rubriques2!: ((a0: R.Integer) => boolean);
                    rubriques2 = (n: R.Integer): boolean => {
                                   let rubriques2__1!: ((a0: R.Integer) => boolean);
@@ -675,19 +509,19 @@ export function rubriquesDesVentes(rubriquesDesVentesIn: RubriquesDesVentesIn): 
 }
 
 export function casesDesListes(casesDesListesIn: CasesDesListesIn): CasesDesListes {
-  let ventesFrance!: readonly (CaseDuFormulaire)[];
-  let ventesFrance__1!: R.Option<readonly [readonly (CaseDuFormulaire)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (CaseDuFormulaire)[], R.SourcePosition];
-  let ventesExport!: readonly (CaseDuFormulaire)[];
-  let ventesExport__1!: R.Option<readonly [readonly (CaseDuFormulaire)[], R.SourcePosition]>;
-  let autresProduitsDExploitation!: readonly (CaseDuFormulaire)[];
-  let autresProduitsDExploitation__1!: R.Option<readonly [readonly (CaseDuFormulaire)[], R.SourcePosition]>;
-  let chargesDExploitation!: readonly (CaseDuFormulaire)[];
-  let chargesDExploitation__1!: R.Option<readonly [readonly (CaseDuFormulaire)[], R.SourcePosition]>;
-  let produitsFinanciers!: readonly (CaseDuFormulaire)[];
-  let produitsFinanciers__1!: R.Option<readonly [readonly (CaseDuFormulaire)[], R.SourcePosition]>;
-  let chargesFinancieres!: readonly (CaseDuFormulaire)[];
-  let chargesFinancieres__1!: R.Option<readonly [readonly (CaseDuFormulaire)[], R.SourcePosition]>;
+  let ventesFrance!: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  let ventesFrance__1!: R.Option<readonly [readonly (f2050_2052Types.CaseDuFormulaire)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2050_2052Types.CaseDuFormulaire)[], R.SourcePosition];
+  let ventesExport!: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  let ventesExport__1!: R.Option<readonly [readonly (f2050_2052Types.CaseDuFormulaire)[], R.SourcePosition]>;
+  let autresProduitsDExploitation!: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  let autresProduitsDExploitation__1!: R.Option<readonly [readonly (f2050_2052Types.CaseDuFormulaire)[], R.SourcePosition]>;
+  let chargesDExploitation!: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  let chargesDExploitation__1!: R.Option<readonly [readonly (f2050_2052Types.CaseDuFormulaire)[], R.SourcePosition]>;
+  let produitsFinanciers!: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  let produitsFinanciers__1!: R.Option<readonly [readonly (f2050_2052Types.CaseDuFormulaire)[], R.SourcePosition]>;
+  let chargesFinancieres!: readonly (f2050_2052Types.CaseDuFormulaire)[];
+  let chargesFinancieres__1!: R.Option<readonly [readonly (f2050_2052Types.CaseDuFormulaire)[], R.SourcePosition]>;
   ventesFrance__1 = R.present([[R.inj("FA", R.UNIT, 0), R.inj("FD", R.UNIT, 3), R.inj("FG", R.UNIT, 6)], loc[43]] as const);
   if (ventesFrance__1.tag === "Absent") {
     R.error("NoValue", loc[37]);
@@ -704,7 +538,7 @@ export function casesDesListes(casesDesListesIn: CasesDesListesIn): CasesDesList
     arg = ventesExport__1.value;
     ventesExport = arg[0];
   }
-  autresProduitsDExploitation__1 = R.present([[R.inj("FM", R.UNIT, 12), R.inj("FN", R.UNIT, 13), R.inj("FO", R.UNIT, 14), R.inj("FP", R.UNIT, 15), R.inj("FQ", R.UNIT, 16)], loc[45]] as const);
+  autresProduitsDExploitation__1 = R.present([[R.inj("FM", R.UNIT, 12), R.inj("FN", R.UNIT, 13), R.inj("FO", R.UNIT, 14), R.inj("FP", R.UNIT, 15), R.inj("FQ", R.UNIT, 17)], loc[45]] as const);
   if (autresProduitsDExploitation__1.tag === "Absent") {
     R.error("NoValue", loc[39]);
   }
@@ -712,7 +546,7 @@ export function casesDesListes(casesDesListesIn: CasesDesListesIn): CasesDesList
     arg = autresProduitsDExploitation__1.value;
     autresProduitsDExploitation = arg[0];
   }
-  chargesDExploitation__1 = R.present([[R.inj("FS", R.UNIT, 18), R.inj("FT", R.UNIT, 19), R.inj("FU", R.UNIT, 20), R.inj("FV", R.UNIT, 21), R.inj("FW", R.UNIT, 22), R.inj("FX", R.UNIT, 23), R.inj("FY", R.UNIT, 24), R.inj("FZ", R.UNIT, 25), R.inj("GA", R.UNIT, 26), R.inj("GB", R.UNIT, 27), R.inj("GC", R.UNIT, 28), R.inj("GD", R.UNIT, 29), R.inj("GE", R.UNIT, 30)], loc[46]] as const);
+  chargesDExploitation__1 = R.present([[R.inj("FS", R.UNIT, 19), R.inj("FT", R.UNIT, 20), R.inj("FU", R.UNIT, 21), R.inj("FV", R.UNIT, 22), R.inj("FW", R.UNIT, 23), R.inj("FX", R.UNIT, 24), R.inj("FY", R.UNIT, 25), R.inj("FZ", R.UNIT, 26), R.inj("GA", R.UNIT, 27), R.inj("GB", R.UNIT, 28), R.inj("GC", R.UNIT, 29), R.inj("GD", R.UNIT, 30), R.inj("GE", R.UNIT, 32)], loc[46]] as const);
   if (chargesDExploitation__1.tag === "Absent") {
     R.error("NoValue", loc[40]);
   }
@@ -720,7 +554,7 @@ export function casesDesListes(casesDesListesIn: CasesDesListesIn): CasesDesList
     arg = chargesDExploitation__1.value;
     chargesDExploitation = arg[0];
   }
-  produitsFinanciers__1 = R.present([[R.inj("GJ", R.UNIT, 35), R.inj("GK", R.UNIT, 36), R.inj("GL", R.UNIT, 37), R.inj("GM", R.UNIT, 38), R.inj("GN", R.UNIT, 39), R.inj("GO", R.UNIT, 40)], loc[47]] as const);
+  produitsFinanciers__1 = R.present([[R.inj("GJ", R.UNIT, 37), R.inj("GK", R.UNIT, 38), R.inj("GL", R.UNIT, 39), R.inj("GM", R.UNIT, 40), R.inj("GN", R.UNIT, 41), R.inj("GO", R.UNIT, 42)], loc[47]] as const);
   if (produitsFinanciers__1.tag === "Absent") {
     R.error("NoValue", loc[41]);
   }
@@ -728,7 +562,7 @@ export function casesDesListes(casesDesListesIn: CasesDesListesIn): CasesDesList
     arg = produitsFinanciers__1.value;
     produitsFinanciers = arg[0];
   }
-  chargesFinancieres__1 = R.present([[R.inj("GQ", R.UNIT, 42), R.inj("GR", R.UNIT, 43), R.inj("GS", R.UNIT, 44), R.inj("GT", R.UNIT, 45)], loc[48]] as const);
+  chargesFinancieres__1 = R.present([[R.inj("GQ", R.UNIT, 45), R.inj("GR", R.UNIT, 46), R.inj("GS", R.UNIT, 47), R.inj("GT", R.UNIT, 49)], loc[48]] as const);
   if (chargesFinancieres__1.tag === "Absent") {
     R.error("NoValue", loc[42]);
   }
@@ -847,7 +681,7 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
   let result1!: CasesDuTableau;
   let r__1!: R.Option<readonly [CasesDuTableau, R.SourcePosition]>;
   let arg!: readonly [CasesDuTableau, R.SourcePosition];
-  let testCasesDuTableau__1!: ((a0: CaseDuTableau) => boolean);
+  let testCasesDuTableau__1!: ((a0: f2050_2052Types.CaseDuTableau) => boolean);
   result = casesDuTableau({  });
   result1 = { cases: result.cases, formules: result.formules, resultatDeLExercice: result.resultatDeLExercice };
   r__1 = R.present([result1, loc[71]] as const);
@@ -862,7 +696,7 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
     r;
     R.error("AssertionFailed", loc[72]);
   }
-  testCasesDuTableau__1 = (c: CaseDuTableau): boolean => {
+  testCasesDuTableau__1 = (c: f2050_2052Types.CaseDuTableau): boolean => {
                             return R.eq(loc[74], c.caseDuTableau, R.inj("FA", R.UNIT, 0));
   };
   if ((!(R.find(testCasesDuTableau__1, r.cases).tag === "Present"))) {
@@ -978,7 +812,7 @@ export function testCasesDesListes(testCasesDesListesIn: TestCasesDesListesIn): 
   let result1!: CasesDesListes;
   let r__1!: R.Option<readonly [CasesDesListes, R.SourcePosition]>;
   let arg!: readonly [CasesDesListes, R.SourcePosition];
-  let testCasesDesListes__1!: ((a0: CaseDuFormulaire) => boolean);
+  let testCasesDesListes__1!: ((a0: f2050_2052Types.CaseDuFormulaire) => boolean);
   result = casesDesListes({  });
   result1 = { ventesFrance: result.ventesFrance, ventesExport: result.ventesExport, autresProduitsDExploitation: result.autresProduitsDExploitation, chargesDExploitation: result.chargesDExploitation, produitsFinanciers: result.produitsFinanciers, chargesFinancieres: result.chargesFinancieres };
   r__1 = R.present([result1, loc[95]] as const);
@@ -1013,14 +847,14 @@ export function testCasesDesListes(testCasesDesListesIn: TestCasesDesListesIn): 
     r;
     R.error("AssertionFailed", loc[102]);
   }
-  testCasesDesListes__1 = (x: CaseDuFormulaire): boolean => {
-                            return R.eq(loc[104], R.inj("GE", R.UNIT, 30), x);
+  testCasesDesListes__1 = (x: f2050_2052Types.CaseDuFormulaire): boolean => {
+                            return R.eq(loc[104], R.inj("GE", R.UNIT, 32), x);
   };
   if ((!(R.find(testCasesDesListes__1, r.chargesDExploitation).tag === "Present"))) {
     r;
     R.error("AssertionFailed", loc[103]);
   }
-  if ((!R.eq(loc[106], r.autresProduitsDExploitation, [R.inj("FM", R.UNIT, 12), R.inj("FN", R.UNIT, 13), R.inj("FO", R.UNIT, 14), R.inj("FP", R.UNIT, 15), R.inj("FQ", R.UNIT, 16)]))) {
+  if ((!R.eq(loc[106], r.autresProduitsDExploitation, [R.inj("FM", R.UNIT, 12), R.inj("FN", R.UNIT, 13), R.inj("FO", R.UNIT, 14), R.inj("FP", R.UNIT, 15), R.inj("FQ", R.UNIT, 17)]))) {
     r;
     R.error("AssertionFailed", loc[105]);
   }
@@ -1135,11 +969,11 @@ export const __tests: Record<string, () => unknown> = {
     let testCasesDuTableau1!: TestCasesDuTableau;
     let testCasesDuTableauTest!: TestCasesDuTableau;
     testCasesDuTableau1 = testCasesDuTableau({  });
-    if ((!R.eq(loc[27], testCasesDuTableau1.r.cases, [{ caseDuTableau: R.inj("FA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FC", R.UNIT, 2), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FD", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FE", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FF", R.UNIT, 5), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FI", R.UNIT, 8), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FJ", R.UNIT, 9), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FK", R.UNIT, 10), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FL", R.UNIT, 11), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FQ", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FR", R.UNIT, 17), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FS", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FT", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FU", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FV", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FW", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FX", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FY", R.UNIT, 24), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FZ", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GA", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GB", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GC", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GD", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GE", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GF", R.UNIT, 31), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GG", R.UNIT, 32), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GH", R.UNIT, 33), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GI", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GJ", R.UNIT, 35), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GK", R.UNIT, 36), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GL", R.UNIT, 37), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GM", R.UNIT, 38), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GN", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GO", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GP", R.UNIT, 41), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GQ", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GR", R.UNIT, 43), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GS", R.UNIT, 44), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GT", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GU", R.UNIT, 46), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GV", R.UNIT, 47), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GW", R.UNIT, 48), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }]))) {
+    if ((!R.eq(loc[27], testCasesDuTableau1.r.cases, [{ caseDuTableau: R.inj("FA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FC", R.UNIT, 2), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FD", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FE", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FF", R.UNIT, 5), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FI", R.UNIT, 8), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FJ", R.UNIT, 9), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("France", R.UNIT, 0) }, { caseDuTableau: R.inj("FK", R.UNIT, 10), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Exportations", R.UNIT, 1) }, { caseDuTableau: R.inj("FL", R.UNIT, 11), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("TotalDesColonnes", R.UNIT, 2) }, { caseDuTableau: R.inj("FM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FQ", R.UNIT, 17), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FR", R.UNIT, 18), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FS", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FT", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FU", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FV", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FW", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FX", R.UNIT, 24), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FY", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("FZ", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GA", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GB", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GC", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GD", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GE", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GF", R.UNIT, 33), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GG", R.UNIT, 34), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GH", R.UNIT, 35), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GI", R.UNIT, 36), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GJ", R.UNIT, 37), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GK", R.UNIT, 38), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GL", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GM", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GN", R.UNIT, 41), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GO", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GP", R.UNIT, 44), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GQ", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GR", R.UNIT, 46), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GS", R.UNIT, 47), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GT", R.UNIT, 49), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GU", R.UNIT, 50), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GV", R.UNIT, 51), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }, { caseDuTableau: R.inj("GW", R.UNIT, 52), role: R.inj("Resultat", R.UNIT, 2), colonne: R.inj("ColonneUnique", R.UNIT, 3) }]))) {
       testCasesDuTableau1;
       R.error("AssertionFailed", loc[27], "Automatic test for cases: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[28], testCasesDuTableau1.r.formules, [{ caseDuTableau: R.inj("GG", R.UNIT, 32), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 17), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 31), retranche: true }] }, { caseDuTableau: R.inj("GV", R.UNIT, 47), termes: [{ caseDuTableau: R.inj("GP", R.UNIT, 41), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 46), retranche: true }] }, { caseDuTableau: R.inj("GW", R.UNIT, 48), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 17), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 31), retranche: true }, { caseDuTableau: R.inj("GH", R.UNIT, 33), retranche: false }, { caseDuTableau: R.inj("GI", R.UNIT, 34), retranche: true }, { caseDuTableau: R.inj("GP", R.UNIT, 41), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 46), retranche: true }] }]))) {
+    if ((!R.eq(loc[28], testCasesDuTableau1.r.formules, [{ caseDuTableau: R.inj("GG", R.UNIT, 34), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 18), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 33), retranche: true }] }, { caseDuTableau: R.inj("GV", R.UNIT, 51), termes: [{ caseDuTableau: R.inj("GP", R.UNIT, 44), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 50), retranche: true }] }, { caseDuTableau: R.inj("GW", R.UNIT, 52), termes: [{ caseDuTableau: R.inj("FR", R.UNIT, 18), retranche: false }, { caseDuTableau: R.inj("GF", R.UNIT, 33), retranche: true }, { caseDuTableau: R.inj("GH", R.UNIT, 35), retranche: false }, { caseDuTableau: R.inj("GI", R.UNIT, 36), retranche: true }, { caseDuTableau: R.inj("GP", R.UNIT, 44), retranche: false }, { caseDuTableau: R.inj("GU", R.UNIT, 50), retranche: true }] }]))) {
       testCasesDuTableau1;
       R.error("AssertionFailed", loc[28], "Automatic test for formules: inconsistency between interpreter and runtime detected");
     }
@@ -1206,19 +1040,19 @@ export const __tests: Record<string, () => unknown> = {
       testCasesDesListes1;
       R.error("AssertionFailed", loc[38], "Automatic test for ventes_export: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[39], testCasesDesListes1.r.autresProduitsDExploitation, [R.inj("FM", R.UNIT, 12), R.inj("FN", R.UNIT, 13), R.inj("FO", R.UNIT, 14), R.inj("FP", R.UNIT, 15), R.inj("FQ", R.UNIT, 16)]))) {
+    if ((!R.eq(loc[39], testCasesDesListes1.r.autresProduitsDExploitation, [R.inj("FM", R.UNIT, 12), R.inj("FN", R.UNIT, 13), R.inj("FO", R.UNIT, 14), R.inj("FP", R.UNIT, 15), R.inj("FQ", R.UNIT, 17)]))) {
       testCasesDesListes1;
       R.error("AssertionFailed", loc[39], "Automatic test for autres_produits_d_exploitation: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[40], testCasesDesListes1.r.chargesDExploitation, [R.inj("FS", R.UNIT, 18), R.inj("FT", R.UNIT, 19), R.inj("FU", R.UNIT, 20), R.inj("FV", R.UNIT, 21), R.inj("FW", R.UNIT, 22), R.inj("FX", R.UNIT, 23), R.inj("FY", R.UNIT, 24), R.inj("FZ", R.UNIT, 25), R.inj("GA", R.UNIT, 26), R.inj("GB", R.UNIT, 27), R.inj("GC", R.UNIT, 28), R.inj("GD", R.UNIT, 29), R.inj("GE", R.UNIT, 30)]))) {
+    if ((!R.eq(loc[40], testCasesDesListes1.r.chargesDExploitation, [R.inj("FS", R.UNIT, 19), R.inj("FT", R.UNIT, 20), R.inj("FU", R.UNIT, 21), R.inj("FV", R.UNIT, 22), R.inj("FW", R.UNIT, 23), R.inj("FX", R.UNIT, 24), R.inj("FY", R.UNIT, 25), R.inj("FZ", R.UNIT, 26), R.inj("GA", R.UNIT, 27), R.inj("GB", R.UNIT, 28), R.inj("GC", R.UNIT, 29), R.inj("GD", R.UNIT, 30), R.inj("GE", R.UNIT, 32)]))) {
       testCasesDesListes1;
       R.error("AssertionFailed", loc[40], "Automatic test for charges_d_exploitation: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[41], testCasesDesListes1.r.produitsFinanciers, [R.inj("GJ", R.UNIT, 35), R.inj("GK", R.UNIT, 36), R.inj("GL", R.UNIT, 37), R.inj("GM", R.UNIT, 38), R.inj("GN", R.UNIT, 39), R.inj("GO", R.UNIT, 40)]))) {
+    if ((!R.eq(loc[41], testCasesDesListes1.r.produitsFinanciers, [R.inj("GJ", R.UNIT, 37), R.inj("GK", R.UNIT, 38), R.inj("GL", R.UNIT, 39), R.inj("GM", R.UNIT, 40), R.inj("GN", R.UNIT, 41), R.inj("GO", R.UNIT, 42)]))) {
       testCasesDesListes1;
       R.error("AssertionFailed", loc[41], "Automatic test for produits_financiers: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[42], testCasesDesListes1.r.chargesFinancieres, [R.inj("GQ", R.UNIT, 42), R.inj("GR", R.UNIT, 43), R.inj("GS", R.UNIT, 44), R.inj("GT", R.UNIT, 45)]))) {
+    if ((!R.eq(loc[42], testCasesDesListes1.r.chargesFinancieres, [R.inj("GQ", R.UNIT, 45), R.inj("GR", R.UNIT, 46), R.inj("GS", R.UNIT, 47), R.inj("GT", R.UNIT, 49)]))) {
       testCasesDesListes1;
       R.error("AssertionFailed", loc[42], "Automatic test for charges_financières: inconsistency between interpreter and runtime detected");
     }
@@ -1227,3 +1061,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2050_2052_types.js'

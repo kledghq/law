@@ -17,279 +17,214 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ca12CadreViTypes from "./Ca12_cadre_vi_types.js"
 import * as ca12_2025Arrondis from "./Ca12_2025_arrondis.js"
+import * as ca12CadreITypes from "./Ca12_cadre_i_types.js"
 import * as ca12_2025CadreI from "./Ca12_2025_cadre_i.js"
+import * as ca12CadreIiTypes from "./Ca12_cadre_ii_types.js"
 import * as ca12_2025CadreIi from "./Ca12_2025_cadre_ii.js"
 import * as ca12_2025CadreIii from "./Ca12_2025_cadre_iii.js"
 import * as cgian2_242_0C from "./Cgian2_242_0_c.js"
 import * as ca12_2025CadreVii from "./Ca12_2025_cadre_vii.js"
 
-const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 40, 12, 40, 27, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
-const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
-const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
-const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
-const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
-const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
-const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
-const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 46, 12, 46, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
-const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 47, 12, 47, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 42, 12, 42, 27, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 46, 12, 46, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_i.catala_fr", 47, 12, 47, 20, ["Formulaire n° 3517-S-SD 2025, cadre I : TVA brute"])
+const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 44, 12, 44, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 45, 12, 45, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 46, 12, 46, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 47, 12, 47, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 48, 12, 48, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
+const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_ii.catala_fr", 49, 12, 49, 20, ["Formulaire n° 3517-S-SD 2025, cadre II : TVA déductible"])
 const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_iii.catala_fr", 37, 12, 37, 20, ["Formulaire n° 3517-S-SD 2025, cadre III : TVA nette"])
 const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_iii.catala_fr", 38, 12, 38, 20, ["Formulaire n° 3517-S-SD 2025, cadre III : TVA nette"])
 const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_iii.catala_fr", 39, 12, 39, 20, ["Formulaire n° 3517-S-SD 2025, cadre III : TVA nette"])
 const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_iii.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD 2025, cadre III : TVA nette"])
 const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_iii.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2025, cadre III : TVA nette"])
 const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_iii.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2025, cadre III : TVA nette"])
-const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 77, 12, 77, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 78, 12, 78, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 79, 12, 79, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 80, 12, 80, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 81, 12, 81, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 82, 12, 82, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 83, 12, 83, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 84, 12, 84, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 85, 12, 85, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 88, 12, 88, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 89, 12, 89, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 90, 12, 90, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 91, 12, 91, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 92, 12, 92, 30, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 93, 12, 93, 31, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 108, 12, 108, 16, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 136, 12, 136, 31, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 137, 12, 137, 34, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 140, 12, 140, 39, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 141, 12, 141, 29, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 142, 12, 142, 35, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 143, 12, 143, 35, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 144, 12, 144, 17, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 145, 12, 145, 36, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 146, 12, 146, 43, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 147, 12, 147, 38, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P46 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 148, 12, 148, 33, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P47 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 149, 12, 149, 33, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P48 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 150, 12, 150, 38, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P49 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 151, 12, 151, 41, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P50 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 153, 12, 153, 31, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P51 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 154, 12, 154, 37, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P52 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 155, 12, 155, 34, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P53 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 225, 30, 225, 38, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P54 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 229, 5, 230, 92, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P55 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 234, 5, 237, 59, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P56 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 241, 30, 241, 60, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P57 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 246, 5, 247, 46, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P58 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 248, 30, 248, 76, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P59 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 251, 30, 251, 49, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P60 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 252, 30, 252, 59, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P61 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 253, 30, 253, 53, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P62 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 255, 30, 255, 65, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P63 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 256, 30, 256, 53, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P64 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 259, 30, 259, 60, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P65 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 263, 5, 265, 14, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P66 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 269, 40, 269, 68, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P67 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 270, 41, 270, 69, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P68 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 277, 41, 277, 49, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P69 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 278, 44, 278, 47, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P70 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 279, 49, 279, 52, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P71 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 280, 39, 280, 42, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P72 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 281, 45, 281, 48, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P73 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 282, 45, 282, 48, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P74 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 286, 27, 286, 31, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P75 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 289, 46, 289, 49, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P76 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 290, 53, 290, 56, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P77 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 291, 48, 291, 51, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P78 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 292, 43, 292, 46, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P79 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 293, 43, 293, 46, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P80 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 295, 48, 295, 51, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P81 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 297, 51, 297, 54, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P82 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 301, 41, 301, 44, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P83 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 302, 47, 302, 50, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P84 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 303, 44, 303, 47, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P85 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 310, 5, 318, 21, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P86 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 337, 12, 337, 28, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P87 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 338, 12, 338, 29, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P88 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 340, 12, 340, 30, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P89 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 346, 5, 348, 20, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P90 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 350, 5, 352, 20, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P91 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 354, 5, 354, 74, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P92 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 396, 11, 396, 25, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P93 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 397, 12, 397, 19, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P94 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 398, 12, 398, 20, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P95 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 399, 12, 399, 21, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P96 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 400, 12, 400, 21, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P97 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 401, 12, 401, 20, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P98 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 407, 5, 407, 96, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P99 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 409, 29, 414, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P100 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 416, 30, 423, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P101 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 426, 31, 431, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P102 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 435, 31, 440, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P103 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 443, 30, 455, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P104 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 463, 12, 463, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P105 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 466, 23, 478, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P106 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 479, 3, 479, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P107 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 480, 3, 480, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P108 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 481, 3, 481, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P109 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 482, 3, 482, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P110 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 483, 3, 483, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P111 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 484, 3, 484, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P112 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 485, 3, 485, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P113 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 487, 3, 487, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P114 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 488, 3, 488, 49, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P115 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 492, 12, 492, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P116 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 497, 23, 509, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P117 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 510, 3, 510, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P118 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 511, 3, 511, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P119 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 512, 3, 512, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P120 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 513, 3, 513, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P121 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 514, 3, 514, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P122 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 515, 3, 515, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P123 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 516, 3, 516, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P124 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 518, 3, 518, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P125 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 519, 3, 519, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P126 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 523, 12, 523, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P127 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 526, 23, 538, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P128 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 539, 3, 539, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P129 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 540, 3, 540, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P130 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 541, 3, 541, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P131 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 545, 12, 545, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P132 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 546, 12, 546, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P133 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 549, 25, 549, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P134 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 550, 25, 550, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P135 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 551, 3, 551, 28, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P136 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 552, 3, 552, 28, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P137 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 556, 12, 556, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P138 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 559, 23, 559, 57, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P139 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 560, 3, 560, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P140 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 560, 13, 560, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P141 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 561, 3, 561, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P142 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 561, 13, 561, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P143 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 562, 3, 562, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P144 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 562, 13, 562, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P145 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 563, 3, 563, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P146 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 563, 13, 563, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P147 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 564, 3, 564, 44, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P148 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 564, 13, 564, 44, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P149 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 565, 3, 565, 27, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P150 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 565, 13, 565, 27, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P151 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 566, 3, 566, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P152 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 566, 13, 566, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P153 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 567, 3, 567, 42, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P154 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 567, 13, 567, 42, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P155 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 568, 3, 568, 47, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P156 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 568, 13, 568, 47, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P157 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 569, 3, 569, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P158 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 569, 13, 569, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P159 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 570, 3, 570, 40, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P160 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 570, 13, 570, 40, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P161 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 571, 3, 571, 46, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P162 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 571, 13, 571, 46, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P163 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 572, 3, 572, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P164 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 572, 13, 572, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P165 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 578, 12, 578, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P166 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 579, 12, 579, 21, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P167 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 583, 23, 586, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P168 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 587, 3, 587, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P169 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 588, 3, 588, 32, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P170 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 589, 3, 589, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P171 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 590, 31, 591, 84, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P172 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 592, 3, 592, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P173 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 598, 12, 598, 14, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P174 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 599, 12, 599, 18, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P175 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 603, 24, 624, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P176 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 625, 3, 625, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P177 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 626, 3, 626, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P178 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 627, 3, 627, 44, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P179 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 628, 3, 628, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P180 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 629, 3, 629, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P181 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 630, 3, 630, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P182 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 632, 3, 632, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P183 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 633, 3, 633, 53, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P184 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 634, 3, 634, 54, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P185 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 638, 28, 659, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P186 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 660, 3, 660, 53, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P187 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 661, 3, 661, 53, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P188 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 662, 3, 662, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P189 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 663, 3, 663, 52, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P190 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 664, 3, 664, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
-const $P191 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 665, 3, 665, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 79, 12, 79, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 80, 12, 80, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 81, 12, 81, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 82, 12, 82, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 83, 12, 83, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 84, 12, 84, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 85, 12, 85, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 86, 12, 86, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 87, 12, 87, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 90, 12, 90, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 91, 12, 91, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 92, 12, 92, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 93, 12, 93, 20, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 94, 12, 94, 30, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 95, 12, 95, 31, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 100, 12, 100, 16, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 103, 12, 103, 31, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 104, 12, 104, 34, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 107, 12, 107, 39, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 108, 12, 108, 29, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 109, 12, 109, 35, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 110, 12, 110, 35, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 111, 12, 111, 17, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 112, 12, 112, 36, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 113, 12, 113, 43, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 114, 12, 114, 38, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P46 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 115, 12, 115, 33, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P47 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 116, 12, 116, 33, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P48 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 117, 12, 117, 38, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P49 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 118, 12, 118, 41, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P50 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 120, 12, 120, 31, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P51 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 121, 12, 121, 37, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P52 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 122, 12, 122, 34, ["Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P53 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 192, 30, 192, 38, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P54 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 196, 5, 197, 92, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P55 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 201, 5, 204, 59, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P56 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 208, 30, 208, 60, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P57 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 213, 5, 214, 46, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P58 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 215, 30, 215, 76, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P59 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 218, 30, 218, 49, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P60 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 219, 30, 219, 59, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P61 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 220, 30, 220, 53, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P62 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 222, 30, 222, 65, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P63 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 223, 30, 223, 53, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P64 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 226, 30, 226, 60, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P65 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 230, 5, 232, 14, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P66 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 236, 40, 236, 68, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P67 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 237, 41, 237, 69, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P68 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 244, 41, 244, 49, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P69 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 245, 44, 245, 47, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P70 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 246, 49, 246, 52, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P71 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 247, 39, 247, 42, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P72 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 248, 45, 248, 48, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P73 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 249, 45, 249, 48, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P74 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 253, 27, 253, 31, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P75 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 256, 46, 256, 49, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P76 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 257, 53, 257, 56, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P77 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 258, 48, 258, 51, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P78 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 259, 43, 259, 46, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P79 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 260, 43, 260, 46, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P80 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 262, 48, 262, 51, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P81 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 264, 51, 264, 54, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P82 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 268, 41, 268, 44, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P83 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 269, 47, 269, 50, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P84 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 270, 44, 270, 47, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P85 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 277, 5, 285, 21, ["Notice", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P86 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 304, 12, 304, 28, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P87 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 305, 12, 305, 29, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P88 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 307, 12, 307, 30, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P89 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 313, 5, 315, 20, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P90 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 317, 5, 319, 20, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P91 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 321, 5, 321, 74, ["Acomptes déduits", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P92 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 363, 11, 363, 25, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P93 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 364, 12, 364, 19, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P94 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 365, 12, 365, 20, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P95 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 366, 12, 366, 21, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P96 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 367, 12, 367, 21, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P97 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 368, 12, 368, 20, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P98 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 374, 5, 374, 96, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P99 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 376, 29, 381, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P100 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 383, 30, 390, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P101 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 393, 31, 398, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P102 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 402, 31, 407, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P103 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 410, 30, 422, 4, ["Cadres de la déclaration", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P104 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 430, 12, 430, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P105 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 433, 23, 445, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P106 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 446, 3, 446, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P107 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 447, 3, 447, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P108 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 448, 3, 448, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P109 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 449, 3, 449, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P110 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 450, 3, 450, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P111 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 451, 3, 451, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P112 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 452, 3, 452, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P113 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 454, 3, 454, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P114 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 455, 3, 455, 49, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P115 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 459, 12, 459, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P116 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 464, 23, 476, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P117 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 477, 3, 477, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P118 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 478, 3, 478, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P119 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 479, 3, 479, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P120 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 480, 3, 480, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P121 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 481, 3, 481, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P122 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 482, 3, 482, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P123 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 483, 3, 483, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P124 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 485, 3, 485, 30, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P125 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 486, 3, 486, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P126 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 490, 12, 490, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P127 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 493, 23, 505, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P128 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 506, 3, 506, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P129 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 507, 3, 507, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P130 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 508, 3, 508, 29, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P131 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 512, 12, 512, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P132 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 513, 12, 513, 15, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P133 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 516, 25, 516, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P134 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 517, 25, 517, 74, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P135 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 518, 3, 518, 28, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P136 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 519, 3, 519, 28, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P137 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 523, 12, 523, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P138 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 526, 23, 526, 57, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P139 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 527, 3, 527, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P140 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 527, 13, 527, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P141 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 528, 3, 528, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P142 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 528, 13, 528, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P143 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 529, 3, 529, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P144 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 529, 13, 529, 48, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P145 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 530, 3, 530, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P146 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 530, 13, 530, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P147 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 531, 3, 531, 44, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P148 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 531, 13, 531, 44, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P149 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 532, 3, 532, 27, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P150 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 532, 13, 532, 27, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P151 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 533, 3, 533, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P152 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 533, 13, 533, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P153 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 534, 3, 534, 42, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P154 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 534, 13, 534, 42, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P155 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 535, 3, 535, 47, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P156 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 535, 13, 535, 47, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P157 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 536, 3, 536, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P158 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 536, 13, 536, 50, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P159 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 537, 3, 537, 40, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P160 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 537, 13, 537, 40, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P161 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 538, 3, 538, 46, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P162 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 538, 13, 538, 46, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P163 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 539, 3, 539, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P164 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 539, 13, 539, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P165 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 545, 12, 545, 13, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P166 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 546, 12, 546, 21, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P167 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 550, 23, 553, 35, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P168 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 554, 3, 554, 31, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P169 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 555, 3, 555, 32, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P170 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 556, 3, 556, 33, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P171 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 557, 31, 558, 84, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P172 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 559, 3, 559, 45, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P173 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 565, 12, 565, 14, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P174 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 566, 12, 566, 18, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P175 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 570, 24, 591, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P176 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 592, 3, 592, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P177 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 593, 3, 593, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P178 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 594, 3, 594, 44, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P179 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 595, 3, 595, 38, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P180 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 596, 3, 596, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P181 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 597, 3, 597, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P182 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 599, 3, 599, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P183 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 600, 3, 600, 53, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P184 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 601, 3, 601, 54, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P185 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 605, 28, 626, 4, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P186 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 627, 3, 627, 53, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P187 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 628, 3, 628, 53, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P188 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 629, 3, 629, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P189 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 630, 3, 630, 52, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P190 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 631, 3, 631, 51, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
+const $P191 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vi.catala_fr", 632, 3, 632, 43, ["Tests", "Formulaire n° 3517-S-SD 2025, cadre VI : Récapitulation"])
 const $P192 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 45, 12, 45, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
 const $P193 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 46, 12, 46, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
 const $P194 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 47, 12, 47, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
 const $P195 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 48, 12, 48, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
 const $P196 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 49, 12, 49, 18, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
 const $P197 = R.pos("formulaires/dgfip/3517_s_sd/2025/article_cadre_vii.catala_fr", 50, 12, 50, 35, ["Formulaire n° 3517-S-SD 2025, cadre VII : Demande de remboursement"])
-
-export type LigneDuCadreVI =
-  | R.Enum<"LigneX5", R.Unit>
-  | R.Enum<"Ligne50", R.Unit>
-  | R.Enum<"Ligne54", R.Unit>
-  | R.Enum<"Ligne51", R.Unit>
-  | R.Enum<"Ligne52", R.Unit>
-  | R.Enum<"LigneZ5", R.Unit>
-  | R.Enum<"LigneY5", R.Unit>
-  | R.Enum<"Ligne56", R.Unit>;
-export const LigneDuCadreVI = {
-  LigneX5: (v: R.Unit): LigneDuCadreVI => R.inj("LigneX5", v, 0),
-  Ligne50: (v: R.Unit): LigneDuCadreVI => R.inj("Ligne50", v, 1),
-  Ligne54: (v: R.Unit): LigneDuCadreVI => R.inj("Ligne54", v, 2),
-  Ligne51: (v: R.Unit): LigneDuCadreVI => R.inj("Ligne51", v, 3),
-  Ligne52: (v: R.Unit): LigneDuCadreVI => R.inj("Ligne52", v, 4),
-  LigneZ5: (v: R.Unit): LigneDuCadreVI => R.inj("LigneZ5", v, 5),
-  LigneY5: (v: R.Unit): LigneDuCadreVI => R.inj("LigneY5", v, 6),
-  Ligne56: (v: R.Unit): LigneDuCadreVI => R.inj("Ligne56", v, 7),
-} as const
-
-export type Ligne =
-  | R.Enum<"L24", R.Unit>
-  | R.Enum<"L33", R.Unit>
-  | R.Enum<"L35", R.Unit>
-  | R.Enum<"L49", R.Unit>
-  | R.Enum<"L50", R.Unit>
-  | R.Enum<"L51", R.Unit>
-  | R.Enum<"L54", R.Unit>
-  | R.Enum<"L55", R.Unit>
-  | R.Enum<"L56", R.Unit>
-  | R.Enum<"L57", R.Unit>
-  | R.Enum<"LX4", R.Unit>
-  | R.Enum<"LX5", R.Unit>
-  | R.Enum<"LY4", R.Unit>
-  | R.Enum<"LY5", R.Unit>
-  | R.Enum<"LZ4", R.Unit>
-  | R.Enum<"LZ5", R.Unit>;
-export const Ligne = {
-  L24: (v: R.Unit): Ligne => R.inj("L24", v, 0),
-  L33: (v: R.Unit): Ligne => R.inj("L33", v, 1),
-  L35: (v: R.Unit): Ligne => R.inj("L35", v, 2),
-  L49: (v: R.Unit): Ligne => R.inj("L49", v, 3),
-  L50: (v: R.Unit): Ligne => R.inj("L50", v, 4),
-  L51: (v: R.Unit): Ligne => R.inj("L51", v, 5),
-  L54: (v: R.Unit): Ligne => R.inj("L54", v, 6),
-  L55: (v: R.Unit): Ligne => R.inj("L55", v, 7),
-  L56: (v: R.Unit): Ligne => R.inj("L56", v, 8),
-  L57: (v: R.Unit): Ligne => R.inj("L57", v, 9),
-  LX4: (v: R.Unit): Ligne => R.inj("LX4", v, 10),
-  LX5: (v: R.Unit): Ligne => R.inj("LX5", v, 11),
-  LY4: (v: R.Unit): Ligne => R.inj("LY4", v, 12),
-  LY5: (v: R.Unit): Ligne => R.inj("LY5", v, 13),
-  LZ4: (v: R.Unit): Ligne => R.inj("LZ4", v, 14),
-  LZ5: (v: R.Unit): Ligne => R.inj("LZ5", v, 15),
-} as const
-
-export type Cadre =
-  | R.Enum<"CadreVII", R.Unit>;
-export const Cadre = {
-  CadreVII: (v: R.Unit): Cadre => R.inj("CadreVII", v, 0),
-} as const
-
-export type Unite =
-  | R.Enum<"Euro", R.Unit>;
-export const Unite = {
-  Euro: (v: R.Unit): Unite => R.inj("Euro", v, 0),
-} as const
 
 export interface Recapitulation {
   readonly ligne49: R.Money;
@@ -314,23 +249,23 @@ export interface CodeDeCase {
 }
 
 export interface OuSeDeclarent {
-  readonly cadreDeLaDemande: Cadre;
-  readonly ligneDuRemboursement: Ligne;
-  readonly ligneDuSoldeExcedentaire: Ligne;
-  readonly ligneDuDecompte: Ligne;
-  readonly ligneDuCreditReporte: Ligne;
-  readonly ligneDuReportSuivant: Ligne;
-  readonly unite: Unite;
-  readonly totalDuCreditDAccise: Ligne;
-  readonly ligneDuCreditDAcciseImpute: Ligne;
-  readonly totalDuReliquatDAccise: Ligne;
-  readonly totalDeLAcciseDue: Ligne;
-  readonly ligneDeLAcciseDue: Ligne;
-  readonly ligneDesTaxesAssimilees: Ligne;
-  readonly ligneDeLaBaseDesAcomptes: Ligne;
-  readonly ligneDeLaTvaDue: Ligne;
-  readonly ligneDeLaTvaNetteDue: Ligne;
-  readonly ligneDuTotalAPayer: Ligne;
+  readonly cadreDeLaDemande: ca12CadreViTypes.Cadre;
+  readonly ligneDuRemboursement: ca12CadreViTypes.Ligne;
+  readonly ligneDuSoldeExcedentaire: ca12CadreViTypes.Ligne;
+  readonly ligneDuDecompte: ca12CadreViTypes.Ligne;
+  readonly ligneDuCreditReporte: ca12CadreViTypes.Ligne;
+  readonly ligneDuReportSuivant: ca12CadreViTypes.Ligne;
+  readonly unite: ca12CadreViTypes.Unite;
+  readonly totalDuCreditDAccise: ca12CadreViTypes.Ligne;
+  readonly ligneDuCreditDAcciseImpute: ca12CadreViTypes.Ligne;
+  readonly totalDuReliquatDAccise: ca12CadreViTypes.Ligne;
+  readonly totalDeLAcciseDue: ca12CadreViTypes.Ligne;
+  readonly ligneDeLAcciseDue: ca12CadreViTypes.Ligne;
+  readonly ligneDesTaxesAssimilees: ca12CadreViTypes.Ligne;
+  readonly ligneDeLaBaseDesAcomptes: ca12CadreViTypes.Ligne;
+  readonly ligneDeLaTvaDue: ca12CadreViTypes.Ligne;
+  readonly ligneDeLaTvaNetteDue: ca12CadreViTypes.Ligne;
+  readonly ligneDuTotalAPayer: ca12CadreViTypes.Ligne;
 }
 
 export interface AcomptesDeduits {
@@ -393,7 +328,7 @@ export interface RecapitulationIn {
 }
 
 export interface CodeDeCaseIn {
-  readonly ligneIn: LigneDuCadreVI;
+  readonly ligneIn: ca12CadreViTypes.LigneDuCadreVI;
 }
 
 export interface OuSeDeclarentIn {
@@ -661,7 +596,7 @@ export function recapitulation(recapitulationIn: RecapitulationIn): Recapitulati
 }
 
 export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
-  let ligne!: LigneDuCadreVI;
+  let ligne!: ca12CadreViTypes.LigneDuCadreVI;
   let code!: R.Integer;
   let code__1!: R.Integer;
   let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
@@ -703,41 +638,41 @@ export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
 }
 
 export function ouSeDeclarent(ouSeDeclarentIn: OuSeDeclarentIn): OuSeDeclarent {
-  let cadreDeLaDemande!: Cadre;
-  let cadreDeLaDemande__1!: R.Option<readonly [Cadre, R.SourcePosition]>;
+  let cadreDeLaDemande!: ca12CadreViTypes.Cadre;
+  let cadreDeLaDemande__1!: R.Option<readonly [ca12CadreViTypes.Cadre, R.SourcePosition]>;
   let arg!: any;
-  let ligneDuRemboursement!: Ligne;
-  let ligneDuRemboursement__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDuSoldeExcedentaire!: Ligne;
-  let ligneDuSoldeExcedentaire__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDuDecompte!: Ligne;
-  let ligneDuDecompte__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDuCreditReporte!: Ligne;
-  let ligneDuCreditReporte__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDuReportSuivant!: Ligne;
-  let ligneDuReportSuivant__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let unite!: Unite;
-  let unite__1!: R.Option<readonly [Unite, R.SourcePosition]>;
-  let totalDuCreditDAccise!: Ligne;
-  let totalDuCreditDAccise__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDuCreditDAcciseImpute!: Ligne;
-  let ligneDuCreditDAcciseImpute__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let totalDuReliquatDAccise!: Ligne;
-  let totalDuReliquatDAccise__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let totalDeLAcciseDue!: Ligne;
-  let totalDeLAcciseDue__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDeLAcciseDue!: Ligne;
-  let ligneDeLAcciseDue__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDesTaxesAssimilees!: Ligne;
-  let ligneDesTaxesAssimilees__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDeLaBaseDesAcomptes!: Ligne;
-  let ligneDeLaBaseDesAcomptes__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDeLaTvaDue!: Ligne;
-  let ligneDeLaTvaDue__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDeLaTvaNetteDue!: Ligne;
-  let ligneDeLaTvaNetteDue__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligneDuTotalAPayer!: Ligne;
-  let ligneDuTotalAPayer__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
+  let ligneDuRemboursement!: ca12CadreViTypes.Ligne;
+  let ligneDuRemboursement__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDuSoldeExcedentaire!: ca12CadreViTypes.Ligne;
+  let ligneDuSoldeExcedentaire__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDuDecompte!: ca12CadreViTypes.Ligne;
+  let ligneDuDecompte__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDuCreditReporte!: ca12CadreViTypes.Ligne;
+  let ligneDuCreditReporte__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDuReportSuivant!: ca12CadreViTypes.Ligne;
+  let ligneDuReportSuivant__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let unite!: ca12CadreViTypes.Unite;
+  let unite__1!: R.Option<readonly [ca12CadreViTypes.Unite, R.SourcePosition]>;
+  let totalDuCreditDAccise!: ca12CadreViTypes.Ligne;
+  let totalDuCreditDAccise__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDuCreditDAcciseImpute!: ca12CadreViTypes.Ligne;
+  let ligneDuCreditDAcciseImpute__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let totalDuReliquatDAccise!: ca12CadreViTypes.Ligne;
+  let totalDuReliquatDAccise__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let totalDeLAcciseDue!: ca12CadreViTypes.Ligne;
+  let totalDeLAcciseDue__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDeLAcciseDue!: ca12CadreViTypes.Ligne;
+  let ligneDeLAcciseDue__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDesTaxesAssimilees!: ca12CadreViTypes.Ligne;
+  let ligneDesTaxesAssimilees__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDeLaBaseDesAcomptes!: ca12CadreViTypes.Ligne;
+  let ligneDeLaBaseDesAcomptes__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDeLaTvaDue!: ca12CadreViTypes.Ligne;
+  let ligneDeLaTvaDue__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDeLaTvaNetteDue!: ca12CadreViTypes.Ligne;
+  let ligneDeLaTvaNetteDue__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
+  let ligneDuTotalAPayer!: ca12CadreViTypes.Ligne;
+  let ligneDuTotalAPayer__1!: R.Option<readonly [ca12CadreViTypes.Ligne, R.SourcePosition]>;
   cadreDeLaDemande__1 = R.present([R.inj("CadreVII", R.UNIT, 0), loc[68]] as const);
   if (cadreDeLaDemande__1.tag === "Absent") {
     R.error("NoValue", loc[36]);
@@ -2123,3 +2058,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Ca12_cadre_vi_types.js'

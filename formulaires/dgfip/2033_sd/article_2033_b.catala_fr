@@ -1,5 +1,7 @@
 > Module F2033_2033_b
 
+> Usage de F2033_2033_b_types
+
 > Usage de F2033_2025_2033_b
 
 > Usage de F2033_2026_2033_b
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2033_2033_b_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -211,6 +215,160 @@ champ d'application RésultatFiscal:
 ```
 
 ```catala-metadata
+déclaration champ d'application LigneDuRetraitement:
+  entrée millésime contenu entier
+  entrée retraitement contenu F2033_2033_b_types.Retraitement
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.LigneDuRetraitement
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.LigneDuRetraitement
+  résultat ligne contenu F2033_2033_b_types.LigneDuTableau
+  résultat dont contenu optionnel de F2033_2033_b_types.LigneDont
+  résultat réintégration contenu booléen
+```
+
+```catala
+champ d'application LigneDuRetraitement:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.LigneDuRetraitement avec {
+      -- retraitement: retraitement
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.LigneDuRetraitement avec {
+      -- retraitement: retraitement
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+  définition dont égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dont
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.dont
+      -- Absent: impossible
+  définition réintégration égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.réintégration
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.réintégration
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDuTableau:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.CasesDuTableau
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.CasesDuTableau
+  résultat cases contenu liste de F2033_2033_b_types.CaseDuTableau
+  résultat formules contenu liste de F2033_2033_b_types.Formule
+  résultat résultat_de_l_exercice contenu optionnel de F2033_2033_b_types.CaseDuFormulaire
+```
+
+```catala
+champ d'application CasesDuTableau:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.CasesDuTableau avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.CasesDuTableau avec {
+    }) sinon Absent
+  définition cases égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cases
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cases
+      -- Absent: impossible
+  définition formules égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.formules
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.formules
+      -- Absent: impossible
+  définition résultat_de_l_exercice égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.résultat_de_l_exercice
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.résultat_de_l_exercice
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDont:
+  entrée millésime contenu entier
+  entrée ligne_248 contenu argent
+  entrée ligne_655 contenu argent
+  entrée ligne_643 contenu argent
+  entrée ligne_645 contenu argent
+  entrée ligne_647 contenu argent
+  entrée ligne_648 contenu argent
+  entrée ligne_641 contenu argent
+  entrée ligne_990 contenu argent
+  entrée ligne_649 contenu argent
+  entrée ligne_330 contenu argent
+  entrée ligne_350 contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.CasesDont
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.CasesDont
+  résultat renvois contenu liste de F2033_2033_b_types.PartDUneCase
+  résultat renvois_compris contenu booléen
+```
+
+```catala
+champ d'application CasesDont:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.CasesDont avec {
+      -- ligne_248: ligne_248
+      -- ligne_655: ligne_655
+      -- ligne_643: ligne_643
+      -- ligne_645: ligne_645
+      -- ligne_647: ligne_647
+      -- ligne_648: ligne_648
+      -- ligne_641: ligne_641
+      -- ligne_990: ligne_990
+      -- ligne_649: ligne_649
+      -- ligne_330: ligne_330
+      -- ligne_350: ligne_350
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.CasesDont avec {
+      -- ligne_248: ligne_248
+      -- ligne_655: ligne_655
+      -- ligne_643: ligne_643
+      -- ligne_645: ligne_645
+      -- ligne_647: ligne_647
+      -- ligne_648: ligne_648
+      -- ligne_641: ligne_641
+      -- ligne_990: ligne_990
+      -- ligne_649: ligne_649
+      -- ligne_330: ligne_330
+      -- ligne_350: ligne_350
+    }) sinon Absent
+  définition renvois égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois
+      -- Absent: impossible
+  définition renvois_compris égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.renvois_compris
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.renvois_compris
+      -- Absent: impossible
+```
+
+```catala-metadata
 déclaration champ d'application FormulaireDéposéAuTitreDeLIR:
   entrée millésime contenu entier
   entrée impôt_sur_le_revenu contenu booléen
@@ -295,6 +453,56 @@ champ d'application ExonérationsEtAbattements:
     -- Absent:
       selon champ_2026 sous forme
       -- Présent contenu r: r.ligne_342
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CasesDesListes:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.CasesDesListes
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.CasesDesListes
+  résultat produits_d_exploitation contenu liste de F2033_2033_b_types.CaseDuFormulaire
+  résultat charges_d_exploitation contenu liste de F2033_2033_b_types.CaseDuFormulaire
+  résultat réintégrations contenu liste de F2033_2033_b_types.CaseDuCadreB
+  résultat déductions contenu liste de F2033_2033_b_types.CaseDuCadreB
+```
+
+```catala
+champ d'application CasesDesListes:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.CasesDesListes avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.CasesDesListes avec {
+    }) sinon Absent
+  définition produits_d_exploitation égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.produits_d_exploitation
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.produits_d_exploitation
+      -- Absent: impossible
+  définition charges_d_exploitation égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.charges_d_exploitation
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.charges_d_exploitation
+      -- Absent: impossible
+  définition réintégrations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.réintégrations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.réintégrations
+      -- Absent: impossible
+  définition déductions égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.déductions
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.déductions
       -- Absent: impossible
 ```
 
@@ -434,6 +642,133 @@ champ d'application TestRésultatFiscal:
 
 ```catala
 #[test]
+déclaration champ d'application TestLigneDuRetraitement:
+  résultat d_2025 contenu LigneDuRetraitement
+  résultat m_2025 contenu F2033_2025_2033_b.LigneDuRetraitement
+  résultat d_2026 contenu LigneDuRetraitement
+  résultat m_2026 contenu F2033_2026_2033_b.LigneDuRetraitement
+
+champ d'application TestLigneDuRetraitement:
+  définition d_2025 égal à résultat de LigneDuRetraitement avec {
+    -- millésime: 2025
+    -- retraitement: F2033_2033_b_types.Retraitement.ImpôtSurLesSociétés
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.LigneDuRetraitement avec {
+    -- retraitement: F2033_2033_b_types.Retraitement.ImpôtSurLesSociétés
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  assertion d_2025.dont = m_2025.dont
+  assertion d_2025.réintégration = m_2025.réintégration
+  définition d_2026 égal à résultat de LigneDuRetraitement avec {
+    -- millésime: 2026
+    -- retraitement: F2033_2033_b_types.Retraitement.ImpôtSurLesSociétés
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.LigneDuRetraitement avec {
+    -- retraitement: F2033_2033_b_types.Retraitement.ImpôtSurLesSociétés
+  }
+  assertion d_2026.ligne = m_2026.ligne
+  assertion d_2026.dont = m_2026.dont
+  assertion d_2026.réintégration = m_2026.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuTableau:
+  résultat d_2025 contenu CasesDuTableau
+  résultat m_2025 contenu F2033_2025_2033_b.CasesDuTableau
+  résultat d_2026 contenu CasesDuTableau
+  résultat m_2026 contenu F2033_2026_2033_b.CasesDuTableau
+
+champ d'application TestCasesDuTableau:
+  définition d_2025 égal à résultat de CasesDuTableau avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.CasesDuTableau avec {
+  }
+  assertion d_2025.cases = m_2025.cases
+  assertion d_2025.formules = m_2025.formules
+  assertion d_2025.résultat_de_l_exercice = m_2025.résultat_de_l_exercice
+  définition d_2026 égal à résultat de CasesDuTableau avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.CasesDuTableau avec {
+  }
+  assertion d_2026.cases = m_2026.cases
+  assertion d_2026.formules = m_2026.formules
+  assertion d_2026.résultat_de_l_exercice = m_2026.résultat_de_l_exercice
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDont:
+  résultat d_2025 contenu CasesDont
+  résultat m_2025 contenu F2033_2025_2033_b.CasesDont
+  résultat d_2026 contenu CasesDont
+  résultat m_2026 contenu F2033_2026_2033_b.CasesDont
+
+champ d'application TestCasesDont:
+  définition d_2025 égal à résultat de CasesDont avec {
+    -- millésime: 2025
+    -- ligne_248: 30 000 000 €
+    -- ligne_655: 30 000 000 €
+    -- ligne_643: 30 000 000 €
+    -- ligne_645: 30 000 000 €
+    -- ligne_647: 30 000 000 €
+    -- ligne_648: 30 000 000 €
+    -- ligne_641: 30 000 000 €
+    -- ligne_990: 30 000 000 €
+    -- ligne_649: 30 000 000 €
+    -- ligne_330: 30 000 000 €
+    -- ligne_350: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.CasesDont avec {
+    -- ligne_248: 30 000 000 €
+    -- ligne_655: 30 000 000 €
+    -- ligne_643: 30 000 000 €
+    -- ligne_645: 30 000 000 €
+    -- ligne_647: 30 000 000 €
+    -- ligne_648: 30 000 000 €
+    -- ligne_641: 30 000 000 €
+    -- ligne_990: 30 000 000 €
+    -- ligne_649: 30 000 000 €
+    -- ligne_330: 30 000 000 €
+    -- ligne_350: 30 000 000 €
+  }
+  assertion d_2025.renvois = m_2025.renvois
+  assertion d_2025.renvois_compris = m_2025.renvois_compris
+  définition d_2026 égal à résultat de CasesDont avec {
+    -- millésime: 2026
+    -- ligne_248: 30 000 000 €
+    -- ligne_655: 30 000 000 €
+    -- ligne_643: 30 000 000 €
+    -- ligne_645: 30 000 000 €
+    -- ligne_647: 30 000 000 €
+    -- ligne_648: 30 000 000 €
+    -- ligne_641: 30 000 000 €
+    -- ligne_990: 30 000 000 €
+    -- ligne_649: 30 000 000 €
+    -- ligne_330: 30 000 000 €
+    -- ligne_350: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.CasesDont avec {
+    -- ligne_248: 30 000 000 €
+    -- ligne_655: 30 000 000 €
+    -- ligne_643: 30 000 000 €
+    -- ligne_645: 30 000 000 €
+    -- ligne_647: 30 000 000 €
+    -- ligne_648: 30 000 000 €
+    -- ligne_641: 30 000 000 €
+    -- ligne_990: 30 000 000 €
+    -- ligne_649: 30 000 000 €
+    -- ligne_330: 30 000 000 €
+    -- ligne_350: 30 000 000 €
+  }
+  assertion d_2026.renvois = m_2026.renvois
+  assertion d_2026.renvois_compris = m_2026.renvois_compris
+```
+
+```catala
+#[test]
 déclaration champ d'application TestFormulaireDéposéAuTitreDeLIR:
   résultat d_2025 contenu FormulaireDéposéAuTitreDeLIR
   résultat m_2025 contenu F2033_2025_2033_b.FormulaireDéposéAuTitreDeLIR
@@ -524,4 +859,33 @@ champ d'application TestExonérationsEtAbattements:
     -- ligne_993: 30 000 000 €
   }
   assertion d_2026.ligne_342 = m_2026.ligne_342
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesListes:
+  résultat d_2025 contenu CasesDesListes
+  résultat m_2025 contenu F2033_2025_2033_b.CasesDesListes
+  résultat d_2026 contenu CasesDesListes
+  résultat m_2026 contenu F2033_2026_2033_b.CasesDesListes
+
+champ d'application TestCasesDesListes:
+  définition d_2025 égal à résultat de CasesDesListes avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.CasesDesListes avec {
+  }
+  assertion d_2025.produits_d_exploitation = m_2025.produits_d_exploitation
+  assertion d_2025.charges_d_exploitation = m_2025.charges_d_exploitation
+  assertion d_2025.réintégrations = m_2025.réintégrations
+  assertion d_2025.déductions = m_2025.déductions
+  définition d_2026 égal à résultat de CasesDesListes avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.CasesDesListes avec {
+  }
+  assertion d_2026.produits_d_exploitation = m_2026.produits_d_exploitation
+  assertion d_2026.charges_d_exploitation = m_2026.charges_d_exploitation
+  assertion d_2026.réintégrations = m_2026.réintégrations
+  assertion d_2026.déductions = m_2026.déductions
 ```

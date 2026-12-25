@@ -1,5 +1,7 @@
 > Module Ca12_2025_importations
 
+> Usage de Ca12_importations_types
+
 ## Formulaire n° 3517-S-SD 2025, importations : Entreprises réalisant des importations
 
 _Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4980.pdf, page 1._
@@ -14,14 +16,10 @@ importations en franchise de l'article 275). La périodicité de ces
 déclarations (article 287, 3 ter) n'est pas l'objet de cette partie.
 
 ```catala-metadata
-déclaration énumération Formulaire:
-  # Déclaration n° 3310-CA3-SD, régime réel normal.
-  -- DéclarationDuRégimeRéelNormal
-
 déclaration champ d'application DéclarationDesImportations:
   # Une ligne de la CA12 reçoit les importations taxables.
   résultat ligne_de_la_ca12 contenu booléen
-  résultat formulaire contenu Formulaire
+  résultat formulaire contenu Ca12_importations_types.Formulaire
 ```
 
 ```catala

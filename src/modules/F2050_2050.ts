@@ -2,11 +2,20 @@
 // of the module, without its test scopes. Do not edit.
 export {
   bilanActif,
+  casesDesRenvois,
+  casesDuTableau,
   millesimesDisponibles,
+  renvois,
 } from '../generated/F2050_2050.js'
 export type {
   BilanActif,
   BilanActifIn,
+  CasesDesRenvois,
+  CasesDesRenvoisIn,
+  CasesDuTableau,
+  CasesDuTableauIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
+  Renvois,
+  RenvoisIn,
 } from '../generated/F2050_2050.js'

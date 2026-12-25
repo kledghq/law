@@ -1,5 +1,7 @@
 > Module Cfe1447c_declaration
 
+> Usage de Cfe1447c_declaration_types
+
 > Usage de Cfe1447c_2025_declaration
 
 > Usage de Cfe1447c_2026_declaration
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Cfe1447c_declaration_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -164,6 +168,109 @@ champ d'application SalariésDeLAnnée:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application CasesDeLaDéclaration:
+  entrée millésime contenu entier
+  entrée inscrite_au_registre_de_l_artisanat contenu booléen
+  entrée surface_au_domicile contenu optionnel de décimal
+  entrée origine contenu Cfe1447c_declaration_types.OrigineDeLÉtablissement
+  entrée cadre_b1 contenu Cfe1447c_declaration_types.CadreB1
+  entrée cadre_b2 contenu Cfe1447c_declaration_types.CadreB2
+  entrée biens contenu liste de Cfe1447c_declaration_types.BienDuCadreC
+  entrée exonération contenu optionnel de Cfe1447c_declaration_types.ExonérationDuCadreD
+  interne champ_2025 contenu optionnel de Cfe1447c_2025_declaration.CasesDeLaDéclaration
+  interne champ_2026 contenu optionnel de Cfe1447c_2026_declaration.CasesDeLaDéclaration
+  résultat b1_salariés_cohérents contenu booléen
+  résultat exonéré_de_cotisation_minimum contenu booléen
+  résultat location_nue_soumise contenu booléen
+  résultat activité_saisonnière contenu booléen
+  résultat prorata_hydraulique_valide contenu booléen
+  résultat cadre_b2_dû contenu booléen
+  résultat biens_cohérents contenu booléen
+  résultat exonération_valide contenu booléen
+```
+
+```catala
+champ d'application CasesDeLaDéclaration:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Cfe1447c_2025_declaration.CasesDeLaDéclaration avec {
+      -- inscrite_au_registre_de_l_artisanat: inscrite_au_registre_de_l_artisanat
+      -- surface_au_domicile: surface_au_domicile
+      -- origine: origine
+      -- cadre_b1: cadre_b1
+      -- cadre_b2: cadre_b2
+      -- biens: biens
+      -- exonération: exonération
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Cfe1447c_2026_declaration.CasesDeLaDéclaration avec {
+      -- inscrite_au_registre_de_l_artisanat: inscrite_au_registre_de_l_artisanat
+      -- surface_au_domicile: surface_au_domicile
+      -- origine: origine
+      -- cadre_b1: cadre_b1
+      -- cadre_b2: cadre_b2
+      -- biens: biens
+      -- exonération: exonération
+    }) sinon Absent
+  définition b1_salariés_cohérents égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.b1_salariés_cohérents
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.b1_salariés_cohérents
+      -- Absent: impossible
+  définition exonéré_de_cotisation_minimum égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.exonéré_de_cotisation_minimum
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.exonéré_de_cotisation_minimum
+      -- Absent: impossible
+  définition location_nue_soumise égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.location_nue_soumise
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.location_nue_soumise
+      -- Absent: impossible
+  définition activité_saisonnière égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.activité_saisonnière
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.activité_saisonnière
+      -- Absent: impossible
+  définition prorata_hydraulique_valide égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.prorata_hydraulique_valide
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.prorata_hydraulique_valide
+      -- Absent: impossible
+  définition cadre_b2_dû égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_b2_dû
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_b2_dû
+      -- Absent: impossible
+  définition biens_cohérents égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.biens_cohérents
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.biens_cohérents
+      -- Absent: impossible
+  définition exonération_valide égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.exonération_valide
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.exonération_valide
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -298,4 +405,69 @@ champ d'application TestSalariésDeLAnnée:
     -- durée_moyenne_annuelle_de_travail: 0,5
   }
   assertion d_2026.salariés = m_2026.salariés
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDeLaDéclaration:
+  résultat d_2025 contenu CasesDeLaDéclaration
+  résultat m_2025 contenu Cfe1447c_2025_declaration.CasesDeLaDéclaration
+  résultat d_2026 contenu CasesDeLaDéclaration
+  résultat m_2026 contenu Cfe1447c_2026_declaration.CasesDeLaDéclaration
+
+champ d'application TestCasesDeLaDéclaration:
+  définition d_2025 égal à résultat de CasesDeLaDéclaration avec {
+    -- millésime: 2025
+    -- inscrite_au_registre_de_l_artisanat: vrai
+    -- surface_au_domicile: Présent contenu 0,5
+    -- origine: Cfe1447c_declaration_types.OrigineDeLÉtablissement.CréationDÉtablissement
+    -- cadre_b1: Cfe1447c_declaration_types.CadreB1 { -- entreprise_créée: vrai -- date_de_création: |2026-06-30| -- salariés: 0,5 -- apprentis: 0,5 -- handicapés: 0,5 -- affectés_à_l_artisanat: 0,5 -- chiffre_d_affaires: 30 000 000 € -- recettes_de_location_nue: 30 000 000 € }
+    -- cadre_b2: Cfe1447c_declaration_types.CadreB2 { -- établissement_principal: vrai -- salariés: 0,5 -- durée_d_exploitation_en_semaines: 2 -- durée_saisonnière_en_semaines: Présent contenu 2 -- entrée_micro_entrepreneur: Présent contenu |2026-06-30| -- temps_partiel: vrai -- éolienne: vrai -- date_de_raccordement: Présent contenu |2026-06-30| -- prorata_hydraulique: Présent contenu 0,5 }
+    -- biens: [Cfe1447c_declaration_types.BienDuCadreC { -- début_d_occupation: |2026-06-30| -- superficie_totale: 0,5 -- professionnel: 0,5 -- industriel: 0,5 -- commercial: 0,5 -- habitation: 0,5 -- magasin: 0,5 -- entrepôt: 0,5 -- bureaux: 0,5 -- autres: 0,5 -- occupation: Cfe1447c_declaration_types.Occupation.Propriétaire -- places_de_parking: 2 -- surface_privative_scm: Présent contenu 0,5 -- meublé: Présent contenu Cfe1447c_declaration_types.MeubléLoué.MeubléDeTourisme -- pourcentage_de_réduction: Présent contenu 2 }]
+    -- exonération: Présent contenu Cfe1447c_declaration_types.ExonérationDuCadreD.EntreprisesNouvelles
+  }
+  définition m_2025 égal à résultat de Cfe1447c_2025_declaration.CasesDeLaDéclaration avec {
+    -- inscrite_au_registre_de_l_artisanat: vrai
+    -- surface_au_domicile: Présent contenu 0,5
+    -- origine: Cfe1447c_declaration_types.OrigineDeLÉtablissement.CréationDÉtablissement
+    -- cadre_b1: Cfe1447c_declaration_types.CadreB1 { -- entreprise_créée: vrai -- date_de_création: |2026-06-30| -- salariés: 0,5 -- apprentis: 0,5 -- handicapés: 0,5 -- affectés_à_l_artisanat: 0,5 -- chiffre_d_affaires: 30 000 000 € -- recettes_de_location_nue: 30 000 000 € }
+    -- cadre_b2: Cfe1447c_declaration_types.CadreB2 { -- établissement_principal: vrai -- salariés: 0,5 -- durée_d_exploitation_en_semaines: 2 -- durée_saisonnière_en_semaines: Présent contenu 2 -- entrée_micro_entrepreneur: Présent contenu |2026-06-30| -- temps_partiel: vrai -- éolienne: vrai -- date_de_raccordement: Présent contenu |2026-06-30| -- prorata_hydraulique: Présent contenu 0,5 }
+    -- biens: [Cfe1447c_declaration_types.BienDuCadreC { -- début_d_occupation: |2026-06-30| -- superficie_totale: 0,5 -- professionnel: 0,5 -- industriel: 0,5 -- commercial: 0,5 -- habitation: 0,5 -- magasin: 0,5 -- entrepôt: 0,5 -- bureaux: 0,5 -- autres: 0,5 -- occupation: Cfe1447c_declaration_types.Occupation.Propriétaire -- places_de_parking: 2 -- surface_privative_scm: Présent contenu 0,5 -- meublé: Présent contenu Cfe1447c_declaration_types.MeubléLoué.MeubléDeTourisme -- pourcentage_de_réduction: Présent contenu 2 }]
+    -- exonération: Présent contenu Cfe1447c_declaration_types.ExonérationDuCadreD.EntreprisesNouvelles
+  }
+  assertion d_2025.b1_salariés_cohérents = m_2025.b1_salariés_cohérents
+  assertion d_2025.exonéré_de_cotisation_minimum = m_2025.exonéré_de_cotisation_minimum
+  assertion d_2025.location_nue_soumise = m_2025.location_nue_soumise
+  assertion d_2025.activité_saisonnière = m_2025.activité_saisonnière
+  assertion d_2025.prorata_hydraulique_valide = m_2025.prorata_hydraulique_valide
+  assertion d_2025.cadre_b2_dû = m_2025.cadre_b2_dû
+  assertion d_2025.biens_cohérents = m_2025.biens_cohérents
+  assertion d_2025.exonération_valide = m_2025.exonération_valide
+  définition d_2026 égal à résultat de CasesDeLaDéclaration avec {
+    -- millésime: 2026
+    -- inscrite_au_registre_de_l_artisanat: vrai
+    -- surface_au_domicile: Présent contenu 0,5
+    -- origine: Cfe1447c_declaration_types.OrigineDeLÉtablissement.CréationDÉtablissement
+    -- cadre_b1: Cfe1447c_declaration_types.CadreB1 { -- entreprise_créée: vrai -- date_de_création: |2026-06-30| -- salariés: 0,5 -- apprentis: 0,5 -- handicapés: 0,5 -- affectés_à_l_artisanat: 0,5 -- chiffre_d_affaires: 30 000 000 € -- recettes_de_location_nue: 30 000 000 € }
+    -- cadre_b2: Cfe1447c_declaration_types.CadreB2 { -- établissement_principal: vrai -- salariés: 0,5 -- durée_d_exploitation_en_semaines: 2 -- durée_saisonnière_en_semaines: Présent contenu 2 -- entrée_micro_entrepreneur: Présent contenu |2026-06-30| -- temps_partiel: vrai -- éolienne: vrai -- date_de_raccordement: Présent contenu |2026-06-30| -- prorata_hydraulique: Présent contenu 0,5 }
+    -- biens: [Cfe1447c_declaration_types.BienDuCadreC { -- début_d_occupation: |2026-06-30| -- superficie_totale: 0,5 -- professionnel: 0,5 -- industriel: 0,5 -- commercial: 0,5 -- habitation: 0,5 -- magasin: 0,5 -- entrepôt: 0,5 -- bureaux: 0,5 -- autres: 0,5 -- occupation: Cfe1447c_declaration_types.Occupation.Propriétaire -- places_de_parking: 2 -- surface_privative_scm: Présent contenu 0,5 -- meublé: Présent contenu Cfe1447c_declaration_types.MeubléLoué.MeubléDeTourisme -- pourcentage_de_réduction: Présent contenu 2 }]
+    -- exonération: Présent contenu Cfe1447c_declaration_types.ExonérationDuCadreD.EntreprisesNouvelles
+  }
+  définition m_2026 égal à résultat de Cfe1447c_2026_declaration.CasesDeLaDéclaration avec {
+    -- inscrite_au_registre_de_l_artisanat: vrai
+    -- surface_au_domicile: Présent contenu 0,5
+    -- origine: Cfe1447c_declaration_types.OrigineDeLÉtablissement.CréationDÉtablissement
+    -- cadre_b1: Cfe1447c_declaration_types.CadreB1 { -- entreprise_créée: vrai -- date_de_création: |2026-06-30| -- salariés: 0,5 -- apprentis: 0,5 -- handicapés: 0,5 -- affectés_à_l_artisanat: 0,5 -- chiffre_d_affaires: 30 000 000 € -- recettes_de_location_nue: 30 000 000 € }
+    -- cadre_b2: Cfe1447c_declaration_types.CadreB2 { -- établissement_principal: vrai -- salariés: 0,5 -- durée_d_exploitation_en_semaines: 2 -- durée_saisonnière_en_semaines: Présent contenu 2 -- entrée_micro_entrepreneur: Présent contenu |2026-06-30| -- temps_partiel: vrai -- éolienne: vrai -- date_de_raccordement: Présent contenu |2026-06-30| -- prorata_hydraulique: Présent contenu 0,5 }
+    -- biens: [Cfe1447c_declaration_types.BienDuCadreC { -- début_d_occupation: |2026-06-30| -- superficie_totale: 0,5 -- professionnel: 0,5 -- industriel: 0,5 -- commercial: 0,5 -- habitation: 0,5 -- magasin: 0,5 -- entrepôt: 0,5 -- bureaux: 0,5 -- autres: 0,5 -- occupation: Cfe1447c_declaration_types.Occupation.Propriétaire -- places_de_parking: 2 -- surface_privative_scm: Présent contenu 0,5 -- meublé: Présent contenu Cfe1447c_declaration_types.MeubléLoué.MeubléDeTourisme -- pourcentage_de_réduction: Présent contenu 2 }]
+    -- exonération: Présent contenu Cfe1447c_declaration_types.ExonérationDuCadreD.EntreprisesNouvelles
+  }
+  assertion d_2026.b1_salariés_cohérents = m_2026.b1_salariés_cohérents
+  assertion d_2026.exonéré_de_cotisation_minimum = m_2026.exonéré_de_cotisation_minimum
+  assertion d_2026.location_nue_soumise = m_2026.location_nue_soumise
+  assertion d_2026.activité_saisonnière = m_2026.activité_saisonnière
+  assertion d_2026.prorata_hydraulique_valide = m_2026.prorata_hydraulique_valide
+  assertion d_2026.cadre_b2_dû = m_2026.cadre_b2_dû
+  assertion d_2026.biens_cohérents = m_2026.biens_cohérents
+  assertion d_2026.exonération_valide = m_2026.exonération_valide
 ```

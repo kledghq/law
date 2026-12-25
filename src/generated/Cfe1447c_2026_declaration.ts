@@ -17,172 +17,111 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cfe1447cDeclarationTypes from "./Cfe1447c_declaration_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 42, 12, 42, 42, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P1 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 43, 12, 43, 41, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P2 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 44, 12, 44, 32, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P3 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 49, 12, 49, 23, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P4 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 53, 12, 53, 18, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P5 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 64, 12, 64, 20, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P6 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1280, 5, 1281, 68, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P7 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1281, 34, 1281, 67, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P8 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1286, 5, 1286, 46, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P9 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1290, 5, 1290, 48, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P10 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1296, 33, 1296, 89, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P11 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1303, 5, 1306, 71, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P12 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1318, 5, 1320, 78, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P13 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1320, 14, 1320, 77, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P14 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1488, 12, 1488, 33, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P15 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1490, 12, 1490, 41, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P16 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1491, 12, 1491, 32, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P17 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1493, 12, 1493, 32, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P18 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1495, 12, 1495, 38, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P19 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1498, 12, 1498, 23, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P20 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1501, 12, 1501, 27, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P21 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1503, 12, 1503, 30, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P22 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1509, 5, 1511, 57, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P23 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1513, 30, 1514, 68, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P24 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1515, 30, 1516, 74, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P25 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1517, 51, 1517, 59, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P26 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1517, 51, 1517, 89, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P27 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1518, 42, 1518, 50, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P28 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1518, 42, 1518, 71, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P29 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1521, 5, 1524, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P30 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1527, 5, 1529, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P31 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1532, 5, 1534, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P32 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1537, 5, 1542, 34, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P33 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1545, 5, 1556, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P34 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1564, 12, 1564, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P35 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1565, 12, 1565, 20, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P36 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1566, 12, 1566, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P37 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1569, 27, 1572, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P38 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1573, 3, 1573, 59, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P39 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1574, 3, 1574, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P40 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1575, 3, 1575, 43, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P41 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1577, 30, 1580, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P42 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1581, 3, 1581, 62, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P43 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1582, 3, 1582, 55, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P44 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1584, 27, 1587, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P45 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1588, 3, 1588, 64, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P46 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1589, 3, 1589, 39, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P47 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1593, 12, 1593, 16, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P48 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1594, 12, 1594, 20, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P49 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1597, 26, 1600, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P50 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1601, 3, 1601, 42, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P51 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1602, 30, 1605, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P52 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1606, 3, 1606, 42, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P53 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1610, 12, 1610, 16, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P54 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1611, 12, 1611, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P55 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1612, 12, 1612, 25, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P56 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1613, 12, 1613, 15, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P57 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1614, 12, 1614, 15, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P58 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1615, 12, 1615, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P59 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1616, 12, 1616, 18, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P60 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1619, 26, 1619, 94, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P61 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1620, 27, 1620, 95, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P62 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1622, 5, 1622, 73, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P63 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1623, 3, 1623, 33, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P64 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1624, 3, 1624, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P65 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1625, 3, 1625, 42, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P66 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1626, 25, 1626, 94, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P67 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1627, 25, 1627, 95, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P68 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1628, 27, 1628, 99, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P69 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1629, 28, 1629, 97, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P70 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1630, 3, 1630, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P71 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1631, 3, 1631, 31, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P72 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1632, 3, 1632, 36, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P73 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1633, 3, 1633, 32, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P74 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1639, 12, 1639, 13, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P75 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1640, 12, 1640, 22, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P76 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1643, 23, 1663, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P77 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1664, 3, 1664, 36, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P78 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1665, 3, 1665, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P79 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1666, 3, 1666, 35, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P80 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1667, 3, 1667, 35, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P81 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1668, 3, 1668, 41, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P82 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1669, 3, 1669, 26, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P83 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1670, 3, 1670, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P84 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1671, 3, 1671, 33, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P85 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1673, 32, 1693, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P86 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1694, 3, 1694, 49, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P87 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1695, 3, 1695, 53, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P88 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1696, 3, 1696, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P89 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1697, 3, 1697, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P90 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1698, 3, 1698, 54, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P91 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1699, 3, 1699, 39, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P92 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1700, 3, 1700, 43, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P93 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1701, 3, 1701, 46, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P94 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1707, 12, 1707, 13, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P95 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1708, 12, 1708, 22, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P96 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1709, 12, 1709, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P97 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1714, 23, 1717, 51, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P98 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1718, 3, 1718, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P99 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1719, 32, 1722, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P100 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1723, 3, 1723, 38, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P101 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1724, 27, 1727, 49, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-const $P102 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1728, 3, 1728, 33, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
-
-export type OrigineDeLEtablissement =
-  | R.Enum<"CreationDEtablissement", R.Unit>
-  | R.Enum<"DebutDActivite", R.Unit>
-  | R.Enum<"TransfertDActivite", R.Unit>
-  | R.Enum<"AcquisitionDEtablissement", R.Unit>
-  | R.Enum<"Apport", R.Unit>
-  | R.Enum<"Scission", R.Unit>
-  | R.Enum<"Fusion", R.Unit>;
-export const OrigineDeLEtablissement = {
-  CreationDEtablissement: (v: R.Unit): OrigineDeLEtablissement => R.inj("CreationDEtablissement", v, 0),
-  DebutDActivite: (v: R.Unit): OrigineDeLEtablissement => R.inj("DebutDActivite", v, 1),
-  TransfertDActivite: (v: R.Unit): OrigineDeLEtablissement => R.inj("TransfertDActivite", v, 2),
-  AcquisitionDEtablissement: (v: R.Unit): OrigineDeLEtablissement => R.inj("AcquisitionDEtablissement", v, 3),
-  Apport: (v: R.Unit): OrigineDeLEtablissement => R.inj("Apport", v, 4),
-  Scission: (v: R.Unit): OrigineDeLEtablissement => R.inj("Scission", v, 5),
-  Fusion: (v: R.Unit): OrigineDeLEtablissement => R.inj("Fusion", v, 6),
-} as const
-
-export type Occupation =
-  | R.Enum<"Proprietaire", R.Unit>
-  | R.Enum<"Locataire", R.Unit>
-  | R.Enum<"SousLocataire", R.Unit>
-  | R.Enum<"DomiciliationCommerciale", R.Unit>
-  | R.Enum<"DomiciliationGratuite", R.Unit>;
-export const Occupation = {
-  Proprietaire: (v: R.Unit): Occupation => R.inj("Proprietaire", v, 0),
-  Locataire: (v: R.Unit): Occupation => R.inj("Locataire", v, 1),
-  SousLocataire: (v: R.Unit): Occupation => R.inj("SousLocataire", v, 2),
-  DomiciliationCommerciale: (v: R.Unit): Occupation => R.inj("DomiciliationCommerciale", v, 3),
-  DomiciliationGratuite: (v: R.Unit): Occupation => R.inj("DomiciliationGratuite", v, 4),
-} as const
-
-export type MeubleLoue =
-  | R.Enum<"MeubleDeTourisme", R.Unit>
-  | R.Enum<"HabitationPersonnelle", R.Unit>
-  | R.Enum<"AutreLocal", R.Unit>;
-export const MeubleLoue = {
-  MeubleDeTourisme: (v: R.Unit): MeubleLoue => R.inj("MeubleDeTourisme", v, 0),
-  HabitationPersonnelle: (v: R.Unit): MeubleLoue => R.inj("HabitationPersonnelle", v, 1),
-  AutreLocal: (v: R.Unit): MeubleLoue => R.inj("AutreLocal", v, 2),
-} as const
-
-export type ExonerationDuCadreD =
-  | R.Enum<"EntreprisesNouvelles", R.Unit>
-  | R.Enum<"FranceRuralitesRevitalisation", R.Unit>
-  | R.Enum<"CreationsDEtablissement", R.Unit>
-  | R.Enum<"QuartierPrioritaire", R.Decimal>
-  | R.Enum<"MeubleClasse", R.Unit>
-  | R.Enum<"MeubleHabitationPersonnelle", R.Unit>
-  | R.Enum<"AideAFinaliteRegionale", R.Unit>
-  | R.Enum<"AideALInvestissementDesPME", R.Unit>;
-export const ExonerationDuCadreD = {
-  EntreprisesNouvelles: (v: R.Unit): ExonerationDuCadreD => R.inj("EntreprisesNouvelles", v, 0),
-  FranceRuralitesRevitalisation: (v: R.Unit): ExonerationDuCadreD => R.inj("FranceRuralitesRevitalisation", v, 1),
-  CreationsDEtablissement: (v: R.Unit): ExonerationDuCadreD => R.inj("CreationsDEtablissement", v, 2),
-  QuartierPrioritaire: (v: R.Decimal): ExonerationDuCadreD => R.inj("QuartierPrioritaire", v, 3),
-  MeubleClasse: (v: R.Unit): ExonerationDuCadreD => R.inj("MeubleClasse", v, 4),
-  MeubleHabitationPersonnelle: (v: R.Unit): ExonerationDuCadreD => R.inj("MeubleHabitationPersonnelle", v, 5),
-  AideAFinaliteRegionale: (v: R.Unit): ExonerationDuCadreD => R.inj("AideAFinaliteRegionale", v, 6),
-  AideALInvestissementDesPME: (v: R.Unit): ExonerationDuCadreD => R.inj("AideALInvestissementDesPME", v, 7),
-} as const
+const $P0 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 50, 12, 50, 42, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P1 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 51, 12, 51, 41, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P2 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 52, 12, 52, 32, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P3 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 57, 12, 57, 23, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P4 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 61, 12, 61, 18, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P5 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 72, 12, 72, 20, ["Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P6 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1288, 5, 1289, 68, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P7 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1289, 34, 1289, 67, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P8 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1294, 5, 1294, 46, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P9 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1298, 5, 1298, 48, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P10 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1304, 33, 1304, 89, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P11 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1311, 5, 1314, 71, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P12 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1326, 5, 1328, 78, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P13 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1328, 14, 1328, 77, ["Notice", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P14 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1358, 12, 1358, 33, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P15 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1360, 12, 1360, 41, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P16 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1361, 12, 1361, 32, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P17 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1363, 12, 1363, 32, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P18 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1365, 12, 1365, 38, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P19 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1368, 12, 1368, 23, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P20 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1371, 12, 1371, 27, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P21 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1373, 12, 1373, 30, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P22 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1379, 5, 1381, 57, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P23 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1383, 30, 1384, 68, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P24 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1385, 30, 1386, 74, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P25 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1387, 51, 1387, 59, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P26 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1387, 51, 1387, 89, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P27 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1388, 42, 1388, 50, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P28 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1388, 42, 1388, 71, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P29 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1391, 5, 1394, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P30 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1397, 5, 1399, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P31 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1402, 5, 1404, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P32 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1407, 5, 1412, 34, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P33 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1415, 5, 1426, 20, ["Cases de la déclaration", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P34 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1434, 12, 1434, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P35 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1435, 12, 1435, 20, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P36 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1436, 12, 1436, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P37 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1439, 27, 1442, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P38 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1443, 3, 1443, 59, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P39 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1444, 3, 1444, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P40 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1445, 3, 1445, 43, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P41 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1447, 30, 1450, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P42 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1451, 3, 1451, 62, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P43 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1452, 3, 1452, 55, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P44 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1454, 27, 1457, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P45 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1458, 3, 1458, 64, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P46 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1459, 3, 1459, 39, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P47 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1463, 12, 1463, 16, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P48 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1464, 12, 1464, 20, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P49 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1467, 26, 1470, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P50 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1471, 3, 1471, 42, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P51 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1472, 30, 1475, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P52 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1476, 3, 1476, 42, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P53 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1480, 12, 1480, 16, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P54 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1481, 12, 1481, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P55 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1482, 12, 1482, 25, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P56 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1483, 12, 1483, 15, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P57 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1484, 12, 1484, 15, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P58 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1485, 12, 1485, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P59 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1486, 12, 1486, 18, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P60 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1489, 26, 1489, 94, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P61 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1490, 27, 1490, 95, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P62 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1492, 5, 1492, 73, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P63 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1493, 3, 1493, 33, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P64 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1494, 3, 1494, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P65 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1495, 3, 1495, 42, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P66 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1496, 25, 1496, 94, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P67 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1497, 25, 1497, 95, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P68 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1498, 27, 1498, 99, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P69 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1499, 28, 1499, 97, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P70 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1500, 3, 1500, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P71 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1501, 3, 1501, 31, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P72 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1502, 3, 1502, 36, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P73 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1503, 3, 1503, 32, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P74 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1509, 12, 1509, 13, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P75 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1510, 12, 1510, 22, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P76 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1513, 23, 1533, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P77 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1534, 3, 1534, 36, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P78 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1535, 3, 1535, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P79 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1536, 3, 1536, 35, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P80 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1537, 3, 1537, 35, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P81 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1538, 3, 1538, 41, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P82 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1539, 3, 1539, 26, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P83 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1540, 3, 1540, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P84 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1541, 3, 1541, 33, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P85 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1543, 32, 1563, 4, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P86 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1564, 3, 1564, 49, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P87 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1565, 3, 1565, 53, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P88 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1566, 3, 1566, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P89 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1567, 3, 1567, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P90 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1568, 3, 1568, 54, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P91 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1569, 3, 1569, 39, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P92 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1570, 3, 1570, 43, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P93 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1571, 3, 1571, 46, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P94 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1577, 12, 1577, 13, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P95 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1578, 12, 1578, 22, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P96 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1579, 12, 1579, 17, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P97 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1584, 23, 1587, 51, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P98 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1588, 3, 1588, 30, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P99 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1589, 32, 1592, 48, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P100 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1593, 3, 1593, 38, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P101 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1594, 27, 1597, 49, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
+const $P102 = R.pos("formulaires/dgfip/1447_c_sd/2026/article_declaration.catala_fr", 1598, 3, 1598, 33, ["Tests", "Formulaire n° 1447-C-SD 2026, déclaration : Déclaration initiale"])
 
 export interface RecettesDeReference {
   readonly recettesAjusteesADouzeMois: R.Money;
@@ -200,47 +139,6 @@ export interface AmendeOmissions {
 
 export interface SalariesDeLAnnee {
   readonly salaries: R.Decimal;
-}
-
-export interface CadreB1 {
-  readonly entrepriseCreee: boolean;
-  readonly dateDeCreation: R.CDate;
-  readonly salaries: R.Decimal;
-  readonly apprentis: R.Decimal;
-  readonly handicapes: R.Decimal;
-  readonly affectesALArtisanat: R.Decimal;
-  readonly chiffreDAffaires: R.Money;
-  readonly recettesDeLocationNue: R.Money;
-}
-
-export interface CadreB2 {
-  readonly etablissementPrincipal: boolean;
-  readonly salaries: R.Decimal;
-  readonly dureeDExploitationEnSemaines: R.Integer;
-  readonly dureeSaisonniereEnSemaines: R.Option<R.Integer>;
-  readonly entreeMicroEntrepreneur: R.Option<R.CDate>;
-  readonly tempsPartiel: boolean;
-  readonly eolienne: boolean;
-  readonly dateDeRaccordement: R.Option<R.CDate>;
-  readonly prorataHydraulique: R.Option<R.Decimal>;
-}
-
-export interface BienDuCadreC {
-  readonly debutDOccupation: R.CDate;
-  readonly superficieTotale: R.Decimal;
-  readonly professionnel: R.Decimal;
-  readonly industriel: R.Decimal;
-  readonly commercial: R.Decimal;
-  readonly habitation: R.Decimal;
-  readonly magasin: R.Decimal;
-  readonly entrepot: R.Decimal;
-  readonly bureaux: R.Decimal;
-  readonly autres: R.Decimal;
-  readonly occupation: Occupation;
-  readonly placesDeParking: R.Integer;
-  readonly surfacePrivativeScm: R.Option<R.Decimal>;
-  readonly meuble: R.Option<MeubleLoue>;
-  readonly pourcentageDeReduction: R.Option<R.Integer>;
 }
 
 export interface CasesDeLaDeclaration {
@@ -308,11 +206,11 @@ export interface SalariesDeLAnneeIn {
 export interface CasesDeLaDeclarationIn {
   readonly inscriteAuRegistreDeLArtisanatIn: boolean;
   readonly surfaceAuDomicileIn: R.Option<R.Decimal>;
-  readonly origineIn: OrigineDeLEtablissement;
-  readonly cadreB1In: CadreB1;
-  readonly cadreB2In: CadreB2;
-  readonly biensIn: readonly (BienDuCadreC)[];
-  readonly exonerationIn: R.Option<ExonerationDuCadreD>;
+  readonly origineIn: cfe1447cDeclarationTypes.OrigineDeLEtablissement;
+  readonly cadreB1In: cfe1447cDeclarationTypes.CadreB1;
+  readonly cadreB2In: cfe1447cDeclarationTypes.CadreB2;
+  readonly biensIn: readonly (cfe1447cDeclarationTypes.BienDuCadreC)[];
+  readonly exonerationIn: R.Option<cfe1447cDeclarationTypes.ExonerationDuCadreD>;
 }
 
 export interface TestRecettesIn {
@@ -455,11 +353,11 @@ export function salariesDeLAnnee(salariesDeLAnneeIn: SalariesDeLAnneeIn): Salari
 export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclarationIn): CasesDeLaDeclaration {
   let inscriteAuRegistreDeLArtisanat!: boolean;
   let surfaceAuDomicile!: R.Option<R.Decimal>;
-  let origine!: OrigineDeLEtablissement;
-  let cadreB1!: CadreB1;
-  let cadreB2!: CadreB2;
-  let biens!: readonly (BienDuCadreC)[];
-  let exoneration!: R.Option<ExonerationDuCadreD>;
+  let origine!: cfe1447cDeclarationTypes.OrigineDeLEtablissement;
+  let cadreB1!: cfe1447cDeclarationTypes.CadreB1;
+  let cadreB2!: cfe1447cDeclarationTypes.CadreB2;
+  let biens!: readonly (cfe1447cDeclarationTypes.BienDuCadreC)[];
+  let exoneration!: R.Option<cfe1447cDeclarationTypes.ExonerationDuCadreD>;
   let recettes!: R.Option<readonly [RecettesDeReference, R.SourcePosition]>;
   let result!: RecettesDeReference;
   let result1!: RecettesDeReference;
@@ -492,11 +390,11 @@ export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclaratio
   let s!: R.Decimal;
   let cadreB2Du__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let biensCoherents!: boolean;
-  let biensCoherents__1!: ((a0: BienDuCadreC) => boolean);
+  let biensCoherents__1!: ((a0: cfe1447cDeclarationTypes.BienDuCadreC) => boolean);
   let biensCoherents__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let exonerationValide!: boolean;
   let exonerationValide__1!: boolean;
-  let e!: ExonerationDuCadreD;
+  let e!: cfe1447cDeclarationTypes.ExonerationDuCadreD;
   let exonerationValide__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   inscriteAuRegistreDeLArtisanat = casesDeLaDeclarationIn.inscriteAuRegistreDeLArtisanatIn;
   surfaceAuDomicile = casesDeLaDeclarationIn.surfaceAuDomicileIn;
@@ -598,7 +496,7 @@ export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclaratio
     arg = cadreB2Du__2.value;
     cadreB2Du = arg[0];
   }
-  biensCoherents__1 = (b: BienDuCadreC): boolean => {
+  biensCoherents__1 = (b: cfe1447cDeclarationTypes.BienDuCadreC): boolean => {
                         let biensCoherents1!: boolean;
                         let biensCoherents1__1!: R.Option<R.Integer>;
                         let p!: R.Integer;
@@ -1268,3 +1166,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Cfe1447c_declaration_types.js'

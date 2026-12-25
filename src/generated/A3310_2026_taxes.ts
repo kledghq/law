@@ -17,89 +17,68 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as a3310TaxesTypes from "./A3310_taxes_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 37, 12, 37, 33, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P1 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P2 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 47, 12, 47, 21, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P3 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 61, 12, 61, 17, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P4 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 62, 12, 62, 16, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P5 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 72, 12, 72, 20, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P6 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 73, 12, 73, 21, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P7 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 74, 12, 74, 33, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P8 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 80, 12, 80, 17, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P9 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 81, 12, 81, 16, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P10 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1348, 5, 1348, 87, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P11 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1353, 30, 1353, 76, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P12 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1359, 5, 1359, 75, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P13 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1369, 5, 1371, 52, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P14 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1373, 5, 1375, 48, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P15 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1381, 5, 1381, 91, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P16 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1383, 5, 1384, 75, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P17 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1388, 5, 1389, 79, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P18 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1394, 27, 1394, 34, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P19 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1395, 26, 1395, 30, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P20 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1414, 12, 1414, 21, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P21 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1415, 12, 1415, 21, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P22 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1416, 12, 1416, 21, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P23 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1422, 31, 1422, 72, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P24 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1423, 31, 1423, 78, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P25 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1424, 31, 1424, 78, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P26 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1432, 12, 1432, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P27 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1435, 23, 1437, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P28 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1438, 3, 1438, 51, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P29 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1442, 12, 1442, 15, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P30 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1443, 12, 1443, 17, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P31 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1446, 25, 1446, 102, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P32 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1447, 3, 1447, 40, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P33 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1448, 27, 1451, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P34 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1453, 3, 1453, 36, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P35 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1457, 12, 1457, 15, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P36 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1458, 12, 1458, 21, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P37 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1461, 25, 1462, 43, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P38 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1463, 31, 1464, 50, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P39 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1465, 3, 1465, 42, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P40 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1466, 3, 1466, 28, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P41 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1467, 3, 1467, 48, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P42 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1468, 3, 1468, 34, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P43 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1474, 12, 1474, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P44 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1475, 12, 1475, 16, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P45 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1476, 12, 1476, 21, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P46 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1481, 23, 1484, 57, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P47 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1485, 3, 1485, 38, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P48 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1486, 3, 1486, 32, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P49 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1487, 3, 1487, 51, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P50 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1488, 26, 1490, 76, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P51 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1491, 3, 1491, 45, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P52 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1492, 31, 1492, 76, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P53 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1493, 3, 1493, 47, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P54 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1494, 3, 1494, 34, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P55 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1500, 12, 1500, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P56 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1504, 23, 1505, 75, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P57 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1506, 3, 1506, 38, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P58 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1507, 3, 1507, 38, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P59 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1508, 3, 1508, 35, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-
-export type TaxeSurLesVehiculesDeTourisme =
-  | R.Enum<"EmissionsDeDioxydeDeCarbone", R.Unit>
-  | R.Enum<"EmissionsDePolluantsAtmospheriques", R.Unit>;
-export const TaxeSurLesVehiculesDeTourisme = {
-  EmissionsDeDioxydeDeCarbone: (v: R.Unit): TaxeSurLesVehiculesDeTourisme => R.inj("EmissionsDeDioxydeDeCarbone", v, 0),
-  EmissionsDePolluantsAtmospheriques: (v: R.Unit): TaxeSurLesVehiculesDeTourisme => R.inj("EmissionsDePolluantsAtmospheriques", v, 1),
-} as const
-
-export type LigneDuVehicule =
-  | R.Enum<"Ligne117", R.Unit>
-  | R.Enum<"Ligne118", R.Unit>;
-export const LigneDuVehicule = {
-  Ligne117: (v: R.Unit): LigneDuVehicule => R.inj("Ligne117", v, 0),
-  Ligne118: (v: R.Unit): LigneDuVehicule => R.inj("Ligne118", v, 1),
-} as const
-
-export type LigneDeLaPubliciteImprimee =
-  | R.Enum<"Ligne47", R.Unit>;
-export const LigneDeLaPubliciteImprimee = {
-  Ligne47: (v: R.Unit): LigneDeLaPubliciteImprimee => R.inj("Ligne47", v, 0),
-} as const
+const $P0 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 39, 12, 39, 33, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P1 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 43, 12, 43, 20, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P2 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 49, 12, 49, 21, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P3 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 53, 12, 53, 17, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P4 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 54, 12, 54, 16, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P5 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 64, 12, 64, 20, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P6 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 65, 12, 65, 21, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P7 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 66, 12, 66, 33, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P8 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 69, 12, 69, 17, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P9 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 70, 12, 70, 16, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P10 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1337, 5, 1337, 87, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P11 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1342, 30, 1342, 76, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P12 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1348, 5, 1348, 75, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P13 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1358, 5, 1360, 52, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P14 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1362, 5, 1364, 48, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P15 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1370, 5, 1370, 91, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P16 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1372, 5, 1373, 75, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P17 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1377, 5, 1378, 79, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P18 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1383, 27, 1383, 34, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P19 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1384, 26, 1384, 30, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P20 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1403, 12, 1403, 21, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P21 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1404, 12, 1404, 21, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P22 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1405, 12, 1405, 21, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P23 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1411, 31, 1411, 72, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P24 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1412, 31, 1412, 78, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P25 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1413, 31, 1413, 78, ["Pénalités", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P26 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1421, 12, 1421, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P27 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1424, 23, 1426, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P28 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1427, 3, 1427, 51, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P29 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1431, 12, 1431, 15, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P30 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1432, 12, 1432, 17, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P31 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1435, 25, 1435, 102, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P32 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1436, 3, 1436, 40, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P33 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1437, 27, 1440, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P34 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1442, 3, 1442, 36, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P35 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1446, 12, 1446, 15, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P36 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1447, 12, 1447, 21, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P37 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1450, 25, 1451, 43, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P38 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1452, 31, 1453, 50, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P39 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1454, 3, 1454, 42, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P40 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1455, 3, 1455, 28, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P41 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1456, 3, 1456, 48, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P42 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1457, 3, 1457, 34, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P43 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1463, 12, 1463, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P44 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1464, 12, 1464, 16, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P45 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1465, 12, 1465, 21, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P46 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1470, 23, 1473, 57, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P47 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1474, 3, 1474, 38, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P48 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1475, 3, 1475, 32, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P49 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1476, 3, 1476, 51, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P50 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1477, 26, 1479, 76, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P51 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1480, 3, 1480, 45, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P52 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1481, 31, 1481, 76, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P53 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1482, 3, 1482, 47, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P54 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1483, 3, 1483, 34, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P55 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1489, 12, 1489, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P56 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1493, 23, 1494, 75, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P57 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1495, 3, 1495, 38, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P58 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1496, 3, 1496, 38, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P59 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1497, 3, 1497, 35, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
 
 export interface TaxesAssimilees {
   readonly totalLignes47A133: R.Money;
@@ -114,7 +93,7 @@ export interface TaxeProduitsPhytopharmaceutiques {
 }
 
 export interface LigneDeTaxeSurLesVehicules {
-  readonly ligne: LigneDuVehicule;
+  readonly ligne: a3310TaxesTypes.LigneDuVehicule;
   readonly code: R.Integer;
 }
 
@@ -125,7 +104,7 @@ export interface TotalDeLAnnexe {
 }
 
 export interface LigneDeTaxeSurLaPubliciteImprimee {
-  readonly ligne: LigneDeLaPubliciteImprimee;
+  readonly ligne: a3310TaxesTypes.LigneDeLaPubliciteImprimee;
   readonly code: R.Integer;
 }
 
@@ -173,7 +152,7 @@ export interface TaxeProduitsPhytopharmaceutiquesIn {
 }
 
 export interface LigneDeTaxeSurLesVehiculesIn {
-  readonly taxeIn: TaxeSurLesVehiculesDeTourisme;
+  readonly taxeIn: a3310TaxesTypes.TaxeSurLesVehiculesDeTourisme;
 }
 
 export interface TotalDeLAnnexeIn {
@@ -267,10 +246,10 @@ export function taxeProduitsPhytopharmaceutiques(taxeProduitsPhytopharmaceutique
 }
 
 export function ligneDeTaxeSurLesVehicules(ligneDeTaxeSurLesVehiculesIn: LigneDeTaxeSurLesVehiculesIn): LigneDeTaxeSurLesVehicules {
-  let taxe!: TaxeSurLesVehiculesDeTourisme;
-  let ligne!: LigneDuVehicule;
-  let ligne__1!: LigneDuVehicule;
-  let ligne__2!: R.Option<readonly [LigneDuVehicule, R.SourcePosition]>;
+  let taxe!: a3310TaxesTypes.TaxeSurLesVehiculesDeTourisme;
+  let ligne!: a3310TaxesTypes.LigneDuVehicule;
+  let ligne__1!: a3310TaxesTypes.LigneDuVehicule;
+  let ligne__2!: R.Option<readonly [a3310TaxesTypes.LigneDuVehicule, R.SourcePosition]>;
   let arg!: any;
   let code!: R.Integer;
   let code__1!: R.Integer;
@@ -363,8 +342,8 @@ export function totalDeLAnnexe(totalDeLAnnexeIn: TotalDeLAnnexeIn): TotalDeLAnne
 }
 
 export function ligneDeTaxeSurLaPubliciteImprimee(ligneDeTaxeSurLaPubliciteImprimeeIn: LigneDeTaxeSurLaPubliciteImprimeeIn): LigneDeTaxeSurLaPubliciteImprimee {
-  let ligne!: LigneDeLaPubliciteImprimee;
-  let ligne__1!: R.Option<readonly [LigneDeLaPubliciteImprimee, R.SourcePosition]>;
+  let ligne!: a3310TaxesTypes.LigneDeLaPubliciteImprimee;
+  let ligne__1!: R.Option<readonly [a3310TaxesTypes.LigneDeLaPubliciteImprimee, R.SourcePosition]>;
   let arg!: any;
   let code!: R.Integer;
   let code__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
@@ -503,9 +482,9 @@ export function testTaxesSurLesVehicules(testTaxesSurLesVehiculesIn: TestTaxesSu
   let result1__1!: LigneDeTaxeSurLesVehicules;
   let polluants__1!: R.Option<readonly [LigneDeTaxeSurLesVehicules, R.SourcePosition]>;
   let testTaxesSurLesVehicules__1!: boolean;
-  let testTaxesSurLesVehicules1!: LigneDuVehicule;
+  let testTaxesSurLesVehicules1!: a3310TaxesTypes.LigneDuVehicule;
   let testTaxesSurLesVehicules__2!: boolean;
-  let testTaxesSurLesVehicules2!: LigneDuVehicule;
+  let testTaxesSurLesVehicules2!: a3310TaxesTypes.LigneDuVehicule;
   result = ligneDeTaxeSurLesVehicules({ taxeIn: R.inj("EmissionsDeDioxydeDeCarbone", R.UNIT, 0) });
   result1 = { ligne: result.ligne, code: result.code };
   co2__1 = R.present([result1, loc[37]] as const);
@@ -574,7 +553,7 @@ export function testTotalDeLAnnexe(testTotalDeLAnnexeIn: TestTotalDeLAnnexeIn): 
   let result1__2!: LigneDeTaxeSurLaPubliciteImprimee;
   let publicite__1!: R.Option<readonly [LigneDeTaxeSurLaPubliciteImprimee, R.SourcePosition]>;
   let testTotalDeLAnnexe__1!: boolean;
-  let testTotalDeLAnnexe1!: LigneDeLaPubliciteImprimee;
+  let testTotalDeLAnnexe1!: a3310TaxesTypes.LigneDeLaPubliciteImprimee;
   result = totalDeLAnnexe({ baseLigne47In: BigInt(300000005000), baseLigne90aAIn: BigInt(10000000), baseLigne90aBIn: BigInt(5050000), autresTaxesIn: [BigInt(12050), BigInt(3049), BigInt(2500000000)] });
   result1 = { ligne47: result.ligne47, ligne90a: result.ligne90a, totalLignes47A133: result.totalLignes47A133 };
   r__1 = R.present([result1, loc[46]] as const);
@@ -778,3 +757,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './A3310_taxes_types.js'

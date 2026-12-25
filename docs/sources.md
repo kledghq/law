@@ -65,16 +65,27 @@ and live in `~/legal-data/impots/pdf` (`IMPOTS_DIR`);
 not quote its text; `formulaires.py implement` turns a part into Catala
 (module `Ca3_2026_cadre_b`).
 
-A part held in several millésimes whose scopes take and give the same
-values (amounts, numbers, dates, booleans) also has a file at the level of
-the form, next to the millésime folders
-(`formulaires/dgfip/2050_liasse/article_2059_b.catala_fr`, module
-`F2050_2059_b`): each scope of the part with a `millésime` input, which
-computes the scope of that millésime only, and `MillésimesDisponibles`, the
-millésimes held. A millésime not held is an error: which millésime a period
-files on is not in the forms or their notices. A scope whose values are
-types of its own module (an enumeration of its cases, a structure) has no
-such file, since each millésime declares those types anew. Each part in
+A part held in several millésimes also has files at the level of the form,
+next to the millésime folders. `article_<part>_types.catala_fr` (module
+`F2050_2059_e_types`) declares the enumerations and structures of the part
+once: each millésime module uses it (`> Usage de`), so that the millésimes
+share one type; an enumeration whose cases differ between millésimes holds
+every case, each marked with the millésimes that print it, and the module of
+a millésime gives only the cases of its form (a case its form lacks is
+`impossible`, or not valid, where a scope matches on it). The generated
+module of each millésime exports these types too (`scripts/generate.sh`,
+`scripts/modules.mjs`), as if it declared them. `article_<part>.catala_fr`
+(module `F2050_2059_b`) holds each scope of the part with a `millésime`
+input, which computes the scope of that millésime only, and
+`MillésimesDisponibles`, the millésimes held. A millésime not held is an
+error: which millésime a period files on is not in the forms or their
+notices. When the millésimes do not take or give the same boxes, the scope
+takes and gives those of every millésime: an amount (or a number, a list) a
+millésime does not take must be zero there, another input absent; a fact
+(true or false) a millésime does not ask is not used there; a result a
+millésime does not give is `optionnel`, absent there. A scope that takes a
+box in one millésime and gives it in another (2053-SD `BénéficeOuPerte`, HD
+and HH) has no such scope. Each part in
 `src/modules` exports `formulaire`: the form, the millésime, the cerfa and
 notice numbers, and the files and pages it quotes.
 
