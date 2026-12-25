@@ -26,3 +26,36 @@ export type {
   ZonesDuNonResident,
   ZonesDuNonResidentIn,
 } from '../generated/Ifu2561_2026_feuillet.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2561",
+  "millesime": 2026,
+  "part": "feuillet",
+  "title": "Revenus de capitaux mobiliers par bénéficiaire",
+  "formTitle": "Déclaration récapitulative des opérations sur valeurs mobilières et revenus de capitaux mobiliers (IFU)",
+  "cerfa": "11428*28",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2561/2026/2561_5575.pdf",
+  "notice": "50673#28",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2561/2026/2561_5578.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "2561_5575.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2561/2026/2561_5575.pdf",
+      "pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "2561_5578.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2561/2026/2561_5578.pdf",
+      "pages": [
+        1,
+        5
+      ]
+    }
+  ]
+} as const

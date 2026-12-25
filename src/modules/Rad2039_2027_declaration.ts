@@ -10,3 +10,36 @@ export type {
   Declaration,
   DeclarationIn,
 } from '../generated/Rad2039_2027_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2039-SD",
+  "millesime": 2027,
+  "part": "declaration",
+  "title": "Report en arrière des déficits",
+  "formTitle": "Impôt sur les sociétés, report en arrière des déficits",
+  "cerfa": "14471*16",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2039-sd/2027/2039-sd_5623.pdf",
+  "notice": "51546#16",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2039-sd/2027/2039-sd_5624.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "2039-sd_5623.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2039-sd/2027/2039-sd_5623.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "2039-sd_5624.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2039-sd/2027/2039-sd_5624.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    }
+  ]
+} as const

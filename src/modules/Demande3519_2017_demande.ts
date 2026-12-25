@@ -8,3 +8,26 @@ export type {
   DemandeDeRemboursement,
   DemandeDeRemboursementIn,
 } from '../generated/Demande3519_2017_demande.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "3519-SD",
+  "millesime": 2017,
+  "part": "demande",
+  "title": "Demande de remboursement",
+  "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, demande de remboursement de crédits de taxes",
+  "cerfa": "11255*16",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3519-sd/2017/3519-sd_1854.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "3519-sd_1854.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3519-sd/2017/3519-sd_1854.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    }
+  ]
+} as const

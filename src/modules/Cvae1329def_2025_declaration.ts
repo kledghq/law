@@ -10,3 +10,36 @@ export type {
   Liquidation,
   LiquidationIn,
 } from '../generated/Cvae1329def_2025_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "1329-DEF",
+  "millesime": 2025,
+  "part": "declaration",
+  "title": "Liquidation et régularisation",
+  "formTitle": "Cotisation sur la valeur ajoutée des entreprises, déclaration de liquidation et de régularisation",
+  "cerfa": "14357*16",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5225.pdf",
+  "notice": "51516#16",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5417.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "1329-def_5225.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5225.pdf",
+      "pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "1329-def_5417.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5417.pdf",
+      "pages": [
+        1,
+        12
+      ]
+    }
+  ]
+} as const

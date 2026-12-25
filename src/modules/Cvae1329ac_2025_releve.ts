@@ -10,3 +10,36 @@ export type {
   ReleveDAcompte,
   ReleveDAcompteIn,
 } from '../generated/Cvae1329ac_2025_releve.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "1329-AC-SD",
+  "millesime": 2025,
+  "part": "releve",
+  "title": "Relevé d’acompte",
+  "formTitle": "Cotisation sur la valeur ajoutée des entreprises, relevé d'acompte",
+  "cerfa": "14044*16",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5113.pdf",
+  "notice": "51533#15",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5114.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "1329-ac-sd_5113.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5113.pdf",
+      "pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "1329-ac-sd_5114.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5114.pdf",
+      "pages": [
+        1,
+        10
+      ]
+    }
+  ]
+} as const

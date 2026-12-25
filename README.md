@@ -65,7 +65,10 @@ A module with versions has a `Texte` enumeration: its `texteApplicable`
 scope picks the version in force on a day, `AucunTexte` before the first
 version it holds (never a guess), and its `versions` table names the text of
 each one, read from the `### Version` headers of the Catala file.
-`textInForce` gives both, or null. `@kledg/law/valeurs` converts the values:
+`textInForce` gives both, or null. A part of a tax form
+(`formulaires/`, one module per millésime and part, `@kledg/law/Acompte2571_2026_releve`)
+has `formulaire` instead: the form, its millésime, cerfa and notice numbers,
+and the PDF files of impots.gouv.fr the part quotes, with their links. `@kledg/law/valeurs` converts the values:
 amounts are bigints of cents (`money`, `cents`), dates are `CDate`
 (`date`, `isoDate`), rates are `Decimal` (`decimal`, `percentOf`), optional
 values are options (`present`, `absent`, `optional`). See
@@ -108,7 +111,7 @@ and compiles to:
 
 The compiler writes `src/generated/<Module>.ts`; `scripts/modules.mjs`
 writes its public face, `src/modules/<Module>.ts`, without the test scopes,
-and its `versions` table.
+and its `versions` table (or, for a part of a form, its `formulaire`).
 
 The hand-written API of the earlier releases (`src/api`, `corporateTax`,
 `@kledg/law/impot-societes`...) is still exported, and is being retired: new

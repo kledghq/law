@@ -7,3 +7,28 @@ export type {
   ArrondiFiscal,
   ArrondiFiscalIn,
 } from '../generated/Ca12_2025_arrondis.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "3517-S-SD",
+  "millesime": 2025,
+  "part": "arrondis",
+  "title": "Les arrondis fiscaux",
+  "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, régime simplifié (CA12 / CA12E)",
+  "cerfa": "11417*26",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2025/3517-s-sd_4911.pdf",
+  "notice": "51306#17",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2025/3517-s-sd_4980.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "3517-s-sd_4980.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2025/3517-s-sd_4980.pdf",
+      "pages": [
+        2,
+        2
+      ]
+    }
+  ]
+} as const

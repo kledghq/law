@@ -16,3 +16,28 @@ export type {
   RepartitionDesDistributions,
   RepartitionDesDistributionsIn,
 } from '../generated/F2065_2025_2065_bis.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2065-SD",
+  "millesime": 2025,
+  "part": "2065_bis",
+  "title": "Annexe au formulaire n° 2065-SD",
+  "formTitle": "Impôt sur les sociétés, déclaration de résultat et annexe n° 2065 bis-SD",
+  "cerfa": "11084*26",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2025/2065-sd_4994.pdf",
+  "notice": "2065-SD, pages 3 à 5 du formulaire",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2025/2065-sd_4994.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "2065-sd_4994.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2025/2065-sd_4994.pdf",
+      "pages": [
+        2,
+        2
+      ]
+    }
+  ]
+} as const

@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process'
-import { readdirSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
-import { Cgi_219, Cgi_293_b, Pcg2019_932_1 } from '../../src/index.js'
+import { A3310_2025_taxes, Acompte2571_2026_releve, Cgi_219, Cgi_293_b, Das2_2026_etat, F2050_2025_2059_e, F2065_2026_2065, Pcg2019_932_1 } from '../../src/index.js'
 import * as Is from '../../src/modules/Cgi_219.js'
 import {
   CatalaError,
@@ -60,6 +60,51 @@ describe('src/modules (scripts/modules.mjs)', () => {
     })
     expect(Cgi_219.versions.Cgi219_2026.from).toBe('2026-02-21')
   })
+
+  it('names the form, millésime and source files of each part of a form', () => {
+    const pdf = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
+    expect(Acompte2571_2026_releve.formulaire).toEqual({
+      form: '2571-SD',
+      millesime: 2026,
+      part: 'releve',
+      title: 'Relevé d’acompte',
+      formTitle: "Impôt sur les sociétés et contributions assimilées, relevé d'acompte",
+      cerfa: '12403*24',
+      url: `${pdf}2571-sd/2026/2571-sd_5288.pdf`,
+      notice: '51016#24',
+      noticeUrl: `${pdf}2571-sd/2026/2571-sd_5289.pdf`,
+      site: 'impots.gouv.fr',
+      retrieved: '2026-12-12',
+      files: [
+        { file: '2571-sd_5288.pdf', url: `${pdf}2571-sd/2026/2571-sd_5288.pdf`, pages: [1, 2] },
+        { file: '2571-sd_5289.pdf', url: `${pdf}2571-sd/2026/2571-sd_5289.pdf`, pages: [1, 3] },
+      ],
+    })
+    // The annex 3310-A has the notice of the CA3; a form without a notice has none.
+    expect(A3310_2025_taxes.formulaire.noticeUrl).toBe(`${pdf}3310-ca3-sd/2025/3310-ca3-sd_5047.pdf`)
+    expect(Das2_2026_etat.formulaire).not.toHaveProperty('notice')
+    expect(Das2_2026_etat.formulaire.cerfa).toBe('10144*31')
+    // One PDF holds the form and its notice.
+    expect(F2065_2026_2065.formulaire.files.map((f) => f.url)).toEqual([`${pdf}2065-sd/2026/2065-sd_5381.pdf`, `${pdf}2065-sd/2026/2065-sd_5381.pdf`])
+    expect(F2050_2025_2059_e.formulaire.millesime).toBe(2025)
+    expect(Cgi_219).not.toHaveProperty('formulaire')
+  })
+
+  it('gives every part of a form under formulaires/ its form', async () => {
+    const dir = new URL('../../src/modules/', import.meta.url)
+    let parts = 0
+    for (const f of readdirSync(dir)) {
+      const head = readFileSync(new URL(f, dir), 'utf8').split('\n', 1)[0]
+      if (!/\(formulaires\/[^/]+\/[^/]+\/\d{4}\//.test(head)) continue
+      parts++
+      const m = (await import(new URL(f, dir).href)) as { formulaire?: { millesime: number; url: string; files: unknown[] } }
+      expect(m.formulaire, f).toBeDefined()
+      expect(head, f).toContain(`/${m.formulaire?.millesime}/`)
+      expect(m.formulaire?.url, f).toMatch(/^https:\/\//)
+      expect(m.formulaire?.files.length, f).toBeGreaterThan(0)
+    }
+    expect(parts).toBeGreaterThan(100)
+  }, 120_000)
 })
 
 describe('valeurs', () => {

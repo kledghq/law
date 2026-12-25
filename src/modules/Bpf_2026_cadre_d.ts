@@ -10,3 +10,36 @@ export type {
   ComptesDuCadreD,
   ComptesDuCadreDIn,
 } from '../generated/Bpf_2026_cadre_d.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "10443 (BPF)",
+  "millesime": 2026,
+  "part": "cadre_d",
+  "title": "Bilan financier hors taxes : charges de l'organisme",
+  "formTitle": "Bilan pédagogique et financier retraçant l'activité de dispensateur de formation professionnelle",
+  "cerfa": "10443*17",
+  "url": "https://www.formulaires.service-public.gouv.fr/cerfas/10443",
+  "notice": "50199#17",
+  "noticeUrl": "https://www.formulaires.service-public.gouv.fr/cerfas/10443/notice/50199",
+  "site": "formulaires.service-public.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "cerfa-10443_17.pdf",
+      "url": null,
+      "pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "notice-50199_17.pdf",
+      "url": null,
+      "pages": [
+        2,
+        2
+      ]
+    }
+  ]
+} as const

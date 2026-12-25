@@ -13,3 +13,36 @@ export type {
   Recapitulatif,
   RecapitulatifIn,
 } from '../generated/Rci2069_2026_credits.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2069-RCI-SD",
+  "millesime": 2026,
+  "part": "credits",
+  "title": "Réductions et crédits d'impôt",
+  "formTitle": "Réductions et crédits d'impôt",
+  "cerfa": "15252*12",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+  "notice": "2069-RCI-SD, page 3 du formulaire",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-14",
+  "files": [
+    {
+      "file": "2069-rci-sd_5302.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+      "pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "file": "2069-rci-sd_5302.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-rci-sd/2026/2069-rci-sd_5302.pdf",
+      "pages": [
+        3,
+        3
+      ]
+    }
+  ]
+} as const

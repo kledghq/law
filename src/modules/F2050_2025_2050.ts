@@ -21,3 +21,36 @@ export type {
   RenvoisIn,
   Terme,
 } from '../generated/F2050_2025_2050.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2050-LIASSE",
+  "millesime": 2025,
+  "part": "2050",
+  "title": "Bilan, actif",
+  "formTitle": "Liasse BIC/IS, régime réel normal (tableaux n° 2050-SD à 2059-G-SD)",
+  "cerfa": "15949*07",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2025/2050-liasse_5013.pdf",
+  "notice": "50446#27",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2025/2032-not-sd_5014.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "file": "2050-liasse_5013.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2025/2050-liasse_5013.pdf",
+      "pages": [
+        1,
+        1
+      ]
+    },
+    {
+      "file": "2032-not-sd_5014.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2025/2032-not-sd_5014.pdf",
+      "pages": [
+        4,
+        5
+      ]
+    }
+  ]
+} as const

@@ -23,3 +23,36 @@ export type {
   SuiviDesDeficits,
   SuiviDesDeficitsIn,
 } from '../generated/F2050_2026_2058_b.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2050-LIASSE",
+  "millesime": 2026,
+  "part": "2058_b",
+  "title": "Déficits, indemnités pour congés à payer et provisions non déductibles",
+  "formTitle": "Liasse BIC/IS, régime réel normal (tableaux n° 2050-SD à 2059-G-SD)",
+  "cerfa": "15949*08",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2026/2050-liasse_5320.pdf",
+  "notice": "50446#28",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2026/2032-not-sd_5323.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "2050-liasse_5320.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2026/2050-liasse_5320.pdf",
+      "pages": [
+        11,
+        11
+      ]
+    },
+    {
+      "file": "2032-not-sd_5323.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2026/2032-not-sd_5323.pdf",
+      "pages": [
+        14,
+        15
+      ]
+    }
+  ]
+} as const

@@ -11,3 +11,36 @@ export type {
   ChiffreDAffairesDeReferenceIn,
   LieuDEmploi,
 } from '../generated/Cvae1330_2026_declaration.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "1330-CVAE-SD",
+  "millesime": 2026,
+  "part": "declaration",
+  "title": "Valeur ajoutée et effectifs salariés",
+  "formTitle": "Cotisation sur la valeur ajoutée des entreprises, déclaration de la valeur ajoutée et des effectifs salariés",
+  "cerfa": "14030*14",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1330-cvae-sd/2026/1330-cvae-sd_5407.pdf",
+  "notice": "51409#14",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1330-cvae-sd/2026/1330-cvae-sd_5410.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-12",
+  "files": [
+    {
+      "file": "1330-cvae-sd_5407.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1330-cvae-sd/2026/1330-cvae-sd_5407.pdf",
+      "pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "file": "1330-cvae-sd_5410.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1330-cvae-sd/2026/1330-cvae-sd_5410.pdf",
+      "pages": [
+        1,
+        16
+      ]
+    }
+  ]
+} as const

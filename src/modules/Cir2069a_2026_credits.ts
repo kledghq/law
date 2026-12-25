@@ -7,3 +7,36 @@ export type {
   CreditsRecherche,
   CreditsRechercheIn,
 } from '../generated/Cir2069a_2026_credits.js'
+
+/** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
+export const formulaire = {
+  "form": "2069-A-SD",
+  "millesime": 2026,
+  "part": "credits",
+  "title": "Crédits d'impôt pour dépenses de recherche, de collection et d'innovation, et en faveur de la recherche collaborative",
+  "formTitle": "Crédits d'impôt pour dépenses de recherche : crédit d'impôt recherche (article 244 quater B du CGI) et crédit d'impôt en faveur de la recherche collaborative (article 244 quater B bis du CGI)",
+  "cerfa": "11081*28",
+  "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-a-sd/2026/2069-a-sd_5266.pdf",
+  "notice": "50489#28",
+  "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-a-sd/2026/2069-a-sd_5270.pdf",
+  "site": "impots.gouv.fr",
+  "retrieved": "2026-12-19",
+  "files": [
+    {
+      "file": "2069-a-sd_5266.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-a-sd/2026/2069-a-sd_5266.pdf",
+      "pages": [
+        1,
+        7
+      ]
+    },
+    {
+      "file": "2069-a-sd_5270.pdf",
+      "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2069-a-sd/2026/2069-a-sd_5270.pdf",
+      "pages": [
+        1,
+        14
+      ]
+    }
+  ]
+} as const
