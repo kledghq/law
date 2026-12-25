@@ -8,6 +8,40 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.51.0 - 2026-12-25
+
+### Added
+
+- `Ordonnance_2025_1247_49`: scopes that choose between the CGI and the CIBS
+  by the date of the operation (VAT rates, place of supply, reverse charge,
+  exemptions, chargeability, right to deduct, fuel deduction, franchise and
+  its mention, bad debts, cash register software, distance sales), each
+  giving the `code` it answers from. New CIBS modules `Cibs_l222_2`,
+  `Cibs_l226_5`; `Cgi_302_septies_a.seuilsDuRegime`, `Cgian4_39.jourLimite`,
+  `Cgian2_242_sexies.declarationAnnuelle`.
+- Corporate tax, tax audit and company law compositions: `Cgi_212_bis`
+  after 212, the partner interest rate from the published notices
+  (`Cgi_39.tauxLimiteComptesAssocies`), `Lpf_l62`, `Lpf_l186.delaiDeReprise`,
+  the right to error (CRPA L123-1), `Cibs_l180_1`, the legal interest rate
+  (`Monetaire_et_financier_l313_2`), approval, filing, convening and equity
+  publicity by legal form, SA rules reaching an SAS (`Ccom_l227_1`), company
+  size (`Ccom_l123_16.tailleDeLEntreprise`), provisional documents and
+  participations disclosure.
+- Local taxes: vehicle tax exemptions by ground, `Cgi_1415`, `Cgi_990_d`,
+  `Cgi_1635_0_quinquies.impositionDeLEntreprise`.
+- Accounting: `Pcg_811_6` (which annex), `Pcg_213_3`, `Pcg_1221_67`,
+  `Pcg_1131_4`, `Pcg_1131_2`.
+- Forms: each part of a form exports `formulaire` (form, millésime, cerfa,
+  PDF and notice links, files and pages). Form-level modules (for example
+  `F2050_2059_b`) choose the millésime given as input. Box lists as scope
+  outputs (`CasesDesRenvois`, `CasesDesTotaux`, `CasesDesComposants`,
+  `CasesDesListes`) and the CA12 chain (`Ca12_*_cadre_vi.cadresDeLaDeclaration`).
+
+### Fixed
+
+- `versions` of a module names the version a case stands for when the rule
+  applies before its text is in force (`Ccom_d123_200.versions.Ccom2024`).
+
 ## 0.50.0 - 2026-12-25
 
 ### Added
