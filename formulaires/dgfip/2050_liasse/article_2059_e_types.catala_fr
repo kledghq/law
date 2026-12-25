@@ -1,0 +1,58 @@
+> Module F2050_2059_e_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2059_e, F2050_2026_2059_e) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- CaseDeLaValeurAjoutée : OT, OI, millésime 2025 seulement.
+
+```catala-metadata
+# Les cases des totaux 1, 2 et 3 du tableau, dans l'ordre des listes de
+# ValeurAjoutée ; la notice rattache des comptes à toutes, sauf XT et OU.
+déclaration énumération CaseDeLaValeurAjoutée:
+  -- OA
+  -- OK
+  -- OL
+  # Millésime 2025 seulement.
+  -- OT
+  -- OH
+  -- OE
+  -- OF
+  -- OD
+  # Millésime 2025 seulement.
+  -- OI
+  -- XT
+  -- ON
+  -- OQ
+  -- OR
+  -- OS
+  -- OZ
+  -- OW
+  -- OU
+  -- O9
+  -- OY
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+# Un rattachement de la notice : la case, les comptes qu'elle cite, le sens
+# du solde, et si la notice y met une condition que le numéro du compte ne
+# dit pas (activité normale et courante, location de plus de six mois...).
+déclaration structure Rattachement:
+  donnée case_du_tableau contenu CaseDeLaValeurAjoutée
+  donnée comptes contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  donnée sous_condition contenu booléen
+
+déclaration structure CaseDuCompte:
+  donnée case_du_tableau contenu CaseDeLaValeurAjoutée
+  donnée sous_condition contenu booléen
+```
