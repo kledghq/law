@@ -8,6 +8,30 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+### Added
+
+- Every compiled Catala module is exported, with the names the Catala gives
+  it: from its subpath (`import { impotSurLesSocietes } from
+  '@kledg/law/Cgi_219'`) or as a namespace of `@kledg/law` (`Cgi_219`).
+  Its test scopes and source positions are left out. `scripts/modules.mjs`
+  writes these files (`src/modules/`) after each build; a test checks they
+  are up to date.
+- Each module with a `Texte` enumeration exports `versions`: for each case,
+  the text it stands for (LEGIARTI, JORFARTI or KALIARTI id, Légifrance
+  link, first and last day), read from the `### Version` headers of its
+  Catala file.
+- `@kledg/law/valeurs`: the values of the rules and their conversions
+  (`date`, `isoDate`, `money`, `cents`, `integer`, `int`, `decimal`,
+  `percentOf`, `decimalOf`, `option`, `optional`, `present`, `absent`,
+  `UNIT`, `CatalaError`), and `textInForce(module, day)`, the version a
+  module applies on a day.
+
+### Deprecated
+
+- The hand-written API (`src/api`, the domain subpaths such as
+  `@kledg/law/impot-societes`): it stays exported while Kledg moves to the
+  modules, then goes in a later minor release.
+
 ### Changed
 
 - The tools that read the official sources (download, `sync`, `check`,

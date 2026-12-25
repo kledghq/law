@@ -46,3 +46,8 @@ export * from './api/formulaires/index.js'
 export * from './api/fiscalite-locale/index.js'
 export * from './api/taxes/index.js'
 export * from './api/controle-fiscal/index.js'
+
+// The compiled Catala modules, each as a namespace (`Cgi_219.impotSurLesSocietes`),
+// and the values they take and give.
+export * from './valeurs.js'
+export * from './modules.js'

@@ -26,6 +26,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./valeurs": {
+      "types": "./dist/valeurs.d.ts",
+      "default": "./dist/valeurs.js"
+    },
     "./commun": {
       "types": "./dist/api/commun/index.d.ts",
       "default": "./dist/api/commun/index.js"
@@ -73,6 +77,10 @@
     "./controle-fiscal": {
       "types": "./dist/api/controle-fiscal/index.d.ts",
       "default": "./dist/api/controle-fiscal/index.js"
+    },
+    "./*": {
+      "types": "./dist/modules/*.d.ts",
+      "default": "./dist/modules/*.js"
     }
   },
   "main": "dist/index.js",
@@ -102,7 +110,8 @@
     "test": "vitest run --dir test",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "prepack": "pnpm build",
-    "reference": "node scripts/docs.mjs"
+    "reference": "node scripts/docs.mjs",
+    "modules": "node scripts/modules.mjs"
   },
   "dependencies": {
     "@kledg/catala-runtime": "0.1.0"
