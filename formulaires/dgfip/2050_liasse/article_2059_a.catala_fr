@@ -1,0 +1,270 @@
+> Module F2050_2059_a
+
+> Usage de F2050_2025_2059_a
+
+> Usage de F2050_2026_2059_a
+
+## Formulaire n° 2050-LIASSE, tableau n° 2059-A-SD : Détermination des plus et moins-values, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2059_a, F2050_2026_2059_a). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application PlusEtMoinsValues:
+  entrée millésime contenu entier
+  entrée valeurs_d_origine contenu liste de argent
+  entrée valeurs_nettes_réévaluées contenu liste de argent
+  entrée amortissements_en_franchise contenu liste de argent
+  entrée autres_amortissements contenu liste de argent
+  entrée prix_de_vente contenu liste de argent
+  entrée court_terme contenu liste de argent
+  entrée long_terme_19 contenu liste de argent
+  entrée long_terme_15 contenu liste de argent
+  entrée long_terme_0 contenu liste de argent
+  entrée taxables_à_19 contenu liste de argent
+  entrée autres_court_terme contenu liste de argent
+  entrée autres_long_terme_19 contenu liste de argent
+  entrée autres_long_terme_15 contenu liste de argent
+  entrée autres_long_terme_0 contenu liste de argent
+  entrée autres_taxables_à_19 contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_a.PlusEtMoinsValues
+  interne champ_2026 contenu optionnel de F2050_2026_2059_a.PlusEtMoinsValues
+  résultat valeurs_résiduelles contenu liste de argent
+  résultat plus_ou_moins_values contenu liste de argent
+  résultat qualification_complète contenu booléen
+  résultat cadre_a contenu argent
+  résultat cadre_b_19 contenu argent
+  résultat cadre_b_15 contenu argent
+  résultat cadre_b_0 contenu argent
+  résultat cadre_b contenu argent
+  résultat cadre_c contenu argent
+```
+
+```catala
+champ d'application PlusEtMoinsValues:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_a.PlusEtMoinsValues avec {
+      -- valeurs_d_origine: valeurs_d_origine
+      -- valeurs_nettes_réévaluées: valeurs_nettes_réévaluées
+      -- amortissements_en_franchise: amortissements_en_franchise
+      -- autres_amortissements: autres_amortissements
+      -- prix_de_vente: prix_de_vente
+      -- court_terme: court_terme
+      -- long_terme_19: long_terme_19
+      -- long_terme_15: long_terme_15
+      -- long_terme_0: long_terme_0
+      -- taxables_à_19: taxables_à_19
+      -- autres_court_terme: autres_court_terme
+      -- autres_long_terme_19: autres_long_terme_19
+      -- autres_long_terme_15: autres_long_terme_15
+      -- autres_long_terme_0: autres_long_terme_0
+      -- autres_taxables_à_19: autres_taxables_à_19
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_a.PlusEtMoinsValues avec {
+      -- valeurs_d_origine: valeurs_d_origine
+      -- valeurs_nettes_réévaluées: valeurs_nettes_réévaluées
+      -- amortissements_en_franchise: amortissements_en_franchise
+      -- autres_amortissements: autres_amortissements
+      -- prix_de_vente: prix_de_vente
+      -- court_terme: court_terme
+      -- long_terme_19: long_terme_19
+      -- long_terme_15: long_terme_15
+      -- long_terme_0: long_terme_0
+      -- taxables_à_19: taxables_à_19
+      -- autres_court_terme: autres_court_terme
+      -- autres_long_terme_19: autres_long_terme_19
+      -- autres_long_terme_15: autres_long_terme_15
+      -- autres_long_terme_0: autres_long_terme_0
+      -- autres_taxables_à_19: autres_taxables_à_19
+    }) sinon Absent
+  définition valeurs_résiduelles égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.valeurs_résiduelles
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.valeurs_résiduelles
+      -- Absent: impossible
+  définition plus_ou_moins_values égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.plus_ou_moins_values
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.plus_ou_moins_values
+      -- Absent: impossible
+  définition qualification_complète égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.qualification_complète
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.qualification_complète
+      -- Absent: impossible
+  définition cadre_a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_a
+      -- Absent: impossible
+  définition cadre_b_19 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_b_19
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_b_19
+      -- Absent: impossible
+  définition cadre_b_15 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_b_15
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_b_15
+      -- Absent: impossible
+  définition cadre_b_0 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_b_0
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_b_0
+      -- Absent: impossible
+  définition cadre_b égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_b
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_b
+      -- Absent: impossible
+  définition cadre_c égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cadre_c
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cadre_c
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlusEtMoinsValues:
+  résultat d_2025 contenu PlusEtMoinsValues
+  résultat m_2025 contenu F2050_2025_2059_a.PlusEtMoinsValues
+  résultat d_2026 contenu PlusEtMoinsValues
+  résultat m_2026 contenu F2050_2026_2059_a.PlusEtMoinsValues
+
+champ d'application TestPlusEtMoinsValues:
+  définition d_2025 égal à résultat de PlusEtMoinsValues avec {
+    -- millésime: 2025
+    -- valeurs_d_origine: [30 000 000 €]
+    -- valeurs_nettes_réévaluées: [30 000 000 €]
+    -- amortissements_en_franchise: [30 000 000 €]
+    -- autres_amortissements: [30 000 000 €]
+    -- prix_de_vente: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- taxables_à_19: [30 000 000 €]
+    -- autres_court_terme: [30 000 000 €]
+    -- autres_long_terme_19: [30 000 000 €]
+    -- autres_long_terme_15: [30 000 000 €]
+    -- autres_long_terme_0: [30 000 000 €]
+    -- autres_taxables_à_19: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_a.PlusEtMoinsValues avec {
+    -- valeurs_d_origine: [30 000 000 €]
+    -- valeurs_nettes_réévaluées: [30 000 000 €]
+    -- amortissements_en_franchise: [30 000 000 €]
+    -- autres_amortissements: [30 000 000 €]
+    -- prix_de_vente: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- taxables_à_19: [30 000 000 €]
+    -- autres_court_terme: [30 000 000 €]
+    -- autres_long_terme_19: [30 000 000 €]
+    -- autres_long_terme_15: [30 000 000 €]
+    -- autres_long_terme_0: [30 000 000 €]
+    -- autres_taxables_à_19: [30 000 000 €]
+  }
+  assertion d_2025.valeurs_résiduelles = m_2025.valeurs_résiduelles
+  assertion d_2025.plus_ou_moins_values = m_2025.plus_ou_moins_values
+  assertion d_2025.qualification_complète = m_2025.qualification_complète
+  assertion d_2025.cadre_a = m_2025.cadre_a
+  assertion d_2025.cadre_b_19 = m_2025.cadre_b_19
+  assertion d_2025.cadre_b_15 = m_2025.cadre_b_15
+  assertion d_2025.cadre_b_0 = m_2025.cadre_b_0
+  assertion d_2025.cadre_b = m_2025.cadre_b
+  assertion d_2025.cadre_c = m_2025.cadre_c
+  définition d_2026 égal à résultat de PlusEtMoinsValues avec {
+    -- millésime: 2026
+    -- valeurs_d_origine: [30 000 000 €]
+    -- valeurs_nettes_réévaluées: [30 000 000 €]
+    -- amortissements_en_franchise: [30 000 000 €]
+    -- autres_amortissements: [30 000 000 €]
+    -- prix_de_vente: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- taxables_à_19: [30 000 000 €]
+    -- autres_court_terme: [30 000 000 €]
+    -- autres_long_terme_19: [30 000 000 €]
+    -- autres_long_terme_15: [30 000 000 €]
+    -- autres_long_terme_0: [30 000 000 €]
+    -- autres_taxables_à_19: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_a.PlusEtMoinsValues avec {
+    -- valeurs_d_origine: [30 000 000 €]
+    -- valeurs_nettes_réévaluées: [30 000 000 €]
+    -- amortissements_en_franchise: [30 000 000 €]
+    -- autres_amortissements: [30 000 000 €]
+    -- prix_de_vente: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- taxables_à_19: [30 000 000 €]
+    -- autres_court_terme: [30 000 000 €]
+    -- autres_long_terme_19: [30 000 000 €]
+    -- autres_long_terme_15: [30 000 000 €]
+    -- autres_long_terme_0: [30 000 000 €]
+    -- autres_taxables_à_19: [30 000 000 €]
+  }
+  assertion d_2026.valeurs_résiduelles = m_2026.valeurs_résiduelles
+  assertion d_2026.plus_ou_moins_values = m_2026.plus_ou_moins_values
+  assertion d_2026.qualification_complète = m_2026.qualification_complète
+  assertion d_2026.cadre_a = m_2026.cadre_a
+  assertion d_2026.cadre_b_19 = m_2026.cadre_b_19
+  assertion d_2026.cadre_b_15 = m_2026.cadre_b_15
+  assertion d_2026.cadre_b_0 = m_2026.cadre_b_0
+  assertion d_2026.cadre_b = m_2026.cadre_b
+  assertion d_2026.cadre_c = m_2026.cadre_c
+```
