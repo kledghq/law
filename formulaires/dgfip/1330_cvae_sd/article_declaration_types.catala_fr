@@ -1,0 +1,22 @@
+> Module Cvae1330_declaration_types
+
+## Formulaire n° 1330-CVAE-SD, déclaration : Valeur ajoutée et effectifs salariés, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Cvae1330_2025_declaration, Cvae1330_2026_declaration) les prend ici, de sorte
+qu'un champ d'application qui choisit le millésime (module de la partie, à
+côté de celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+# Un établissement de l'entreprise (cadre III A) ou un lieu d'exercice de
+# salariés employés plus de trois mois hors de l'entreprise (cadre III B).
+# Le numéro du département (A4, B1), la commune de localisation en toutes
+# lettres (A5, B2), le code INSEE de la commune (A6, B3) et le code NIC de
+# l'établissement, les 5 derniers caractères de son SIRET (A7), sont des
+# textes que le déclarant donne : ils ne sont pas écrits ici.
+déclaration structure LieuDEmploi:
+  # Nombre de salariés (A8, B4) : chaque salarié compté pour 1, quelle que
+  # soit la quotité de travail et la période d'activité.
+  donnée nombre_de_salariés contenu entier
+```

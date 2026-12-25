@@ -17,100 +17,97 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cvae1330DeclarationTypes from "./Cvae1330_declaration_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 46, 12, 46, 19, ["Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P1 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 47, 12, 47, 35, ["Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P2 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 51, 12, 51, 41, ["Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P3 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1273, 5, 1274, 78, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P4 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1274, 44, 1274, 77, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P5 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1277, 45, 1277, 64, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P6 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1282, 51, 1282, 71, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P7 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1321, 12, 1321, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P8 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1322, 12, 1322, 48, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P9 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1323, 12, 1323, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P10 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1324, 12, 1324, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P11 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1325, 12, 1325, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P12 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1326, 12, 1326, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P13 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1327, 12, 1327, 36, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P14 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1328, 12, 1328, 40, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P15 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1333, 29, 1333, 46, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P16 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1340, 5, 1342, 22, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P17 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1341, 43, 1341, 56, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P18 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1344, 29, 1344, 54, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P19 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1350, 5, 1353, 87, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P20 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1350, 8, 1350, 42, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P21 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1356, 5, 1356, 69, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P22 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1358, 5, 1358, 81, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P23 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1360, 5, 1360, 54, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P24 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1367, 5, 1367, 69, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P25 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1367, 64, 1367, 66, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P26 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1375, 12, 1375, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P27 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1376, 12, 1376, 16, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P28 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1377, 12, 1377, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P29 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1381, 27, 1384, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P30 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1385, 3, 1385, 38, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P31 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1386, 3, 1386, 46, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P32 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1388, 26, 1391, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P33 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1392, 3, 1392, 37, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P34 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1393, 3, 1393, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P35 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1394, 30, 1397, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P36 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1398, 3, 1398, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P37 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1399, 3, 1399, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P38 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1403, 12, 1403, 18, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P39 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1404, 12, 1404, 21, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P40 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1405, 12, 1405, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P41 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1406, 12, 1406, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P42 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1413, 28, 1416, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P43 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1417, 3, 1417, 39, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P44 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1418, 3, 1418, 43, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P45 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1419, 3, 1419, 49, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P46 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1421, 31, 1424, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P47 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1425, 3, 1425, 56, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P48 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1427, 30, 1430, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P49 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1431, 3, 1431, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P50 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1432, 3, 1432, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P51 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1434, 27, 1437, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P52 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1438, 3, 1438, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P53 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1439, 3, 1439, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P54 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1440, 3, 1440, 52, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P55 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1446, 12, 1446, 16, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P56 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1447, 12, 1447, 18, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P57 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1448, 12, 1448, 24, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P58 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1451, 26, 1457, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P59 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1458, 3, 1458, 37, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P60 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1459, 3, 1459, 34, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P61 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1459, 13, 1459, 34, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P62 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1460, 3, 1460, 63, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P63 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1460, 13, 1460, 63, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P64 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1461, 3, 1461, 50, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P65 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1462, 3, 1462, 46, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P66 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1464, 28, 1471, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P67 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1472, 3, 1472, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P68 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1473, 3, 1473, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P69 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1473, 13, 1473, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P70 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1474, 3, 1474, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P71 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1474, 13, 1474, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P72 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1475, 3, 1475, 87, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P73 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1475, 13, 1475, 87, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P74 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1476, 3, 1476, 36, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P75 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1476, 13, 1476, 36, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P76 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1477, 3, 1477, 33, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P77 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1477, 13, 1477, 33, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P78 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1478, 3, 1478, 48, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P79 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1479, 3, 1479, 48, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P80 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1482, 34, 1488, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P81 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1489, 3, 1489, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P82 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1489, 13, 1489, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
-const $P83 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1490, 3, 1490, 54, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P0 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 48, 12, 48, 19, ["Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P1 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 49, 12, 49, 35, ["Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P2 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 53, 12, 53, 41, ["Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P3 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1275, 5, 1276, 78, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P4 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1276, 44, 1276, 77, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P5 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1279, 45, 1279, 64, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P6 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1284, 51, 1284, 71, ["Notice", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P7 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1312, 12, 1312, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P8 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1313, 12, 1313, 48, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P9 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1314, 12, 1314, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P10 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1315, 12, 1315, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P11 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1316, 12, 1316, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P12 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1317, 12, 1317, 19, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P13 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1318, 12, 1318, 36, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P14 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1319, 12, 1319, 40, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P15 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1324, 29, 1324, 46, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P16 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1331, 5, 1333, 22, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P17 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1332, 43, 1332, 56, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P18 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1335, 29, 1335, 54, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P19 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1341, 5, 1344, 87, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P20 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1341, 8, 1341, 42, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P21 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1347, 5, 1347, 69, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P22 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1349, 5, 1349, 81, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P23 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1351, 5, 1351, 54, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P24 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1358, 5, 1358, 69, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P25 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1358, 64, 1358, 66, ["Cases de la déclaration", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P26 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1366, 12, 1366, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P27 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1367, 12, 1367, 16, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P28 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1368, 12, 1368, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P29 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1372, 27, 1375, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P30 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1376, 3, 1376, 38, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P31 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1377, 3, 1377, 46, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P32 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1379, 26, 1382, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P33 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1383, 3, 1383, 37, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P34 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1384, 3, 1384, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P35 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1385, 30, 1388, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P36 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1389, 3, 1389, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P37 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1390, 3, 1390, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P38 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1394, 12, 1394, 18, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P39 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1395, 12, 1395, 21, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P40 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1396, 12, 1396, 20, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P41 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1397, 12, 1397, 17, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P42 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1404, 28, 1407, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P43 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1408, 3, 1408, 39, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P44 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1409, 3, 1409, 43, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P45 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1410, 3, 1410, 49, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P46 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1412, 31, 1415, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P47 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1416, 3, 1416, 56, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P48 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1418, 30, 1421, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P49 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1422, 3, 1422, 41, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P50 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1423, 3, 1423, 55, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P51 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1425, 27, 1428, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P52 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1429, 3, 1429, 44, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P53 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1430, 3, 1430, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P54 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1431, 3, 1431, 52, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P55 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1437, 12, 1437, 16, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P56 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1438, 12, 1438, 18, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P57 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1439, 12, 1439, 24, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P58 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1442, 26, 1448, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P59 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1449, 3, 1449, 37, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P60 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1450, 3, 1450, 34, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P61 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1450, 13, 1450, 34, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P62 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1451, 3, 1451, 63, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P63 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1451, 13, 1451, 63, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P64 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1452, 3, 1452, 50, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P65 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1453, 3, 1453, 46, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P66 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1455, 28, 1462, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P67 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1463, 3, 1463, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P68 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1464, 3, 1464, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P69 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1464, 13, 1464, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P70 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1465, 3, 1465, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P71 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1465, 13, 1465, 58, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P72 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1466, 3, 1466, 87, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P73 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1466, 13, 1466, 87, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P74 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1467, 3, 1467, 36, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P75 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1467, 13, 1467, 36, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P76 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1468, 3, 1468, 33, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P77 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1468, 13, 1468, 33, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P78 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1469, 3, 1469, 48, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P79 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1470, 3, 1470, 48, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P80 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1473, 34, 1479, 4, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P81 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1480, 3, 1480, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P82 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1480, 13, 1480, 42, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
+const $P83 = R.pos("formulaires/dgfip/1330_cvae_sd/2025/article_declaration.catala_fr", 1481, 3, 1481, 54, ["Tests", "Formulaire n° 1330-CVAE-SD 2025, déclaration : Valeur ajoutée et effectifs salariés"])
 
 export interface ChiffreDAffairesDeReference {
   readonly caseA3: R.Money;
   readonly declarationObligatoire: boolean;
   readonly degrevementAutomatiqueTotal: boolean;
-}
-
-export interface LieuDEmploi {
-  readonly nombreDeSalaries: R.Integer;
 }
 
 export interface CasesDeLaDeclaration {
@@ -152,8 +149,8 @@ export interface CasesDeLaDeclarationIn {
   readonly dateDeCessationIn: R.Option<R.CDate>;
   readonly valeurAjouteeIn: R.Money;
   readonly chiffresDAffairesDuGroupeIn: readonly (R.Money)[];
-  readonly etablissementsIn: readonly (LieuDEmploi)[];
-  readonly lieuxHorsDeLEntrepriseIn: readonly (LieuDEmploi)[];
+  readonly etablissementsIn: readonly (cvae1330DeclarationTypes.LieuDEmploi)[];
+  readonly lieuxHorsDeLEntrepriseIn: readonly (cvae1330DeclarationTypes.LieuDEmploi)[];
 }
 
 export interface TestAnneePleineIn {
@@ -216,8 +213,8 @@ export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclaratio
   let dateDeCessation!: R.Option<R.CDate>;
   let valeurAjoutee!: R.Money;
   let chiffresDAffairesDuGroupe!: readonly (R.Money)[];
-  let etablissements!: readonly (LieuDEmploi)[];
-  let lieuxHorsDeLEntreprise!: readonly (LieuDEmploi)[];
+  let etablissements!: readonly (cvae1330DeclarationTypes.LieuDEmploi)[];
+  let lieuxHorsDeLEntreprise!: readonly (cvae1330DeclarationTypes.LieuDEmploi)[];
   let caseWw!: R.Option<R.CDate>;
   let caseWw__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   let arg!: any;
@@ -238,10 +235,10 @@ export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclaratio
   let caseB613__1!: R.Option<R.Money>;
   let caseB6__2!: R.Option<readonly [R.Option<R.Money>, R.SourcePosition]>;
   let caseA8!: readonly (R.Integer)[];
-  let caseA8__1!: ((a0: LieuDEmploi) => R.Integer);
+  let caseA8__1!: ((a0: cvae1330DeclarationTypes.LieuDEmploi) => R.Integer);
   let caseA8__2!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
   let caseB4!: readonly (R.Integer)[];
-  let caseB4__1!: ((a0: LieuDEmploi) => R.Integer);
+  let caseB4__1!: ((a0: cvae1330DeclarationTypes.LieuDEmploi) => R.Integer);
   let caseB4__2!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
   let nombreTotalDeSalaries!: R.Integer;
   let nombreTotalDeSalaries__1!: R.Integer;
@@ -324,7 +321,7 @@ export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclaratio
     arg = caseB6__2.value;
     caseB6 = arg[0];
   }
-  caseA8__1 = (l: LieuDEmploi): R.Integer => {
+  caseA8__1 = (l: cvae1330DeclarationTypes.LieuDEmploi): R.Integer => {
                 return l.nombreDeSalaries;
   };
   caseA8__2 = R.present([R.map(caseA8__1, etablissements), loc[21]] as const);
@@ -335,7 +332,7 @@ export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclaratio
     arg = caseA8__2.value;
     caseA8 = arg[0];
   }
-  caseB4__1 = (l__1: LieuDEmploi): R.Integer => {
+  caseB4__1 = (l__1: cvae1330DeclarationTypes.LieuDEmploi): R.Integer => {
                 return l__1.nombreDeSalaries;
   };
   caseB4__2 = R.present([R.map(caseB4__1, lieuxHorsDeLEntreprise), loc[22]] as const);
@@ -867,3 +864,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Cvae1330_declaration_types.js'

@@ -9,8 +9,10 @@ export type {
   CasesDeLaDeclarationIn,
   ChiffreDAffairesDeReference,
   ChiffreDAffairesDeReferenceIn,
-  LieuDEmploi,
 } from '../generated/Cvae1330_2025_declaration.js'
+export type {
+  LieuDEmploi,
+} from '../generated/Cvae1330_declaration_types.js'
 
 /** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
 export const formulaire = {
