@@ -1,5 +1,11 @@
 > Module Cgi_1586_septies
 
+> Usage de Cgi_1586_quater
+> Usage de Cgi_1586_sexies
+> Usage de Cgi_1600
+> Usage de Cgi_1724
+> Usage de Loi_2025_127_62
+
 ## Code général des impôts, article 1586 septies
 
 _Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre II : Impositions départementales ; Chapitre premier : Impôts directs et taxes assimilées ; I bis : Cotisation sur la valeur ajoutée des entreprises_
@@ -31,6 +37,28 @@ inférieure au minimum : lecture retenue, pas de minimum quand la valeur
 ajoutée est intégralement exonérée (entrée valeur_ajoutée_intégralement_exonérée). Reste à l'appréciation : l'arrondi à l'euro de
 l'article 1724 et la taxe additionnelle pour frais de chambres (article
 1600, module Cgi_1600), assise sur la cotisation de l'article 1586 quater.
+
+Le champ LiquidationDeLAnnée compose, pour une année, la liquidation de la
+cotisation sur la valeur ajoutée telle que la pose la déclaration de
+liquidation et de régularisation : la valeur ajoutée plafonnée sur le
+chiffre d'affaires de la période (article 1586 sexies, I, 7, sauf absence
+de plafond), la cotisation au taux du chiffre d'affaires ramené à douze mois
+(articles 1586 quater et 1586 quinquies, II) et son dégrèvement, les
+exonérations et la réduction données, le minimum et la franchise du présent
+article, la taxe additionnelle de l'article 1600, III, la contribution
+complémentaire de l'article 62 de la loi n° 2025-127, et les soldes contre
+les acomptes versés. Lu au 1er janvier de l'année (la contribution
+complémentaire au 31 décembre).
+
+Lectures retenues : chaque montant est arrondi à l'euro (article 1724, et la
+notice de la déclaration, « Les arrondis fiscaux »), la taxe additionnelle
+sur la cotisation due arrondie ; un chiffre d'affaires négatif est pris pour
+nul ; sans rédaction du présent article l'année, la cotisation due est celle
+après réductions ; la taxe additionnelle n'est pas donnée (Absent) quand
+aucun texte n'en fixe le taux pour l'année, et les totaux non plus ; les
+soldes de chaque imposition se compensent dans le total à payer ou trop
+versé. Applicable faux sans rédaction de l'article 1724, 1586 sexies ou
+1586 quater au 1er janvier.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -70,6 +98,52 @@ déclaration champ d'application CotisationDue:
   # Franchise (rédaction de 2024) : la cotisation n'est pas due.
   résultat franchise contenu booléen
   résultat cotisation_due contenu argent
+
+déclaration champ d'application LiquidationDeLAnnée:
+  entrée année contenu entier
+  # A2 : chiffre d'affaires de la période ; A1 : ramené à douze mois.
+  entrée chiffre_affaires_de_la_période contenu argent
+  entrée chiffre_affaires_de_douze_mois contenu argent
+  # C : valeur ajoutée produite ; D0 : pas de plafond.
+  entrée valeur_ajoutée contenu argent
+  entrée sans_plafond contenu booléen
+  # G : exonérations ; H : réduction.
+  entrée exonérations contenu argent
+  entrée réduction contenu argent
+  entrée valeur_ajoutée_intégralement_exonérée contenu booléen
+  # J0 : exonération de la taxe additionnelle.
+  entrée taxe_additionnelle_exonérée contenu booléen
+  entrée acomptes_cotisation contenu argent
+  entrée acomptes_taxe_additionnelle contenu argent
+  entrée acomptes_contribution_complémentaire contenu argent
+  interne premier_janvier contenu date
+  interne fin_année contenu date
+  interne euro contenu argent dépend de m contenu argent
+  interne positif contenu argent dépend de m contenu argent
+  interne r_plafond contenu optionnel de Cgi_1586_sexies.PlafondValeurAjoutée
+  interne r_cotisation contenu optionnel de Cgi_1586_quater.CotisationCvae
+  interne ca_douze_mois contenu argent
+  interne après_réductions contenu argent
+  interne r_taxe contenu optionnel de Cgi_1600.TaxeAdditionnelleCvae
+  interne r_complémentaire contenu optionnel de Loi_2025_127_62.ContributionComplémentaire
+  interne total_dû contenu optionnel de argent
+  interne total_versé contenu optionnel de argent
+  résultat applicable contenu booléen
+  résultat valeur_ajoutée_arrondie contenu argent
+  résultat plafond contenu optionnel de argent
+  résultat valeur_ajoutée_retenue contenu argent
+  résultat taux contenu décimal
+  résultat cotisation_brute contenu argent
+  résultat avant_réduction contenu argent
+  résultat cotisation_due contenu argent
+  résultat solde contenu argent
+  résultat excédent contenu argent
+  résultat taxe_additionnelle contenu optionnel de argent
+  résultat contribution_complémentaire contenu argent
+  résultat solde_contribution_complémentaire contenu argent
+  résultat excédent_contribution_complémentaire contenu argent
+  résultat à_payer contenu optionnel de argent
+  résultat trop_versé contenu optionnel de argent
 ```
 
 ### Texte applicable
@@ -197,6 +271,135 @@ champ d'application CotisationDue:
     si franchise alors 0 €
     sinon si minimum_appliqué alors montant_minimum
     sinon cotisation
+```
+
+### Liquidation de la cotisation d'une année
+
+```catala
+champ d'application LiquidationDeLAnnée:
+  définition premier_janvier égal à Date.depuis_année_mois_jour de année, 1, 1
+  définition fin_année égal à Date.depuis_année_mois_jour de année, 12, 31
+  définition euro de m égal à
+    (résultat de Cgi_1724.ArrondiEuro avec {
+      -- date_appréciation: premier_janvier -- montant: m }).montant_arrondi
+  définition positif de m égal à si m < 0 € alors 0 € sinon m
+  définition applicable égal à
+    non ((résultat de Cgi_1724.TexteApplicable avec
+      { -- date_appréciation: premier_janvier }).texte sous forme Cgi_1724.Texte.AucunTexte)
+    et non ((résultat de Cgi_1586_sexies.TexteApplicable avec
+      { -- date_appréciation: premier_janvier }).texte sous forme Cgi_1586_sexies.Texte.AucunTexte)
+    et non ((résultat de Cgi_1586_quater.TexteApplicable avec
+      { -- date_appréciation: premier_janvier }).texte sous forme Cgi_1586_quater.Texte.AucunTexte)
+  définition ca_douze_mois égal à euro de (positif de chiffre_affaires_de_douze_mois)
+  définition valeur_ajoutée_arrondie égal à euro de valeur_ajoutée
+  définition r_plafond égal à
+    si non applicable alors Absent
+    sinon Présent contenu résultat de Cgi_1586_sexies.PlafondValeurAjoutée avec {
+    -- date_appréciation: premier_janvier
+    -- chiffre_affaires: euro de (positif de chiffre_affaires_de_la_période)
+    -- valeur_ajoutée: valeur_ajoutée_arrondie }
+  définition plafond égal à
+    si sans_plafond alors Absent
+    sinon selon r_plafond sous forme
+    -- Absent: Absent
+    -- Présent contenu r: Présent contenu (euro de r.plafond)
+  définition valeur_ajoutée_retenue égal à
+    selon plafond sous forme
+    -- Absent: valeur_ajoutée_arrondie
+    -- Présent contenu p:
+      si valeur_ajoutée_arrondie <= p alors valeur_ajoutée_arrondie sinon p
+  définition r_cotisation égal à
+    si non applicable alors Absent
+    sinon Présent contenu résultat de Cgi_1586_quater.CotisationCvae avec {
+    -- date_appréciation: premier_janvier -- chiffre_affaires: ca_douze_mois
+    -- valeur_ajoutée: valeur_ajoutée_retenue }
+  définition taux égal à
+    selon r_cotisation sous forme
+    -- Absent: 0,0
+    -- Présent contenu r: r.taux
+  définition cotisation_brute égal à
+    selon r_cotisation sous forme
+    -- Absent: 0 €
+    -- Présent contenu r: euro de r.cotisation_avant_dégrèvement
+  définition avant_réduction égal à
+    selon r_cotisation sous forme
+    -- Absent: 0 €
+    -- Présent contenu r: positif de (cotisation_brute - euro de r.dégrèvement)
+  définition après_réductions égal à
+    positif de (avant_réduction - euro de (positif de exonérations)
+      - euro de (positif de réduction))
+  définition cotisation_due égal à
+    si non applicable ou (résultat de TexteApplicable avec
+          { -- date_appréciation: premier_janvier }).texte sous forme AucunTexte
+    alors après_réductions
+    sinon euro de (résultat de CotisationDue avec {
+      -- date_appréciation: premier_janvier -- chiffre_affaires: ca_douze_mois
+      -- cotisation: après_réductions
+      -- valeur_ajoutée_intégralement_exonérée:
+        valeur_ajoutée_intégralement_exonérée }).cotisation_due
+  définition solde égal à
+    positif de (cotisation_due - euro de (positif de acomptes_cotisation))
+  définition excédent égal à
+    positif de (euro de (positif de acomptes_cotisation) - cotisation_due)
+  définition r_taxe égal à
+    si (résultat de Cgi_1600.TexteApplicable avec
+          { -- date_appréciation: premier_janvier }).texte sous forme Cgi_1600.Texte.AucunTexte
+    alors Absent
+    sinon Présent contenu résultat de Cgi_1600.TaxeAdditionnelleCvae avec {
+      -- date_appréciation: premier_janvier -- cotisation: cotisation_due }
+  définition taxe_additionnelle égal à
+    si taxe_additionnelle_exonérée alors Présent contenu 0 €
+    sinon selon r_taxe sous forme
+    -- Absent: Absent
+    -- Présent contenu r:
+      si r.taxe_existe et r.taux_fixé alors Présent contenu (euro de r.taxe)
+      sinon Absent
+  définition r_complémentaire égal à
+    si (résultat de Loi_2025_127_62.TexteApplicable avec
+          { -- date_appréciation: fin_année }).texte
+        sous forme Loi_2025_127_62.Texte.AucunTexte
+    alors Absent
+    sinon Présent contenu résultat de Loi_2025_127_62.ContributionComplémentaire avec {
+      -- date_appréciation: fin_année -- année_cotisation: année
+      -- cotisation: cotisation_due }
+  définition contribution_complémentaire égal à
+    selon r_complémentaire sous forme
+    -- Absent: 0 €
+    -- Présent contenu r: si r.due alors euro de r.contribution sinon 0 €
+  définition solde_contribution_complémentaire égal à
+    positif de (contribution_complémentaire
+      - euro de (positif de acomptes_contribution_complémentaire))
+  définition excédent_contribution_complémentaire égal à
+    positif de (euro de (positif de acomptes_contribution_complémentaire)
+      - contribution_complémentaire)
+  définition total_dû égal à
+    selon taxe_additionnelle sous forme
+    -- Absent: Absent
+    -- Présent contenu t:
+      Présent contenu (solde
+        + positif de (t - euro de (positif de acomptes_taxe_additionnelle))
+        + solde_contribution_complémentaire)
+  définition total_versé égal à
+    selon taxe_additionnelle sous forme
+    -- Absent: Absent
+    -- Présent contenu t:
+      Présent contenu (excédent
+        + positif de (euro de (positif de acomptes_taxe_additionnelle) - t)
+        + excédent_contribution_complémentaire)
+  définition à_payer égal à
+    selon total_dû sous forme
+    -- Absent: Absent
+    -- Présent contenu n:
+      (selon total_versé sous forme
+       -- Absent: Absent
+       -- Présent contenu o: Présent contenu (positif de (n - o)))
+  définition trop_versé égal à
+    selon total_dû sous forme
+    -- Absent: Absent
+    -- Présent contenu n:
+      (selon total_versé sous forme
+       -- Absent: Absent
+       -- Présent contenu o: Présent contenu (positif de (o - n)))
 ```
 
 ### Tests
@@ -414,4 +617,73 @@ champ d'application TestValeurAjoutéeExonérée:
   }
   assertion an_2024.franchise
   assertion an_2024.cotisation_due = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLiquidationDeLAnnée:
+  résultat an_2026 contenu LiquidationDeLAnnée
+  résultat an_2025 contenu LiquidationDeLAnnée
+  résultat petite contenu LiquidationDeLAnnée
+  résultat gros contenu LiquidationDeLAnnée
+  résultat avant contenu LiquidationDeLAnnée
+
+champ d'application TestLiquidationDeLAnnée:
+  définition an_2026 égal à résultat de LiquidationDeLAnnée avec {
+    -- année: 2026
+    -- chiffre_affaires_de_la_période: 100 000 000 € -- chiffre_affaires_de_douze_mois: 100 000 000 €
+    -- valeur_ajoutée: 30 000 000,40 € -- sans_plafond: faux
+    -- exonérations: 0 € -- réduction: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
+    -- taxe_additionnelle_exonérée: faux
+    -- acomptes_cotisation: 50 000 € -- acomptes_taxe_additionnelle: 0 €
+    -- acomptes_contribution_complémentaire: 0 € }
+  définition an_2025 égal à résultat de LiquidationDeLAnnée avec {
+    -- année: 2025
+    -- chiffre_affaires_de_la_période: 100 000 000 € -- chiffre_affaires_de_douze_mois: 100 000 000 €
+    -- valeur_ajoutée: 30 000 000 € -- sans_plafond: faux
+    -- exonérations: 0 € -- réduction: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
+    -- taxe_additionnelle_exonérée: faux
+    -- acomptes_cotisation: 0 € -- acomptes_taxe_additionnelle: 0 €
+    -- acomptes_contribution_complémentaire: 0 € }
+  définition petite égal à résultat de LiquidationDeLAnnée avec {
+    -- année: 2026
+    -- chiffre_affaires_de_la_période: 400 000 € -- chiffre_affaires_de_douze_mois: 400 000 €
+    -- valeur_ajoutée: 200 000 € -- sans_plafond: faux
+    -- exonérations: 0 € -- réduction: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
+    -- taxe_additionnelle_exonérée: faux
+    -- acomptes_cotisation: 0 € -- acomptes_taxe_additionnelle: 0 €
+    -- acomptes_contribution_complémentaire: 0 € }
+  définition gros égal à résultat de LiquidationDeLAnnée avec {
+    -- année: 2027
+    -- chiffre_affaires_de_la_période: 20 000 000 000 € -- chiffre_affaires_de_douze_mois: 20 000 000 000 €
+    -- valeur_ajoutée: 10 000 000 000 € -- sans_plafond: faux
+    -- exonérations: 0 € -- réduction: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
+    -- taxe_additionnelle_exonérée: vrai
+    -- acomptes_cotisation: 0 € -- acomptes_taxe_additionnelle: 0 €
+    -- acomptes_contribution_complémentaire: 0 € }
+  définition avant égal à résultat de LiquidationDeLAnnée avec {
+    -- année: 2009
+    -- chiffre_affaires_de_la_période: 100 000 000 € -- chiffre_affaires_de_douze_mois: 100 000 000 €
+    -- valeur_ajoutée: 30 000 000 € -- sans_plafond: faux
+    -- exonérations: 0 € -- réduction: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
+    -- taxe_additionnelle_exonérée: faux
+    -- acomptes_cotisation: 0 € -- acomptes_taxe_additionnelle: 0 €
+    -- acomptes_contribution_complémentaire: 0 € }
+  assertion an_2026.applicable
+  assertion an_2026.valeur_ajoutée_arrondie = 30 000 000 €
+  # Le taux est en pourcentage.
+  assertion an_2026.cotisation_brute = 30 000 000 € * an_2026.taux / 100,0
+  assertion an_2026.cotisation_brute = 84 000 €
+  assertion an_2026.excédent = 0 € ou an_2026.solde = 0 €
+  assertion an_2025.contribution_complémentaire > 0 €
+  assertion an_2026.contribution_complémentaire = 0 €
+  assertion petite.cotisation_due = 0 €
+  assertion gros.cotisation_brute > 21 474 836,47 €
+  assertion gros.taxe_additionnelle = Présent contenu 0 €
+  assertion non avant.applicable
 ```
