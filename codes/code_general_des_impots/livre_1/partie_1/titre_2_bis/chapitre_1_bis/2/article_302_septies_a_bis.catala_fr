@@ -1,5 +1,7 @@
 > Module Cgi_302_septies_a_bis
 
+> Usage de Cibs_l162_6
+
 ## Code général des impôts, article 302 septies A bis
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II bis : Dispositions communes aux impôts directs et aux taxes sur le chiffre d'affaires ; Chapitre I bis : Régimes simplifiés d'imposition ; 2° : Bénéfices industriels et commerciaux_
@@ -39,8 +41,10 @@ l'année civile de référence (comme le second alinéa de l'article L. 162-6 du
 code des impositions sur les biens et services, abrogé à la même date) ; une
 date de début antérieure à l'année vaut 1er janvier, une date de fin
 postérieure vaut 31 décembre ; le seuil ajusté est arrondi au centime le plus
-proche. Avant 2027, le seuil se corrige selon l'article L. 162-6 (module
-Cibs_l162_6) : pas de règle ici.
+proche. Du 1er janvier 2022 au 31 décembre 2026, le b du III renvoie aux seuils de
+l'article L. 162-4, que l'article L. 162-6 corrige en cas de création ou de
+cessation d'activité : SeuilAjusté donne alors le seuil corrigé de l'article
+L. 162-6 (module Cibs_l162_6). Avant 2022, pas de règle ici.
 
 Laissé à l'appréciation : l'activité principale, l'option des entreprises du
 régime micro (a du III), la renonciation au régime (V), les sociétés civiles
@@ -99,6 +103,8 @@ déclaration champ d'application SeuilAjusté:
   interne dernier_jour contenu date
   interne début_retenu contenu date
   interne fin_retenue contenu date
+  # Rédactions de 2022 à 2026 : renvoi aux seuils de l'article L. 162-4.
+  interne renvoi_l162_4 contenu booléen
   résultat applicable contenu booléen
   résultat proportion contenu décimal
   résultat seuil_ajusté contenu argent
@@ -539,7 +545,13 @@ champ d'application SeuilAjusté:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
-  définition applicable égal à texte sous forme Cgi302septiesabis_2027_01_01
+  définition renvoi_l162_4 égal à
+    texte sous forme Cgi302septiesabis_2022_01_01
+    ou texte sous forme Cgi302septiesabis_2023_06_03
+    ou texte sous forme Cgi302septiesabis_2024_09_01
+    ou texte sous forme Cgi302septiesabis_2026_07_01
+  définition applicable égal à
+    texte sous forme Cgi302septiesabis_2027_01_01 ou renvoi_l162_4
 
   définition premier_jour égal à Date.depuis_année_mois_jour de année, 1, 1
   définition dernier_jour égal à Date.depuis_année_mois_jour de année, 12, 31
@@ -554,11 +566,26 @@ champ d'application SeuilAjusté:
   # l'année de référence »
   définition proportion égal à
     si non applicable alors 0,0
+    sinon si renvoi_l162_4 alors
+      (résultat de Cibs_l162_6.SeuilCorrigé avec {
+        -- date_appréciation: date_appréciation
+        -- année: année
+        -- début_exploitation: début_exploitation
+        -- fin_exploitation: fin_exploitation
+        -- seuil: seuil }).proportion
     sinon si fin_retenue < début_retenu alors 0,0
     sinon (fin_retenue - début_retenu + 1 jour)
       / (dernier_jour - premier_jour + 1 jour)
 
-  définition seuil_ajusté égal à seuil * proportion
+  définition seuil_ajusté égal à
+    si renvoi_l162_4 alors
+      (résultat de Cibs_l162_6.SeuilCorrigé avec {
+        -- date_appréciation: date_appréciation
+        -- année: année
+        -- début_exploitation: début_exploitation
+        -- fin_exploitation: fin_exploitation
+        -- seuil: seuil }).seuil_corrigé
+    sinon seuil * proportion
 ```
 
 IV. - Les personnes morales passibles de l'impôt sur les sociétés dont le
@@ -850,5 +877,18 @@ champ d'application TestSeuilAjusté:
   assertion année_entière.seuil_ajusté = 840 000 €
   assertion création.seuil_ajusté = 127 347,95 €
   assertion gros_seuil.seuil_ajusté = 25 068 493,15 €
-  assertion non veille.applicable
+  # La veille, l'article L. 162-6 corrige le seuil : même proportion.
+  assertion veille.applicable
+  assertion veille.seuil_ajusté = création.seuil_ajusté
+
+#[test]
+déclaration champ d'application TestSeuilAvant2022:
+  résultat r contenu SeuilAjusté
+
+champ d'application TestSeuilAvant2022:
+  définition r égal à résultat de SeuilAjusté avec {
+    -- date_appréciation: |2021-12-31| -- année: 2021
+    -- début_exploitation: |2021-07-02| -- fin_exploitation: |2030-12-31|
+    -- seuil: 247 000 € }
+  assertion non r.applicable et r.seuil_ajusté = 0 €
 ```
