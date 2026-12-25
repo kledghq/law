@@ -1,0 +1,132 @@
+> Module F2050_2051_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2051-SD : Bilan, passif avant répartition, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2051, F2050_2026_2051) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- CaseDuFormulaire : D1, millésime 2026 seulement.
+
+```catala-metadata
+déclaration énumération CaseDesCapitauxPropres:
+  -- CaseDA
+  -- CaseDB
+  -- CaseDC
+  -- CaseDD
+  -- CaseDE
+  -- CaseDF
+  -- CaseDG
+  -- CaseDH
+  -- CaseDI
+  -- CaseDJ
+  -- CaseDK
+
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- DA
+  -- DB
+  -- EK
+  -- DC
+  -- DD
+  -- DE
+  -- B1
+  -- DF
+  -- EJ
+  -- DG
+  -- DH
+  -- DI
+  -- DJ
+  -- DK
+  -- DL
+  -- DM
+  -- DN
+  -- DO
+  -- DP
+  -- DQ
+  -- DR
+  -- DS
+  -- DT
+  -- DU
+  -- EI
+  -- DV
+  # Millésime 2026 seulement.
+  -- D1
+  -- DW
+  -- DX
+  -- DY
+  -- DZ
+  -- EA
+  -- EB
+  -- EC
+  -- ED
+  -- EE
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # Passif.
+  -- Passif
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration énumération CaseDeRenvoi:
+  # (1) Écart de réévaluation incorporé au capital | 1B
+  -- Ligne1B
+  # (2) dont réserve spéciale de réévaluation (1959) | 1C
+  -- Ligne1C
+  # (2) dont écart de réévaluation libre | 1D
+  -- Ligne1D
+  # (2) dont réserve de réévaluation (1976) | 1E
+  -- Ligne1E
+  # (3) Dont réserve spéciale des plus-values à long terme | EF
+  -- EF
+  # (4) Dettes et produits constatés d'avance à moins d'un an | EG
+  -- EG
+  # (5) Dont concours bancaires courants, et soldes créditeurs de banques
+  # et CCP | EH
+  -- EH
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration structure CasesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les cases dont la case du renvoi est une part, avec leur signe.
+  donnée termes contenu liste de Terme
+```
