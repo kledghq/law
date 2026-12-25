@@ -1,0 +1,156 @@
+> Module F2050_2059_b
+
+> Usage de F2050_2025_2059_b
+
+> Usage de F2050_2026_2059_b
+
+## Formulaire n° 2050-LIASSE, tableau n° 2059-B-SD : Suivi des plus-values à court terme et des plus-values de fusion ou d'apport, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2059_b, F2050_2026_2059_b). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application SuiviDesPlusValues:
+  entrée millésime contenu entier
+  entrée montants_nets contenu liste de argent
+  entrée antérieurement_réintégrés contenu liste de argent
+  entrée rapportés_au_résultat contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_b.SuiviDesPlusValues
+  interne champ_2026 contenu optionnel de F2050_2026_2059_b.SuiviDesPlusValues
+  résultat restant_à_réintégrer contenu liste de argent
+  résultat réintégration_excessive contenu booléen
+  résultat total_montants_nets contenu argent
+  résultat total_antérieurement_réintégrés contenu argent
+  résultat total_rapportés_au_résultat contenu argent
+  résultat total_restant_à_réintégrer contenu argent
+```
+
+```catala
+champ d'application SuiviDesPlusValues:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_b.SuiviDesPlusValues avec {
+      -- montants_nets: montants_nets
+      -- antérieurement_réintégrés: antérieurement_réintégrés
+      -- rapportés_au_résultat: rapportés_au_résultat
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_b.SuiviDesPlusValues avec {
+      -- montants_nets: montants_nets
+      -- antérieurement_réintégrés: antérieurement_réintégrés
+      -- rapportés_au_résultat: rapportés_au_résultat
+    }) sinon Absent
+  définition restant_à_réintégrer égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.restant_à_réintégrer
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.restant_à_réintégrer
+      -- Absent: impossible
+  définition réintégration_excessive égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.réintégration_excessive
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.réintégration_excessive
+      -- Absent: impossible
+  définition total_montants_nets égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_montants_nets
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_montants_nets
+      -- Absent: impossible
+  définition total_antérieurement_réintégrés égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_antérieurement_réintégrés
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_antérieurement_réintégrés
+      -- Absent: impossible
+  définition total_rapportés_au_résultat égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_rapportés_au_résultat
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_rapportés_au_résultat
+      -- Absent: impossible
+  définition total_restant_à_réintégrer égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_restant_à_réintégrer
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_restant_à_réintégrer
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSuiviDesPlusValues:
+  résultat d_2025 contenu SuiviDesPlusValues
+  résultat m_2025 contenu F2050_2025_2059_b.SuiviDesPlusValues
+  résultat d_2026 contenu SuiviDesPlusValues
+  résultat m_2026 contenu F2050_2026_2059_b.SuiviDesPlusValues
+
+champ d'application TestSuiviDesPlusValues:
+  définition d_2025 égal à résultat de SuiviDesPlusValues avec {
+    -- millésime: 2025
+    -- montants_nets: [30 000 000 €]
+    -- antérieurement_réintégrés: [30 000 000 €]
+    -- rapportés_au_résultat: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_b.SuiviDesPlusValues avec {
+    -- montants_nets: [30 000 000 €]
+    -- antérieurement_réintégrés: [30 000 000 €]
+    -- rapportés_au_résultat: [30 000 000 €]
+  }
+  assertion d_2025.restant_à_réintégrer = m_2025.restant_à_réintégrer
+  assertion d_2025.réintégration_excessive = m_2025.réintégration_excessive
+  assertion d_2025.total_montants_nets = m_2025.total_montants_nets
+  assertion d_2025.total_antérieurement_réintégrés = m_2025.total_antérieurement_réintégrés
+  assertion d_2025.total_rapportés_au_résultat = m_2025.total_rapportés_au_résultat
+  assertion d_2025.total_restant_à_réintégrer = m_2025.total_restant_à_réintégrer
+  définition d_2026 égal à résultat de SuiviDesPlusValues avec {
+    -- millésime: 2026
+    -- montants_nets: [30 000 000 €]
+    -- antérieurement_réintégrés: [30 000 000 €]
+    -- rapportés_au_résultat: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_b.SuiviDesPlusValues avec {
+    -- montants_nets: [30 000 000 €]
+    -- antérieurement_réintégrés: [30 000 000 €]
+    -- rapportés_au_résultat: [30 000 000 €]
+  }
+  assertion d_2026.restant_à_réintégrer = m_2026.restant_à_réintégrer
+  assertion d_2026.réintégration_excessive = m_2026.réintégration_excessive
+  assertion d_2026.total_montants_nets = m_2026.total_montants_nets
+  assertion d_2026.total_antérieurement_réintégrés = m_2026.total_antérieurement_réintégrés
+  assertion d_2026.total_rapportés_au_résultat = m_2026.total_rapportés_au_résultat
+  assertion d_2026.total_restant_à_réintégrer = m_2026.total_restant_à_réintégrer
+```
