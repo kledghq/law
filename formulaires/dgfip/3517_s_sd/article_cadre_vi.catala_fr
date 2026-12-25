@@ -1,0 +1,392 @@
+> Module Ca12_cadre_vi
+
+> Usage de Ca12_2025_cadre_vi
+
+> Usage de Ca12_2026_cadre_vi
+
+## Formulaire n° 3517-S-SD, cadre VI : Récapitulation, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca12_2025_cadre_vi, Ca12_2026_cadre_vi). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application Récapitulation:
+  entrée millésime contenu entier
+  entrée ligne_11 contenu argent
+  entrée ligne_12 contenu argent
+  entrée ligne_16 contenu argent
+  entrée ligne_22 contenu argent
+  entrée ligne_33 contenu argent
+  entrée ligne_35 contenu argent
+  entrée remboursement_demandé contenu argent
+  entrée crédit_à_imputer_sur_acomptes contenu argent
+  entrée crédit_accise_constaté contenu argent
+  entrée accise_due contenu argent
+  entrée taxes_assimilées contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_vi.Récapitulation
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_vi.Récapitulation
+  résultat ligne_49 contenu argent
+  résultat ligne_50 contenu argent
+  résultat ligne_51 contenu argent
+  résultat ligne_52 contenu argent
+  résultat ligne_x5 contenu argent
+  résultat ligne_y5 contenu argent
+  résultat ligne_54 contenu argent
+  résultat ligne_55 contenu argent
+  résultat ligne_z5 contenu argent
+  résultat ligne_x4 contenu argent
+  résultat ligne_z4 contenu argent
+  résultat ligne_56 contenu argent
+  résultat ligne_57 contenu argent
+  résultat acompte_de_juillet contenu argent
+  résultat acompte_de_décembre contenu argent
+```
+
+```catala
+champ d'application Récapitulation:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_vi.Récapitulation avec {
+      -- ligne_11: ligne_11
+      -- ligne_12: ligne_12
+      -- ligne_16: ligne_16
+      -- ligne_22: ligne_22
+      -- ligne_33: ligne_33
+      -- ligne_35: ligne_35
+      -- remboursement_demandé: remboursement_demandé
+      -- crédit_à_imputer_sur_acomptes: crédit_à_imputer_sur_acomptes
+      -- crédit_accise_constaté: crédit_accise_constaté
+      -- accise_due: accise_due
+      -- taxes_assimilées: taxes_assimilées
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_vi.Récapitulation avec {
+      -- ligne_11: ligne_11
+      -- ligne_12: ligne_12
+      -- ligne_16: ligne_16
+      -- ligne_22: ligne_22
+      -- ligne_33: ligne_33
+      -- ligne_35: ligne_35
+      -- remboursement_demandé: remboursement_demandé
+      -- crédit_à_imputer_sur_acomptes: crédit_à_imputer_sur_acomptes
+      -- crédit_accise_constaté: crédit_accise_constaté
+      -- accise_due: accise_due
+      -- taxes_assimilées: taxes_assimilées
+    }) sinon Absent
+  définition ligne_49 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_49
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_49
+      -- Absent: impossible
+  définition ligne_50 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_50
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_50
+      -- Absent: impossible
+  définition ligne_51 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_51
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_51
+      -- Absent: impossible
+  définition ligne_52 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_52
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_52
+      -- Absent: impossible
+  définition ligne_x5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x5
+      -- Absent: impossible
+  définition ligne_y5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_y5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_y5
+      -- Absent: impossible
+  définition ligne_54 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_54
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_54
+      -- Absent: impossible
+  définition ligne_55 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_55
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_55
+      -- Absent: impossible
+  définition ligne_z5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z5
+      -- Absent: impossible
+  définition ligne_x4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x4
+      -- Absent: impossible
+  définition ligne_z4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z4
+      -- Absent: impossible
+  définition ligne_56 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_56
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_56
+      -- Absent: impossible
+  définition ligne_57 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_57
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_57
+      -- Absent: impossible
+  définition acompte_de_juillet égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.acompte_de_juillet
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.acompte_de_juillet
+      -- Absent: impossible
+  définition acompte_de_décembre égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.acompte_de_décembre
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.acompte_de_décembre
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application AcomptesDéduits:
+  entrée millésime contenu entier
+  entrée année_de_juillet contenu optionnel de entier
+  entrée année_de_décembre contenu optionnel de entier
+  entrée ligne_30 contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_vi.AcomptesDéduits
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_vi.AcomptesDéduits
+  résultat ligne_58_juillet contenu booléen
+  résultat ligne_58_décembre contenu booléen
+  résultat ligne_58_cohérente contenu booléen
+```
+
+```catala
+champ d'application AcomptesDéduits:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_vi.AcomptesDéduits avec {
+      -- année_de_juillet: année_de_juillet
+      -- année_de_décembre: année_de_décembre
+      -- ligne_30: ligne_30
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_vi.AcomptesDéduits avec {
+      -- année_de_juillet: année_de_juillet
+      -- année_de_décembre: année_de_décembre
+      -- ligne_30: ligne_30
+    }) sinon Absent
+  définition ligne_58_juillet égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_58_juillet
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_58_juillet
+      -- Absent: impossible
+  définition ligne_58_décembre égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_58_décembre
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_58_décembre
+      -- Absent: impossible
+  définition ligne_58_cohérente égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_58_cohérente
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_58_cohérente
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRécapitulation:
+  résultat d_2025 contenu Récapitulation
+  résultat m_2025 contenu Ca12_2025_cadre_vi.Récapitulation
+  résultat d_2026 contenu Récapitulation
+  résultat m_2026 contenu Ca12_2026_cadre_vi.Récapitulation
+
+champ d'application TestRécapitulation:
+  définition d_2025 égal à résultat de Récapitulation avec {
+    -- millésime: 2025
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- ligne_16: 30 000 000 €
+    -- ligne_22: 30 000 000 €
+    -- ligne_33: 30 000 000 €
+    -- ligne_35: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_vi.Récapitulation avec {
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- ligne_16: 30 000 000 €
+    -- ligne_22: 30 000 000 €
+    -- ligne_33: 30 000 000 €
+    -- ligne_35: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  assertion d_2025.ligne_49 = m_2025.ligne_49
+  assertion d_2025.ligne_50 = m_2025.ligne_50
+  assertion d_2025.ligne_51 = m_2025.ligne_51
+  assertion d_2025.ligne_52 = m_2025.ligne_52
+  assertion d_2025.ligne_x5 = m_2025.ligne_x5
+  assertion d_2025.ligne_y5 = m_2025.ligne_y5
+  assertion d_2025.ligne_54 = m_2025.ligne_54
+  assertion d_2025.ligne_55 = m_2025.ligne_55
+  assertion d_2025.ligne_z5 = m_2025.ligne_z5
+  assertion d_2025.ligne_x4 = m_2025.ligne_x4
+  assertion d_2025.ligne_z4 = m_2025.ligne_z4
+  assertion d_2025.ligne_56 = m_2025.ligne_56
+  assertion d_2025.ligne_57 = m_2025.ligne_57
+  assertion d_2025.acompte_de_juillet = m_2025.acompte_de_juillet
+  assertion d_2025.acompte_de_décembre = m_2025.acompte_de_décembre
+  définition d_2026 égal à résultat de Récapitulation avec {
+    -- millésime: 2026
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- ligne_16: 30 000 000 €
+    -- ligne_22: 30 000 000 €
+    -- ligne_33: 30 000 000 €
+    -- ligne_35: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_vi.Récapitulation avec {
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- ligne_16: 30 000 000 €
+    -- ligne_22: 30 000 000 €
+    -- ligne_33: 30 000 000 €
+    -- ligne_35: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+    -- crédit_à_imputer_sur_acomptes: 30 000 000 €
+    -- crédit_accise_constaté: 30 000 000 €
+    -- accise_due: 30 000 000 €
+    -- taxes_assimilées: 30 000 000 €
+  }
+  assertion d_2026.ligne_49 = m_2026.ligne_49
+  assertion d_2026.ligne_50 = m_2026.ligne_50
+  assertion d_2026.ligne_51 = m_2026.ligne_51
+  assertion d_2026.ligne_52 = m_2026.ligne_52
+  assertion d_2026.ligne_x5 = m_2026.ligne_x5
+  assertion d_2026.ligne_y5 = m_2026.ligne_y5
+  assertion d_2026.ligne_54 = m_2026.ligne_54
+  assertion d_2026.ligne_55 = m_2026.ligne_55
+  assertion d_2026.ligne_z5 = m_2026.ligne_z5
+  assertion d_2026.ligne_x4 = m_2026.ligne_x4
+  assertion d_2026.ligne_z4 = m_2026.ligne_z4
+  assertion d_2026.ligne_56 = m_2026.ligne_56
+  assertion d_2026.ligne_57 = m_2026.ligne_57
+  assertion d_2026.acompte_de_juillet = m_2026.acompte_de_juillet
+  assertion d_2026.acompte_de_décembre = m_2026.acompte_de_décembre
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcomptesDéduits:
+  résultat d_2025 contenu AcomptesDéduits
+  résultat m_2025 contenu Ca12_2025_cadre_vi.AcomptesDéduits
+  résultat d_2026 contenu AcomptesDéduits
+  résultat m_2026 contenu Ca12_2026_cadre_vi.AcomptesDéduits
+
+champ d'application TestAcomptesDéduits:
+  définition d_2025 égal à résultat de AcomptesDéduits avec {
+    -- millésime: 2025
+    -- année_de_juillet: Présent contenu 2
+    -- année_de_décembre: Présent contenu 2
+    -- ligne_30: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_vi.AcomptesDéduits avec {
+    -- année_de_juillet: Présent contenu 2
+    -- année_de_décembre: Présent contenu 2
+    -- ligne_30: 30 000 000 €
+  }
+  assertion d_2025.ligne_58_juillet = m_2025.ligne_58_juillet
+  assertion d_2025.ligne_58_décembre = m_2025.ligne_58_décembre
+  assertion d_2025.ligne_58_cohérente = m_2025.ligne_58_cohérente
+  définition d_2026 égal à résultat de AcomptesDéduits avec {
+    -- millésime: 2026
+    -- année_de_juillet: Présent contenu 2
+    -- année_de_décembre: Présent contenu 2
+    -- ligne_30: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_vi.AcomptesDéduits avec {
+    -- année_de_juillet: Présent contenu 2
+    -- année_de_décembre: Présent contenu 2
+    -- ligne_30: 30 000 000 €
+  }
+  assertion d_2026.ligne_58_juillet = m_2026.ligne_58_juillet
+  assertion d_2026.ligne_58_décembre = m_2026.ligne_58_décembre
+  assertion d_2026.ligne_58_cohérente = m_2026.ligne_58_cohérente
+```
