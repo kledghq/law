@@ -1,5 +1,7 @@
 > Module F2065_2026_2065_bis
 
+> Usage de F2065_2065_bis_types
+
 ## Formulaire n° 2065-SD 2026, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD
 
 _Cerfa n° 11084*28, notice n° 2065-SD, pages 3 à 5 du formulaire, impots.gouv.fr, retrieved 2026-12-12: 2065-sd_5381.pdf, page 2._
@@ -65,40 +67,6 @@ l'abattement de 40 % (2° du 3 de l'article 158 du CGI) est laissée au
 déclarant.
 
 ```catala-metadata
-# Cadre H : une ligne par associé ou membre.
-déclaration structure RémunérationDUnMembre:
-  # Colonne 2 : « Nombre de parts sociales appartenant à chaque associé en
-  # toute propriété ou en usufruit ».
-  donnée nombre_de_parts contenu entier
-  # Colonne 3 : « Année au cours de laquelle le versement a été effectué ».
-  donnée année contenu entier
-  # Colonne 4 : « à titre de traitements, émoluments et indemnités
-  # proprement dits ».
-  donnée traitements contenu argent
-  # Colonnes 5 et 6 : frais de représentation, de mission et de
-  # déplacement, « Indemnités forfaitaires » et « Remboursements ».
-  donnée frais_de_représentation_indemnités contenu argent
-  donnée frais_de_représentation_remboursements contenu argent
-  # Colonnes 7 et 8 : frais professionnels autres, « Indemnités
-  # forfaitaires » et « Remboursements ».
-  donnée frais_professionnels_indemnités contenu argent
-  donnée frais_professionnels_remboursements contenu argent
-
-# Les zones de texte de l'annexe, que le déclarant recopie : Catala n'a
-# pas de type texte, elles ne sont que nommées ici.
-déclaration énumération MentionÀRecopier:
-  # H, colonne 1 : « Nom, prénoms, domicile et qualité ».
-  -- NomPrénomsDomicileEtQualité
-  # I : « NOM ET ADRESSE DU PROPRIETAIRE DU FONDS ( en cas de gérance
-  # libre) », « ADRESSES DES AUTRES ETABLISSEMENTS ».
-  -- PropriétaireDuFonds
-  -- AdressesDesAutresÉtablissements
-
-déclaration structure MoinsValuesDUnTaux:
-  donnée à_l_ouverture contenu argent
-  donnée imputée contenu argent
-  donnée réalisée contenu argent
-
 déclaration champ d'application Annexe:
   # Cadre G, lignes a à h et i, j.
   entrée ligne_a contenu argent
@@ -111,13 +79,13 @@ déclaration champ d'application Annexe:
   entrée ligne_h contenu argent
   entrée ligne_i contenu argent
   entrée ligne_j contenu argent
-  entrée rémunérations contenu liste de RémunérationDUnMembre
+  entrée rémunérations contenu liste de F2065_2065_bis_types.RémunérationDUnMembre
   # Cadre J (régime simplifié).
   entrée salaires contenu argent
   entrée rétrocessions contenu argent
-  entrée moins_values_0 contenu MoinsValuesDUnTaux
-  entrée moins_values_15 contenu MoinsValuesDUnTaux
-  entrée moins_values_19 contenu MoinsValuesDUnTaux
+  entrée moins_values_0 contenu F2065_2065_bis_types.MoinsValuesDUnTaux
+  entrée moins_values_15 contenu F2065_2065_bis_types.MoinsValuesDUnTaux
+  entrée moins_values_19 contenu F2065_2065_bis_types.MoinsValuesDUnTaux
   # Cadre K (organismes bénéficiaires de dons, article 222 bis du CGI).
   entrée dons contenu argent
   entrée nombre_de_reçus contenu entier
@@ -133,7 +101,7 @@ déclaration champ d'application Annexe:
   résultat case_i contenu argent
   résultat case_j contenu argent
   résultat total_a_à_h contenu argent
-  résultat lignes_h contenu liste de RémunérationDUnMembre
+  résultat lignes_h contenu liste de F2065_2065_bis_types.RémunérationDUnMembre
   résultat case_salaires_a contenu argent
   résultat case_rétrocessions_b contenu argent
   résultat mvlt_0 contenu MoinsValuesÀLongTerme
@@ -164,7 +132,7 @@ champ d'application Annexe:
   définition total_a_à_h égal à répartition.total_a_à_h
   # Cadre H : chaque montant arrondi.
   définition lignes_h égal à
-    transforme chaque r parmi rémunérations en RémunérationDUnMembre {
+    transforme chaque r parmi rémunérations en F2065_2065_bis_types.RémunérationDUnMembre {
       -- nombre_de_parts: r.nombre_de_parts
       -- année: r.année
       -- traitements: arrondi de r.traitements
@@ -208,18 +176,18 @@ champ d'application TestAnnexe:
     -- ligne_a: 25 000 000 € -- ligne_b: 0 € -- ligne_c: 0 €
     -- ligne_d: 1 000,49 € -- ligne_e: 0 € -- ligne_f: 0 € -- ligne_g: 0 €
     -- ligne_h: 0 € -- ligne_i: 25 000 000 € -- ligne_j: 0 €
-    -- rémunérations: [ RémunérationDUnMembre {
+    -- rémunérations: [ F2065_2065_bis_types.RémunérationDUnMembre {
       -- nombre_de_parts: 100 -- année: 2025 -- traitements: 40 000,50 €
       -- frais_de_représentation_indemnités: 0 €
       -- frais_de_représentation_remboursements: 120,20 €
       -- frais_professionnels_indemnités: 0 €
       -- frais_professionnels_remboursements: 0 € } ]
     -- salaires: 12 000,60 € -- rétrocessions: 0 €
-    -- moins_values_0: MoinsValuesDUnTaux {
+    -- moins_values_0: F2065_2065_bis_types.MoinsValuesDUnTaux {
       -- à_l_ouverture: 0 € -- imputée: 0 € -- réalisée: 0 € }
-    -- moins_values_15: MoinsValuesDUnTaux {
+    -- moins_values_15: F2065_2065_bis_types.MoinsValuesDUnTaux {
       -- à_l_ouverture: 10 000 € -- imputée: 4 000 € -- réalisée: 1 500 € }
-    -- moins_values_19: MoinsValuesDUnTaux {
+    -- moins_values_19: F2065_2065_bis_types.MoinsValuesDUnTaux {
       -- à_l_ouverture: 0 € -- imputée: 0 € -- réalisée: 0 € }
     -- dons: 0 € -- nombre_de_reçus: 0 }
   assertion r.case_a = 25 000 000 € et r.case_d = 1 000 €

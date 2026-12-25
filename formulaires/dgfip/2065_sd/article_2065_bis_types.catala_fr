@@ -1,0 +1,45 @@
+> Module F2065_2065_bis_types
+
+## Formulaire n° 2065-SD, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2065_2025_2065_bis, F2065_2026_2065_bis) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+# Cadre H : une ligne par associé ou membre.
+déclaration structure RémunérationDUnMembre:
+  # Colonne 2 : « Nombre de parts sociales appartenant à chaque associé en
+  # toute propriété ou en usufruit ».
+  donnée nombre_de_parts contenu entier
+  # Colonne 3 : « Année au cours de laquelle le versement a été effectué ».
+  donnée année contenu entier
+  # Colonne 4 : « à titre de traitements, émoluments et indemnités
+  # proprement dits ».
+  donnée traitements contenu argent
+  # Colonnes 5 et 6 : frais de représentation, de mission et de
+  # déplacement, « Indemnités forfaitaires » et « Remboursements ».
+  donnée frais_de_représentation_indemnités contenu argent
+  donnée frais_de_représentation_remboursements contenu argent
+  # Colonnes 7 et 8 : frais professionnels autres, « Indemnités
+  # forfaitaires » et « Remboursements ».
+  donnée frais_professionnels_indemnités contenu argent
+  donnée frais_professionnels_remboursements contenu argent
+
+# Les zones de texte de l'annexe, que le déclarant recopie : Catala n'a
+# pas de type texte, elles ne sont que nommées ici.
+déclaration énumération MentionÀRecopier:
+  # H, colonne 1 : « Nom, prénoms, domicile et qualité ».
+  -- NomPrénomsDomicileEtQualité
+  # I : « NOM ET ADRESSE DU PROPRIETAIRE DU FONDS ( en cas de gérance
+  # libre) », « ADRESSES DES AUTRES ETABLISSEMENTS ».
+  -- PropriétaireDuFonds
+  -- AdressesDesAutresÉtablissements
+
+déclaration structure MoinsValuesDUnTaux:
+  donnée à_l_ouverture contenu argent
+  donnée imputée contenu argent
+  donnée réalisée contenu argent
+```

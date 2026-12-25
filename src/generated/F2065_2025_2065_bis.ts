@@ -17,81 +17,72 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2065_2065BisTypes from "./F2065_2065_bis_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 34, 12, 34, 23, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P1 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 43, 12, 43, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P2 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 44, 12, 44, 30, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P3 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 51, 5, 52, 30, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P4 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 55, 42, 55, 87, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P5 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 58, 5, 58, 72, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P6 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 130, 12, 130, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P7 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 131, 12, 131, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P8 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 132, 12, 132, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P9 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 133, 12, 133, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P10 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 134, 12, 134, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P11 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 135, 12, 135, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P12 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 136, 12, 136, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P13 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 137, 12, 137, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P14 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 138, 12, 138, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P15 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 139, 12, 139, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P16 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 140, 12, 140, 23, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P17 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 141, 12, 141, 20, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P18 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 142, 12, 142, 27, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P19 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 143, 12, 143, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P20 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 144, 12, 144, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P21 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 145, 12, 145, 19, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P22 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 146, 12, 146, 19, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P23 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 147, 12, 147, 21, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P24 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 148, 12, 148, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P25 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 156, 28, 156, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P26 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 157, 28, 157, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P27 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 158, 28, 158, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P28 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 159, 28, 159, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P29 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 160, 28, 160, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P30 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 161, 28, 161, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P31 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 162, 28, 162, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P32 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 163, 28, 163, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P33 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 164, 28, 164, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P34 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 165, 28, 165, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P35 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 166, 33, 168, 43, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P36 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 169, 33, 169, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P37 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 169, 33, 169, 56, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P38 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 172, 5, 183, 59, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P39 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 187, 37, 187, 56, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P40 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 188, 42, 188, 66, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P41 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 189, 28, 192, 43, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P42 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 193, 29, 196, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P43 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 197, 29, 200, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P44 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 202, 31, 202, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P45 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 203, 42, 203, 57, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P46 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 209, 12, 209, 13, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P47 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 212, 23, 229, 41, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P48 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 230, 3, 230, 58, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P49 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 231, 3, 231, 68, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P50 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 232, 3, 232, 41, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P51 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 233, 3, 233, 51, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P52 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 234, 3, 234, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P53 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 235, 3, 236, 76, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P54 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 342, 12, 342, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P55 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 347, 23, 349, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P56 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 350, 3, 350, 41, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P57 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 354, 12, 354, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P58 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 357, 23, 361, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P59 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 362, 3, 362, 43, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P60 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 363, 3, 363, 39, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P61 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 367, 12, 367, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P62 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 370, 23, 374, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-const $P63 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 375, 3, 375, 35, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
-
-export type MentionARecopier =
-  | R.Enum<"NomPrenomsDomicileEtQualite", R.Unit>
-  | R.Enum<"ProprietaireDuFonds", R.Unit>
-  | R.Enum<"AdressesDesAutresEtablissements", R.Unit>;
-export const MentionARecopier = {
-  NomPrenomsDomicileEtQualite: (v: R.Unit): MentionARecopier => R.inj("NomPrenomsDomicileEtQualite", v, 0),
-  ProprietaireDuFonds: (v: R.Unit): MentionARecopier => R.inj("ProprietaireDuFonds", v, 1),
-  AdressesDesAutresEtablissements: (v: R.Unit): MentionARecopier => R.inj("AdressesDesAutresEtablissements", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 36, 12, 36, 23, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P1 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 45, 12, 45, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P2 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 46, 12, 46, 30, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P3 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 53, 5, 54, 30, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P4 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 57, 42, 57, 87, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P5 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 60, 5, 60, 72, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P6 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 98, 12, 98, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P7 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 99, 12, 99, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P8 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 100, 12, 100, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P9 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 101, 12, 101, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P10 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 102, 12, 102, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P11 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 103, 12, 103, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P12 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 104, 12, 104, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P13 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 105, 12, 105, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P14 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 106, 12, 106, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P15 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 107, 12, 107, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P16 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 108, 12, 108, 23, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P17 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 109, 12, 109, 20, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P18 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 110, 12, 110, 27, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P19 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 111, 12, 111, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P20 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 112, 12, 112, 18, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P21 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 113, 12, 113, 19, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P22 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 114, 12, 114, 19, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P23 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 115, 12, 115, 21, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P24 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 116, 12, 116, 32, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P25 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 124, 28, 124, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P26 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 125, 28, 125, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P27 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 126, 28, 126, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P28 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 127, 28, 127, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P29 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 128, 28, 128, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P30 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 129, 28, 129, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P31 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 130, 28, 130, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P32 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 131, 28, 131, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P33 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 132, 28, 132, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P34 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 133, 28, 133, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P35 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 134, 33, 136, 43, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P36 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 137, 33, 137, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P37 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 137, 33, 137, 56, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P38 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 140, 5, 151, 59, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P39 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 155, 37, 155, 56, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P40 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 156, 42, 156, 66, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P41 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 157, 28, 160, 43, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P42 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 161, 29, 164, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P43 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 165, 29, 168, 44, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P44 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 170, 31, 170, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P45 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 171, 42, 171, 57, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P46 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 177, 12, 177, 13, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P47 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 180, 23, 197, 41, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P48 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 198, 3, 198, 58, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P49 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 199, 3, 199, 68, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P50 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 200, 3, 200, 41, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P51 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 201, 3, 201, 51, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P52 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 202, 3, 202, 46, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P53 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 203, 3, 204, 76, ["Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P54 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 310, 12, 310, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P55 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 315, 23, 317, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P56 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 318, 3, 318, 41, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P57 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 322, 12, 322, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P58 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 325, 23, 329, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P59 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 330, 3, 330, 43, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P60 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 331, 3, 331, 39, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P61 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 335, 12, 335, 13, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P62 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 338, 23, 342, 4, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
+const $P63 = R.pos("formulaires/dgfip/2065_sd/2025/article_2065_bis.catala_fr", 343, 3, 343, 35, ["Tests", "Formulaire n° 2065-SD 2025, annexe n° 2065 bis-SD : Annexe au formulaire n° 2065-SD"])
 
 export interface RepartitionDesDistributions {
   readonly totalAAH: R.Money;
@@ -100,22 +91,6 @@ export interface RepartitionDesDistributions {
 export interface MoinsValuesALongTerme {
   readonly imputationExcessive: boolean;
   readonly restantAReporter: R.Money;
-}
-
-export interface RemunerationDUnMembre {
-  readonly nombreDeParts: R.Integer;
-  readonly annee: R.Integer;
-  readonly traitements: R.Money;
-  readonly fraisDeRepresentationIndemnites: R.Money;
-  readonly fraisDeRepresentationRemboursements: R.Money;
-  readonly fraisProfessionnelsIndemnites: R.Money;
-  readonly fraisProfessionnelsRemboursements: R.Money;
-}
-
-export interface MoinsValuesDUnTaux {
-  readonly aLOuverture: R.Money;
-  readonly imputee: R.Money;
-  readonly realisee: R.Money;
 }
 
 export interface Annexe {
@@ -130,7 +105,7 @@ export interface Annexe {
   readonly caseI: R.Money;
   readonly caseJ: R.Money;
   readonly totalAAH: R.Money;
-  readonly lignesH: readonly (RemunerationDUnMembre)[];
+  readonly lignesH: readonly (f2065_2065BisTypes.RemunerationDUnMembre)[];
   readonly caseSalairesA: R.Money;
   readonly caseRetrocessionsB: R.Money;
   readonly mvlt0: MoinsValuesALongTerme;
@@ -177,12 +152,12 @@ export interface AnnexeIn {
   readonly ligneHIn: R.Money;
   readonly ligneIIn: R.Money;
   readonly ligneJIn: R.Money;
-  readonly remunerationsIn: readonly (RemunerationDUnMembre)[];
+  readonly remunerationsIn: readonly (f2065_2065BisTypes.RemunerationDUnMembre)[];
   readonly salairesIn: R.Money;
   readonly retrocessionsIn: R.Money;
-  readonly moinsValues0In: MoinsValuesDUnTaux;
-  readonly moinsValues15In: MoinsValuesDUnTaux;
-  readonly moinsValues19In: MoinsValuesDUnTaux;
+  readonly moinsValues0In: f2065_2065BisTypes.MoinsValuesDUnTaux;
+  readonly moinsValues15In: f2065_2065BisTypes.MoinsValuesDUnTaux;
+  readonly moinsValues19In: f2065_2065BisTypes.MoinsValuesDUnTaux;
   readonly donsIn: R.Money;
   readonly nombreDeRecusIn: R.Integer;
 }
@@ -264,12 +239,12 @@ export function annexe(annexeIn: AnnexeIn): Annexe {
   let ligneH!: R.Money;
   let ligneI!: R.Money;
   let ligneJ!: R.Money;
-  let remunerations!: readonly (RemunerationDUnMembre)[];
+  let remunerations!: readonly (f2065_2065BisTypes.RemunerationDUnMembre)[];
   let salaires!: R.Money;
   let retrocessions!: R.Money;
-  let moinsValues0!: MoinsValuesDUnTaux;
-  let moinsValues15!: MoinsValuesDUnTaux;
-  let moinsValues19!: MoinsValuesDUnTaux;
+  let moinsValues0!: f2065_2065BisTypes.MoinsValuesDUnTaux;
+  let moinsValues15!: f2065_2065BisTypes.MoinsValuesDUnTaux;
+  let moinsValues19!: f2065_2065BisTypes.MoinsValuesDUnTaux;
   let dons!: R.Money;
   let nombreDeRecus!: R.Integer;
   let repartition!: R.Option<readonly [RepartitionDesDistributions, R.SourcePosition]>;
@@ -299,9 +274,9 @@ export function annexe(annexeIn: AnnexeIn): Annexe {
   let totalAAH!: R.Money;
   let totalAAH__1!: RepartitionDesDistributions;
   let totalAAH__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let lignesH!: readonly (RemunerationDUnMembre)[];
-  let lignesH__1!: ((a0: RemunerationDUnMembre) => RemunerationDUnMembre);
-  let lignesH__2!: R.Option<readonly [readonly (RemunerationDUnMembre)[], R.SourcePosition]>;
+  let lignesH!: readonly (f2065_2065BisTypes.RemunerationDUnMembre)[];
+  let lignesH__1!: ((a0: f2065_2065BisTypes.RemunerationDUnMembre) => f2065_2065BisTypes.RemunerationDUnMembre);
+  let lignesH__2!: R.Option<readonly [readonly (f2065_2065BisTypes.RemunerationDUnMembre)[], R.SourcePosition]>;
   let caseSalairesA!: R.Money;
   let caseSalairesA__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let caseRetrocessionsB!: R.Money;
@@ -438,7 +413,7 @@ export function annexe(annexeIn: AnnexeIn): Annexe {
     arg = totalAAH__2.value;
     totalAAH = arg[0];
   }
-  lignesH__1 = (r: RemunerationDUnMembre): RemunerationDUnMembre => {
+  lignesH__1 = (r: f2065_2065BisTypes.RemunerationDUnMembre): f2065_2065BisTypes.RemunerationDUnMembre => {
                  return { nombreDeParts: r.nombreDeParts, annee: r.annee, traitements: R.roundMoney(r.traitements), fraisDeRepresentationIndemnites: R.roundMoney(r.fraisDeRepresentationIndemnites), fraisDeRepresentationRemboursements: R.roundMoney(r.fraisDeRepresentationRemboursements), fraisProfessionnelsIndemnites: R.roundMoney(r.fraisProfessionnelsIndemnites), fraisProfessionnelsRemboursements: R.roundMoney(r.fraisProfessionnelsRemboursements) };
   };
   lignesH__2 = R.present([R.map(lignesH__1, remunerations), loc[38]] as const);
@@ -520,7 +495,7 @@ export function testAnnexe(testAnnexeIn: TestAnnexeIn): TestAnnexe {
   let result1!: Annexe;
   let r__1!: R.Option<readonly [Annexe, R.SourcePosition]>;
   let arg!: readonly [Annexe, R.SourcePosition];
-  let testAnnexe__1!: ((a0: RemunerationDUnMembre) => R.Money);
+  let testAnnexe__1!: ((a0: f2065_2065BisTypes.RemunerationDUnMembre) => R.Money);
   result = annexe({ ligneAIn: BigInt(2500000000), ligneBIn: BigInt(0), ligneCIn: BigInt(0), ligneDIn: BigInt(100049), ligneEIn: BigInt(0), ligneFIn: BigInt(0), ligneGIn: BigInt(0), ligneHIn: BigInt(0), ligneIIn: BigInt(2500000000), ligneJIn: BigInt(0), remunerationsIn: [{ nombreDeParts: BigInt(100), annee: BigInt(2025), traitements: BigInt(4000050), fraisDeRepresentationIndemnites: BigInt(0), fraisDeRepresentationRemboursements: BigInt(12020), fraisProfessionnelsIndemnites: BigInt(0), fraisProfessionnelsRemboursements: BigInt(0) }], salairesIn: BigInt(1200060), retrocessionsIn: BigInt(0), moinsValues0In: { aLOuverture: BigInt(0), imputee: BigInt(0), realisee: BigInt(0) }, moinsValues15In: { aLOuverture: BigInt(1000000), imputee: BigInt(400000), realisee: BigInt(150000) }, moinsValues19In: { aLOuverture: BigInt(0), imputee: BigInt(0), realisee: BigInt(0) }, donsIn: BigInt(0), nombreDeRecusIn: BigInt(0) });
   result1 = { caseA: result.caseA, caseB: result.caseB, caseC: result.caseC, caseD: result.caseD, caseE: result.caseE, caseF: result.caseF, caseG: result.caseG, caseH: result.caseH, caseI: result.caseI, caseJ: result.caseJ, totalAAH: result.totalAAH, lignesH: result.lignesH, caseSalairesA: result.caseSalairesA, caseRetrocessionsB: result.caseRetrocessionsB, mvlt0: result.mvlt0, mvlt15: result.mvlt15, mvlt19: result.mvlt19, caseDons: result.caseDons, caseNombreDeRecus: result.caseNombreDeRecus };
   r__1 = R.present([result1, loc[47]] as const);
@@ -551,7 +526,7 @@ export function testAnnexe(testAnnexeIn: TestAnnexeIn): TestAnnexe {
     r;
     R.error("AssertionFailed", loc[52]);
   }
-  testAnnexe__1 = (l: RemunerationDUnMembre): R.Money => {
+  testAnnexe__1 = (l: f2065_2065BisTypes.RemunerationDUnMembre): R.Money => {
                     return (l.traitements + l.fraisDeRepresentationRemboursements);
   };
   if ((!(moneyFr.somme(R.map(testAnnexe__1, r.lignesH)) === BigInt(4012100)))) {
@@ -774,3 +749,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2065_2065_bis_types.js'
