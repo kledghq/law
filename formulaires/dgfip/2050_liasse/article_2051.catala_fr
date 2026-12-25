@@ -1,0 +1,177 @@
+> Module F2050_2051
+
+> Usage de F2050_2025_2051
+
+> Usage de F2050_2026_2051
+
+## Formulaire n° 2050-LIASSE, tableau n° 2051-SD : Bilan, passif avant répartition, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2051, F2050_2026_2051). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application BilanPassif:
+  entrée millésime contenu entier
+  entrée capitaux_propres contenu liste de argent
+  entrée autres_fonds_propres contenu liste de argent
+  entrée provisions contenu liste de argent
+  entrée dettes contenu liste de argent
+  entrée ligne_ed contenu argent
+  entrée total_net_actif contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2051.BilanPassif
+  interne champ_2026 contenu optionnel de F2050_2026_2051.BilanPassif
+  résultat ligne_dl contenu argent
+  résultat ligne_do contenu argent
+  résultat ligne_dr contenu argent
+  résultat ligne_ec contenu argent
+  résultat ligne_ee contenu argent
+  résultat équilibré contenu booléen
+```
+
+```catala
+champ d'application BilanPassif:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2051.BilanPassif avec {
+      -- capitaux_propres: capitaux_propres
+      -- autres_fonds_propres: autres_fonds_propres
+      -- provisions: provisions
+      -- dettes: dettes
+      -- ligne_ed: ligne_ed
+      -- total_net_actif: total_net_actif
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2051.BilanPassif avec {
+      -- capitaux_propres: capitaux_propres
+      -- autres_fonds_propres: autres_fonds_propres
+      -- provisions: provisions
+      -- dettes: dettes
+      -- ligne_ed: ligne_ed
+      -- total_net_actif: total_net_actif
+    }) sinon Absent
+  définition ligne_dl égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_dl
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_dl
+      -- Absent: impossible
+  définition ligne_do égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_do
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_do
+      -- Absent: impossible
+  définition ligne_dr égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_dr
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_dr
+      -- Absent: impossible
+  définition ligne_ec égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ec
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ec
+      -- Absent: impossible
+  définition ligne_ee égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ee
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ee
+      -- Absent: impossible
+  définition équilibré égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.équilibré
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.équilibré
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBilanPassif:
+  résultat d_2025 contenu BilanPassif
+  résultat m_2025 contenu F2050_2025_2051.BilanPassif
+  résultat d_2026 contenu BilanPassif
+  résultat m_2026 contenu F2050_2026_2051.BilanPassif
+
+champ d'application TestBilanPassif:
+  définition d_2025 égal à résultat de BilanPassif avec {
+    -- millésime: 2025
+    -- capitaux_propres: [30 000 000 €]
+    -- autres_fonds_propres: [30 000 000 €]
+    -- provisions: [30 000 000 €]
+    -- dettes: [30 000 000 €]
+    -- ligne_ed: 30 000 000 €
+    -- total_net_actif: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2051.BilanPassif avec {
+    -- capitaux_propres: [30 000 000 €]
+    -- autres_fonds_propres: [30 000 000 €]
+    -- provisions: [30 000 000 €]
+    -- dettes: [30 000 000 €]
+    -- ligne_ed: 30 000 000 €
+    -- total_net_actif: 30 000 000 €
+  }
+  assertion d_2025.ligne_dl = m_2025.ligne_dl
+  assertion d_2025.ligne_do = m_2025.ligne_do
+  assertion d_2025.ligne_dr = m_2025.ligne_dr
+  assertion d_2025.ligne_ec = m_2025.ligne_ec
+  assertion d_2025.ligne_ee = m_2025.ligne_ee
+  assertion d_2025.équilibré = m_2025.équilibré
+  définition d_2026 égal à résultat de BilanPassif avec {
+    -- millésime: 2026
+    -- capitaux_propres: [30 000 000 €]
+    -- autres_fonds_propres: [30 000 000 €]
+    -- provisions: [30 000 000 €]
+    -- dettes: [30 000 000 €]
+    -- ligne_ed: 30 000 000 €
+    -- total_net_actif: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2051.BilanPassif avec {
+    -- capitaux_propres: [30 000 000 €]
+    -- autres_fonds_propres: [30 000 000 €]
+    -- provisions: [30 000 000 €]
+    -- dettes: [30 000 000 €]
+    -- ligne_ed: 30 000 000 €
+    -- total_net_actif: 30 000 000 €
+  }
+  assertion d_2026.ligne_dl = m_2026.ligne_dl
+  assertion d_2026.ligne_do = m_2026.ligne_do
+  assertion d_2026.ligne_dr = m_2026.ligne_dr
+  assertion d_2026.ligne_ec = m_2026.ligne_ec
+  assertion d_2026.ligne_ee = m_2026.ligne_ee
+  assertion d_2026.équilibré = m_2026.équilibré
+```
