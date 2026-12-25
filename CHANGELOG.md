@@ -8,6 +8,15 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.53.1 - 2026-12-25
+
+### Fixed
+
+- 0.53.0 was not published: the package check refused a module of struct
+  types only (`Cvae1330_declaration_types`), which has no value at run
+  time. The check now accepts a module whose source exports only types.
+  Same content as 0.53.0.
+
 ## 0.53.0 - 2026-12-25
 
 ### Added
