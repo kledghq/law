@@ -8,6 +8,25 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.53.0 - 2026-12-25
+
+### Added
+
+- Shared types per form part (`<Prefix>_<part>_types`, re-exported by each
+  millésime module), so 33 form parts now have a form-level module that
+  chooses the millésime for every scope, enums and structs included
+  (1330, 1447-C, 1447-M, 2033-A to E, 2050 to 2058-C, 2059-E, 2065,
+  2065 bis, 2502, 2571, 2572, 3310-A, CA3 cadres A and B, CA12 cadres,
+  DAS2).
+- Union dispatch where millésimes differ in boxes (1329-AC, 1330, 2053
+  renvois, 2065, 2572, 3310-A total): a box a millésime lacks is zero or
+  absent as input, optional as output.
+
+### Changed
+
+- A 2025 1447-M exemption given to the 2026 form now gives
+  `exemptionValid: false` instead of throwing.
+
 ## 0.52.0 - 2026-12-25
 
 ### Added
