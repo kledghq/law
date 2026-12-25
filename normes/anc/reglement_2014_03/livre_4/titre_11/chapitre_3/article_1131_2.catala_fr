@@ -1,5 +1,7 @@
 > Module Pcg_1131_2
 
+> Usage de Pcg_1111_1
+
 ## PCG (règlement ANC n° 2014-03), article 1131-2
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de comptes ; Chapitre III : Règles d’établissement d’un plan de comptes_
@@ -13,6 +15,10 @@ global, qui porte les opérations du compte de niveau immédiatement supérieur
 (410 pour 41). Savoir s'il regroupe (des comptes de même niveau terminés par 1
 à 8 existent) ou s'il est global (aucune analyse) dépend du plan de comptes de
 l'entité : c'est une entrée.
+
+Le champ ZéroDuCadreComptable lit un numéro terminé par zéro avec l'article
+1111-1 : le numéro est d'une classe du cadre comptable (classes 1 à 8) et
+son zéro terminal a la signification de compte global du présent article.
 
 ```catala-metadata
 déclaration énumération Zéro:
@@ -28,6 +34,16 @@ déclaration champ d'application ZéroTerminal:
   # comptes de l'entité.
   entrée comptes_de_même_niveau contenu booléen
   résultat signification contenu Zéro
+
+déclaration champ d'application ZéroDuCadreComptable:
+  # Premier chiffre du numéro.
+  entrée classe contenu entier
+  entrée nombre_de_chiffres contenu entier
+  entrée terminaison contenu entier
+  entrée comptes_de_même_niveau contenu booléen
+  résultat dans_le_cadre_comptable contenu booléen
+  résultat signification contenu Zéro
+  résultat zéro_global contenu booléen
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 149
@@ -60,6 +76,21 @@ champ d'application ZéroTerminal:
     sinon si comptes_de_même_niveau alors Regroupement
     # Troisième alinéa.
     sinon Global
+```
+
+### Zéro terminal d'un numéro du cadre comptable
+
+```catala
+champ d'application ZéroDuCadreComptable:
+  définition dans_le_cadre_comptable égal à
+    (résultat de Pcg_1111_1.ClasseDeCompte avec { -- classe: classe })
+      .dans_le_cadre_comptable
+  définition signification égal à
+    (résultat de ZéroTerminal avec {
+      -- nombre_de_chiffres: nombre_de_chiffres -- terminaison: terminaison
+      -- comptes_de_même_niveau: comptes_de_même_niveau }).signification
+  définition zéro_global égal à
+    dans_le_cadre_comptable et terminaison = 0 et signification sous forme Global
 ```
 
 ### Tests
@@ -114,4 +145,26 @@ champ d'application TestAutreTerminaison:
     -- comptes_de_même_niveau: vrai
   }
   assertion r.signification sous forme SansObjet
+```
+
+```catala
+#[test]
+déclaration champ d'application TestZéroDuCadreComptable:
+  résultat six_cent_dix contenu ZéroDuCadreComptable
+  résultat neuf_cent contenu ZéroDuCadreComptable
+  résultat deux_chiffres contenu ZéroDuCadreComptable
+
+champ d'application TestZéroDuCadreComptable:
+  définition six_cent_dix égal à résultat de ZéroDuCadreComptable avec {
+    -- classe: 6 -- nombre_de_chiffres: 4 -- terminaison: 0
+    -- comptes_de_même_niveau: faux }
+  définition neuf_cent égal à résultat de ZéroDuCadreComptable avec {
+    -- classe: 9 -- nombre_de_chiffres: 3 -- terminaison: 0
+    -- comptes_de_même_niveau: faux }
+  définition deux_chiffres égal à résultat de ZéroDuCadreComptable avec {
+    -- classe: 6 -- nombre_de_chiffres: 2 -- terminaison: 0
+    -- comptes_de_même_niveau: faux }
+  assertion six_cent_dix.zéro_global
+  assertion non neuf_cent.zéro_global
+  assertion non deux_chiffres.zéro_global
 ```
