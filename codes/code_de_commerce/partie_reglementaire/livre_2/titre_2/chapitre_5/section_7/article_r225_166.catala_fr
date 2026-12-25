@@ -1,5 +1,11 @@
 > Module Ccom_r225_166
 
+> Usage de Ccom_l232_10
+
+> Usage de Ccom_l227_1
+
+> Usage de Ccom_r223_36
+
 ## Code de commerce, article R225-166
 
 _Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 7 : De la dissolution des sociétés anonymes._
@@ -12,6 +18,15 @@ inscrite au registre du commerce et des sociétés et publiée dans un support
 habilité à recevoir des annonces légales conformément à l'article R210-11
 (champ Publicité). L'article ne fixe pas de délai.
 Avant le 2020-02-12 (rédaction antérieure non tenue) : AucunTexte.
+
+Le champ PublicitéSelonLaForme lit la publicité de cette décision pour une
+forme de société : l'article R223-36 pour la société à responsabilité
+limitée (l'entreprise unipersonnelle et la société d'exercice libéral à
+responsabilité limitée comprises), le présent article pour la société
+anonyme et la société en commandite par actions (article L226-1), et pour la
+société par actions simplifiée quand le champ RègleDesSociétésAnonymes de
+l'article L227-1 dit que l'article L225-248 l'atteint ; aucun article pour
+les autres formes.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -28,6 +43,22 @@ déclaration champ d'application Publicité:
   # Capitaux propres inférieurs à la moitié du capital du fait de pertes.
   entrée capitaux_propres_inférieurs_à_la_moitié contenu booléen
   interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat annonce_légale contenu booléen
+  résultat dépôt_au_greffe contenu booléen
+  résultat inscription_au_rcs contenu booléen
+
+déclaration énumération ArticleDePublicité:
+  -- AucunArticle
+  -- ArticleR223_36
+  -- ArticleR225_166
+
+déclaration champ d'application PublicitéSelonLaForme:
+  # Date de la décision des associés ou de l'assemblée.
+  entrée date_appréciation contenu date
+  entrée forme contenu Ccom_l232_10.FormeSociale
+  entrée capitaux_propres_inférieurs_à_la_moitié contenu booléen
+  résultat article contenu ArticleDePublicité
   résultat applicable contenu booléen
   résultat annonce_légale contenu booléen
   résultat dépôt_au_greffe contenu booléen
@@ -75,6 +106,86 @@ champ d'application Publicité:
   définition annonce_légale égal à dépôt_au_greffe
 ```
 
+### Publicité selon la forme de la société
+
+```catala
+champ d'application PublicitéSelonLaForme:
+  définition article égal à
+    selon forme sous forme
+    -- Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée: ArticleR223_36
+    -- Ccom_l232_10.FormeSociale.EntrepriseUnipersonnelleÀResponsabilitéLimitée: ArticleR223_36
+    -- Ccom_l232_10.FormeSociale.SociétéDExerciceLibéralÀResponsabilitéLimitée: ArticleR223_36
+    -- Ccom_l232_10.FormeSociale.SociétéAnonyme: ArticleR225_166
+    -- Ccom_l232_10.FormeSociale.SociétéEnCommanditeParActions: ArticleR225_166
+    -- Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée:
+      si (résultat de Ccom_l227_1.RègleDesSociétésAnonymes avec {
+        -- date_appréciation: date_appréciation
+        -- disposition: Ccom_l227_1.RègleSociétéAnonyme.ArticleL225_248 }).applicable
+      alors ArticleR225_166 sinon AucunArticle
+    -- Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiéeUnipersonnelle:
+      si (résultat de Ccom_l227_1.RègleDesSociétésAnonymes avec {
+        -- date_appréciation: date_appréciation
+        -- disposition: Ccom_l227_1.RègleSociétéAnonyme.ArticleL225_248 }).applicable
+      alors ArticleR225_166 sinon AucunArticle
+    -- Ccom_l232_10.FormeSociale.SociétéDExerciceLibéralParActionsSimplifiée:
+      si (résultat de Ccom_l227_1.RègleDesSociétésAnonymes avec {
+        -- date_appréciation: date_appréciation
+        -- disposition: Ccom_l227_1.RègleSociétéAnonyme.ArticleL225_248 }).applicable
+      alors ArticleR225_166 sinon AucunArticle
+    -- n'importe quel: AucunArticle
+
+  définition applicable égal à
+    selon article sous forme
+    -- AucunArticle: faux
+    -- ArticleR223_36: (résultat de Ccom_r223_36.Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).applicable
+    -- ArticleR225_166: (résultat de Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).applicable
+
+  définition annonce_légale égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- ArticleR223_36: (résultat de Ccom_r223_36.Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).annonce_légale
+    -- ArticleR225_166: (résultat de Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).annonce_légale
+    -- AucunArticle: faux
+
+  définition dépôt_au_greffe égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- ArticleR223_36: (résultat de Ccom_r223_36.Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).dépôt_au_greffe
+    -- ArticleR225_166: (résultat de Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).dépôt_au_greffe
+    -- AucunArticle: faux
+
+  définition inscription_au_rcs égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- ArticleR223_36: (résultat de Ccom_r223_36.Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).inscription_au_rcs
+    -- ArticleR225_166: (résultat de Publicité avec {
+        -- date_appréciation: date_appréciation
+        -- capitaux_propres_inférieurs_à_la_moitié:
+          capitaux_propres_inférieurs_à_la_moitié }).inscription_au_rcs
+    -- AucunArticle: faux
+```
+
 ### Tests
 
 ```catala
@@ -110,4 +221,34 @@ champ d'application TestPublicité:
   assertion non veille.applicable et non veille.annonce_légale
   assertion aujourd_hui.inscription_au_rcs
   assertion non sans_pertes.dépôt_au_greffe
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPublicitéSelonLaForme:
+  résultat sasu contenu PublicitéSelonLaForme
+  résultat sarl contenu PublicitéSelonLaForme
+  résultat snc contenu PublicitéSelonLaForme
+  résultat avant contenu PublicitéSelonLaForme
+
+champ d'application TestPublicitéSelonLaForme:
+  définition sasu égal à résultat de PublicitéSelonLaForme avec {
+    -- date_appréciation: |2026-12-31| -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiéeUnipersonnelle
+    -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition sarl égal à résultat de PublicitéSelonLaForme avec {
+    -- date_appréciation: |2027-01-01| -- forme: Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition snc égal à résultat de PublicitéSelonLaForme avec {
+    -- date_appréciation: |2026-12-31| -- forme: Ccom_l232_10.FormeSociale.SociétéEnNomCollectif
+    -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition avant égal à résultat de PublicitéSelonLaForme avec {
+    -- date_appréciation: |2020-02-11| -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  assertion sasu.article sous forme ArticleR225_166
+  assertion sasu.applicable et sasu.annonce_légale et sasu.dépôt_au_greffe
+  assertion sasu.inscription_au_rcs
+  assertion sarl.article sous forme ArticleR223_36 et sarl.applicable
+  assertion sarl.annonce_légale
+  assertion snc.article sous forme AucunArticle et non snc.applicable
+  assertion avant.article sous forme ArticleR225_166 et non avant.applicable
 ```
