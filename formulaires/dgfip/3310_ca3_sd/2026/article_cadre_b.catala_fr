@@ -1,5 +1,7 @@
 > Module Ca3_2026_cadre_b
 
+> Usage de Ca3_cadre_b_types
+
 > Usage de Ca3_2026_arrondis
 
 > Usage de Cgian2_242_0_c
@@ -114,166 +116,60 @@ déclaration champ d'application DécompteTva:
   résultat ligne_ab contenu argent
   résultat ligne_32 contenu argent
 
-déclaration énumération LigneDuCadreB:
-  -- Ligne08
-  -- Ligne09
-  -- Ligne9B
-  -- Ligne10
-  -- Ligne11
-  -- LigneT1
-  -- LigneT2
-  -- LigneTC
-  -- LigneT3
-  -- LigneT4
-  -- LigneT5
-  -- LigneT6
-  -- LigneT7
-  -- Ligne13
-  -- LigneP1
-  -- LigneP2
-  -- LigneI1
-  -- LigneI2
-  -- LigneI3
-  -- LigneI4
-  -- LigneI5
-  -- LigneI6
-  -- Ligne15
-  -- Ligne5B
-  -- Ligne17
-  -- Ligne18
-  -- Ligne19
-  -- Ligne20
-  -- Ligne21
-  -- Ligne22
-  -- Ligne2C
-  -- Ligne24
-  -- Ligne2E
-  -- Ligne25
-  -- LigneTD
-  -- LigneX1
-  -- LigneX2
-  -- LigneX3
-  -- LigneXA
-  -- LigneM1
-  -- LigneM2
-  -- LigneM3
-  -- LigneY1
-  -- LigneY2
-  -- LigneY3
-  -- LigneYA
-  -- LigneM4
-  -- LigneM5
-  -- LigneM6
-  -- LigneZ1
-  -- LigneZ2
-  -- LigneZ3
-  -- LigneZB
-  -- LigneM7
-  -- LigneM8
-  -- LigneM9
-  -- Ligne26
-  -- LigneAA
-  -- Ligne27
-  -- LigneY5
-  -- LigneY6
-  -- LigneX5
-  -- Ligne28
-  -- Ligne29
-  -- LigneZ5
-  -- LigneAB
-  -- Ligne32
-
 déclaration champ d'application CodeDeCase:
-  entrée ligne contenu LigneDuCadreB
+  entrée ligne contenu Ca3_cadre_b_types.LigneDuCadreB
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
 
-déclaration énumération Lieu:
-  # France continentale (métropole hors Corse).
-  -- FranceContinentale
-  -- Corse
-  -- Dom
-  # Importations (autres que les produits pétroliers).
-  -- Importation
-  # Mises à la consommation de produits pétroliers.
-  -- ProduitsPétroliers
-
 déclaration champ d'application LigneDuTaux:
-  entrée lieu contenu Lieu
+  entrée lieu contenu Ca3_cadre_b_types.Lieu
   # Le taux, en pour cent (20,0 ; 5,5...).
   entrée taux contenu décimal
   # La ligne de TVA brute imprimée pour ce taux ; Absent : aucune ligne ne
   # le nomme (la ligne 13, « Anciens taux », reste au déclarant).
-  résultat ligne contenu optionnel de LigneDuCadreB
+  résultat ligne contenu optionnel de Ca3_cadre_b_types.LigneDuCadreB
 
 déclaration champ d'application LigneDeLaTvaDesAcquisitionsIntracommunautaires:
-  résultat ligne contenu LigneDuCadreB
+  résultat ligne contenu Ca3_cadre_b_types.LigneDuCadreB
 
 déclaration champ d'application LigneDeLaTvaDéductibleSurImportations:
   # La ligne « dont » de la TVA déductible sur importations hors produits
   # pétroliers.
-  résultat ligne contenu LigneDuCadreB
-
-déclaration énumération Régularisation:
-  # Reversement de la TVA antérieurement déduite (avoirs reçus, variation du
-  # pourcentage de déduction, art. 207 de l'annexe II, déductions à tort...).
-  -- ReversementDeTaxeDéduite
-  # Complément de taxe déductible (déduction omise, variation du pourcentage
-  # de déduction, art. 207 de l'annexe II, transfert de droits reçu).
-  -- ComplémentDeDéduction
-  # Taxe acquittée à tort, sur chèques impayés ou sur opérations impayées,
-  # résiliées, annulées ou réduites après facture : ligne 21, individualisée
-  # sous « dont régularisation sur de la TVA collectée ».
-  -- TaxeCollectéeÀRécupérer
-  -- CoefficientDeTaxationForfaitaire
+  résultat ligne contenu Ca3_cadre_b_types.LigneDuCadreB
 
 déclaration champ d'application LigneDeRégularisation:
-  entrée régularisation contenu Régularisation
+  entrée régularisation contenu Ca3_cadre_b_types.Régularisation
   # La ligne ; Absent pour le coefficient, inscrit au cadre de la ligne 22A,
   # qui n'a pas de case de montant.
-  résultat ligne contenu optionnel de LigneDuCadreB
+  résultat ligne contenu optionnel de Ca3_cadre_b_types.LigneDuCadreB
   résultat cadre_22a contenu booléen
   résultat dont_tva_collectée contenu booléen
-
-déclaration énumération Formulaire:
-  -- Formulaire3519
-
-déclaration énumération Unité:
-  -- Euro
-
-déclaration énumération LigneDeTotalDAccise:
-  -- LigneX4
-  -- LigneY4
-  -- LigneZ4
-
-déclaration énumération Annexe:
-  -- Annexe3310A
 
 déclaration champ d'application OùSeDéclarent:
   # Ligne 26, « Remboursement de crédit de TVA demandé sur formulaire
   # n°3519 ».
-  résultat ligne_du_remboursement contenu LigneDuCadreB
-  résultat formulaire_de_la_demande contenu Formulaire
-  résultat ligne_du_crédit contenu LigneDuCadreB
-  résultat ligne_du_crédit_reporté contenu LigneDuCadreB
+  résultat ligne_du_remboursement contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat formulaire_de_la_demande contenu Ca3_cadre_b_types.Formulaire
+  résultat ligne_du_crédit contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_du_crédit_reporté contenu Ca3_cadre_b_types.LigneDuCadreB
   # La ligne de la prochaine déclaration où le crédit reporté s'inscrit.
-  résultat ligne_du_report_suivant contenu LigneDuCadreB
-  résultat unité contenu Unité
-  résultat total_du_crédit_d_accise contenu LigneDeTotalDAccise
-  résultat ligne_du_crédit_d_accise_imputé contenu LigneDuCadreB
-  résultat total_du_reliquat_d_accise contenu LigneDeTotalDAccise
-  résultat total_de_l_accise_due contenu LigneDeTotalDAccise
-  résultat ligne_de_l_accise_due contenu LigneDuCadreB
-  résultat ligne_des_taxes_assimilées contenu LigneDuCadreB
-  résultat annexe_des_taxes_assimilées contenu Annexe
+  résultat ligne_du_report_suivant contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat unité contenu Ca3_cadre_b_types.Unité
+  résultat total_du_crédit_d_accise contenu Ca3_cadre_b_types.LigneDeTotalDAccise
+  résultat ligne_du_crédit_d_accise_imputé contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat total_du_reliquat_d_accise contenu Ca3_cadre_b_types.LigneDeTotalDAccise
+  résultat total_de_l_accise_due contenu Ca3_cadre_b_types.LigneDeTotalDAccise
+  résultat ligne_de_l_accise_due contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_des_taxes_assimilées contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat annexe_des_taxes_assimilées contenu Ca3_cadre_b_types.Annexe
   # Lignes TD (TVA due), 28 (TVA nette due), 32 (total à payer) ; AA et AB,
   # crédit transféré et total acquitté par la société tête de groupe
   # (article 1693 ter du CGI).
-  résultat ligne_de_la_tva_due contenu LigneDuCadreB
-  résultat ligne_de_la_tva_nette_due contenu LigneDuCadreB
-  résultat ligne_du_total_à_payer contenu LigneDuCadreB
-  résultat ligne_du_crédit_transféré_au_groupe contenu LigneDuCadreB
-  résultat ligne_acquittée_par_la_tête_de_groupe contenu LigneDuCadreB
+  résultat ligne_de_la_tva_due contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_de_la_tva_nette_due contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_du_total_à_payer contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_du_crédit_transféré_au_groupe contenu Ca3_cadre_b_types.LigneDuCadreB
+  résultat ligne_acquittée_par_la_tête_de_groupe contenu Ca3_cadre_b_types.LigneDuCadreB
 
 déclaration champ d'application DemandeDeRemboursement:
   # Déclaration de décembre ou du quatrième trimestre.

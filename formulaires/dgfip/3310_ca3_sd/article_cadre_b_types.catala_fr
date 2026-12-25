@@ -1,0 +1,117 @@
+> Module Ca3_cadre_b_types
+
+## Formulaire n° 3310-CA3-SD, cadre B : Décompte de la TVA à payer, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca3_2025_cadre_b, Ca3_2026_cadre_b) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération LigneDuCadreB:
+  -- Ligne08
+  -- Ligne09
+  -- Ligne9B
+  -- Ligne10
+  -- Ligne11
+  -- LigneT1
+  -- LigneT2
+  -- LigneTC
+  -- LigneT3
+  -- LigneT4
+  -- LigneT5
+  -- LigneT6
+  -- LigneT7
+  -- Ligne13
+  -- LigneP1
+  -- LigneP2
+  -- LigneI1
+  -- LigneI2
+  -- LigneI3
+  -- LigneI4
+  -- LigneI5
+  -- LigneI6
+  -- Ligne15
+  -- Ligne5B
+  -- Ligne17
+  -- Ligne18
+  -- Ligne19
+  -- Ligne20
+  -- Ligne21
+  -- Ligne22
+  -- Ligne2C
+  -- Ligne24
+  -- Ligne2E
+  -- Ligne25
+  -- LigneTD
+  -- LigneX1
+  -- LigneX2
+  -- LigneX3
+  -- LigneXA
+  -- LigneM1
+  -- LigneM2
+  -- LigneM3
+  -- LigneY1
+  -- LigneY2
+  -- LigneY3
+  -- LigneYA
+  -- LigneM4
+  -- LigneM5
+  -- LigneM6
+  -- LigneZ1
+  -- LigneZ2
+  -- LigneZ3
+  -- LigneZB
+  -- LigneM7
+  -- LigneM8
+  -- LigneM9
+  -- Ligne26
+  -- LigneAA
+  -- Ligne27
+  -- LigneY5
+  -- LigneY6
+  -- LigneX5
+  -- Ligne28
+  -- Ligne29
+  -- LigneZ5
+  -- LigneAB
+  -- Ligne32
+
+déclaration énumération Lieu:
+  # France continentale (métropole hors Corse).
+  -- FranceContinentale
+  -- Corse
+  -- Dom
+  # Importations (autres que les produits pétroliers).
+  -- Importation
+  # Mises à la consommation de produits pétroliers.
+  -- ProduitsPétroliers
+
+déclaration énumération Régularisation:
+  # Reversement de la TVA antérieurement déduite (avoirs reçus, variation du
+  # pourcentage de déduction, art. 207 de l'annexe II, déductions à tort...).
+  -- ReversementDeTaxeDéduite
+  # Complément de taxe déductible (déduction omise, variation du pourcentage
+  # de déduction, art. 207 de l'annexe II, transfert de droits reçu).
+  -- ComplémentDeDéduction
+  # Taxe acquittée à tort, sur chèques impayés ou sur opérations impayées,
+  # résiliées, annulées ou réduites après facture : ligne 21, individualisée
+  # sous « dont régularisation sur de la TVA collectée ».
+  -- TaxeCollectéeÀRécupérer
+  -- CoefficientDeTaxationForfaitaire
+
+déclaration énumération Formulaire:
+  -- Formulaire3519
+
+déclaration énumération Unité:
+  -- Euro
+
+déclaration énumération LigneDeTotalDAccise:
+  -- LigneX4
+  -- LigneY4
+  -- LigneZ4
+
+déclaration énumération Annexe:
+  -- Annexe3310A
+```
