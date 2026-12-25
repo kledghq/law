@@ -1,4 +1,31 @@
 > Module Securite_sociale_d242_19
+> Usage de Arrete_2005_12_02_636240_1
+> Usage de Arrete_2006_11_15_616003_1
+> Usage de Arrete_2007_10_30_651144_1
+> Usage de Arrete_2009_11_18_334833_1
+> Usage de Arrete_2010_11_26_140577_1
+> Usage de Arrete_2011_12_30_060928_1
+> Usage de Arrete_2011_12_30_060928_2
+> Usage de Arrete_2012_12_12_805244_1
+> Usage de Arrete_2013_11_07_214098_1
+> Usage de Arrete_2014_11_26_862934_1
+> Usage de Arrete_2015_12_17_680291_1
+> Usage de Arrete_2016_12_05_578230_1
+> Usage de Arrete_2017_12_05_171732_1
+> Usage de Arrete_2018_12_11_814803_1
+> Usage de Arrete_2019_12_02_440180_1
+> Usage de Arrete_2020_12_22_748904_1
+> Usage de Arrete_2021_12_15_514684_1
+> Usage de Arrete_2022_12_09_745084_1
+> Usage de Arrete_2023_12_19_708693_1
+> Usage de Arrete_2024_12_19_854392_1
+> Usage de Arrete_2025_12_22_143451_1
+> Usage de Arrete_2026_11_18_159295_1
+> Usage de Decret_2001_1069_1
+> Usage de Decret_2002_1374_2
+> Usage de Decret_2003_1159_1
+> Usage de Decret_2004_1292_1
+> Usage de Decret_2008_1394_1
 
 ## Code de la sécurité sociale, article D242-19
 
@@ -16,6 +43,16 @@ janvier 2012 au 1er janvier 2017, le nombre d'heures est celui du 1° de
 l'article L. 3122-4 du code du travail (1 607 aussi), puis celui du troisième
 alinéa de l'article L. 3121-41 ; les règles sont les mêmes. Avant 2012, pas de
 règle (les arrêtés annuels fixaient chaque valeur).
+
+PlafondDuJour donne le plafond en vigueur un jour : les valeurs mensuelle et
+journalière du décret ou de l'arrêté de l'année (de 2002 à 2027, chacun dans
+son module), et les valeurs horaire et annuelle que ce texte fixe (horaire
+jusqu'en 2012, annuelle de 2008 à 2012, l'article 2 de l'arrêté du 30
+décembre 2011 pour 2012) ; sinon celles de cet article, à partir de la valeur
+mensuelle et de 1 607 heures ; de 2002 à 2007, la valeur annuelle est douze
+valeurs mensuelles. Les arrêtés à partir de celui pour 2018 ne fixent pas de
+fin : un jour d'une année après celle du dernier arrêté tenu prend ses
+valeurs, marquées provisoires. Avant 2002, pas de règle.
 
 Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : valeurs annuelle et horaire égales de 2019 à
 2025 ; pour 2026, OpenFisca garde une valeur horaire de 29 € alors que
@@ -47,6 +84,91 @@ déclaration champ d'application ValeursPlafond:
   résultat valeur_hebdomadaire contenu argent
   résultat valeur_quinzaine contenu argent
   résultat valeur_trimestrielle contenu argent
+  résultat valeur_annuelle contenu argent
+
+déclaration énumération TexteDuPlafond:
+  -- AucunPlafond
+  -- Plafond2002
+  -- Plafond2003
+  -- Plafond2004
+  -- Plafond2005
+  -- Plafond2006
+  -- Plafond2007
+  -- Plafond2008
+  -- Plafond2009
+  -- Plafond2010
+  -- Plafond2011
+  -- Plafond2012
+  -- Plafond2013
+  -- Plafond2014
+  -- Plafond2015
+  -- Plafond2016
+  -- Plafond2017
+  -- Plafond2018
+  -- Plafond2019
+  -- Plafond2020
+  -- Plafond2021
+  -- Plafond2022
+  -- Plafond2023
+  -- Plafond2024
+  -- Plafond2025
+  -- Plafond2026
+  -- Plafond2027
+
+déclaration structure Plafond:
+  donnée texte contenu TexteDuPlafond
+  # Année dont le texte fixe le plafond.
+  donnée année contenu entier
+  donnée mensuelle contenu argent
+  donnée journalière contenu argent
+  # Valeurs que le texte de l'année fixe lui-même.
+  donnée horaire contenu optionnel de argent
+  donnée annuelle contenu optionnel de argent
+
+déclaration champ d'application PlafondDuJour:
+  entrée date_appréciation contenu date
+  interne a2002 contenu Decret_2001_1069_1.PlafondSécuritéSociale
+  interne a2003 contenu Decret_2002_1374_2.PlafondSécuritéSociale
+  interne a2004 contenu Decret_2003_1159_1.PlafondSécuritéSociale
+  interne a2005 contenu Decret_2004_1292_1.PlafondSécuritéSociale
+  interne a2006 contenu Arrete_2005_12_02_636240_1.PlafondSécuritéSociale
+  interne a2007 contenu Arrete_2006_11_15_616003_1.PlafondSécuritéSociale
+  interne a2008 contenu Arrete_2007_10_30_651144_1.PlafondSécuritéSociale
+  interne a2009 contenu Decret_2008_1394_1.PlafondSécuritéSociale
+  interne a2010 contenu Arrete_2009_11_18_334833_1.PlafondSécuritéSociale
+  interne a2011 contenu Arrete_2010_11_26_140577_1.PlafondSécuritéSociale
+  interne a2012 contenu Arrete_2011_12_30_060928_1.PlafondSécuritéSociale
+  interne a2013 contenu Arrete_2012_12_12_805244_1.PlafondSécuritéSociale
+  interne a2014 contenu Arrete_2013_11_07_214098_1.PlafondSécuritéSociale
+  interne a2015 contenu Arrete_2014_11_26_862934_1.PlafondSécuritéSociale
+  interne a2016 contenu Arrete_2015_12_17_680291_1.PlafondSécuritéSociale
+  interne a2017 contenu Arrete_2016_12_05_578230_1.PlafondSécuritéSociale
+  interne a2018 contenu Arrete_2017_12_05_171732_1.PlafondSécuritéSociale
+  interne a2019 contenu Arrete_2018_12_11_814803_1.PlafondSécuritéSociale
+  interne a2020 contenu Arrete_2019_12_02_440180_1.PlafondSécuritéSociale
+  interne a2021 contenu Arrete_2020_12_22_748904_1.PlafondSécuritéSociale
+  interne a2022 contenu Arrete_2021_12_15_514684_1.PlafondSécuritéSociale
+  interne a2023 contenu Arrete_2022_12_09_745084_1.PlafondSécuritéSociale
+  interne a2024 contenu Arrete_2023_12_19_708693_1.PlafondSécuritéSociale
+  interne a2025 contenu Arrete_2024_12_19_854392_1.PlafondSécuritéSociale
+  interne a2026 contenu Arrete_2025_12_22_143451_1.PlafondSécuritéSociale
+  interne a2027 contenu Arrete_2026_11_18_159295_1.PlafondSécuritéSociale
+  interne a2012_article_2 contenu Arrete_2011_12_30_060928_2.PlafondSécuritéSociale
+  interne choix contenu Plafond
+  interne valeurs contenu ValeursPlafond
+  # Un texte tenu fixe le plafond à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat texte_du_plafond contenu TexteDuPlafond
+  # Année du texte qui fixe le plafond.
+  résultat année_du_texte contenu entier
+  # Le jour est d'une année postérieure à celle du texte : aucun texte de son
+  # année n'est tenu, les valeurs sont celles du dernier.
+  résultat provisoire contenu booléen
+  # Les valeurs horaire et annuelle viennent de cet article.
+  résultat selon_cet_article contenu booléen
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_journalière contenu argent
+  résultat valeur_horaire contenu argent
   résultat valeur_annuelle contenu argent
 ```
 
@@ -139,6 +261,424 @@ champ d'application ValeursPlafond:
   définition valeur_annuelle égal à argent de (arrondi de (mensuelle * 12,0))
 ```
 
+### Plafond du jour
+
+Les valeurs mensuelle et journalière sont fixées chaque année par décret puis
+par arrêté (article D. 242-17) ; cet article donne les autres à partir de la
+valeur mensuelle, à compter de 2012.
+
+```catala
+champ d'application PlafondDuJour:
+  définition a2002 égal à
+    résultat de Decret_2001_1069_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2003 égal à
+    résultat de Decret_2002_1374_2.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2004 égal à
+    résultat de Decret_2003_1159_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2005 égal à
+    résultat de Decret_2004_1292_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2006 égal à
+    résultat de Arrete_2005_12_02_636240_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2007 égal à
+    résultat de Arrete_2006_11_15_616003_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2008 égal à
+    résultat de Arrete_2007_10_30_651144_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2009 égal à
+    résultat de Decret_2008_1394_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2010 égal à
+    résultat de Arrete_2009_11_18_334833_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2011 égal à
+    résultat de Arrete_2010_11_26_140577_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2012 égal à
+    résultat de Arrete_2011_12_30_060928_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2013 égal à
+    résultat de Arrete_2012_12_12_805244_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2014 égal à
+    résultat de Arrete_2013_11_07_214098_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2015 égal à
+    résultat de Arrete_2014_11_26_862934_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2016 égal à
+    résultat de Arrete_2015_12_17_680291_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2017 égal à
+    résultat de Arrete_2016_12_05_578230_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2018 égal à
+    résultat de Arrete_2017_12_05_171732_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2019 égal à
+    résultat de Arrete_2018_12_11_814803_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2020 égal à
+    résultat de Arrete_2019_12_02_440180_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2021 égal à
+    résultat de Arrete_2020_12_22_748904_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2022 égal à
+    résultat de Arrete_2021_12_15_514684_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2023 égal à
+    résultat de Arrete_2022_12_09_745084_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2024 égal à
+    résultat de Arrete_2023_12_19_708693_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2025 égal à
+    résultat de Arrete_2024_12_19_854392_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2026 égal à
+    résultat de Arrete_2025_12_22_143451_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2027 égal à
+    résultat de Arrete_2026_11_18_159295_1.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+  définition a2012_article_2 égal à
+    résultat de Arrete_2011_12_30_060928_2.PlafondSécuritéSociale avec {
+      -- date_appréciation: date_appréciation }
+
+  étiquette aucun
+  définition choix égal à
+    Plafond {
+      -- texte: AucunPlafond
+      -- année: 0
+      -- mensuelle: 0 €
+      -- journalière: 0 €
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2002
+  exception aucun
+  définition choix sous condition a2002.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2002
+      -- année: 2002
+      -- mensuelle: a2002.valeur_mensuelle
+      -- journalière: a2002.valeur_journalière
+      -- horaire: Présent contenu a2002.valeur_horaire
+      -- annuelle: Absent }
+
+  étiquette plafond_2003
+  exception plafond_2002
+  définition choix sous condition a2003.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2003
+      -- année: 2003
+      -- mensuelle: a2003.valeur_mensuelle
+      -- journalière: a2003.valeur_journalière
+      -- horaire: Présent contenu a2003.valeur_horaire
+      -- annuelle: Absent }
+
+  étiquette plafond_2004
+  exception plafond_2003
+  définition choix sous condition a2004.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2004
+      -- année: 2004
+      -- mensuelle: a2004.valeur_mensuelle
+      -- journalière: a2004.valeur_journalière
+      -- horaire: Présent contenu a2004.valeur_horaire
+      -- annuelle: Absent }
+
+  étiquette plafond_2005
+  exception plafond_2004
+  définition choix sous condition a2005.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2005
+      -- année: 2005
+      -- mensuelle: a2005.valeur_mensuelle
+      -- journalière: a2005.valeur_journalière
+      -- horaire: Présent contenu a2005.valeur_horaire
+      -- annuelle: Absent }
+
+  étiquette plafond_2006
+  exception plafond_2005
+  définition choix sous condition a2006.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2006
+      -- année: 2006
+      -- mensuelle: a2006.valeur_mensuelle
+      -- journalière: a2006.valeur_journalière
+      -- horaire: Présent contenu a2006.valeur_horaire
+      -- annuelle: Absent }
+
+  étiquette plafond_2007
+  exception plafond_2006
+  définition choix sous condition a2007.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2007
+      -- année: 2007
+      -- mensuelle: a2007.valeur_mensuelle
+      -- journalière: a2007.valeur_journalière
+      -- horaire: Présent contenu a2007.valeur_horaire
+      -- annuelle: Absent }
+
+  étiquette plafond_2008
+  exception plafond_2007
+  définition choix sous condition a2008.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2008
+      -- année: 2008
+      -- mensuelle: a2008.valeur_mensuelle
+      -- journalière: a2008.valeur_journalière
+      -- horaire: Présent contenu a2008.valeur_horaire
+      -- annuelle: Présent contenu a2008.valeur_annuelle }
+
+  étiquette plafond_2009
+  exception plafond_2008
+  définition choix sous condition a2009.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2009
+      -- année: 2009
+      -- mensuelle: a2009.valeur_mensuelle
+      -- journalière: a2009.valeur_journalière
+      -- horaire: Présent contenu a2009.valeur_horaire
+      -- annuelle: Présent contenu a2009.valeur_annuelle }
+
+  étiquette plafond_2010
+  exception plafond_2009
+  définition choix sous condition a2010.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2010
+      -- année: 2010
+      -- mensuelle: a2010.valeur_mensuelle
+      -- journalière: a2010.valeur_journalière
+      -- horaire: Présent contenu a2010.valeur_horaire
+      -- annuelle: Présent contenu a2010.valeur_annuelle }
+
+  étiquette plafond_2011
+  exception plafond_2010
+  définition choix sous condition a2011.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2011
+      -- année: 2011
+      -- mensuelle: a2011.valeur_mensuelle
+      -- journalière: a2011.valeur_journalière
+      -- horaire: Présent contenu a2011.valeur_horaire
+      -- annuelle: Présent contenu a2011.valeur_annuelle }
+
+  étiquette plafond_2012
+  exception plafond_2011
+  définition choix sous condition a2012.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2012
+      -- année: 2012
+      -- mensuelle: a2012.valeur_mensuelle
+      -- journalière: a2012.valeur_journalière
+      -- horaire: Présent contenu a2012_article_2.valeur_horaire
+      -- annuelle: Présent contenu a2012_article_2.valeur_annuelle }
+
+  étiquette plafond_2013
+  exception plafond_2012
+  définition choix sous condition a2013.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2013
+      -- année: 2013
+      -- mensuelle: a2013.valeur_mensuelle
+      -- journalière: a2013.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2014
+  exception plafond_2013
+  définition choix sous condition a2014.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2014
+      -- année: 2014
+      -- mensuelle: a2014.valeur_mensuelle
+      -- journalière: a2014.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2015
+  exception plafond_2014
+  définition choix sous condition a2015.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2015
+      -- année: 2015
+      -- mensuelle: a2015.valeur_mensuelle
+      -- journalière: a2015.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2016
+  exception plafond_2015
+  définition choix sous condition a2016.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2016
+      -- année: 2016
+      -- mensuelle: a2016.valeur_mensuelle
+      -- journalière: a2016.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2017
+  exception plafond_2016
+  définition choix sous condition a2017.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2017
+      -- année: 2017
+      -- mensuelle: a2017.valeur_mensuelle
+      -- journalière: a2017.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2018
+  exception plafond_2017
+  définition choix sous condition a2018.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2018
+      -- année: 2018
+      -- mensuelle: a2018.valeur_mensuelle
+      -- journalière: a2018.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2019
+  exception plafond_2018
+  définition choix sous condition a2019.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2019
+      -- année: 2019
+      -- mensuelle: a2019.valeur_mensuelle
+      -- journalière: a2019.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2020
+  exception plafond_2019
+  définition choix sous condition a2020.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2020
+      -- année: 2020
+      -- mensuelle: a2020.valeur_mensuelle
+      -- journalière: a2020.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2021
+  exception plafond_2020
+  définition choix sous condition a2021.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2021
+      -- année: 2021
+      -- mensuelle: a2021.valeur_mensuelle
+      -- journalière: a2021.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2022
+  exception plafond_2021
+  définition choix sous condition a2022.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2022
+      -- année: 2022
+      -- mensuelle: a2022.valeur_mensuelle
+      -- journalière: a2022.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2023
+  exception plafond_2022
+  définition choix sous condition a2023.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2023
+      -- année: 2023
+      -- mensuelle: a2023.valeur_mensuelle
+      -- journalière: a2023.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2024
+  exception plafond_2023
+  définition choix sous condition a2024.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2024
+      -- année: 2024
+      -- mensuelle: a2024.valeur_mensuelle
+      -- journalière: a2024.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2025
+  exception plafond_2024
+  définition choix sous condition a2025.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2025
+      -- année: 2025
+      -- mensuelle: a2025.valeur_mensuelle
+      -- journalière: a2025.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2026
+  exception plafond_2025
+  définition choix sous condition a2026.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2026
+      -- année: 2026
+      -- mensuelle: a2026.valeur_mensuelle
+      -- journalière: a2026.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  étiquette plafond_2027
+  exception plafond_2026
+  définition choix sous condition a2027.en_vigueur conséquence égal à
+    Plafond {
+      -- texte: Plafond2027
+      -- année: 2027
+      -- mensuelle: a2027.valeur_mensuelle
+      -- journalière: a2027.valeur_journalière
+      -- horaire: Absent
+      -- annuelle: Absent }
+
+  # Le nombre d'heures annuelles du troisième alinéa de l'article L. 3121-41
+  # du code du travail, avant 2017 du 1° de l'article L. 3122-4 : 1 607.
+  définition valeurs égal à
+    résultat de ValeursPlafond avec {
+      -- date_appréciation: date_appréciation
+      -- valeur_mensuelle: choix.mensuelle
+      -- heures_annuelles: 1607 }
+
+  définition applicable égal à non (choix.texte sous forme AucunPlafond)
+  définition texte_du_plafond égal à choix.texte
+  définition année_du_texte égal à choix.année
+  définition provisoire égal à
+    applicable et Date.accès_année de date_appréciation > choix.année
+  définition valeur_mensuelle égal à choix.mensuelle
+  définition valeur_journalière égal à choix.journalière
+  définition selon_cet_article égal à
+    applicable et valeurs.applicable et
+    (choix.horaire sous forme Absent ou choix.annuelle sous forme Absent)
+  définition valeur_horaire égal à
+    selon choix.horaire sous forme
+    -- Présent contenu h: h
+    -- Absent: si valeurs.applicable alors valeurs.valeur_horaire sinon 0 €
+  # De 2002 à 2007, ni le texte ni cet article ne fixent de valeur annuelle :
+  # douze valeurs mensuelles.
+  définition valeur_annuelle égal à
+    selon choix.annuelle sous forme
+    -- Présent contenu a: a
+    -- Absent:
+      si valeurs.applicable alors valeurs.valeur_annuelle
+      sinon choix.mensuelle * 12,0
+```
+
 ### Tests
 
 ```catala
@@ -216,4 +756,74 @@ champ d'application TestDernierJourPremiereRedaction:
   assertion r.applicable
   assertion r.valeur_horaire = 24 €
   assertion r.valeur_annuelle = 38 616 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafondDuJour:
+  résultat avant contenu PlafondDuJour
+  résultat r2002 contenu PlafondDuJour
+  résultat r2008 contenu PlafondDuJour
+  résultat r2012 contenu PlafondDuJour
+  résultat fin2025 contenu PlafondDuJour
+  résultat r2026 contenu PlafondDuJour
+  résultat fin2026 contenu PlafondDuJour
+  résultat r2027 contenu PlafondDuJour
+  résultat r2028 contenu PlafondDuJour
+
+champ d'application TestPlafondDuJour:
+  définition avant égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2001-12-31| }
+  définition r2002 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2002-01-01| }
+  définition r2008 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2008-06-30| }
+  définition r2012 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2012-12-31| }
+  définition fin2025 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2025-12-31| }
+  définition r2026 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2026-01-01| }
+  définition fin2026 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2026-12-31| }
+  définition r2027 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2027-01-01| }
+  définition r2028 égal à résultat de PlafondDuJour avec {
+    -- date_appréciation: |2028-03-01| }
+  assertion non avant.applicable
+  assertion avant.texte_du_plafond sous forme AucunPlafond
+  # 2002 : 2 352 € par mois, valeur horaire du décret, douze mois.
+  assertion r2002.texte_du_plafond sous forme Plafond2002
+  assertion r2002.valeur_mensuelle = 2 352 €
+  assertion r2002.valeur_annuelle = 28 224 €
+  assertion non r2002.selon_cet_article
+  # 2008 : valeurs annuelle et horaire de l'arrêté du 30 octobre 2007.
+  assertion r2008.valeur_mensuelle = 2 773 €
+  assertion r2008.valeur_annuelle = 33 276 €
+  assertion non r2008.selon_cet_article
+  # 2012 : article 2 de l'arrêté du 30 décembre 2011.
+  assertion r2012.valeur_mensuelle = 3 031 €
+  assertion r2012.valeur_horaire = 23 €
+  assertion r2012.valeur_annuelle = 36 372 €
+  assertion non r2012.selon_cet_article
+  assertion fin2025.texte_du_plafond sous forme Plafond2025
+  assertion fin2025.valeur_mensuelle = 3 925 €
+  # 2026 : 4 005 € par mois, 220 € par jour ; 48 060 € et 30 € par cet article.
+  assertion r2026.texte_du_plafond sous forme Plafond2026
+  assertion r2026.année_du_texte = 2026
+  assertion non r2026.provisoire
+  assertion r2026.selon_cet_article
+  assertion r2026.valeur_mensuelle = 4 005 €
+  assertion r2026.valeur_journalière = 220 €
+  assertion r2026.valeur_annuelle = 48 060 €
+  assertion r2026.valeur_horaire = 30 €
+  assertion fin2026.texte_du_plafond sous forme Plafond2026
+  assertion r2027.texte_du_plafond sous forme Plafond2027
+  assertion r2027.valeur_mensuelle = 4 075 €
+  assertion r2027.valeur_annuelle = 48 900 €
+  assertion non r2027.provisoire
+  # 2028 : pas d'arrêté tenu, celui pour 2027 reste en vigueur.
+  assertion r2028.texte_du_plafond sous forme Plafond2027
+  assertion r2028.provisoire
+  assertion r2028.valeur_mensuelle = 4 075 €
 ```

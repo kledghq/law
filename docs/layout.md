@@ -63,3 +63,14 @@ codes/
     partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/
       article_l441_10.catala_fr          payment terms
 ```
+
+A rule that picks among several texts, or chains several articles, is a
+scope of the article that takes the last step, or of the article that sends
+to the texts when no article takes one: it uses the modules of the others
+(`> Usage de`), and its text stays that of the article. CSS D242-19
+`PlafondDuJour` picks the décret or arrêté of the plafond of the year and
+completes it; C. trav. L3242-1 `SalaireMinimumDuJour` picks the décret or
+arrêté of the SMIC and gives the monthly amount; C. trav. D1226-5
+`MaintienDeSalaire` feeds the guarantee of D1226-1 into its top-up. The
+scope returns which text applied (an enumeration or the version), never a
+value of its own when no text applies.
