@@ -17,46 +17,106 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi638A from "./Cgi_638_a.js"
+import * as cgi810 from "./Cgi_810.js"
+import * as cgi811 from "./Cgi_811.js"
+import * as cgi812 from "./Cgi_812.js"
+import * as cgi814C from "./Cgi_814_c.js"
+import * as cgi816 from "./Cgi_816.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 35, 12, 35, 17, ["Code général des impôts, article 635"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 84, 12, 84, 22, ["Code général des impôts, article 635"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 85, 12, 85, 23, ["Code général des impôts, article 635"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 86, 12, 86, 23, ["Code général des impôts, article 635"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 94, 27, 94, 37, ["Texte applicable", "Code général des impôts, article 635"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 99, 22, 99, 39, ["Texte applicable", "Code général des impôts, article 635"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 168, 5, 169, 57, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 170, 32, 170, 65, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 170, 37, 170, 42, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 176, 5, 180, 30, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 183, 5, 187, 68, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 186, 9, 186, 68, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 195, 12, 195, 17, ["Tests", "Code général des impôts, article 635"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 199, 5, 200, 52, ["Tests", "Code général des impôts, article 635"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 201, 3, 201, 40, ["Tests", "Code général des impôts, article 635"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 207, 12, 207, 19, ["Tests", "Code général des impôts, article 635"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 208, 12, 208, 20, ["Tests", "Code général des impôts, article 635"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 209, 12, 209, 23, ["Tests", "Code général des impôts, article 635"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 210, 12, 210, 18, ["Tests", "Code général des impôts, article 635"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 211, 12, 211, 21, ["Tests", "Code général des impôts, article 635"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 212, 12, 212, 23, ["Tests", "Code général des impôts, article 635"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 213, 12, 213, 17, ["Tests", "Code général des impôts, article 635"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 214, 12, 214, 18, ["Tests", "Code général des impôts, article 635"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 217, 29, 218, 73, ["Tests", "Code général des impôts, article 635"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 219, 30, 220, 65, ["Tests", "Code général des impôts, article 635"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 221, 33, 222, 65, ["Tests", "Code général des impôts, article 635"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 223, 28, 225, 63, ["Tests", "Code général des impôts, article 635"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 226, 31, 228, 55, ["Tests", "Code général des impôts, article 635"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 229, 33, 230, 60, ["Tests", "Code général des impôts, article 635"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 231, 27, 232, 66, ["Tests", "Code général des impôts, article 635"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 233, 28, 234, 73, ["Tests", "Code général des impôts, article 635"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 235, 3, 235, 70, ["Tests", "Code général des impôts, article 635"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 236, 3, 236, 48, ["Tests", "Code général des impôts, article 635"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 237, 3, 237, 51, ["Tests", "Code général des impôts, article 635"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 238, 3, 238, 52, ["Tests", "Code général des impôts, article 635"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 239, 3, 239, 38, ["Tests", "Code général des impôts, article 635"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 240, 3, 240, 40, ["Tests", "Code général des impôts, article 635"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 241, 3, 241, 66, ["Tests", "Code général des impôts, article 635"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 242, 3, 242, 60, ["Tests", "Code général des impôts, article 635"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 57, 12, 57, 17, ["Code général des impôts, article 635"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 106, 12, 106, 22, ["Code général des impôts, article 635"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 107, 12, 107, 23, ["Code général des impôts, article 635"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 108, 12, 108, 23, ["Code général des impôts, article 635"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 158, 12, 158, 22, ["Code général des impôts, article 635"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 160, 12, 160, 25, ["Code général des impôts, article 635"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 161, 12, 161, 27, ["Code général des impôts, article 635"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 163, 12, 163, 23, ["Code général des impôts, article 635"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 164, 12, 164, 28, ["Code général des impôts, article 635"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 165, 12, 165, 17, ["Code général des impôts, article 635"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 173, 27, 173, 37, ["Texte applicable", "Code général des impôts, article 635"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 178, 22, 178, 39, ["Texte applicable", "Code général des impôts, article 635"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 247, 5, 248, 57, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 249, 32, 249, 65, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 249, 37, 249, 42, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 255, 5, 259, 30, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 262, 5, 266, 68, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 265, 9, 265, 68, ["Version à compter du 2021-01-01", "Code général des impôts, article 635"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 274, 5, 278, 41, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 280, 5, 286, 66, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 287, 37, 287, 49, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 289, 5, 331, 33, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 296, 70, 296, 74, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 297, 75, 297, 79, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 298, 76, 298, 80, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 299, 67, 299, 71, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 334, 5, 341, 67, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 343, 28, 349, 50, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 351, 5, 392, 36, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 352, 22, 352, 28, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 353, 36, 353, 42, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 354, 33, 354, 39, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 394, 5, 428, 49, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 397, 14, 397, 20, ["Formalité et droit d'un acte de société", "Code général des impôts, article 635"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 436, 12, 436, 17, ["Tests", "Code général des impôts, article 635"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 440, 5, 441, 52, ["Tests", "Code général des impôts, article 635"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 442, 3, 442, 40, ["Tests", "Code général des impôts, article 635"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 448, 12, 448, 19, ["Tests", "Code général des impôts, article 635"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 449, 12, 449, 20, ["Tests", "Code général des impôts, article 635"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 450, 12, 450, 23, ["Tests", "Code général des impôts, article 635"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 451, 12, 451, 18, ["Tests", "Code général des impôts, article 635"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 452, 12, 452, 21, ["Tests", "Code général des impôts, article 635"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 453, 12, 453, 23, ["Tests", "Code général des impôts, article 635"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 454, 12, 454, 17, ["Tests", "Code général des impôts, article 635"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 455, 12, 455, 18, ["Tests", "Code général des impôts, article 635"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 458, 29, 459, 73, ["Tests", "Code général des impôts, article 635"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 460, 30, 461, 65, ["Tests", "Code général des impôts, article 635"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 462, 33, 463, 65, ["Tests", "Code général des impôts, article 635"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 464, 28, 466, 63, ["Tests", "Code général des impôts, article 635"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 467, 31, 469, 55, ["Tests", "Code général des impôts, article 635"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 470, 33, 471, 60, ["Tests", "Code général des impôts, article 635"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 472, 27, 473, 66, ["Tests", "Code général des impôts, article 635"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 474, 28, 475, 73, ["Tests", "Code général des impôts, article 635"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 476, 3, 476, 70, ["Tests", "Code général des impôts, article 635"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 477, 3, 477, 48, ["Tests", "Code général des impôts, article 635"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 478, 3, 478, 51, ["Tests", "Code général des impôts, article 635"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 479, 3, 479, 52, ["Tests", "Code général des impôts, article 635"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 480, 3, 480, 38, ["Tests", "Code général des impôts, article 635"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 481, 3, 481, 40, ["Tests", "Code général des impôts, article 635"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 482, 3, 482, 66, ["Tests", "Code général des impôts, article 635"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 483, 3, 483, 60, ["Tests", "Code général des impôts, article 635"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 489, 12, 489, 26, ["Tests", "Code général des impôts, article 635"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 490, 12, 490, 27, ["Tests", "Code général des impôts, article 635"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 491, 12, 491, 20, ["Tests", "Code général des impôts, article 635"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 492, 12, 492, 31, ["Tests", "Code général des impôts, article 635"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 493, 12, 493, 21, ["Tests", "Code général des impôts, article 635"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 494, 12, 494, 18, ["Tests", "Code général des impôts, article 635"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 495, 12, 495, 23, ["Tests", "Code général des impôts, article 635"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 496, 12, 496, 17, ["Tests", "Code général des impôts, article 635"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 499, 36, 504, 86, ["Tests", "Code général des impôts, article 635"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 505, 37, 510, 86, ["Tests", "Code général des impôts, article 635"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 511, 30, 516, 86, ["Tests", "Code général des impôts, article 635"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 517, 41, 522, 86, ["Tests", "Code général des impôts, article 635"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 523, 31, 528, 86, ["Tests", "Code général des impôts, article 635"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 529, 28, 534, 86, ["Tests", "Code général des impôts, article 635"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 535, 33, 540, 86, ["Tests", "Code général des impôts, article 635"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 541, 27, 546, 86, ["Tests", "Code général des impôts, article 635"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 547, 3, 547, 70, ["Tests", "Code général des impôts, article 635"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 548, 3, 548, 70, ["Tests", "Code général des impôts, article 635"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 548, 13, 548, 70, ["Tests", "Code général des impôts, article 635"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 549, 3, 549, 53, ["Tests", "Code général des impôts, article 635"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 550, 3, 550, 42, ["Tests", "Code général des impôts, article 635"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 551, 3, 551, 67, ["Tests", "Code général des impôts, article 635"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 552, 3, 552, 63, ["Tests", "Code général des impôts, article 635"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 553, 3, 553, 72, ["Tests", "Code général des impôts, article 635"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 553, 43, 553, 72, ["Tests", "Code général des impôts, article 635"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 554, 3, 554, 60, ["Tests", "Code général des impôts, article 635"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 555, 3, 555, 60, ["Tests", "Code général des impôts, article 635"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 556, 3, 556, 48, ["Tests", "Code général des impôts, article 635"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 557, 3, 557, 62, ["Tests", "Code général des impôts, article 635"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 558, 3, 558, 58, ["Tests", "Code général des impôts, article 635"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 559, 3, 559, 63, ["Tests", "Code général des impôts, article 635"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_1/section_1/i/a/1/a/article_635.catala_fr", 560, 3, 560, 60, ["Tests", "Code général des impôts, article 635"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -106,6 +166,62 @@ export const Acte = {
   AutreActe: (v: R.Unit): Acte => R.inj("AutreActe", v, 11),
 } as const
 
+export type ActeDUneSociete =
+  | R.Enum<"Formation", R.Unit>
+  | R.Enum<"TransformationDeLaSociete", R.Unit>
+  | R.Enum<"AugmentationEnNumeraire", R.Unit>
+  | R.Enum<"AugmentationParIncorporation", R.Unit>
+  | R.Enum<"AugmentationDuCapitalVariable", R.Unit>
+  | R.Enum<"AugmentationEnNature", R.Unit>
+  | R.Enum<"ReductionDeCapital", R.Unit>
+  | R.Enum<"ReductionParRachatDeTitres", R.Unit>
+  | R.Enum<"Fusion", R.Unit>
+  | R.Enum<"Prorogation", R.Unit>
+  | R.Enum<"Dissolution", R.Unit>
+  | R.Enum<"DissolutionAvecTransmission", R.Unit>;
+export const ActeDUneSociete = {
+  Formation: (v: R.Unit): ActeDUneSociete => R.inj("Formation", v, 0),
+  TransformationDeLaSociete: (v: R.Unit): ActeDUneSociete => R.inj("TransformationDeLaSociete", v, 1),
+  AugmentationEnNumeraire: (v: R.Unit): ActeDUneSociete => R.inj("AugmentationEnNumeraire", v, 2),
+  AugmentationParIncorporation: (v: R.Unit): ActeDUneSociete => R.inj("AugmentationParIncorporation", v, 3),
+  AugmentationDuCapitalVariable: (v: R.Unit): ActeDUneSociete => R.inj("AugmentationDuCapitalVariable", v, 4),
+  AugmentationEnNature: (v: R.Unit): ActeDUneSociete => R.inj("AugmentationEnNature", v, 5),
+  ReductionDeCapital: (v: R.Unit): ActeDUneSociete => R.inj("ReductionDeCapital", v, 6),
+  ReductionParRachatDeTitres: (v: R.Unit): ActeDUneSociete => R.inj("ReductionParRachatDeTitres", v, 7),
+  Fusion: (v: R.Unit): ActeDUneSociete => R.inj("Fusion", v, 8),
+  Prorogation: (v: R.Unit): ActeDUneSociete => R.inj("Prorogation", v, 9),
+  Dissolution: (v: R.Unit): ActeDUneSociete => R.inj("Dissolution", v, 10),
+  DissolutionAvecTransmission: (v: R.Unit): ActeDUneSociete => R.inj("DissolutionAvecTransmission", v, 11),
+} as const
+
+export type ArticleDuDroit =
+  | R.Enum<"AucunArticle", R.Unit>
+  | R.Enum<"Article810", R.Unit>
+  | R.Enum<"Article811", R.Unit>
+  | R.Enum<"Article812", R.Unit>
+  | R.Enum<"Article814C", R.Unit>
+  | R.Enum<"Article816", R.Unit>;
+export const ArticleDuDroit = {
+  AucunArticle: (v: R.Unit): ArticleDuDroit => R.inj("AucunArticle", v, 0),
+  Article810: (v: R.Unit): ArticleDuDroit => R.inj("Article810", v, 1),
+  Article811: (v: R.Unit): ArticleDuDroit => R.inj("Article811", v, 2),
+  Article812: (v: R.Unit): ArticleDuDroit => R.inj("Article812", v, 3),
+  Article814C: (v: R.Unit): ArticleDuDroit => R.inj("Article814C", v, 4),
+  Article816: (v: R.Unit): ArticleDuDroit => R.inj("Article816", v, 5),
+} as const
+
+export type DroitDeLActe =
+  | R.Enum<"NonEcrit", R.Unit>
+  | R.Enum<"EnregistrementGratuit", R.Unit>
+  | R.Enum<"TauxProportionnel", R.Decimal>
+  | R.Enum<"TarifDeLArticle719", R.Unit>;
+export const DroitDeLActe = {
+  NonEcrit: (v: R.Unit): DroitDeLActe => R.inj("NonEcrit", v, 0),
+  EnregistrementGratuit: (v: R.Unit): DroitDeLActe => R.inj("EnregistrementGratuit", v, 1),
+  TauxProportionnel: (v: R.Decimal): DroitDeLActe => R.inj("TauxProportionnel", v, 2),
+  TarifDeLArticle719: (v: R.Unit): DroitDeLActe => R.inj("TarifDeLArticle719", v, 3),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
@@ -114,6 +230,15 @@ export interface Enregistrement {
   readonly applicable: boolean;
   readonly obligatoire: boolean;
   readonly dateLimite: R.CDate;
+}
+
+export interface ActeDeSociete {
+  readonly applicable: boolean;
+  readonly formaliteDue: boolean;
+  readonly parDeclaration: boolean;
+  readonly dateLimite: R.Option<R.CDate>;
+  readonly articleDuDroit: ArticleDuDroit;
+  readonly droit: DroitDeLActe;
 }
 
 export interface TestAvant {
@@ -131,6 +256,17 @@ export interface TestEnregistrement {
   readonly veille: Enregistrement;
 }
 
+export interface TestActeDeSociete {
+  readonly transformation: ActeDeSociete;
+  readonly natureImmeuble: ActeDeSociete;
+  readonly reserves: ActeDeSociete;
+  readonly numeraireSansActe: ActeDeSociete;
+  readonly reduction: ActeDeSociete;
+  readonly fusion: ActeDeSociete;
+  readonly dissolution: ActeDeSociete;
+  readonly avant: ActeDeSociete;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -140,13 +276,28 @@ export interface EnregistrementIn {
   readonly acteIn: Acte;
 }
 
+export interface ActeDeSocieteIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly acteIn: ActeDUneSociete;
+  readonly parActeIn: boolean;
+  readonly apportArticle809In: boolean;
+  readonly objetDeLApportIn: cgi810.ObjetDeLApport;
+  readonly engagementConservationTroisAnsIn: boolean;
+  readonly immeubleSoumisTvaIn: boolean;
+  readonly attributionAUnAutreAssocieIn: boolean;
+  readonly participantsTousPassiblesIsIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestEnregistrementIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38];
+export interface TestActeDeSocieteIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -157,12 +308,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2021, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi635_2021_01_01", R.UNIT, 1), loc[5]] as const);
+    texte1 = R.present([R.inj("Cgi635_2021_01_01", R.UNIT, 1), loc[11]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -200,9 +351,9 @@ export function enregistrement(enregistrementIn: EnregistrementIn): Enregistreme
   acte = enregistrementIn.acteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[12]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -214,7 +365,7 @@ export function enregistrement(enregistrementIn: EnregistrementIn): Enregistreme
   else if (applicable1.tag === "Cgi635_2021_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[7]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[13]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -270,7 +421,7 @@ export function enregistrement(enregistrementIn: EnregistrementIn): Enregistreme
   else if (acte.tag === "AutreActe") {
     obligatoire__1 = false;
   }
-  obligatoire__2 = R.present([(applicable && obligatoire__1), loc[9]] as const);
+  obligatoire__2 = R.present([(applicable && obligatoire__1), loc[15]] as const);
   if (obligatoire__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -279,11 +430,11 @@ export function enregistrement(enregistrementIn: EnregistrementIn): Enregistreme
     obligatoire = arg[0];
   }
   if ((R.compareDate(dateAppreciation, dateFr.dernierJourDuMois(dateAppreciation)) === 0)) {
-    dateLimite__1 = dateFr.dernierJourDuMois(R.addDatDur(R.DateRounding.AbortOnRound, loc[11], dateFr.premierJourDuMois(dateAppreciation), R.duration(0, 1, 0)));
+    dateLimite__1 = dateFr.dernierJourDuMois(R.addDatDur(R.DateRounding.AbortOnRound, loc[17], dateFr.premierJourDuMois(dateAppreciation), R.duration(0, 1, 0)));
   } else {
      dateLimite__1 = dateFr.ajoutArrondiInferieur(dateAppreciation, R.duration(0, 1, 0));
   }
-  dateLimite__2 = R.present([dateLimite__1, loc[10]] as const);
+  dateLimite__2 = R.present([dateLimite__1, loc[16]] as const);
   if (dateLimite__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -292,6 +443,540 @@ export function enregistrement(enregistrementIn: EnregistrementIn): Enregistreme
     dateLimite = arg[0];
   }
   return { applicable: applicable, obligatoire: obligatoire, dateLimite: dateLimite };
+}
+
+export function acteDeSociete(acteDeSocieteIn: ActeDeSocieteIn): ActeDeSociete {
+  let dateAppreciation!: R.CDate;
+  let acte!: ActeDUneSociete;
+  let parActe!: boolean;
+  let apportArticle809!: boolean;
+  let objetDeLApport!: cgi810.ObjetDeLApport;
+  let engagementConservationTroisAns!: boolean;
+  let immeubleSoumisTva!: boolean;
+  let attributionAUnAutreAssocie!: boolean;
+  let participantsTousPassiblesIs!: boolean;
+  let mode!: R.Option<readonly [ModeAugmentation, R.SourcePosition]>;
+  let mode__1!: ModeAugmentation;
+  let apport!: R.Option<readonly [cgi810.Apport, R.SourcePosition]>;
+  let result!: cgi810.Apport;
+  let result__1!: cgi810.ObjetDeLApport;
+  let result1!: cgi810.Apport;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result__2!: any;
+  let result1__1!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let formaliteDue!: boolean;
+  let formaliteDue__1!: boolean;
+  let result2!: any;
+  let result2__1!: any;
+  let formaliteDue__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let parDeclaration!: boolean;
+  let parDeclaration__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dateLimite!: R.Option<R.CDate>;
+  let dateLimite__1!: R.Option<R.CDate>;
+  let dateLimite__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  let articleDuDroit!: ArticleDuDroit;
+  let articleDuDroit__1!: ArticleDuDroit;
+  let articleDuDroit1!: cgi810.Apport;
+  let articleDuDroit__2!: R.Option<readonly [ArticleDuDroit, R.SourcePosition]>;
+  let droit!: DroitDeLActe;
+  let droit__1!: DroitDeLActe;
+  let droit1!: cgi810.Apport;
+  let droit1__1!: cgi810.Regime;
+  let t!: R.Decimal;
+  let droit__2!: R.Option<readonly [DroitDeLActe, R.SourcePosition]>;
+  dateAppreciation = acteDeSocieteIn.dateAppreciationIn;
+  acte = acteDeSocieteIn.acteIn;
+  parActe = acteDeSocieteIn.parActeIn;
+  apportArticle809 = acteDeSocieteIn.apportArticle809In;
+  objetDeLApport = acteDeSocieteIn.objetDeLApportIn;
+  engagementConservationTroisAns = acteDeSocieteIn.engagementConservationTroisAnsIn;
+  immeubleSoumisTva = acteDeSocieteIn.immeubleSoumisTvaIn;
+  attributionAUnAutreAssocie = acteDeSocieteIn.attributionAUnAutreAssocieIn;
+  participantsTousPassiblesIs = acteDeSocieteIn.participantsTousPassiblesIsIn;
+  if (acte.tag === "Formation") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "TransformationDeLaSociete") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "AugmentationEnNumeraire") {
+    mode__1 = R.inj("Numeraire", R.UNIT, 0);
+  }
+  else if (acte.tag === "AugmentationParIncorporation") {
+    mode__1 = R.inj("Incorporation", R.UNIT, 1);
+  }
+  else if (acte.tag === "AugmentationDuCapitalVariable") {
+    mode__1 = R.inj("CapitalVariable", R.UNIT, 2);
+  }
+  else if (acte.tag === "AugmentationEnNature") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "ReductionDeCapital") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "ReductionParRachatDeTitres") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "Fusion") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "Prorogation") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "Dissolution") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  else if (acte.tag === "DissolutionAvecTransmission") {
+    mode__1 = R.inj("AutreAugmentation", R.UNIT, 3);
+  }
+  mode = R.present([mode__1, loc[18]] as const);
+  if (apportArticle809) {
+    result__1 = objetDeLApport;
+  } else {
+     result__1 = R.inj("AutreBien", R.UNIT, 3);
+  }
+  result = cgi810.apport({ dateAppreciationIn: dateAppreciation, objetIn: result__1, apportArticle809In: apportArticle809, engagementConservationTroisAnsIn: engagementConservationTroisAns, immeubleSoumisTvaIn: immeubleSoumisTva });
+  result1 = { applicable: result.applicable, regime: result.regime };
+  apport = R.present([result1, loc[27]] as const);
+  if (parActe) {
+    result__2 = enregistrement({ dateAppreciationIn: dateAppreciation, acteIn: R.inj("AutreActe", R.UNIT, 11) });
+    result1__1 = { applicable: result__2.applicable, obligatoire: result__2.obligatoire, dateLimite: result__2.dateLimite };
+    applicable__1 = result1__1.applicable;
+  } else {
+     result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("Formation", R.UNIT, 0) });
+     result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+     applicable__1 = result1__1.applicable;
+  }
+  applicable__2 = R.present([applicable__1, loc[19]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (parActe) {
+    if (acte.tag === "Formation") {
+      result2 = R.inj("AutreActe", R.UNIT, 11);
+    }
+    else if (acte.tag === "TransformationDeLaSociete") {
+      result2 = R.inj("Transformation", R.UNIT, 3);
+    }
+    else if (acte.tag === "AugmentationEnNumeraire") {
+      if (mode.tag === "Absent") {
+        R.error("NoValue", loc[22]);
+      }
+      else if (mode.tag === "Present") {
+        arg = mode.value;
+        result2__1 = arg[0];
+      }
+      result2 = R.inj("AugmentationDeCapital", result2__1, 4);
+    }
+    else if (acte.tag === "AugmentationParIncorporation") {
+      if (mode.tag === "Absent") {
+        R.error("NoValue", loc[23]);
+      }
+      else if (mode.tag === "Present") {
+        arg = mode.value;
+        result2__1 = arg[0];
+      }
+      result2 = R.inj("AugmentationDeCapital", result2__1, 4);
+    }
+    else if (acte.tag === "AugmentationDuCapitalVariable") {
+      if (mode.tag === "Absent") {
+        R.error("NoValue", loc[24]);
+      }
+      else if (mode.tag === "Present") {
+        arg = mode.value;
+        result2__1 = arg[0];
+      }
+      result2 = R.inj("AugmentationDeCapital", result2__1, 4);
+    }
+    else if (acte.tag === "AugmentationEnNature") {
+      if (mode.tag === "Absent") {
+        R.error("NoValue", loc[25]);
+      }
+      else if (mode.tag === "Present") {
+        arg = mode.value;
+        result2__1 = arg[0];
+      }
+      result2 = R.inj("AugmentationDeCapital", result2__1, 4);
+    }
+    else if (acte.tag === "ReductionDeCapital") {
+      result2 = R.inj("AutreActe", R.UNIT, 11);
+    }
+    else if (acte.tag === "ReductionParRachatDeTitres") {
+      result2 = R.inj("AutreActe", R.UNIT, 11);
+    }
+    else if (acte.tag === "Fusion") {
+      result2 = R.inj("AutreActe", R.UNIT, 11);
+    }
+    else if (acte.tag === "Prorogation") {
+      result2 = R.inj("AutreActe", R.UNIT, 11);
+    }
+    else if (acte.tag === "Dissolution") {
+      result2 = R.inj("AutreActe", R.UNIT, 11);
+    }
+    else if (acte.tag === "DissolutionAvecTransmission") {
+      result2 = R.inj("AutreActe", R.UNIT, 11);
+    }
+    result__2 = enregistrement({ dateAppreciationIn: dateAppreciation, acteIn: result2 });
+    result1__1 = { applicable: result__2.applicable, obligatoire: result__2.obligatoire, dateLimite: result__2.dateLimite };
+    formaliteDue__1 = result1__1.obligatoire;
+  } else {
+     if (acte.tag === "Formation") {
+       result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("Formation", R.UNIT, 0) });
+       result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+       formaliteDue__1 = result1__1.declarationDue;
+     }
+     else if (acte.tag === "TransformationDeLaSociete") {
+       result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("Transformation", R.UNIT, 1) });
+       result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+       formaliteDue__1 = result1__1.declarationDue;
+     }
+     else if (acte.tag === "AugmentationEnNumeraire") {
+       result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("AugmentationDeCapital", R.inj("Numeraire", R.UNIT, 0), 2) });
+       result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+       formaliteDue__1 = result1__1.declarationDue;
+     }
+     else if (acte.tag === "AugmentationParIncorporation") {
+       result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("AugmentationDeCapital", R.inj("Incorporation", R.UNIT, 1), 2) });
+       result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+       formaliteDue__1 = result1__1.declarationDue;
+     }
+     else if (acte.tag === "AugmentationDuCapitalVariable") {
+       result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("AugmentationDeCapital", R.inj("CapitalVariable", R.UNIT, 2), 2) });
+       result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+       formaliteDue__1 = result1__1.declarationDue;
+     }
+     else if (acte.tag === "AugmentationEnNature") {
+       result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("AugmentationDeCapital", R.inj("AutreAugmentation", R.UNIT, 3), 2) });
+       result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+       formaliteDue__1 = result1__1.declarationDue;
+     }
+     else if (acte.tag === "ReductionDeCapital") {
+       formaliteDue__1 = false;
+     }
+     else if (acte.tag === "ReductionParRachatDeTitres") {
+       formaliteDue__1 = false;
+     }
+     else if (acte.tag === "Fusion") {
+       formaliteDue__1 = false;
+     }
+     else if (acte.tag === "Prorogation") {
+       formaliteDue__1 = false;
+     }
+     else if (acte.tag === "Dissolution") {
+       formaliteDue__1 = false;
+     }
+     else if (acte.tag === "DissolutionAvecTransmission") {
+       formaliteDue__1 = false;
+     }
+  }
+  formaliteDue__2 = R.present([(applicable && formaliteDue__1), loc[21]] as const);
+  if (formaliteDue__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (formaliteDue__2.tag === "Present") {
+    arg = formaliteDue__2.value;
+    formaliteDue = arg[0];
+  }
+  parDeclaration__1 = R.present([(!parActe), loc[20]] as const);
+  if (parDeclaration__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (parDeclaration__1.tag === "Present") {
+    arg = parDeclaration__1.value;
+    parDeclaration = arg[0];
+  }
+  if ((!formaliteDue)) {
+    dateLimite__1 = R.absent;
+  } else {
+     if (parActe) {
+       result__2 = enregistrement({ dateAppreciationIn: dateAppreciation, acteIn: R.inj("AutreActe", R.UNIT, 11) });
+       result1__1 = { applicable: result__2.applicable, obligatoire: result__2.obligatoire, dateLimite: result__2.dateLimite };
+       dateLimite__1 = R.present(result1__1.dateLimite);
+     } else {
+        result__2 = cgi638A.declarationDOperation({ dateAppreciationIn: dateAppreciation, operationIn: R.inj("Formation", R.UNIT, 0) });
+        result1__1 = { applicable: result__2.applicable, declarationDue: result__2.declarationDue, dateLimite: result__2.dateLimite };
+        dateLimite__1 = R.present(result1__1.dateLimite);
+     }
+  }
+  dateLimite__2 = R.present([dateLimite__1, loc[26]] as const);
+  if (dateLimite__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (dateLimite__2.tag === "Present") {
+    arg = dateLimite__2.value;
+    dateLimite = arg[0];
+  }
+  if (acte.tag === "Formation") {
+    if (apport.tag === "Absent") {
+      R.error("NoValue", loc[29]);
+    }
+    else if (apport.tag === "Present") {
+      arg = apport.value;
+      articleDuDroit1 = arg[0];
+    }
+    if (articleDuDroit1.applicable) {
+      articleDuDroit__1 = R.inj("Article810", R.UNIT, 1);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "TransformationDeLaSociete") {
+    articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+  }
+  else if (acte.tag === "AugmentationEnNumeraire") {
+    if (apport.tag === "Absent") {
+      R.error("NoValue", loc[30]);
+    }
+    else if (apport.tag === "Present") {
+      arg = apport.value;
+      articleDuDroit1 = arg[0];
+    }
+    if (articleDuDroit1.applicable) {
+      articleDuDroit__1 = R.inj("Article810", R.UNIT, 1);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "AugmentationParIncorporation") {
+    result__2 = cgi812.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, parIncorporationIn: true });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.applicable) {
+      articleDuDroit__1 = R.inj("Article812", R.UNIT, 3);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "AugmentationDuCapitalVariable") {
+    articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+  }
+  else if (acte.tag === "AugmentationEnNature") {
+    if (apport.tag === "Absent") {
+      R.error("NoValue", loc[31]);
+    }
+    else if (apport.tag === "Present") {
+      arg = apport.value;
+      articleDuDroit1 = arg[0];
+    }
+    if (articleDuDroit1.applicable) {
+      articleDuDroit__1 = R.inj("Article810", R.UNIT, 1);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "ReductionDeCapital") {
+    result__2 = cgi814C.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, reductionIn: R.inj("AnnulationOuReductionDuNominal", R.UNIT, 0), reserveArticle810In: attributionAUnAutreAssocie });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.applicable) {
+      articleDuDroit__1 = R.inj("Article814C", R.UNIT, 4);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "ReductionParRachatDeTitres") {
+    result__2 = cgi814C.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, reductionIn: R.inj("RachatDeSesPropresTitres", R.UNIT, 1), reserveArticle810In: attributionAUnAutreAssocie });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.applicable) {
+      articleDuDroit__1 = R.inj("Article814C", R.UNIT, 4);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "Fusion") {
+    result__2 = cgi816.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, participantsTousPassiblesIsIn: participantsTousPassiblesIs });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.applicable) {
+      articleDuDroit__1 = R.inj("Article816", R.UNIT, 5);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "Prorogation") {
+    result__2 = cgi811.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, acteIn: R.inj("ProrogationPureEtSimple", R.UNIT, 0) });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.applicable) {
+      articleDuDroit__1 = R.inj("Article811", R.UNIT, 2);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "Dissolution") {
+    result__2 = cgi811.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, acteIn: R.inj("DissolutionSansTransmission", R.UNIT, 1) });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.applicable) {
+      articleDuDroit__1 = R.inj("Article811", R.UNIT, 2);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  else if (acte.tag === "DissolutionAvecTransmission") {
+    result__2 = cgi811.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, acteIn: R.inj("DissolutionAvecTransmission", R.UNIT, 2) });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.applicable) {
+      articleDuDroit__1 = R.inj("Article811", R.UNIT, 2);
+    } else {
+       articleDuDroit__1 = R.inj("AucunArticle", R.UNIT, 0);
+    }
+  }
+  articleDuDroit__2 = R.present([articleDuDroit__1, loc[28]] as const);
+  if (articleDuDroit__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (articleDuDroit__2.tag === "Present") {
+    arg = articleDuDroit__2.value;
+    articleDuDroit = arg[0];
+  }
+  if (articleDuDroit.tag === "AucunArticle") {
+    droit__1 = R.inj("NonEcrit", R.UNIT, 0);
+  }
+  else if (articleDuDroit.tag === "Article810") {
+    if (apport.tag === "Absent") {
+      R.error("NoValue", loc[33]);
+    }
+    else if (apport.tag === "Present") {
+      arg = apport.value;
+      droit1 = arg[0];
+    }
+    droit1__1 = droit1.regime;
+    if (droit1__1.tag === "Gratuit") {
+      droit__1 = R.inj("EnregistrementGratuit", R.UNIT, 1);
+    }
+    else if (droit1__1.tag === "TauxProportionnel") {
+      t = droit1__1.value;
+      droit__1 = R.inj("TauxProportionnel", t, 2);
+    }
+    else if (droit1__1.tag === "TarifArticle719") {
+      droit__1 = R.inj("TarifDeLArticle719", R.UNIT, 3);
+    }
+  }
+  else if (articleDuDroit.tag === "Article811") {
+    if (acte.tag === "Formation") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "TransformationDeLaSociete") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "AugmentationEnNumeraire") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "AugmentationParIncorporation") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "AugmentationDuCapitalVariable") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "AugmentationEnNature") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "ReductionDeCapital") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "ReductionParRachatDeTitres") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "Fusion") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    else if (acte.tag === "Prorogation") {
+      result2 = R.inj("ProrogationPureEtSimple", R.UNIT, 0);
+    }
+    else if (acte.tag === "Dissolution") {
+      result2 = R.inj("DissolutionSansTransmission", R.UNIT, 1);
+    }
+    else if (acte.tag === "DissolutionAvecTransmission") {
+      result2 = R.inj("DissolutionAvecTransmission", R.UNIT, 2);
+    }
+    result__2 = cgi811.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, acteIn: result2 });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.gratuit) {
+      droit__1 = R.inj("EnregistrementGratuit", R.UNIT, 1);
+    } else {
+       droit__1 = R.inj("NonEcrit", R.UNIT, 0);
+    }
+  }
+  else if (articleDuDroit.tag === "Article812") {
+    result__2 = cgi812.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, parIncorporationIn: true });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.gratuit) {
+      droit__1 = R.inj("EnregistrementGratuit", R.UNIT, 1);
+    } else {
+       droit__1 = R.inj("NonEcrit", R.UNIT, 0);
+    }
+  }
+  else if (articleDuDroit.tag === "Article814C") {
+    if (acte.tag === "Formation") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "TransformationDeLaSociete") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "AugmentationEnNumeraire") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "AugmentationParIncorporation") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "AugmentationDuCapitalVariable") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "AugmentationEnNature") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "ReductionDeCapital") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "ReductionParRachatDeTitres") {
+      result2__1 = true;
+    }
+    else if (acte.tag === "Fusion") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "Prorogation") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "Dissolution") {
+      result2__1 = false;
+    }
+    else if (acte.tag === "DissolutionAvecTransmission") {
+      result2__1 = false;
+    }
+    if (result2__1) {
+      result2 = R.inj("RachatDeSesPropresTitres", R.UNIT, 1);
+    } else {
+       result2 = R.inj("AnnulationOuReductionDuNominal", R.UNIT, 0);
+    }
+    result__2 = cgi814C.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, reductionIn: result2, reserveArticle810In: attributionAUnAutreAssocie });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.gratuit) {
+      droit__1 = R.inj("EnregistrementGratuit", R.UNIT, 1);
+    } else {
+       droit__1 = R.inj("NonEcrit", R.UNIT, 0);
+    }
+  }
+  else if (articleDuDroit.tag === "Article816") {
+    result__2 = cgi816.enregistrementGratuit({ dateAppreciationIn: dateAppreciation, participantsTousPassiblesIsIn: participantsTousPassiblesIs });
+    result1__1 = { applicable: result__2.applicable, gratuit: result__2.gratuit };
+    if (result1__1.gratuit) {
+      droit__1 = R.inj("EnregistrementGratuit", R.UNIT, 1);
+    } else {
+       droit__1 = R.inj("NonEcrit", R.UNIT, 0);
+    }
+  }
+  droit__2 = R.present([droit__1, loc[32]] as const);
+  if (droit__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (droit__2.tag === "Present") {
+    arg = droit__2.value;
+    droit = arg[0];
+  }
+  return { applicable: applicable, formaliteDue: formaliteDue, parDeclaration: parDeclaration, dateLimite: dateLimite, articleDuDroit: articleDuDroit, droit: droit };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -303,9 +988,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2020, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[13]] as const);
+  texte__1 = R.present([result1.texte, loc[35]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[34]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -319,7 +1004,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[36]);
   }
   return { texte: texte };
 }
@@ -360,9 +1045,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   let veille__1!: R.Option<readonly [Enregistrement, R.SourcePosition]>;
   result = enregistrement({ dateAppreciationIn: R.date(2026, 3, 10), acteIn: R.inj("CessionDeDroitsSociaux", R.UNIT, 8) });
   result1 = { applicable: result.applicable, obligatoire: result.obligatoire, dateLimite: result.dateLimite };
-  cession__1 = R.present([result1, loc[23]] as const);
+  cession__1 = R.present([result1, loc[45]] as const);
   if (cession__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[37]);
   }
   else if (cession__1.tag === "Present") {
     arg = cession__1.value;
@@ -370,9 +1055,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   result__1 = enregistrement({ dateAppreciationIn: R.date(2026, 6, 30), acteIn: R.inj("Transformation", R.UNIT, 3) });
   result1__1 = { applicable: result__1.applicable, obligatoire: result__1.obligatoire, dateLimite: result__1.dateLimite };
-  finJuin__1 = R.present([result1__1, loc[24]] as const);
+  finJuin__1 = R.present([result1__1, loc[46]] as const);
   if (finJuin__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[38]);
   }
   else if (finJuin__1.tag === "Present") {
     arg = finJuin__1.value;
@@ -380,9 +1065,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   result__2 = enregistrement({ dateAppreciationIn: R.date(2026, 1, 30), acteIn: R.inj("Transformation", R.UNIT, 3) });
   result1__2 = { applicable: result__2.applicable, obligatoire: result__2.obligatoire, dateLimite: result__2.dateLimite };
-  finJanvier__1 = R.present([result1__2, loc[25]] as const);
+  finJanvier__1 = R.present([result1__2, loc[47]] as const);
   if (finJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[39]);
   }
   else if (finJanvier__1.tag === "Present") {
     arg = finJanvier__1.value;
@@ -390,9 +1075,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   result__3 = enregistrement({ dateAppreciationIn: R.date(2021, 1, 1), acteIn: R.inj("AugmentationDeCapital", R.inj("AutreAugmentation", R.UNIT, 3), 4) });
   result1__3 = { applicable: result__3.applicable, obligatoire: result__3.obligatoire, dateLimite: result__3.dateLimite };
-  apport__1 = R.present([result1__3, loc[26]] as const);
+  apport__1 = R.present([result1__3, loc[48]] as const);
   if (apport__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[40]);
   }
   else if (apport__1.tag === "Present") {
     arg = apport__1.value;
@@ -400,9 +1085,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   result__4 = enregistrement({ dateAppreciationIn: R.date(2026, 3, 10), acteIn: R.inj("AugmentationDeCapital", R.inj("Numeraire", R.UNIT, 0), 4) });
   result1__4 = { applicable: result__4.applicable, obligatoire: result__4.obligatoire, dateLimite: result__4.dateLimite };
-  numeraire__1 = R.present([result1__4, loc[27]] as const);
+  numeraire__1 = R.present([result1__4, loc[49]] as const);
   if (numeraire__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[41]);
   }
   else if (numeraire__1.tag === "Present") {
     arg = numeraire__1.value;
@@ -410,9 +1095,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   result__5 = enregistrement({ dateAppreciationIn: R.date(2026, 3, 10), acteIn: R.inj("AutreActe", R.UNIT, 11) });
   result1__5 = { applicable: result__5.applicable, obligatoire: result__5.obligatoire, dateLimite: result__5.dateLimite };
-  dissolution__1 = R.present([result1__5, loc[28]] as const);
+  dissolution__1 = R.present([result1__5, loc[50]] as const);
   if (dissolution__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[42]);
   }
   else if (dissolution__1.tag === "Present") {
     arg = dissolution__1.value;
@@ -420,9 +1105,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   result__6 = enregistrement({ dateAppreciationIn: R.date(2024, 2, 29), acteIn: R.inj("FondsDeCommerce", R.UNIT, 7) });
   result1__6 = { applicable: result__6.applicable, obligatoire: result__6.obligatoire, dateLimite: result__6.dateLimite };
-  fonds__1 = R.present([result1__6, loc[29]] as const);
+  fonds__1 = R.present([result1__6, loc[51]] as const);
   if (fonds__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[43]);
   }
   else if (fonds__1.tag === "Present") {
     arg = fonds__1.value;
@@ -430,9 +1115,9 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   result__7 = enregistrement({ dateAppreciationIn: R.date(2020, 12, 31), acteIn: R.inj("CessionDeDroitsSociaux", R.UNIT, 8) });
   result1__7 = { applicable: result__7.applicable, obligatoire: result__7.obligatoire, dateLimite: result__7.dateLimite };
-  veille__1 = R.present([result1__7, loc[30]] as const);
+  veille__1 = R.present([result1__7, loc[52]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[44]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -440,37 +1125,359 @@ export function testEnregistrement(testEnregistrementIn: TestEnregistrementIn): 
   }
   if ((!(cession.obligatoire && (R.compareDate(cession.dateLimite, R.date(2026, 4, 10)) === 0)))) {
     cession;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(R.compareDate(finJuin.dateLimite, R.date(2026, 7, 31)) === 0))) {
     finJuin;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(R.compareDate(finJanvier.dateLimite, R.date(2026, 2, 28)) === 0))) {
     finJanvier;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(apport.applicable && apport.obligatoire))) {
     apport;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(!numeraire.obligatoire))) {
     numeraire;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(!dissolution.obligatoire))) {
     dissolution;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(fonds.obligatoire && (R.compareDate(fonds.dateLimite, R.date(2024, 3, 31)) === 0)))) {
     fonds;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!((!veille.applicable) && (!veille.obligatoire)))) {
     veille;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[60]);
   }
   return { cession: cession, finJuin: finJuin, finJanvier: finJanvier, apport: apport, numeraire: numeraire, dissolution: dissolution, fonds: fonds, veille: veille };
+}
+
+export function testActeDeSociete(testActeDeSocieteIn: TestActeDeSocieteIn): TestActeDeSociete {
+  let transformation!: ActeDeSociete;
+  let result!: ActeDeSociete;
+  let result1!: ActeDeSociete;
+  let transformation__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let arg!: readonly [ActeDeSociete, R.SourcePosition];
+  let natureImmeuble!: ActeDeSociete;
+  let result__1!: ActeDeSociete;
+  let result1__1!: ActeDeSociete;
+  let natureImmeuble__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let reserves!: ActeDeSociete;
+  let result__2!: ActeDeSociete;
+  let result1__2!: ActeDeSociete;
+  let reserves__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let numeraireSansActe!: ActeDeSociete;
+  let result__3!: ActeDeSociete;
+  let result1__3!: ActeDeSociete;
+  let numeraireSansActe__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let reduction!: ActeDeSociete;
+  let result__4!: ActeDeSociete;
+  let result1__4!: ActeDeSociete;
+  let reduction__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let fusion!: ActeDeSociete;
+  let result__5!: ActeDeSociete;
+  let result1__5!: ActeDeSociete;
+  let fusion__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let dissolution!: ActeDeSociete;
+  let result__6!: ActeDeSociete;
+  let result1__6!: ActeDeSociete;
+  let dissolution__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let avant!: ActeDeSociete;
+  let result__7!: ActeDeSociete;
+  let result1__7!: ActeDeSociete;
+  let avant__1!: R.Option<readonly [ActeDeSociete, R.SourcePosition]>;
+  let testActeDeSociete__1!: boolean;
+  let testActeDeSociete1!: DroitDeLActe;
+  let x!: R.Decimal;
+  let testActeDeSociete__2!: boolean;
+  let testActeDeSociete2!: ArticleDuDroit;
+  let testActeDeSociete__3!: boolean;
+  let testActeDeSociete3!: DroitDeLActe;
+  let testActeDeSociete__4!: boolean;
+  let testActeDeSociete4!: ArticleDuDroit;
+  let testActeDeSociete__5!: boolean;
+  let testActeDeSociete5!: DroitDeLActe;
+  let testActeDeSociete__6!: boolean;
+  let testActeDeSociete6!: ArticleDuDroit;
+  let testActeDeSociete__7!: boolean;
+  let testActeDeSociete7!: DroitDeLActe;
+  let testActeDeSociete__8!: boolean;
+  let testActeDeSociete8!: ArticleDuDroit;
+  result = acteDeSociete({ dateAppreciationIn: R.date(2026, 3, 15), acteIn: R.inj("TransformationDeLaSociete", R.UNIT, 1), parActeIn: true, apportArticle809In: false, objetDeLApportIn: R.inj("AutreBien", R.UNIT, 3), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: false });
+  result1 = { applicable: result.applicable, formaliteDue: result.formaliteDue, parDeclaration: result.parDeclaration, dateLimite: result.dateLimite, articleDuDroit: result.articleDuDroit, droit: result.droit };
+  transformation__1 = R.present([result1, loc[69]] as const);
+  if (transformation__1.tag === "Absent") {
+    R.error("NoValue", loc[61]);
+  }
+  else if (transformation__1.tag === "Present") {
+    arg = transformation__1.value;
+    transformation = arg[0];
+  }
+  result__1 = acteDeSociete({ dateAppreciationIn: R.date(2026, 3, 15), acteIn: R.inj("AugmentationEnNature", R.UNIT, 5), parActeIn: true, apportArticle809In: true, objetDeLApportIn: R.inj("ImmeubleIsole", R.UNIT, 1), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: false });
+  result1__1 = { applicable: result__1.applicable, formaliteDue: result__1.formaliteDue, parDeclaration: result__1.parDeclaration, dateLimite: result__1.dateLimite, articleDuDroit: result__1.articleDuDroit, droit: result__1.droit };
+  natureImmeuble__1 = R.present([result1__1, loc[70]] as const);
+  if (natureImmeuble__1.tag === "Absent") {
+    R.error("NoValue", loc[62]);
+  }
+  else if (natureImmeuble__1.tag === "Present") {
+    arg = natureImmeuble__1.value;
+    natureImmeuble = arg[0];
+  }
+  result__2 = acteDeSociete({ dateAppreciationIn: R.date(2026, 3, 15), acteIn: R.inj("AugmentationParIncorporation", R.UNIT, 3), parActeIn: true, apportArticle809In: false, objetDeLApportIn: R.inj("AutreBien", R.UNIT, 3), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: false });
+  result1__2 = { applicable: result__2.applicable, formaliteDue: result__2.formaliteDue, parDeclaration: result__2.parDeclaration, dateLimite: result__2.dateLimite, articleDuDroit: result__2.articleDuDroit, droit: result__2.droit };
+  reserves__1 = R.present([result1__2, loc[71]] as const);
+  if (reserves__1.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (reserves__1.tag === "Present") {
+    arg = reserves__1.value;
+    reserves = arg[0];
+  }
+  result__3 = acteDeSociete({ dateAppreciationIn: R.date(2026, 3, 15), acteIn: R.inj("AugmentationEnNumeraire", R.UNIT, 2), parActeIn: false, apportArticle809In: false, objetDeLApportIn: R.inj("AutreBien", R.UNIT, 3), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: false });
+  result1__3 = { applicable: result__3.applicable, formaliteDue: result__3.formaliteDue, parDeclaration: result__3.parDeclaration, dateLimite: result__3.dateLimite, articleDuDroit: result__3.articleDuDroit, droit: result__3.droit };
+  numeraireSansActe__1 = R.present([result1__3, loc[72]] as const);
+  if (numeraireSansActe__1.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (numeraireSansActe__1.tag === "Present") {
+    arg = numeraireSansActe__1.value;
+    numeraireSansActe = arg[0];
+  }
+  result__4 = acteDeSociete({ dateAppreciationIn: R.date(2026, 3, 15), acteIn: R.inj("ReductionDeCapital", R.UNIT, 6), parActeIn: true, apportArticle809In: false, objetDeLApportIn: R.inj("AutreBien", R.UNIT, 3), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: false });
+  result1__4 = { applicable: result__4.applicable, formaliteDue: result__4.formaliteDue, parDeclaration: result__4.parDeclaration, dateLimite: result__4.dateLimite, articleDuDroit: result__4.articleDuDroit, droit: result__4.droit };
+  reduction__1 = R.present([result1__4, loc[73]] as const);
+  if (reduction__1.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (reduction__1.tag === "Present") {
+    arg = reduction__1.value;
+    reduction = arg[0];
+  }
+  result__5 = acteDeSociete({ dateAppreciationIn: R.date(2026, 3, 15), acteIn: R.inj("Fusion", R.UNIT, 8), parActeIn: true, apportArticle809In: false, objetDeLApportIn: R.inj("AutreBien", R.UNIT, 3), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: true });
+  result1__5 = { applicable: result__5.applicable, formaliteDue: result__5.formaliteDue, parDeclaration: result__5.parDeclaration, dateLimite: result__5.dateLimite, articleDuDroit: result__5.articleDuDroit, droit: result__5.droit };
+  fusion__1 = R.present([result1__5, loc[74]] as const);
+  if (fusion__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (fusion__1.tag === "Present") {
+    arg = fusion__1.value;
+    fusion = arg[0];
+  }
+  result__6 = acteDeSociete({ dateAppreciationIn: R.date(2026, 3, 15), acteIn: R.inj("Dissolution", R.UNIT, 10), parActeIn: true, apportArticle809In: false, objetDeLApportIn: R.inj("AutreBien", R.UNIT, 3), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: false });
+  result1__6 = { applicable: result__6.applicable, formaliteDue: result__6.formaliteDue, parDeclaration: result__6.parDeclaration, dateLimite: result__6.dateLimite, articleDuDroit: result__6.articleDuDroit, droit: result__6.droit };
+  dissolution__1 = R.present([result1__6, loc[75]] as const);
+  if (dissolution__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (dissolution__1.tag === "Present") {
+    arg = dissolution__1.value;
+    dissolution = arg[0];
+  }
+  result__7 = acteDeSociete({ dateAppreciationIn: R.date(2020, 12, 31), acteIn: R.inj("TransformationDeLaSociete", R.UNIT, 1), parActeIn: true, apportArticle809In: false, objetDeLApportIn: R.inj("AutreBien", R.UNIT, 3), engagementConservationTroisAnsIn: false, immeubleSoumisTvaIn: false, attributionAUnAutreAssocieIn: false, participantsTousPassiblesIsIn: false });
+  result1__7 = { applicable: result__7.applicable, formaliteDue: result__7.formaliteDue, parDeclaration: result__7.parDeclaration, dateLimite: result__7.dateLimite, articleDuDroit: result__7.articleDuDroit, droit: result__7.droit };
+  avant__1 = R.present([result1__7, loc[76]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(transformation.applicable && transformation.formaliteDue))) {
+    transformation;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!R.eq(loc[79], transformation.dateLimite, R.present(R.date(2026, 4, 15))))) {
+    transformation;
+    R.error("AssertionFailed", loc[78]);
+  }
+  testActeDeSociete1 = transformation.droit;
+  if (testActeDeSociete1.tag === "NonEcrit") {
+    testActeDeSociete__1 = true;
+  }
+  else if (testActeDeSociete1.tag === "EnregistrementGratuit") {
+    testActeDeSociete__1 = false;
+  }
+  else if (testActeDeSociete1.tag === "TauxProportionnel") {
+    x = testActeDeSociete1.value;
+    testActeDeSociete__1 = false;
+  }
+  else if (testActeDeSociete1.tag === "TarifDeLArticle719") {
+    testActeDeSociete__1 = false;
+  }
+  if ((!testActeDeSociete__1)) {
+    transformation;
+    R.error("AssertionFailed", loc[80]);
+  }
+  if ((!natureImmeuble.formaliteDue)) {
+    natureImmeuble;
+    R.error("AssertionFailed", loc[81]);
+  }
+  testActeDeSociete2 = natureImmeuble.articleDuDroit;
+  if (testActeDeSociete2.tag === "AucunArticle") {
+    testActeDeSociete__2 = false;
+  }
+  else if (testActeDeSociete2.tag === "Article810") {
+    testActeDeSociete__2 = true;
+  }
+  else if (testActeDeSociete2.tag === "Article811") {
+    testActeDeSociete__2 = false;
+  }
+  else if (testActeDeSociete2.tag === "Article812") {
+    testActeDeSociete__2 = false;
+  }
+  else if (testActeDeSociete2.tag === "Article814C") {
+    testActeDeSociete__2 = false;
+  }
+  else if (testActeDeSociete2.tag === "Article816") {
+    testActeDeSociete__2 = false;
+  }
+  if ((!testActeDeSociete__2)) {
+    natureImmeuble;
+    R.error("AssertionFailed", loc[82]);
+  }
+  testActeDeSociete3 = natureImmeuble.droit;
+  if (testActeDeSociete3.tag === "NonEcrit") {
+    testActeDeSociete__3 = false;
+  }
+  else if (testActeDeSociete3.tag === "EnregistrementGratuit") {
+    testActeDeSociete__3 = false;
+  }
+  else if (testActeDeSociete3.tag === "TauxProportionnel") {
+    x = testActeDeSociete3.value;
+    testActeDeSociete__3 = true;
+  }
+  else if (testActeDeSociete3.tag === "TarifDeLArticle719") {
+    testActeDeSociete__3 = false;
+  }
+  if ((!testActeDeSociete__3)) {
+    natureImmeuble;
+    R.error("AssertionFailed", loc[83]);
+  }
+  if ((!((!reserves.formaliteDue) && R.eq(loc[85], reserves.dateLimite, R.absent)))) {
+    reserves;
+    R.error("AssertionFailed", loc[84]);
+  }
+  testActeDeSociete4 = reserves.articleDuDroit;
+  if (testActeDeSociete4.tag === "AucunArticle") {
+    testActeDeSociete__4 = false;
+  }
+  else if (testActeDeSociete4.tag === "Article810") {
+    testActeDeSociete__4 = false;
+  }
+  else if (testActeDeSociete4.tag === "Article811") {
+    testActeDeSociete__4 = false;
+  }
+  else if (testActeDeSociete4.tag === "Article812") {
+    testActeDeSociete__4 = true;
+  }
+  else if (testActeDeSociete4.tag === "Article814C") {
+    testActeDeSociete__4 = false;
+  }
+  else if (testActeDeSociete4.tag === "Article816") {
+    testActeDeSociete__4 = false;
+  }
+  if ((!testActeDeSociete__4)) {
+    reserves;
+    R.error("AssertionFailed", loc[86]);
+  }
+  testActeDeSociete5 = reserves.droit;
+  if (testActeDeSociete5.tag === "NonEcrit") {
+    testActeDeSociete__5 = false;
+  }
+  else if (testActeDeSociete5.tag === "EnregistrementGratuit") {
+    testActeDeSociete__5 = true;
+  }
+  else if (testActeDeSociete5.tag === "TauxProportionnel") {
+    x = testActeDeSociete5.value;
+    testActeDeSociete__5 = false;
+  }
+  else if (testActeDeSociete5.tag === "TarifDeLArticle719") {
+    testActeDeSociete__5 = false;
+  }
+  if ((!testActeDeSociete__5)) {
+    reserves;
+    R.error("AssertionFailed", loc[87]);
+  }
+  if ((!numeraireSansActe.parDeclaration)) {
+    numeraireSansActe;
+    R.error("AssertionFailed", loc[88]);
+  }
+  testActeDeSociete6 = reduction.articleDuDroit;
+  if (testActeDeSociete6.tag === "AucunArticle") {
+    testActeDeSociete__6 = false;
+  }
+  else if (testActeDeSociete6.tag === "Article810") {
+    testActeDeSociete__6 = false;
+  }
+  else if (testActeDeSociete6.tag === "Article811") {
+    testActeDeSociete__6 = false;
+  }
+  else if (testActeDeSociete6.tag === "Article812") {
+    testActeDeSociete__6 = false;
+  }
+  else if (testActeDeSociete6.tag === "Article814C") {
+    testActeDeSociete__6 = true;
+  }
+  else if (testActeDeSociete6.tag === "Article816") {
+    testActeDeSociete__6 = false;
+  }
+  if ((!testActeDeSociete__6)) {
+    reduction;
+    R.error("AssertionFailed", loc[89]);
+  }
+  testActeDeSociete7 = fusion.droit;
+  if (testActeDeSociete7.tag === "NonEcrit") {
+    testActeDeSociete__7 = false;
+  }
+  else if (testActeDeSociete7.tag === "EnregistrementGratuit") {
+    testActeDeSociete__7 = true;
+  }
+  else if (testActeDeSociete7.tag === "TauxProportionnel") {
+    x = testActeDeSociete7.value;
+    testActeDeSociete__7 = false;
+  }
+  else if (testActeDeSociete7.tag === "TarifDeLArticle719") {
+    testActeDeSociete__7 = false;
+  }
+  if ((!testActeDeSociete__7)) {
+    fusion;
+    R.error("AssertionFailed", loc[90]);
+  }
+  testActeDeSociete8 = dissolution.articleDuDroit;
+  if (testActeDeSociete8.tag === "AucunArticle") {
+    testActeDeSociete__8 = false;
+  }
+  else if (testActeDeSociete8.tag === "Article810") {
+    testActeDeSociete__8 = false;
+  }
+  else if (testActeDeSociete8.tag === "Article811") {
+    testActeDeSociete__8 = true;
+  }
+  else if (testActeDeSociete8.tag === "Article812") {
+    testActeDeSociete__8 = false;
+  }
+  else if (testActeDeSociete8.tag === "Article814C") {
+    testActeDeSociete__8 = false;
+  }
+  else if (testActeDeSociete8.tag === "Article816") {
+    testActeDeSociete__8 = false;
+  }
+  if ((!testActeDeSociete__8)) {
+    dissolution;
+    R.error("AssertionFailed", loc[91]);
+  }
+  if ((!((!avant.applicable) && (!avant.formaliteDue)))) {
+    avant;
+    R.error("AssertionFailed", loc[92]);
+  }
+  return { transformation: transformation, natureImmeuble: natureImmeuble, reserves: reserves, numeraireSansActe: numeraireSansActe, reduction: reduction, fusion: fusion, dissolution: dissolution, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -479,9 +1486,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[12], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[34], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[12], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -588,6 +1595,205 @@ export const __tests: Record<string, () => unknown> = {
     }
     testEnregistrementTest = testEnregistrement1;
     return testEnregistrementTest;
+  },
+  "TestActeDeSociété": () => {
+    let testActeDeSociete1!: TestActeDeSociete;
+    let testActeDeSocieteTest!: TestActeDeSociete;
+    testActeDeSociete1 = testActeDeSociete({  });
+    if ((!(testActeDeSociete1.transformation.applicable === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.transformation.formaliteDue === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.transformation.parDeclaration === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.transformation.dateLimite, R.present(R.date(2026, 4, 15))))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.transformation.articleDuDroit, R.inj("AucunArticle", R.UNIT, 0)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.transformation.droit, R.inj("NonEcrit", R.UNIT, 0)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.natureImmeuble.applicable === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.natureImmeuble.formaliteDue === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.natureImmeuble.parDeclaration === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.natureImmeuble.dateLimite, R.present(R.date(2026, 4, 15))))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.natureImmeuble.articleDuDroit, R.inj("Article810", R.UNIT, 1)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.natureImmeuble.droit, R.inj("TauxProportionnel", R.Decimal.of("11/500"), 2)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.reserves.applicable === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.reserves.formaliteDue === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.reserves.parDeclaration === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.reserves.dateLimite, R.absent))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.reserves.articleDuDroit, R.inj("Article812", R.UNIT, 3)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.reserves.droit, R.inj("EnregistrementGratuit", R.UNIT, 1)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.numeraireSansActe.applicable === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.numeraireSansActe.formaliteDue === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.numeraireSansActe.parDeclaration === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.numeraireSansActe.dateLimite, R.absent))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.numeraireSansActe.articleDuDroit, R.inj("Article810", R.UNIT, 1)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.numeraireSansActe.droit, R.inj("EnregistrementGratuit", R.UNIT, 1)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.reduction.applicable === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.reduction.formaliteDue === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.reduction.parDeclaration === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.reduction.dateLimite, R.absent))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.reduction.articleDuDroit, R.inj("Article814C", R.UNIT, 4)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.reduction.droit, R.inj("EnregistrementGratuit", R.UNIT, 1)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.fusion.applicable === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.fusion.formaliteDue === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.fusion.parDeclaration === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.fusion.dateLimite, R.absent))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.fusion.articleDuDroit, R.inj("Article816", R.UNIT, 5)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.fusion.droit, R.inj("EnregistrementGratuit", R.UNIT, 1)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.dissolution.applicable === true))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.dissolution.formaliteDue === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.dissolution.parDeclaration === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.dissolution.dateLimite, R.absent))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.dissolution.articleDuDroit, R.inj("Article811", R.UNIT, 2)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.dissolution.droit, R.inj("EnregistrementGratuit", R.UNIT, 1)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.avant.applicable === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.avant.formaliteDue === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[5], "Automatic test for formalité_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testActeDeSociete1.avant.parDeclaration === false))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testActeDeSociete1.avant.dateLimite, R.absent))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testActeDeSociete1.avant.articleDuDroit, R.inj("AucunArticle", R.UNIT, 0)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article_du_droit: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testActeDeSociete1.avant.droit, R.inj("NonEcrit", R.UNIT, 0)))) {
+      testActeDeSociete1;
+      R.error("AssertionFailed", loc[9], "Automatic test for droit: inconsistency between interpreter and runtime detected");
+    }
+    testActeDeSocieteTest = testActeDeSociete1;
+    return testActeDeSocieteTest;
   },
 }
 
