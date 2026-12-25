@@ -1,5 +1,7 @@
 > Module Travail_l6331_3
 
+> Usage de Travail_l6331_1
+
 ## Code du travail, article L6331-3
 
 _Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre III : Financement de la formation professionnelle continue ; Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue ; Section 2 : Employeurs de moins de dix salariés_
@@ -14,7 +16,11 @@ Même taux dans OpenFisca
 À la différence de l'article L. 6331-1, les rémunérations des apprentis ne
 sont pas exonérées. Jusqu'au 31 décembre 2021, les rémunérations exonérées
 de taxe sur les salaires par l'article 231 bis L du code général des impôts
-l'étaient : entrée rémunérations_231_bis_l, sans effet ensuite. Le seuil de
+l'étaient : entrée rémunérations_231_bis_l, sans effet ensuite.
+
+ContributionSelonEffectif donne la contribution de l'employeur selon son
+effectif : celle de l'article L. 6331-1 sous le seuil de onze salariés,
+celle de cet article à partir de ce seuil, et l'article retenu. Le seuil de
 onze salariés se compte selon l'article L. 130-1 du code de la sécurité
 sociale (article L. 6331-1 A), cinq années consécutives comprises :
 Securite_sociale_l130_1. Lecture retenue : l'article ne dit pas comment
@@ -49,6 +55,27 @@ déclaration champ d'application SeuilEffectif:
   résultat applicable contenu booléen
   # Nombre de salariés de l'employeur à partir duquel la règle change.
   résultat seuil contenu entier
+
+déclaration énumération ArticleFormation:
+  -- ArticleL6331_1
+  -- ArticleL6331_3
+
+déclaration champ d'application ContributionSelonEffectif:
+  entrée date_appréciation contenu date
+  # L'employeur atteint le seuil de onze salariés, compté selon l'article
+  # L. 130-1 du code de la sécurité sociale.
+  entrée onze_salariés_ou_plus contenu booléen
+  entrée revenu_activité contenu argent
+  entrée rémunérations_apprentis contenu argent
+  entrée rémunérations_231_bis_l contenu argent
+  interne moins_de_onze contenu Travail_l6331_1.Contribution
+  interne onze_et_plus contenu Contribution
+  résultat article contenu ArticleFormation
+  # L'article retenu est en vigueur.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat assiette contenu argent
+  résultat montant contenu argent
 ```
 
 ### Texte applicable
@@ -180,6 +207,45 @@ champ d'application SeuilEffectif:
   définition seuil égal à 11
 ```
 
+### Contribution selon l'effectif
+
+```catala
+champ d'application ContributionSelonEffectif:
+  définition moins_de_onze égal à
+    résultat de Travail_l6331_1.Contribution avec {
+      -- date_appréciation: date_appréciation
+      -- revenu_activité: revenu_activité
+      -- rémunérations_apprentis: rémunérations_apprentis
+      -- rémunérations_231_bis_l: rémunérations_231_bis_l }
+  définition onze_et_plus égal à
+    résultat de Contribution avec {
+      -- date_appréciation: date_appréciation
+      -- revenu_activité: revenu_activité
+      -- rémunérations_231_bis_l: rémunérations_231_bis_l }
+  définition article égal à
+    si onze_salariés_ou_plus alors ArticleL6331_3 sinon ArticleL6331_1
+  définition applicable égal à
+    selon article sous forme
+    -- ArticleL6331_1:
+      non (moins_de_onze.texte sous forme Travail_l6331_1.Texte.AucunTexte)
+    -- ArticleL6331_3: non (onze_et_plus.texte sous forme AucunTexte)
+  définition taux égal à
+    si non applicable alors 0,0
+    sinon selon article sous forme
+    -- ArticleL6331_1: moins_de_onze.taux
+    -- ArticleL6331_3: onze_et_plus.taux
+  définition assiette égal à
+    si non applicable alors 0 €
+    sinon selon article sous forme
+    -- ArticleL6331_1: moins_de_onze.assiette
+    -- ArticleL6331_3: onze_et_plus.assiette
+  définition montant égal à
+    si non applicable alors 0 €
+    sinon selon article sous forme
+    -- ArticleL6331_1: moins_de_onze.montant
+    -- ArticleL6331_3: onze_et_plus.montant
+```
+
 ### Tests
 
 ```catala
@@ -249,4 +315,44 @@ champ d'application TestSeuilEffectif:
   assertion premier_jour.applicable
   assertion premier_jour.seuil = 11
   assertion fin_2026.seuil = 11
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContributionSelonEffectif:
+  résultat avant contenu ContributionSelonEffectif
+  résultat petit contenu ContributionSelonEffectif
+  résultat grand_employeur contenu ContributionSelonEffectif
+  résultat grande_masse contenu ContributionSelonEffectif
+
+champ d'application TestContributionSelonEffectif:
+  définition avant égal à résultat de ContributionSelonEffectif avec {
+    -- date_appréciation: |2018-12-31| -- onze_salariés_ou_plus: vrai
+    -- revenu_activité: 100 000 € -- rémunérations_apprentis: 0 €
+    -- rémunérations_231_bis_l: 0 € }
+  définition petit égal à résultat de ContributionSelonEffectif avec {
+    -- date_appréciation: |2026-03-01| -- onze_salariés_ou_plus: faux
+    -- revenu_activité: 100 000 € -- rémunérations_apprentis: 10 000 €
+    -- rémunérations_231_bis_l: 0 € }
+  définition grand_employeur égal à résultat de ContributionSelonEffectif avec {
+    -- date_appréciation: |2026-03-01| -- onze_salariés_ou_plus: vrai
+    -- revenu_activité: 100 000 € -- rémunérations_apprentis: 10 000 €
+    -- rémunérations_231_bis_l: 0 € }
+  # Plus de 2^31 centimes.
+  définition grande_masse égal à résultat de ContributionSelonEffectif avec {
+    -- date_appréciation: |2026-03-01| -- onze_salariés_ou_plus: vrai
+    -- revenu_activité: 30 000 000 € -- rémunérations_apprentis: 0 €
+    -- rémunérations_231_bis_l: 0 € }
+  assertion non avant.applicable
+  assertion avant.montant = 0 €
+  # 0,55 %, apprentis exclus.
+  assertion petit.article sous forme ArticleL6331_1
+  assertion petit.taux = 0,55 %
+  assertion petit.assiette = 90 000 €
+  assertion petit.montant = 495 €
+  # 1 %, apprentis compris.
+  assertion grand_employeur.article sous forme ArticleL6331_3
+  assertion grand_employeur.taux = 1 %
+  assertion grand_employeur.montant = 1 000 €
+  assertion grande_masse.montant = 300 000 €
 ```
