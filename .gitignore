@@ -5,7 +5,7 @@ node_modules
 # reference site
 _build/
 _targets/
-modules/
+/modules/
 dist/
 _site/
 
