@@ -17,89 +17,128 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as idcc1486SalairesEtam from "./Idcc1486_salaires_etam.js"
 
-const $P0 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 23, 12, 23, 17, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P1 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 33, 12, 33, 22, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P2 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 35, 12, 35, 33, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P3 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 37, 12, 37, 27, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P4 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 38, 12, 38, 20, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P5 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 39, 12, 39, 24, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P6 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 47, 27, 47, 37, ["Texte applicable", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P7 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 52, 22, 52, 49, ["Texte applicable", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P8 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 57, 22, 57, 49, ["Texte applicable", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P9 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 65, 5, 66, 57, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P10 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 67, 32, 67, 65, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P11 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 67, 37, 67, 42, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P12 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 69, 43, 69, 47, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P13 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 71, 37, 71, 40, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P14 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 72, 30, 72, 61, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P15 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 74, 5, 75, 41, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P16 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 118, 5, 118, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P17 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 119, 22, 119, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P18 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 123, 5, 123, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P19 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 124, 22, 124, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P20 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 128, 5, 128, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P21 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 129, 22, 129, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P22 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 133, 5, 133, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P23 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 134, 22, 134, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P24 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 138, 5, 138, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P25 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 139, 22, 139, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P26 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 143, 5, 143, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P27 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 144, 22, 144, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P28 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 148, 5, 148, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P29 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 149, 22, 149, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P30 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 153, 5, 153, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P31 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 154, 22, 154, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P32 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 158, 5, 158, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P33 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 159, 22, 159, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P34 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 162, 5, 162, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P35 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 172, 22, 172, 26, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P36 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 224, 5, 224, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P37 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 225, 22, 225, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P38 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 229, 5, 229, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P39 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 230, 22, 230, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P40 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 234, 5, 234, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P41 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 235, 22, 235, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P42 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 239, 5, 239, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P43 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 240, 22, 240, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P44 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 244, 5, 244, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P45 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 245, 22, 245, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P46 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 249, 5, 249, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P47 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 250, 22, 250, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P48 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 254, 5, 254, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P49 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 255, 22, 255, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P50 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 259, 5, 259, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P51 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 260, 22, 260, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P52 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 264, 5, 264, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P53 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 265, 22, 265, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P54 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 268, 5, 268, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P55 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 278, 22, 278, 26, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P56 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 286, 12, 286, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P57 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 289, 23, 292, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P58 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 293, 3, 293, 29, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P59 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 299, 12, 299, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P60 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 302, 23, 305, 31, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P61 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 306, 3, 306, 25, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P62 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 307, 3, 307, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P63 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 308, 3, 308, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P64 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 309, 3, 309, 34, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P65 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 315, 12, 315, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P66 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 318, 23, 321, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P67 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 322, 3, 322, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P68 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 328, 12, 328, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P69 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 331, 23, 334, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P70 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 335, 3, 335, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P71 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 341, 12, 341, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P72 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 344, 23, 347, 31, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P73 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 348, 3, 348, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P74 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 349, 3, 349, 23, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P75 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 355, 12, 355, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P76 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 358, 23, 361, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P77 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 362, 3, 362, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P78 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 368, 12, 368, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P79 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 371, 23, 374, 39, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P80 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 375, 3, 375, 23, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
-const $P81 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 376, 3, 376, 33, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P0 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 29, 12, 29, 17, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P1 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 39, 12, 39, 22, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P2 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 41, 12, 41, 33, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P3 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 43, 12, 43, 27, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P4 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 44, 12, 44, 20, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P5 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 45, 12, 45, 24, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P6 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 58, 12, 58, 22, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P7 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 59, 12, 59, 33, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P8 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 60, 12, 60, 27, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P9 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 61, 12, 61, 20, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P10 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 62, 12, 62, 24, ["Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P11 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 70, 27, 70, 37, ["Texte applicable", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P12 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 75, 22, 75, 49, ["Texte applicable", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P13 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 80, 22, 80, 49, ["Texte applicable", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P14 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 88, 5, 89, 57, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P15 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 90, 32, 90, 65, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P16 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 90, 37, 90, 42, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P17 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 92, 43, 92, 47, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P18 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 94, 37, 94, 40, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P19 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 95, 30, 95, 61, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P20 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 97, 5, 98, 41, ["Règles communes", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P21 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 141, 5, 141, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P22 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 142, 22, 142, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P23 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 146, 5, 146, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P24 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 147, 22, 147, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P25 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 151, 5, 151, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P26 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 152, 22, 152, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P27 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 156, 5, 156, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P28 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 157, 22, 157, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P29 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 161, 5, 161, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P30 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 162, 22, 162, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P31 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 166, 5, 166, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P32 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 167, 22, 167, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P33 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 171, 5, 171, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P34 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 172, 22, 172, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P35 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 176, 5, 176, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P36 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 177, 22, 177, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P37 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 181, 5, 181, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P38 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 182, 22, 182, 29, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P39 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 185, 5, 185, 10, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P40 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 195, 22, 195, 26, ["Version du 2022-08-01 au 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P41 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 247, 5, 247, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P42 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 248, 22, 248, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P43 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 252, 5, 252, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P44 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 253, 22, 253, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P45 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 257, 5, 257, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P46 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 258, 22, 258, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P47 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 262, 5, 262, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P48 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 263, 22, 263, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P49 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 267, 5, 267, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P50 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 268, 22, 268, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P51 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 272, 5, 272, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P52 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 273, 22, 273, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P53 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 277, 5, 277, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P54 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 278, 22, 278, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P55 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 282, 5, 282, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P56 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 283, 22, 283, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P57 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 287, 5, 287, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P58 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 288, 22, 288, 29, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P59 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 291, 5, 291, 10, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P60 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 301, 22, 301, 26, ["Version à compter du 2025-01-01", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P61 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 309, 5, 312, 38, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P62 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 314, 5, 317, 38, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P63 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 319, 5, 321, 57, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P64 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 320, 14, 320, 18, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P65 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 321, 26, 321, 46, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P66 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 323, 5, 325, 68, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P67 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 324, 14, 324, 18, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P68 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 325, 26, 325, 46, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P69 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 327, 5, 329, 62, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P70 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 328, 14, 328, 18, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P71 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 329, 26, 329, 46, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P72 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 331, 5, 333, 55, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P73 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 332, 14, 332, 18, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P74 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 333, 26, 333, 46, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P75 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 335, 5, 337, 59, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P76 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 336, 14, 336, 18, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P77 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 337, 26, 337, 46, ["Salaire minimal de la catégorie", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P78 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 345, 12, 345, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P79 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 348, 23, 351, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P80 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 352, 3, 352, 29, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P81 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 358, 12, 358, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P82 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 361, 23, 364, 31, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P83 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 365, 3, 365, 25, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P84 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 366, 3, 366, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P85 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 367, 3, 367, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P86 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 368, 3, 368, 34, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P87 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 374, 12, 374, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P88 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 377, 23, 380, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P89 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 381, 3, 381, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P90 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 387, 12, 387, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P91 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 390, 23, 393, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P92 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 394, 3, 394, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P93 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 400, 12, 400, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P94 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 403, 23, 406, 31, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P95 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 407, 3, 407, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P96 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 408, 3, 408, 23, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P97 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 414, 12, 414, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P98 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 417, 23, 420, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P99 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 421, 3, 421, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P100 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 427, 12, 427, 13, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P101 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 430, 23, 433, 39, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P102 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 434, 3, 434, 23, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P103 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 435, 3, 435, 33, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P104 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 441, 12, 441, 17, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P105 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 442, 12, 442, 16, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P106 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 443, 12, 443, 17, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P107 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 444, 12, 444, 17, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P108 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 447, 27, 449, 46, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P109 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 450, 26, 452, 51, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P110 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 453, 27, 455, 50, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P111 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 457, 27, 459, 55, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P112 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 460, 3, 460, 33, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P113 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 461, 3, 461, 43, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P114 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 462, 3, 462, 36, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P115 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 463, 3, 463, 40, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P116 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 464, 3, 464, 44, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P117 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 465, 3, 465, 38, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P118 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 466, 3, 466, 27, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
+const $P119 = R.pos("accords/idcc_1486_salaires_minimaux/article_ingenieurs_et_cadres.catala_fr", 467, 3, 467, 37, ["Tests", "Bureaux d'études techniques, cabinets d'ingénieurs-conseils et sociétés de conseils (IDCC 1486), salaires minimaux hiérarchiques, article ingenieurs et cadres"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -111,11 +150,27 @@ export const Texte = {
   Idcc1486salaires2025_01_01: (v: R.Unit): Texte => R.inj("Idcc1486salaires2025_01_01", v, 2),
 } as const
 
+export type Categorie =
+  | R.Enum<"Etam", R.Unit>
+  | R.Enum<"IngenieurOuCadre", R.Unit>;
+export const Categorie = {
+  Etam: (v: R.Unit): Categorie => R.inj("Etam", v, 0),
+  IngenieurOuCadre: (v: R.Unit): Categorie => R.inj("IngenieurOuCadre", v, 1),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface SalaireMinimal {
+  readonly applicable: boolean;
+  readonly classificationConnue: boolean;
+  readonly salaireMinimal: R.Money;
+  readonly conforme: boolean;
+  readonly insuffisance: R.Money;
+}
+
+export interface SalaireMinimalDeLaCategorie {
   readonly applicable: boolean;
   readonly classificationConnue: boolean;
   readonly salaireMinimal: R.Money;
@@ -151,12 +206,26 @@ export interface TestGrandMontant {
   readonly r: SalaireMinimal;
 }
 
+export interface TestSalaireMinimalDeLaCategorie {
+  readonly avant: SalaireMinimalDeLaCategorie;
+  readonly etam: SalaireMinimalDeLaCategorie;
+  readonly cadre: SalaireMinimalDeLaCategorie;
+  readonly grand: SalaireMinimalDeLaCategorie;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
 export interface SalaireMinimalIn {
   readonly dateAppreciationIn: R.CDate;
+  readonly coefficientIn: R.Integer;
+  readonly remunerationIn: R.Money;
+}
+
+export interface SalaireMinimalDeLaCategorieIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly categorieIn: Categorie;
   readonly coefficientIn: R.Integer;
   readonly remunerationIn: R.Money;
 }
@@ -182,7 +251,10 @@ export interface TestCoefficientInconnuIn {
 export interface TestGrandMontantIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81];
+export interface TestSalaireMinimalDeLaCategorieIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -194,13 +266,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Idcc1486salaires2025_01_01", R.UNIT, 2), loc[8]] as const);
+    texte1__1 = R.present([R.inj("Idcc1486salaires2025_01_01", R.UNIT, 2), loc[13]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 8, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Idcc1486salaires2022_08_01", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Idcc1486salaires2022_08_01", R.UNIT, 1), loc[12]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -210,7 +282,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -314,9 +386,9 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
   remuneration = salaireMinimalIn.remunerationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[14]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[16]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -331,7 +403,7 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
   else if (applicable1.tag === "Idcc1486salaires2025_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[15]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -340,7 +412,7 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[59]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -356,13 +428,13 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     classificationConnue11 = ((coefficient === BigInt(95)) || ((coefficient === BigInt(100)) || ((coefficient === BigInt(105)) || ((coefficient === BigInt(115)) || ((coefficient === BigInt(130)) || ((coefficient === BigInt(150)) || ((coefficient === BigInt(170)) || ((coefficient === BigInt(210)) || (coefficient === BigInt(270))))))))));
   }
   if (classificationConnue11) {
-    classificationConnue1__1 = R.present([true, loc[55]] as const);
+    classificationConnue1__1 = R.present([true, loc[60]] as const);
   } else {
      classificationConnue1__1 = R.absent;
   }
   if (classificationConnue1__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[34]);
+      R.error("NoValue", loc[39]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -378,7 +450,7 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
       classificationConnue1__2 = false;
     }
     if (classificationConnue1__2) {
-      classificationConnue1 = R.present([true, loc[35]] as const);
+      classificationConnue1 = R.present([true, loc[40]] as const);
     } else {
        classificationConnue1 = R.absent;
     }
@@ -388,7 +460,7 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     classificationConnue1 = R.present(x);
   }
   if (classificationConnue1.tag === "Absent") {
-    classificationConnue__1 = R.present([false, loc[12]] as const);
+    classificationConnue__1 = R.present([false, loc[17]] as const);
   }
   else if (classificationConnue1.tag === "Present") {
     x = classificationConnue1.value;
@@ -402,7 +474,7 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     classificationConnue = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -418,12 +490,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal11__1 = false;
   }
   if (salaireMinimal11__1) {
-    salaireMinimal11 = R.present([BigInt(203300), loc[17]] as const);
+    salaireMinimal11 = R.present([BigInt(203300), loc[22]] as const);
   } else {
      salaireMinimal11 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -439,12 +511,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal112 = false;
   }
   if (salaireMinimal112) {
-    salaireMinimal11__2 = R.present([BigInt(214000), loc[19]] as const);
+    salaireMinimal11__2 = R.present([BigInt(214000), loc[24]] as const);
   } else {
      salaireMinimal11__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -460,12 +532,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal113 = false;
   }
   if (salaireMinimal113) {
-    salaireMinimal11__3 = R.present([BigInt(224100), loc[21]] as const);
+    salaireMinimal11__3 = R.present([BigInt(224100), loc[26]] as const);
   } else {
      salaireMinimal11__3 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -481,12 +553,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal114 = false;
   }
   if (salaireMinimal114) {
-    salaireMinimal11__4 = R.present([BigInt(245400), loc[23]] as const);
+    salaireMinimal11__4 = R.present([BigInt(245400), loc[28]] as const);
   } else {
      salaireMinimal11__4 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -502,12 +574,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal115 = false;
   }
   if (salaireMinimal115) {
-    salaireMinimal11__5 = R.present([BigInt(277400), loc[25]] as const);
+    salaireMinimal11__5 = R.present([BigInt(277400), loc[30]] as const);
   } else {
      salaireMinimal11__5 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[31]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -523,12 +595,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal116 = false;
   }
   if (salaireMinimal116) {
-    salaireMinimal11__6 = R.present([BigInt(320100), loc[27]] as const);
+    salaireMinimal11__6 = R.present([BigInt(320100), loc[32]] as const);
   } else {
      salaireMinimal11__6 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -544,12 +616,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal117 = false;
   }
   if (salaireMinimal117) {
-    salaireMinimal11__7 = R.present([BigInt(357700), loc[29]] as const);
+    salaireMinimal11__7 = R.present([BigInt(357700), loc[34]] as const);
   } else {
      salaireMinimal11__7 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[35]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -565,12 +637,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal118 = false;
   }
   if (salaireMinimal118) {
-    salaireMinimal11__8 = R.present([BigInt(441900), loc[31]] as const);
+    salaireMinimal11__8 = R.present([BigInt(441900), loc[36]] as const);
   } else {
      salaireMinimal11__8 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[37]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -586,12 +658,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal119 = false;
   }
   if (salaireMinimal119) {
-    salaireMinimal11__9 = R.present([BigInt(568100), loc[33]] as const);
+    salaireMinimal11__9 = R.present([BigInt(568100), loc[38]] as const);
   } else {
      salaireMinimal11__9 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -607,12 +679,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1110 = (coefficient === BigInt(95));
   }
   if (salaireMinimal1110) {
-    salaireMinimal11__10 = R.present([BigInt(213500), loc[37]] as const);
+    salaireMinimal11__10 = R.present([BigInt(213500), loc[42]] as const);
   } else {
      salaireMinimal11__10 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[43]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -628,12 +700,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1111 = (coefficient === BigInt(100));
   }
   if (salaireMinimal1111) {
-    salaireMinimal11__11 = R.present([BigInt(224000), loc[39]] as const);
+    salaireMinimal11__11 = R.present([BigInt(224000), loc[44]] as const);
   } else {
      salaireMinimal11__11 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[45]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -649,12 +721,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1112 = (coefficient === BigInt(105));
   }
   if (salaireMinimal1112) {
-    salaireMinimal11__12 = R.present([BigInt(231500), loc[41]] as const);
+    salaireMinimal11__12 = R.present([BigInt(231500), loc[46]] as const);
   } else {
      salaireMinimal11__12 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[47]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -670,12 +742,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1113 = (coefficient === BigInt(115));
   }
   if (salaireMinimal1113) {
-    salaireMinimal11__13 = R.present([BigInt(253000), loc[43]] as const);
+    salaireMinimal11__13 = R.present([BigInt(253000), loc[48]] as const);
   } else {
      salaireMinimal11__13 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[49]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -691,12 +763,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1114 = (coefficient === BigInt(130));
   }
   if (salaireMinimal1114) {
-    salaireMinimal11__14 = R.present([BigInt(285000), loc[45]] as const);
+    salaireMinimal11__14 = R.present([BigInt(285000), loc[50]] as const);
   } else {
      salaireMinimal11__14 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[51]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -712,12 +784,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1115 = (coefficient === BigInt(150));
   }
   if (salaireMinimal1115) {
-    salaireMinimal11__15 = R.present([BigInt(327500), loc[47]] as const);
+    salaireMinimal11__15 = R.present([BigInt(327500), loc[52]] as const);
   } else {
      salaireMinimal11__15 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[53]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -733,12 +805,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1116 = (coefficient === BigInt(170));
   }
   if (salaireMinimal1116) {
-    salaireMinimal11__16 = R.present([BigInt(365000), loc[49]] as const);
+    salaireMinimal11__16 = R.present([BigInt(365000), loc[54]] as const);
   } else {
      salaireMinimal11__16 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[55]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -754,12 +826,12 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1117 = (coefficient === BigInt(210));
   }
   if (salaireMinimal1117) {
-    salaireMinimal11__17 = R.present([BigInt(449500), loc[51]] as const);
+    salaireMinimal11__17 = R.present([BigInt(449500), loc[56]] as const);
   } else {
      salaireMinimal11__17 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[57]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -775,13 +847,13 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     salaireMinimal1118 = (coefficient === BigInt(270));
   }
   if (salaireMinimal1118) {
-    salaireMinimal11__18 = R.present([BigInt(575500), loc[53]] as const);
+    salaireMinimal11__18 = R.present([BigInt(575500), loc[58]] as const);
   } else {
      salaireMinimal11__18 = R.absent;
   }
   salaireMinimal11__19 = R.handleExceptions([salaireMinimal11, salaireMinimal11__2, salaireMinimal11__3, salaireMinimal11__4, salaireMinimal11__5, salaireMinimal11__6, salaireMinimal11__7, salaireMinimal11__8, salaireMinimal11__9, salaireMinimal11__10, salaireMinimal11__11, salaireMinimal11__12, salaireMinimal11__13, salaireMinimal11__14, salaireMinimal11__15, salaireMinimal11__16, salaireMinimal11__17, salaireMinimal11__18]);
   if (salaireMinimal11__19.tag === "Absent") {
-    salaireMinimal1__1 = R.present([BigInt(0), loc[13]] as const);
+    salaireMinimal1__1 = R.present([BigInt(0), loc[18]] as const);
   }
   else if (salaireMinimal11__19.tag === "Present") {
     x = salaireMinimal11__19.value;
@@ -794,7 +866,7 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
     arg = salaireMinimal1__1.value;
     salaireMinimal1 = arg[0];
   }
-  conforme__1 = R.present([(remuneration >= salaireMinimal1), loc[14]] as const);
+  conforme__1 = R.present([(remuneration >= salaireMinimal1), loc[19]] as const);
   if (conforme__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -807,9 +879,194 @@ export function salaireMinimal(salaireMinimalIn: SalaireMinimalIn): SalaireMinim
   } else {
      insuffisance__1 = (salaireMinimal1 - remuneration);
   }
-  insuffisance__2 = R.present([insuffisance__1, loc[15]] as const);
+  insuffisance__2 = R.present([insuffisance__1, loc[20]] as const);
   if (insuffisance__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
+  }
+  else if (insuffisance__2.tag === "Present") {
+    arg = insuffisance__2.value;
+    insuffisance = arg[0];
+  }
+  return { applicable: applicable, classificationConnue: classificationConnue, salaireMinimal: salaireMinimal1, conforme: conforme, insuffisance: insuffisance };
+}
+
+export function salaireMinimalDeLaCategorie(salaireMinimalDeLaCategorieIn: SalaireMinimalDeLaCategorieIn): SalaireMinimalDeLaCategorie {
+  let dateAppreciation!: R.CDate;
+  let categorie!: Categorie;
+  let coefficient!: R.Integer;
+  let remuneration!: R.Money;
+  let etam!: R.Option<readonly [idcc1486SalairesEtam.SalaireMinimal, R.SourcePosition]>;
+  let result!: idcc1486SalairesEtam.SalaireMinimal;
+  let result1!: idcc1486SalairesEtam.SalaireMinimal;
+  let ingenieursEtCadres!: R.Option<readonly [SalaireMinimal, R.SourcePosition]>;
+  let result__1!: SalaireMinimal;
+  let result1__1!: SalaireMinimal;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: any;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let classificationConnue!: boolean;
+  let classificationConnue__1!: boolean;
+  let classificationConnue1!: any;
+  let classificationConnue__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let salaireMinimal1!: R.Money;
+  let salaireMinimal1__1!: R.Money;
+  let salaireMinimal11!: any;
+  let salaireMinimal1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let conforme!: boolean;
+  let conforme__1!: boolean;
+  let conforme1!: any;
+  let conforme__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let insuffisance!: R.Money;
+  let insuffisance__1!: R.Money;
+  let insuffisance1!: any;
+  let insuffisance__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = salaireMinimalDeLaCategorieIn.dateAppreciationIn;
+  categorie = salaireMinimalDeLaCategorieIn.categorieIn;
+  coefficient = salaireMinimalDeLaCategorieIn.coefficientIn;
+  remuneration = salaireMinimalDeLaCategorieIn.remunerationIn;
+  result = idcc1486SalairesEtam.salaireMinimal({ dateAppreciationIn: dateAppreciation, coefficientIn: coefficient, remunerationIn: remuneration });
+  result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
+  etam = R.present([result1, loc[61]] as const);
+  result__1 = salaireMinimal({ dateAppreciationIn: dateAppreciation, coefficientIn: coefficient, remunerationIn: remuneration });
+  result1__1 = { applicable: result__1.applicable, classificationConnue: result__1.classificationConnue, salaireMinimal: result__1.salaireMinimal, conforme: result__1.conforme, insuffisance: result__1.insuffisance };
+  ingenieursEtCadres = R.present([result1__1, loc[62]] as const);
+  if (categorie.tag === "Etam") {
+    if (etam.tag === "Absent") {
+      R.error("NoValue", loc[64]);
+    }
+    else if (etam.tag === "Present") {
+      arg = etam.value;
+      applicable1 = arg[0];
+    }
+    applicable__1 = applicable1.applicable;
+  }
+  else if (categorie.tag === "IngenieurOuCadre") {
+    if (ingenieursEtCadres.tag === "Absent") {
+      R.error("NoValue", loc[65]);
+    }
+    else if (ingenieursEtCadres.tag === "Present") {
+      arg = ingenieursEtCadres.value;
+      applicable1 = arg[0];
+    }
+    applicable__1 = applicable1.applicable;
+  }
+  applicable__2 = R.present([applicable__1, loc[63]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (categorie.tag === "Etam") {
+    if (etam.tag === "Absent") {
+      R.error("NoValue", loc[67]);
+    }
+    else if (etam.tag === "Present") {
+      arg = etam.value;
+      classificationConnue1 = arg[0];
+    }
+    classificationConnue__1 = classificationConnue1.classificationConnue;
+  }
+  else if (categorie.tag === "IngenieurOuCadre") {
+    if (ingenieursEtCadres.tag === "Absent") {
+      R.error("NoValue", loc[68]);
+    }
+    else if (ingenieursEtCadres.tag === "Present") {
+      arg = ingenieursEtCadres.value;
+      classificationConnue1 = arg[0];
+    }
+    classificationConnue__1 = classificationConnue1.classificationConnue;
+  }
+  classificationConnue__2 = R.present([classificationConnue__1, loc[66]] as const);
+  if (classificationConnue__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (classificationConnue__2.tag === "Present") {
+    arg = classificationConnue__2.value;
+    classificationConnue = arg[0];
+  }
+  if (categorie.tag === "Etam") {
+    if (etam.tag === "Absent") {
+      R.error("NoValue", loc[70]);
+    }
+    else if (etam.tag === "Present") {
+      arg = etam.value;
+      salaireMinimal11 = arg[0];
+    }
+    salaireMinimal1__1 = salaireMinimal11.salaireMinimal;
+  }
+  else if (categorie.tag === "IngenieurOuCadre") {
+    if (ingenieursEtCadres.tag === "Absent") {
+      R.error("NoValue", loc[71]);
+    }
+    else if (ingenieursEtCadres.tag === "Present") {
+      arg = ingenieursEtCadres.value;
+      salaireMinimal11 = arg[0];
+    }
+    salaireMinimal1__1 = salaireMinimal11.salaireMinimal;
+  }
+  salaireMinimal1__2 = R.present([salaireMinimal1__1, loc[69]] as const);
+  if (salaireMinimal1__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (salaireMinimal1__2.tag === "Present") {
+    arg = salaireMinimal1__2.value;
+    salaireMinimal1 = arg[0];
+  }
+  if (categorie.tag === "Etam") {
+    if (etam.tag === "Absent") {
+      R.error("NoValue", loc[73]);
+    }
+    else if (etam.tag === "Present") {
+      arg = etam.value;
+      conforme1 = arg[0];
+    }
+    conforme__1 = conforme1.conforme;
+  }
+  else if (categorie.tag === "IngenieurOuCadre") {
+    if (ingenieursEtCadres.tag === "Absent") {
+      R.error("NoValue", loc[74]);
+    }
+    else if (ingenieursEtCadres.tag === "Present") {
+      arg = ingenieursEtCadres.value;
+      conforme1 = arg[0];
+    }
+    conforme__1 = conforme1.conforme;
+  }
+  conforme__2 = R.present([conforme__1, loc[72]] as const);
+  if (conforme__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (conforme__2.tag === "Present") {
+    arg = conforme__2.value;
+    conforme = arg[0];
+  }
+  if (categorie.tag === "Etam") {
+    if (etam.tag === "Absent") {
+      R.error("NoValue", loc[76]);
+    }
+    else if (etam.tag === "Present") {
+      arg = etam.value;
+      insuffisance1 = arg[0];
+    }
+    insuffisance__1 = insuffisance1.insuffisance;
+  }
+  else if (categorie.tag === "IngenieurOuCadre") {
+    if (ingenieursEtCadres.tag === "Absent") {
+      R.error("NoValue", loc[77]);
+    }
+    else if (ingenieursEtCadres.tag === "Present") {
+      arg = ingenieursEtCadres.value;
+      insuffisance1 = arg[0];
+    }
+    insuffisance__1 = insuffisance1.insuffisance;
+  }
+  insuffisance__2 = R.present([insuffisance__1, loc[75]] as const);
+  if (insuffisance__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
   }
   else if (insuffisance__2.tag === "Present") {
     arg = insuffisance__2.value;
@@ -826,9 +1083,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let arg!: readonly [SalaireMinimal, R.SourcePosition];
   result = salaireMinimal({ dateAppreciationIn: R.date(2022, 7, 31), coefficientIn: BigInt(95), remunerationIn: BigInt(0) });
   result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[57]] as const);
+  r__1 = R.present([result1, loc[79]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[78]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -836,7 +1093,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[80]);
   }
   return { r: r };
 }
@@ -849,9 +1106,9 @@ export function testPremierJour(testPremierJourIn: TestPremierJourIn): TestPremi
   let arg!: readonly [SalaireMinimal, R.SourcePosition];
   result = salaireMinimal({ dateAppreciationIn: R.date(2022, 8, 1), coefficientIn: BigInt(95), remunerationIn: BigInt(200000) });
   result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[60]] as const);
+  r__1 = R.present([result1, loc[82]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[81]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -859,19 +1116,19 @@ export function testPremierJour(testPremierJourIn: TestPremierJourIn): TestPremi
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[83]);
   }
   if ((!(r.salaireMinimal === BigInt(203300)))) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!(!r.conforme))) {
     r;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(r.insuffisance === BigInt(3300)))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[86]);
   }
   return { r: r };
 }
@@ -884,9 +1141,9 @@ export function testDeuxCoefficientsPosition21(testDeuxCoefficientsPosition21In:
   let arg!: readonly [SalaireMinimal, R.SourcePosition];
   result = salaireMinimal({ dateAppreciationIn: R.date(2024, 12, 31), coefficientIn: BigInt(115), remunerationIn: BigInt(0) });
   result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[66]] as const);
+  r__1 = R.present([result1, loc[88]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[87]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -894,7 +1151,7 @@ export function testDeuxCoefficientsPosition21(testDeuxCoefficientsPosition21In:
   }
   if ((!(r.salaireMinimal === BigInt(245400)))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[89]);
   }
   return { r: r };
 }
@@ -907,9 +1164,9 @@ export function testAccord2024(testAccord2024In: TestAccord2024In): TestAccord20
   let arg!: readonly [SalaireMinimal, R.SourcePosition];
   result = salaireMinimal({ dateAppreciationIn: R.date(2025, 1, 1), coefficientIn: BigInt(115), remunerationIn: BigInt(0) });
   result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[69]] as const);
+  r__1 = R.present([result1, loc[91]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[90]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -917,7 +1174,7 @@ export function testAccord2024(testAccord2024In: TestAccord2024In): TestAccord20
   }
   if ((!(r.salaireMinimal === BigInt(253000)))) {
     r;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[92]);
   }
   return { r: r };
 }
@@ -930,9 +1187,9 @@ export function testPosition33(testPosition33In: TestPosition33In): TestPosition
   let arg!: readonly [SalaireMinimal, R.SourcePosition];
   result = salaireMinimal({ dateAppreciationIn: R.date(2025, 1, 1), coefficientIn: BigInt(270), remunerationIn: BigInt(575500) });
   result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[72]] as const);
+  r__1 = R.present([result1, loc[94]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[93]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -940,11 +1197,11 @@ export function testPosition33(testPosition33In: TestPosition33In): TestPosition
   }
   if ((!(r.salaireMinimal === BigInt(575500)))) {
     r;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[96]);
   }
   return { r: r };
 }
@@ -957,9 +1214,9 @@ export function testCoefficientInconnu(testCoefficientInconnuIn: TestCoefficient
   let arg!: readonly [SalaireMinimal, R.SourcePosition];
   result = salaireMinimal({ dateAppreciationIn: R.date(2026, 12, 19), coefficientIn: BigInt(240), remunerationIn: BigInt(0) });
   result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[76]] as const);
+  r__1 = R.present([result1, loc[98]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[97]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -967,7 +1224,7 @@ export function testCoefficientInconnu(testCoefficientInconnuIn: TestCoefficient
   }
   if ((!(!r.classificationConnue))) {
     r;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[99]);
   }
   return { r: r };
 }
@@ -980,9 +1237,9 @@ export function testGrandMontant(testGrandMontantIn: TestGrandMontantIn): TestGr
   let arg!: readonly [SalaireMinimal, R.SourcePosition];
   result = salaireMinimal({ dateAppreciationIn: R.date(2026, 12, 19), coefficientIn: BigInt(270), remunerationIn: BigInt(2147483648) });
   result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
-  r__1 = R.present([result1, loc[79]] as const);
+  r__1 = R.present([result1, loc[101]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[100]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -990,13 +1247,106 @@ export function testGrandMontant(testGrandMontantIn: TestGrandMontantIn): TestGr
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[102]);
   }
   if ((!(r.insuffisance === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[103]);
   }
   return { r: r };
+}
+
+export function testSalaireMinimalDeLaCategorie(testSalaireMinimalDeLaCategorieIn: TestSalaireMinimalDeLaCategorieIn): TestSalaireMinimalDeLaCategorie {
+  let avant!: SalaireMinimalDeLaCategorie;
+  let result!: SalaireMinimalDeLaCategorie;
+  let result1!: SalaireMinimalDeLaCategorie;
+  let avant__1!: R.Option<readonly [SalaireMinimalDeLaCategorie, R.SourcePosition]>;
+  let arg!: readonly [SalaireMinimalDeLaCategorie, R.SourcePosition];
+  let etam!: SalaireMinimalDeLaCategorie;
+  let result__1!: SalaireMinimalDeLaCategorie;
+  let result1__1!: SalaireMinimalDeLaCategorie;
+  let etam__1!: R.Option<readonly [SalaireMinimalDeLaCategorie, R.SourcePosition]>;
+  let cadre!: SalaireMinimalDeLaCategorie;
+  let result__2!: SalaireMinimalDeLaCategorie;
+  let result1__2!: SalaireMinimalDeLaCategorie;
+  let cadre__1!: R.Option<readonly [SalaireMinimalDeLaCategorie, R.SourcePosition]>;
+  let grand!: SalaireMinimalDeLaCategorie;
+  let result__3!: SalaireMinimalDeLaCategorie;
+  let result1__3!: SalaireMinimalDeLaCategorie;
+  let grand__1!: R.Option<readonly [SalaireMinimalDeLaCategorie, R.SourcePosition]>;
+  result = salaireMinimalDeLaCategorie({ dateAppreciationIn: R.date(2022, 7, 31), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), coefficientIn: BigInt(95), remunerationIn: BigInt(0) });
+  result1 = { applicable: result.applicable, classificationConnue: result.classificationConnue, salaireMinimal: result.salaireMinimal, conforme: result.conforme, insuffisance: result.insuffisance };
+  avant__1 = R.present([result1, loc[108]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[104]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = salaireMinimalDeLaCategorie({ dateAppreciationIn: R.date(2022, 8, 1), categorieIn: R.inj("Etam", R.UNIT, 0), coefficientIn: BigInt(230), remunerationIn: BigInt(163400) });
+  result1__1 = { applicable: result__1.applicable, classificationConnue: result__1.classificationConnue, salaireMinimal: result__1.salaireMinimal, conforme: result__1.conforme, insuffisance: result__1.insuffisance };
+  etam__1 = R.present([result1__1, loc[109]] as const);
+  if (etam__1.tag === "Absent") {
+    R.error("NoValue", loc[105]);
+  }
+  else if (etam__1.tag === "Present") {
+    arg = etam__1.value;
+    etam = arg[0];
+  }
+  result__2 = salaireMinimalDeLaCategorie({ dateAppreciationIn: R.date(2022, 8, 1), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), coefficientIn: BigInt(95), remunerationIn: BigInt(200000) });
+  result1__2 = { applicable: result__2.applicable, classificationConnue: result__2.classificationConnue, salaireMinimal: result__2.salaireMinimal, conforme: result__2.conforme, insuffisance: result__2.insuffisance };
+  cadre__1 = R.present([result1__2, loc[110]] as const);
+  if (cadre__1.tag === "Absent") {
+    R.error("NoValue", loc[106]);
+  }
+  else if (cadre__1.tag === "Present") {
+    arg = cadre__1.value;
+    cadre = arg[0];
+  }
+  result__3 = salaireMinimalDeLaCategorie({ dateAppreciationIn: R.date(2022, 8, 1), categorieIn: R.inj("IngenieurOuCadre", R.UNIT, 1), coefficientIn: BigInt(95), remunerationIn: BigInt(3000000000) });
+  result1__3 = { applicable: result__3.applicable, classificationConnue: result__3.classificationConnue, salaireMinimal: result__3.salaireMinimal, conforme: result__3.conforme, insuffisance: result__3.insuffisance };
+  grand__1 = R.present([result1__3, loc[111]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[107]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[112]);
+  }
+  if ((!(etam.salaireMinimal === BigInt(163500)))) {
+    etam;
+    R.error("AssertionFailed", loc[113]);
+  }
+  if ((!(etam.insuffisance === BigInt(100)))) {
+    etam;
+    R.error("AssertionFailed", loc[114]);
+  }
+  if ((!cadre.classificationConnue)) {
+    cadre;
+    R.error("AssertionFailed", loc[115]);
+  }
+  if ((!(cadre.salaireMinimal === BigInt(203300)))) {
+    cadre;
+    R.error("AssertionFailed", loc[116]);
+  }
+  if ((!(cadre.insuffisance === BigInt(3300)))) {
+    cadre;
+    R.error("AssertionFailed", loc[117]);
+  }
+  if ((!grand.conforme)) {
+    grand;
+    R.error("AssertionFailed", loc[118]);
+  }
+  if ((!(grand.insuffisance === BigInt(0)))) {
+    grand;
+    R.error("AssertionFailed", loc[119]);
+  }
+  return { avant: avant, etam: etam, cadre: cadre, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1189,6 +1539,93 @@ export const __tests: Record<string, () => unknown> = {
     }
     testGrandMontantTest = testGrandMontant1;
     return testGrandMontantTest;
+  },
+  "TestSalaireMinimalDeLaCatégorie": () => {
+    let testSalaireMinimalDeLaCategorie1!: TestSalaireMinimalDeLaCategorie;
+    let testSalaireMinimalDeLaCategorieTest!: TestSalaireMinimalDeLaCategorie;
+    testSalaireMinimalDeLaCategorie1 = testSalaireMinimalDeLaCategorie({  });
+    if ((!(testSalaireMinimalDeLaCategorie1.avant.applicable === false))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.avant.classificationConnue === false))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for classification_connue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.avant.salaireMinimal === BigInt(0)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for salaire_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.avant.conforme === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.avant.insuffisance === BigInt(0)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.etam.applicable === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.etam.classificationConnue === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for classification_connue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.etam.salaireMinimal === BigInt(163500)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for salaire_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.etam.conforme === false))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.etam.insuffisance === BigInt(100)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.cadre.applicable === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.cadre.classificationConnue === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for classification_connue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.cadre.salaireMinimal === BigInt(203300)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for salaire_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.cadre.conforme === false))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.cadre.insuffisance === BigInt(3300)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.grand.applicable === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.grand.classificationConnue === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for classification_connue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.grand.salaireMinimal === BigInt(203300)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for salaire_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.grand.conforme === true))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSalaireMinimalDeLaCategorie1.grand.insuffisance === BigInt(0)))) {
+      testSalaireMinimalDeLaCategorie1;
+      R.error("AssertionFailed", loc[10], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+    }
+    testSalaireMinimalDeLaCategorieTest = testSalaireMinimalDeLaCategorie1;
+    return testSalaireMinimalDeLaCategorieTest;
   },
 }
 
