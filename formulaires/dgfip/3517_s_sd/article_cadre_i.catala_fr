@@ -1,0 +1,163 @@
+> Module Ca12_cadre_i
+
+> Usage de Ca12_2025_cadre_i
+
+> Usage de Ca12_2026_cadre_i
+
+## Formulaire n° 3517-S-SD, cadre I : TVA brute, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca12_2025_cadre_i, Ca12_2026_cadre_i). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application TvaBrute:
+  entrée millésime contenu entier
+  entrée taxes_lignes_5a_à_13 contenu liste de argent
+  entrée remboursements_provisionnels contenu argent
+  entrée tva_à_reverser contenu argent
+  entrée sommes_à_ajouter contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_i.TvaBrute
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_i.TvaBrute
+  résultat montant_négatif contenu booléen
+  résultat ligne_16 contenu argent
+  résultat ligne_17 contenu argent
+  résultat ligne_18 contenu argent
+  résultat ligne_ad contenu argent
+  résultat ligne_19 contenu argent
+```
+
+```catala
+champ d'application TvaBrute:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_i.TvaBrute avec {
+      -- taxes_lignes_5a_à_13: taxes_lignes_5a_à_13
+      -- remboursements_provisionnels: remboursements_provisionnels
+      -- tva_à_reverser: tva_à_reverser
+      -- sommes_à_ajouter: sommes_à_ajouter
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_i.TvaBrute avec {
+      -- taxes_lignes_5a_à_13: taxes_lignes_5a_à_13
+      -- remboursements_provisionnels: remboursements_provisionnels
+      -- tva_à_reverser: tva_à_reverser
+      -- sommes_à_ajouter: sommes_à_ajouter
+    }) sinon Absent
+  définition montant_négatif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_négatif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_négatif
+      -- Absent: impossible
+  définition ligne_16 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_16
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_16
+      -- Absent: impossible
+  définition ligne_17 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_17
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_17
+      -- Absent: impossible
+  définition ligne_18 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_18
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_18
+      -- Absent: impossible
+  définition ligne_ad égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ad
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ad
+      -- Absent: impossible
+  définition ligne_19 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_19
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_19
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTvaBrute:
+  résultat d_2025 contenu TvaBrute
+  résultat m_2025 contenu Ca12_2025_cadre_i.TvaBrute
+  résultat d_2026 contenu TvaBrute
+  résultat m_2026 contenu Ca12_2026_cadre_i.TvaBrute
+
+champ d'application TestTvaBrute:
+  définition d_2025 égal à résultat de TvaBrute avec {
+    -- millésime: 2025
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_i.TvaBrute avec {
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+  }
+  assertion d_2025.montant_négatif = m_2025.montant_négatif
+  assertion d_2025.ligne_16 = m_2025.ligne_16
+  assertion d_2025.ligne_17 = m_2025.ligne_17
+  assertion d_2025.ligne_18 = m_2025.ligne_18
+  assertion d_2025.ligne_ad = m_2025.ligne_ad
+  assertion d_2025.ligne_19 = m_2025.ligne_19
+  définition d_2026 égal à résultat de TvaBrute avec {
+    -- millésime: 2026
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_i.TvaBrute avec {
+    -- taxes_lignes_5a_à_13: [30 000 000 €]
+    -- remboursements_provisionnels: 30 000 000 €
+    -- tva_à_reverser: 30 000 000 €
+    -- sommes_à_ajouter: 30 000 000 €
+  }
+  assertion d_2026.montant_négatif = m_2026.montant_négatif
+  assertion d_2026.ligne_16 = m_2026.ligne_16
+  assertion d_2026.ligne_17 = m_2026.ligne_17
+  assertion d_2026.ligne_18 = m_2026.ligne_18
+  assertion d_2026.ligne_ad = m_2026.ligne_ad
+  assertion d_2026.ligne_19 = m_2026.ligne_19
+```
