@@ -1,5 +1,13 @@
 > Module Ccom_l227_1
 
+> Usage de Ccom_l225_3
+
+> Usage de Ccom_l225_131
+
+> Usage de Ccom_l225_144
+
+> Usage de Ccom_l225_205
+
 ## Code de commerce, article L227-1
 
 _Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
@@ -39,6 +47,14 @@ Lectures retenues : la date d'appréciation est le jour de la règle appliquée
 (pour L225-248, le jour de l'approbation des comptes) ; une règle non
 écartée est réputée compatible avec le chapitre VII, ce que le texte laisse
 à l'appréciation : le champ dit seulement qu'elle n'est pas écartée.
+
+Quatre champs lisent ensuite pour la société par actions simplifiée la
+règle des sociétés anonymes qui l'atteint ce jour-là, dans son module :
+LibérationÀLaConstitution (article L225-3), ÉmissionEnNuméraire
+(L225-131), LibérationÀLAugmentation (L225-144) et OppositionÀLaRéduction
+(L225-205). Chacun dit si la règle atteint la société (atteinte) et donne
+le résultat du champ de l'article, applicable seulement quand elle
+l'atteint et que l'article a une rédaction ce jour-là.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -86,6 +102,41 @@ déclaration champ d'application AssociéUnique:
   # L'associé unique exerce les pouvoirs dévolus aux associés lorsque le
   # chapitre prévoit une décision collective.
   résultat pouvoirs_exercés_par_l_associé_unique contenu booléen
+
+déclaration champ d'application LibérationÀLaConstitution:
+  # Jour de la souscription.
+  entrée date_appréciation contenu date
+  entrée date_d_immatriculation contenu date
+  entrée valeur_nominale_souscrite contenu argent
+  résultat atteinte contenu booléen
+  résultat applicable contenu booléen
+  résultat libération contenu Ccom_l225_3.LibérationÀLaConstitution
+
+déclaration champ d'application ÉmissionEnNuméraire:
+  # Jour de la décision d'augmentation.
+  entrée date_appréciation contenu date
+  entrée capital_non_libéré contenu argent
+  résultat atteinte contenu booléen
+  résultat applicable contenu booléen
+  résultat émission contenu Ccom_l225_131.ÉmissionEnNuméraire
+
+déclaration champ d'application LibérationÀLAugmentation:
+  # Jour de la souscription.
+  entrée date_appréciation contenu date
+  entrée date_augmentation_définitive contenu date
+  entrée valeur_nominale_souscrite contenu argent
+  entrée prime_d_émission contenu argent
+  résultat atteinte contenu booléen
+  résultat applicable contenu booléen
+  résultat libération contenu Ccom_l225_144.LibérationÀLAugmentation
+
+déclaration champ d'application OppositionÀLaRéduction:
+  # Jour du dépôt au greffe du procès-verbal.
+  entrée date_appréciation contenu date
+  entrée motivée_par_des_pertes contenu booléen
+  résultat atteinte contenu booléen
+  résultat applicable contenu booléen
+  résultat opposition contenu Ccom_l225_205.Opposition
 ```
 
 ### Texte applicable
@@ -571,6 +622,75 @@ champ d'application RègleDesSociétésAnonymes:
     -- n'importe quel: faux
 ```
 
+### Règles des sociétés anonymes lues pour la société par actions simplifiée
+
+« Dans la mesure où elles sont compatibles avec les dispositions
+particulières prévues par le présent chapitre, les règles concernant les
+sociétés anonymes [...] sont applicables à la société par actions
+simplifiée » (troisième alinéa) : la règle est lue dans son article quand
+le champ RègleDesSociétésAnonymes dit qu'elle n'est pas écartée.
+
+```catala
+champ d'application LibérationÀLaConstitution:
+  # Avant la première rédaction tenue, aucune règle n'atteint la société.
+  définition atteinte égal à
+    si (résultat de TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte
+    alors faux
+    sinon (résultat de RègleDesSociétésAnonymes avec {
+      -- date_appréciation: date_appréciation
+      -- disposition: ArticleL225_3 }).applicable
+  définition libération égal à résultat de Ccom_l225_3.LibérationÀLaConstitution avec {
+    -- date_appréciation: date_appréciation
+    -- date_d_immatriculation: date_d_immatriculation
+    -- valeur_nominale_souscrite: valeur_nominale_souscrite }
+  définition applicable égal à atteinte et libération.applicable
+
+champ d'application ÉmissionEnNuméraire:
+  # Avant la première rédaction tenue, aucune règle n'atteint la société.
+  définition atteinte égal à
+    si (résultat de TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte
+    alors faux
+    sinon (résultat de RègleDesSociétésAnonymes avec {
+      -- date_appréciation: date_appréciation
+      -- disposition: ArticleL225_131 }).applicable
+  définition émission égal à résultat de Ccom_l225_131.ÉmissionEnNuméraire avec {
+    -- date_appréciation: date_appréciation
+    -- capital_non_libéré: capital_non_libéré }
+  définition applicable égal à atteinte et émission.applicable
+
+champ d'application LibérationÀLAugmentation:
+  # Avant la première rédaction tenue, aucune règle n'atteint la société.
+  définition atteinte égal à
+    si (résultat de TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte
+    alors faux
+    sinon (résultat de RègleDesSociétésAnonymes avec {
+      -- date_appréciation: date_appréciation
+      -- disposition: ArticleL225_144 }).applicable
+  définition libération égal à résultat de Ccom_l225_144.LibérationÀLAugmentation avec {
+    -- date_appréciation: date_appréciation
+    -- date_augmentation_définitive: date_augmentation_définitive
+    -- valeur_nominale_souscrite: valeur_nominale_souscrite
+    -- prime_d_émission: prime_d_émission }
+  définition applicable égal à atteinte et libération.applicable
+
+champ d'application OppositionÀLaRéduction:
+  # Avant la première rédaction tenue, aucune règle n'atteint la société.
+  définition atteinte égal à
+    si (résultat de TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte
+    alors faux
+    sinon (résultat de RègleDesSociétésAnonymes avec {
+      -- date_appréciation: date_appréciation
+      -- disposition: ArticleL225_205 }).applicable
+  définition opposition égal à résultat de Ccom_l225_205.Opposition avec {
+    -- date_appréciation: date_appréciation
+    -- motivée_par_des_pertes: motivée_par_des_pertes }
+  définition applicable égal à atteinte et opposition.applicable
+```
+
 ### Tests
 
 ```catala
@@ -674,4 +794,43 @@ champ d'application TestCapitalEtSiège:
     { -- date_appréciation: |2025-01-01| -- disposition: ArticleL225_36 }).applicable
   assertion constitution_2009 et augmentation et libéré et réduction
   assertion non siège_2009 et non siège_2025
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRèglesLuesPourLaSAS:
+  résultat constitution contenu LibérationÀLaConstitution
+  résultat émission contenu ÉmissionEnNuméraire
+  résultat augmentation contenu LibérationÀLAugmentation
+  résultat réduction contenu OppositionÀLaRéduction
+  résultat avant contenu LibérationÀLaConstitution
+
+champ d'application TestRèglesLuesPourLaSAS:
+  # SAS constituée le 10 mars 2026, 30 000 000 € d'actions de numéraire
+  # (au-delà de 2^31 centimes) : la moitié à la souscription, le surplus
+  # dans les cinq ans de l'immatriculation.
+  définition constitution égal à résultat de LibérationÀLaConstitution avec {
+    -- date_appréciation: |2026-03-01| -- date_d_immatriculation: |2026-03-10|
+    -- valeur_nominale_souscrite: 30 000 000 € }
+  # Capital non entièrement libéré : pas d'émission en numéraire.
+  définition émission égal à résultat de ÉmissionEnNuméraire avec {
+    -- date_appréciation: |2026-12-31| -- capital_non_libéré: 500 € }
+  définition augmentation égal à résultat de LibérationÀLAugmentation avec {
+    -- date_appréciation: |2026-12-31| -- date_augmentation_définitive: |2027-01-05|
+    -- valeur_nominale_souscrite: 1 000 € -- prime_d_émission: 200 € }
+  définition réduction égal à résultat de OppositionÀLaRéduction avec {
+    -- date_appréciation: |2026-12-31| -- motivée_par_des_pertes: faux }
+  définition avant égal à résultat de LibérationÀLaConstitution avec {
+    -- date_appréciation: |2008-12-31| -- date_d_immatriculation: |2009-01-10|
+    -- valeur_nominale_souscrite: 1 000 € }
+  assertion constitution.atteinte et constitution.applicable
+  assertion constitution.libération.libération_minimale = 15 000 000 €
+  assertion constitution.libération.date_limite_du_surplus = |2031-03-10|
+  assertion émission.applicable et non émission.émission.émission_permise
+  assertion augmentation.applicable
+  # Le quart du nominal et toute la prime : 250 € + 200 €.
+  assertion augmentation.libération.libération_minimale = 450 €
+  assertion augmentation.libération.prime_intégralement_libérée
+  assertion réduction.applicable et réduction.opposition.opposition_ouverte
+  assertion non avant.atteinte et non avant.applicable
 ```
