@@ -1502,6 +1502,46 @@ champ d'application ExonérationsEtAbattements:
     + arrondi_de de ligne_993
 ```
 
+### Cases des listes
+
+Le champ d'application CasesDesListes donne les cases que les champs
+RésultatComptable (cadre A) et RésultatFiscal (cadre B) prennent dans
+chacune de leurs listes, dans leur ordre.
+
+```catala-metadata
+# Les cases du cadre B que le champ RésultatFiscal prend dans ses listes.
+déclaration énumération CaseDuCadreB:
+  -- Case316
+  -- Case318
+  -- Case322
+  -- Case324
+  -- Case330
+  -- Case251
+  -- Case998
+  -- Case999
+  -- Case997
+  -- Case342
+  -- Case350
+
+déclaration champ d'application CasesDesListes:
+  # La liste produits_d_exploitation de RésultatComptable (cadre A).
+  résultat produits_d_exploitation contenu liste de CaseDuFormulaire
+  # La liste charges_d_exploitation de RésultatComptable.
+  résultat charges_d_exploitation contenu liste de CaseDuFormulaire
+  # La liste réintégrations de RésultatFiscal (cadre B).
+  résultat réintégrations contenu liste de CaseDuCadreB
+  # La liste déductions de RésultatFiscal.
+  résultat déductions contenu liste de CaseDuCadreB
+```
+
+```catala
+champ d'application CasesDesListes:
+  définition produits_d_exploitation égal à [Case210; Case214; Case218; Case222; Case224; Case226; Case230]
+  définition charges_d_exploitation égal à [Case234; Case236; Case238; Case240; Case242; Case244; Case250; Case252; Case254; Case256; Case262]
+  définition réintégrations égal à [Case316; Case318; Case322; Case324; Case330; Case251; Case998; Case999]
+  définition déductions égal à [Case997; Case342; Case350]
+```
+
 ### Tests
 
 ```catala
@@ -1806,4 +1846,19 @@ champ d'application TestDépensesSomptuaires:
   définition r égal à résultat de LigneDuRetraitement avec
     { -- retraitement: DépensesSomptuaires }
   assertion r.ligne sous forme Ligne330 et r.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesListes:
+  résultat r contenu CasesDesListes
+
+champ d'application TestCasesDesListes:
+  définition r égal à résultat de CasesDesListes
+  assertion r.produits_d_exploitation = [Case210; Case214; Case218; Case222; Case224; Case226; Case230]
+  assertion nombre de r.charges_d_exploitation = 11
+  assertion nombre de r.réintégrations = 8
+  assertion nombre de r.déductions = 3
+  assertion r.réintégrations = [Case316; Case318; Case322; Case324; Case330; Case251; Case998; Case999]
+  assertion r.déductions = [Case997; Case342; Case350]
 ```

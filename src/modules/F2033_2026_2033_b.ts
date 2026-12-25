@@ -2,12 +2,14 @@
 // of the module, without its test scopes. Do not edit.
 export {
   CaseDont,
+  CaseDuCadreB,
   CaseDuFormulaire,
   ColonneDeLaCase,
   LigneDont,
   LigneDuTableau,
   Retraitement,
   RoleDeLaCase,
+  casesDesListes,
   casesDont,
   casesDuTableau,
   exonerationsEtAbattements,
@@ -18,6 +20,8 @@ export {
 } from '../generated/F2033_2026_2033_b.js'
 export type {
   CaseDuTableau,
+  CasesDesListes,
+  CasesDesListesIn,
   CasesDont,
   CasesDontIn,
   CasesDuTableau,

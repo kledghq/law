@@ -6,6 +6,7 @@ export {
   RoleDeLaCase,
   RubriqueDesTravaux,
   RubriqueDesVentes,
+  casesDesListes,
   casesDuTableau,
   classementDesTravaux,
   compteDeResultat,
@@ -13,6 +14,8 @@ export {
 } from '../generated/F2050_2026_2052.js'
 export type {
   CaseDuTableau,
+  CasesDesListes,
+  CasesDesListesIn,
   CasesDuTableau,
   CasesDuTableauIn,
   ClassementDesTravaux,

@@ -5,12 +5,15 @@ export {
   ColonneDeLaCase,
   RoleDeLaCase,
   RubriqueDesVentes,
+  casesDesListes,
   casesDuTableau,
   compteDeResultat,
   rubriquesDesVentes,
 } from '../generated/F2050_2025_2052.js'
 export type {
   CaseDuTableau,
+  CasesDesListes,
+  CasesDesListesIn,
   CasesDuTableau,
   CasesDuTableauIn,
   CompteDeResultat,

@@ -1347,6 +1347,89 @@ champ d'application CasesDont:
     non (existe r parmi renvois tel que non r.comprise)
 ```
 
+### Cases des listes
+
+Le champ d'application CasesDesListes donne les cases que le champ
+RésultatFiscal prend dans chacune de ses listes, dans leur ordre.
+
+```catala-metadata
+# Les cases que le champ RésultatFiscal prend dans ses listes (la case ØV,
+# « 0V » dans la notice, est Case0V ; 1F est Case1F).
+déclaration énumération CaseDUneListe:
+  -- WD
+  -- WE
+  -- WF
+  -- WG
+  -- RA
+  -- WI
+  -- WJ
+  -- XX
+  -- XZ
+  -- WL
+  -- L7
+  -- XY
+  -- I7
+  -- I8
+  -- ZN
+  -- WN
+  -- WO
+  -- XR
+  -- WQ
+  -- Y1
+  -- Y3
+  -- HT
+  -- L2
+  -- L5
+  -- Case0V
+  -- K3
+  -- PA
+  -- PP
+  -- Case1F
+  -- XC
+  -- PC
+  -- PB
+  -- WT
+  -- WU
+  -- WV
+  -- WH
+  -- WP
+  -- WW
+  -- XB
+  -- I6
+  -- WZ
+  -- XA
+  -- ZX
+  -- ZY
+  -- XD
+  -- XS
+  -- XG
+  -- Y2
+
+déclaration champ d'application CasesDesListes:
+  # La liste charges_non_admises (sous-total XE).
+  résultat charges_non_admises contenu liste de CaseDUneListe
+  # La liste provisions_amendes_charges_financières (sous-total XW).
+  résultat provisions_amendes_charges_financières contenu liste de CaseDUneListe
+  # La liste quotes_parts (sous-total K7).
+  résultat quotes_parts contenu liste de CaseDUneListe
+  # La liste autres_réintégrations.
+  résultat autres_réintégrations contenu liste de CaseDUneListe
+  # La liste abattements_et_exonérations (sous-total XF).
+  résultat abattements_et_exonérations contenu liste de CaseDUneListe
+  # La liste autres_déductions.
+  résultat autres_déductions contenu liste de CaseDUneListe
+```
+
+```catala
+champ d'application CasesDesListes:
+  définition charges_non_admises égal à [WD; WE; WF; WG; RA]
+  définition provisions_amendes_charges_financières égal à [WI; WJ; XX; XZ]
+  définition quotes_parts égal à [WL; L7]
+  définition autres_réintégrations égal à [XY; I7; I8; ZN; WN; WO; XR; WQ; Y1; Y3]
+  définition abattements_et_exonérations égal à [HT; L2; L5; Case0V; K3; PA; PP; Case1F; XC; PC; PB]
+  définition autres_déductions égal à [WT; WU; WV; WH; WP; WW; XB; I6; WZ; XA; ZX; ZY; XD; XS; XG; Y2]
+```
+
 ### Tests
 
 ```catala
@@ -1629,4 +1712,21 @@ champ d'application TestDépensesSomptuaires:
   définition r égal à résultat de LigneDuRetraitement avec
     { -- retraitement: DépensesSomptuaires }
   assertion r.ligne sous forme LigneWF et r.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDesListes:
+  résultat r contenu CasesDesListes
+
+champ d'application TestCasesDesListes:
+  définition r égal à résultat de CasesDesListes
+  assertion r.charges_non_admises = [WD; WE; WF; WG; RA]
+  assertion nombre de r.provisions_amendes_charges_financières = 4
+  assertion nombre de r.quotes_parts = 2
+  assertion nombre de r.autres_réintégrations = 10
+  assertion nombre de r.abattements_et_exonérations = 11
+  assertion nombre de r.autres_déductions = 16
+  assertion r.abattements_et_exonérations contient Case0V
+  assertion r.autres_déductions contient XG
 ```
