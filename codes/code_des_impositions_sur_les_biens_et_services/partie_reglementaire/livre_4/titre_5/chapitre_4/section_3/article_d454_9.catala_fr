@@ -3,6 +3,8 @@
 > Usage de Cibs_d161_27
 
 > Usage de Cibs_a161_28
+> Usage de Cgi_302_bis_ma
+> Usage de Cgian2_242_septies_a
 
 ## Code des impositions sur les biens et services, article D454-9
 
@@ -35,6 +37,23 @@ V de l'article 302 bis MA du code général des impôts (note de l'article L.
 454-29) : la date d'appréciation précède cet article, qui ne donne rien.
 Une seule rédaction, depuis le 1er janvier 2025 ; avant, pas de règle.
 
+Le champ DéclarationDesDépensesDeLAnnée donne le texte et l'échéance de la
+déclaration de la taxe des dépenses d'une année : à compter des dépenses de
+2025, le champ Déclaration du présent article ; pour les dépenses de 2024 et
+avant, le V de l'article 302 bis MA du code général des impôts (module
+Cgi_302_bis_ma : la taxe est déclarée avec la déclaration des opérations du
+mois de mars de l'année suivante), daté au régime mensuel ou trimestriel
+par l'article A. 161-28 (déclaration du mois de mars ou du premier
+trimestre, quand cet article est en vigueur au 31 mars) et au régime
+simplifié par l'échéance de la déclaration annuelle de l'exercice en cours
+au 31 mars (champ ÉchéanceDeLaDéclarationAnnuelle du module
+Cgian2_242_septies_a : articles 242 sexies, 242 septies A de l'annexe II ou
+A. 161-28). Lectures retenues : pour les dépenses de 2024 et avant, la
+clôture donnée est celle de l'exercice en cours au 31 mars de l'année
+suivante ; un autre régime que mensuel, trimestriel ou simplifié n'a pas
+d'échéance (Absent), de même que le régime mensuel ou trimestriel avant
+l'article A. 161-28 (article 39 de l'annexe IV, non tenu).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -59,6 +78,22 @@ déclaration champ d'application Déclaration:
   interne exercice_clos_31_décembre contenu booléen
   résultat applicable contenu booléen
   résultat période contenu optionnel de Cibs_d161_27.Période
+  résultat échéance contenu optionnel de date
+
+déclaration énumération TexteDeLaDéclaration:
+  -- AucunTexteDeLaDéclaration
+  -- Article302BisMA_V
+  -- ArticleD454_9
+
+déclaration champ d'application DéclarationDesDépensesDeLAnnée:
+  entrée année_des_dépenses contenu entier
+  entrée régime contenu Cibs_d161_27.Régime
+  # Clôture de l'exercice qui porte la taxe (régime simplifié).
+  entrée clôture_exercice contenu date
+  entrée jour_a161_29 contenu entier
+  interne fin_année contenu date
+  interne fin_mars contenu date
+  résultat texte_appliqué contenu TexteDeLaDéclaration
   résultat échéance contenu optionnel de date
 ```
 
@@ -139,6 +174,65 @@ champ d'application Déclaration:
       -- jour_a161_29: jour_a161_29 }).échéance
 ```
 
+### Déclaration de la taxe des dépenses d'une année, par le texte qui la régit
+
+```catala
+champ d'application DéclarationDesDépensesDeLAnnée:
+  définition fin_année égal à
+    Date.depuis_année_mois_jour de année_des_dépenses, 12, 31
+  définition fin_mars égal à
+    Date.depuis_année_mois_jour de (année_des_dépenses + 1), 3, 31
+  définition texte_appliqué égal à
+    si année_des_dépenses >= 2025 alors
+      (si (résultat de TexteApplicable avec
+            { -- date_appréciation: fin_année }).texte sous forme AucunTexte
+       alors AucunTexteDeLaDéclaration sinon ArticleD454_9)
+    sinon
+      (si (résultat de Cgi_302_bis_ma.TexteApplicable avec
+            { -- date_appréciation: fin_année }).texte
+          sous forme Cgi_302_bis_ma.Texte.AucunTexte
+       alors AucunTexteDeLaDéclaration sinon Article302BisMA_V)
+  définition échéance égal à
+    selon texte_appliqué sous forme
+    -- AucunTexteDeLaDéclaration: Absent
+    -- ArticleD454_9:
+      (résultat de Déclaration avec {
+        -- date_appréciation: fin_année -- régime: régime
+        -- clôture_exercice: clôture_exercice
+        -- jour_a161_29: jour_a161_29 }).échéance
+    -- Article302BisMA_V:
+      (selon régime sous forme
+       -- Cibs_d161_27.Régime.Simplifié:
+         (résultat de Cgian2_242_septies_a.ÉchéanceDeLaDéclarationAnnuelle avec {
+           -- clôture_exercice: clôture_exercice
+           -- année_civile:
+             Date.accès_mois de clôture_exercice = 12
+             et Date.accès_jour de clôture_exercice = 31 }).date_limite
+       -- Cibs_d161_27.Régime.Mensuel:
+         (si (résultat de Cibs_a161_28.TexteApplicable avec
+               { -- date_appréciation: fin_mars }).texte
+             sous forme Cibs_a161_28.Texte.AucunTexte
+          alors Absent
+          sinon (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+            -- date_appréciation: fin_mars
+            -- régime: Cibs_a161_28.Régime.MensuelOuTrimestriel
+            -- période: Cibs_a161_28.Période.MoisCivil
+            -- fin_période: fin_mars -- clôture_exercice: fin_mars
+            -- jour_a161_29: jour_a161_29 }).échéance)
+       -- Cibs_d161_27.Régime.Trimestriel:
+         (si (résultat de Cibs_a161_28.TexteApplicable avec
+               { -- date_appréciation: fin_mars }).texte
+             sous forme Cibs_a161_28.Texte.AucunTexte
+          alors Absent
+          sinon (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+            -- date_appréciation: fin_mars
+            -- régime: Cibs_a161_28.Régime.MensuelOuTrimestriel
+            -- période: Cibs_a161_28.Période.TrimestreCivil
+            -- fin_période: fin_mars -- clôture_exercice: fin_mars
+            -- jour_a161_29: jour_a161_29 }).échéance)
+       -- n'importe quel: Absent)
+```
+
 ### Tests
 
 ```catala
@@ -201,4 +295,48 @@ champ d'application TestÉchéances:
     -- date_appréciation: |2025-01-01| -- régime: Cibs_d161_27.Régime.Mensuel
     -- clôture_exercice: |2025-12-31| -- jour_a161_29: 15 }
   assertion premier.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDesDépensesDeLAnnée:
+  résultat mensuel_2024 contenu DéclarationDesDépensesDeLAnnée
+  résultat mensuel_2025 contenu DéclarationDesDépensesDeLAnnée
+  résultat simplifié_2024 contenu DéclarationDesDépensesDeLAnnée
+  résultat simplifié_juin_2023 contenu DéclarationDesDépensesDeLAnnée
+  résultat trimestriel_2023 contenu DéclarationDesDépensesDeLAnnée
+  résultat simplifié_2026 contenu DéclarationDesDépensesDeLAnnée
+  résultat avant contenu DéclarationDesDépensesDeLAnnée
+
+champ d'application TestDéclarationDesDépensesDeLAnnée:
+  définition mensuel_2024 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2024 -- régime: Cibs_d161_27.Régime.Mensuel
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 19 }
+  définition mensuel_2025 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2025 -- régime: Cibs_d161_27.Régime.Mensuel
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 19 }
+  définition simplifié_2024 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2024 -- régime: Cibs_d161_27.Régime.Simplifié
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 15 }
+  définition simplifié_juin_2023 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2023 -- régime: Cibs_d161_27.Régime.Simplifié
+    -- clôture_exercice: |2024-06-30| -- jour_a161_29: 15 }
+  définition trimestriel_2023 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2023 -- régime: Cibs_d161_27.Régime.Trimestriel
+    -- clôture_exercice: |2024-12-31| -- jour_a161_29: 15 }
+  définition simplifié_2026 égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2026 -- régime: Cibs_d161_27.Régime.Simplifié
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 15 }
+  définition avant égal à résultat de DéclarationDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2000 -- régime: Cibs_d161_27.Régime.Mensuel
+    -- clôture_exercice: |2000-12-31| -- jour_a161_29: 15 }
+  assertion mensuel_2024.texte_appliqué sous forme Article302BisMA_V
+  assertion mensuel_2024.échéance = Présent contenu |2025-04-19|
+  assertion mensuel_2025.texte_appliqué sous forme ArticleD454_9
+  assertion simplifié_2024.échéance = Présent contenu |2026-05-05|
+  assertion simplifié_juin_2023.échéance = Présent contenu |2024-09-30|
+  assertion trimestriel_2023.texte_appliqué sous forme Article302BisMA_V
+  assertion trimestriel_2023.échéance = Absent
+  assertion simplifié_2026.texte_appliqué sous forme ArticleD454_9
+  assertion avant.texte_appliqué sous forme AucunTexteDeLaDéclaration
 ```

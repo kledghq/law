@@ -2,11 +2,15 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  TexteDeLaDeclaration,
   declaration,
+  declarationDesDepensesDeLAnnee,
   texteApplicable,
 } from '../generated/Cibs_d454_9.js'
 export type {
   Declaration,
+  DeclarationDesDepensesDeLAnnee,
+  DeclarationDesDepensesDeLAnneeIn,
   DeclarationIn,
   TexteApplicable,
   TexteApplicableIn,
