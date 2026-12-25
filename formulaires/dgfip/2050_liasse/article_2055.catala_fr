@@ -1,5 +1,7 @@
 > Module F2050_2055
 
+> Usage de F2050_2055_types
+
 > Usage de F2050_2025_2055
 
 > Usage de F2050_2026_2055
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2050_2055_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -95,6 +99,98 @@ champ d'application PostesDAmortissements:
     -- Absent:
       selon champ_2026 sous forme
       -- Présent contenu r: r.total_fin
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application AmortissementsTechniques:
+  entrée millésime contenu entier
+  entrée incorporelles_début contenu liste de argent
+  entrée incorporelles_dotations contenu liste de argent
+  entrée incorporelles_diminutions contenu liste de argent
+  entrée corporelles_début contenu liste de argent
+  entrée corporelles_dotations contenu liste de argent
+  entrée corporelles_diminutions contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2055.AmortissementsTechniques
+  interne champ_2026 contenu optionnel de F2050_2026_2055.AmortissementsTechniques
+  résultat incorporelles contenu PostesDAmortissements
+  résultat corporelles contenu PostesDAmortissements
+  résultat montant_négatif contenu booléen
+  résultat ligne_0n contenu argent
+  résultat ligne_0p contenu argent
+  résultat ligne_0q contenu argent
+  résultat ligne_0r contenu argent
+```
+
+```catala
+champ d'application AmortissementsTechniques:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.AmortissementsTechniques avec {
+      -- incorporelles_début: incorporelles_début
+      -- incorporelles_dotations: incorporelles_dotations
+      -- incorporelles_diminutions: incorporelles_diminutions
+      -- corporelles_début: corporelles_début
+      -- corporelles_dotations: corporelles_dotations
+      -- corporelles_diminutions: corporelles_diminutions
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.AmortissementsTechniques avec {
+      -- incorporelles_début: incorporelles_début
+      -- incorporelles_dotations: incorporelles_dotations
+      -- incorporelles_diminutions: incorporelles_diminutions
+      -- corporelles_début: corporelles_début
+      -- corporelles_dotations: corporelles_dotations
+      -- corporelles_diminutions: corporelles_diminutions
+    }) sinon Absent
+  définition incorporelles égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDAmortissements { -- fin: r.incorporelles.fin -- montant_négatif: r.incorporelles.montant_négatif -- total_début: r.incorporelles.total_début -- total_dotations: r.incorporelles.total_dotations -- total_diminutions: r.incorporelles.total_diminutions -- total_fin: r.incorporelles.total_fin }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDAmortissements { -- fin: r.incorporelles.fin -- montant_négatif: r.incorporelles.montant_négatif -- total_début: r.incorporelles.total_début -- total_dotations: r.incorporelles.total_dotations -- total_diminutions: r.incorporelles.total_diminutions -- total_fin: r.incorporelles.total_fin }
+      -- Absent: impossible
+  définition corporelles égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDAmortissements { -- fin: r.corporelles.fin -- montant_négatif: r.corporelles.montant_négatif -- total_début: r.corporelles.total_début -- total_dotations: r.corporelles.total_dotations -- total_diminutions: r.corporelles.total_diminutions -- total_fin: r.corporelles.total_fin }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDAmortissements { -- fin: r.corporelles.fin -- montant_négatif: r.corporelles.montant_négatif -- total_début: r.corporelles.total_début -- total_dotations: r.corporelles.total_dotations -- total_diminutions: r.corporelles.total_diminutions -- total_fin: r.corporelles.total_fin }
+      -- Absent: impossible
+  définition montant_négatif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_négatif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_négatif
+      -- Absent: impossible
+  définition ligne_0n égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0n
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0n
+      -- Absent: impossible
+  définition ligne_0p égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0p
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0p
+      -- Absent: impossible
+  définition ligne_0q égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0q
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0q
+      -- Absent: impossible
+  définition ligne_0r égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_0r
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_0r
       -- Absent: impossible
 ```
 
@@ -199,6 +295,184 @@ champ d'application PostesDérogatoires:
 ```
 
 ```catala-metadata
+déclaration champ d'application AmortissementsDérogatoires:
+  entrée millésime contenu entier
+  entrée incorporelles_dotations_durée contenu liste de argent
+  entrée incorporelles_dotations_dégressif contenu liste de argent
+  entrée incorporelles_dotations_exceptionnel contenu liste de argent
+  entrée incorporelles_reprises_durée contenu liste de argent
+  entrée incorporelles_reprises_dégressif contenu liste de argent
+  entrée incorporelles_reprises_exceptionnel contenu liste de argent
+  entrée corporelles_dotations_durée contenu liste de argent
+  entrée corporelles_dotations_dégressif contenu liste de argent
+  entrée corporelles_dotations_exceptionnel contenu liste de argent
+  entrée corporelles_reprises_durée contenu liste de argent
+  entrée corporelles_reprises_dégressif contenu liste de argent
+  entrée corporelles_reprises_exceptionnel contenu liste de argent
+  entrée ligne_nl contenu argent
+  entrée ligne_nm contenu argent
+  entrée ligne_tm contenu argent
+  entrée ligne_tn contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2055.AmortissementsDérogatoires
+  interne champ_2026 contenu optionnel de F2050_2026_2055.AmortissementsDérogatoires
+  résultat incorporelles contenu PostesDérogatoires
+  résultat corporelles contenu PostesDérogatoires
+  résultat ligne_no contenu argent
+  résultat ligne_np contenu argent
+  résultat ligne_nq contenu argent
+  résultat ligne_nr contenu argent
+  résultat ligne_ns contenu argent
+  résultat ligne_nt contenu argent
+  résultat ligne_nu contenu argent
+  résultat ligne_nv contenu argent
+  résultat ligne_nw contenu argent
+  résultat ligne_ny contenu argent
+  résultat ligne_nz contenu argent
+  résultat concorde_avec_le_2056 contenu booléen
+```
+
+```catala
+champ d'application AmortissementsDérogatoires:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.AmortissementsDérogatoires avec {
+      -- incorporelles_dotations_durée: incorporelles_dotations_durée
+      -- incorporelles_dotations_dégressif: incorporelles_dotations_dégressif
+      -- incorporelles_dotations_exceptionnel: incorporelles_dotations_exceptionnel
+      -- incorporelles_reprises_durée: incorporelles_reprises_durée
+      -- incorporelles_reprises_dégressif: incorporelles_reprises_dégressif
+      -- incorporelles_reprises_exceptionnel: incorporelles_reprises_exceptionnel
+      -- corporelles_dotations_durée: corporelles_dotations_durée
+      -- corporelles_dotations_dégressif: corporelles_dotations_dégressif
+      -- corporelles_dotations_exceptionnel: corporelles_dotations_exceptionnel
+      -- corporelles_reprises_durée: corporelles_reprises_durée
+      -- corporelles_reprises_dégressif: corporelles_reprises_dégressif
+      -- corporelles_reprises_exceptionnel: corporelles_reprises_exceptionnel
+      -- ligne_nl: ligne_nl
+      -- ligne_nm: ligne_nm
+      -- ligne_tm: ligne_tm
+      -- ligne_tn: ligne_tn
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.AmortissementsDérogatoires avec {
+      -- incorporelles_dotations_durée: incorporelles_dotations_durée
+      -- incorporelles_dotations_dégressif: incorporelles_dotations_dégressif
+      -- incorporelles_dotations_exceptionnel: incorporelles_dotations_exceptionnel
+      -- incorporelles_reprises_durée: incorporelles_reprises_durée
+      -- incorporelles_reprises_dégressif: incorporelles_reprises_dégressif
+      -- incorporelles_reprises_exceptionnel: incorporelles_reprises_exceptionnel
+      -- corporelles_dotations_durée: corporelles_dotations_durée
+      -- corporelles_dotations_dégressif: corporelles_dotations_dégressif
+      -- corporelles_dotations_exceptionnel: corporelles_dotations_exceptionnel
+      -- corporelles_reprises_durée: corporelles_reprises_durée
+      -- corporelles_reprises_dégressif: corporelles_reprises_dégressif
+      -- corporelles_reprises_exceptionnel: corporelles_reprises_exceptionnel
+      -- ligne_nl: ligne_nl
+      -- ligne_nm: ligne_nm
+      -- ligne_tm: ligne_tm
+      -- ligne_tn: ligne_tn
+    }) sinon Absent
+  définition incorporelles égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDérogatoires { -- mouvements_nets: r.incorporelles.mouvements_nets -- total_dotations_durée: r.incorporelles.total_dotations_durée -- total_dotations_dégressif: r.incorporelles.total_dotations_dégressif -- total_dotations_exceptionnel: r.incorporelles.total_dotations_exceptionnel -- total_reprises_durée: r.incorporelles.total_reprises_durée -- total_reprises_dégressif: r.incorporelles.total_reprises_dégressif -- total_reprises_exceptionnel: r.incorporelles.total_reprises_exceptionnel -- total_mouvement_net: r.incorporelles.total_mouvement_net }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDérogatoires { -- mouvements_nets: r.incorporelles.mouvements_nets -- total_dotations_durée: r.incorporelles.total_dotations_durée -- total_dotations_dégressif: r.incorporelles.total_dotations_dégressif -- total_dotations_exceptionnel: r.incorporelles.total_dotations_exceptionnel -- total_reprises_durée: r.incorporelles.total_reprises_durée -- total_reprises_dégressif: r.incorporelles.total_reprises_dégressif -- total_reprises_exceptionnel: r.incorporelles.total_reprises_exceptionnel -- total_mouvement_net: r.incorporelles.total_mouvement_net }
+      -- Absent: impossible
+  définition corporelles égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDérogatoires { -- mouvements_nets: r.corporelles.mouvements_nets -- total_dotations_durée: r.corporelles.total_dotations_durée -- total_dotations_dégressif: r.corporelles.total_dotations_dégressif -- total_dotations_exceptionnel: r.corporelles.total_dotations_exceptionnel -- total_reprises_durée: r.corporelles.total_reprises_durée -- total_reprises_dégressif: r.corporelles.total_reprises_dégressif -- total_reprises_exceptionnel: r.corporelles.total_reprises_exceptionnel -- total_mouvement_net: r.corporelles.total_mouvement_net }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDérogatoires { -- mouvements_nets: r.corporelles.mouvements_nets -- total_dotations_durée: r.corporelles.total_dotations_durée -- total_dotations_dégressif: r.corporelles.total_dotations_dégressif -- total_dotations_exceptionnel: r.corporelles.total_dotations_exceptionnel -- total_reprises_durée: r.corporelles.total_reprises_durée -- total_reprises_dégressif: r.corporelles.total_reprises_dégressif -- total_reprises_exceptionnel: r.corporelles.total_reprises_exceptionnel -- total_mouvement_net: r.corporelles.total_mouvement_net }
+      -- Absent: impossible
+  définition ligne_no égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_no
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_no
+      -- Absent: impossible
+  définition ligne_np égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_np
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_np
+      -- Absent: impossible
+  définition ligne_nq égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_nq
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_nq
+      -- Absent: impossible
+  définition ligne_nr égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_nr
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_nr
+      -- Absent: impossible
+  définition ligne_ns égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ns
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ns
+      -- Absent: impossible
+  définition ligne_nt égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_nt
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_nt
+      -- Absent: impossible
+  définition ligne_nu égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_nu
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_nu
+      -- Absent: impossible
+  définition ligne_nv égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_nv
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_nv
+      -- Absent: impossible
+  définition ligne_nw égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_nw
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_nw
+      -- Absent: impossible
+  définition ligne_ny égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ny
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ny
+      -- Absent: impossible
+  définition ligne_nz égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_nz
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_nz
+      -- Absent: impossible
+  définition concorde_avec_le_2056 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.concorde_avec_le_2056
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.concorde_avec_le_2056
+      -- Absent: impossible
+```
+
+```catala-metadata
 déclaration champ d'application ChargesRéparties:
   entrée millésime contenu entier
   entrée frais_d_émission_début contenu argent
@@ -247,6 +521,173 @@ champ d'application ChargesRéparties:
     -- Absent:
       selon champ_2026 sous forme
       -- Présent contenu r: r.ligne_sr
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ColonnesDuCadreB:
+  entrée millésime contenu entier
+  entrée colonne contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2055.ColonnesDuCadreB
+  interne champ_2026 contenu optionnel de F2050_2026_2055.ColonnesDuCadreB
+  résultat mouvement contenu F2050_2055_types.Mouvement
+  résultat origine contenu F2050_2055_types.Origine
+  résultat colonne_de_la_dotation_des_frais contenu entier
+  résultat colonne_de_la_reprise_des_frais contenu entier
+  résultat case_de_la_dotation_des_frais contenu F2050_2055_types.CaseDesFraisDAcquisition
+  résultat case_de_la_reprise_des_frais contenu F2050_2055_types.CaseDesFraisDAcquisition
+  résultat case_du_mouvement_net_des_frais contenu F2050_2055_types.CaseDesFraisDAcquisition
+```
+
+```catala
+champ d'application ColonnesDuCadreB:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.ColonnesDuCadreB avec {
+      -- colonne: colonne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.ColonnesDuCadreB avec {
+      -- colonne: colonne
+    }) sinon Absent
+  définition mouvement égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.mouvement
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.mouvement
+      -- Absent: impossible
+  définition origine égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.origine
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.origine
+      -- Absent: impossible
+  définition colonne_de_la_dotation_des_frais égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.colonne_de_la_dotation_des_frais
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.colonne_de_la_dotation_des_frais
+      -- Absent: impossible
+  définition colonne_de_la_reprise_des_frais égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.colonne_de_la_reprise_des_frais
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.colonne_de_la_reprise_des_frais
+      -- Absent: impossible
+  définition case_de_la_dotation_des_frais égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_de_la_dotation_des_frais
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_de_la_dotation_des_frais
+      -- Absent: impossible
+  définition case_de_la_reprise_des_frais égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_de_la_reprise_des_frais
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_de_la_reprise_des_frais
+      -- Absent: impossible
+  définition case_du_mouvement_net_des_frais égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_du_mouvement_net_des_frais
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_du_mouvement_net_des_frais
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LignesDuTableau:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2055.LignesDuTableau
+  interne champ_2026 contenu optionnel de F2050_2026_2055.LignesDuTableau
+  résultat lignes contenu liste de F2050_2055_types.Ligne
+```
+
+```catala
+champ d'application LignesDuTableau:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.LignesDuTableau avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.LignesDuTableau avec {
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LignesDuCompte:
+  entrée millésime contenu entier
+  entrée débuts_du_numéro contenu liste de entier
+  entrée solde_débiteur contenu booléen
+  interne champ_2025 contenu optionnel de F2050_2025_2055.LignesDuCompte
+  interne champ_2026 contenu optionnel de F2050_2026_2055.LignesDuCompte
+  résultat lignes contenu liste de F2050_2055_types.Ligne
+```
+
+```catala
+champ d'application LignesDuCompte:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CaseDuPoste:
+  entrée millésime contenu entier
+  entrée poste contenu F2050_2055_types.PosteDuCadreA
+  entrée colonne contenu F2050_2055_types.ColonneDuCadreA
+  interne champ_2025 contenu optionnel de F2050_2025_2055.CaseDuPoste
+  interne champ_2026 contenu optionnel de F2050_2026_2055.CaseDuPoste
+  résultat case contenu F2050_2055_types.CaseDuCadreA
+```
+
+```catala
+champ d'application CaseDuPoste:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2055.CaseDuPoste avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2055.CaseDuPoste avec {
+      -- poste: poste
+      -- colonne: colonne
+    }) sinon Absent
+  définition case égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case
       -- Absent: impossible
 ```
 
@@ -305,6 +746,85 @@ champ d'application TestPostesDAmortissements:
   assertion d_2026.total_dotations = m_2026.total_dotations
   assertion d_2026.total_diminutions = m_2026.total_diminutions
   assertion d_2026.total_fin = m_2026.total_fin
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmortissementsTechniques:
+  résultat d_2025 contenu AmortissementsTechniques
+  résultat m_2025 contenu F2050_2025_2055.AmortissementsTechniques
+  résultat d_2026 contenu AmortissementsTechniques
+  résultat m_2026 contenu F2050_2026_2055.AmortissementsTechniques
+
+champ d'application TestAmortissementsTechniques:
+  définition d_2025 égal à résultat de AmortissementsTechniques avec {
+    -- millésime: 2025
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_dotations: [30 000 000 €]
+    -- incorporelles_diminutions: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_dotations: [30 000 000 €]
+    -- corporelles_diminutions: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.AmortissementsTechniques avec {
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_dotations: [30 000 000 €]
+    -- incorporelles_diminutions: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_dotations: [30 000 000 €]
+    -- corporelles_diminutions: [30 000 000 €]
+  }
+  assertion d_2025.incorporelles.fin = m_2025.incorporelles.fin
+  assertion d_2025.incorporelles.montant_négatif = m_2025.incorporelles.montant_négatif
+  assertion d_2025.incorporelles.total_début = m_2025.incorporelles.total_début
+  assertion d_2025.incorporelles.total_dotations = m_2025.incorporelles.total_dotations
+  assertion d_2025.incorporelles.total_diminutions = m_2025.incorporelles.total_diminutions
+  assertion d_2025.incorporelles.total_fin = m_2025.incorporelles.total_fin
+  assertion d_2025.corporelles.fin = m_2025.corporelles.fin
+  assertion d_2025.corporelles.montant_négatif = m_2025.corporelles.montant_négatif
+  assertion d_2025.corporelles.total_début = m_2025.corporelles.total_début
+  assertion d_2025.corporelles.total_dotations = m_2025.corporelles.total_dotations
+  assertion d_2025.corporelles.total_diminutions = m_2025.corporelles.total_diminutions
+  assertion d_2025.corporelles.total_fin = m_2025.corporelles.total_fin
+  assertion d_2025.montant_négatif = m_2025.montant_négatif
+  assertion d_2025.ligne_0n = m_2025.ligne_0n
+  assertion d_2025.ligne_0p = m_2025.ligne_0p
+  assertion d_2025.ligne_0q = m_2025.ligne_0q
+  assertion d_2025.ligne_0r = m_2025.ligne_0r
+  définition d_2026 égal à résultat de AmortissementsTechniques avec {
+    -- millésime: 2026
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_dotations: [30 000 000 €]
+    -- incorporelles_diminutions: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_dotations: [30 000 000 €]
+    -- corporelles_diminutions: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.AmortissementsTechniques avec {
+    -- incorporelles_début: [30 000 000 €]
+    -- incorporelles_dotations: [30 000 000 €]
+    -- incorporelles_diminutions: [30 000 000 €]
+    -- corporelles_début: [30 000 000 €]
+    -- corporelles_dotations: [30 000 000 €]
+    -- corporelles_diminutions: [30 000 000 €]
+  }
+  assertion d_2026.incorporelles.fin = m_2026.incorporelles.fin
+  assertion d_2026.incorporelles.montant_négatif = m_2026.incorporelles.montant_négatif
+  assertion d_2026.incorporelles.total_début = m_2026.incorporelles.total_début
+  assertion d_2026.incorporelles.total_dotations = m_2026.incorporelles.total_dotations
+  assertion d_2026.incorporelles.total_diminutions = m_2026.incorporelles.total_diminutions
+  assertion d_2026.incorporelles.total_fin = m_2026.incorporelles.total_fin
+  assertion d_2026.corporelles.fin = m_2026.corporelles.fin
+  assertion d_2026.corporelles.montant_négatif = m_2026.corporelles.montant_négatif
+  assertion d_2026.corporelles.total_début = m_2026.corporelles.total_début
+  assertion d_2026.corporelles.total_dotations = m_2026.corporelles.total_dotations
+  assertion d_2026.corporelles.total_diminutions = m_2026.corporelles.total_diminutions
+  assertion d_2026.corporelles.total_fin = m_2026.corporelles.total_fin
+  assertion d_2026.montant_négatif = m_2026.montant_négatif
+  assertion d_2026.ligne_0n = m_2026.ligne_0n
+  assertion d_2026.ligne_0p = m_2026.ligne_0p
+  assertion d_2026.ligne_0q = m_2026.ligne_0q
+  assertion d_2026.ligne_0r = m_2026.ligne_0r
 ```
 
 ```catala
@@ -370,6 +890,147 @@ champ d'application TestPostesDérogatoires:
 
 ```catala
 #[test]
+déclaration champ d'application TestAmortissementsDérogatoires:
+  résultat d_2025 contenu AmortissementsDérogatoires
+  résultat m_2025 contenu F2050_2025_2055.AmortissementsDérogatoires
+  résultat d_2026 contenu AmortissementsDérogatoires
+  résultat m_2026 contenu F2050_2026_2055.AmortissementsDérogatoires
+
+champ d'application TestAmortissementsDérogatoires:
+  définition d_2025 égal à résultat de AmortissementsDérogatoires avec {
+    -- millésime: 2025
+    -- incorporelles_dotations_durée: [30 000 000 €]
+    -- incorporelles_dotations_dégressif: [30 000 000 €]
+    -- incorporelles_dotations_exceptionnel: [30 000 000 €]
+    -- incorporelles_reprises_durée: [30 000 000 €]
+    -- incorporelles_reprises_dégressif: [30 000 000 €]
+    -- incorporelles_reprises_exceptionnel: [30 000 000 €]
+    -- corporelles_dotations_durée: [30 000 000 €]
+    -- corporelles_dotations_dégressif: [30 000 000 €]
+    -- corporelles_dotations_exceptionnel: [30 000 000 €]
+    -- corporelles_reprises_durée: [30 000 000 €]
+    -- corporelles_reprises_dégressif: [30 000 000 €]
+    -- corporelles_reprises_exceptionnel: [30 000 000 €]
+    -- ligne_nl: 30 000 000 €
+    -- ligne_nm: 30 000 000 €
+    -- ligne_tm: 30 000 000 €
+    -- ligne_tn: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.AmortissementsDérogatoires avec {
+    -- incorporelles_dotations_durée: [30 000 000 €]
+    -- incorporelles_dotations_dégressif: [30 000 000 €]
+    -- incorporelles_dotations_exceptionnel: [30 000 000 €]
+    -- incorporelles_reprises_durée: [30 000 000 €]
+    -- incorporelles_reprises_dégressif: [30 000 000 €]
+    -- incorporelles_reprises_exceptionnel: [30 000 000 €]
+    -- corporelles_dotations_durée: [30 000 000 €]
+    -- corporelles_dotations_dégressif: [30 000 000 €]
+    -- corporelles_dotations_exceptionnel: [30 000 000 €]
+    -- corporelles_reprises_durée: [30 000 000 €]
+    -- corporelles_reprises_dégressif: [30 000 000 €]
+    -- corporelles_reprises_exceptionnel: [30 000 000 €]
+    -- ligne_nl: 30 000 000 €
+    -- ligne_nm: 30 000 000 €
+    -- ligne_tm: 30 000 000 €
+    -- ligne_tn: 30 000 000 €
+  }
+  assertion d_2025.incorporelles.mouvements_nets = m_2025.incorporelles.mouvements_nets
+  assertion d_2025.incorporelles.total_dotations_durée = m_2025.incorporelles.total_dotations_durée
+  assertion d_2025.incorporelles.total_dotations_dégressif = m_2025.incorporelles.total_dotations_dégressif
+  assertion d_2025.incorporelles.total_dotations_exceptionnel = m_2025.incorporelles.total_dotations_exceptionnel
+  assertion d_2025.incorporelles.total_reprises_durée = m_2025.incorporelles.total_reprises_durée
+  assertion d_2025.incorporelles.total_reprises_dégressif = m_2025.incorporelles.total_reprises_dégressif
+  assertion d_2025.incorporelles.total_reprises_exceptionnel = m_2025.incorporelles.total_reprises_exceptionnel
+  assertion d_2025.incorporelles.total_mouvement_net = m_2025.incorporelles.total_mouvement_net
+  assertion d_2025.corporelles.mouvements_nets = m_2025.corporelles.mouvements_nets
+  assertion d_2025.corporelles.total_dotations_durée = m_2025.corporelles.total_dotations_durée
+  assertion d_2025.corporelles.total_dotations_dégressif = m_2025.corporelles.total_dotations_dégressif
+  assertion d_2025.corporelles.total_dotations_exceptionnel = m_2025.corporelles.total_dotations_exceptionnel
+  assertion d_2025.corporelles.total_reprises_durée = m_2025.corporelles.total_reprises_durée
+  assertion d_2025.corporelles.total_reprises_dégressif = m_2025.corporelles.total_reprises_dégressif
+  assertion d_2025.corporelles.total_reprises_exceptionnel = m_2025.corporelles.total_reprises_exceptionnel
+  assertion d_2025.corporelles.total_mouvement_net = m_2025.corporelles.total_mouvement_net
+  assertion d_2025.ligne_no = m_2025.ligne_no
+  assertion d_2025.ligne_np = m_2025.ligne_np
+  assertion d_2025.ligne_nq = m_2025.ligne_nq
+  assertion d_2025.ligne_nr = m_2025.ligne_nr
+  assertion d_2025.ligne_ns = m_2025.ligne_ns
+  assertion d_2025.ligne_nt = m_2025.ligne_nt
+  assertion d_2025.ligne_nu = m_2025.ligne_nu
+  assertion d_2025.ligne_nv = m_2025.ligne_nv
+  assertion d_2025.ligne_nw = m_2025.ligne_nw
+  assertion d_2025.ligne_ny = m_2025.ligne_ny
+  assertion d_2025.ligne_nz = m_2025.ligne_nz
+  assertion d_2025.concorde_avec_le_2056 = m_2025.concorde_avec_le_2056
+  définition d_2026 égal à résultat de AmortissementsDérogatoires avec {
+    -- millésime: 2026
+    -- incorporelles_dotations_durée: [30 000 000 €]
+    -- incorporelles_dotations_dégressif: [30 000 000 €]
+    -- incorporelles_dotations_exceptionnel: [30 000 000 €]
+    -- incorporelles_reprises_durée: [30 000 000 €]
+    -- incorporelles_reprises_dégressif: [30 000 000 €]
+    -- incorporelles_reprises_exceptionnel: [30 000 000 €]
+    -- corporelles_dotations_durée: [30 000 000 €]
+    -- corporelles_dotations_dégressif: [30 000 000 €]
+    -- corporelles_dotations_exceptionnel: [30 000 000 €]
+    -- corporelles_reprises_durée: [30 000 000 €]
+    -- corporelles_reprises_dégressif: [30 000 000 €]
+    -- corporelles_reprises_exceptionnel: [30 000 000 €]
+    -- ligne_nl: 30 000 000 €
+    -- ligne_nm: 30 000 000 €
+    -- ligne_tm: 30 000 000 €
+    -- ligne_tn: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.AmortissementsDérogatoires avec {
+    -- incorporelles_dotations_durée: [30 000 000 €]
+    -- incorporelles_dotations_dégressif: [30 000 000 €]
+    -- incorporelles_dotations_exceptionnel: [30 000 000 €]
+    -- incorporelles_reprises_durée: [30 000 000 €]
+    -- incorporelles_reprises_dégressif: [30 000 000 €]
+    -- incorporelles_reprises_exceptionnel: [30 000 000 €]
+    -- corporelles_dotations_durée: [30 000 000 €]
+    -- corporelles_dotations_dégressif: [30 000 000 €]
+    -- corporelles_dotations_exceptionnel: [30 000 000 €]
+    -- corporelles_reprises_durée: [30 000 000 €]
+    -- corporelles_reprises_dégressif: [30 000 000 €]
+    -- corporelles_reprises_exceptionnel: [30 000 000 €]
+    -- ligne_nl: 30 000 000 €
+    -- ligne_nm: 30 000 000 €
+    -- ligne_tm: 30 000 000 €
+    -- ligne_tn: 30 000 000 €
+  }
+  assertion d_2026.incorporelles.mouvements_nets = m_2026.incorporelles.mouvements_nets
+  assertion d_2026.incorporelles.total_dotations_durée = m_2026.incorporelles.total_dotations_durée
+  assertion d_2026.incorporelles.total_dotations_dégressif = m_2026.incorporelles.total_dotations_dégressif
+  assertion d_2026.incorporelles.total_dotations_exceptionnel = m_2026.incorporelles.total_dotations_exceptionnel
+  assertion d_2026.incorporelles.total_reprises_durée = m_2026.incorporelles.total_reprises_durée
+  assertion d_2026.incorporelles.total_reprises_dégressif = m_2026.incorporelles.total_reprises_dégressif
+  assertion d_2026.incorporelles.total_reprises_exceptionnel = m_2026.incorporelles.total_reprises_exceptionnel
+  assertion d_2026.incorporelles.total_mouvement_net = m_2026.incorporelles.total_mouvement_net
+  assertion d_2026.corporelles.mouvements_nets = m_2026.corporelles.mouvements_nets
+  assertion d_2026.corporelles.total_dotations_durée = m_2026.corporelles.total_dotations_durée
+  assertion d_2026.corporelles.total_dotations_dégressif = m_2026.corporelles.total_dotations_dégressif
+  assertion d_2026.corporelles.total_dotations_exceptionnel = m_2026.corporelles.total_dotations_exceptionnel
+  assertion d_2026.corporelles.total_reprises_durée = m_2026.corporelles.total_reprises_durée
+  assertion d_2026.corporelles.total_reprises_dégressif = m_2026.corporelles.total_reprises_dégressif
+  assertion d_2026.corporelles.total_reprises_exceptionnel = m_2026.corporelles.total_reprises_exceptionnel
+  assertion d_2026.corporelles.total_mouvement_net = m_2026.corporelles.total_mouvement_net
+  assertion d_2026.ligne_no = m_2026.ligne_no
+  assertion d_2026.ligne_np = m_2026.ligne_np
+  assertion d_2026.ligne_nq = m_2026.ligne_nq
+  assertion d_2026.ligne_nr = m_2026.ligne_nr
+  assertion d_2026.ligne_ns = m_2026.ligne_ns
+  assertion d_2026.ligne_nt = m_2026.ligne_nt
+  assertion d_2026.ligne_nu = m_2026.ligne_nu
+  assertion d_2026.ligne_nv = m_2026.ligne_nv
+  assertion d_2026.ligne_nw = m_2026.ligne_nw
+  assertion d_2026.ligne_ny = m_2026.ligne_ny
+  assertion d_2026.ligne_nz = m_2026.ligne_nz
+  assertion d_2026.concorde_avec_le_2056 = m_2026.concorde_avec_le_2056
+```
+
+```catala
+#[test]
 déclaration champ d'application TestChargesRéparties:
   résultat d_2025 contenu ChargesRéparties
   résultat m_2025 contenu F2050_2025_2055.ChargesRéparties
@@ -415,4 +1076,128 @@ champ d'application TestChargesRéparties:
   }
   assertion d_2026.ligne_z8 = m_2026.ligne_z8
   assertion d_2026.ligne_sr = m_2026.ligne_sr
+```
+
+```catala
+#[test]
+déclaration champ d'application TestColonnesDuCadreB:
+  résultat d_2025 contenu ColonnesDuCadreB
+  résultat m_2025 contenu F2050_2025_2055.ColonnesDuCadreB
+  résultat d_2026 contenu ColonnesDuCadreB
+  résultat m_2026 contenu F2050_2026_2055.ColonnesDuCadreB
+
+champ d'application TestColonnesDuCadreB:
+  définition d_2025 égal à résultat de ColonnesDuCadreB avec {
+    -- millésime: 2025
+    -- colonne: 2
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.ColonnesDuCadreB avec {
+    -- colonne: 2
+  }
+  assertion d_2025.mouvement = m_2025.mouvement
+  assertion d_2025.origine = m_2025.origine
+  assertion d_2025.colonne_de_la_dotation_des_frais = m_2025.colonne_de_la_dotation_des_frais
+  assertion d_2025.colonne_de_la_reprise_des_frais = m_2025.colonne_de_la_reprise_des_frais
+  assertion d_2025.case_de_la_dotation_des_frais = m_2025.case_de_la_dotation_des_frais
+  assertion d_2025.case_de_la_reprise_des_frais = m_2025.case_de_la_reprise_des_frais
+  assertion d_2025.case_du_mouvement_net_des_frais = m_2025.case_du_mouvement_net_des_frais
+  définition d_2026 égal à résultat de ColonnesDuCadreB avec {
+    -- millésime: 2026
+    -- colonne: 2
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.ColonnesDuCadreB avec {
+    -- colonne: 2
+  }
+  assertion d_2026.mouvement = m_2026.mouvement
+  assertion d_2026.origine = m_2026.origine
+  assertion d_2026.colonne_de_la_dotation_des_frais = m_2026.colonne_de_la_dotation_des_frais
+  assertion d_2026.colonne_de_la_reprise_des_frais = m_2026.colonne_de_la_reprise_des_frais
+  assertion d_2026.case_de_la_dotation_des_frais = m_2026.case_de_la_dotation_des_frais
+  assertion d_2026.case_de_la_reprise_des_frais = m_2026.case_de_la_reprise_des_frais
+  assertion d_2026.case_du_mouvement_net_des_frais = m_2026.case_du_mouvement_net_des_frais
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuTableau:
+  résultat d_2025 contenu LignesDuTableau
+  résultat m_2025 contenu F2050_2025_2055.LignesDuTableau
+  résultat d_2026 contenu LignesDuTableau
+  résultat m_2026 contenu F2050_2026_2055.LignesDuTableau
+
+champ d'application TestLignesDuTableau:
+  définition d_2025 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.LignesDuTableau avec {
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.LignesDuTableau avec {
+  }
+  assertion d_2026.lignes = m_2026.lignes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuCompte:
+  résultat d_2025 contenu LignesDuCompte
+  résultat m_2025 contenu F2050_2025_2055.LignesDuCompte
+  résultat d_2026 contenu LignesDuCompte
+  résultat m_2026 contenu F2050_2026_2055.LignesDuCompte
+
+champ d'application TestLignesDuCompte:
+  définition d_2025 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2025
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2026
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2026.lignes = m_2026.lignes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCaseDuPoste:
+  résultat d_2025 contenu CaseDuPoste
+  résultat m_2025 contenu F2050_2025_2055.CaseDuPoste
+  résultat d_2026 contenu CaseDuPoste
+  résultat m_2026 contenu F2050_2026_2055.CaseDuPoste
+
+champ d'application TestCaseDuPoste:
+  définition d_2025 égal à résultat de CaseDuPoste avec {
+    -- millésime: 2025
+    -- poste: F2050_2055_types.PosteDuCadreA.FraisDÉtablissement
+    -- colonne: F2050_2055_types.ColonneDuCadreA.Début
+  }
+  définition m_2025 égal à résultat de F2050_2025_2055.CaseDuPoste avec {
+    -- poste: F2050_2055_types.PosteDuCadreA.FraisDÉtablissement
+    -- colonne: F2050_2055_types.ColonneDuCadreA.Début
+  }
+  assertion d_2025.case = m_2025.case
+  définition d_2026 égal à résultat de CaseDuPoste avec {
+    -- millésime: 2026
+    -- poste: F2050_2055_types.PosteDuCadreA.FraisDÉtablissement
+    -- colonne: F2050_2055_types.ColonneDuCadreA.Début
+  }
+  définition m_2026 égal à résultat de F2050_2026_2055.CaseDuPoste avec {
+    -- poste: F2050_2055_types.PosteDuCadreA.FraisDÉtablissement
+    -- colonne: F2050_2055_types.ColonneDuCadreA.Début
+  }
+  assertion d_2026.case = m_2026.case
 ```

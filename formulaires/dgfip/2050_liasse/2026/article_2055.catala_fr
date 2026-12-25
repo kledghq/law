@@ -1,5 +1,7 @@
 > Module F2050_2026_2055
 
+> Usage de F2050_2055_types
+
 > Usage de F2050_2026_arrondis
 
 ## Formulaire n° 2050-LIASSE 2026, tableau n° 2055-SD : Amortissements
@@ -168,32 +170,17 @@ déclaration champ d'application ChargesRéparties:
   résultat ligne_z8 contenu argent
   résultat ligne_sr contenu argent
 
-déclaration énumération Mouvement:
-  -- Dotation
-  -- Reprise
-
-déclaration énumération Origine:
-  # « Différentiel de durée et autres ».
-  -- DifférentielDeDuréeEtAutres
-  -- ModeDégressif
-  -- AmortissementFiscalExceptionnel
-
-déclaration énumération CaseDesFraisDAcquisition:
-  -- CaseNL
-  -- CaseNM
-  -- CaseNO
-
 déclaration champ d'application ColonnesDuCadreB:
   # Une colonne de 1 à 6.
   entrée colonne contenu entier
-  résultat mouvement contenu Mouvement
-  résultat origine contenu Origine
+  résultat mouvement contenu F2050_2055_types.Mouvement
+  résultat origine contenu F2050_2055_types.Origine
   # Frais d'acquisition de titres de participations (total III).
   résultat colonne_de_la_dotation_des_frais contenu entier
   résultat colonne_de_la_reprise_des_frais contenu entier
-  résultat case_de_la_dotation_des_frais contenu CaseDesFraisDAcquisition
-  résultat case_de_la_reprise_des_frais contenu CaseDesFraisDAcquisition
-  résultat case_du_mouvement_net_des_frais contenu CaseDesFraisDAcquisition
+  résultat case_de_la_dotation_des_frais contenu F2050_2055_types.CaseDesFraisDAcquisition
+  résultat case_de_la_reprise_des_frais contenu F2050_2055_types.CaseDesFraisDAcquisition
+  résultat case_du_mouvement_net_des_frais contenu F2050_2055_types.CaseDesFraisDAcquisition
 ```
 
 ```catala
@@ -662,48 +649,8 @@ une ligne sans tel compte n'en a pas. LignesDuCompte donne les lignes d'un
 compte.
 
 ```catala-metadata
-déclaration énumération CaseDuFormulaire:
-  -- Z9
-  -- Z8
-  -- SP
-  -- SR
-
-déclaration énumération LigneDuTableau:
-  # « Frais d'émission d'emprunt à étaler »
-  -- FraisDÉmissionDEmprunt
-  # « Primes de remboursement des obligations »
-  -- PrimesDeRemboursement
-
-déclaration énumération RôleDeLaLigne:
-  -- Montant
-  -- Total
-  # Une part du montant d'une autre ligne.
-  -- Dont contenu LigneDuTableau
-
-déclaration énumération CadreDuTableau:
-  -- CadreC
-
-déclaration énumération SoldeRetenu:
-  -- TousSoldes
-  -- SoldeDébiteur
-  -- SoldeCréditeur
-
-déclaration structure Ligne:
-  donnée ligne contenu LigneDuTableau
-  donnée cadre contenu CadreDuTableau
-  # Les cases de la ligne, dans l'ordre des colonnes.
-  donnée cases contenu liste de CaseDuFormulaire
-  donnée rôle contenu RôleDeLaLigne
-  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
-  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
-  donnée comptes contenu liste de entier
-  donnée sauf contenu liste de entier
-  donnée solde contenu SoldeRetenu
-  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
-  donnée sous_condition contenu booléen
-
 déclaration champ d'application LignesDuTableau:
-  résultat lignes contenu liste de Ligne
+  résultat lignes contenu liste de F2050_2055_types.Ligne
 
 déclaration champ d'application LignesDuCompte:
   # Les nombres formés par les premiers chiffres du numéro (4456 : [4; 44; 445; 4456]).
@@ -711,16 +658,16 @@ déclaration champ d'application LignesDuCompte:
   # Le solde du compte est débiteur (faux : créditeur).
   entrée solde_débiteur contenu booléen
   interne tableau contenu LignesDuTableau
-  résultat lignes contenu liste de Ligne
+  résultat lignes contenu liste de F2050_2055_types.Ligne
 ```
 
 ```catala
 champ d'application LignesDuTableau:
   définition lignes égal à [
     # poste « Frais d'émission des emprunts » : 481.
-    Ligne { -- ligne: FraisDÉmissionDEmprunt -- cadre: CadreC -- cases: [Z9; Z8] -- rôle: Montant -- comptes: [481] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
+    F2050_2055_types.Ligne { -- ligne: FraisDÉmissionDEmprunt -- cadre: CadreC -- cases: [Z9; Z8] -- rôle: Montant -- comptes: [481] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux };
     # poste « Primes de remboursement des emprunts » : 169.
-    Ligne { -- ligne: PrimesDeRemboursement -- cadre: CadreC -- cases: [SP; SR] -- rôle: Montant -- comptes: [169] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
+    F2050_2055_types.Ligne { -- ligne: PrimesDeRemboursement -- cadre: CadreC -- cases: [SP; SR] -- rôle: Montant -- comptes: [169] -- sauf: [] -- solde: TousSoldes -- sous_condition: faux }
   ]
 
 champ d'application LignesDuCompte:
@@ -746,95 +693,10 @@ imprimée sur la ligne du poste. Le rattachement d'un compte à un poste reste
 au déclarant : ni le tableau ni la notice ne donnent de comptes.
 
 ```catala-metadata
-déclaration énumération PosteDuCadreA:
-  -- FraisDÉtablissement
-  -- FondsCommercial
-  -- AutresIncorporelles
-  -- TotalIncorporelles
-  -- Terrains
-  -- ConstructionsSurSolPropre
-  -- ConstructionsSurSolDAutrui
-  -- AménagementsDesConstructions
-  -- InstallationsTechniques
-  -- AménagementsDivers
-  -- MatérielDeTransport
-  -- MatérielDeBureau
-  -- AutresCorporelles
-  -- TotalCorporelles
-  -- TotalGénéral
-
-déclaration énumération ColonneDuCadreA:
-  -- Début
-  -- Dotations
-  -- Diminutions
-  -- Fin
-
-déclaration énumération CaseDuCadreA:
-  -- CaseCY
-  -- CaseEL
-  -- CaseEM
-  -- CaseEN
-  -- CaseRE
-  -- CaseRF
-  -- CaseRI
-  -- CaseRJ
-  -- CasePE
-  -- CasePF
-  -- CasePG
-  -- CasePH
-  -- CaseRK
-  -- CaseRM
-  -- CaseRN
-  -- CaseRO
-  -- CasePI
-  -- CasePJ
-  -- CasePK
-  -- CasePL
-  -- CasePM
-  -- CasePN
-  -- CasePO
-  -- CasePQ
-  -- CasePR
-  -- CasePS
-  -- CasePT
-  -- CasePU
-  -- CasePV
-  -- CasePW
-  -- CasePX
-  -- CasePY
-  -- CasePZ
-  -- CaseQA
-  -- CaseQB
-  -- CaseQC
-  -- CaseQD
-  -- CaseQE
-  -- CaseQF
-  -- CaseQG
-  -- CaseQH
-  -- CaseQI
-  -- CaseQJ
-  -- CaseQK
-  -- CaseQL
-  -- CaseQM
-  -- CaseQN
-  -- CaseQO
-  -- CaseQP
-  -- CaseQR
-  -- CaseQS
-  -- CaseQT
-  -- CaseQU
-  -- CaseQV
-  -- CaseQW
-  -- CaseQX
-  -- Case0N
-  -- Case0P
-  -- Case0Q
-  -- Case0R
-
 déclaration champ d'application CaseDuPoste:
-  entrée poste contenu PosteDuCadreA
-  entrée colonne contenu ColonneDuCadreA
-  résultat case contenu CaseDuCadreA
+  entrée poste contenu F2050_2055_types.PosteDuCadreA
+  entrée colonne contenu F2050_2055_types.ColonneDuCadreA
+  résultat case contenu F2050_2055_types.CaseDuCadreA
 ```
 
 ```catala
