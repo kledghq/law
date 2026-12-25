@@ -1,5 +1,7 @@
 > Module Pcg_1221_67
 
+> Usage de Pcg_1221_65
+
 ## PCG (règlement ANC n° 2014-03), article 1221-67
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
@@ -20,6 +22,13 @@ irrécouvrable sans caractère habituel (que l'article 1221-65 ne range pas au
 compte 654) va au compte 678 seulement si elle est exceptionnelle ; sinon le
 texte ne nomme pas de compte.
 
+Le champ CompteDeLaPerte lit ensemble l'article 1221-65 et le présent
+article pour la perte sur une créance irrécouvrable : habituelle compte tenu
+de l'activité, elle va au compte 654 (subdivision 6541 pour une créance de
+l'exercice, 6544 pour une créance des exercices antérieurs, article
+1221-65) ; non habituelle et exceptionnelle par sa nature, au compte 678
+(présent article) ; ni l'un ni l'autre, aucun compte (absent).
+
 ```catala-metadata
 déclaration champ d'application ChargeExceptionnelle:
   # La charge se rapporte au résultat exceptionnel (article 513-5).
@@ -34,6 +43,13 @@ déclaration champ d'application ChargeExceptionnelle:
 déclaration champ d'application ChargeSurExerciceAntérieur:
   résultat compte_en_cours_de_période contenu entier
   résultat réimputation_en_fin_d_exercice contenu booléen
+
+déclaration champ d'application CompteDeLaPerte:
+  entrée caractère_habituel contenu booléen
+  # La perte, non habituelle, est exceptionnelle par sa nature.
+  entrée exceptionnelle contenu booléen
+  entrée créance_de_l_exercice contenu booléen
+  résultat compte contenu optionnel de entier
 ```
 
 ```catala
@@ -65,6 +81,20 @@ En cours de période, les entités peuvent utiliser le compte 672 pour
 enregistrer les charges sur exercices antérieurs à condition de les réimputer,
 en fin d'exercice, selon leur affectation, dans les charges d'exploitation,
 les charges financières et les charges exceptionnelles.
+
+### Perte sur créance irrécouvrable
+
+```catala
+champ d'application CompteDeLaPerte:
+  définition compte égal à
+    soit perte égal à résultat de Pcg_1221_65.PerteSurCréance avec {
+      -- caractère_habituel: caractère_habituel
+      -- créance_de_l_exercice: créance_de_l_exercice } dans
+    si perte.au_compte_654 alors perte.subdivision
+    sinon (résultat de ChargeExceptionnelle avec {
+      -- exceptionnelle: exceptionnelle
+      -- distinguée_à_l_écriture: vrai }).compte
+```
 
 ### Tests
 
@@ -112,4 +142,31 @@ déclaration champ d'application TestExercicesAntérieurs:
 champ d'application TestExercicesAntérieurs:
   définition r égal à résultat de ChargeSurExerciceAntérieur
   assertion r.compte_en_cours_de_période = 672
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCompteDeLaPerte:
+  résultat de_l_exercice contenu CompteDeLaPerte
+  résultat antérieure contenu CompteDeLaPerte
+  résultat exceptionnelle contenu CompteDeLaPerte
+  résultat aucune contenu CompteDeLaPerte
+
+champ d'application TestCompteDeLaPerte:
+  définition de_l_exercice égal à résultat de CompteDeLaPerte avec {
+    -- caractère_habituel: vrai -- exceptionnelle: faux
+    -- créance_de_l_exercice: vrai }
+  définition antérieure égal à résultat de CompteDeLaPerte avec {
+    -- caractère_habituel: vrai -- exceptionnelle: faux
+    -- créance_de_l_exercice: faux }
+  définition exceptionnelle égal à résultat de CompteDeLaPerte avec {
+    -- caractère_habituel: faux -- exceptionnelle: vrai
+    -- créance_de_l_exercice: vrai }
+  définition aucune égal à résultat de CompteDeLaPerte avec {
+    -- caractère_habituel: faux -- exceptionnelle: faux
+    -- créance_de_l_exercice: vrai }
+  assertion de_l_exercice.compte = Présent contenu 6541
+  assertion antérieure.compte = Présent contenu 6544
+  assertion exceptionnelle.compte = Présent contenu 678
+  assertion aucune.compte = Absent
 ```
