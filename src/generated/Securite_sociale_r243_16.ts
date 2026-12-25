@@ -17,60 +17,113 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as securiteSocialeR243_18 from "./Securite_sociale_r243_18.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 29, 12, 29, 17, ["Code de la sécurité sociale, article R243-16"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 38, 12, 38, 20, ["Code de la sécurité sociale, article R243-16"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 39, 12, 39, 24, ["Code de la sécurité sociale, article R243-16"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 40, 12, 40, 24, ["Code de la sécurité sociale, article R243-16"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 41, 12, 41, 26, ["Code de la sécurité sociale, article R243-16"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 42, 12, 42, 31, ["Code de la sécurité sociale, article R243-16"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 43, 12, 43, 37, ["Code de la sécurité sociale, article R243-16"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 44, 12, 44, 22, ["Code de la sécurité sociale, article R243-16"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 52, 27, 52, 37, ["Texte applicable", "Code de la sécurité sociale, article R243-16"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 57, 22, 57, 54, ["Texte applicable", "Code de la sécurité sociale, article R243-16"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 62, 22, 62, 54, ["Texte applicable", "Code de la sécurité sociale, article R243-16"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 86, 5, 87, 57, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 90, 5, 90, 10, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 90, 5, 90, 54, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 96, 34, 96, 65, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 101, 34, 101, 67, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 104, 5, 112, 16, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 114, 41, 114, 67, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 116, 5, 116, 63, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 117, 32, 117, 79, ["Règles", "Code de la sécurité sociale, article R243-16"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 125, 12, 125, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 129, 5, 130, 52, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 131, 3, 131, 40, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 137, 12, 137, 19, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 138, 12, 138, 19, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 139, 12, 139, 30, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 140, 12, 140, 23, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 141, 12, 141, 19, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 142, 12, 142, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 143, 12, 143, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 146, 29, 148, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 149, 3, 149, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 150, 3, 150, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 151, 29, 153, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 154, 3, 154, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 155, 40, 157, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 158, 3, 158, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 159, 3, 159, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 161, 33, 163, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 164, 3, 164, 43, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 165, 29, 167, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 168, 3, 168, 37, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 170, 27, 172, 66, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 173, 3, 173, 38, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 174, 3, 174, 43, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 175, 27, 177, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 178, 3, 178, 31, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 184, 12, 184, 20, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 185, 12, 185, 18, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 188, 30, 189, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 190, 3, 190, 65, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 191, 28, 192, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
-const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 193, 3, 193, 63, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 35, 12, 35, 17, ["Code de la sécurité sociale, article R243-16"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 44, 12, 44, 20, ["Code de la sécurité sociale, article R243-16"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 45, 12, 45, 24, ["Code de la sécurité sociale, article R243-16"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 46, 12, 46, 24, ["Code de la sécurité sociale, article R243-16"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 47, 12, 47, 26, ["Code de la sécurité sociale, article R243-16"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 48, 12, 48, 31, ["Code de la sécurité sociale, article R243-16"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 49, 12, 49, 37, ["Code de la sécurité sociale, article R243-16"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 50, 12, 50, 22, ["Code de la sécurité sociale, article R243-16"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 65, 12, 65, 19, ["Code de la sécurité sociale, article R243-16"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 66, 12, 66, 22, ["Code de la sécurité sociale, article R243-16"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 67, 12, 67, 24, ["Code de la sécurité sociale, article R243-16"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 68, 12, 68, 24, ["Code de la sécurité sociale, article R243-16"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 69, 12, 69, 26, ["Code de la sécurité sociale, article R243-16"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 70, 12, 70, 31, ["Code de la sécurité sociale, article R243-16"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 71, 12, 71, 37, ["Code de la sécurité sociale, article R243-16"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 72, 12, 72, 22, ["Code de la sécurité sociale, article R243-16"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 80, 27, 80, 37, ["Texte applicable", "Code de la sécurité sociale, article R243-16"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 85, 22, 85, 54, ["Texte applicable", "Code de la sécurité sociale, article R243-16"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 90, 22, 90, 54, ["Texte applicable", "Code de la sécurité sociale, article R243-16"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 114, 5, 115, 57, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 118, 5, 118, 10, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 118, 5, 118, 54, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 124, 34, 124, 65, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 129, 34, 129, 67, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 132, 5, 140, 16, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 142, 41, 142, 67, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 144, 5, 144, 63, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 145, 32, 145, 79, ["Règles", "Code de la sécurité sociale, article R243-16"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 153, 5, 154, 57, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 156, 5, 160, 36, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 162, 5, 166, 36, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 168, 5, 173, 23, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 168, 8, 168, 13, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 174, 32, 174, 69, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 176, 5, 179, 44, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 178, 24, 178, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 179, 24, 179, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 181, 5, 184, 44, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 183, 24, 183, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 184, 24, 184, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 186, 5, 189, 46, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 188, 24, 188, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 189, 24, 189, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 191, 5, 194, 51, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 193, 24, 193, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 194, 24, 194, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 196, 5, 199, 57, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 198, 24, 198, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 199, 24, 199, 31, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 201, 5, 201, 52, ["Majoration du jour", "Code de la sécurité sociale, article R243-16"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 209, 12, 209, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 213, 5, 214, 52, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 215, 3, 215, 40, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 221, 12, 221, 19, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 222, 12, 222, 19, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 223, 12, 223, 30, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 224, 12, 224, 23, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 225, 12, 225, 19, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 226, 12, 226, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 227, 12, 227, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 230, 29, 232, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 233, 3, 233, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 234, 3, 234, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 235, 29, 237, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 238, 3, 238, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 239, 40, 241, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 242, 3, 242, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 243, 3, 243, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 245, 33, 247, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 248, 3, 248, 43, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 249, 29, 251, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 252, 3, 252, 37, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 254, 27, 256, 66, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 257, 3, 257, 38, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 258, 3, 258, 43, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 259, 27, 261, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 262, 3, 262, 31, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 268, 12, 268, 20, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 269, 12, 269, 18, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 272, 30, 273, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 274, 3, 274, 65, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 275, 28, 276, 50, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 277, 3, 277, 63, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 283, 12, 283, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 284, 12, 284, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 285, 12, 285, 19, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 286, 12, 286, 17, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 287, 12, 287, 18, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 290, 27, 292, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 294, 27, 296, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 297, 29, 299, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 300, 27, 302, 62, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 304, 28, 306, 66, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 307, 3, 307, 33, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 308, 3, 308, 35, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 309, 3, 309, 52, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 310, 3, 310, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 311, 3, 311, 91, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 312, 3, 312, 46, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 313, 3, 313, 54, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 314, 3, 314, 52, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 315, 3, 315, 39, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 316, 3, 316, 53, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 317, 3, 317, 38, ["Tests", "Code de la sécurité sociale, article R243-16"])
+const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_en_conseil_d/livre_2/titre_4/chapitre_3/section_1/sous_section_1/article_r243_16.catala_fr", 318, 3, 318, 57, ["Tests", "Code de la sécurité sociale, article R243-16"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -82,12 +135,33 @@ export const Texte = {
   Securitesocialer24316_2020_01_01: (v: R.Unit): Texte => R.inj("Securitesocialer24316_2020_01_01", v, 2),
 } as const
 
+export type ArticleMajoration =
+  | R.Enum<"AucunArticle", R.Unit>
+  | R.Enum<"ArticleR243_16", R.Unit>
+  | R.Enum<"ArticleR243_18", R.Unit>;
+export const ArticleMajoration = {
+  AucunArticle: (v: R.Unit): ArticleMajoration => R.inj("AucunArticle", v, 0),
+  ArticleR243_16: (v: R.Unit): ArticleMajoration => R.inj("ArticleR243_16", v, 1),
+  ArticleR243_18: (v: R.Unit): ArticleMajoration => R.inj("ArticleR243_18", v, 2),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface MajorationDeRetard {
   readonly concerne: boolean;
+  readonly tauxInitial: R.Decimal;
+  readonly tauxMensuel: R.Decimal;
+  readonly nombreDeMois: R.Integer;
+  readonly majorationInitiale: R.Money;
+  readonly majorationComplementaire: R.Money;
+  readonly majoration: R.Money;
+}
+
+export interface MajorationDuJour {
+  readonly article: ArticleMajoration;
+  readonly applicable: boolean;
   readonly tauxInitial: R.Decimal;
   readonly tauxMensuel: R.Decimal;
   readonly nombreDeMois: R.Integer;
@@ -115,11 +189,26 @@ export interface TestVersions {
   readonly jour0: Texte;
 }
 
+export interface TestMajorationDuJour {
+  readonly avant: MajorationDuJour;
+  readonly r2017: MajorationDuJour;
+  readonly fin2019: MajorationDuJour;
+  readonly r2020: MajorationDuJour;
+  readonly grande: MajorationDuJour;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
 export interface MajorationDeRetardIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly dateExigibiliteIn: R.CDate;
+  readonly datePaiementIn: R.CDate;
+  readonly cotisationsIn: R.Money;
+}
+
+export interface MajorationDuJourIn {
   readonly dateAppreciationIn: R.CDate;
   readonly dateExigibiliteIn: R.CDate;
   readonly datePaiementIn: R.CDate;
@@ -135,7 +224,10 @@ export interface TestMajorationIn {
 export interface TestVersionsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52];
+export interface TestMajorationDuJourIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -147,13 +239,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Securitesocialer24316_2020_01_01", R.UNIT, 2), loc[10]] as const);
+    texte1__1 = R.present([R.inj("Securitesocialer24316_2020_01_01", R.UNIT, 2), loc[18]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2016, 11, 24)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialer24316_2016_11_24", R.UNIT, 1), loc[9]] as const);
+      texte1 = R.present([R.inj("Securitesocialer24316_2016_11_24", R.UNIT, 1), loc[17]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -163,7 +255,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[16]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -214,9 +306,9 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
   cotisations = majorationDeRetardIn.cotisationsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[19]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[20]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -231,7 +323,7 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
   else if (concerne1.tag === "Securitesocialer24316_2020_01_01") {
     concerne__1 = (R.compareDate(datePaiement, dateExigibilite) > 0);
   }
-  concerne__2 = R.present([concerne__1, loc[13]] as const);
+  concerne__2 = R.present([concerne__1, loc[21]] as const);
   if (concerne__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -244,7 +336,7 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
   } else {
      tauxInitial__1 = R.Decimal.of("0");
   }
-  tauxInitial__2 = R.present([tauxInitial__1, loc[14]] as const);
+  tauxInitial__2 = R.present([tauxInitial__1, loc[22]] as const);
   if (tauxInitial__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -257,7 +349,7 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
   } else {
      tauxMensuel__1 = R.Decimal.of("0");
   }
-  tauxMensuel__2 = R.present([tauxMensuel__1, loc[15]] as const);
+  tauxMensuel__2 = R.present([tauxMensuel__1, loc[23]] as const);
   if (tauxMensuel__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -275,7 +367,7 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
         nombreDeMois__1 = (n + BigInt(1));
      }
   }
-  nombreDeMois__2 = R.present([nombreDeMois__1, loc[16]] as const);
+  nombreDeMois__2 = R.present([nombreDeMois__1, loc[24]] as const);
   if (nombreDeMois__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -283,7 +375,7 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
     arg = nombreDeMois__2.value;
     nombreDeMois = arg[0];
   }
-  majorationInitiale__1 = R.present([R.multMonRat(cotisations, tauxInitial), loc[17]] as const);
+  majorationInitiale__1 = R.present([R.multMonRat(cotisations, tauxInitial), loc[25]] as const);
   if (majorationInitiale__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -291,7 +383,7 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
     arg = majorationInitiale__1.value;
     majorationInitiale = arg[0];
   }
-  majorationComplementaire__1 = R.present([R.multMonRat(cotisations, R.mulRat(tauxMensuel, R.decimalOfInteger(nombreDeMois))), loc[18]] as const);
+  majorationComplementaire__1 = R.present([R.multMonRat(cotisations, R.mulRat(tauxMensuel, R.decimalOfInteger(nombreDeMois))), loc[26]] as const);
   if (majorationComplementaire__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -299,7 +391,7 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
     arg = majorationComplementaire__1.value;
     majorationComplementaire = arg[0];
   }
-  majoration__1 = R.present([(majorationInitiale + majorationComplementaire), loc[19]] as const);
+  majoration__1 = R.present([(majorationInitiale + majorationComplementaire), loc[27]] as const);
   if (majoration__1.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -308,6 +400,305 @@ export function majorationDeRetard(majorationDeRetardIn: MajorationDeRetardIn): 
     majoration = arg[0];
   }
   return { concerne: concerne, tauxInitial: tauxInitial, tauxMensuel: tauxMensuel, nombreDeMois: nombreDeMois, majorationInitiale: majorationInitiale, majorationComplementaire: majorationComplementaire, majoration: majoration };
+}
+
+export function majorationDuJour(majorationDuJourIn: MajorationDuJourIn): MajorationDuJour {
+  let dateAppreciation!: R.CDate;
+  let dateExigibilite!: R.CDate;
+  let datePaiement!: R.CDate;
+  let cotisations!: R.Money;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let r243_16!: R.Option<readonly [MajorationDeRetard, R.SourcePosition]>;
+  let result__1!: MajorationDeRetard;
+  let result1__1!: MajorationDeRetard;
+  let r243_18!: R.Option<readonly [securiteSocialeR243_18.MajorationDeRetard, R.SourcePosition]>;
+  let result__2!: securiteSocialeR243_18.MajorationDeRetard;
+  let result1__2!: securiteSocialeR243_18.MajorationDeRetard;
+  let article!: ArticleMajoration;
+  let article__1!: ArticleMajoration;
+  let article1!: boolean;
+  let article1__1!: Texte;
+  let arg!: any;
+  let article1__2!: boolean;
+  let result__3!: securiteSocialeR243_18.TexteApplicable;
+  let result1__3!: securiteSocialeR243_18.TexteApplicable;
+  let article12!: securiteSocialeR243_18.Texte;
+  let article__2!: R.Option<readonly [ArticleMajoration, R.SourcePosition]>;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let tauxInitial!: R.Decimal;
+  let tauxInitial__1!: R.Decimal;
+  let tauxInitial1!: any;
+  let tauxInitial__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxMensuel!: R.Decimal;
+  let tauxMensuel__1!: R.Decimal;
+  let tauxMensuel1!: any;
+  let tauxMensuel__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let nombreDeMois!: R.Integer;
+  let nombreDeMois__1!: R.Integer;
+  let nombreDeMois1!: any;
+  let nombreDeMois__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let majorationInitiale!: R.Money;
+  let majorationInitiale__1!: R.Money;
+  let majorationInitiale1!: any;
+  let majorationInitiale__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let majorationComplementaire!: R.Money;
+  let majorationComplementaire__1!: R.Money;
+  let majorationComplementaire1!: any;
+  let majorationComplementaire__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let majoration!: R.Money;
+  let majoration__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = majorationDuJourIn.dateAppreciationIn;
+  dateExigibilite = majorationDuJourIn.dateExigibiliteIn;
+  datePaiement = majorationDuJourIn.datePaiementIn;
+  cotisations = majorationDuJourIn.cotisationsIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[28]] as const);
+  result__1 = majorationDeRetard({ dateAppreciationIn: dateAppreciation, dateExigibiliteIn: dateExigibilite, datePaiementIn: datePaiement, cotisationsIn: cotisations });
+  result1__1 = { concerne: result__1.concerne, tauxInitial: result__1.tauxInitial, tauxMensuel: result__1.tauxMensuel, nombreDeMois: result__1.nombreDeMois, majorationInitiale: result__1.majorationInitiale, majorationComplementaire: result__1.majorationComplementaire, majoration: result__1.majoration };
+  r243_16 = R.present([result1__1, loc[29]] as const);
+  result__2 = securiteSocialeR243_18.majorationDeRetard({ dateAppreciationIn: dateAppreciation, dateExigibiliteIn: dateExigibilite, datePaiementIn: datePaiement, cotisationsIn: cotisations });
+  result1__2 = { concerne: result__2.concerne, tauxInitial: result__2.tauxInitial, tauxMensuel: result__2.tauxMensuel, nombreDeMois: result__2.nombreDeMois, majorationInitiale: result__2.majorationInitiale, majorationComplementaire: result__2.majorationComplementaire, majoration: result__2.majoration };
+  r243_18 = R.present([result1__2, loc[30]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    article1__1 = arg[0];
+  }
+  if (article1__1.tag === "AucunTexte") {
+    article1 = false;
+  }
+  else if (article1__1.tag === "Securitesocialer24316_2016_11_24") {
+    article1 = false;
+  }
+  else if (article1__1.tag === "Securitesocialer24316_2020_01_01") {
+    article1 = true;
+  }
+  if (article1) {
+    article__1 = R.inj("ArticleR243_16", R.UNIT, 1);
+  } else {
+     result__3 = securiteSocialeR243_18.texteApplicable({ dateAppreciationIn: dateAppreciation });
+     result1__3 = { texte: result__3.texte };
+     article12 = result1__3.texte;
+     if (article12.tag === "AucunTexte") {
+       article1__2 = true;
+     }
+     else if (article12.tag === "Securitesocialer24318_2014_01_01") {
+       article1__2 = false;
+     }
+     else if (article12.tag === "Securitesocialer24318_2018_03_12") {
+       article1__2 = false;
+     }
+     else if (article12.tag === "Securitesocialer24318_2019_07_08") {
+       article1__2 = false;
+     }
+     else if (article12.tag === "Securitesocialer24318_2020_01_01") {
+       article1__2 = false;
+     }
+     else if (article12.tag === "Securitesocialer24318_2023_04_14") {
+       article1__2 = false;
+     }
+     if ((!article1__2)) {
+       article__1 = R.inj("ArticleR243_18", R.UNIT, 2);
+     } else {
+        article__1 = R.inj("AucunArticle", R.UNIT, 0);
+     }
+  }
+  article__2 = R.present([article__1, loc[31]] as const);
+  if (article__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (article__2.tag === "Present") {
+    arg = article__2.value;
+    article = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    applicable__1 = true;
+  }
+  else if (article.tag === "ArticleR243_16") {
+    applicable__1 = false;
+  }
+  else if (article.tag === "ArticleR243_18") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[33]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    tauxInitial__1 = R.Decimal.of("0");
+  }
+  else if (article.tag === "ArticleR243_16") {
+    if (r243_16.tag === "Absent") {
+      R.error("NoValue", loc[35]);
+    }
+    else if (r243_16.tag === "Present") {
+      arg = r243_16.value;
+      tauxInitial1 = arg[0];
+    }
+    tauxInitial__1 = tauxInitial1.tauxInitial;
+  }
+  else if (article.tag === "ArticleR243_18") {
+    if (r243_18.tag === "Absent") {
+      R.error("NoValue", loc[36]);
+    }
+    else if (r243_18.tag === "Present") {
+      arg = r243_18.value;
+      tauxInitial1 = arg[0];
+    }
+    tauxInitial__1 = tauxInitial1.tauxInitial;
+  }
+  tauxInitial__2 = R.present([tauxInitial__1, loc[34]] as const);
+  if (tauxInitial__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (tauxInitial__2.tag === "Present") {
+    arg = tauxInitial__2.value;
+    tauxInitial = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    tauxMensuel__1 = R.Decimal.of("0");
+  }
+  else if (article.tag === "ArticleR243_16") {
+    if (r243_16.tag === "Absent") {
+      R.error("NoValue", loc[38]);
+    }
+    else if (r243_16.tag === "Present") {
+      arg = r243_16.value;
+      tauxMensuel1 = arg[0];
+    }
+    tauxMensuel__1 = tauxMensuel1.tauxMensuel;
+  }
+  else if (article.tag === "ArticleR243_18") {
+    if (r243_18.tag === "Absent") {
+      R.error("NoValue", loc[39]);
+    }
+    else if (r243_18.tag === "Present") {
+      arg = r243_18.value;
+      tauxMensuel1 = arg[0];
+    }
+    tauxMensuel__1 = tauxMensuel1.tauxMensuel;
+  }
+  tauxMensuel__2 = R.present([tauxMensuel__1, loc[37]] as const);
+  if (tauxMensuel__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (tauxMensuel__2.tag === "Present") {
+    arg = tauxMensuel__2.value;
+    tauxMensuel = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    nombreDeMois__1 = BigInt(0);
+  }
+  else if (article.tag === "ArticleR243_16") {
+    if (r243_16.tag === "Absent") {
+      R.error("NoValue", loc[41]);
+    }
+    else if (r243_16.tag === "Present") {
+      arg = r243_16.value;
+      nombreDeMois1 = arg[0];
+    }
+    nombreDeMois__1 = nombreDeMois1.nombreDeMois;
+  }
+  else if (article.tag === "ArticleR243_18") {
+    if (r243_18.tag === "Absent") {
+      R.error("NoValue", loc[42]);
+    }
+    else if (r243_18.tag === "Present") {
+      arg = r243_18.value;
+      nombreDeMois1 = arg[0];
+    }
+    nombreDeMois__1 = nombreDeMois1.nombreDeMois;
+  }
+  nombreDeMois__2 = R.present([nombreDeMois__1, loc[40]] as const);
+  if (nombreDeMois__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (nombreDeMois__2.tag === "Present") {
+    arg = nombreDeMois__2.value;
+    nombreDeMois = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    majorationInitiale__1 = BigInt(0);
+  }
+  else if (article.tag === "ArticleR243_16") {
+    if (r243_16.tag === "Absent") {
+      R.error("NoValue", loc[44]);
+    }
+    else if (r243_16.tag === "Present") {
+      arg = r243_16.value;
+      majorationInitiale1 = arg[0];
+    }
+    majorationInitiale__1 = majorationInitiale1.majorationInitiale;
+  }
+  else if (article.tag === "ArticleR243_18") {
+    if (r243_18.tag === "Absent") {
+      R.error("NoValue", loc[45]);
+    }
+    else if (r243_18.tag === "Present") {
+      arg = r243_18.value;
+      majorationInitiale1 = arg[0];
+    }
+    majorationInitiale__1 = majorationInitiale1.majorationInitiale;
+  }
+  majorationInitiale__2 = R.present([majorationInitiale__1, loc[43]] as const);
+  if (majorationInitiale__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (majorationInitiale__2.tag === "Present") {
+    arg = majorationInitiale__2.value;
+    majorationInitiale = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    majorationComplementaire__1 = BigInt(0);
+  }
+  else if (article.tag === "ArticleR243_16") {
+    if (r243_16.tag === "Absent") {
+      R.error("NoValue", loc[47]);
+    }
+    else if (r243_16.tag === "Present") {
+      arg = r243_16.value;
+      majorationComplementaire1 = arg[0];
+    }
+    majorationComplementaire__1 = majorationComplementaire1.majorationComplementaire;
+  }
+  else if (article.tag === "ArticleR243_18") {
+    if (r243_18.tag === "Absent") {
+      R.error("NoValue", loc[48]);
+    }
+    else if (r243_18.tag === "Present") {
+      arg = r243_18.value;
+      majorationComplementaire1 = arg[0];
+    }
+    majorationComplementaire__1 = majorationComplementaire1.majorationComplementaire;
+  }
+  majorationComplementaire__2 = R.present([majorationComplementaire__1, loc[46]] as const);
+  if (majorationComplementaire__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (majorationComplementaire__2.tag === "Present") {
+    arg = majorationComplementaire__2.value;
+    majorationComplementaire = arg[0];
+  }
+  majoration__1 = R.present([(majorationInitiale + majorationComplementaire), loc[49]] as const);
+  if (majoration__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (majoration__1.tag === "Present") {
+    arg = majoration__1.value;
+    majoration = arg[0];
+  }
+  return { article: article, applicable: applicable, tauxInitial: tauxInitial, tauxMensuel: tauxMensuel, nombreDeMois: nombreDeMois, majorationInitiale: majorationInitiale, majorationComplementaire: majorationComplementaire, majoration: majoration };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -319,9 +710,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2016, 11, 23) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[21]] as const);
+  texte__1 = R.present([result1.texte, loc[51]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[50]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -338,7 +729,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { texte: texte };
 }
@@ -375,9 +766,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   let v2019__1!: R.Option<readonly [MajorationDeRetard, R.SourcePosition]>;
   result = majorationDeRetard({ dateAppreciationIn: R.date(2026, 2, 16), dateExigibiliteIn: R.date(2026, 2, 15), datePaiementIn: R.date(2026, 2, 16), cotisationsIn: BigInt(1000000) });
   result1 = { concerne: result.concerne, tauxInitial: result.tauxInitial, tauxMensuel: result.tauxMensuel, nombreDeMois: result.nombreDeMois, majorationInitiale: result.majorationInitiale, majorationComplementaire: result.majorationComplementaire, majoration: result.majoration };
-  unJour__1 = R.present([result1, loc[30]] as const);
+  unJour__1 = R.present([result1, loc[60]] as const);
   if (unJour__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[53]);
   }
   else if (unJour__1.tag === "Present") {
     arg = unJour__1.value;
@@ -385,9 +776,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__1 = majorationDeRetard({ dateAppreciationIn: R.date(2026, 3, 15), dateExigibiliteIn: R.date(2026, 2, 15), datePaiementIn: R.date(2026, 3, 15), cotisationsIn: BigInt(1000000) });
   result1__1 = { concerne: result__1.concerne, tauxInitial: result__1.tauxInitial, tauxMensuel: result__1.tauxMensuel, nombreDeMois: result__1.nombreDeMois, majorationInitiale: result__1.majorationInitiale, majorationComplementaire: result__1.majorationComplementaire, majoration: result__1.majoration };
-  unMois__1 = R.present([result1__1, loc[33]] as const);
+  unMois__1 = R.present([result1__1, loc[63]] as const);
   if (unMois__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[54]);
   }
   else if (unMois__1.tag === "Present") {
     arg = unMois__1.value;
@@ -395,9 +786,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__2 = majorationDeRetard({ dateAppreciationIn: R.date(2026, 3, 16), dateExigibiliteIn: R.date(2026, 2, 15), datePaiementIn: R.date(2026, 3, 16), cotisationsIn: BigInt(1000000) });
   result1__2 = { concerne: result__2.concerne, tauxInitial: result__2.tauxInitial, tauxMensuel: result__2.tauxMensuel, nombreDeMois: result__2.nombreDeMois, majorationInitiale: result__2.majorationInitiale, majorationComplementaire: result__2.majorationComplementaire, majoration: result__2.majoration };
-  unMoisEtUnJour__1 = R.present([result1__2, loc[35]] as const);
+  unMoisEtUnJour__1 = R.present([result1__2, loc[65]] as const);
   if (unMoisEtUnJour__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[55]);
   }
   else if (unMoisEtUnJour__1.tag === "Present") {
     arg = unMoisEtUnJour__1.value;
@@ -405,9 +796,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__3 = majorationDeRetard({ dateAppreciationIn: R.date(2026, 2, 28), dateExigibiliteIn: R.date(2026, 1, 31), datePaiementIn: R.date(2026, 2, 28), cotisationsIn: BigInt(1000000) });
   result1__3 = { concerne: result__3.concerne, tauxInitial: result__3.tauxInitial, tauxMensuel: result__3.tauxMensuel, nombreDeMois: result__3.nombreDeMois, majorationInitiale: result__3.majorationInitiale, majorationComplementaire: result__3.majorationComplementaire, majoration: result__3.majoration };
-  finDeMois__1 = R.present([result1__3, loc[38]] as const);
+  finDeMois__1 = R.present([result1__3, loc[68]] as const);
   if (finDeMois__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[56]);
   }
   else if (finDeMois__1.tag === "Present") {
     arg = finDeMois__1.value;
@@ -415,9 +806,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__4 = majorationDeRetard({ dateAppreciationIn: R.date(2026, 2, 15), dateExigibiliteIn: R.date(2026, 2, 15), datePaiementIn: R.date(2026, 2, 15), cotisationsIn: BigInt(1000000) });
   result1__4 = { concerne: result__4.concerne, tauxInitial: result__4.tauxInitial, tauxMensuel: result__4.tauxMensuel, nombreDeMois: result__4.nombreDeMois, majorationInitiale: result__4.majorationInitiale, majorationComplementaire: result__4.majorationComplementaire, majoration: result__4.majoration };
-  aTemps__1 = R.present([result1__4, loc[40]] as const);
+  aTemps__1 = R.present([result1__4, loc[70]] as const);
   if (aTemps__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[57]);
   }
   else if (aTemps__1.tag === "Present") {
     arg = aTemps__1.value;
@@ -425,9 +816,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__5 = majorationDeRetard({ dateAppreciationIn: R.date(2027, 2, 15), dateExigibiliteIn: R.date(2026, 2, 15), datePaiementIn: R.date(2027, 2, 15), cotisationsIn: BigInt(3000000000) });
   result1__5 = { concerne: result__5.concerne, tauxInitial: result__5.tauxInitial, tauxMensuel: result__5.tauxMensuel, nombreDeMois: result__5.nombreDeMois, majorationInitiale: result__5.majorationInitiale, majorationComplementaire: result__5.majorationComplementaire, majoration: result__5.majoration };
-  grand__1 = R.present([result1__5, loc[42]] as const);
+  grand__1 = R.present([result1__5, loc[72]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[58]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -435,9 +826,9 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   result__6 = majorationDeRetard({ dateAppreciationIn: R.date(2019, 12, 31), dateExigibiliteIn: R.date(2019, 11, 15), datePaiementIn: R.date(2019, 12, 31), cotisationsIn: BigInt(1000000) });
   result1__6 = { concerne: result__6.concerne, tauxInitial: result__6.tauxInitial, tauxMensuel: result__6.tauxMensuel, nombreDeMois: result__6.nombreDeMois, majorationInitiale: result__6.majorationInitiale, majorationComplementaire: result__6.majorationComplementaire, majoration: result__6.majoration };
-  v2019__1 = R.present([result1__6, loc[45]] as const);
+  v2019__1 = R.present([result1__6, loc[75]] as const);
   if (v2019__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[59]);
   }
   else if (v2019__1.tag === "Present") {
     arg = v2019__1.value;
@@ -445,43 +836,43 @@ export function testMajoration(testMajorationIn: TestMajorationIn): TestMajorati
   }
   if ((!(unJour.nombreDeMois === BigInt(1)))) {
     unJour;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!(unJour.majoration === BigInt(52000)))) {
     unJour;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!(unMois.nombreDeMois === BigInt(1)))) {
     unMois;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(unMoisEtUnJour.nombreDeMois === BigInt(2)))) {
     unMoisEtUnJour;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(unMoisEtUnJour.majoration === BigInt(54000)))) {
     unMoisEtUnJour;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(finDeMois.nombreDeMois === BigInt(1)))) {
     finDeMois;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(aTemps.majoration === BigInt(0)))) {
     aTemps;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(grand.nombreDeMois === BigInt(12)))) {
     grand;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(grand.majoration === BigInt(222000000)))) {
     grand;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(!v2019.concerne))) {
     v2019;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[76]);
   }
   return { unJour: unJour, unMois: unMois, unMoisEtUnJour: unMoisEtUnJour, finDeMois: finDeMois, aTemps: aTemps, grand: grand, v2019: v2019 };
 }
@@ -500,9 +891,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   let testVersions__2!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 12, 31) });
   result1 = { texte: result.texte };
-  veille0__1 = R.present([result1.texte, loc[49]] as const);
+  veille0__1 = R.present([result1.texte, loc[79]] as const);
   if (veille0__1.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[77]);
   }
   else if (veille0__1.tag === "Present") {
     arg = veille0__1.value;
@@ -510,9 +901,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2020, 1, 1) });
   result1__1 = { texte: result__1.texte };
-  jour0__1 = R.present([result1__1.texte, loc[51]] as const);
+  jour0__1 = R.present([result1__1.texte, loc[81]] as const);
   if (jour0__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[78]);
   }
   else if (jour0__1.tag === "Present") {
     arg = jour0__1.value;
@@ -529,7 +920,7 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__1)) {
     veille0;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[80]);
   }
   if (jour0.tag === "AucunTexte") {
     testVersions__2 = false;
@@ -542,9 +933,168 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__2)) {
     jour0;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { veille0: veille0, jour0: jour0 };
+}
+
+export function testMajorationDuJour(testMajorationDuJourIn: TestMajorationDuJourIn): TestMajorationDuJour {
+  let avant!: MajorationDuJour;
+  let result!: MajorationDuJour;
+  let result1!: MajorationDuJour;
+  let avant__1!: R.Option<readonly [MajorationDuJour, R.SourcePosition]>;
+  let arg!: readonly [MajorationDuJour, R.SourcePosition];
+  let r2017!: MajorationDuJour;
+  let result__1!: MajorationDuJour;
+  let result1__1!: MajorationDuJour;
+  let r2017__1!: R.Option<readonly [MajorationDuJour, R.SourcePosition]>;
+  let fin2019!: MajorationDuJour;
+  let result__2!: MajorationDuJour;
+  let result1__2!: MajorationDuJour;
+  let fin2019__1!: R.Option<readonly [MajorationDuJour, R.SourcePosition]>;
+  let r2020!: MajorationDuJour;
+  let result__3!: MajorationDuJour;
+  let result1__3!: MajorationDuJour;
+  let r2020__1!: R.Option<readonly [MajorationDuJour, R.SourcePosition]>;
+  let grande!: MajorationDuJour;
+  let result__4!: MajorationDuJour;
+  let result1__4!: MajorationDuJour;
+  let grande__1!: R.Option<readonly [MajorationDuJour, R.SourcePosition]>;
+  let testMajorationDuJour__1!: boolean;
+  let testMajorationDuJour1!: ArticleMajoration;
+  let testMajorationDuJour__2!: boolean;
+  let testMajorationDuJour2!: ArticleMajoration;
+  let testMajorationDuJour__3!: boolean;
+  let testMajorationDuJour3!: ArticleMajoration;
+  result = majorationDuJour({ dateAppreciationIn: R.date(2013, 12, 31), dateExigibiliteIn: R.date(2013, 11, 15), datePaiementIn: R.date(2013, 12, 31), cotisationsIn: BigInt(1000000) });
+  result1 = { article: result.article, applicable: result.applicable, tauxInitial: result.tauxInitial, tauxMensuel: result.tauxMensuel, nombreDeMois: result.nombreDeMois, majorationInitiale: result.majorationInitiale, majorationComplementaire: result.majorationComplementaire, majoration: result.majoration };
+  avant__1 = R.present([result1, loc[88]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[83]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = majorationDuJour({ dateAppreciationIn: R.date(2017, 6, 30), dateExigibiliteIn: R.date(2017, 5, 15), datePaiementIn: R.date(2017, 6, 30), cotisationsIn: BigInt(1000000) });
+  result1__1 = { article: result__1.article, applicable: result__1.applicable, tauxInitial: result__1.tauxInitial, tauxMensuel: result__1.tauxMensuel, nombreDeMois: result__1.nombreDeMois, majorationInitiale: result__1.majorationInitiale, majorationComplementaire: result__1.majorationComplementaire, majoration: result__1.majoration };
+  r2017__1 = R.present([result1__1, loc[89]] as const);
+  if (r2017__1.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (r2017__1.tag === "Present") {
+    arg = r2017__1.value;
+    r2017 = arg[0];
+  }
+  result__2 = majorationDuJour({ dateAppreciationIn: R.date(2019, 12, 31), dateExigibiliteIn: R.date(2019, 11, 15), datePaiementIn: R.date(2019, 12, 31), cotisationsIn: BigInt(1000000) });
+  result1__2 = { article: result__2.article, applicable: result__2.applicable, tauxInitial: result__2.tauxInitial, tauxMensuel: result__2.tauxMensuel, nombreDeMois: result__2.nombreDeMois, majorationInitiale: result__2.majorationInitiale, majorationComplementaire: result__2.majorationComplementaire, majoration: result__2.majoration };
+  fin2019__1 = R.present([result1__2, loc[90]] as const);
+  if (fin2019__1.tag === "Absent") {
+    R.error("NoValue", loc[85]);
+  }
+  else if (fin2019__1.tag === "Present") {
+    arg = fin2019__1.value;
+    fin2019 = arg[0];
+  }
+  result__3 = majorationDuJour({ dateAppreciationIn: R.date(2020, 1, 1), dateExigibiliteIn: R.date(2019, 11, 15), datePaiementIn: R.date(2020, 1, 1), cotisationsIn: BigInt(1000000) });
+  result1__3 = { article: result__3.article, applicable: result__3.applicable, tauxInitial: result__3.tauxInitial, tauxMensuel: result__3.tauxMensuel, nombreDeMois: result__3.nombreDeMois, majorationInitiale: result__3.majorationInitiale, majorationComplementaire: result__3.majorationComplementaire, majoration: result__3.majoration };
+  r2020__1 = R.present([result1__3, loc[91]] as const);
+  if (r2020__1.tag === "Absent") {
+    R.error("NoValue", loc[86]);
+  }
+  else if (r2020__1.tag === "Present") {
+    arg = r2020__1.value;
+    r2020 = arg[0];
+  }
+  result__4 = majorationDuJour({ dateAppreciationIn: R.date(2026, 6, 30), dateExigibiliteIn: R.date(2026, 5, 15), datePaiementIn: R.date(2026, 6, 30), cotisationsIn: BigInt(3000000000) });
+  result1__4 = { article: result__4.article, applicable: result__4.applicable, tauxInitial: result__4.tauxInitial, tauxMensuel: result__4.tauxMensuel, nombreDeMois: result__4.nombreDeMois, majorationInitiale: result__4.majorationInitiale, majorationComplementaire: result__4.majorationComplementaire, majoration: result__4.majoration };
+  grande__1 = R.present([result1__4, loc[92]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[87]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[93]);
+  }
+  if ((!(avant.majoration === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[94]);
+  }
+  testMajorationDuJour1 = r2017.article;
+  if (testMajorationDuJour1.tag === "AucunArticle") {
+    testMajorationDuJour__1 = false;
+  }
+  else if (testMajorationDuJour1.tag === "ArticleR243_16") {
+    testMajorationDuJour__1 = false;
+  }
+  else if (testMajorationDuJour1.tag === "ArticleR243_18") {
+    testMajorationDuJour__1 = true;
+  }
+  if ((!testMajorationDuJour__1)) {
+    r2017;
+    R.error("AssertionFailed", loc[95]);
+  }
+  if ((!(R.compareRat(r2017.tauxMensuel, R.Decimal.of("1/250")) === 0))) {
+    r2017;
+    R.error("AssertionFailed", loc[96]);
+  }
+  if ((!(r2017.majoration === (r2017.majorationInitiale + r2017.majorationComplementaire)))) {
+    r2017;
+    R.error("AssertionFailed", loc[97]);
+  }
+  if ((!(r2017.majorationInitiale === BigInt(50000)))) {
+    r2017;
+    R.error("AssertionFailed", loc[98]);
+  }
+  testMajorationDuJour2 = fin2019.article;
+  if (testMajorationDuJour2.tag === "AucunArticle") {
+    testMajorationDuJour__2 = false;
+  }
+  else if (testMajorationDuJour2.tag === "ArticleR243_16") {
+    testMajorationDuJour__2 = false;
+  }
+  else if (testMajorationDuJour2.tag === "ArticleR243_18") {
+    testMajorationDuJour__2 = true;
+  }
+  if ((!testMajorationDuJour__2)) {
+    fin2019;
+    R.error("AssertionFailed", loc[99]);
+  }
+  testMajorationDuJour3 = r2020.article;
+  if (testMajorationDuJour3.tag === "AucunArticle") {
+    testMajorationDuJour__3 = false;
+  }
+  else if (testMajorationDuJour3.tag === "ArticleR243_16") {
+    testMajorationDuJour__3 = true;
+  }
+  else if (testMajorationDuJour3.tag === "ArticleR243_18") {
+    testMajorationDuJour__3 = false;
+  }
+  if ((!testMajorationDuJour__3)) {
+    r2020;
+    R.error("AssertionFailed", loc[100]);
+  }
+  if ((!(R.compareRat(r2020.tauxMensuel, R.Decimal.of("1/500")) === 0))) {
+    r2020;
+    R.error("AssertionFailed", loc[101]);
+  }
+  if ((!(grande.majorationInitiale === BigInt(150000000)))) {
+    grande;
+    R.error("AssertionFailed", loc[102]);
+  }
+  if ((!(grande.nombreDeMois === BigInt(2)))) {
+    grande;
+    R.error("AssertionFailed", loc[103]);
+  }
+  if ((!(grande.majorationComplementaire === BigInt(12000000)))) {
+    grande;
+    R.error("AssertionFailed", loc[104]);
+  }
+  return { avant: avant, r2017: r2017, fin2019: fin2019, r2020: r2020, grande: grande };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -553,9 +1103,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[20], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[50], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[20], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -767,16 +1317,183 @@ export const __tests: Record<string, () => unknown> = {
     let testVersions1!: TestVersions;
     let testVersionsTest!: TestVersions;
     testVersions1 = testVersions({  });
-    if ((!R.eq(loc[47], testVersions1.veille0, R.inj("Securitesocialer24316_2016_11_24", R.UNIT, 1)))) {
+    if ((!R.eq(loc[77], testVersions1.veille0, R.inj("Securitesocialer24316_2016_11_24", R.UNIT, 1)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[47], "Automatic test for veille_0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[77], "Automatic test for veille_0: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[48], testVersions1.jour0, R.inj("Securitesocialer24316_2020_01_01", R.UNIT, 2)))) {
+    if ((!R.eq(loc[78], testVersions1.jour0, R.inj("Securitesocialer24316_2020_01_01", R.UNIT, 2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[48], "Automatic test for jour_0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for jour_0: inconsistency between interpreter and runtime detected");
     }
     testVersionsTest = testVersions1;
     return testVersionsTest;
+  },
+  "TestMajorationDuJour": () => {
+    let testMajorationDuJour1!: TestMajorationDuJour;
+    let testMajorationDuJourTest!: TestMajorationDuJour;
+    testMajorationDuJour1 = testMajorationDuJour({  });
+    if ((!R.eq(loc[8], testMajorationDuJour1.avant.article, R.inj("AucunArticle", R.UNIT, 0)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.avant.applicable === false))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.avant.tauxInitial, R.Decimal.of("0")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_initial: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.avant.tauxMensuel, R.Decimal.of("0")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_mensuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.avant.nombreDeMois === BigInt(0)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.avant.majorationInitiale === BigInt(0)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for majoration_initiale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.avant.majorationComplementaire === BigInt(0)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for majoration_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.avant.majoration === BigInt(0)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testMajorationDuJour1.r2017.article, R.inj("ArticleR243_18", R.UNIT, 2)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2017.applicable === true))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.r2017.tauxInitial, R.Decimal.of("1/20")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_initial: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.r2017.tauxMensuel, R.Decimal.of("1/250")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_mensuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2017.nombreDeMois === BigInt(2)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2017.majorationInitiale === BigInt(50000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for majoration_initiale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2017.majorationComplementaire === BigInt(8000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for majoration_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2017.majoration === BigInt(58000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testMajorationDuJour1.fin2019.article, R.inj("ArticleR243_18", R.UNIT, 2)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.fin2019.applicable === true))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.fin2019.tauxInitial, R.Decimal.of("1/20")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_initial: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.fin2019.tauxMensuel, R.Decimal.of("1/500")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_mensuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.fin2019.nombreDeMois === BigInt(2)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.fin2019.majorationInitiale === BigInt(50000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for majoration_initiale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.fin2019.majorationComplementaire === BigInt(4000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for majoration_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.fin2019.majoration === BigInt(54000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testMajorationDuJour1.r2020.article, R.inj("ArticleR243_16", R.UNIT, 1)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2020.applicable === true))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.r2020.tauxInitial, R.Decimal.of("1/20")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_initial: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.r2020.tauxMensuel, R.Decimal.of("1/500")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_mensuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2020.nombreDeMois === BigInt(2)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2020.majorationInitiale === BigInt(50000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for majoration_initiale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2020.majorationComplementaire === BigInt(4000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for majoration_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.r2020.majoration === BigInt(54000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testMajorationDuJour1.grande.article, R.inj("ArticleR243_16", R.UNIT, 1)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.grande.applicable === true))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.grande.tauxInitial, R.Decimal.of("1/20")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_initial: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajorationDuJour1.grande.tauxMensuel, R.Decimal.of("1/500")) === 0))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_mensuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.grande.nombreDeMois === BigInt(2)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[12], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.grande.majorationInitiale === BigInt(150000000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[13], "Automatic test for majoration_initiale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.grande.majorationComplementaire === BigInt(12000000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[14], "Automatic test for majoration_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMajorationDuJour1.grande.majoration === BigInt(162000000)))) {
+      testMajorationDuJour1;
+      R.error("AssertionFailed", loc[15], "Automatic test for majoration: inconsistency between interpreter and runtime detected");
+    }
+    testMajorationDuJourTest = testMajorationDuJour1;
+    return testMajorationDuJourTest;
   },
 }
 

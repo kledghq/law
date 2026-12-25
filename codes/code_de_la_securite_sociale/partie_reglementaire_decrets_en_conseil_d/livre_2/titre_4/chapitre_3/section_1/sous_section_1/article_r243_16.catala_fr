@@ -1,5 +1,7 @@
 > Module Securite_sociale_r243_16
 
+> Usage de Securite_sociale_r243_18
+
 ## Code de la sécurité sociale, article R243-16
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 1 : Recouvrement ; Sous-section 1 : Recouvrement des cotisations assises sur les rémunérations payées aux travailleurs salariés et assimilés_
@@ -17,6 +19,10 @@ sont arrondies au centime chacune. Jusqu'au 31 décembre 2019, l'article
 renvoie au III de l'article R. 133-14 pour les manquements déclaratifs ; la
 majoration de retard est alors à l'article R. 243-18. Rédactions en vigueur
 depuis le 24 novembre 2016 ; avant, aucune règle.
+
+MajorationDuJour donne la majoration de retard de l'article qui la fixe le
+jour : celui-ci à compter du 1er janvier 2020, l'article R. 243-18 avant (à
+compter du 1er janvier 2014), et l'article retenu.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -36,6 +42,28 @@ déclaration champ d'application MajorationDeRetard:
   entrée cotisations contenu argent
   interne texte contenu Texte
   résultat concerné contenu booléen
+  résultat taux_initial contenu décimal
+  résultat taux_mensuel contenu décimal
+  résultat nombre_de_mois contenu entier
+  résultat majoration_initiale contenu argent
+  résultat majoration_complémentaire contenu argent
+  résultat majoration contenu argent
+
+déclaration énumération ArticleMajoration:
+  -- AucunArticle
+  -- ArticleR243_16
+  -- ArticleR243_18
+
+déclaration champ d'application MajorationDuJour:
+  entrée date_appréciation contenu date
+  entrée date_exigibilité contenu date
+  entrée date_paiement contenu date
+  entrée cotisations contenu argent
+  interne texte contenu Texte
+  interne r243_16 contenu MajorationDeRetard
+  interne r243_18 contenu Securite_sociale_r243_18.MajorationDeRetard
+  résultat article contenu ArticleMajoration
+  résultat applicable contenu booléen
   résultat taux_initial contenu décimal
   résultat taux_mensuel contenu décimal
   résultat nombre_de_mois contenu entier
@@ -117,6 +145,62 @@ champ d'application MajorationDeRetard:
   définition majoration égal à majoration_initiale + majoration_complémentaire
 ```
 
+### Majoration du jour
+
+```catala
+champ d'application MajorationDuJour:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition r243_16 égal à
+    résultat de MajorationDeRetard avec {
+      -- date_appréciation: date_appréciation
+      -- date_exigibilité: date_exigibilité
+      -- date_paiement: date_paiement
+      -- cotisations: cotisations }
+  définition r243_18 égal à
+    résultat de Securite_sociale_r243_18.MajorationDeRetard avec {
+      -- date_appréciation: date_appréciation
+      -- date_exigibilité: date_exigibilité
+      -- date_paiement: date_paiement
+      -- cotisations: cotisations }
+  définition article égal à
+    si texte sous forme Securitesocialer24316_2020_01_01 alors ArticleR243_16
+    sinon si non ((résultat de Securite_sociale_r243_18.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_r243_18.Texte.AucunTexte)
+    alors ArticleR243_18
+    sinon AucunArticle
+  définition applicable égal à non (article sous forme AucunArticle)
+  définition taux_initial égal à
+    selon article sous forme
+    -- AucunArticle: 0,0
+    -- ArticleR243_16: r243_16.taux_initial
+    -- ArticleR243_18: r243_18.taux_initial
+  définition taux_mensuel égal à
+    selon article sous forme
+    -- AucunArticle: 0,0
+    -- ArticleR243_16: r243_16.taux_mensuel
+    -- ArticleR243_18: r243_18.taux_mensuel
+  définition nombre_de_mois égal à
+    selon article sous forme
+    -- AucunArticle: 0
+    -- ArticleR243_16: r243_16.nombre_de_mois
+    -- ArticleR243_18: r243_18.nombre_de_mois
+  définition majoration_initiale égal à
+    selon article sous forme
+    -- AucunArticle: 0 €
+    -- ArticleR243_16: r243_16.majoration_initiale
+    -- ArticleR243_18: r243_18.majoration_initiale
+  définition majoration_complémentaire égal à
+    selon article sous forme
+    -- AucunArticle: 0 €
+    -- ArticleR243_16: r243_16.majoration_complémentaire
+    -- ArticleR243_18: r243_18.majoration_complémentaire
+  définition majoration égal à
+    majoration_initiale + majoration_complémentaire
+```
+
 ### Tests
 
 ```catala
@@ -191,4 +275,45 @@ champ d'application TestVersions:
   définition jour_0 égal à (résultat de TexteApplicable avec
     { -- date_appréciation: |2020-01-01| }).texte
   assertion jour_0 sous forme Securitesocialer24316_2020_01_01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajorationDuJour:
+  résultat avant contenu MajorationDuJour
+  résultat r2017 contenu MajorationDuJour
+  résultat fin2019 contenu MajorationDuJour
+  résultat r2020 contenu MajorationDuJour
+  résultat grande contenu MajorationDuJour
+
+champ d'application TestMajorationDuJour:
+  définition avant égal à résultat de MajorationDuJour avec {
+    -- date_appréciation: |2013-12-31| -- date_exigibilité: |2013-11-15|
+    -- date_paiement: |2013-12-31| -- cotisations: 10 000 € }
+  # 2017 : 5 % et 0,4 % par mois (article R. 243-18).
+  définition r2017 égal à résultat de MajorationDuJour avec {
+    -- date_appréciation: |2017-06-30| -- date_exigibilité: |2017-05-15|
+    -- date_paiement: |2017-06-30| -- cotisations: 10 000 € }
+  définition fin2019 égal à résultat de MajorationDuJour avec {
+    -- date_appréciation: |2019-12-31| -- date_exigibilité: |2019-11-15|
+    -- date_paiement: |2019-12-31| -- cotisations: 10 000 € }
+  définition r2020 égal à résultat de MajorationDuJour avec {
+    -- date_appréciation: |2020-01-01| -- date_exigibilité: |2019-11-15|
+    -- date_paiement: |2020-01-01| -- cotisations: 10 000 € }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de MajorationDuJour avec {
+    -- date_appréciation: |2026-06-30| -- date_exigibilité: |2026-05-15|
+    -- date_paiement: |2026-06-30| -- cotisations: 30 000 000 € }
+  assertion non avant.applicable
+  assertion avant.majoration = 0 €
+  assertion r2017.article sous forme ArticleR243_18
+  assertion r2017.taux_mensuel = 0,4 %
+  assertion r2017.majoration = r2017.majoration_initiale + r2017.majoration_complémentaire
+  assertion r2017.majoration_initiale = 500 €
+  assertion fin2019.article sous forme ArticleR243_18
+  assertion r2020.article sous forme ArticleR243_16
+  assertion r2020.taux_mensuel = 0,2 %
+  assertion grande.majoration_initiale = 1 500 000 €
+  assertion grande.nombre_de_mois = 2
+  assertion grande.majoration_complémentaire = 120 000 €
 ```
