@@ -6,6 +6,7 @@ export {
   LigneDuCadreVI,
   Unite,
   acomptesDeduits,
+  cadresDeLaDeclaration,
   codeDeCase,
   ouSeDeclarent,
   recapitulation,
@@ -13,6 +14,8 @@ export {
 export type {
   AcomptesDeduits,
   AcomptesDeduitsIn,
+  CadresDeLaDeclaration,
+  CadresDeLaDeclarationIn,
   CodeDeCase,
   CodeDeCaseIn,
   OuSeDeclarent,
