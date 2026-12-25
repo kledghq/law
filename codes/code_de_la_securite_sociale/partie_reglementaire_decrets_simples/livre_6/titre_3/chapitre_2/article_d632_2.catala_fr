@@ -1,5 +1,7 @@
 > Module Securite_sociale_d632_2
 
+> Usage de Securite_sociale_d632_1
+
 ## Code de la sécurité sociale, article D632-2
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 2 : L'assurance vieillesse des professions industrielles et commerciales_
@@ -7,6 +9,10 @@ _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs 
 **What this article computes.** Le champ CotisationInvaliditéDécès applique
 le taux de 1,3 % de la cotisation annuelle d'assurance invalidité-décès des
 travailleurs indépendants à l'assiette de l'article D. 632-1.
+
+CotisationInvaliditéDécèsDuRevenu enchaîne l'article D. 632-1 et celui-ci :
+l'assiette d'un revenu, au moins l'assiette minimale de D. 632-1, au taux de
+cet article.
 
 Lecture retenue : la cotisation est arrondie au centime le plus proche ;
 l'arrondi à l'euro du montant déclaré (article L. 133-10) est laissé à
@@ -26,6 +32,18 @@ déclaration champ d'application CotisationInvaliditéDécès:
   # Assiette de l'article D. 632-1.
   entrée assiette contenu argent
   interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat cotisation contenu argent
+
+déclaration champ d'application CotisationInvaliditéDécèsDuRevenu:
+  entrée date_appréciation contenu date
+  entrée revenu contenu argent
+  entrée plafond contenu argent
+  interne base contenu Securite_sociale_d632_1.AssietteInvaliditéDécès
+  interne cotisation_d632_2 contenu CotisationInvaliditéDécès
+  # Une rédaction de chacun des deux articles s'applique.
+  résultat applicable contenu booléen
+  résultat assiette contenu argent
   résultat taux contenu décimal
   résultat cotisation contenu argent
 ```
@@ -56,6 +74,31 @@ champ d'application CotisationInvaliditéDécès:
   définition taux égal à
     si texte sous forme AucunTexte alors 0,0 sinon 0,013
   définition cotisation égal à assiette * taux
+```
+
+### Cotisation invalidité-décès d'un revenu
+
+```catala
+champ d'application CotisationInvaliditéDécèsDuRevenu:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et non ((résultat de Securite_sociale_d632_1.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_d632_1.Texte.AucunTexte)
+  définition base égal à
+    résultat de Securite_sociale_d632_1.AssietteInvaliditéDécès avec {
+      -- date_appréciation: date_appréciation
+      -- revenu: revenu
+      -- plafond: plafond }
+  définition cotisation_d632_2 égal à
+    résultat de CotisationInvaliditéDécès avec {
+      -- date_appréciation: date_appréciation
+      -- assiette: base.assiette }
+  définition assiette égal à si applicable alors base.assiette sinon 0 €
+  définition taux égal à si applicable alors cotisation_d632_2.taux sinon 0,0
+  définition cotisation égal à
+    si applicable alors cotisation_d632_2.cotisation sinon 0 €
 ```
 
 ### Tests
@@ -95,4 +138,31 @@ champ d'application TestAuDelàDe2Puissance31:
     -- assiette: 30 000 000 €
   }
   assertion r.cotisation = 390 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisationInvaliditéDécèsDuRevenu:
+  résultat avant contenu CotisationInvaliditéDécèsDuRevenu
+  résultat faible contenu CotisationInvaliditéDécèsDuRevenu
+  résultat moyen contenu CotisationInvaliditéDécèsDuRevenu
+  résultat grand contenu CotisationInvaliditéDécèsDuRevenu
+
+champ d'application TestCotisationInvaliditéDécèsDuRevenu:
+  définition avant égal à résultat de CotisationInvaliditéDécèsDuRevenu avec {
+    -- date_appréciation: |2017-12-31| -- revenu: 30 000 € -- plafond: 39 228 € }
+  # Revenu nul en 2026 : 11,5 % du plafond, 5 526,90 €.
+  définition faible égal à résultat de CotisationInvaliditéDécèsDuRevenu avec {
+    -- date_appréciation: |2026-01-01| -- revenu: 0 € -- plafond: 48 060 € }
+  définition moyen égal à résultat de CotisationInvaliditéDécèsDuRevenu avec {
+    -- date_appréciation: |2026-01-01| -- revenu: 30 000 € -- plafond: 48 060 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de CotisationInvaliditéDécèsDuRevenu avec {
+    -- date_appréciation: |2026-01-01| -- revenu: 30 000 000 € -- plafond: 48 060 € }
+  assertion non avant.applicable
+  assertion avant.cotisation = 0 €
+  assertion faible.assiette = 5 526,90 €
+  assertion moyen.assiette = 30 000 €
+  assertion moyen.cotisation = 30 000 € * moyen.taux
+  assertion grand.assiette = 48 060 €
 ```

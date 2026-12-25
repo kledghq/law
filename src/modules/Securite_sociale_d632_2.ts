@@ -3,10 +3,13 @@
 export {
   Texte,
   cotisationInvaliditeDeces,
+  cotisationInvaliditeDecesDuRevenu,
   texteApplicable,
 } from '../generated/Securite_sociale_d632_2.js'
 export type {
   CotisationInvaliditeDeces,
+  CotisationInvaliditeDecesDuRevenu,
+  CotisationInvaliditeDecesDuRevenuIn,
   CotisationInvaliditeDecesIn,
   TexteApplicable,
   TexteApplicableIn,
