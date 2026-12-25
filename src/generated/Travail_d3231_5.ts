@@ -17,38 +17,92 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as travailL3121_27 from "./Travail_l3121_27.js"
+import * as arrete2021_09_27_126026_2 from "./Arrete_2021_09_27_126026_2.js"
+import * as arrete2022_04_19_602317_2 from "./Arrete_2022_04_19_602317_2.js"
+import * as arrete2022_07_29_113517_2 from "./Arrete_2022_07_29_113517_2.js"
+import * as arrete2023_04_26_495817_2 from "./Arrete_2023_04_26_495817_2.js"
+import * as arrete2026_05_22_126589_1 from "./Arrete_2026_05_22_126589_1.js"
+import * as decret2013_1190_1 from "./Decret_2013_1190_1.js"
+import * as decret2014_1569_1 from "./Decret_2014_1569_1.js"
+import * as decret2015_1688_1 from "./Decret_2015_1688_1.js"
+import * as decret2016_1818_1 from "./Decret_2016_1818_1.js"
+import * as decret2017_1719_1 from "./Decret_2017_1719_1.js"
+import * as decret2018_1173_1 from "./Decret_2018_1173_1.js"
+import * as decret2019_1387_1 from "./Decret_2019_1387_1.js"
+import * as decret2020_1598_1 from "./Decret_2020_1598_1.js"
+import * as decret2021_1741_1 from "./Decret_2021_1741_1.js"
+import * as decret2022_1608_1 from "./Decret_2022_1608_1.js"
+import * as decret2023_1216_1 from "./Decret_2023_1216_1.js"
+import * as decret2024_951_1 from "./Decret_2024_951_1.js"
+import * as decret2025_1228_1 from "./Decret_2025_1228_1.js"
+import * as decret2026_1082_1 from "./Decret_2026_1082_1.js"
+import * as travailL3242_1 from "./Travail_l3242_1.js"
 
-const $P0 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 28, 12, 28, 17, ["Code du travail, article D3231-5"])
-const $P1 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 39, 12, 39, 20, ["Code du travail, article D3231-5"])
-const $P2 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 40, 12, 40, 30, ["Code du travail, article D3231-5"])
-const $P3 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 41, 12, 41, 22, ["Code du travail, article D3231-5"])
-const $P4 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 49, 27, 49, 37, ["Texte applicable", "Code du travail, article D3231-5"])
-const $P5 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 54, 22, 54, 46, ["Texte applicable", "Code du travail, article D3231-5"])
-const $P6 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 68, 5, 69, 57, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
-const $P7 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 72, 30, 72, 35, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
-const $P8 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 72, 30, 72, 71, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
-const $P9 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 74, 48, 74, 53, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
-const $P10 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 75, 22, 75, 25, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
-const $P11 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 82, 22, 82, 52, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
-const $P12 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 84, 32, 84, 76, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
-const $P13 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 92, 12, 92, 17, ["Tests", "Code du travail, article D3231-5"])
-const $P14 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 96, 5, 97, 52, ["Tests", "Code du travail, article D3231-5"])
-const $P15 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 98, 3, 98, 40, ["Tests", "Code du travail, article D3231-5"])
-const $P16 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 104, 12, 104, 13, ["Tests", "Code du travail, article D3231-5"])
-const $P17 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 108, 23, 114, 4, ["Tests", "Code du travail, article D3231-5"])
-const $P18 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 115, 3, 115, 23, ["Tests", "Code du travail, article D3231-5"])
-const $P19 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 116, 3, 116, 42, ["Tests", "Code du travail, article D3231-5"])
-const $P20 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 117, 3, 117, 35, ["Tests", "Code du travail, article D3231-5"])
-const $P21 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 121, 12, 121, 13, ["Tests", "Code du travail, article D3231-5"])
-const $P22 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 124, 23, 130, 4, ["Tests", "Code du travail, article D3231-5"])
-const $P23 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 131, 3, 131, 31, ["Tests", "Code du travail, article D3231-5"])
-const $P24 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 135, 12, 135, 13, ["Tests", "Code du travail, article D3231-5"])
-const $P25 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 138, 23, 144, 4, ["Tests", "Code du travail, article D3231-5"])
-const $P26 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 145, 3, 145, 27, ["Tests", "Code du travail, article D3231-5"])
-const $P27 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 146, 3, 146, 31, ["Tests", "Code du travail, article D3231-5"])
-const $P28 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 150, 12, 150, 13, ["Tests", "Code du travail, article D3231-5"])
-const $P29 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 153, 23, 159, 4, ["Tests", "Code du travail, article D3231-5"])
-const $P30 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 160, 3, 160, 40, ["Tests", "Code du travail, article D3231-5"])
+const $P0 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 40, 12, 40, 17, ["Code du travail, article D3231-5"])
+const $P1 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 51, 12, 51, 20, ["Code du travail, article D3231-5"])
+const $P2 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 52, 12, 52, 30, ["Code du travail, article D3231-5"])
+const $P3 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 53, 12, 53, 22, ["Code du travail, article D3231-5"])
+const $P4 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 66, 12, 66, 22, ["Code du travail, article D3231-5"])
+const $P5 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 67, 12, 67, 16, ["Code du travail, article D3231-5"])
+const $P6 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 68, 12, 68, 27, ["Code du travail, article D3231-5"])
+const $P7 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 69, 12, 69, 20, ["Code du travail, article D3231-5"])
+const $P8 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 77, 27, 77, 37, ["Texte applicable", "Code du travail, article D3231-5"])
+const $P9 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 82, 22, 82, 46, ["Texte applicable", "Code du travail, article D3231-5"])
+const $P10 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 96, 5, 97, 57, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
+const $P11 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 100, 30, 100, 35, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
+const $P12 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 100, 30, 100, 71, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
+const $P13 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 102, 48, 102, 53, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
+const $P14 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 103, 22, 103, 25, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
+const $P15 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 110, 22, 110, 52, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
+const $P16 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 112, 32, 112, 76, ["Version à compter du 2008-05-01", "Code du travail, article D3231-5"])
+const $P17 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 120, 5, 122, 28, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P18 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 124, 5, 129, 45, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P19 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 126, 8, 126, 20, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P20 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 129, 18, 129, 30, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P21 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 131, 5, 134, 42, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P22 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 133, 15, 133, 27, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P23 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 134, 14, 134, 26, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P24 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 135, 37, 135, 73, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P25 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 137, 5, 137, 56, ["Plancher du salaire minimal", "Code du travail, article D3231-5"])
+const $P26 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 145, 12, 145, 17, ["Tests", "Code du travail, article D3231-5"])
+const $P27 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 149, 5, 150, 52, ["Tests", "Code du travail, article D3231-5"])
+const $P28 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 151, 3, 151, 40, ["Tests", "Code du travail, article D3231-5"])
+const $P29 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 157, 12, 157, 13, ["Tests", "Code du travail, article D3231-5"])
+const $P30 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 161, 23, 167, 4, ["Tests", "Code du travail, article D3231-5"])
+const $P31 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 168, 3, 168, 23, ["Tests", "Code du travail, article D3231-5"])
+const $P32 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 169, 3, 169, 42, ["Tests", "Code du travail, article D3231-5"])
+const $P33 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 170, 3, 170, 35, ["Tests", "Code du travail, article D3231-5"])
+const $P34 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 174, 12, 174, 13, ["Tests", "Code du travail, article D3231-5"])
+const $P35 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 177, 23, 183, 4, ["Tests", "Code du travail, article D3231-5"])
+const $P36 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 184, 3, 184, 31, ["Tests", "Code du travail, article D3231-5"])
+const $P37 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 188, 12, 188, 13, ["Tests", "Code du travail, article D3231-5"])
+const $P38 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 191, 23, 197, 4, ["Tests", "Code du travail, article D3231-5"])
+const $P39 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 198, 3, 198, 27, ["Tests", "Code du travail, article D3231-5"])
+const $P40 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 199, 3, 199, 31, ["Tests", "Code du travail, article D3231-5"])
+const $P41 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 203, 12, 203, 13, ["Tests", "Code du travail, article D3231-5"])
+const $P42 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 206, 23, 212, 4, ["Tests", "Code du travail, article D3231-5"])
+const $P43 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 213, 3, 213, 40, ["Tests", "Code du travail, article D3231-5"])
+const $P44 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 219, 12, 219, 17, ["Tests", "Code du travail, article D3231-5"])
+const $P45 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 220, 12, 220, 19, ["Tests", "Code du travail, article D3231-5"])
+const $P46 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 221, 12, 221, 19, ["Tests", "Code du travail, article D3231-5"])
+const $P47 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 222, 12, 222, 21, ["Tests", "Code du travail, article D3231-5"])
+const $P48 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 223, 12, 223, 17, ["Tests", "Code du travail, article D3231-5"])
+const $P49 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 226, 27, 228, 30, ["Tests", "Code du travail, article D3231-5"])
+const $P50 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 230, 29, 232, 34, ["Tests", "Code du travail, article D3231-5"])
+const $P51 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 233, 29, 235, 34, ["Tests", "Code du travail, article D3231-5"])
+const $P52 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 236, 31, 238, 34, ["Tests", "Code du travail, article D3231-5"])
+const $P53 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 240, 27, 242, 39, ["Tests", "Code du travail, article D3231-5"])
+const $P54 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 243, 3, 243, 33, ["Tests", "Code du travail, article D3231-5"])
+const $P55 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 244, 3, 244, 33, ["Tests", "Code du travail, article D3231-5"])
+const $P56 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 245, 3, 245, 35, ["Tests", "Code du travail, article D3231-5"])
+const $P57 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 246, 3, 246, 36, ["Tests", "Code du travail, article D3231-5"])
+const $P58 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 247, 3, 247, 39, ["Tests", "Code du travail, article D3231-5"])
+const $P59 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 248, 3, 248, 38, ["Tests", "Code du travail, article D3231-5"])
+const $P60 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 249, 3, 249, 42, ["Tests", "Code du travail, article D3231-5"])
+const $P61 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 250, 3, 250, 42, ["Tests", "Code du travail, article D3231-5"])
+const $P62 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 251, 3, 251, 41, ["Tests", "Code du travail, article D3231-5"])
+const $P63 = R.pos("codes/code_du_travail/partie_reglementaire/partie_3/livre_2/titre_3/chapitre_1/section_2/sous_section_1/article_d3231_5.catala_fr", 252, 3, 252, 42, ["Tests", "Code du travail, article D3231-5"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -56,6 +110,14 @@ export type Texte =
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
   Travaild32315_2008_05_01: (v: R.Unit): Texte => R.inj("Travaild32315_2008_05_01", v, 1),
+} as const
+
+export type PeriodeDuSalaire =
+  | R.Enum<"Heure", R.Unit>
+  | R.Enum<"Mois", R.Unit>;
+export const PeriodeDuSalaire = {
+  Heure: (v: R.Unit): PeriodeDuSalaire => R.inj("Heure", v, 0),
+  Mois: (v: R.Unit): PeriodeDuSalaire => R.inj("Mois", v, 1),
 } as const
 
 export interface TexteApplicable {
@@ -66,6 +128,13 @@ export interface ComplementSmic {
   readonly concerne: boolean;
   readonly complementHoraire: R.Money;
   readonly complement: R.Money;
+}
+
+export interface PlancherDuSalaireMinimal {
+  readonly applicable: boolean;
+  readonly smic: R.Money;
+  readonly smicPlusEleve: boolean;
+  readonly plancher: R.Money;
 }
 
 export interface TestAvant {
@@ -88,6 +157,14 @@ export interface TestAuDelaDe2Puissance31 {
   readonly r: ComplementSmic;
 }
 
+export interface TestPlancherDuSalaireMinimal {
+  readonly avant: PlancherDuSalaireMinimal;
+  readonly horaire: PlancherDuSalaireMinimal;
+  readonly mensuel: PlancherDuSalaireMinimal;
+  readonly auDessus: PlancherDuSalaireMinimal;
+  readonly grand: PlancherDuSalaireMinimal;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -98,6 +175,13 @@ export interface ComplementSmicIn {
   readonly salaireHoraireIn: R.Money;
   readonly smicHoraireIn: R.Money;
   readonly heuresTravailEffectifIn: R.Decimal;
+}
+
+export interface PlancherDuSalaireMinimalIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly mayotteIn: boolean;
+  readonly periodeIn: PeriodeDuSalaire;
+  readonly salaireMinimalIn: R.Money;
 }
 
 export interface TestAvantIn {
@@ -115,7 +199,10 @@ export interface TestMineurIn {
 export interface TestAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30];
+export interface TestPlancherDuSalaireMinimalIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -126,12 +213,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2008, 5, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Travaild32315_2008_05_01", R.UNIT, 1), loc[5]] as const);
+    texte1 = R.present([R.inj("Travaild32315_2008_05_01", R.UNIT, 1), loc[9]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -176,9 +263,9 @@ export function complementSmic(complementSmicIn: ComplementSmicIn): ComplementSm
   heuresTravailEffectif = complementSmicIn.heuresTravailEffectifIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[10]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -190,7 +277,7 @@ export function complementSmic(complementSmicIn: ComplementSmicIn): ComplementSm
   else if (concerne1.tag === "Travaild32315_2008_05_01") {
     concerne__1 = (age >= BigInt(18));
   }
-  concerne__2 = R.present([concerne__1, loc[8]] as const);
+  concerne__2 = R.present([concerne__1, loc[12]] as const);
   if (concerne__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -199,13 +286,13 @@ export function complementSmic(complementSmicIn: ComplementSmicIn): ComplementSm
     concerne = arg[0];
   }
   if ((concerne && (salaireHoraire < smicHoraire))) {
-    complementHoraire1 = R.present([(smicHoraire - salaireHoraire), loc[11]] as const);
+    complementHoraire1 = R.present([(smicHoraire - salaireHoraire), loc[15]] as const);
   } else {
      complementHoraire1 = R.absent;
   }
   if (complementHoraire1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[9]);
+      R.error("NoValue", loc[13]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -218,7 +305,7 @@ export function complementSmic(complementSmicIn: ComplementSmicIn): ComplementSm
       complementHoraire1__1 = true;
     }
     if (complementHoraire1__1) {
-      complementHoraire__1 = R.present([BigInt(0), loc[10]] as const);
+      complementHoraire__1 = R.present([BigInt(0), loc[14]] as const);
     } else {
        complementHoraire__1 = R.absent;
     }
@@ -234,7 +321,7 @@ export function complementSmic(complementSmicIn: ComplementSmicIn): ComplementSm
     arg = complementHoraire__1.value;
     complementHoraire = arg[0];
   }
-  complement__1 = R.present([R.multMonRat(complementHoraire, heuresTravailEffectif), loc[12]] as const);
+  complement__1 = R.present([R.multMonRat(complementHoraire, heuresTravailEffectif), loc[16]] as const);
   if (complement__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -243,6 +330,133 @@ export function complementSmic(complementSmicIn: ComplementSmicIn): ComplementSm
     complement = arg[0];
   }
   return { concerne: concerne, complementHoraire: complementHoraire, complement: complement };
+}
+
+export function plancherDuSalaireMinimal(plancherDuSalaireMinimalIn: PlancherDuSalaireMinimalIn): PlancherDuSalaireMinimal {
+  let dateAppreciation!: R.CDate;
+  let mayotte!: boolean;
+  let periode!: PeriodeDuSalaire;
+  let salaireMinimal!: R.Money;
+  let smicDuJour!: R.Option<readonly [travailL3242_1.SalaireMinimumDuJour, R.SourcePosition]>;
+  let result!: travailL3242_1.SalaireMinimumDuJour;
+  let result1!: travailL3242_1.SalaireMinimumDuJour;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result__1!: TexteApplicable;
+  let result1__1!: TexteApplicable;
+  let applicable1!: Texte;
+  let applicable__2!: travailL3242_1.SalaireMinimumDuJour;
+  let arg!: any;
+  let applicable__3!: boolean;
+  let applicable3!: travailL3242_1.SalaireMinimumDuJour;
+  let applicable__4!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let smic!: R.Money;
+  let smic__1!: R.Money;
+  let smic1!: travailL3242_1.SalaireMinimumDuJour;
+  let smic__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let smicPlusEleve!: boolean;
+  let smicPlusEleve__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let plancher!: R.Money;
+  let plancher__1!: R.Money;
+  let plancher__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = plancherDuSalaireMinimalIn.dateAppreciationIn;
+  mayotte = plancherDuSalaireMinimalIn.mayotteIn;
+  periode = plancherDuSalaireMinimalIn.periodeIn;
+  salaireMinimal = plancherDuSalaireMinimalIn.salaireMinimalIn;
+  result = travailL3242_1.salaireMinimumDuJour({ dateAppreciationIn: dateAppreciation, mayotteIn: mayotte });
+  result1 = { applicable: result.applicable, texteDuSmic: result.texteDuSmic, dateEffet: result.dateEffet, montantHoraire: result.montantHoraire, mensuelConnu: result.mensuelConnu, heuresMensuelles: result.heuresMensuelles, montantMensuel: result.montantMensuel };
+  smicDuJour = R.present([result1, loc[17]] as const);
+  result__1 = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { texte: result__1.texte };
+  applicable1 = result1__1.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Travaild32315_2008_05_01") {
+    applicable__1 = false;
+  }
+  if (smicDuJour.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (smicDuJour.tag === "Present") {
+    arg = smicDuJour.value;
+    applicable__2 = arg[0];
+  }
+  if (periode.tag === "Heure") {
+    applicable__3 = true;
+  }
+  else if (periode.tag === "Mois") {
+    if (smicDuJour.tag === "Absent") {
+      R.error("NoValue", loc[20]);
+    }
+    else if (smicDuJour.tag === "Present") {
+      arg = smicDuJour.value;
+      applicable3 = arg[0];
+    }
+    applicable__3 = applicable3.mensuelConnu;
+  }
+  applicable__4 = R.present([((!applicable__1) && (applicable__2.applicable && applicable__3)), loc[18]] as const);
+  if (applicable__4.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (applicable__4.tag === "Present") {
+    arg = applicable__4.value;
+    applicable = arg[0];
+  }
+  if ((!applicable)) {
+    smic__1 = BigInt(0);
+  } else {
+     if (periode.tag === "Heure") {
+       if (smicDuJour.tag === "Absent") {
+         R.error("NoValue", loc[22]);
+       }
+       else if (smicDuJour.tag === "Present") {
+         arg = smicDuJour.value;
+         smic1 = arg[0];
+       }
+       smic__1 = smic1.montantHoraire;
+     }
+     else if (periode.tag === "Mois") {
+       if (smicDuJour.tag === "Absent") {
+         R.error("NoValue", loc[23]);
+       }
+       else if (smicDuJour.tag === "Present") {
+         arg = smicDuJour.value;
+         smic1 = arg[0];
+       }
+       smic__1 = smic1.montantMensuel;
+     }
+  }
+  smic__2 = R.present([smic__1, loc[21]] as const);
+  if (smic__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (smic__2.tag === "Present") {
+    arg = smic__2.value;
+    smic = arg[0];
+  }
+  smicPlusEleve__1 = R.present([(applicable && (smic > salaireMinimal)), loc[24]] as const);
+  if (smicPlusEleve__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (smicPlusEleve__1.tag === "Present") {
+    arg = smicPlusEleve__1.value;
+    smicPlusEleve = arg[0];
+  }
+  if (smicPlusEleve) {
+    plancher__1 = smic;
+  } else {
+     plancher__1 = salaireMinimal;
+  }
+  plancher__2 = R.present([plancher__1, loc[25]] as const);
+  if (plancher__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (plancher__2.tag === "Present") {
+    arg = plancher__2.value;
+    plancher = arg[0];
+  }
+  return { applicable: applicable, smic: smic, smicPlusEleve: smicPlusEleve, plancher: plancher };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -254,9 +468,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2008, 4, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[14]] as const);
+  texte__1 = R.present([result1.texte, loc[27]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -270,7 +484,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[28]);
   }
   return { texte: texte };
 }
@@ -283,9 +497,9 @@ export function testComplement(testComplementIn: TestComplementIn): TestCompleme
   let arg!: readonly [ComplementSmic, R.SourcePosition];
   result = complementSmic({ dateAppreciationIn: R.date(2026, 12, 12), ageIn: BigInt(30), salaireHoraireIn: BigInt(1188), smicHoraireIn: BigInt(1202), heuresTravailEffectifIn: R.Decimal.of("15167/100") });
   result1 = { concerne: result.concerne, complementHoraire: result.complementHoraire, complement: result.complement };
-  r__1 = R.present([result1, loc[17]] as const);
+  r__1 = R.present([result1, loc[30]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[29]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -293,15 +507,15 @@ export function testComplement(testComplementIn: TestComplementIn): TestCompleme
   }
   if ((!r.concerne)) {
     r;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(r.complementHoraire === BigInt(14)))) {
     r;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[32]);
   }
   if ((!(r.complement === BigInt(2123)))) {
     r;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
 }
@@ -314,9 +528,9 @@ export function testAuSmic(testAuSmicIn: TestAuSmicIn): TestAuSmic {
   let arg!: readonly [ComplementSmic, R.SourcePosition];
   result = complementSmic({ dateAppreciationIn: R.date(2026, 12, 12), ageIn: BigInt(18), salaireHoraireIn: BigInt(1202), smicHoraireIn: BigInt(1202), heuresTravailEffectifIn: R.Decimal.of("15167/100") });
   result1 = { concerne: result.concerne, complementHoraire: result.complementHoraire, complement: result.complement };
-  r__1 = R.present([result1, loc[22]] as const);
+  r__1 = R.present([result1, loc[35]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[34]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -324,7 +538,7 @@ export function testAuSmic(testAuSmicIn: TestAuSmicIn): TestAuSmic {
   }
   if ((!(r.complement === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[36]);
   }
   return { r: r };
 }
@@ -337,9 +551,9 @@ export function testMineur(testMineurIn: TestMineurIn): TestMineur {
   let arg!: readonly [ComplementSmic, R.SourcePosition];
   result = complementSmic({ dateAppreciationIn: R.date(2026, 12, 12), ageIn: BigInt(17), salaireHoraireIn: BigInt(1000), smicHoraireIn: BigInt(1202), heuresTravailEffectifIn: R.Decimal.of("100") });
   result1 = { concerne: result.concerne, complementHoraire: result.complementHoraire, complement: result.complement };
-  r__1 = R.present([result1, loc[25]] as const);
+  r__1 = R.present([result1, loc[38]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[37]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -347,11 +561,11 @@ export function testMineur(testMineurIn: TestMineurIn): TestMineur {
   }
   if ((!(!r.concerne))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(r.complement === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[40]);
   }
   return { r: r };
 }
@@ -364,9 +578,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [ComplementSmic, R.SourcePosition];
   result = complementSmic({ dateAppreciationIn: R.date(2026, 12, 12), ageIn: BigInt(40), salaireHoraireIn: BigInt(0), smicHoraireIn: BigInt(1202), heuresTravailEffectifIn: R.Decimal.of("2000000") });
   result1 = { concerne: result.concerne, complementHoraire: result.complementHoraire, complement: result.complement };
-  r__1 = R.present([result1, loc[29]] as const);
+  r__1 = R.present([result1, loc[42]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[41]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -374,9 +588,124 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.complement === BigInt(2404000000)))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { r: r };
+}
+
+export function testPlancherDuSalaireMinimal(testPlancherDuSalaireMinimalIn: TestPlancherDuSalaireMinimalIn): TestPlancherDuSalaireMinimal {
+  let avant!: PlancherDuSalaireMinimal;
+  let result!: PlancherDuSalaireMinimal;
+  let result1!: PlancherDuSalaireMinimal;
+  let avant__1!: R.Option<readonly [PlancherDuSalaireMinimal, R.SourcePosition]>;
+  let arg!: readonly [PlancherDuSalaireMinimal, R.SourcePosition];
+  let horaire!: PlancherDuSalaireMinimal;
+  let result__1!: PlancherDuSalaireMinimal;
+  let result1__1!: PlancherDuSalaireMinimal;
+  let horaire__1!: R.Option<readonly [PlancherDuSalaireMinimal, R.SourcePosition]>;
+  let mensuel!: PlancherDuSalaireMinimal;
+  let result__2!: PlancherDuSalaireMinimal;
+  let result1__2!: PlancherDuSalaireMinimal;
+  let mensuel__1!: R.Option<readonly [PlancherDuSalaireMinimal, R.SourcePosition]>;
+  let auDessus!: PlancherDuSalaireMinimal;
+  let result__3!: PlancherDuSalaireMinimal;
+  let result1__3!: PlancherDuSalaireMinimal;
+  let auDessus__1!: R.Option<readonly [PlancherDuSalaireMinimal, R.SourcePosition]>;
+  let grand!: PlancherDuSalaireMinimal;
+  let result__4!: PlancherDuSalaireMinimal;
+  let result1__4!: PlancherDuSalaireMinimal;
+  let grand__1!: R.Option<readonly [PlancherDuSalaireMinimal, R.SourcePosition]>;
+  result = plancherDuSalaireMinimal({ dateAppreciationIn: R.date(2008, 4, 30), mayotteIn: false, periodeIn: R.inj("Heure", R.UNIT, 0), salaireMinimalIn: BigInt(800) });
+  result1 = { applicable: result.applicable, smic: result.smic, smicPlusEleve: result.smicPlusEleve, plancher: result.plancher };
+  avant__1 = R.present([result1, loc[49]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = plancherDuSalaireMinimal({ dateAppreciationIn: R.date(2026, 5, 15), mayotteIn: false, periodeIn: R.inj("Heure", R.UNIT, 0), salaireMinimalIn: BigInt(1190) });
+  result1__1 = { applicable: result__1.applicable, smic: result__1.smic, smicPlusEleve: result__1.smicPlusEleve, plancher: result__1.plancher };
+  horaire__1 = R.present([result1__1, loc[50]] as const);
+  if (horaire__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (horaire__1.tag === "Present") {
+    arg = horaire__1.value;
+    horaire = arg[0];
+  }
+  result__2 = plancherDuSalaireMinimal({ dateAppreciationIn: R.date(2026, 5, 15), mayotteIn: false, periodeIn: R.inj("Mois", R.UNIT, 1), salaireMinimalIn: BigInt(180000) });
+  result1__2 = { applicable: result__2.applicable, smic: result__2.smic, smicPlusEleve: result__2.smicPlusEleve, plancher: result__2.plancher };
+  mensuel__1 = R.present([result1__2, loc[51]] as const);
+  if (mensuel__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (mensuel__1.tag === "Present") {
+    arg = mensuel__1.value;
+    mensuel = arg[0];
+  }
+  result__3 = plancherDuSalaireMinimal({ dateAppreciationIn: R.date(2026, 5, 15), mayotteIn: false, periodeIn: R.inj("Mois", R.UNIT, 1), salaireMinimalIn: BigInt(210000) });
+  result1__3 = { applicable: result__3.applicable, smic: result__3.smic, smicPlusEleve: result__3.smicPlusEleve, plancher: result__3.plancher };
+  auDessus__1 = R.present([result1__3, loc[52]] as const);
+  if (auDessus__1.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (auDessus__1.tag === "Present") {
+    arg = auDessus__1.value;
+    auDessus = arg[0];
+  }
+  result__4 = plancherDuSalaireMinimal({ dateAppreciationIn: R.date(2026, 5, 15), mayotteIn: false, periodeIn: R.inj("Mois", R.UNIT, 1), salaireMinimalIn: BigInt(3000000000) });
+  result1__4 = { applicable: result__4.applicable, smic: result__4.smic, smicPlusEleve: result__4.smicPlusEleve, plancher: result__4.plancher };
+  grand__1 = R.present([result1__4, loc[53]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!(avant.plancher === BigInt(800)))) {
+    avant;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!(horaire.smic === BigInt(1202)))) {
+    horaire;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if ((!horaire.smicPlusEleve)) {
+    horaire;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!(horaire.plancher === BigInt(1202)))) {
+    horaire;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!(mensuel.smic === BigInt(182303)))) {
+    mensuel;
+    R.error("AssertionFailed", loc[59]);
+  }
+  if ((!(mensuel.plancher === BigInt(182303)))) {
+    mensuel;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!(!auDessus.smicPlusEleve))) {
+    auDessus;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!(auDessus.plancher === BigInt(210000)))) {
+    auDessus;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!(grand.plancher === BigInt(3000000000)))) {
+    grand;
+    R.error("AssertionFailed", loc[63]);
+  }
+  return { avant: avant, horaire: horaire, mensuel: mensuel, auDessus: auDessus, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -385,9 +714,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[26], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -467,6 +796,93 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAuDelaDe2Puissance31Test = testAuDelaDe2Puissance311;
     return testAuDelaDe2Puissance31Test;
+  },
+  "TestPlancherDuSalaireMinimal": () => {
+    let testPlancherDuSalaireMinimal1!: TestPlancherDuSalaireMinimal;
+    let testPlancherDuSalaireMinimalTest!: TestPlancherDuSalaireMinimal;
+    testPlancherDuSalaireMinimal1 = testPlancherDuSalaireMinimal({  });
+    if ((!(testPlancherDuSalaireMinimal1.avant.applicable === false))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.avant.smic === BigInt(0)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[5], "Automatic test for smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.avant.smicPlusEleve === false))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[6], "Automatic test for smic_plus_élevé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.avant.plancher === BigInt(800)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.horaire.applicable === true))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.horaire.smic === BigInt(1202)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[5], "Automatic test for smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.horaire.smicPlusEleve === true))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[6], "Automatic test for smic_plus_élevé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.horaire.plancher === BigInt(1202)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.mensuel.applicable === true))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.mensuel.smic === BigInt(182303)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[5], "Automatic test for smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.mensuel.smicPlusEleve === true))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[6], "Automatic test for smic_plus_élevé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.mensuel.plancher === BigInt(182303)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.auDessus.applicable === true))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.auDessus.smic === BigInt(182303)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[5], "Automatic test for smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.auDessus.smicPlusEleve === false))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[6], "Automatic test for smic_plus_élevé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.auDessus.plancher === BigInt(210000)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.grand.applicable === true))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.grand.smic === BigInt(182303)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[5], "Automatic test for smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.grand.smicPlusEleve === false))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[6], "Automatic test for smic_plus_élevé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPlancherDuSalaireMinimal1.grand.plancher === BigInt(3000000000)))) {
+      testPlancherDuSalaireMinimal1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plancher: inconsistency between interpreter and runtime detected");
+    }
+    testPlancherDuSalaireMinimalTest = testPlancherDuSalaireMinimal1;
+    return testPlancherDuSalaireMinimalTest;
   },
 }
 

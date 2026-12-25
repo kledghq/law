@@ -1,5 +1,7 @@
 > Module Travail_d3231_5
 
+> Usage de Travail_l3242_1
+
 ## Code du travail, article D3231-5
 
 _Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre III : Détermination du salaire ; Chapitre Ier : Salaire minimum interprofessionnel de croissance ; Section 2 : Modalités de fixation ; Sous-section 1 : Garantie du pouvoir d'achat des salariés_
@@ -17,6 +19,16 @@ un salarié plus jeune le champ rend un complément nul et le dit par
 L3231-1 et D3231-3. Le texte ne dit pas comment arrondir : le complément est
 la différence horaire au centime, multipliée par les heures, arrondie au
 centime le plus proche.
+
+PlancherDuSalaireMinimal donne le salaire minimal qu'un salarié de dix-huit
+ans révolus doit au moins recevoir quand un salaire minimal (d'une convention
+ou d'un accord collectif) est plus bas que le SMIC du jour : le plus élevé
+des deux, par heure ou par mois. Le SMIC du jour est celui de l'article
+L. 3242-1 (SalaireMinimumDuJour : montant horaire du décret, montant mensuel
+pour la durée légale mensualisée). Lecture retenue : pour un salaire
+mensuel, la comparaison se fait au SMIC mensuel de la durée légale, celle
+d'un salarié à temps plein ; avant que la mensualisation ne soit connue, le
+salaire mensuel n'est pas comparé.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -39,6 +51,22 @@ déclaration champ d'application ComplémentSmic:
   résultat concerné contenu booléen
   résultat complément_horaire contenu argent
   résultat complément contenu argent
+
+déclaration énumération PériodeDuSalaire:
+  -- Heure
+  -- Mois
+
+déclaration champ d'application PlancherDuSalaireMinimal:
+  entrée date_appréciation contenu date
+  entrée mayotte contenu booléen
+  entrée période contenu PériodeDuSalaire
+  entrée salaire_minimal contenu argent
+  interne smic_du_jour contenu Travail_l3242_1.SalaireMinimumDuJour
+  # Un SMIC de la période est connu ce jour et cet article est en vigueur.
+  résultat applicable contenu booléen
+  résultat smic contenu argent
+  résultat smic_plus_élevé contenu booléen
+  résultat plancher contenu argent
 ```
 
 ### Texte applicable
@@ -82,6 +110,31 @@ champ d'application ComplémentSmic:
   conséquence égal à smic_horaire - salaire_horaire
 
   définition complément égal à complément_horaire * heures_travail_effectif
+```
+
+### Plancher du salaire minimal
+
+```catala
+champ d'application PlancherDuSalaireMinimal:
+  définition smic_du_jour égal à
+    résultat de Travail_l3242_1.SalaireMinimumDuJour avec {
+      -- date_appréciation: date_appréciation
+      -- mayotte: mayotte }
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et smic_du_jour.applicable
+    et (selon période sous forme
+        -- Heure: vrai
+        -- Mois: smic_du_jour.mensuel_connu)
+  définition smic égal à
+    si non applicable alors 0 €
+    sinon selon période sous forme
+    -- Heure: smic_du_jour.montant_horaire
+    -- Mois: smic_du_jour.montant_mensuel
+  définition smic_plus_élevé égal à applicable et smic > salaire_minimal
+  définition plancher égal à
+    si smic_plus_élevé alors smic sinon salaire_minimal
 ```
 
 ### Tests
@@ -158,4 +211,43 @@ champ d'application TestAuDelàDe2Puissance31:
     -- heures_travail_effectif: 2000000,0
   }
   assertion r.complément = 24 040 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlancherDuSalaireMinimal:
+  résultat avant contenu PlancherDuSalaireMinimal
+  résultat horaire contenu PlancherDuSalaireMinimal
+  résultat mensuel contenu PlancherDuSalaireMinimal
+  résultat au_dessus contenu PlancherDuSalaireMinimal
+  résultat grand contenu PlancherDuSalaireMinimal
+
+champ d'application TestPlancherDuSalaireMinimal:
+  définition avant égal à résultat de PlancherDuSalaireMinimal avec {
+    -- date_appréciation: |2008-04-30| -- mayotte: faux -- période: Heure
+    -- salaire_minimal: 8 € }
+  # Mai 2026 : SMIC de 12,02 € par heure, 1 823,03 € par mois.
+  définition horaire égal à résultat de PlancherDuSalaireMinimal avec {
+    -- date_appréciation: |2026-05-15| -- mayotte: faux -- période: Heure
+    -- salaire_minimal: 11,90 € }
+  définition mensuel égal à résultat de PlancherDuSalaireMinimal avec {
+    -- date_appréciation: |2026-05-15| -- mayotte: faux -- période: Mois
+    -- salaire_minimal: 1 800 € }
+  définition au_dessus égal à résultat de PlancherDuSalaireMinimal avec {
+    -- date_appréciation: |2026-05-15| -- mayotte: faux -- période: Mois
+    -- salaire_minimal: 2 100 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de PlancherDuSalaireMinimal avec {
+    -- date_appréciation: |2026-05-15| -- mayotte: faux -- période: Mois
+    -- salaire_minimal: 30 000 000 € }
+  assertion non avant.applicable
+  assertion avant.plancher = 8 €
+  assertion horaire.smic = 12,02 €
+  assertion horaire.smic_plus_élevé
+  assertion horaire.plancher = 12,02 €
+  assertion mensuel.smic = 1 823,03 €
+  assertion mensuel.plancher = 1 823,03 €
+  assertion non au_dessus.smic_plus_élevé
+  assertion au_dessus.plancher = 2 100 €
+  assertion grand.plancher = 30 000 000 €
 ```
