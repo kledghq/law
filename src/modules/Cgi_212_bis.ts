@@ -3,6 +3,7 @@
 export {
   SensDuCompte,
   Texte,
+  chargesApresArticle212,
   chargesFinancieresNettes,
   comptesFinanciers,
   comptesFinanciersDuCompte,
@@ -10,6 +11,8 @@ export {
   texteApplicable,
 } from '../generated/Cgi_212_bis.js'
 export type {
+  ChargesApresArticle212,
+  ChargesApresArticle212In,
   ChargesFinancieresNettes,
   ChargesFinancieresNettesIn,
   CompteFinancier,
