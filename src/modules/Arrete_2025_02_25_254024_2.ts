@@ -13,4 +13,10 @@ export type {
 } from '../generated/Arrete_2025_02_25_254024_2.js'
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
-export const versions = {} as const
+export const versions = {
+  "Arrete202502252540242_2025_02_28": {
+    "source": "LEGIARTI000051257103",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051257103",
+    "from": "2025-02-28"
+  }
+} as const

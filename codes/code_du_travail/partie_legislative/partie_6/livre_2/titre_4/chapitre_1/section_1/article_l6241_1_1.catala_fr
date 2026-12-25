@@ -25,6 +25,10 @@ la sécurité sociale (Securite_sociale_r130_1) ; c'est une entrée. La part
 principale et le solde sont à l'article L. 6241-2, l'exonération mensuelle à
 l'article L. 6241-1.
 
+Le résultat règle_des_cinq_ans de SeuilEffectif dit si le franchissement
+du seuil suit les cinq années civiles consécutives du II de l'article L.
+130-1 du code de la sécurité sociale : le texte n'y renvoie pas (faux).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -60,6 +64,9 @@ déclaration champ d'application SeuilEffectif:
   résultat applicable contenu booléen
   # Nombre de salariés de l'employeur à partir duquel la règle change.
   résultat seuil contenu entier
+  # Le franchissement du seuil suit la règle des cinq années civiles
+  # consécutives du II de l'article L. 130-1 du code de la sécurité sociale.
+  résultat règle_des_cinq_ans contenu booléen
 ```
 
 ### Texte applicable
@@ -201,6 +208,10 @@ champ d'application SeuilEffectif:
   définition applicable égal à non (texte sous forme AucunTexte)
   # I : « employeurs de moins de onze salariés » (effectif du I de l'article L. 130-1 du code de la sécurité sociale).
   définition seuil égal à 11
+  # Règle des cinq ans : l'article ne renvoie qu'au I de l'article L. 130-1
+  # (l'effectif), non à son II (le franchissement) : elle ne joue pas.
+  définition règle_des_cinq_ans égal à
+    faux
 ```
 
 ### Tests
@@ -326,4 +337,21 @@ champ d'application TestSeuilEffectif:
   assertion premier_jour.applicable
   assertion premier_jour.seuil = 11
   assertion fin_2026.seuil = 11
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRègleDesCinqAns:
+  résultat r_2026 contenu SeuilEffectif
+  résultat r_2027 contenu SeuilEffectif
+  résultat r_2019 contenu SeuilEffectif
+
+champ d'application TestRègleDesCinqAns:
+  définition r_2026 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2026-12-31| }
+  définition r_2027 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2027-01-01| }
+  # Avant le II de l'article L. 130-1 (1er janvier 2020).
+  définition r_2019 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2019-12-31| }
+  assertion non r_2026.règle_des_cinq_ans
+  assertion non r_2027.règle_des_cinq_ans
+  assertion non r_2019.règle_des_cinq_ans
 ```

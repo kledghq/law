@@ -2,11 +2,14 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  commissaireDUneSocieteParActions,
   designation,
   texteApplicable,
 } from '../generated/Ccom_l227_9_1.js'
 export type {
   Chiffres,
+  CommissaireDUneSocieteParActions,
+  CommissaireDUneSocieteParActionsIn,
   Designation,
   DesignationIn,
   TexteApplicable,

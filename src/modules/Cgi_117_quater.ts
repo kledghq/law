@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  prelevementDuPaiement,
   prelevementRevenusDistribues,
   texteApplicable,
 } from '../generated/Cgi_117_quater.js'
 export type {
+  PrelevementDuPaiement,
+  PrelevementDuPaiementIn,
   PrelevementRevenusDistribues,
   PrelevementRevenusDistribuesIn,
   TexteApplicable,

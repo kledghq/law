@@ -34,7 +34,7 @@ Articles in force on 2026-12-25 or later. Written by `python3 -I law-tools/sync/
 - [Arrêté du 24 juin 2015 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2015_06_24_785042/README.md): 3 articles, 1 in Catala
 - [Arrêté du 24 juin 2016 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2016_06_24_770232/README.md): 3 articles, 1 in Catala
 - [Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail](textes_non_codifies/arretes/arrete_2016_02_25_106923/README.md): 5 articles, 1 in Catala
-- [Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole](textes_non_codifies/arretes/arrete_2025_02_25_254024/README.md): 11 articles, 5 in Catala
+- [Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole](textes_non_codifies/arretes/arrete_2025_02_25_254024/README.md): 11 articles, 7 in Catala
 - [Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2023_04_26_495817/README.md): 4 articles, 1 in Catala
 - [Arrêté du 26 décembre 2021 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2021_12_26_571483/README.md): 3 articles, 1 in Catala
 - [Arrêté du 26 décembre 2022 relatif à la fixation du taux de l'intérêt légal](textes_non_codifies/arretes/arrete_2022_12_26_829005/README.md): 3 articles, 1 in Catala
@@ -134,7 +134,7 @@ Articles in force on 2026-12-25 or later. Written by `python3 -I law-tools/sync/
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
 - [Code des douanes](code_des_douanes/README.md): 1451 articles
-- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2860 articles, 135 in Catala
+- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2860 articles, 143 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
@@ -161,7 +161,7 @@ Articles in force on 2026-12-25 or later. Written by `python3 -I law-tools/sync/
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 225 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 226 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 21 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 14 in Catala

@@ -18,73 +18,84 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 31, 12, 31, 17, ["Code de la construction et de l'habitation, article L813-5"])
-const $P1 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 47, 12, 47, 22, ["Code de la construction et de l'habitation, article L813-5"])
-const $P2 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 49, 12, 49, 26, ["Code de la construction et de l'habitation, article L813-5"])
-const $P3 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 21, ["Code de la construction et de l'habitation, article L813-5"])
-const $P4 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 52, 12, 52, 16, ["Code de la construction et de l'habitation, article L813-5"])
-const $P5 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 20, ["Code de la construction et de l'habitation, article L813-5"])
-const $P6 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 54, 12, 54, 24, ["Code de la construction et de l'habitation, article L813-5"])
-const $P7 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 61, 12, 61, 22, ["Code de la construction et de l'habitation, article L813-5"])
-const $P8 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 63, 12, 63, 17, ["Code de la construction et de l'habitation, article L813-5"])
-const $P9 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 71, 27, 71, 37, ["Texte applicable", "Code de la construction et de l'habitation, article L813-5"])
-const $P10 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 76, 22, 76, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L813-5"])
-const $P11 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 81, 22, 81, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L813-5"])
-const $P12 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 127, 5, 128, 57, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P13 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 129, 32, 129, 65, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P14 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 129, 37, 129, 42, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P15 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 132, 36, 132, 37, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P16 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 136, 44, 136, 49, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P17 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 137, 22, 137, 24, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 141, 44, 141, 49, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 142, 22, 142, 24, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 145, 5, 145, 79, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 149, 5, 150, 47, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 152, 5, 152, 64, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 153, 34, 153, 49, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P24 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 159, 5, 160, 57, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P25 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 161, 32, 161, 65, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P26 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 161, 37, 161, 42, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P27 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 163, 27, 163, 29, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P28 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 166, 20, 166, 25, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P29 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 167, 22, 167, 24, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
-const $P30 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 175, 12, 175, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P31 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 179, 5, 180, 52, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P32 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 181, 3, 181, 40, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P33 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 187, 12, 187, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P34 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 188, 12, 188, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P35 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 189, 12, 189, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P36 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 190, 12, 190, 15, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P37 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 191, 12, 191, 15, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P38 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 192, 12, 192, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P39 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 193, 12, 193, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P40 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 196, 27, 202, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P41 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 203, 30, 209, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P42 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 210, 30, 216, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P43 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 217, 25, 223, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P44 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 224, 25, 230, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P45 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 231, 30, 237, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P46 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 239, 27, 245, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P47 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 246, 3, 246, 33, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P48 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 247, 3, 247, 37, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P49 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 248, 3, 248, 43, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P50 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 249, 3, 249, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P51 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 250, 3, 250, 26, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P52 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 251, 3, 251, 38, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P53 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 252, 3, 252, 30, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P54 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 253, 3, 253, 36, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P55 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 254, 3, 254, 43, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P56 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 255, 3, 255, 43, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P57 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 261, 12, 261, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P58 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 262, 12, 262, 24, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P59 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 263, 12, 263, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P60 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 266, 27, 267, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P61 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 268, 34, 269, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P62 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 270, 30, 271, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P63 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 272, 3, 272, 33, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P64 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 273, 3, 273, 36, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P65 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 274, 3, 274, 36, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
-const $P66 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 275, 3, 275, 32, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P0 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 35, 12, 35, 17, ["Code de la construction et de l'habitation, article L813-5"])
+const $P1 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 22, ["Code de la construction et de l'habitation, article L813-5"])
+const $P2 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 26, ["Code de la construction et de l'habitation, article L813-5"])
+const $P3 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 55, 12, 55, 21, ["Code de la construction et de l'habitation, article L813-5"])
+const $P4 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 56, 12, 56, 16, ["Code de la construction et de l'habitation, article L813-5"])
+const $P5 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 57, 12, 57, 20, ["Code de la construction et de l'habitation, article L813-5"])
+const $P6 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 58, 12, 58, 24, ["Code de la construction et de l'habitation, article L813-5"])
+const $P7 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 65, 12, 65, 22, ["Code de la construction et de l'habitation, article L813-5"])
+const $P8 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 67, 12, 67, 17, ["Code de la construction et de l'habitation, article L813-5"])
+const $P9 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 70, 12, 70, 30, ["Code de la construction et de l'habitation, article L813-5"])
+const $P10 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 78, 27, 78, 37, ["Texte applicable", "Code de la construction et de l'habitation, article L813-5"])
+const $P11 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 83, 22, 83, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L813-5"])
+const $P12 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 88, 22, 88, 65, ["Texte applicable", "Code de la construction et de l'habitation, article L813-5"])
+const $P13 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 134, 5, 135, 57, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P14 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 136, 32, 136, 65, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P15 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 136, 37, 136, 42, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P16 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 139, 36, 139, 37, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P17 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 143, 44, 143, 49, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P18 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 144, 22, 144, 24, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P19 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 148, 44, 148, 49, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P20 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 149, 22, 149, 24, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P21 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 152, 5, 152, 79, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P22 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 156, 5, 157, 47, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P23 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 159, 5, 159, 64, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P24 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 160, 34, 160, 49, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P25 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 166, 5, 167, 57, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P26 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 168, 32, 168, 65, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P27 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 168, 37, 168, 42, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P28 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 170, 27, 170, 29, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P29 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 173, 20, 173, 25, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P30 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 174, 22, 174, 24, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P31 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 179, 5, 179, 9, ["Règles", "Code de la construction et de l'habitation, article L813-5"])
+const $P32 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 187, 12, 187, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P33 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 191, 5, 192, 52, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P34 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 193, 3, 193, 40, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P35 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 199, 12, 199, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P36 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 200, 12, 200, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P37 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 201, 12, 201, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P38 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 202, 12, 202, 15, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P39 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 203, 12, 203, 15, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P40 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 204, 12, 204, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P41 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 205, 12, 205, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P42 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 208, 27, 214, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P43 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 215, 30, 221, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P44 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 222, 30, 228, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P45 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 229, 25, 235, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P46 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 236, 25, 242, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P47 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 243, 30, 249, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P48 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 251, 27, 257, 4, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P49 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 258, 3, 258, 33, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P50 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 259, 3, 259, 37, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P51 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 260, 3, 260, 43, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P52 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 261, 3, 261, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P53 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 262, 3, 262, 26, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P54 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 263, 3, 263, 38, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P55 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 264, 3, 264, 30, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P56 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 265, 3, 265, 36, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P57 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 266, 3, 266, 43, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P58 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 267, 3, 267, 43, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P59 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 273, 12, 273, 17, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P60 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 274, 12, 274, 24, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P61 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 275, 12, 275, 20, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P62 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 278, 27, 279, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P63 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 280, 34, 281, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P64 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 282, 30, 283, 41, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P65 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 284, 3, 284, 33, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P66 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 285, 3, 285, 36, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P67 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 286, 3, 286, 36, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P68 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 287, 3, 287, 32, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P69 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 293, 12, 293, 18, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P70 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 294, 12, 294, 18, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P71 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 295, 12, 295, 18, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P72 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 298, 28, 298, 97, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P73 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 299, 28, 299, 97, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P74 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 301, 28, 301, 97, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P75 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 302, 3, 302, 42, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P76 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 303, 3, 303, 42, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
+const $P77 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 304, 3, 304, 42, ["Tests", "Code de la construction et de l'habitation, article L813-5"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -112,6 +123,7 @@ export interface ContributionFnal {
 export interface SeuilEffectif {
   readonly applicable: boolean;
   readonly seuil: R.Integer;
+  readonly regleDesCinqAns: boolean;
 }
 
 export interface TestAvant {
@@ -132,6 +144,12 @@ export interface TestSeuilEffectif {
   readonly avant: SeuilEffectif;
   readonly premierJour: SeuilEffectif;
   readonly fin2026: SeuilEffectif;
+}
+
+export interface TestRegleDesCinqAns {
+  readonly r2026: SeuilEffectif;
+  readonly r2027: SeuilEffectif;
+  readonly r2019: SeuilEffectif;
 }
 
 export interface TexteApplicableIn {
@@ -159,7 +177,10 @@ export interface TestSeuilsIn {
 export interface TestSeuilEffectifIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66];
+export interface TestRegleDesCinqAnsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -171,13 +192,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Constructionetdelhabitationl8135_2020_01_01", R.UNIT, 2), loc[11]] as const);
+    texte1__1 = R.present([R.inj("Constructionetdelhabitationl8135_2020_01_01", R.UNIT, 2), loc[12]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 9, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Constructionetdelhabitationl8135_2019_09_01", R.UNIT, 1), loc[10]] as const);
+      texte1 = R.present([R.inj("Constructionetdelhabitationl8135_2019_09_01", R.UNIT, 1), loc[11]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -187,7 +208,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -244,9 +265,9 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
   assietteTotale = contributionFnalIn.assietteTotaleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[12]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -261,7 +282,7 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
   else if (applicable1.tag === "Constructionetdelhabitationl8135_2020_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[13]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[14]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -270,7 +291,7 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[17]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -286,12 +307,12 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
     seuilEffectif11__1 = false;
   }
   if (seuilEffectif11__1) {
-    seuilEffectif11 = R.present([BigInt(20), loc[17]] as const);
+    seuilEffectif11 = R.present([BigInt(20), loc[18]] as const);
   } else {
      seuilEffectif11 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[19]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -307,13 +328,13 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
     seuilEffectif112 = true;
   }
   if (seuilEffectif112) {
-    seuilEffectif11__2 = R.present([BigInt(50), loc[19]] as const);
+    seuilEffectif11__2 = R.present([BigInt(50), loc[20]] as const);
   } else {
      seuilEffectif11__2 = R.absent;
   }
   seuilEffectif11__3 = R.handleExceptions([seuilEffectif11, seuilEffectif11__2]);
   if (seuilEffectif11__3.tag === "Absent") {
-    seuilEffectif1__1 = R.present([BigInt(0), loc[15]] as const);
+    seuilEffectif1__1 = R.present([BigInt(0), loc[16]] as const);
   }
   else if (seuilEffectif11__3.tag === "Present") {
     x = seuilEffectif11__3.value;
@@ -326,7 +347,7 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
     arg = seuilEffectif1__1.value;
     seuilEffectif1 = arg[0];
   }
-  plafonnee__1 = R.present([(applicable && ((R.compareRat(effectif, R.decimalOfInteger(seuilEffectif1)) < 0) || employeurAgricole)), loc[20]] as const);
+  plafonnee__1 = R.present([(applicable && ((R.compareRat(effectif, R.decimalOfInteger(seuilEffectif1)) < 0) || employeurAgricole)), loc[21]] as const);
   if (plafonnee__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -343,7 +364,7 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
         taux__1 = R.Decimal.of("1/200");
      }
   }
-  taux__2 = R.present([taux__1, loc[21]] as const);
+  taux__2 = R.present([taux__1, loc[22]] as const);
   if (taux__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -356,7 +377,7 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
   } else {
      assiette__1 = assietteTotale;
   }
-  assiette__2 = R.present([assiette__1, loc[22]] as const);
+  assiette__2 = R.present([assiette__1, loc[23]] as const);
   if (assiette__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -364,7 +385,7 @@ export function contributionFnal(contributionFnalIn: ContributionFnalIn): Contri
     arg = assiette__2.value;
     assiette = arg[0];
   }
-  contribution__1 = R.present([R.multMonRat(assiette, taux), loc[23]] as const);
+  contribution__1 = R.present([R.multMonRat(assiette, taux), loc[24]] as const);
   if (contribution__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -391,12 +412,14 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
   let seuil1__1!: boolean;
   let seuil11!: Texte;
   let x!: readonly [R.Integer, R.SourcePosition];
+  let regleDesCinqAns!: boolean;
+  let regleDesCinqAns__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   dateAppreciation = seuilEffectifIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[24]] as const);
+  texte = R.present([result1.texte, loc[25]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -411,7 +434,7 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
   else if (applicable1.tag === "Constructionetdelhabitationl8135_2020_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[25]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[26]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -420,7 +443,7 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -436,12 +459,12 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
     seuil1__1 = false;
   }
   if (seuil1__1) {
-    seuil1 = R.present([BigInt(20), loc[29]] as const);
+    seuil1 = R.present([BigInt(20), loc[30]] as const);
   } else {
      seuil1 = R.absent;
   }
   if (seuil1.tag === "Absent") {
-    seuil__1 = R.present([BigInt(50), loc[27]] as const);
+    seuil__1 = R.present([BigInt(50), loc[28]] as const);
   }
   else if (seuil1.tag === "Present") {
     x = seuil1.value;
@@ -454,7 +477,15 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
     arg = seuil__1.value;
     seuil = arg[0];
   }
-  return { applicable: applicable, seuil: seuil };
+  regleDesCinqAns__1 = R.present([false, loc[31]] as const);
+  if (regleDesCinqAns__1.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (regleDesCinqAns__1.tag === "Present") {
+    arg = regleDesCinqAns__1.value;
+    regleDesCinqAns = arg[0];
+  }
+  return { applicable: applicable, seuil: seuil, regleDesCinqAns: regleDesCinqAns };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -466,9 +497,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 8, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[31]] as const);
+  texte__1 = R.present([result1.texte, loc[33]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[32]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -485,7 +516,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[34]);
   }
   return { texte: texte };
 }
@@ -522,9 +553,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   let grand__1!: R.Option<readonly [ContributionFnal, R.SourcePosition]>;
   result = contributionFnal({ dateAppreciationIn: R.date(2019, 8, 31), effectifIn: R.Decimal.of("10"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(337700), assietteTotaleIn: BigInt(500000) });
   result1 = { applicable: result.applicable, seuilEffectif: result.seuilEffectif, plafonnee: result.plafonnee, taux: result.taux, assiette: result.assiette, contribution: result.contribution };
-  avant__1 = R.present([result1, loc[40]] as const);
+  avant__1 = R.present([result1, loc[42]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[35]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -532,9 +563,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   result__1 = contributionFnal({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: R.Decimal.of("19"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(337700), assietteTotaleIn: BigInt(500000) });
   result1__1 = { applicable: result__1.applicable, seuilEffectif: result__1.seuilEffectif, plafonnee: result__1.plafonnee, taux: result__1.taux, assiette: result__1.assiette, contribution: result__1.contribution };
-  e19_2019__1 = R.present([result1__1, loc[41]] as const);
+  e19_2019__1 = R.present([result1__1, loc[43]] as const);
   if (e19_2019__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[36]);
   }
   else if (e19_2019__1.tag === "Present") {
     arg = e19_2019__1.value;
@@ -542,9 +573,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   result__2 = contributionFnal({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: R.Decimal.of("20"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(337700), assietteTotaleIn: BigInt(500000) });
   result1__2 = { applicable: result__2.applicable, seuilEffectif: result__2.seuilEffectif, plafonnee: result__2.plafonnee, taux: result__2.taux, assiette: result__2.assiette, contribution: result__2.contribution };
-  e20_2019__1 = R.present([result1__2, loc[42]] as const);
+  e20_2019__1 = R.present([result1__2, loc[44]] as const);
   if (e20_2019__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[37]);
   }
   else if (e20_2019__1.tag === "Present") {
     arg = e20_2019__1.value;
@@ -552,9 +583,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   result__3 = contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("49"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400500), assietteTotaleIn: BigInt(500000) });
   result1__3 = { applicable: result__3.applicable, seuilEffectif: result__3.seuilEffectif, plafonnee: result__3.plafonnee, taux: result__3.taux, assiette: result__3.assiette, contribution: result__3.contribution };
-  e49__1 = R.present([result1__3, loc[43]] as const);
+  e49__1 = R.present([result1__3, loc[45]] as const);
   if (e49__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[38]);
   }
   else if (e49__1.tag === "Present") {
     arg = e49__1.value;
@@ -562,9 +593,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   result__4 = contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("50"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400500), assietteTotaleIn: BigInt(500000) });
   result1__4 = { applicable: result__4.applicable, seuilEffectif: result__4.seuilEffectif, plafonnee: result__4.plafonnee, taux: result__4.taux, assiette: result__4.assiette, contribution: result__4.contribution };
-  e50__1 = R.present([result1__4, loc[44]] as const);
+  e50__1 = R.present([result1__4, loc[46]] as const);
   if (e50__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[39]);
   }
   else if (e50__1.tag === "Present") {
     arg = e50__1.value;
@@ -572,9 +603,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   result__5 = contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("300"), employeurAgricoleIn: true, assiettePlafonneeIn: BigInt(400500), assietteTotaleIn: BigInt(500000) });
   result1__5 = { applicable: result__5.applicable, seuilEffectif: result__5.seuilEffectif, plafonnee: result__5.plafonnee, taux: result__5.taux, assiette: result__5.assiette, contribution: result__5.contribution };
-  agricole__1 = R.present([result1__5, loc[45]] as const);
+  agricole__1 = R.present([result1__5, loc[47]] as const);
   if (agricole__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[40]);
   }
   else if (agricole__1.tag === "Present") {
     arg = agricole__1.value;
@@ -582,9 +613,9 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   result__6 = contributionFnal({ dateAppreciationIn: R.date(2026, 6, 30), effectifIn: R.Decimal.of("50"), employeurAgricoleIn: false, assiettePlafonneeIn: BigInt(400500), assietteTotaleIn: BigInt(3000000000) });
   result1__6 = { applicable: result__6.applicable, seuilEffectif: result__6.seuilEffectif, plafonnee: result__6.plafonnee, taux: result__6.taux, assiette: result__6.assiette, contribution: result__6.contribution };
-  grand__1 = R.present([result1__6, loc[46]] as const);
+  grand__1 = R.present([result1__6, loc[48]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[41]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -592,43 +623,43 @@ export function testSeuils(testSeuilsIn: TestSeuilsIn): TestSeuils {
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(avant.contribution === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(e19_2019.contribution === BigInt(338)))) {
     e19_2019;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(e20_2019.contribution === BigInt(2500)))) {
     e20_2019;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!e49.plafonnee)) {
     e49;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(e49.contribution === BigInt(401)))) {
     e49;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(!e50.plafonnee))) {
     e50;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(e50.contribution === BigInt(2500)))) {
     e50;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(agricole.contribution === BigInt(401)))) {
     agricole;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(grand.contribution === BigInt(15000000)))) {
     grand;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[58]);
   }
   return { avant: avant, e19_2019: e19_2019, e20_2019: e20_2019, e49: e49, e50: e50, agricole: agricole, grand: grand };
 }
@@ -648,30 +679,30 @@ export function testSeuilEffectif(testSeuilEffectifIn: TestSeuilEffectifIn): Tes
   let result1__2!: SeuilEffectif;
   let fin2026__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
   result = seuilEffectif({ dateAppreciationIn: R.date(2019, 8, 31) });
-  result1 = { applicable: result.applicable, seuil: result.seuil };
-  avant__1 = R.present([result1, loc[60]] as const);
+  result1 = { applicable: result.applicable, seuil: result.seuil, regleDesCinqAns: result.regleDesCinqAns };
+  avant__1 = R.present([result1, loc[62]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[59]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
   result__1 = seuilEffectif({ dateAppreciationIn: R.date(2019, 9, 1) });
-  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil };
-  premierJour__1 = R.present([result1__1, loc[61]] as const);
+  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil, regleDesCinqAns: result__1.regleDesCinqAns };
+  premierJour__1 = R.present([result1__1, loc[63]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[60]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
     premierJour = arg[0];
   }
   result__2 = seuilEffectif({ dateAppreciationIn: R.date(2026, 12, 31) });
-  result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil };
-  fin2026__1 = R.present([result1__2, loc[62]] as const);
+  result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil, regleDesCinqAns: result__2.regleDesCinqAns };
+  fin2026__1 = R.present([result1__2, loc[64]] as const);
   if (fin2026__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[61]);
   }
   else if (fin2026__1.tag === "Present") {
     arg = fin2026__1.value;
@@ -679,21 +710,80 @@ export function testSeuilEffectif(testSeuilEffectifIn: TestSeuilEffectifIn): Tes
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!premierJour.applicable)) {
     premierJour;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(premierJour.seuil === BigInt(20)))) {
     premierJour;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(fin2026.seuil === BigInt(50)))) {
     fin2026;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[68]);
   }
   return { avant: avant, premierJour: premierJour, fin2026: fin2026 };
+}
+
+export function testRegleDesCinqAns(testRegleDesCinqAnsIn: TestRegleDesCinqAnsIn): TestRegleDesCinqAns {
+  let r2026!: SeuilEffectif;
+  let result!: SeuilEffectif;
+  let result1!: SeuilEffectif;
+  let r2026__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  let arg!: readonly [SeuilEffectif, R.SourcePosition];
+  let r2027!: SeuilEffectif;
+  let result__1!: SeuilEffectif;
+  let result1__1!: SeuilEffectif;
+  let r2027__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  let r2019!: SeuilEffectif;
+  let result__2!: SeuilEffectif;
+  let result1__2!: SeuilEffectif;
+  let r2019__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  result = seuilEffectif({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1 = { applicable: result.applicable, seuil: result.seuil, regleDesCinqAns: result.regleDesCinqAns };
+  r2026__1 = R.present([result1, loc[72]] as const);
+  if (r2026__1.tag === "Absent") {
+    R.error("NoValue", loc[69]);
+  }
+  else if (r2026__1.tag === "Present") {
+    arg = r2026__1.value;
+    r2026 = arg[0];
+  }
+  result__1 = seuilEffectif({ dateAppreciationIn: R.date(2027, 1, 1) });
+  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil, regleDesCinqAns: result__1.regleDesCinqAns };
+  r2027__1 = R.present([result1__1, loc[73]] as const);
+  if (r2027__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (r2027__1.tag === "Present") {
+    arg = r2027__1.value;
+    r2027 = arg[0];
+  }
+  result__2 = seuilEffectif({ dateAppreciationIn: R.date(2019, 12, 31) });
+  result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil, regleDesCinqAns: result__2.regleDesCinqAns };
+  r2019__1 = R.present([result1__2, loc[74]] as const);
+  if (r2019__1.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (r2019__1.tag === "Present") {
+    arg = r2019__1.value;
+    r2019 = arg[0];
+  }
+  if ((!(!r2026.regleDesCinqAns))) {
+    r2026;
+    R.error("AssertionFailed", loc[75]);
+  }
+  if ((!(!r2027.regleDesCinqAns))) {
+    r2027;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!(!r2019.regleDesCinqAns))) {
+    r2019;
+    R.error("AssertionFailed", loc[77]);
+  }
+  return { r2026: r2026, r2027: r2027, r2019: r2019 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -702,9 +792,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[30], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[32], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[30], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[32], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -896,6 +986,10 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[8], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilEffectif1.avant.regleDesCinqAns === false))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[9], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuilEffectif1.premierJour.applicable === true))) {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
@@ -903,6 +997,10 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testSeuilEffectif1.premierJour.seuil === BigInt(20)))) {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[8], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilEffectif1.premierJour.regleDesCinqAns === false))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[9], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSeuilEffectif1.fin2026.applicable === true))) {
       testSeuilEffectif1;
@@ -912,8 +1010,55 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[8], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilEffectif1.fin2026.regleDesCinqAns === false))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[9], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
     testSeuilEffectifTest = testSeuilEffectif1;
     return testSeuilEffectifTest;
+  },
+  "TestRègleDesCinqAns": () => {
+    let testRegleDesCinqAns1!: TestRegleDesCinqAns;
+    let testRegleDesCinqAnsTest!: TestRegleDesCinqAns;
+    testRegleDesCinqAns1 = testRegleDesCinqAns({  });
+    if ((!(testRegleDesCinqAns1.r2026.applicable === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2026.seuil === BigInt(50)))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2026.regleDesCinqAns === false))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[9], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2027.applicable === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2027.seuil === BigInt(50)))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2027.regleDesCinqAns === false))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[9], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2019.applicable === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2019.seuil === BigInt(20)))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2019.regleDesCinqAns === false))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[9], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
+    testRegleDesCinqAnsTest = testRegleDesCinqAns1;
+    return testRegleDesCinqAnsTest;
   },
 }
 

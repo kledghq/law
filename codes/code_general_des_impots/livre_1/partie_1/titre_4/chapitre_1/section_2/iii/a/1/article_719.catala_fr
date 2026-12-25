@@ -1,6 +1,11 @@
 > Module Cgi_719
 
 > Usage de Cgi_675
+> Usage de Cgi_722_bis
+> Usage de Cgi_1595
+> Usage de Cgi_1584
+> Usage de Cgi_1595_bis
+> Usage de Cgi_674
 
 ## Code général des impôts, article 719
 
@@ -23,6 +28,17 @@ additionnelles départementale (article 1595) et communale (articles 1584 et
 minimum de perception de 25 € (article 674) porte sur le total. Non écrits
 : les marchandises neuves (article 723), l'inventaire détaillé et
 estimatif.
+
+Le champ DroitsDeLaMutation chaîne les droits d'une mutation de fonds de
+commerce : le taux réduit de l'article 722 bis (module Cgi_722_bis) dans une
+zone qu'il vise, le droit du présent article, la taxe additionnelle
+départementale de l'article 1595 (module Cgi_1595), la taxe communale de
+l'article 1584 dans une commune de plus de 5 000 habitants ou celle de
+l'article 1595 bis versée au fonds de péréquation sinon (modules Cgi_1584 et
+Cgi_1595_bis), leur total, et le montant perçu, au moins le minimum de
+l'article 674 (module Cgi_674). Sans rédaction de l'un de ces textes au jour
+de la mutation (le 722 bis seulement dans une zone), applicable est faux et
+les montants sont nuls.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -47,6 +63,26 @@ déclaration champ d'application DroitDeMutation:
   résultat droit_tranche_3 contenu argent
   résultat droit_tranche_4 contenu argent
   résultat droit contenu argent
+
+déclaration champ d'application DroitsDeLaMutation:
+  # Jour de la mutation.
+  entrée date_appréciation contenu date
+  entrée valeur_taxable contenu argent
+  entrée commune_de_plus_de_5000_habitants contenu booléen
+  # Zone de l'article 722 bis (AutreZone hors de ces zones).
+  entrée zone contenu Cgi_722_bis.Zone
+  entrée engagement_cinq_ans contenu booléen
+  entrée de_minimis_respecté contenu booléen
+  interne réduit contenu Cgi_722_bis.TauxRéduit
+  interne en_zone contenu booléen
+  résultat applicable contenu booléen
+  résultat taux_réduit contenu booléen
+  résultat droit_de_l_état contenu argent
+  résultat taxe_départementale contenu argent
+  résultat taxe_communale contenu argent
+  résultat total contenu argent
+  # Total, au moins le minimum de perception (article 674).
+  résultat montant_perçu contenu argent
 ```
 
 ### Texte applicable
@@ -128,6 +164,73 @@ champ d'application DroitDeMutation:
     .montant_arrondi
 ```
 
+### Droits de la mutation, taxes additionnelles et minimum de perception
+
+```catala
+champ d'application DroitsDeLaMutation:
+  définition en_zone égal à non (zone sous forme Cgi_722_bis.Zone.AutreZone)
+  définition réduit égal à résultat de Cgi_722_bis.TauxRéduit avec {
+    -- date_appréciation: date_appréciation -- zone: zone
+    -- engagement_cinq_ans: engagement_cinq_ans
+    -- de_minimis_respecté: de_minimis_respecté }
+  définition applicable égal à
+    (résultat de DroitDeMutation avec {
+      -- date_appréciation: date_appréciation -- valeur_taxable: valeur_taxable
+      -- taux_réduit_722_bis: faux }).applicable
+    et (non en_zone ou réduit.applicable)
+    et (résultat de Cgi_1595.TaxeAdditionnelle avec {
+      -- date_appréciation: date_appréciation
+      -- mutation: Cgi_1595.Mutation.FondsDeCommerce
+      -- valeur_taxable: valeur_taxable }).applicable
+    et (si commune_de_plus_de_5000_habitants alors
+      (résultat de Cgi_1584.TaxeAdditionnelle avec {
+        -- date_appréciation: date_appréciation
+        -- mutation: Cgi_1584.Mutation.FondsDeCommerce
+        -- valeur_taxable: valeur_taxable
+        -- commune_de_plus_de_5000_habitants: vrai }).applicable
+     sinon
+      (résultat de Cgi_1595_bis.TaxeAdditionnelle avec {
+        -- date_appréciation: date_appréciation
+        -- mutation: Cgi_1595_bis.Mutation.FondsDeCommerce
+        -- valeur_taxable: valeur_taxable
+        -- commune_de_plus_de_5000_habitants: faux }).applicable)
+    et (résultat de Cgi_674.MinimumDePerception avec {
+      -- date_appréciation: date_appréciation
+      -- droits_proportionnels: 0 € -- tarif_proportionnel: vrai }).applicable
+  définition taux_réduit égal à applicable et en_zone et réduit.réduction
+  définition droit_de_l_état égal à
+    si non applicable alors 0 €
+    sinon (résultat de DroitDeMutation avec {
+      -- date_appréciation: date_appréciation -- valeur_taxable: valeur_taxable
+      -- taux_réduit_722_bis: taux_réduit }).droit
+  définition taxe_départementale égal à
+    si non applicable alors 0 €
+    sinon (résultat de Cgi_1595.TaxeAdditionnelle avec {
+      -- date_appréciation: date_appréciation
+      -- mutation: Cgi_1595.Mutation.FondsDeCommerce
+      -- valeur_taxable: valeur_taxable }).taxe
+  définition taxe_communale égal à
+    si non applicable alors 0 €
+    sinon si commune_de_plus_de_5000_habitants alors
+      (résultat de Cgi_1584.TaxeAdditionnelle avec {
+        -- date_appréciation: date_appréciation
+        -- mutation: Cgi_1584.Mutation.FondsDeCommerce
+        -- valeur_taxable: valeur_taxable
+        -- commune_de_plus_de_5000_habitants: vrai }).taxe
+    sinon
+      (résultat de Cgi_1595_bis.TaxeAdditionnelle avec {
+        -- date_appréciation: date_appréciation
+        -- mutation: Cgi_1595_bis.Mutation.FondsDeCommerce
+        -- valeur_taxable: valeur_taxable
+        -- commune_de_plus_de_5000_habitants: faux }).taxe
+  définition total égal à droit_de_l_état + taxe_départementale + taxe_communale
+  définition montant_perçu égal à
+    si non applicable alors 0 €
+    sinon (résultat de Cgi_674.MinimumDePerception avec {
+      -- date_appréciation: date_appréciation
+      -- droits_proportionnels: total -- tarif_proportionnel: vrai }).montant_perçu
+```
+
 ### Tests
 
 ```catala
@@ -177,4 +280,70 @@ champ d'application TestDroit:
   assertion zone.droit = 1 858 €
   assertion grand.droit = 1 680 € + 558 € + 774 800 €
   assertion non veille.applicable et veille.droit = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDroitsDeLaMutation:
+  résultat fonds_2026 contenu DroitsDeLaMutation
+  résultat petite_commune contenu DroitsDeLaMutation
+  résultat frr contenu DroitsDeLaMutation
+  résultat petit_fonds contenu DroitsDeLaMutation
+  résultat gros contenu DroitsDeLaMutation
+  résultat avant contenu DroitsDeLaMutation
+  résultat fonds_150000 contenu DroitsDeLaMutation
+
+champ d'application TestDroitsDeLaMutation:
+  # Fonds de 150 000 € le 15 mars 2026 : 1 938 €, 1 106 €, 766 €, 3 810 €.
+  définition fonds_150000 égal à résultat de DroitsDeLaMutation avec {
+    -- date_appréciation: |2026-03-15| -- valeur_taxable: 150 000 €
+    -- commune_de_plus_de_5000_habitants: vrai
+    -- zone: Cgi_722_bis.Zone.AutreZone
+    -- engagement_cinq_ans: faux -- de_minimis_respecté: faux }
+  assertion fonds_150000.droit_de_l_état = 1 938 €
+  assertion fonds_150000.taxe_départementale = 1 106 €
+  assertion fonds_150000.taxe_communale = 766 € et fonds_150000.montant_perçu = 3 810 €
+  # Fonds de 300 000 € en 2026, commune de plus de 5 000 habitants :
+  # 4 838 € à l'État, 3 206 € au département, 2 266 € à la commune.
+  définition fonds_2026 égal à résultat de DroitsDeLaMutation avec {
+    -- date_appréciation: |2026-06-01| -- valeur_taxable: 300 000 €
+    -- commune_de_plus_de_5000_habitants: vrai
+    -- zone: Cgi_722_bis.Zone.AutreZone
+    -- engagement_cinq_ans: faux -- de_minimis_respecté: faux }
+  définition petite_commune égal à résultat de DroitsDeLaMutation avec {
+    -- date_appréciation: |2026-06-01| -- valeur_taxable: 300 000 €
+    -- commune_de_plus_de_5000_habitants: faux
+    -- zone: Cgi_722_bis.Zone.AutreZone
+    -- engagement_cinq_ans: faux -- de_minimis_respecté: faux }
+  définition frr égal à résultat de DroitsDeLaMutation avec {
+    -- date_appréciation: |2026-06-01| -- valeur_taxable: 300 000 €
+    -- commune_de_plus_de_5000_habitants: vrai
+    -- zone: Cgi_722_bis.Zone.ZoneFranceRuralitésRevitalisation
+    -- engagement_cinq_ans: vrai -- de_minimis_respecté: vrai }
+  définition petit_fonds égal à résultat de DroitsDeLaMutation avec {
+    -- date_appréciation: |2026-06-01| -- valeur_taxable: 20 000 €
+    -- commune_de_plus_de_5000_habitants: vrai
+    -- zone: Cgi_722_bis.Zone.AutreZone
+    -- engagement_cinq_ans: faux -- de_minimis_respecté: faux }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de DroitsDeLaMutation avec {
+    -- date_appréciation: |2026-06-01| -- valeur_taxable: 50 000 000 €
+    -- commune_de_plus_de_5000_habitants: vrai
+    -- zone: Cgi_722_bis.Zone.AutreZone
+    -- engagement_cinq_ans: faux -- de_minimis_respecté: faux }
+  définition avant égal à résultat de DroitsDeLaMutation avec {
+    -- date_appréciation: |2001-01-01| -- valeur_taxable: 300 000 €
+    -- commune_de_plus_de_5000_habitants: vrai
+    -- zone: Cgi_722_bis.Zone.AutreZone
+    -- engagement_cinq_ans: faux -- de_minimis_respecté: faux }
+  assertion fonds_2026.applicable et non fonds_2026.taux_réduit
+  assertion fonds_2026.total = fonds_2026.droit_de_l_état
+    + fonds_2026.taxe_départementale + fonds_2026.taxe_communale
+  assertion fonds_2026.montant_perçu = fonds_2026.total
+  assertion fonds_2026.total = 10 310 €
+  assertion petite_commune.total = fonds_2026.total
+  assertion frr.taux_réduit et frr.droit_de_l_état < fonds_2026.droit_de_l_état
+  assertion petit_fonds.total = 0 € et petit_fonds.montant_perçu = 25 €
+  assertion gros.total > 2 000 000 €
+  assertion non avant.applicable et avant.montant_perçu = 0 €
 ```

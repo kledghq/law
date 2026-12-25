@@ -1,5 +1,7 @@
 > Module Cgi_299
 
+> Usage de Douanes_266_sexies
+
 ## Code général des impôts, article 299
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre II : Taxe spéciale sur les activités bancaires et financières_
@@ -18,6 +20,16 @@ par décret, que les données locales ne tiennent pas : l'appelant dit si
 l'installation les dépasse. Reste à l'appréciation : les exemptions du II
 (injection d'effluents, recyclage et silice, expédition ou exportation
 directe).
+
+Le champ RedevableÀLaDate dit qui doit la taxe générale sur les activités
+polluantes pour une composante, par le texte en vigueur au jour donné :
+l'article 266 sexies du code des douanes (module Douanes_266_sexies)
+jusqu'au 30 mars 2026, le présent article à compter du 31 mars 2026. La
+composante est nommée comme à l'article 266 sexies ; une composante que le
+présent article ne reprend pas (réception, transfert de déchets, déchets
+radioactifs métalliques, lubrifiants) n'est pas prévue à compter du 31 mars
+2026. Le résultat code dit quel texte répond ; AucunCodeTgap sans rédaction
+en vigueur ce jour-là.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -44,6 +56,23 @@ déclaration champ d'application Redevable:
   # Émissions : l'installation dépasse les seuils du décret en Conseil d'État.
   entrée au_delà_des_seuils contenu booléen
   interne texte contenu Texte
+  résultat redevable contenu booléen
+
+déclaration énumération CodeTgap:
+  -- AucunCodeTgap
+  -- CodeDesDouanes
+  -- CodeGénéralDesImpôts
+
+déclaration champ d'application RedevableÀLaDate:
+  entrée date_appréciation contenu date
+  entrée composante contenu Douanes_266_sexies.Composante
+  entrée activité contenu booléen
+  entrée au_delà_des_seuils contenu booléen
+  # Déchets propres de l'exploitant (article 266 sexies seulement).
+  entrée déchets_propres contenu booléen
+  interne composante_cgi contenu optionnel de Composante
+  résultat code contenu CodeTgap
+  résultat composante_prévue contenu booléen
   résultat redevable contenu booléen
 ```
 
@@ -193,6 +222,54 @@ III. - (Abrogé).
 
 IV. - (Abrogé).
 
+### Redevable à une date, par le code en vigueur
+
+```catala
+champ d'application RedevableÀLaDate:
+  définition composante_cgi égal à
+    selon composante sous forme
+    -- Douanes_266_sexies.Composante.Émissions: Présent contenu Émissions
+    -- Douanes_266_sexies.Composante.Lessives: Présent contenu Lessives
+    -- Douanes_266_sexies.Composante.MatériauxExtraction:
+      Présent contenu MatériauxExtraction
+    -- n'importe quel: Absent
+  définition code égal à
+    si date_appréciation >= |2026-03-31| alors
+      (si (résultat de TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte
+       alors AucunCodeTgap sinon CodeGénéralDesImpôts)
+    sinon
+      (si (résultat de Douanes_266_sexies.TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte
+          sous forme Douanes_266_sexies.Texte.AucunTexte
+       alors AucunCodeTgap sinon CodeDesDouanes)
+  définition composante_prévue égal à
+    selon code sous forme
+    -- AucunCodeTgap: faux
+    -- CodeGénéralDesImpôts: composante_cgi sous forme Présent
+    -- CodeDesDouanes:
+      (résultat de Douanes_266_sexies.Redevable avec {
+        -- date_appréciation: date_appréciation -- composante: composante
+        -- activité: activité -- au_delà_des_seuils: au_delà_des_seuils
+        -- déchets_propres: déchets_propres }).composante_prévue
+  définition redevable égal à
+    selon code sous forme
+    -- AucunCodeTgap: faux
+    -- CodeGénéralDesImpôts:
+      (selon composante_cgi sous forme
+       -- Absent: faux
+       -- Présent contenu c:
+         (résultat de Redevable avec {
+           -- date_appréciation: date_appréciation -- composante: c
+           -- activité: activité
+           -- au_delà_des_seuils: au_delà_des_seuils }).redevable)
+    -- CodeDesDouanes:
+      (résultat de Douanes_266_sexies.Redevable avec {
+        -- date_appréciation: date_appréciation -- composante: composante
+        -- activité: activité -- au_delà_des_seuils: au_delà_des_seuils
+        -- déchets_propres: déchets_propres }).redevable
+```
+
 ### Tests
 
 ```catala
@@ -232,4 +309,38 @@ champ d'application TestRedevables:
     { -- date_appréciation: |2027-01-01| -- composante: MatériauxExtraction
       -- activité: vrai -- au_delà_des_seuils: faux }
   assertion extraction.redevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevableÀLaDate:
+  résultat lessives_avant contenu RedevableÀLaDate
+  résultat lessives_après contenu RedevableÀLaDate
+  résultat lubrifiants_après contenu RedevableÀLaDate
+  résultat avant_2018 contenu RedevableÀLaDate
+
+champ d'application TestRedevableÀLaDate:
+  définition lessives_avant égal à résultat de RedevableÀLaDate avec {
+    -- date_appréciation: |2026-03-30|
+    -- composante: Douanes_266_sexies.Composante.Lessives
+    -- activité: vrai -- au_delà_des_seuils: vrai -- déchets_propres: faux }
+  définition lessives_après égal à résultat de RedevableÀLaDate avec {
+    -- date_appréciation: |2026-03-31|
+    -- composante: Douanes_266_sexies.Composante.Lessives
+    -- activité: vrai -- au_delà_des_seuils: vrai -- déchets_propres: faux }
+  définition lubrifiants_après égal à résultat de RedevableÀLaDate avec {
+    -- date_appréciation: |2027-01-01|
+    -- composante: Douanes_266_sexies.Composante.Lubrifiants
+    -- activité: vrai -- au_delà_des_seuils: vrai -- déchets_propres: faux }
+  définition avant_2018 égal à résultat de RedevableÀLaDate avec {
+    -- date_appréciation: |2017-12-31|
+    -- composante: Douanes_266_sexies.Composante.Lessives
+    -- activité: vrai -- au_delà_des_seuils: vrai -- déchets_propres: faux }
+  assertion lessives_avant.code sous forme CodeDesDouanes
+  assertion lessives_avant.composante_prévue
+  assertion lessives_après.code sous forme CodeGénéralDesImpôts
+  assertion lessives_après.redevable
+  assertion non lubrifiants_après.composante_prévue
+  assertion non lubrifiants_après.redevable
+  assertion avant_2018.code sous forme AucunCodeTgap et non avant_2018.redevable
 ```

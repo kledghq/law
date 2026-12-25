@@ -25,6 +25,13 @@ l'administration) et les articles 1771 et 1920. La rédaction du
 1er janvier 2016 est tenue à compter du 1er janvier 2018 ; avant, aucune
 règle : TexteApplicable donne AucunTexte.
 
+Le champ RetenueEtVersement dit, pour une retenue des articles 182 A, 182 A
+bis, 182 A ter ou 182 B dans son champ au jour du paiement (`dans_le_champ`,
+réponse de l'article qui l'établit), si elle est opérée et versée compte tenu
+du seuil du présent article, et le dernier jour de son versement, donné
+seulement quand elle est opérée. Sans rédaction du présent article ce
+jour-là, applicable est faux et la retenue n'est pas dite opérée.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -56,6 +63,20 @@ déclaration champ d'application Versement:
   résultat opérée contenu booléen
   # Depuis le 21 février 2026 : « acquittées par virement directement opéré
   # sur le compte du Trésor ».
+  résultat par_virement contenu booléen
+
+déclaration champ d'application RetenueEtVersement:
+  # Date du paiement des sommes.
+  entrée date_appréciation contenu date
+  # La retenue est due sur le paiement (articles 182 A à 182 B).
+  entrée dans_le_champ contenu booléen
+  entrée retenues_du_mois contenu argent
+  entrée retenue_de_l_article_182_b contenu booléen
+  interne versement contenu Versement
+  résultat applicable contenu booléen
+  résultat opérée contenu booléen
+  # Absent quand la retenue n'est pas opérée.
+  résultat date_limite contenu optionnel de date
   résultat par_virement contenu booléen
 ```
 
@@ -223,6 +244,21 @@ champ d'application Versement:
   conséquence égal à 8 €
 ```
 
+### Retenue opérée et versée
+
+```catala
+champ d'application RetenueEtVersement:
+  définition versement égal à résultat de Versement avec {
+    -- date_appréciation: date_appréciation
+    -- retenues_du_mois: retenues_du_mois
+    -- retenue_de_l_article_182_b: retenue_de_l_article_182_b }
+  définition applicable égal à versement.applicable
+  définition opérée égal à applicable et dans_le_champ et versement.opérée
+  définition date_limite égal à
+    si opérée alors Présent contenu versement.date_limite sinon Absent
+  définition par_virement égal à applicable et versement.par_virement
+```
+
 ### Tests
 
 ```catala
@@ -311,4 +347,38 @@ champ d'application TestAnciennesRedactions:
   assertion seuil_182_b.opérée
   assertion non seuil_182_b_2021.opérée
   assertion veille_2022.opérée et veille_2022.date_limite = |2022-01-15|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRetenueEtVersement:
+  résultat opérée_2026 contenu RetenueEtVersement
+  résultat sous_le_seuil contenu RetenueEtVersement
+  résultat hors_champ contenu RetenueEtVersement
+  résultat gros contenu RetenueEtVersement
+  résultat avant contenu RetenueEtVersement
+
+champ d'application TestRetenueEtVersement:
+  définition opérée_2026 égal à résultat de RetenueEtVersement avec {
+    -- date_appréciation: |2026-05-10| -- dans_le_champ: vrai
+    -- retenues_du_mois: 300 € -- retenue_de_l_article_182_b: vrai }
+  définition sous_le_seuil égal à résultat de RetenueEtVersement avec {
+    -- date_appréciation: |2026-05-10| -- dans_le_champ: vrai
+    -- retenues_du_mois: 8 € -- retenue_de_l_article_182_b: vrai }
+  définition hors_champ égal à résultat de RetenueEtVersement avec {
+    -- date_appréciation: |2026-05-10| -- dans_le_champ: faux
+    -- retenues_du_mois: 300 € -- retenue_de_l_article_182_b: vrai }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de RetenueEtVersement avec {
+    -- date_appréciation: |2026-02-21| -- dans_le_champ: vrai
+    -- retenues_du_mois: 30 000 000 € -- retenue_de_l_article_182_b: vrai }
+  définition avant égal à résultat de RetenueEtVersement avec {
+    -- date_appréciation: |2015-12-31| -- dans_le_champ: vrai
+    -- retenues_du_mois: 300 € -- retenue_de_l_article_182_b: vrai }
+  assertion opérée_2026.opérée et opérée_2026.par_virement
+  assertion opérée_2026.date_limite = Présent contenu |2026-07-15|
+  assertion non sous_le_seuil.opérée et sous_le_seuil.date_limite = Absent
+  assertion non hors_champ.opérée
+  assertion gros.opérée
+  assertion non avant.applicable et non avant.opérée
 ```

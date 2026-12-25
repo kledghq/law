@@ -1,0 +1,100 @@
+> Module Arrete_2025_02_25_254024_10
+
+## Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 10
+
+__
+
+**Application de l'arrêté.** Le champ Application dit si l'arrêté
+s'applique aux cotisations et contributions dues au titre d'une période
+d'activité : celles des périodes courant à compter du 1er février 2025. Le
+texte est en vigueur depuis le 28 février 2025 ; avant, pas de règle
+(TexteApplicable donne AucunTexte et applicable est faux).
+
+Lecture retenue : l'appelant donne le premier jour de la période d'activité
+(le mois de paie) ; « courant à compter du 1er février 2025 » : une période
+qui commence ce jour ou après. Les articles 1 à 5 et 8 de l'arrêté partent
+du même jour (modules Arrete_2025_02_25_254024_1 et suivants).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete2025022525402410_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Application:
+  # Jour où le texte est lu.
+  entrée date_appréciation contenu date
+  # Premier jour de la période d'activité.
+  entrée début_de_la_période contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat période_couverte contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-02-28|
+  conséquence égal à Arrete2025022525402410_2025_02_28
+```
+
+### Version à compter du 2025-02-28 | LEGIARTI000051257119
+
+Le présent arrêté est applicable aux cotisations et contributions dues au
+titre des périodes d'activité courant à compter du 1er février 2025.
+
+```catala
+champ d'application Application:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition période_couverte égal à
+    applicable et début_de_la_période >= |2025-02-01|
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApplication:
+  résultat février contenu Application
+  résultat janvier contenu Application
+  résultat lu_avant contenu Application
+  résultat an_2027 contenu Application
+
+champ d'application TestApplication:
+  définition février égal à résultat de Application avec {
+    -- date_appréciation: |2025-03-15| -- début_de_la_période: |2025-02-01| }
+  définition janvier égal à résultat de Application avec {
+    -- date_appréciation: |2025-03-15| -- début_de_la_période: |2025-01-01| }
+  définition lu_avant égal à résultat de Application avec {
+    -- date_appréciation: |2025-02-27| -- début_de_la_période: |2025-02-01| }
+  définition an_2027 égal à résultat de Application avec {
+    -- date_appréciation: |2027-01-01| -- début_de_la_période: |2027-01-01| }
+  assertion février.période_couverte
+  assertion non janvier.période_couverte
+  assertion non lu_avant.applicable et non lu_avant.période_couverte
+  assertion an_2027.période_couverte
+```

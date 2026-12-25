@@ -1,0 +1,130 @@
+> Module Arrete_2025_02_25_254024_6
+
+## Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 6
+
+__
+
+**Les forfaits sont des évaluations minimales.** Le champ
+ÉvaluationMinimale donne l'évaluation d'un avantage en nature évalué par un
+forfait des articles 1er à 5 : le forfait, ou le montant supérieur que
+stipule une convention ou un accord collectif ou dont conviennent le
+travailleur et l'employeur (premier alinéa) ; pour l'avantage logement des
+personnes relevant des 11°, 12° et 23° de l'article L. 311-3 du code de la
+sécurité sociale ou des 8° et 9° de l'article L. 722-20 du code rural et de
+la pêche maritime, la valeur réelle (second alinéa). En vigueur depuis le 28
+février 2025 ; avant, pas de règle (applicable faux).
+
+Lectures retenues : le montant stipulé ou convenu est donné en entrée (0 €
+sans stipulation) ; il ne remplace le forfait que s'il lui est supérieur ;
+la valeur réelle du logement est donnée en entrée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete202502252540246_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉvaluationMinimale:
+  entrée date_appréciation contenu date
+  # Forfait des articles 1er à 5.
+  entrée forfait contenu argent
+  # Montant stipulé par convention ou accord collectif, ou convenu entre le
+  # travailleur et l'employeur (0 € sans stipulation).
+  entrée montant_stipulé contenu argent
+  # Avantage logement d'une personne du second alinéa, et sa valeur réelle.
+  entrée logement_personne_du_second_alinéa contenu booléen
+  entrée valeur_réelle_du_logement contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat à_la_valeur_réelle contenu booléen
+  résultat évaluation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-02-28|
+  conséquence égal à Arrete202502252540246_2025_02_28
+```
+
+### Version à compter du 2025-02-28 | LEGIARTI000051257111
+
+Les montants des forfaits prévus aux articles 1er, 2, 3, 4 et 5 ci-dessus
+constituent des évaluations minimales, à défaut de stipulations supérieures
+arrêtées par convention ou accord collectif, et peuvent être remplacés par des
+montants supérieurs d'un commun accord entre les travailleurs et leurs
+employeurs.
+
+S'agissant des personnes relevant des 11°, 12° et 23° de l'article L. 311-3 du
+code de la sécurité sociale et des personnes relevant des 8° et 9° de
+l'article L. 722-20 du code rural et de la pêche maritime, l'avantage logement
+est déterminé d'après la valeur réelle.
+
+```catala
+champ d'application ÉvaluationMinimale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition à_la_valeur_réelle égal à applicable et logement_personne_du_second_alinéa
+  définition évaluation égal à
+    si non applicable alors forfait
+    sinon si à_la_valeur_réelle alors valeur_réelle_du_logement
+    sinon si montant_stipulé > forfait alors montant_stipulé
+    sinon forfait
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-27| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉvaluationMinimale:
+  résultat forfait_seul contenu ÉvaluationMinimale
+  résultat stipulé_supérieur contenu ÉvaluationMinimale
+  résultat stipulé_inférieur contenu ÉvaluationMinimale
+  résultat logement_réel contenu ÉvaluationMinimale
+  résultat avant contenu ÉvaluationMinimale
+
+champ d'application TestÉvaluationMinimale:
+  définition forfait_seul égal à résultat de ÉvaluationMinimale avec {
+    -- date_appréciation: |2026-12-31| -- forfait: 5,45 € -- montant_stipulé: 0 €
+    -- logement_personne_du_second_alinéa: faux -- valeur_réelle_du_logement: 0 € }
+  définition stipulé_supérieur égal à résultat de ÉvaluationMinimale avec {
+    -- date_appréciation: |2027-01-01| -- forfait: 5,45 € -- montant_stipulé: 6 €
+    -- logement_personne_du_second_alinéa: faux -- valeur_réelle_du_logement: 0 € }
+  définition stipulé_inférieur égal à résultat de ÉvaluationMinimale avec {
+    -- date_appréciation: |2027-01-01| -- forfait: 5,45 € -- montant_stipulé: 5 €
+    -- logement_personne_du_second_alinéa: faux -- valeur_réelle_du_logement: 0 € }
+  définition logement_réel égal à résultat de ÉvaluationMinimale avec {
+    -- date_appréciation: |2026-06-01| -- forfait: 80 € -- montant_stipulé: 0 €
+    -- logement_personne_du_second_alinéa: vrai -- valeur_réelle_du_logement: 650 € }
+  définition avant égal à résultat de ÉvaluationMinimale avec {
+    -- date_appréciation: |2025-02-27| -- forfait: 5,45 € -- montant_stipulé: 6 €
+    -- logement_personne_du_second_alinéa: faux -- valeur_réelle_du_logement: 0 € }
+  assertion forfait_seul.évaluation = 5,45 €
+  assertion stipulé_supérieur.évaluation = 6 €
+  assertion stipulé_inférieur.évaluation = 5,45 €
+  assertion logement_réel.à_la_valeur_réelle et logement_réel.évaluation = 650 €
+  assertion non avant.applicable et avant.évaluation = 5,45 €
+```

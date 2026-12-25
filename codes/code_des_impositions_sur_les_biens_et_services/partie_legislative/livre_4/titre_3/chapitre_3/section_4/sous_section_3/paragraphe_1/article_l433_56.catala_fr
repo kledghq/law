@@ -1,0 +1,159 @@
+> Module Cibs_l433_56
+
+> Usage de Cibs_l433_45
+> Usage de Cibs_l433_57
+> Usage de Cibs_l433_58
+
+## Code des impositions sur les biens et services, article L433-56
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : ENVIRONNEMENT ; Chapitre III : Sûreté et déchets ; Section 4 : Taxe sur les déchets mis en décharge ; Sous-section 3 : Montant ; Paragraphe 1 : Dispositions générales_
+
+**Taxe sur les déchets stockés : montant d'une opération.** Le champ
+TaxeDUneOpération donne la taxe d'une réception ou d'un transfert
+transfrontalier : la masse des déchets multipliée par le tarif de l'article
+L433-57 (déchets dangereux ou non), majoré de celui de l'article L433-58
+quand l'opération est irrégulière ; nulle quand l'opération n'est pas taxée
+(article L433-45, avec l'exemption de l'article L433-46). Une rédaction, en
+vigueur depuis le 1er mars 2026 ; avant, pas de règle (applicable faux).
+
+Lectures retenues : l'exemption de l'article L433-46 (installation ou
+déchets exemptés, non tenus ici) est donnée en entrée et ne joue pas pour
+une opération irrégulière (dernier alinéa de cet article) ; la masse est en
+tonnes ; le montant est arrondi au centime. Quand le tarif ou la majoration
+de l'année n'est pas donné par le texte (indexation du chapitre II du titre
+III du livre Ier, non tenue), montant_donné est faux et le montant est
+calculé sur la quotité de base.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl43356_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeDUneOpération:
+  entrée date_appréciation contenu date
+  entrée transfert_transfrontalier contenu booléen
+  entrée dangereux contenu booléen
+  entrée irrégulière contenu booléen
+  # Installation ou déchets exemptés (article L433-46, 1° à 3°).
+  entrée exemptée contenu booléen
+  # Masse des déchets, en tonnes.
+  entrée masse contenu décimal
+  interne texte contenu Texte
+  interne r_tarif contenu Cibs_l433_57.TarifStockage
+  interne r_majoration contenu Cibs_l433_58.Majoration
+  résultat applicable contenu booléen
+  résultat taxée contenu booléen
+  résultat tarif contenu décimal
+  résultat majoration contenu décimal
+  résultat montant_donné contenu booléen
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cibsl43356_2026_03_01
+```
+
+### Version à compter du 2026-03-01 | LEGIARTI000053562775
+
+Le montant de la taxe est égal, pour chaque réception ou transfert
+transfrontalier constitutif d'un fait générateur, au produit des facteurs
+suivants :
+
+1° La masse des déchets ;
+
+2° Le tarif mentionné à l'article L. 433-57, majoré dans les conditions
+prévues à l'article L. 433-58 lorsque l'opération est irrégulière.
+
+Ce tarif et cette majoration sont indexés sur l'inflation dans les conditions
+définies au chapitre II du titre III du livre Ier. Le montant révisé est
+arrondi au centième d'euro par tonne. La révision ultérieure est réalisée à
+partir du montant non arrondi.
+
+```catala
+champ d'application TaxeDUneOpération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition taxée égal à
+    applicable et
+    (résultat de Cibs_l433_45.OpérationTaxée avec {
+      -- date_appréciation: date_appréciation
+      -- opération:
+        (si transfert_transfrontalier
+         alors Cibs_l433_45.Opération.TransfertTransfrontalier
+         sinon Cibs_l433_45.Opération.Réception)
+      -- exemptée: exemptée et non irrégulière }).taxée
+  définition r_tarif égal à résultat de Cibs_l433_57.TarifStockage avec {
+    -- date_appréciation: date_appréciation -- dangereux: dangereux }
+  définition r_majoration égal à résultat de Cibs_l433_58.Majoration avec {
+    -- date_appréciation: date_appréciation -- irrégulière: irrégulière }
+  définition tarif égal à si taxée alors r_tarif.quotité sinon 0,0
+  définition majoration égal à si taxée alors r_majoration.majoration sinon 0,0
+  définition montant_donné égal à
+    non taxée ou (r_tarif.tarif_donné et r_majoration.majoration_donnée)
+  définition montant égal à 1 € * (masse * (tarif + majoration))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeDUneOpération:
+  résultat régulière contenu TaxeDUneOpération
+  résultat irrégulière_exemptée contenu TaxeDUneOpération
+  résultat exemptée contenu TaxeDUneOpération
+  résultat gros contenu TaxeDUneOpération
+  résultat avant contenu TaxeDUneOpération
+
+champ d'application TestTaxeDUneOpération:
+  définition régulière égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-06-15| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: faux -- masse: 100,0 }
+  définition irrégulière_exemptée égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-06-15| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: vrai -- exemptée: vrai -- masse: 100,0 }
+  définition exemptée égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-06-15| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: vrai -- masse: 100,0 }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-12-31| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: faux
+    -- masse: 1000000,0 }
+  définition avant égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-02-28| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: faux -- masse: 100,0 }
+  assertion régulière.taxée et régulière.montant_donné
+  assertion régulière.montant = 1 € * (100,0 * régulière.tarif)
+  assertion irrégulière_exemptée.taxée
+  assertion irrégulière_exemptée.majoration = 200,0
+  assertion non exemptée.taxée et exemptée.montant = 0 €
+  assertion gros.montant > 21 474 836,47 €
+  assertion non avant.applicable et avant.montant = 0 €
+```

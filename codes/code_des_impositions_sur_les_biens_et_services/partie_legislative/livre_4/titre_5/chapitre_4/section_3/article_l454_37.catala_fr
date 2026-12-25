@@ -1,5 +1,6 @@
 > Module Cibs_l454_37
 > Usage de Cibs_l454_36
+> Usage de Cgi_302_bis_ma
 
 ## Code des impositions sur les biens et services, article L454-37
 
@@ -21,6 +22,18 @@ déclaration du code des impositions sur les biens et services ne sont pas
 écrites ici. Avant 2024, la taxe était à l'article 302 bis MA du code
 général des impôts (module Cgi_302_bis_ma) : aucune règle ici.
 
+Le champ TaxeDesDépensesDeLAnnée donne la taxe des dépenses d'une année par
+le texte qui la régit : jusqu'aux dépenses de 2023, l'article 302 bis MA du
+code général des impôts (module Cgi_302_bis_ma), lu au 1er mars de l'année
+suivante, celle au titre de laquelle la taxe est due, sur le chiffre
+d'affaires de l'année des dépenses ; à compter des dépenses de 2024, le
+présent article avec l'article L454-36, lus au 31 décembre de l'année des
+dépenses, sur le chiffre d'affaires de l'année précédente. Le résultat texte
+dit lequel ; AucunTexteDeLaTaxe quand aucun n'est en vigueur ces jours-là.
+Lecture retenue : le passage se fait par l'année des dépenses, non par la
+date de déclaration (302 bis MA taxe au titre de l'année suivante les
+dépenses de l'année, le présent article au titre de l'année même).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -41,6 +54,30 @@ déclaration champ d'application Taxe:
   résultat exonérée contenu booléen
   résultat taux contenu décimal
   résultat taxe contenu argent
+
+déclaration énumération TexteDeLaTaxe:
+  -- AucunTexteDeLaTaxe
+  -- Article302BisMA
+  -- ArticlesL454_36EtL454_37
+
+déclaration champ d'application TaxeDesDépensesDeLAnnée:
+  entrée année_des_dépenses contenu entier
+  entrée dépenses contenu argent
+  # Chiffre d'affaires de l'année des dépenses (302 bis MA, II).
+  entrée chiffre_affaires_année_des_dépenses contenu argent
+  # Chiffre d'affaires de l'année précédant celle des dépenses (L454-36).
+  entrée chiffre_affaires_année_précédente contenu argent
+  entrée assujetti_à_la_tva contenu booléen
+  interne jour_cgi contenu date
+  interne jour_cibs contenu date
+  interne r_cgi contenu Cgi_302_bis_ma.Taxe
+  interne r_cibs contenu Taxe
+  résultat texte contenu TexteDeLaTaxe
+  résultat due contenu booléen
+  résultat taxe contenu argent
+  # 302 bis MA : premier jour du mois dont la déclaration porte la taxe ;
+  # Absent sous le présent article ou sans taxe due.
+  résultat mois_de_déclaration contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -84,6 +121,52 @@ champ d'application Taxe:
 
   # 1° x 2°.
   définition taxe égal à dépenses * taux
+```
+
+### Taxe des dépenses d'une année, par le texte qui la régit
+
+```catala
+champ d'application TaxeDesDépensesDeLAnnée:
+  définition jour_cgi égal à
+    Date.depuis_année_mois_jour de (année_des_dépenses + 1), 3, 1
+  définition jour_cibs égal à
+    Date.depuis_année_mois_jour de année_des_dépenses, 12, 31
+  définition r_cgi égal à résultat de Cgi_302_bis_ma.Taxe avec {
+    -- date_appréciation: jour_cgi
+    -- assujetti_à_la_tva: assujetti_à_la_tva
+    -- chiffre_affaires: chiffre_affaires_année_des_dépenses
+    -- dépenses: dépenses }
+  définition r_cibs égal à résultat de Taxe avec {
+    -- date_appréciation: jour_cibs
+    -- dépenses: dépenses
+    -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente }
+  définition texte égal à
+    si année_des_dépenses <= 2023 alors
+      (si (résultat de Cgi_302_bis_ma.TexteApplicable avec
+            { -- date_appréciation: jour_cgi }).texte
+          sous forme Cgi_302_bis_ma.Texte.AucunTexte
+       alors AucunTexteDeLaTaxe sinon Article302BisMA)
+    sinon
+      (si (résultat de TexteApplicable avec
+            { -- date_appréciation: jour_cibs }).texte sous forme AucunTexte
+          ou (résultat de Cibs_l454_36.TexteApplicable avec
+            { -- date_appréciation: jour_cibs }).texte
+          sous forme Cibs_l454_36.Texte.AucunTexte
+       alors AucunTexteDeLaTaxe sinon ArticlesL454_36EtL454_37)
+  définition due égal à
+    selon texte sous forme
+    -- Article302BisMA: r_cgi.due
+    -- ArticlesL454_36EtL454_37: non r_cibs.exonérée
+    -- AucunTexteDeLaTaxe: faux
+  définition taxe égal à
+    selon texte sous forme
+    -- Article302BisMA: r_cgi.taxe
+    -- ArticlesL454_36EtL454_37: r_cibs.taxe
+    -- AucunTexteDeLaTaxe: 0 €
+  définition mois_de_déclaration égal à
+    si texte sous forme Article302BisMA et r_cgi.due
+    alors Présent contenu r_cgi.mois_de_déclaration
+    sinon Absent
 ```
 
 ### Tests
@@ -131,4 +214,51 @@ champ d'application TestTaxe:
   assertion seuil_2026.taxe = 100 €
   assertion seuil_2027.taxe = 0 €
   assertion grande.taxe = 300 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeDesDépensesDeLAnnée:
+  résultat dépenses_2023 contenu TaxeDesDépensesDeLAnnée
+  résultat dépenses_2024 contenu TaxeDesDépensesDeLAnnée
+  résultat petite_2024 contenu TaxeDesDépensesDeLAnnée
+  résultat gros contenu TaxeDesDépensesDeLAnnée
+  résultat avant contenu TaxeDesDépensesDeLAnnée
+
+champ d'application TestTaxeDesDépensesDeLAnnée:
+  définition dépenses_2023 égal à résultat de TaxeDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2023 -- dépenses: 50 000 €
+    -- chiffre_affaires_année_des_dépenses: 2 000 000 €
+    -- chiffre_affaires_année_précédente: 2 000 000 €
+    -- assujetti_à_la_tva: vrai }
+  définition dépenses_2024 égal à résultat de TaxeDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2024 -- dépenses: 50 000 €
+    -- chiffre_affaires_année_des_dépenses: 2 000 000 €
+    -- chiffre_affaires_année_précédente: 2 000 000 €
+    -- assujetti_à_la_tva: vrai }
+  définition petite_2024 égal à résultat de TaxeDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2024 -- dépenses: 50 000 €
+    -- chiffre_affaires_année_des_dépenses: 500 000 €
+    -- chiffre_affaires_année_précédente: 500 000 €
+    -- assujetti_à_la_tva: vrai }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de TaxeDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2026 -- dépenses: 500 000 000 €
+    -- chiffre_affaires_année_des_dépenses: 900 000 000 €
+    -- chiffre_affaires_année_précédente: 900 000 000 €
+    -- assujetti_à_la_tva: vrai }
+  définition avant égal à résultat de TaxeDesDépensesDeLAnnée avec {
+    -- année_des_dépenses: 2000 -- dépenses: 50 000 €
+    -- chiffre_affaires_année_des_dépenses: 2 000 000 €
+    -- chiffre_affaires_année_précédente: 2 000 000 €
+    -- assujetti_à_la_tva: vrai }
+  assertion dépenses_2023.texte sous forme Article302BisMA
+  assertion dépenses_2023.due et dépenses_2023.taxe = 500 €
+  assertion dépenses_2023.mois_de_déclaration = Présent contenu |2024-03-01|
+  assertion dépenses_2024.texte sous forme ArticlesL454_36EtL454_37
+  assertion dépenses_2024.due et dépenses_2024.taxe = 500 €
+  assertion dépenses_2024.mois_de_déclaration = Absent
+  assertion non petite_2024.due et petite_2024.taxe = 0 €
+  assertion gros.taxe = 5 000 000 €
+  assertion avant.texte sous forme AucunTexteDeLaTaxe et non avant.due
 ```

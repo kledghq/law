@@ -4,11 +4,14 @@ export {
   NatureDuRevenu,
   Texte,
   contributionALaSource,
+  prelevementsSociauxALaSource,
   texteApplicable,
 } from '../generated/Securite_sociale_l136_7.js'
 export type {
   ContributionALaSource,
   ContributionALaSourceIn,
+  PrelevementsSociauxALaSource,
+  PrelevementsSociauxALaSourceIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Securite_sociale_l136_7.js'

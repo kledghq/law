@@ -3,11 +3,14 @@
 export {
   Texte,
   cotisationDue,
+  liquidationDeLAnnee,
   texteApplicable,
 } from '../generated/Cgi_1586_septies.js'
 export type {
   CotisationDue,
   CotisationDueIn,
+  LiquidationDeLAnnee,
+  LiquidationDeLAnneeIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgi_1586_septies.js'

@@ -17,130 +17,207 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as douanes266Sexies from "./Douanes_266_sexies.js"
 import * as cgi299 from "./Cgi_299.js"
+import * as douanes266Nonies from "./Douanes_266_nonies.js"
+import * as arrete2022_12_13_820130_10_13 from "./Arrete_2022_12_13_820130_10_13.js"
+import * as arrete2022_12_13_820130_10_14 from "./Arrete_2022_12_13_820130_10_14.js"
+import * as arrete2022_12_13_820130_10_16 from "./Arrete_2022_12_13_820130_10_16.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 37, 12, 37, 17, ["Code général des impôts, article 299 quater"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 70, 12, 70, 17, ["Code général des impôts, article 299 quater"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 72, 12, 72, 23, ["Code général des impôts, article 299 quater"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 74, 12, 74, 19, ["Code général des impôts, article 299 quater"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 75, 12, 75, 17, ["Code général des impôts, article 299 quater"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 81, 12, 81, 18, ["Code général des impôts, article 299 quater"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 82, 12, 82, 22, ["Code général des impôts, article 299 quater"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 90, 27, 90, 37, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 95, 22, 95, 45, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 101, 5, 102, 57, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 104, 27, 104, 60, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 104, 32, 104, 37, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 105, 33, 105, 37, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 107, 37, 107, 42, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 107, 84, 107, 87, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 109, 5, 109, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 109, 49, 109, 76, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 110, 22, 110, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 112, 5, 112, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 112, 49, 112, 73, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 113, 22, 113, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 115, 5, 115, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 115, 49, 115, 87, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 116, 22, 116, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 118, 5, 118, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 118, 49, 118, 71, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 119, 22, 119, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 121, 5, 121, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 121, 49, 121, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 122, 22, 122, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 124, 5, 124, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 124, 49, 124, 69, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 125, 22, 125, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 127, 5, 127, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 127, 49, 127, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 128, 22, 128, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 130, 5, 130, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 130, 49, 130, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 131, 22, 131, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 133, 5, 133, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 133, 49, 133, 98, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 134, 22, 134, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 136, 5, 136, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 136, 49, 136, 66, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 137, 22, 137, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 139, 5, 139, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 139, 49, 139, 65, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 140, 22, 140, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 142, 5, 142, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 142, 49, 142, 67, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 143, 22, 143, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 145, 5, 145, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 145, 49, 145, 67, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 146, 22, 146, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 148, 5, 148, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 148, 49, 148, 67, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 149, 22, 149, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 151, 5, 151, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 151, 49, 151, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 152, 22, 152, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 154, 5, 154, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 154, 49, 154, 69, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 155, 22, 155, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 157, 5, 157, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 157, 49, 157, 77, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 158, 22, 158, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 160, 5, 160, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 160, 49, 160, 75, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 161, 22, 161, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 163, 5, 163, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 163, 49, 163, 77, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 164, 22, 164, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 166, 5, 166, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 166, 49, 166, 80, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 167, 22, 167, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 170, 5, 182, 33, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 170, 8, 170, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 171, 10, 171, 30, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 172, 10, 172, 29, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 173, 10, 173, 29, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 174, 10, 174, 59, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 175, 10, 175, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 176, 10, 176, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 177, 10, 177, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 178, 10, 178, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 179, 10, 179, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 180, 10, 180, 29, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 181, 10, 181, 30, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 188, 5, 189, 57, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 190, 28, 190, 61, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 190, 33, 190, 38, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 192, 5, 198, 39, ["Texte applicable", "Code général des impôts, article 299 quater"])
-const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 377, 12, 377, 17, ["Tests", "Code général des impôts, article 299 quater"])
-const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 381, 5, 382, 52, ["Tests", "Code général des impôts, article 299 quater"])
-const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 383, 3, 383, 40, ["Tests", "Code général des impôts, article 299 quater"])
-const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 389, 12, 389, 17, ["Tests", "Code général des impôts, article 299 quater"])
-const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 390, 12, 390, 15, ["Tests", "Code général des impôts, article 299 quater"])
-const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 391, 12, 391, 19, ["Tests", "Code général des impôts, article 299 quater"])
-const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 392, 12, 392, 22, ["Tests", "Code général des impôts, article 299 quater"])
-const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 395, 27, 396, 70, ["Tests", "Code général des impôts, article 299 quater"])
-const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 397, 3, 397, 51, ["Tests", "Code général des impôts, article 299 quater"])
-const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 398, 25, 399, 70, ["Tests", "Code général des impôts, article 299 quater"])
-const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 400, 3, 400, 68, ["Tests", "Code général des impôts, article 299 quater"])
-const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 401, 29, 402, 65, ["Tests", "Code général des impôts, article 299 quater"])
-const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 403, 3, 403, 67, ["Tests", "Code général des impôts, article 299 quater"])
-const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 403, 41, 403, 67, ["Tests", "Code général des impôts, article 299 quater"])
-const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 404, 32, 405, 77, ["Tests", "Code général des impôts, article 299 quater"])
-const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 406, 3, 406, 66, ["Tests", "Code général des impôts, article 299 quater"])
-const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 406, 42, 406, 66, ["Tests", "Code général des impôts, article 299 quater"])
-const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 412, 12, 412, 22, ["Tests", "Code général des impôts, article 299 quater"])
-const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 413, 12, 413, 19, ["Tests", "Code général des impôts, article 299 quater"])
-const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 414, 12, 414, 22, ["Tests", "Code général des impôts, article 299 quater"])
-const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 415, 12, 415, 17, ["Tests", "Code général des impôts, article 299 quater"])
-const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 418, 32, 419, 68, ["Tests", "Code général des impôts, article 299 quater"])
-const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 420, 29, 421, 74, ["Tests", "Code général des impôts, article 299 quater"])
-const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 422, 32, 423, 77, ["Tests", "Code général des impôts, article 299 quater"])
-const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 424, 27, 425, 68, ["Tests", "Code général des impôts, article 299 quater"])
-const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 426, 3, 426, 30, ["Tests", "Code général des impôts, article 299 quater"])
-const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 427, 3, 427, 74, ["Tests", "Code général des impôts, article 299 quater"])
-const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 428, 3, 428, 70, ["Tests", "Code général des impôts, article 299 quater"])
-const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 429, 3, 429, 84, ["Tests", "Code général des impôts, article 299 quater"])
-const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 430, 3, 430, 29, ["Tests", "Code général des impôts, article 299 quater"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 56, 12, 56, 17, ["Code général des impôts, article 299 quater"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 89, 12, 89, 17, ["Code général des impôts, article 299 quater"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 91, 12, 91, 23, ["Code général des impôts, article 299 quater"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 93, 12, 93, 19, ["Code général des impôts, article 299 quater"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 94, 12, 94, 17, ["Code général des impôts, article 299 quater"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 100, 12, 100, 18, ["Code général des impôts, article 299 quater"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 101, 12, 101, 22, ["Code général des impôts, article 299 quater"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 120, 12, 120, 16, ["Code général des impôts, article 299 quater"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 121, 12, 121, 17, ["Code général des impôts, article 299 quater"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 122, 12, 122, 23, ["Code général des impôts, article 299 quater"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 124, 12, 124, 39, ["Code général des impôts, article 299 quater"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 125, 12, 125, 19, ["Code général des impôts, article 299 quater"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 127, 12, 127, 27, ["Code général des impôts, article 299 quater"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 128, 12, 128, 17, ["Code général des impôts, article 299 quater"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 129, 12, 129, 27, ["Code général des impôts, article 299 quater"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 130, 12, 130, 23, ["Code général des impôts, article 299 quater"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 138, 27, 138, 37, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 143, 22, 143, 45, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 149, 5, 150, 57, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 152, 27, 152, 60, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 152, 32, 152, 37, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 153, 33, 153, 37, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 155, 37, 155, 42, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 155, 84, 155, 87, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 157, 5, 157, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 157, 49, 157, 76, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 158, 22, 158, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 160, 5, 160, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 160, 49, 160, 73, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 161, 22, 161, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 163, 5, 163, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 163, 49, 163, 87, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 164, 22, 164, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 166, 5, 166, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 166, 49, 166, 71, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 167, 22, 167, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 169, 5, 169, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 169, 49, 169, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 170, 22, 170, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 172, 5, 172, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 172, 49, 172, 69, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 173, 22, 173, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 175, 5, 175, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 175, 49, 175, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 176, 22, 176, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 178, 5, 178, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 178, 49, 178, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 179, 22, 179, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 181, 5, 181, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 181, 49, 181, 98, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 182, 22, 182, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 184, 5, 184, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 184, 49, 184, 66, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 185, 22, 185, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 187, 5, 187, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 187, 49, 187, 65, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 188, 22, 188, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 190, 5, 190, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 190, 49, 190, 67, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 191, 22, 191, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 193, 5, 193, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 193, 49, 193, 67, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 194, 22, 194, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 196, 5, 196, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 196, 49, 196, 67, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 197, 22, 197, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 199, 5, 199, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 199, 49, 199, 68, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 200, 22, 200, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 202, 5, 202, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 202, 49, 202, 69, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 203, 22, 203, 25, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 205, 5, 205, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 205, 49, 205, 77, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 206, 22, 206, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 208, 5, 208, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 208, 49, 208, 75, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 209, 22, 209, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 211, 5, 211, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 211, 49, 211, 77, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 212, 22, 212, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 214, 5, 214, 10, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 214, 49, 214, 80, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 215, 22, 215, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 218, 5, 230, 33, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 218, 8, 218, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 219, 10, 219, 30, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 220, 10, 220, 29, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 221, 10, 221, 29, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 222, 10, 222, 59, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 223, 10, 223, 27, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 224, 10, 224, 26, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 225, 10, 225, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 226, 10, 226, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 227, 10, 227, 28, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 228, 10, 228, 29, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 229, 10, 229, 30, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 236, 5, 237, 57, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 238, 28, 238, 61, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 238, 33, 238, 38, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 240, 5, 246, 39, ["Texte applicable", "Code général des impôts, article 299 quater"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 425, 5, 446, 30, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 448, 5, 456, 54, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 457, 31, 458, 70, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 460, 5, 461, 72, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 463, 5, 464, 72, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 466, 5, 467, 72, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 469, 5, 477, 77, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 471, 26, 471, 35, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 473, 14, 473, 27, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 479, 5, 487, 83, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 481, 26, 481, 35, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 483, 14, 483, 27, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 489, 5, 497, 79, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 491, 26, 491, 35, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 493, 14, 493, 27, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 499, 5, 499, 15, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 499, 5, 500, 78, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 499, 23, 499, 33, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 500, 6, 500, 18, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 500, 31, 500, 43, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 500, 56, 500, 68, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 501, 27, 501, 37, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 502, 33, 502, 43, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 502, 33, 502, 55, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 502, 47, 502, 55, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 503, 49, 503, 57, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 504, 37, 504, 49, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 506, 5, 509, 29, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 506, 12, 506, 20, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 506, 27, 506, 39, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 507, 14, 507, 26, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 507, 42, 507, 54, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 508, 14, 508, 26, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 508, 42, 508, 54, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 509, 11, 509, 23, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 511, 5, 521, 39, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 513, 14, 513, 27, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 521, 24, 521, 33, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 523, 5, 525, 27, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 524, 26, 524, 35, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 527, 5, 546, 21, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 533, 14, 533, 27, ["Tarif d'une opération à une date, par le code en vigueur", "Code général des impôts, article 299 quater"])
+const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 554, 12, 554, 17, ["Tests", "Code général des impôts, article 299 quater"])
+const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 558, 5, 559, 52, ["Tests", "Code général des impôts, article 299 quater"])
+const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 560, 3, 560, 40, ["Tests", "Code général des impôts, article 299 quater"])
+const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 566, 12, 566, 17, ["Tests", "Code général des impôts, article 299 quater"])
+const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 567, 12, 567, 15, ["Tests", "Code général des impôts, article 299 quater"])
+const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 568, 12, 568, 19, ["Tests", "Code général des impôts, article 299 quater"])
+const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 569, 12, 569, 22, ["Tests", "Code général des impôts, article 299 quater"])
+const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 572, 27, 573, 70, ["Tests", "Code général des impôts, article 299 quater"])
+const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 574, 3, 574, 51, ["Tests", "Code général des impôts, article 299 quater"])
+const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 575, 25, 576, 70, ["Tests", "Code général des impôts, article 299 quater"])
+const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 577, 3, 577, 68, ["Tests", "Code général des impôts, article 299 quater"])
+const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 578, 29, 579, 65, ["Tests", "Code général des impôts, article 299 quater"])
+const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 580, 3, 580, 67, ["Tests", "Code général des impôts, article 299 quater"])
+const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 580, 41, 580, 67, ["Tests", "Code général des impôts, article 299 quater"])
+const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 581, 32, 582, 77, ["Tests", "Code général des impôts, article 299 quater"])
+const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 583, 3, 583, 66, ["Tests", "Code général des impôts, article 299 quater"])
+const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 583, 42, 583, 66, ["Tests", "Code général des impôts, article 299 quater"])
+const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 589, 12, 589, 22, ["Tests", "Code général des impôts, article 299 quater"])
+const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 590, 12, 590, 19, ["Tests", "Code général des impôts, article 299 quater"])
+const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 591, 12, 591, 22, ["Tests", "Code général des impôts, article 299 quater"])
+const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 592, 12, 592, 17, ["Tests", "Code général des impôts, article 299 quater"])
+const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 595, 32, 596, 68, ["Tests", "Code général des impôts, article 299 quater"])
+const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 597, 29, 598, 74, ["Tests", "Code général des impôts, article 299 quater"])
+const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 599, 32, 600, 77, ["Tests", "Code général des impôts, article 299 quater"])
+const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 601, 27, 602, 68, ["Tests", "Code général des impôts, article 299 quater"])
+const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 603, 3, 603, 30, ["Tests", "Code général des impôts, article 299 quater"])
+const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 604, 3, 604, 74, ["Tests", "Code général des impôts, article 299 quater"])
+const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 605, 3, 605, 70, ["Tests", "Code général des impôts, article 299 quater"])
+const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 606, 3, 606, 84, ["Tests", "Code général des impôts, article 299 quater"])
+const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 607, 3, 607, 29, ["Tests", "Code général des impôts, article 299 quater"])
+const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 613, 12, 613, 25, ["Tests", "Code général des impôts, article 299 quater"])
+const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 614, 12, 614, 26, ["Tests", "Code général des impôts, article 299 quater"])
+const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 615, 12, 615, 26, ["Tests", "Code général des impôts, article 299 quater"])
+const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 616, 12, 616, 26, ["Tests", "Code général des impôts, article 299 quater"])
+const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 617, 12, 617, 22, ["Tests", "Code général des impôts, article 299 quater"])
+const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 621, 35, 623, 63, ["Tests", "Code général des impôts, article 299 quater"])
+const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 624, 36, 626, 63, ["Tests", "Code général des impôts, article 299 quater"])
+const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 627, 36, 629, 66, ["Tests", "Code général des impôts, article 299 quater"])
+const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 630, 36, 632, 66, ["Tests", "Code général des impôts, article 299 quater"])
+const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 633, 32, 635, 66, ["Tests", "Code général des impôts, article 299 quater"])
+const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 636, 3, 636, 59, ["Tests", "Code général des impôts, article 299 quater"])
+const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 637, 3, 637, 77, ["Tests", "Code général des impôts, article 299 quater"])
+const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 638, 3, 638, 81, ["Tests", "Code général des impôts, article 299 quater"])
+const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 639, 3, 639, 60, ["Tests", "Code général des impôts, article 299 quater"])
+const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 640, 3, 640, 72, ["Tests", "Code général des impôts, article 299 quater"])
+const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 640, 41, 640, 72, ["Tests", "Code général des impôts, article 299 quater"])
+const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 641, 3, 641, 33, ["Tests", "Code général des impôts, article 299 quater"])
+const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 642, 3, 642, 82, ["Tests", "Code général des impôts, article 299 quater"])
+const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 642, 13, 642, 82, ["Tests", "Code général des impôts, article 299 quater"])
+const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 643, 3, 643, 60, ["Tests", "Code général des impôts, article 299 quater"])
+const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299_quater.catala_fr", 644, 3, 644, 80, ["Tests", "Code général des impôts, article 299 quater"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -202,6 +279,16 @@ export const Unite = {
   Kilogramme: (v: R.Unit): Unite => R.inj("Kilogramme", v, 1),
 } as const
 
+export type CodeDuTarif =
+  | R.Enum<"AucunCodeDuTarif", R.Unit>
+  | R.Enum<"Article266Nonies", R.Unit>
+  | R.Enum<"Article299Quater", R.Unit>;
+export const CodeDuTarif = {
+  AucunCodeDuTarif: (v: R.Unit): CodeDuTarif => R.inj("AucunCodeDuTarif", v, 0),
+  Article266Nonies: (v: R.Unit): CodeDuTarif => R.inj("Article266Nonies", v, 1),
+  Article299Quater: (v: R.Unit): CodeDuTarif => R.inj("Article299Quater", v, 2),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
@@ -216,6 +303,18 @@ export interface TarifTgap {
 export interface ComposanteDeLOperation {
   readonly prevue: boolean;
   readonly composante: cgi299.Composante;
+}
+
+export interface TarifALaDate {
+  readonly code: CodeDuTarif;
+  readonly prevu: boolean;
+  readonly tarifDonne: boolean;
+  readonly tarifConstateParLArrete: boolean;
+  readonly quotite: R.Decimal;
+  readonly quotiteDuCode: R.Decimal;
+  readonly unite: douanes266Nonies.Unite;
+  readonly montantMinimal: R.Money;
+  readonly composantes: readonly (douanes266Sexies.Composante)[];
 }
 
 export interface TestAvant {
@@ -236,6 +335,14 @@ export interface TestComposante {
   readonly avant: ComposanteDeLOperation;
 }
 
+export interface TestTarifALaDate {
+  readonly stockage2026: TarifALaDate;
+  readonly stockageApres: TarifALaDate;
+  readonly lessivesApres: TarifALaDate;
+  readonly lessivesAvant: TarifALaDate;
+  readonly avant2018: TarifALaDate;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -250,6 +357,11 @@ export interface ComposanteDeLOperationIn {
   readonly operationIn: Operation;
 }
 
+export interface TarifALaDateIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly operationIn: douanes266Nonies.Operation;
+}
+
 export interface TestAvantIn {
 }
 
@@ -259,7 +371,10 @@ export interface TestTarifsIn {
 export interface TestComposanteIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121];
+export interface TestTarifALaDateIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -270,12 +385,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 3, 31)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi299quater2026_03_31", R.UNIT, 1), loc[8]] as const);
+    texte1 = R.present([R.inj("Cgi299quater2026_03_31", R.UNIT, 1), loc[17]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[16]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -373,9 +488,9 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   operation = tarifTgapIn.operationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[18]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[20]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -387,7 +502,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   else if (prevu1.tag === "Cgi299quater2026_03_31") {
     prevu__1 = false;
   }
-  prevu__2 = R.present([(!prevu__1), loc[10]] as const);
+  prevu__2 = R.present([(!prevu__1), loc[19]] as const);
   if (prevu__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -395,7 +510,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     arg = prevu__2.value;
     prevu = arg[0];
   }
-  tarifDonne__1 = R.present([false, loc[12]] as const);
+  tarifDonne__1 = R.present([false, loc[21]] as const);
   if (tarifDonne__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -404,7 +519,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     tarifDonne = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -417,12 +532,12 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite1 = false;
   }
   if (quotite1) {
-    quotite__1 = R.present([R.Decimal.of("0"), loc[14]] as const);
+    quotite__1 = R.present([R.Decimal.of("0"), loc[23]] as const);
   } else {
      quotite__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -432,15 +547,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite2 = false;
   }
   else if (quotite2__1.tag === "Cgi299quater2026_03_31") {
-    quotite2 = R.eq(loc[16], operation, R.inj("ProtoxydeDAzote", R.UNIT, 0));
+    quotite2 = R.eq(loc[25], operation, R.inj("ProtoxydeDAzote", R.UNIT, 0));
   }
   if (quotite2) {
-    quotite__2 = R.present([R.Decimal.of("3243/50"), loc[17]] as const);
+    quotite__2 = R.present([R.Decimal.of("3243/50"), loc[26]] as const);
   } else {
      quotite__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -450,15 +565,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite3 = false;
   }
   else if (quotite3__1.tag === "Cgi299quater2026_03_31") {
-    quotite3 = R.eq(loc[19], operation, R.inj("OxydesDAzote", R.UNIT, 1));
+    quotite3 = R.eq(loc[28], operation, R.inj("OxydesDAzote", R.UNIT, 1));
   }
   if (quotite3) {
-    quotite__3 = R.present([R.Decimal.of("5189/100"), loc[20]] as const);
+    quotite__3 = R.present([R.Decimal.of("5189/100"), loc[29]] as const);
   } else {
      quotite__3 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[30]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -468,15 +583,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite4 = false;
   }
   else if (quotite4__1.tag === "Cgi299quater2026_03_31") {
-    quotite4 = R.eq(loc[22], operation, R.inj("ComposesOrganiquesVolatils", R.UNIT, 2));
+    quotite4 = R.eq(loc[31], operation, R.inj("ComposesOrganiquesVolatils", R.UNIT, 2));
   }
   if (quotite4) {
-    quotite__4 = R.present([R.Decimal.of("6801/50"), loc[23]] as const);
+    quotite__4 = R.present([R.Decimal.of("6801/50"), loc[32]] as const);
   } else {
      quotite__4 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -486,15 +601,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite5 = false;
   }
   else if (quotite5__1.tag === "Cgi299quater2026_03_31") {
-    quotite5 = R.eq(loc[25], operation, R.inj("Poussieres", R.UNIT, 3));
+    quotite5 = R.eq(loc[34], operation, R.inj("Poussieres", R.UNIT, 3));
   }
   if (quotite5) {
-    quotite__5 = R.present([R.Decimal.of("12993/50"), loc[26]] as const);
+    quotite__5 = R.present([R.Decimal.of("12993/50"), loc[35]] as const);
   } else {
      quotite__5 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[42]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -504,15 +619,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite6 = false;
   }
   else if (quotite6__1.tag === "Cgi299quater2026_03_31") {
-    quotite6 = R.eq(loc[34], operation, R.inj("Mercure", R.UNIT, 6));
+    quotite6 = R.eq(loc[43], operation, R.inj("Mercure", R.UNIT, 6));
   }
   if (quotite6) {
-    quotite__6 = R.present([R.Decimal.of("1000"), loc[35]] as const);
+    quotite__6 = R.present([R.Decimal.of("1000"), loc[44]] as const);
   } else {
      quotite__6 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[48]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -522,15 +637,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite7 = false;
   }
   else if (quotite7__1.tag === "Cgi299quater2026_03_31") {
-    quotite7 = R.eq(loc[40], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 8));
+    quotite7 = R.eq(loc[49], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 8));
   }
   if (quotite7) {
-    quotite__7 = R.present([R.Decimal.of("50"), loc[41]] as const);
+    quotite__7 = R.present([R.Decimal.of("50"), loc[50]] as const);
   } else {
      quotite__7 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[51]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -540,15 +655,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite8 = false;
   }
   else if (quotite8__1.tag === "Cgi299quater2026_03_31") {
-    quotite8 = R.eq(loc[43], operation, R.inj("Plomb", R.UNIT, 9));
+    quotite8 = R.eq(loc[52], operation, R.inj("Plomb", R.UNIT, 9));
   }
   if (quotite8) {
-    quotite__8 = R.present([R.Decimal.of("10"), loc[44]] as const);
+    quotite__8 = R.present([R.Decimal.of("10"), loc[53]] as const);
   } else {
      quotite__8 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[57]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -558,15 +673,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite9 = false;
   }
   else if (quotite9__1.tag === "Cgi299quater2026_03_31") {
-    quotite9 = R.eq(loc[49], operation, R.inj("Chrome", R.UNIT, 11));
+    quotite9 = R.eq(loc[58], operation, R.inj("Chrome", R.UNIT, 11));
   }
   if (quotite9) {
-    quotite__9 = R.present([R.Decimal.of("20"), loc[50]] as const);
+    quotite__9 = R.present([R.Decimal.of("20"), loc[59]] as const);
   } else {
      quotite__9 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[63]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -576,15 +691,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite10 = false;
   }
   else if (quotite10__1.tag === "Cgi299quater2026_03_31") {
-    quotite10 = R.eq(loc[55], operation, R.inj("Nickel", R.UNIT, 13));
+    quotite10 = R.eq(loc[64], operation, R.inj("Nickel", R.UNIT, 13));
   }
   if (quotite10) {
-    quotite__10 = R.present([R.Decimal.of("100"), loc[56]] as const);
+    quotite__10 = R.present([R.Decimal.of("100"), loc[65]] as const);
   } else {
      quotite__10 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[66]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -594,16 +709,16 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite111 = false;
   }
   else if (quotite111__1.tag === "Cgi299quater2026_03_31") {
-    quotite111 = R.eq(loc[58], operation, R.inj("Cadmium", R.UNIT, 14));
+    quotite111 = R.eq(loc[67], operation, R.inj("Cadmium", R.UNIT, 14));
   }
   if (quotite111) {
-    quotite11__1 = R.present([R.Decimal.of("500"), loc[59]] as const);
+    quotite11__1 = R.present([R.Decimal.of("500"), loc[68]] as const);
   } else {
      quotite11__1 = R.absent;
   }
   if (quotite11__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[30]);
+      R.error("NoValue", loc[39]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -613,10 +728,10 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       quotite11__2 = false;
     }
     else if (quotite112.tag === "Cgi299quater2026_03_31") {
-      quotite11__2 = R.eq(loc[31], operation, R.inj("Selenium", R.UNIT, 5));
+      quotite11__2 = R.eq(loc[40], operation, R.inj("Selenium", R.UNIT, 5));
     }
     if (quotite11__2) {
-      quotite11 = R.present([R.Decimal.of("500"), loc[32]] as const);
+      quotite11 = R.present([R.Decimal.of("500"), loc[41]] as const);
     } else {
        quotite11 = R.absent;
     }
@@ -627,7 +742,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
   }
   if (quotite11.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[27]);
+      R.error("NoValue", loc[36]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -637,10 +752,10 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       quotite11__2 = false;
     }
     else if (quotite112.tag === "Cgi299quater2026_03_31") {
-      quotite11__2 = R.eq(loc[28], operation, R.inj("Arsenic", R.UNIT, 4));
+      quotite11__2 = R.eq(loc[37], operation, R.inj("Arsenic", R.UNIT, 4));
     }
     if (quotite11__2) {
-      quotite__11 = R.present([R.Decimal.of("500"), loc[29]] as const);
+      quotite__11 = R.present([R.Decimal.of("500"), loc[38]] as const);
     } else {
        quotite__11 = R.absent;
     }
@@ -650,7 +765,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite__11 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[69]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -660,16 +775,16 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite121__1 = false;
   }
   else if (quotite1211.tag === "Cgi299quater2026_03_31") {
-    quotite121__1 = R.eq(loc[61], operation, R.inj("Vanadium", R.UNIT, 15));
+    quotite121__1 = R.eq(loc[70], operation, R.inj("Vanadium", R.UNIT, 15));
   }
   if (quotite121__1) {
-    quotite121 = R.present([R.Decimal.of("5"), loc[62]] as const);
+    quotite121 = R.present([R.Decimal.of("5"), loc[71]] as const);
   } else {
      quotite121 = R.absent;
   }
   if (quotite121.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[51]);
+      R.error("NoValue", loc[60]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -679,10 +794,10 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       quotite121__2 = false;
     }
     else if (quotite1212.tag === "Cgi299quater2026_03_31") {
-      quotite121__2 = R.eq(loc[52], operation, R.inj("Cuivre", R.UNIT, 12));
+      quotite121__2 = R.eq(loc[61], operation, R.inj("Cuivre", R.UNIT, 12));
     }
     if (quotite121__2) {
-      quotite12__1 = R.present([R.Decimal.of("5"), loc[53]] as const);
+      quotite12__1 = R.present([R.Decimal.of("5"), loc[62]] as const);
     } else {
        quotite12__1 = R.absent;
     }
@@ -692,6 +807,30 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite12__1 = R.present(x);
   }
   if (quotite12__1.tag === "Absent") {
+    if (texte.tag === "Absent") {
+      R.error("NoValue", loc[54]);
+    }
+    else if (texte.tag === "Present") {
+      arg = texte.value;
+      quotite122 = arg[0];
+    }
+    if (quotite122.tag === "AucunTexte") {
+      quotite12__2 = false;
+    }
+    else if (quotite122.tag === "Cgi299quater2026_03_31") {
+      quotite12__2 = R.eq(loc[55], operation, R.inj("Zinc", R.UNIT, 10));
+    }
+    if (quotite12__2) {
+      quotite12 = R.present([R.Decimal.of("5"), loc[56]] as const);
+    } else {
+       quotite12 = R.absent;
+    }
+  }
+  else if (quotite12__1.tag === "Present") {
+    x = quotite12__1.value;
+    quotite12 = R.present(x);
+  }
+  if (quotite12.tag === "Absent") {
     if (texte.tag === "Absent") {
       R.error("NoValue", loc[45]);
     }
@@ -703,34 +842,10 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
       quotite12__2 = false;
     }
     else if (quotite122.tag === "Cgi299quater2026_03_31") {
-      quotite12__2 = R.eq(loc[46], operation, R.inj("Zinc", R.UNIT, 10));
+      quotite12__2 = R.eq(loc[46], operation, R.inj("Benzene", R.UNIT, 7));
     }
     if (quotite12__2) {
-      quotite12 = R.present([R.Decimal.of("5"), loc[47]] as const);
-    } else {
-       quotite12 = R.absent;
-    }
-  }
-  else if (quotite12__1.tag === "Present") {
-    x = quotite12__1.value;
-    quotite12 = R.present(x);
-  }
-  if (quotite12.tag === "Absent") {
-    if (texte.tag === "Absent") {
-      R.error("NoValue", loc[36]);
-    }
-    else if (texte.tag === "Present") {
-      arg = texte.value;
-      quotite122 = arg[0];
-    }
-    if (quotite122.tag === "AucunTexte") {
-      quotite12__2 = false;
-    }
-    else if (quotite122.tag === "Cgi299quater2026_03_31") {
-      quotite12__2 = R.eq(loc[37], operation, R.inj("Benzene", R.UNIT, 7));
-    }
-    if (quotite12__2) {
-      quotite__12 = R.present([R.Decimal.of("5"), loc[38]] as const);
+      quotite__12 = R.present([R.Decimal.of("5"), loc[47]] as const);
     } else {
        quotite__12 = R.absent;
     }
@@ -740,7 +855,7 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite__12 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[72]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -750,15 +865,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite13 = false;
   }
   else if (quotite13__1.tag === "Cgi299quater2026_03_31") {
-    quotite13 = R.eq(loc[64], operation, R.inj("LessivesMoinsDe5", R.UNIT, 16));
+    quotite13 = R.eq(loc[73], operation, R.inj("LessivesMoinsDe5", R.UNIT, 16));
   }
   if (quotite13) {
-    quotite__13 = R.present([R.Decimal.of("3951/100"), loc[65]] as const);
+    quotite__13 = R.present([R.Decimal.of("3951/100"), loc[74]] as const);
   } else {
      quotite__13 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[75]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -768,15 +883,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite14 = false;
   }
   else if (quotite14__1.tag === "Cgi299quater2026_03_31") {
-    quotite14 = R.eq(loc[67], operation, R.inj("LessivesDe5A30", R.UNIT, 17));
+    quotite14 = R.eq(loc[76], operation, R.inj("LessivesDe5A30", R.UNIT, 17));
   }
   if (quotite14) {
-    quotite__14 = R.present([R.Decimal.of("17019/100"), loc[68]] as const);
+    quotite__14 = R.present([R.Decimal.of("17019/100"), loc[77]] as const);
   } else {
      quotite__14 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[78]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -786,15 +901,15 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite15 = false;
   }
   else if (quotite15__1.tag === "Cgi299quater2026_03_31") {
-    quotite15 = R.eq(loc[70], operation, R.inj("LessivesPlusDe30", R.UNIT, 18));
+    quotite15 = R.eq(loc[79], operation, R.inj("LessivesPlusDe30", R.UNIT, 18));
   }
   if (quotite15) {
-    quotite__15 = R.present([R.Decimal.of("5673/20"), loc[71]] as const);
+    quotite__15 = R.present([R.Decimal.of("5673/20"), loc[80]] as const);
   } else {
      quotite__15 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[81]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -804,10 +919,10 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     quotite16 = false;
   }
   else if (quotite16__1.tag === "Cgi299quater2026_03_31") {
-    quotite16 = R.eq(loc[73], operation, R.inj("MateriauxExtraction", R.UNIT, 19));
+    quotite16 = R.eq(loc[82], operation, R.inj("MateriauxExtraction", R.UNIT, 19));
   }
   if (quotite16) {
-    quotite__16 = R.present([R.Decimal.of("1/5"), loc[74]] as const);
+    quotite__16 = R.present([R.Decimal.of("1/5"), loc[83]] as const);
   } else {
      quotite__16 = R.absent;
   }
@@ -819,12 +934,12 @@ export function tarifTgap(tarifTgapIn: TarifTgapIn): TarifTgap {
     arg = quotite__17.value;
     quotite = arg[0];
   }
-  if ((R.eq(loc[76], operation, R.inj("Arsenic", R.UNIT, 4)) || (R.eq(loc[77], operation, R.inj("Selenium", R.UNIT, 5)) || (R.eq(loc[78], operation, R.inj("Mercure", R.UNIT, 6)) || (R.eq(loc[79], operation, R.inj("Benzene", R.UNIT, 7)) || (R.eq(loc[80], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 8)) || (R.eq(loc[81], operation, R.inj("Plomb", R.UNIT, 9)) || (R.eq(loc[82], operation, R.inj("Zinc", R.UNIT, 10)) || (R.eq(loc[83], operation, R.inj("Chrome", R.UNIT, 11)) || (R.eq(loc[84], operation, R.inj("Cuivre", R.UNIT, 12)) || (R.eq(loc[85], operation, R.inj("Nickel", R.UNIT, 13)) || (R.eq(loc[86], operation, R.inj("Cadmium", R.UNIT, 14)) || R.eq(loc[87], operation, R.inj("Vanadium", R.UNIT, 15)))))))))))))) {
+  if ((R.eq(loc[85], operation, R.inj("Arsenic", R.UNIT, 4)) || (R.eq(loc[86], operation, R.inj("Selenium", R.UNIT, 5)) || (R.eq(loc[87], operation, R.inj("Mercure", R.UNIT, 6)) || (R.eq(loc[88], operation, R.inj("Benzene", R.UNIT, 7)) || (R.eq(loc[89], operation, R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 8)) || (R.eq(loc[90], operation, R.inj("Plomb", R.UNIT, 9)) || (R.eq(loc[91], operation, R.inj("Zinc", R.UNIT, 10)) || (R.eq(loc[92], operation, R.inj("Chrome", R.UNIT, 11)) || (R.eq(loc[93], operation, R.inj("Cuivre", R.UNIT, 12)) || (R.eq(loc[94], operation, R.inj("Nickel", R.UNIT, 13)) || (R.eq(loc[95], operation, R.inj("Cadmium", R.UNIT, 14)) || R.eq(loc[96], operation, R.inj("Vanadium", R.UNIT, 15)))))))))))))) {
     unite__1 = R.inj("Kilogramme", R.UNIT, 1);
   } else {
      unite__1 = R.inj("Tonne", R.UNIT, 0);
   }
-  unite__2 = R.present([unite__1, loc[75]] as const);
+  unite__2 = R.present([unite__1, loc[84]] as const);
   if (unite__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -857,9 +972,9 @@ export function composanteDeLOperation(composanteDeLOperationIn: ComposanteDeLOp
   operation = composanteDeLOperationIn.operationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[88]] as const);
+  texte = R.present([result1.texte, loc[97]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[90]);
+    R.error("NoValue", loc[99]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -871,7 +986,7 @@ export function composanteDeLOperation(composanteDeLOperationIn: ComposanteDeLOp
   else if (prevue1.tag === "Cgi299quater2026_03_31") {
     prevue__1 = false;
   }
-  prevue__2 = R.present([(!prevue__1), loc[89]] as const);
+  prevue__2 = R.present([(!prevue__1), loc[98]] as const);
   if (prevue__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -1128,7 +1243,7 @@ export function composanteDeLOperation(composanteDeLOperationIn: ComposanteDeLOp
         composante__1 = R.inj("Emissions", R.UNIT, 0);
      }
   }
-  composante__2 = R.present([composante__1, loc[91]] as const);
+  composante__2 = R.present([composante__1, loc[100]] as const);
   if (composante__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -1137,6 +1252,682 @@ export function composanteDeLOperation(composanteDeLOperationIn: ComposanteDeLOp
     composante = arg[0];
   }
   return { prevue: prevue, composante: composante };
+}
+
+export function tarifALaDate(tarifALaDateIn: TarifALaDateIn): TarifALaDate {
+  let dateAppreciation!: R.CDate;
+  let operation!: douanes266Nonies.Operation;
+  let operationCgi!: R.Option<readonly [R.Option<Operation>, R.SourcePosition]>;
+  let operationCgi__1!: R.Option<Operation>;
+  let rDouanes!: R.Option<readonly [douanes266Nonies.TarifTgap, R.SourcePosition]>;
+  let result!: douanes266Nonies.TarifTgap;
+  let result1!: douanes266Nonies.TarifTgap;
+  let arrete10_13!: R.Option<readonly [arrete2022_12_13_820130_10_13.TarifDeLAnnee, R.SourcePosition]>;
+  let result__1!: arrete2022_12_13_820130_10_13.TarifDeLAnnee;
+  let result1__1!: arrete2022_12_13_820130_10_13.TarifDeLAnnee;
+  let arrete10_14!: R.Option<readonly [arrete2022_12_13_820130_10_14.TarifDeLAnnee, R.SourcePosition]>;
+  let result__2!: arrete2022_12_13_820130_10_14.TarifDeLAnnee;
+  let result1__2!: arrete2022_12_13_820130_10_14.TarifDeLAnnee;
+  let arrete10_16!: R.Option<readonly [arrete2022_12_13_820130_10_16.TarifDeLAnnee, R.SourcePosition]>;
+  let result__3!: arrete2022_12_13_820130_10_16.TarifDeLAnnee;
+  let result1__3!: arrete2022_12_13_820130_10_16.TarifDeLAnnee;
+  let code!: CodeDuTarif;
+  let code__1!: CodeDuTarif;
+  let code1!: boolean;
+  let result__4!: any;
+  let result1__4!: any;
+  let code1__1!: any;
+  let code__2!: R.Option<readonly [CodeDuTarif, R.SourcePosition]>;
+  let arg!: any;
+  let prevuCode!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let prevuCode__1!: boolean;
+  let prevuCode1!: any;
+  let o!: Operation;
+  let donneCode!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let donneCode__1!: boolean;
+  let donneCode1!: any;
+  let quotiteCode!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let quotiteCode__1!: R.Decimal;
+  let quotiteCode1!: any;
+  let constate!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let constate__1!: boolean;
+  let constate__2!: boolean;
+  let constate__3!: arrete2022_12_13_820130_10_13.TarifDeLAnnee;
+  let constate__4!: arrete2022_12_13_820130_10_14.TarifDeLAnnee;
+  let constate__5!: arrete2022_12_13_820130_10_16.TarifDeLAnnee;
+  let prevu!: boolean;
+  let prevu__1!: boolean;
+  let prevu__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let tarifDonne!: boolean;
+  let tarifDonne__1!: boolean;
+  let tarifDonne__2!: boolean;
+  let tarifDonne__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let tarifConstateParLArrete!: boolean;
+  let tarifConstateParLArrete__1!: boolean;
+  let tarifConstateParLArrete__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let quotite!: R.Decimal;
+  let quotite__1!: R.Decimal;
+  let quotite1!: boolean;
+  let quotite1__1!: arrete2022_12_13_820130_10_13.TarifDeLAnnee;
+  let quotite1__2!: any;
+  let quotite1__3!: any;
+  let quotite__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let quotiteDuCode!: R.Decimal;
+  let quotiteDuCode__1!: R.Decimal;
+  let quotiteDuCode__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let unite!: douanes266Nonies.Unite;
+  let unite__1!: douanes266Nonies.Unite;
+  let unite1!: any;
+  let unite1__1!: Unite;
+  let unite__2!: R.Option<readonly [douanes266Nonies.Unite, R.SourcePosition]>;
+  let montantMinimal!: R.Money;
+  let montantMinimal__1!: R.Money;
+  let montantMinimal1!: douanes266Nonies.TarifTgap;
+  let montantMinimal__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let composantes!: readonly (douanes266Sexies.Composante)[];
+  let composantes__1!: readonly (douanes266Sexies.Composante)[];
+  let composantes1!: R.Option<Operation>;
+  let composantes1__1!: douanes266Sexies.Composante;
+  let result__5!: ComposanteDeLOperation;
+  let result1__5!: ComposanteDeLOperation;
+  let composantes11!: cgi299.Composante;
+  let composantes__2!: R.Option<readonly [readonly (douanes266Sexies.Composante)[], R.SourcePosition]>;
+  dateAppreciation = tarifALaDateIn.dateAppreciationIn;
+  operation = tarifALaDateIn.operationIn;
+  if (operation.tag === "StockageIso14001") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "StockageBiogaz") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "StockageBioreacteur") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "StockageBiogazBioreacteur") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "StockageAutre") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationIso50001") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationNox") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationRendement") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationIso50001Nox") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationIso50001Rendement") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationNoxRendement") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationIso50001NoxRendement") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationTriPerformant") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "IncinerationAutre") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "DangereuxTraitementThermique") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "DangereuxStockage") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "OxydesDeSoufre") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "AcideChlorhydrique") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "ProtoxydeDAzote") {
+    operationCgi__1 = R.present(R.inj("ProtoxydeDAzote", R.UNIT, 0));
+  }
+  else if (operation.tag === "OxydesDAzote") {
+    operationCgi__1 = R.present(R.inj("OxydesDAzote", R.UNIT, 1));
+  }
+  else if (operation.tag === "ComposesOrganiquesVolatils") {
+    operationCgi__1 = R.present(R.inj("ComposesOrganiquesVolatils", R.UNIT, 2));
+  }
+  else if (operation.tag === "Poussieres") {
+    operationCgi__1 = R.present(R.inj("Poussieres", R.UNIT, 3));
+  }
+  else if (operation.tag === "Arsenic") {
+    operationCgi__1 = R.present(R.inj("Arsenic", R.UNIT, 4));
+  }
+  else if (operation.tag === "Selenium") {
+    operationCgi__1 = R.present(R.inj("Selenium", R.UNIT, 5));
+  }
+  else if (operation.tag === "Mercure") {
+    operationCgi__1 = R.present(R.inj("Mercure", R.UNIT, 6));
+  }
+  else if (operation.tag === "Benzene") {
+    operationCgi__1 = R.present(R.inj("Benzene", R.UNIT, 7));
+  }
+  else if (operation.tag === "HydrocarburesAromatiquesPolycycliques") {
+    operationCgi__1 = R.present(R.inj("HydrocarburesAromatiquesPolycycliques", R.UNIT, 8));
+  }
+  else if (operation.tag === "Plomb") {
+    operationCgi__1 = R.present(R.inj("Plomb", R.UNIT, 9));
+  }
+  else if (operation.tag === "Zinc") {
+    operationCgi__1 = R.present(R.inj("Zinc", R.UNIT, 10));
+  }
+  else if (operation.tag === "Chrome") {
+    operationCgi__1 = R.present(R.inj("Chrome", R.UNIT, 11));
+  }
+  else if (operation.tag === "Cuivre") {
+    operationCgi__1 = R.present(R.inj("Cuivre", R.UNIT, 12));
+  }
+  else if (operation.tag === "Nickel") {
+    operationCgi__1 = R.present(R.inj("Nickel", R.UNIT, 13));
+  }
+  else if (operation.tag === "Cadmium") {
+    operationCgi__1 = R.present(R.inj("Cadmium", R.UNIT, 14));
+  }
+  else if (operation.tag === "Vanadium") {
+    operationCgi__1 = R.present(R.inj("Vanadium", R.UNIT, 15));
+  }
+  else if (operation.tag === "Lubrifiants") {
+    operationCgi__1 = R.absent;
+  }
+  else if (operation.tag === "LessivesMoinsDe5") {
+    operationCgi__1 = R.present(R.inj("LessivesMoinsDe5", R.UNIT, 16));
+  }
+  else if (operation.tag === "LessivesDe5A30") {
+    operationCgi__1 = R.present(R.inj("LessivesDe5A30", R.UNIT, 17));
+  }
+  else if (operation.tag === "LessivesPlusDe30") {
+    operationCgi__1 = R.present(R.inj("LessivesPlusDe30", R.UNIT, 18));
+  }
+  else if (operation.tag === "MateriauxExtraction") {
+    operationCgi__1 = R.present(R.inj("MateriauxExtraction", R.UNIT, 19));
+  }
+  operationCgi = R.present([operationCgi__1, loc[101]] as const);
+  result = douanes266Nonies.tarifTgap({ dateAppreciationIn: dateAppreciation, operationIn: operation });
+  result1 = { prevu: result.prevu, tarifDonne: result.tarifDonne, quotite: result.quotite, unite: result.unite, montantMinimal: result.montantMinimal };
+  rDouanes = R.present([result1, loc[103]] as const);
+  result__1 = arrete2022_12_13_820130_10_13.tarifDeLAnnee({ dateAppreciationIn: dateAppreciation, operationIn: operation });
+  result1__1 = { texte: result__1.texte, constate: result__1.constate, tarif: result__1.tarif };
+  arrete10_13 = R.present([result1__1, loc[104]] as const);
+  result__2 = arrete2022_12_13_820130_10_14.tarifDeLAnnee({ dateAppreciationIn: dateAppreciation, operationIn: operation });
+  result1__2 = { texte: result__2.texte, constate: result__2.constate, tarif: result__2.tarif };
+  arrete10_14 = R.present([result1__2, loc[105]] as const);
+  result__3 = arrete2022_12_13_820130_10_16.tarifDeLAnnee({ dateAppreciationIn: dateAppreciation, operationIn: operation });
+  result1__3 = { texte: result__3.texte, constate: result__3.constate, tarif: result__3.tarif };
+  arrete10_16 = R.present([result1__3, loc[106]] as const);
+  if ((R.compareDate(dateAppreciation, R.date(2026, 3, 31)) >= 0)) {
+    result__4 = texteApplicable({ dateAppreciationIn: dateAppreciation });
+    result1__4 = { texte: result__4.texte };
+    code1__1 = result1__4.texte;
+    if (code1__1.tag === "AucunTexte") {
+      code1 = true;
+    }
+    else if (code1__1.tag === "Cgi299quater2026_03_31") {
+      code1 = false;
+    }
+    if (code1) {
+      code__1 = R.inj("AucunCodeDuTarif", R.UNIT, 0);
+    } else {
+       code__1 = R.inj("Article299Quater", R.UNIT, 2);
+    }
+  } else {
+     result__4 = douanes266Nonies.texteApplicable({ dateAppreciationIn: dateAppreciation });
+     result1__4 = { texte: result__4.texte };
+     code1__1 = result1__4.texte;
+     if (code1__1.tag === "AucunTexte") {
+       code1 = true;
+     }
+     else if (code1__1.tag === "Douanes266nonies2018_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2019_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2019_12_30") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2020_12_31") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2021_12_03") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2023_12_31") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2025_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2025_02_16") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2025_03_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2026_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266nonies2026_03_01") {
+       code1 = false;
+     }
+     if (code1) {
+       code__1 = R.inj("AucunCodeDuTarif", R.UNIT, 0);
+     } else {
+        code__1 = R.inj("Article266Nonies", R.UNIT, 1);
+     }
+  }
+  code__2 = R.present([code__1, loc[102]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  if (code.tag === "AucunCodeDuTarif") {
+    prevuCode__1 = false;
+  }
+  else if (code.tag === "Article266Nonies") {
+    if (rDouanes.tag === "Absent") {
+      R.error("NoValue", loc[108]);
+    }
+    else if (rDouanes.tag === "Present") {
+      arg = rDouanes.value;
+      prevuCode1 = arg[0];
+    }
+    prevuCode__1 = prevuCode1.prevu;
+  }
+  else if (code.tag === "Article299Quater") {
+    if (operationCgi.tag === "Absent") {
+      R.error("NoValue", loc[109]);
+    }
+    else if (operationCgi.tag === "Present") {
+      arg = operationCgi.value;
+      prevuCode1 = arg[0];
+    }
+    if (prevuCode1.tag === "Absent") {
+      prevuCode__1 = false;
+    }
+    else if (prevuCode1.tag === "Present") {
+      o = prevuCode1.value;
+      result__4 = tarifTgap({ dateAppreciationIn: dateAppreciation, operationIn: o });
+      result1__4 = { prevu: result__4.prevu, tarifDonne: result__4.tarifDonne, quotite: result__4.quotite, unite: result__4.unite };
+      prevuCode__1 = result1__4.prevu;
+    }
+  }
+  prevuCode = R.present([prevuCode__1, loc[107]] as const);
+  if (code.tag === "AucunCodeDuTarif") {
+    donneCode__1 = false;
+  }
+  else if (code.tag === "Article266Nonies") {
+    if (rDouanes.tag === "Absent") {
+      R.error("NoValue", loc[111]);
+    }
+    else if (rDouanes.tag === "Present") {
+      arg = rDouanes.value;
+      donneCode1 = arg[0];
+    }
+    donneCode__1 = donneCode1.tarifDonne;
+  }
+  else if (code.tag === "Article299Quater") {
+    if (operationCgi.tag === "Absent") {
+      R.error("NoValue", loc[112]);
+    }
+    else if (operationCgi.tag === "Present") {
+      arg = operationCgi.value;
+      donneCode1 = arg[0];
+    }
+    if (donneCode1.tag === "Absent") {
+      donneCode__1 = false;
+    }
+    else if (donneCode1.tag === "Present") {
+      o = donneCode1.value;
+      result__4 = tarifTgap({ dateAppreciationIn: dateAppreciation, operationIn: o });
+      result1__4 = { prevu: result__4.prevu, tarifDonne: result__4.tarifDonne, quotite: result__4.quotite, unite: result__4.unite };
+      donneCode__1 = result1__4.tarifDonne;
+    }
+  }
+  donneCode = R.present([donneCode__1, loc[110]] as const);
+  if (code.tag === "AucunCodeDuTarif") {
+    quotiteCode__1 = R.Decimal.of("0");
+  }
+  else if (code.tag === "Article266Nonies") {
+    if (rDouanes.tag === "Absent") {
+      R.error("NoValue", loc[114]);
+    }
+    else if (rDouanes.tag === "Present") {
+      arg = rDouanes.value;
+      quotiteCode1 = arg[0];
+    }
+    quotiteCode__1 = quotiteCode1.quotite;
+  }
+  else if (code.tag === "Article299Quater") {
+    if (operationCgi.tag === "Absent") {
+      R.error("NoValue", loc[115]);
+    }
+    else if (operationCgi.tag === "Present") {
+      arg = operationCgi.value;
+      quotiteCode1 = arg[0];
+    }
+    if (quotiteCode1.tag === "Absent") {
+      quotiteCode__1 = R.Decimal.of("0");
+    }
+    else if (quotiteCode1.tag === "Present") {
+      o = quotiteCode1.value;
+      result__4 = tarifTgap({ dateAppreciationIn: dateAppreciation, operationIn: o });
+      result1__4 = { prevu: result__4.prevu, tarifDonne: result__4.tarifDonne, quotite: result__4.quotite, unite: result__4.unite };
+      quotiteCode__1 = result1__4.quotite;
+    }
+  }
+  quotiteCode = R.present([quotiteCode__1, loc[113]] as const);
+  if (prevuCode.tag === "Absent") {
+    R.error("NoValue", loc[116]);
+  }
+  else if (prevuCode.tag === "Present") {
+    arg = prevuCode.value;
+    constate__1 = arg[0];
+  }
+  if (donneCode.tag === "Absent") {
+    R.error("NoValue", loc[118]);
+  }
+  else if (donneCode.tag === "Present") {
+    arg = donneCode.value;
+    constate__2 = arg[0];
+  }
+  if (arrete10_13.tag === "Absent") {
+    R.error("NoValue", loc[119]);
+  }
+  else if (arrete10_13.tag === "Present") {
+    arg = arrete10_13.value;
+    constate__3 = arg[0];
+  }
+  if (arrete10_14.tag === "Absent") {
+    R.error("NoValue", loc[120]);
+  }
+  else if (arrete10_14.tag === "Present") {
+    arg = arrete10_14.value;
+    constate__4 = arg[0];
+  }
+  if (arrete10_16.tag === "Absent") {
+    R.error("NoValue", loc[121]);
+  }
+  else if (arrete10_16.tag === "Present") {
+    arg = arrete10_16.value;
+    constate__5 = arg[0];
+  }
+  constate = R.present([(constate__1 && ((!constate__2) && (constate__3.constate || (constate__4.constate || constate__5.constate)))), loc[117]] as const);
+  if (prevuCode.tag === "Absent") {
+    R.error("NoValue", loc[122]);
+  }
+  else if (prevuCode.tag === "Present") {
+    arg = prevuCode.value;
+    prevu__1 = arg[0];
+  }
+  prevu__2 = R.present([prevu__1, loc[122]] as const);
+  if (prevu__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (prevu__2.tag === "Present") {
+    arg = prevu__2.value;
+    prevu = arg[0];
+  }
+  if (donneCode.tag === "Absent") {
+    R.error("NoValue", loc[123]);
+  }
+  else if (donneCode.tag === "Present") {
+    arg = donneCode.value;
+    tarifDonne__1 = arg[0];
+  }
+  if (constate.tag === "Absent") {
+    R.error("NoValue", loc[125]);
+  }
+  else if (constate.tag === "Present") {
+    arg = constate.value;
+    tarifDonne__2 = arg[0];
+  }
+  tarifDonne__3 = R.present([(tarifDonne__1 || tarifDonne__2), loc[124]] as const);
+  if (tarifDonne__3.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (tarifDonne__3.tag === "Present") {
+    arg = tarifDonne__3.value;
+    tarifDonne = arg[0];
+  }
+  if (constate.tag === "Absent") {
+    R.error("NoValue", loc[126]);
+  }
+  else if (constate.tag === "Present") {
+    arg = constate.value;
+    tarifConstateParLArrete__1 = arg[0];
+  }
+  tarifConstateParLArrete__2 = R.present([tarifConstateParLArrete__1, loc[126]] as const);
+  if (tarifConstateParLArrete__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (tarifConstateParLArrete__2.tag === "Present") {
+    arg = tarifConstateParLArrete__2.value;
+    tarifConstateParLArrete = arg[0];
+  }
+  if (constate.tag === "Absent") {
+    R.error("NoValue", loc[129]);
+  }
+  else if (constate.tag === "Present") {
+    arg = constate.value;
+    quotite1 = arg[0];
+  }
+  if ((!quotite1)) {
+    if (quotiteCode.tag === "Absent") {
+      R.error("NoValue", loc[130]);
+    }
+    else if (quotiteCode.tag === "Present") {
+      arg = quotiteCode.value;
+      quotite__1 = arg[0];
+    }
+  } else {
+     if (arrete10_13.tag === "Absent") {
+       R.error("NoValue", loc[131]);
+     }
+     else if (arrete10_13.tag === "Present") {
+       arg = arrete10_13.value;
+       quotite1__1 = arg[0];
+     }
+     if (quotite1__1.constate) {
+       if (arrete10_13.tag === "Absent") {
+         R.error("NoValue", loc[132]);
+       }
+       else if (arrete10_13.tag === "Present") {
+         arg = arrete10_13.value;
+         quotite1__2 = arg[0];
+       }
+       quotite__1 = quotite1__2.tarif;
+     } else {
+        if (arrete10_14.tag === "Absent") {
+          R.error("NoValue", loc[133]);
+        }
+        else if (arrete10_14.tag === "Present") {
+          arg = arrete10_14.value;
+          quotite1__2 = arg[0];
+        }
+        if (quotite1__2.constate) {
+          if (arrete10_14.tag === "Absent") {
+            R.error("NoValue", loc[134]);
+          }
+          else if (arrete10_14.tag === "Present") {
+            arg = arrete10_14.value;
+            quotite1__3 = arg[0];
+          }
+          quotite__1 = quotite1__3.tarif;
+        } else {
+           if (arrete10_16.tag === "Absent") {
+             R.error("NoValue", loc[135]);
+           }
+           else if (arrete10_16.tag === "Present") {
+             arg = arrete10_16.value;
+             quotite1__3 = arg[0];
+           }
+           quotite__1 = quotite1__3.tarif;
+        }
+     }
+  }
+  quotite__2 = R.present([quotite__1, loc[128]] as const);
+  if (quotite__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (quotite__2.tag === "Present") {
+    arg = quotite__2.value;
+    quotite = arg[0];
+  }
+  if (quotiteCode.tag === "Absent") {
+    R.error("NoValue", loc[127]);
+  }
+  else if (quotiteCode.tag === "Present") {
+    arg = quotiteCode.value;
+    quotiteDuCode__1 = arg[0];
+  }
+  quotiteDuCode__2 = R.present([quotiteDuCode__1, loc[127]] as const);
+  if (quotiteDuCode__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (quotiteDuCode__2.tag === "Present") {
+    arg = quotiteDuCode__2.value;
+    quotiteDuCode = arg[0];
+  }
+  if (code.tag === "AucunCodeDuTarif") {
+    if (rDouanes.tag === "Absent") {
+      R.error("NoValue", loc[138]);
+    }
+    else if (rDouanes.tag === "Present") {
+      arg = rDouanes.value;
+      unite1 = arg[0];
+    }
+    unite__1 = unite1.unite;
+  }
+  else if (code.tag === "Article266Nonies") {
+    if (rDouanes.tag === "Absent") {
+      R.error("NoValue", loc[138]);
+    }
+    else if (rDouanes.tag === "Present") {
+      arg = rDouanes.value;
+      unite1 = arg[0];
+    }
+    unite__1 = unite1.unite;
+  }
+  else if (code.tag === "Article299Quater") {
+    if (operationCgi.tag === "Absent") {
+      R.error("NoValue", loc[137]);
+    }
+    else if (operationCgi.tag === "Present") {
+      arg = operationCgi.value;
+      unite1 = arg[0];
+    }
+    if (unite1.tag === "Absent") {
+      unite__1 = R.inj("Tonne", R.UNIT, 0);
+    }
+    else if (unite1.tag === "Present") {
+      o = unite1.value;
+      result__4 = tarifTgap({ dateAppreciationIn: dateAppreciation, operationIn: o });
+      result1__4 = { prevu: result__4.prevu, tarifDonne: result__4.tarifDonne, quotite: result__4.quotite, unite: result__4.unite };
+      unite1__1 = result1__4.unite;
+      if (unite1__1.tag === "Tonne") {
+        unite__1 = R.inj("Tonne", R.UNIT, 0);
+      }
+      else if (unite1__1.tag === "Kilogramme") {
+        unite__1 = R.inj("Kilogramme", R.UNIT, 1);
+      }
+    }
+  }
+  unite__2 = R.present([unite__1, loc[136]] as const);
+  if (unite__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (unite__2.tag === "Present") {
+    arg = unite__2.value;
+    unite = arg[0];
+  }
+  if (code.tag === "AucunCodeDuTarif") {
+    montantMinimal__1 = BigInt(0);
+  }
+  else if (code.tag === "Article266Nonies") {
+    if (rDouanes.tag === "Absent") {
+      R.error("NoValue", loc[140]);
+    }
+    else if (rDouanes.tag === "Present") {
+      arg = rDouanes.value;
+      montantMinimal1 = arg[0];
+    }
+    montantMinimal__1 = montantMinimal1.montantMinimal;
+  }
+  else if (code.tag === "Article299Quater") {
+    montantMinimal__1 = BigInt(0);
+  }
+  montantMinimal__2 = R.present([montantMinimal__1, loc[139]] as const);
+  if (montantMinimal__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (montantMinimal__2.tag === "Present") {
+    arg = montantMinimal__2.value;
+    montantMinimal = arg[0];
+  }
+  if (code.tag === "AucunCodeDuTarif") {
+    composantes__1 = [];
+  }
+  else if (code.tag === "Article266Nonies") {
+    result__4 = douanes266Nonies.composantesDeLOperation({ dateAppreciationIn: dateAppreciation, operationIn: operation });
+    result1__4 = { composantes: result__4.composantes };
+    composantes__1 = result1__4.composantes;
+  }
+  else if (code.tag === "Article299Quater") {
+    if (operationCgi.tag === "Absent") {
+      R.error("NoValue", loc[142]);
+    }
+    else if (operationCgi.tag === "Present") {
+      arg = operationCgi.value;
+      composantes1 = arg[0];
+    }
+    if (composantes1.tag === "Absent") {
+      composantes__1 = [];
+    }
+    else if (composantes1.tag === "Present") {
+      o = composantes1.value;
+      result__4 = composanteDeLOperation({ dateAppreciationIn: dateAppreciation, operationIn: o });
+      result1__4 = { prevue: result__4.prevue, composante: result__4.composante };
+      if (result1__4.prevue) {
+        result__5 = composanteDeLOperation({ dateAppreciationIn: dateAppreciation, operationIn: o });
+        result1__5 = { prevue: result__5.prevue, composante: result__5.composante };
+        composantes11 = result1__5.composante;
+        if (composantes11.tag === "Emissions") {
+          composantes1__1 = R.inj("Emissions", R.UNIT, 3);
+        }
+        else if (composantes11.tag === "Lessives") {
+          composantes1__1 = R.inj("Lessives", R.UNIT, 5);
+        }
+        else if (composantes11.tag === "MateriauxExtraction") {
+          composantes1__1 = R.inj("MateriauxExtraction", R.UNIT, 6);
+        }
+        composantes__1 = [composantes1__1];
+      } else {
+         composantes__1 = [];
+      }
+    }
+  }
+  composantes__2 = R.present([composantes__1, loc[141]] as const);
+  if (composantes__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (composantes__2.tag === "Present") {
+    arg = composantes__2.value;
+    composantes = arg[0];
+  }
+  return { code: code, prevu: prevu, tarifDonne: tarifDonne, tarifConstateParLArrete: tarifConstateParLArrete, quotite: quotite, quotiteDuCode: quotiteDuCode, unite: unite, montantMinimal: montantMinimal, composantes: composantes };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -1148,9 +1939,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 3, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[93]] as const);
+  texte__1 = R.present([result1.texte, loc[144]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[143]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -1164,7 +1955,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[145]);
   }
   return { texte: texte };
 }
@@ -1189,9 +1980,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   let extraction__1!: R.Option<readonly [TarifTgap, R.SourcePosition]>;
   result = tarifTgap({ dateAppreciationIn: R.date(2026, 3, 30), operationIn: R.inj("OxydesDAzote", R.UNIT, 1) });
   result1 = { prevu: result.prevu, tarifDonne: result.tarifDonne, quotite: result.quotite, unite: result.unite };
-  avant__1 = R.present([result1, loc[99]] as const);
+  avant__1 = R.present([result1, loc[150]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[146]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1199,9 +1990,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__1 = tarifTgap({ dateAppreciationIn: R.date(2026, 3, 31), operationIn: R.inj("OxydesDAzote", R.UNIT, 1) });
   result1__1 = { prevu: result__1.prevu, tarifDonne: result__1.tarifDonne, quotite: result__1.quotite, unite: result__1.unite };
-  nox__1 = R.present([result1__1, loc[101]] as const);
+  nox__1 = R.present([result1__1, loc[152]] as const);
   if (nox__1.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[147]);
   }
   else if (nox__1.tag === "Present") {
     arg = nox__1.value;
@@ -1209,9 +2000,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__2 = tarifTgap({ dateAppreciationIn: R.date(2027, 6, 1), operationIn: R.inj("Mercure", R.UNIT, 6) });
   result1__2 = { prevu: result__2.prevu, tarifDonne: result__2.tarifDonne, quotite: result__2.quotite, unite: result__2.unite };
-  mercure__1 = R.present([result1__2, loc[103]] as const);
+  mercure__1 = R.present([result1__2, loc[154]] as const);
   if (mercure__1.tag === "Absent") {
-    R.error("NoValue", loc[97]);
+    R.error("NoValue", loc[148]);
   }
   else if (mercure__1.tag === "Present") {
     arg = mercure__1.value;
@@ -1219,9 +2010,9 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   result__3 = tarifTgap({ dateAppreciationIn: R.date(2026, 12, 31), operationIn: R.inj("MateriauxExtraction", R.UNIT, 19) });
   result1__3 = { prevu: result__3.prevu, tarifDonne: result__3.tarifDonne, quotite: result__3.quotite, unite: result__3.unite };
-  extraction__1 = R.present([result1__3, loc[106]] as const);
+  extraction__1 = R.present([result1__3, loc[157]] as const);
   if (extraction__1.tag === "Absent") {
-    R.error("NoValue", loc[98]);
+    R.error("NoValue", loc[149]);
   }
   else if (extraction__1.tag === "Present") {
     arg = extraction__1.value;
@@ -1229,19 +2020,19 @@ export function testTarifs(testTarifsIn: TestTarifsIn): TestTarifs {
   }
   if ((!((!avant.prevu) && (R.compareRat(avant.quotite, R.Decimal.of("0")) === 0)))) {
     avant;
-    R.error("AssertionFailed", loc[100]);
+    R.error("AssertionFailed", loc[151]);
   }
   if ((!(nox.prevu && ((!nox.tarifDonne) && (R.compareRat(nox.quotite, R.Decimal.of("5189/100")) === 0))))) {
     nox;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[153]);
   }
-  if ((!((R.compareRat(mercure.quotite, R.Decimal.of("1000")) === 0) && R.eq(loc[105], mercure.unite, R.inj("Kilogramme", R.UNIT, 1))))) {
+  if ((!((R.compareRat(mercure.quotite, R.Decimal.of("1000")) === 0) && R.eq(loc[156], mercure.unite, R.inj("Kilogramme", R.UNIT, 1))))) {
     mercure;
-    R.error("AssertionFailed", loc[104]);
+    R.error("AssertionFailed", loc[155]);
   }
-  if ((!((R.compareRat(extraction.quotite, R.Decimal.of("1/5")) === 0) && R.eq(loc[108], extraction.unite, R.inj("Tonne", R.UNIT, 0))))) {
+  if ((!((R.compareRat(extraction.quotite, R.Decimal.of("1/5")) === 0) && R.eq(loc[159], extraction.unite, R.inj("Tonne", R.UNIT, 0))))) {
     extraction;
-    R.error("AssertionFailed", loc[107]);
+    R.error("AssertionFailed", loc[158]);
   }
   return { avant: avant, nox: nox, mercure: mercure, extraction: extraction };
 }
@@ -1272,9 +2063,9 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   let testComposante3!: cgi299.Composante;
   result = composanteDeLOperation({ dateAppreciationIn: R.date(2026, 3, 31), operationIn: R.inj("Poussieres", R.UNIT, 3) });
   result1 = { prevue: result.prevue, composante: result.composante };
-  poussieres__1 = R.present([result1, loc[113]] as const);
+  poussieres__1 = R.present([result1, loc[164]] as const);
   if (poussieres__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[160]);
   }
   else if (poussieres__1.tag === "Present") {
     arg = poussieres__1.value;
@@ -1282,9 +2073,9 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   }
   result__1 = composanteDeLOperation({ dateAppreciationIn: R.date(2026, 12, 19), operationIn: R.inj("LessivesPlusDe30", R.UNIT, 18) });
   result1__1 = { prevue: result__1.prevue, composante: result__1.composante };
-  lessive__1 = R.present([result1__1, loc[114]] as const);
+  lessive__1 = R.present([result1__1, loc[165]] as const);
   if (lessive__1.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[161]);
   }
   else if (lessive__1.tag === "Present") {
     arg = lessive__1.value;
@@ -1292,9 +2083,9 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   }
   result__2 = composanteDeLOperation({ dateAppreciationIn: R.date(2026, 12, 19), operationIn: R.inj("MateriauxExtraction", R.UNIT, 19) });
   result1__2 = { prevue: result__2.prevue, composante: result__2.composante };
-  extraction__1 = R.present([result1__2, loc[115]] as const);
+  extraction__1 = R.present([result1__2, loc[166]] as const);
   if (extraction__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[162]);
   }
   else if (extraction__1.tag === "Present") {
     arg = extraction__1.value;
@@ -1302,9 +2093,9 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   }
   result__3 = composanteDeLOperation({ dateAppreciationIn: R.date(2026, 3, 30), operationIn: R.inj("Poussieres", R.UNIT, 3) });
   result1__3 = { prevue: result__3.prevue, composante: result__3.composante };
-  avant__1 = R.present([result1__3, loc[116]] as const);
+  avant__1 = R.present([result1__3, loc[167]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[163]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1312,7 +2103,7 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   }
   if ((!poussieres.prevue)) {
     poussieres;
-    R.error("AssertionFailed", loc[117]);
+    R.error("AssertionFailed", loc[168]);
   }
   testComposante1 = poussieres.composante;
   if (testComposante1.tag === "Emissions") {
@@ -1326,7 +2117,7 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   }
   if ((!testComposante__1)) {
     poussieres;
-    R.error("AssertionFailed", loc[118]);
+    R.error("AssertionFailed", loc[169]);
   }
   testComposante2 = lessive.composante;
   if (testComposante2.tag === "Emissions") {
@@ -1340,7 +2131,7 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   }
   if ((!testComposante__2)) {
     lessive;
-    R.error("AssertionFailed", loc[119]);
+    R.error("AssertionFailed", loc[170]);
   }
   testComposante3 = extraction.composante;
   if (testComposante3.tag === "Emissions") {
@@ -1354,13 +2145,172 @@ export function testComposante(testComposanteIn: TestComposanteIn): TestComposan
   }
   if ((!testComposante__3)) {
     extraction;
-    R.error("AssertionFailed", loc[120]);
+    R.error("AssertionFailed", loc[171]);
   }
   if ((!(!avant.prevue))) {
     avant;
-    R.error("AssertionFailed", loc[121]);
+    R.error("AssertionFailed", loc[172]);
   }
   return { poussieres: poussieres, lessive: lessive, extraction: extraction, avant: avant };
+}
+
+export function testTarifALaDate(testTarifALaDateIn: TestTarifALaDateIn): TestTarifALaDate {
+  let stockage2026!: TarifALaDate;
+  let result!: TarifALaDate;
+  let result1!: TarifALaDate;
+  let stockage2026__1!: R.Option<readonly [TarifALaDate, R.SourcePosition]>;
+  let arg!: readonly [TarifALaDate, R.SourcePosition];
+  let stockageApres!: TarifALaDate;
+  let result__1!: TarifALaDate;
+  let result1__1!: TarifALaDate;
+  let stockageApres__1!: R.Option<readonly [TarifALaDate, R.SourcePosition]>;
+  let lessivesApres!: TarifALaDate;
+  let result__2!: TarifALaDate;
+  let result1__2!: TarifALaDate;
+  let lessivesApres__1!: R.Option<readonly [TarifALaDate, R.SourcePosition]>;
+  let lessivesAvant!: TarifALaDate;
+  let result__3!: TarifALaDate;
+  let result1__3!: TarifALaDate;
+  let lessivesAvant__1!: R.Option<readonly [TarifALaDate, R.SourcePosition]>;
+  let avant2018!: TarifALaDate;
+  let result__4!: TarifALaDate;
+  let result1__4!: TarifALaDate;
+  let avant2018__1!: R.Option<readonly [TarifALaDate, R.SourcePosition]>;
+  let testTarifALaDate__1!: boolean;
+  let testTarifALaDate1!: CodeDuTarif;
+  let testTarifALaDate__2!: boolean;
+  let testTarifALaDate2!: CodeDuTarif;
+  let testTarifALaDate__3!: boolean;
+  let testTarifALaDate3!: CodeDuTarif;
+  let testTarifALaDate__4!: boolean;
+  let testTarifALaDate4!: CodeDuTarif;
+  result = tarifALaDate({ dateAppreciationIn: R.date(2026, 2, 28), operationIn: R.inj("StockageAutre", R.UNIT, 4) });
+  result1 = { code: result.code, prevu: result.prevu, tarifDonne: result.tarifDonne, tarifConstateParLArrete: result.tarifConstateParLArrete, quotite: result.quotite, quotiteDuCode: result.quotiteDuCode, unite: result.unite, montantMinimal: result.montantMinimal, composantes: result.composantes };
+  stockage2026__1 = R.present([result1, loc[178]] as const);
+  if (stockage2026__1.tag === "Absent") {
+    R.error("NoValue", loc[173]);
+  }
+  else if (stockage2026__1.tag === "Present") {
+    arg = stockage2026__1.value;
+    stockage2026 = arg[0];
+  }
+  result__1 = tarifALaDate({ dateAppreciationIn: R.date(2026, 3, 31), operationIn: R.inj("StockageAutre", R.UNIT, 4) });
+  result1__1 = { code: result__1.code, prevu: result__1.prevu, tarifDonne: result__1.tarifDonne, tarifConstateParLArrete: result__1.tarifConstateParLArrete, quotite: result__1.quotite, quotiteDuCode: result__1.quotiteDuCode, unite: result__1.unite, montantMinimal: result__1.montantMinimal, composantes: result__1.composantes };
+  stockageApres__1 = R.present([result1__1, loc[179]] as const);
+  if (stockageApres__1.tag === "Absent") {
+    R.error("NoValue", loc[174]);
+  }
+  else if (stockageApres__1.tag === "Present") {
+    arg = stockageApres__1.value;
+    stockageApres = arg[0];
+  }
+  result__2 = tarifALaDate({ dateAppreciationIn: R.date(2027, 1, 1), operationIn: R.inj("LessivesPlusDe30", R.UNIT, 37) });
+  result1__2 = { code: result__2.code, prevu: result__2.prevu, tarifDonne: result__2.tarifDonne, tarifConstateParLArrete: result__2.tarifConstateParLArrete, quotite: result__2.quotite, quotiteDuCode: result__2.quotiteDuCode, unite: result__2.unite, montantMinimal: result__2.montantMinimal, composantes: result__2.composantes };
+  lessivesApres__1 = R.present([result1__2, loc[180]] as const);
+  if (lessivesApres__1.tag === "Absent") {
+    R.error("NoValue", loc[175]);
+  }
+  else if (lessivesApres__1.tag === "Present") {
+    arg = lessivesApres__1.value;
+    lessivesApres = arg[0];
+  }
+  result__3 = tarifALaDate({ dateAppreciationIn: R.date(2026, 12, 31), operationIn: R.inj("LessivesPlusDe30", R.UNIT, 37) });
+  result1__3 = { code: result__3.code, prevu: result__3.prevu, tarifDonne: result__3.tarifDonne, tarifConstateParLArrete: result__3.tarifConstateParLArrete, quotite: result__3.quotite, quotiteDuCode: result__3.quotiteDuCode, unite: result__3.unite, montantMinimal: result__3.montantMinimal, composantes: result__3.composantes };
+  lessivesAvant__1 = R.present([result1__3, loc[181]] as const);
+  if (lessivesAvant__1.tag === "Absent") {
+    R.error("NoValue", loc[176]);
+  }
+  else if (lessivesAvant__1.tag === "Present") {
+    arg = lessivesAvant__1.value;
+    lessivesAvant = arg[0];
+  }
+  result__4 = tarifALaDate({ dateAppreciationIn: R.date(2017, 12, 31), operationIn: R.inj("LessivesPlusDe30", R.UNIT, 37) });
+  result1__4 = { code: result__4.code, prevu: result__4.prevu, tarifDonne: result__4.tarifDonne, tarifConstateParLArrete: result__4.tarifConstateParLArrete, quotite: result__4.quotite, quotiteDuCode: result__4.quotiteDuCode, unite: result__4.unite, montantMinimal: result__4.montantMinimal, composantes: result__4.composantes };
+  avant2018__1 = R.present([result1__4, loc[182]] as const);
+  if (avant2018__1.tag === "Absent") {
+    R.error("NoValue", loc[177]);
+  }
+  else if (avant2018__1.tag === "Present") {
+    arg = avant2018__1.value;
+    avant2018 = arg[0];
+  }
+  testTarifALaDate1 = stockage2026.code;
+  if (testTarifALaDate1.tag === "AucunCodeDuTarif") {
+    testTarifALaDate__1 = false;
+  }
+  else if (testTarifALaDate1.tag === "Article266Nonies") {
+    testTarifALaDate__1 = true;
+  }
+  else if (testTarifALaDate1.tag === "Article299Quater") {
+    testTarifALaDate__1 = false;
+  }
+  if ((!testTarifALaDate__1)) {
+    stockage2026;
+    R.error("AssertionFailed", loc[183]);
+  }
+  if ((!(stockage2026.prevu && stockage2026.tarifConstateParLArrete))) {
+    stockage2026;
+    R.error("AssertionFailed", loc[184]);
+  }
+  if ((!((R.compareRat(stockage2026.quotite, R.Decimal.of("331/5")) === 0) && (R.compareRat(stockage2026.quotiteDuCode, R.Decimal.of("65")) === 0)))) {
+    stockage2026;
+    R.error("AssertionFailed", loc[185]);
+  }
+  testTarifALaDate2 = stockageApres.code;
+  if (testTarifALaDate2.tag === "AucunCodeDuTarif") {
+    testTarifALaDate__2 = false;
+  }
+  else if (testTarifALaDate2.tag === "Article266Nonies") {
+    testTarifALaDate__2 = false;
+  }
+  else if (testTarifALaDate2.tag === "Article299Quater") {
+    testTarifALaDate__2 = true;
+  }
+  if ((!testTarifALaDate__2)) {
+    stockageApres;
+    R.error("AssertionFailed", loc[186]);
+  }
+  if ((!((!stockageApres.prevu) && R.eq(loc[188], stockageApres.composantes, [])))) {
+    stockageApres;
+    R.error("AssertionFailed", loc[187]);
+  }
+  if ((!lessivesApres.prevu)) {
+    lessivesApres;
+    R.error("AssertionFailed", loc[189]);
+  }
+  if ((!R.eq(loc[191], lessivesApres.composantes, [R.inj("Lessives", R.UNIT, 5)]))) {
+    lessivesApres;
+    R.error("AssertionFailed", loc[190]);
+  }
+  testTarifALaDate3 = lessivesAvant.code;
+  if (testTarifALaDate3.tag === "AucunCodeDuTarif") {
+    testTarifALaDate__3 = false;
+  }
+  else if (testTarifALaDate3.tag === "Article266Nonies") {
+    testTarifALaDate__3 = false;
+  }
+  else if (testTarifALaDate3.tag === "Article299Quater") {
+    testTarifALaDate__3 = true;
+  }
+  if ((!testTarifALaDate__3)) {
+    lessivesAvant;
+    R.error("AssertionFailed", loc[192]);
+  }
+  testTarifALaDate4 = avant2018.code;
+  if (testTarifALaDate4.tag === "AucunCodeDuTarif") {
+    testTarifALaDate__4 = (!avant2018.prevu);
+  }
+  else if (testTarifALaDate4.tag === "Article266Nonies") {
+    testTarifALaDate__4 = false;
+  }
+  else if (testTarifALaDate4.tag === "Article299Quater") {
+    testTarifALaDate__4 = false;
+  }
+  if ((!testTarifALaDate__4)) {
+    avant2018;
+    R.error("AssertionFailed", loc[193]);
+  }
+  return { stockage2026: stockage2026, stockageApres: stockageApres, lessivesApres: lessivesApres, lessivesAvant: lessivesAvant, avant2018: avant2018 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1369,9 +2319,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[92], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[143], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[92], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[143], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1485,6 +2435,193 @@ export const __tests: Record<string, () => unknown> = {
     }
     testComposanteTest = testComposante1;
     return testComposanteTest;
+  },
+  "TestTarifÀLaDate": () => {
+    let testTarifALaDate1!: TestTarifALaDate;
+    let testTarifALaDateTest!: TestTarifALaDate;
+    testTarifALaDate1 = testTarifALaDate({  });
+    if ((!R.eq(loc[7], testTarifALaDate1.stockage2026.code, R.inj("Article266Nonies", R.UNIT, 1)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[7], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockage2026.prevu === true))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[8], "Automatic test for prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockage2026.tarifDonne === true))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[9], "Automatic test for tarif_donné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockage2026.tarifConstateParLArrete === true))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[10], "Automatic test for tarif_constaté_par_l_arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.stockage2026.quotite, R.Decimal.of("331/5")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[11], "Automatic test for quotité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.stockage2026.quotiteDuCode, R.Decimal.of("65")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[12], "Automatic test for quotité_du_code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testTarifALaDate1.stockage2026.unite, R.inj("Tonne", R.UNIT, 0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[13], "Automatic test for unité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockage2026.montantMinimal === BigInt(0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[14], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testTarifALaDate1.stockage2026.composantes, [R.inj("ReceptionDechets", R.UNIT, 0), R.inj("TransfertDechets", R.UNIT, 1)]))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[15], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTarifALaDate1.stockageApres.code, R.inj("Article299Quater", R.UNIT, 2)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[7], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockageApres.prevu === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[8], "Automatic test for prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockageApres.tarifDonne === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[9], "Automatic test for tarif_donné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockageApres.tarifConstateParLArrete === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[10], "Automatic test for tarif_constaté_par_l_arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.stockageApres.quotite, R.Decimal.of("0")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[11], "Automatic test for quotité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.stockageApres.quotiteDuCode, R.Decimal.of("0")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[12], "Automatic test for quotité_du_code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testTarifALaDate1.stockageApres.unite, R.inj("Tonne", R.UNIT, 0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[13], "Automatic test for unité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.stockageApres.montantMinimal === BigInt(0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[14], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testTarifALaDate1.stockageApres.composantes, []))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[15], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTarifALaDate1.lessivesApres.code, R.inj("Article299Quater", R.UNIT, 2)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[7], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesApres.prevu === true))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[8], "Automatic test for prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesApres.tarifDonne === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[9], "Automatic test for tarif_donné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesApres.tarifConstateParLArrete === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[10], "Automatic test for tarif_constaté_par_l_arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.lessivesApres.quotite, R.Decimal.of("5673/20")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[11], "Automatic test for quotité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.lessivesApres.quotiteDuCode, R.Decimal.of("5673/20")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[12], "Automatic test for quotité_du_code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testTarifALaDate1.lessivesApres.unite, R.inj("Tonne", R.UNIT, 0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[13], "Automatic test for unité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesApres.montantMinimal === BigInt(0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[14], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testTarifALaDate1.lessivesApres.composantes, [R.inj("Lessives", R.UNIT, 5)]))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[15], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTarifALaDate1.lessivesAvant.code, R.inj("Article299Quater", R.UNIT, 2)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[7], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesAvant.prevu === true))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[8], "Automatic test for prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesAvant.tarifDonne === true))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[9], "Automatic test for tarif_donné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesAvant.tarifConstateParLArrete === true))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[10], "Automatic test for tarif_constaté_par_l_arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.lessivesAvant.quotite, R.Decimal.of("18571/50")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[11], "Automatic test for quotité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.lessivesAvant.quotiteDuCode, R.Decimal.of("5673/20")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[12], "Automatic test for quotité_du_code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testTarifALaDate1.lessivesAvant.unite, R.inj("Tonne", R.UNIT, 0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[13], "Automatic test for unité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.lessivesAvant.montantMinimal === BigInt(0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[14], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testTarifALaDate1.lessivesAvant.composantes, [R.inj("Lessives", R.UNIT, 5)]))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[15], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTarifALaDate1.avant2018.code, R.inj("AucunCodeDuTarif", R.UNIT, 0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[7], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.avant2018.prevu === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[8], "Automatic test for prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.avant2018.tarifDonne === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[9], "Automatic test for tarif_donné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.avant2018.tarifConstateParLArrete === false))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[10], "Automatic test for tarif_constaté_par_l_arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.avant2018.quotite, R.Decimal.of("0")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[11], "Automatic test for quotité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTarifALaDate1.avant2018.quotiteDuCode, R.Decimal.of("0")) === 0))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[12], "Automatic test for quotité_du_code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testTarifALaDate1.avant2018.unite, R.inj("Tonne", R.UNIT, 0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[13], "Automatic test for unité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTarifALaDate1.avant2018.montantMinimal === BigInt(0)))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[14], "Automatic test for montant_minimal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testTarifALaDate1.avant2018.composantes, []))) {
+      testTarifALaDate1;
+      R.error("AssertionFailed", loc[15], "Automatic test for composantes: inconsistency between interpreter and runtime detected");
+    }
+    testTarifALaDateTest = testTarifALaDate1;
+    return testTarifALaDateTest;
   },
 }
 

@@ -1,5 +1,12 @@
 > Module Cgi_635
 
+> Usage de Cgi_638_a
+> Usage de Cgi_810
+> Usage de Cgi_811
+> Usage de Cgi_812
+> Usage de Cgi_814_c
+> Usage de Cgi_816
+
 ## Code général des impôts, article 635
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre premier : Droits d'enregistrement et taxe de publicité foncière ; Section I : Dispositions générales ; I : Des formalités ; A : Champ d'application respectif de la formalité de l'enregistrement et de la formalité fusionnée - Délais ; 1 : Actes et mutations soumis à la formalité de l'enregistrement ; a : Actes publics et sous seings privés_
@@ -24,6 +31,21 @@ dernier jour du mois (BOI-ENR-DG-40-10-40, n° 30 et 40). Non écrits : les
 réserves des articles 637 et 647, la prorogation au premier jour ouvrable
 (article 648), les actes sans écrit (articles 638, 638 A et 639, modules à
 part).
+
+Le champ ActeDeSociété dit, pour un acte de la vie d'une société, la
+formalité qui rend le droit exigible et le droit de l'acte : avec un acte
+écrit, son enregistrement dans le délai d'un mois du présent article ; sans
+acte, la déclaration de l'article 638 A (module Cgi_638_a) pour la
+formation, la transformation ou l'augmentation de capital ; et l'article qui
+fixe le droit : 810 pour les apports (formation, augmentation en numéraire ou
+en nature), 812 pour l'incorporation de réserves, 814 C pour les réductions
+de capital, 816 pour la fusion, 811 pour la prorogation et la dissolution
+(modules Cgi_810 à Cgi_816). Lectures retenues : une formation ou une
+augmentation dont l'objet d'apport n'est pas donné est un apport d'autres
+biens (AutreBien) ; un acte que ces articles ne visent pas (transformation,
+capital variable) a un droit non écrit ici (NonÉcrit). Sans rédaction de
+l'article de la formalité au jour de l'acte, applicable est faux ; sans
+rédaction de l'article du droit, le droit est NonÉcrit.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -84,6 +106,63 @@ déclaration champ d'application Enregistrement:
   résultat applicable contenu booléen
   résultat obligatoire contenu booléen
   résultat date_limite contenu date
+
+déclaration énumération ActeDUneSociété:
+  -- Formation
+  -- TransformationDeLaSociété
+  -- AugmentationEnNuméraire
+  -- AugmentationParIncorporation
+  -- AugmentationDuCapitalVariable
+  -- AugmentationEnNature
+  -- RéductionDeCapital
+  -- RéductionParRachatDeTitres
+  -- Fusion
+  -- Prorogation
+  -- Dissolution
+  -- DissolutionAvecTransmission
+
+déclaration énumération ArticleDuDroit:
+  -- AucunArticle
+  -- Article810
+  -- Article811
+  -- Article812
+  -- Article814C
+  -- Article816
+
+déclaration énumération DroitDeLActe:
+  -- NonÉcrit
+  -- EnregistrementGratuit
+  -- TauxProportionnel contenu décimal
+  -- TarifDeLArticle719
+
+déclaration champ d'application ActeDeSociété:
+  # Jour de l'acte ou de l'opération.
+  entrée date_appréciation contenu date
+  entrée acte contenu ActeDUneSociété
+  # L'opération est constatée par un acte écrit.
+  entrée par_acte contenu booléen
+  # Apport de l'article 809 (personne non passible de l'impôt sur les
+  # sociétés à une société qui l'est) et ses faits (article 810).
+  entrée apport_article_809 contenu booléen
+  entrée objet_de_l_apport contenu Cgi_810.ObjetDeLApport
+  entrée engagement_conservation_trois_ans contenu booléen
+  entrée immeuble_soumis_tva contenu booléen
+  # Réduction de capital : attribution à un autre associé que l'apporteur
+  # (réserve de l'article 810, article 814 C).
+  entrée attribution_à_un_autre_associé contenu booléen
+  # Fusion : toutes les sociétés participantes sont passibles de l'impôt
+  # sur les sociétés (article 816).
+  entrée participants_tous_passibles_is contenu booléen
+  interne mode contenu ModeAugmentation
+  interne apport contenu Cgi_810.Apport
+  résultat applicable contenu booléen
+  # Enregistrement de l'acte ou déclaration de l'opération due.
+  résultat formalité_due contenu booléen
+  résultat par_déclaration contenu booléen
+  # Dernier jour ; Absent sans formalité due.
+  résultat date_limite contenu optionnel de date
+  résultat article_du_droit contenu ArticleDuDroit
+  résultat droit contenu DroitDeLActe
 ```
 
 ### Texte applicable
@@ -187,6 +266,168 @@ champ d'application Enregistrement:
     sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
 ```
 
+### Formalité et droit d'un acte de société
+
+```catala
+champ d'application ActeDeSociété:
+  définition mode égal à
+    selon acte sous forme
+    -- AugmentationEnNuméraire: Numéraire
+    -- AugmentationParIncorporation: Incorporation
+    -- AugmentationDuCapitalVariable: CapitalVariable
+    -- n'importe quel: AutreAugmentation
+  définition applicable égal à
+    si par_acte alors
+      (résultat de Enregistrement avec {
+        -- date_appréciation: date_appréciation -- acte: AutreActe }).applicable
+    sinon
+      (résultat de Cgi_638_a.DéclarationDOpération avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cgi_638_a.Opération.Formation }).applicable
+  définition par_déclaration égal à non par_acte
+  définition formalité_due égal à
+    applicable et
+    (si par_acte alors
+      (résultat de Enregistrement avec {
+        -- date_appréciation: date_appréciation
+        -- acte:
+          (selon acte sous forme
+           -- TransformationDeLaSociété: Transformation
+           -- AugmentationEnNuméraire: AugmentationDeCapital contenu mode
+           -- AugmentationParIncorporation: AugmentationDeCapital contenu mode
+           -- AugmentationDuCapitalVariable: AugmentationDeCapital contenu mode
+           -- AugmentationEnNature: AugmentationDeCapital contenu mode
+           -- n'importe quel: AutreActe) }).obligatoire
+     sinon
+      (selon acte sous forme
+       -- Formation:
+         (résultat de Cgi_638_a.DéclarationDOpération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_638_a.Opération.Formation }).déclaration_due
+       -- TransformationDeLaSociété:
+         (résultat de Cgi_638_a.DéclarationDOpération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_638_a.Opération.Transformation }).déclaration_due
+       -- AugmentationEnNuméraire:
+         (résultat de Cgi_638_a.DéclarationDOpération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_638_a.Opération.AugmentationDeCapital contenu
+             Cgi_638_a.ModeAugmentation.Numéraire }).déclaration_due
+       -- AugmentationParIncorporation:
+         (résultat de Cgi_638_a.DéclarationDOpération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_638_a.Opération.AugmentationDeCapital contenu
+             Cgi_638_a.ModeAugmentation.Incorporation }).déclaration_due
+       -- AugmentationDuCapitalVariable:
+         (résultat de Cgi_638_a.DéclarationDOpération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_638_a.Opération.AugmentationDeCapital contenu
+             Cgi_638_a.ModeAugmentation.CapitalVariable }).déclaration_due
+       -- AugmentationEnNature:
+         (résultat de Cgi_638_a.DéclarationDOpération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_638_a.Opération.AugmentationDeCapital contenu
+             Cgi_638_a.ModeAugmentation.AutreAugmentation }).déclaration_due
+       -- n'importe quel: faux))
+  # Les délais d'un mois des articles 635 et 638 A partent du même jour.
+  définition date_limite égal à
+    si non formalité_due alors Absent
+    sinon si par_acte alors
+      Présent contenu (résultat de Enregistrement avec {
+        -- date_appréciation: date_appréciation -- acte: AutreActe }).date_limite
+    sinon
+      Présent contenu (résultat de Cgi_638_a.DéclarationDOpération avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cgi_638_a.Opération.Formation }).date_limite
+
+  définition apport égal à résultat de Cgi_810.Apport avec {
+    -- date_appréciation: date_appréciation
+    -- objet: si apport_article_809 alors objet_de_l_apport
+      sinon Cgi_810.ObjetDeLApport.AutreBien
+    -- apport_article_809: apport_article_809
+    -- engagement_conservation_trois_ans: engagement_conservation_trois_ans
+    -- immeuble_soumis_tva: immeuble_soumis_tva }
+  définition article_du_droit égal à
+    selon acte sous forme
+    -- Formation: si apport.applicable alors Article810 sinon AucunArticle
+    -- AugmentationEnNuméraire: si apport.applicable alors Article810 sinon AucunArticle
+    -- AugmentationEnNature: si apport.applicable alors Article810 sinon AucunArticle
+    -- AugmentationParIncorporation:
+      si (résultat de Cgi_812.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- par_incorporation: vrai }).applicable
+      alors Article812 sinon AucunArticle
+    -- RéductionDeCapital:
+      si (résultat de Cgi_814_c.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- réduction: Cgi_814_c.Réduction.AnnulationOuRéductionDuNominal
+        -- réserve_article_810: attribution_à_un_autre_associé }).applicable
+      alors Article814C sinon AucunArticle
+    -- RéductionParRachatDeTitres:
+      si (résultat de Cgi_814_c.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- réduction: Cgi_814_c.Réduction.RachatDeSesPropresTitres
+        -- réserve_article_810: attribution_à_un_autre_associé }).applicable
+      alors Article814C sinon AucunArticle
+    -- Fusion:
+      si (résultat de Cgi_816.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- participants_tous_passibles_is: participants_tous_passibles_is }).applicable
+      alors Article816 sinon AucunArticle
+    -- Prorogation:
+      si (résultat de Cgi_811.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- acte: Cgi_811.Acte.ProrogationPureEtSimple }).applicable
+      alors Article811 sinon AucunArticle
+    -- Dissolution:
+      si (résultat de Cgi_811.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- acte: Cgi_811.Acte.DissolutionSansTransmission }).applicable
+      alors Article811 sinon AucunArticle
+    -- DissolutionAvecTransmission:
+      si (résultat de Cgi_811.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- acte: Cgi_811.Acte.DissolutionAvecTransmission }).applicable
+      alors Article811 sinon AucunArticle
+    -- n'importe quel: AucunArticle
+  définition droit égal à
+    selon article_du_droit sous forme
+    -- AucunArticle: NonÉcrit
+    -- Article810:
+      (selon apport.régime sous forme
+       -- Cgi_810.Régime.Gratuit: EnregistrementGratuit
+       -- Cgi_810.Régime.TauxProportionnel contenu t: TauxProportionnel contenu t
+       -- Cgi_810.Régime.TarifArticle719: TarifDeLArticle719)
+    -- Article812:
+      si (résultat de Cgi_812.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- par_incorporation: vrai }).gratuit
+      alors EnregistrementGratuit sinon NonÉcrit
+    -- Article814C:
+      si (résultat de Cgi_814_c.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- réduction:
+          (si acte sous forme RéductionParRachatDeTitres
+           alors Cgi_814_c.Réduction.RachatDeSesPropresTitres
+           sinon Cgi_814_c.Réduction.AnnulationOuRéductionDuNominal)
+        -- réserve_article_810: attribution_à_un_autre_associé }).gratuit
+      alors EnregistrementGratuit sinon NonÉcrit
+    -- Article816:
+      si (résultat de Cgi_816.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- participants_tous_passibles_is: participants_tous_passibles_is }).gratuit
+      alors EnregistrementGratuit sinon NonÉcrit
+    -- Article811:
+      si (résultat de Cgi_811.EnregistrementGratuit avec {
+        -- date_appréciation: date_appréciation
+        -- acte:
+          (selon acte sous forme
+           -- Prorogation: Cgi_811.Acte.ProrogationPureEtSimple
+           -- Dissolution: Cgi_811.Acte.DissolutionSansTransmission
+           -- n'importe quel: Cgi_811.Acte.DissolutionAvecTransmission) }).gratuit
+      alors EnregistrementGratuit sinon NonÉcrit
+```
+
 ### Tests
 
 ```catala
@@ -240,4 +481,81 @@ champ d'application TestEnregistrement:
   assertion non dissolution.obligatoire
   assertion fonds.obligatoire et fonds.date_limite = |2024-03-31|
   assertion non veille.applicable et non veille.obligatoire
+```
+
+```catala
+#[test]
+déclaration champ d'application TestActeDeSociété:
+  résultat transformation contenu ActeDeSociété
+  résultat nature_immeuble contenu ActeDeSociété
+  résultat réserves contenu ActeDeSociété
+  résultat numéraire_sans_acte contenu ActeDeSociété
+  résultat réduction contenu ActeDeSociété
+  résultat fusion contenu ActeDeSociété
+  résultat dissolution contenu ActeDeSociété
+  résultat avant contenu ActeDeSociété
+
+champ d'application TestActeDeSociété:
+  définition transformation égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2026-03-15| -- acte: TransformationDeLaSociété
+    -- par_acte: vrai -- apport_article_809: faux
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.AutreBien
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: faux }
+  définition nature_immeuble égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2026-03-15| -- acte: AugmentationEnNature
+    -- par_acte: vrai -- apport_article_809: vrai
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.ImmeubleIsolé
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: faux }
+  définition réserves égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2026-03-15| -- acte: AugmentationParIncorporation
+    -- par_acte: vrai -- apport_article_809: faux
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.AutreBien
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: faux }
+  définition numéraire_sans_acte égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2026-03-15| -- acte: AugmentationEnNuméraire
+    -- par_acte: faux -- apport_article_809: faux
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.AutreBien
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: faux }
+  définition réduction égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2026-03-15| -- acte: RéductionDeCapital
+    -- par_acte: vrai -- apport_article_809: faux
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.AutreBien
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: faux }
+  définition fusion égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2026-03-15| -- acte: Fusion
+    -- par_acte: vrai -- apport_article_809: faux
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.AutreBien
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: vrai }
+  définition dissolution égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2026-03-15| -- acte: Dissolution
+    -- par_acte: vrai -- apport_article_809: faux
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.AutreBien
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: faux }
+  définition avant égal à résultat de ActeDeSociété avec {
+    -- date_appréciation: |2020-12-31| -- acte: TransformationDeLaSociété
+    -- par_acte: vrai -- apport_article_809: faux
+    -- objet_de_l_apport: Cgi_810.ObjetDeLApport.AutreBien
+    -- engagement_conservation_trois_ans: faux -- immeuble_soumis_tva: faux
+    -- attribution_à_un_autre_associé: faux -- participants_tous_passibles_is: faux }
+  assertion transformation.applicable et transformation.formalité_due
+  assertion transformation.date_limite = Présent contenu |2026-04-15|
+  assertion transformation.droit sous forme NonÉcrit
+  assertion nature_immeuble.formalité_due
+  assertion nature_immeuble.article_du_droit sous forme Article810
+  assertion nature_immeuble.droit sous forme TauxProportionnel
+  assertion non réserves.formalité_due et réserves.date_limite = Absent
+  assertion réserves.article_du_droit sous forme Article812
+  assertion réserves.droit sous forme EnregistrementGratuit
+  assertion numéraire_sans_acte.par_déclaration
+  assertion réduction.article_du_droit sous forme Article814C
+  assertion fusion.droit sous forme EnregistrementGratuit
+  assertion dissolution.article_du_droit sous forme Article811
+  assertion non avant.applicable et non avant.formalité_due
 ```

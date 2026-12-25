@@ -1,5 +1,9 @@
 > Module Securite_sociale_l136_7
 
+> Usage de Securite_sociale_l136_8
+> Usage de Ordonnance_96_50_19
+> Usage de Cgi_235_ter
+
 ## Code de la sécurité sociale, article L136-7
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 3 : De la contribution sociale sur les produits de placement_
@@ -25,6 +29,19 @@ Securite_sociale_l136_8). Seuls ces alinéas sont cités ; les autres
 produits (épargne logement, assurance vie, plus-values...) ne sont pas
 écrits. Six versions depuis le 2018-01-01, de même règle pour ce qui est
 écrit ici, sauf le I ter, depuis le 2019-01-01. Avant 2018, pas de règle.
+
+Le champ PrélèvementsSociauxÀLaSource donne les prélèvements sociaux que le
+payeur retient sur des revenus distribués ou des produits de placement :
+la contribution du présent article au taux de l'article L136-8 (module
+Securite_sociale_l136_8), la contribution pour le remboursement de la dette
+sociale (ordonnance n° 96-50, article 19, module Ordonnance_96_50_19) et le
+prélèvement de solidarité (article 235 ter du code général des impôts,
+module Cgi_235_ter), chacun au centime le plus proche, sur le montant brut
+quand le payeur les prélève, 0 sinon. Lecture retenue : les deux derniers
+sont assis et prélevés comme la contribution sociale généralisée sur les
+produits de placement (article 19, I, 2° de l'ordonnance, article 235 ter,
+I). Sans rédaction de l'un des quatre textes au jour du paiement,
+applicable est faux et les montants sont nuls.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -73,6 +90,31 @@ déclaration champ d'application ContributionÀLaSource:
   résultat prélevée_par_le_payeur contenu booléen
   résultat recouvrée_comme_117_quater contenu booléen
   résultat dans_l_acompte_d_octobre contenu booléen
+
+déclaration champ d'application PrélèvementsSociauxÀLaSource:
+  # Date du paiement des revenus.
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureDuRevenu
+  entrée domicilié_en_france contenu booléen
+  entrée payeur_établi_en_france contenu booléen
+  entrée plan_d_épargne_en_actions contenu booléen
+  entrée déjà_soumis_comme_revenus_d_activité contenu booléen
+  entrée régime_de_sécurité_sociale_étranger contenu booléen
+  entrée justifié_auprès_du_payeur contenu booléen
+  entrée montant_brut contenu argent
+  interne source contenu ContributionÀLaSource
+  interne assiette contenu argent
+  interne crds_r contenu Ordonnance_96_50_19.ContributionRemboursementDetteSociale
+  interne solidarité_r contenu Cgi_235_ter.PrélèvementDeSolidarité
+  résultat applicable contenu booléen
+  résultat prélevés_par_le_payeur contenu booléen
+  résultat taux_csg contenu décimal
+  résultat csg contenu argent
+  résultat taux_crds contenu décimal
+  résultat crds contenu argent
+  résultat taux_solidarité contenu décimal
+  résultat solidarité contenu argent
+  résultat total contenu argent
 ```
 
 ### Texte applicable
@@ -524,6 +566,56 @@ champ d'application ContributionÀLaSource:
     assujetti et nature = ProduitsDePlacementÀRevenuFixe
 ```
 
+### Prélèvements sociaux retenus à la source
+
+```catala
+champ d'application PrélèvementsSociauxÀLaSource:
+  définition source égal à résultat de ContributionÀLaSource avec {
+    -- date_appréciation: date_appréciation
+    -- nature: nature
+    -- domicilié_en_france: domicilié_en_france
+    -- payeur_établi_en_france: payeur_établi_en_france
+    -- plan_d_épargne_en_actions: plan_d_épargne_en_actions
+    -- déjà_soumis_comme_revenus_d_activité: déjà_soumis_comme_revenus_d_activité
+    -- régime_de_sécurité_sociale_étranger: régime_de_sécurité_sociale_étranger
+    -- justifié_auprès_du_payeur: justifié_auprès_du_payeur }
+  définition crds_r égal à
+    résultat de Ordonnance_96_50_19.ContributionRemboursementDetteSociale avec {
+      -- date_appréciation: date_appréciation -- assiette: assiette }
+  définition solidarité_r égal à résultat de Cgi_235_ter.PrélèvementDeSolidarité avec {
+    -- date_appréciation: date_appréciation
+    -- revenus: Cgi_235_ter.Revenus.ProduitsDePlacement
+    -- assiette: assiette }
+  définition applicable égal à
+    source.applicable
+    et non ((résultat de Ordonnance_96_50_19.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ordonnance_96_50_19.Texte.AucunTexte)
+    et non ((résultat de Cgi_235_ter.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_235_ter.Texte.AucunTexte)
+    et non ((résultat de Securite_sociale_l136_8.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_l136_8.Texte.AucunTexte)
+  définition prélevés_par_le_payeur égal à
+    applicable et source.assujetti et source.prélevée_par_le_payeur
+  définition assiette égal à
+    si prélevés_par_le_payeur alors montant_brut sinon 0 €
+  définition taux_csg égal à
+    si applicable alors
+      (résultat de Securite_sociale_l136_8.TauxContribution avec {
+        -- date_appréciation: date_appréciation
+        -- nature: Securite_sociale_l136_8.NatureRevenu.ProduitPlacement }).taux
+    sinon 0,0
+  définition csg égal à assiette * taux_csg
+  définition taux_crds égal à si applicable alors crds_r.taux sinon 0,0
+  définition crds égal à si applicable alors crds_r.contribution sinon 0 €
+  définition taux_solidarité égal à si applicable alors solidarité_r.taux sinon 0,0
+  définition solidarité égal à
+    si applicable alors solidarité_r.prélèvement sinon 0 €
+  définition total égal à csg + crds + solidarité
+```
+
 ### Tests
 
 ```catala
@@ -631,4 +723,55 @@ champ d'application TestContribution:
   assertion non étranger_2019.prélevée_par_le_payeur
   assertion non étranger_non_justifié.redevable
   assertion étranger_non_justifié.prélevée_par_le_payeur
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPrélèvementsSociaux:
+  résultat juin_2026 contenu PrélèvementsSociauxÀLaSource
+  résultat juin_2025 contenu PrélèvementsSociauxÀLaSource
+  résultat pea contenu PrélèvementsSociauxÀLaSource
+  résultat gros contenu PrélèvementsSociauxÀLaSource
+  résultat avant contenu PrélèvementsSociauxÀLaSource
+
+champ d'application TestPrélèvementsSociaux:
+  # 10 000 € de dividendes le 15 juin 2026 : 10,6 %, 0,5 %, 7,5 %.
+  définition juin_2026 égal à résultat de PrélèvementsSociauxÀLaSource avec {
+    -- date_appréciation: |2026-06-15| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux -- justifié_auprès_du_payeur: faux
+    -- montant_brut: 10 000 € }
+  définition juin_2025 égal à résultat de PrélèvementsSociauxÀLaSource avec {
+    -- date_appréciation: |2025-06-15| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux -- justifié_auprès_du_payeur: faux
+    -- montant_brut: 10 000 € }
+  définition pea égal à résultat de PrélèvementsSociauxÀLaSource avec {
+    -- date_appréciation: |2026-06-15| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: vrai -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux -- justifié_auprès_du_payeur: faux
+    -- montant_brut: 10 000 € }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de PrélèvementsSociauxÀLaSource avec {
+    -- date_appréciation: |2026-12-31| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux -- justifié_auprès_du_payeur: faux
+    -- montant_brut: 50 000 000 € }
+  définition avant égal à résultat de PrélèvementsSociauxÀLaSource avec {
+    -- date_appréciation: |2018-12-31| -- nature: RevenusDistribués
+    -- domicilié_en_france: vrai -- payeur_établi_en_france: vrai
+    -- plan_d_épargne_en_actions: faux -- déjà_soumis_comme_revenus_d_activité: faux
+    -- régime_de_sécurité_sociale_étranger: faux -- justifié_auprès_du_payeur: faux
+    -- montant_brut: 10 000 € }
+  assertion juin_2026.applicable et juin_2026.prélevés_par_le_payeur
+  assertion juin_2026.csg = 1 060 € et juin_2026.crds = 50 €
+  assertion juin_2026.solidarité = 750 € et juin_2026.total = 1 860 €
+  assertion juin_2025.csg = 920 € et juin_2025.total = 1 720 €
+  assertion non pea.prélevés_par_le_payeur et pea.total = 0 €
+  assertion gros.total = 9 300 000 €
+  assertion non avant.applicable et avant.total = 0 €
 ```

@@ -2,11 +2,15 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  TexteDeLaTaxe,
   taxe,
+  taxeDesDepensesDeLAnnee,
   texteApplicable,
 } from '../generated/Cibs_l454_37.js'
 export type {
   Taxe,
+  TaxeDesDepensesDeLAnnee,
+  TaxeDesDepensesDeLAnneeIn,
   TaxeIn,
   TexteApplicable,
   TexteApplicableIn,

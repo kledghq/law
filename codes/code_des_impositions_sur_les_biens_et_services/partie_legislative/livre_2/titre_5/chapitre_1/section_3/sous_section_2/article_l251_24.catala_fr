@@ -1,0 +1,136 @@
+> Module Cibs_l251_24
+
+## Code des impositions sur les biens et services, article L251-24
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre V : RÉGIMES SECTORIELS ; Chapitre Ier : ÉNERGIES, ALCOOLS ET TABACS ; Section 3 : Énergies de réseau ; Sous-section 2 : Autres dispositions_
+
+**Livraison d'une énergie de réseau à un destinataire autre que le
+consommateur, à compter de 2027.** Le champ Redevable dit si le destinataire
+est redevable de la taxe de la livraison d'une énergie de réseau (article
+L251-17 : électricité, gaz naturel, chaleur ou froid fournis par réseau)
+relevant de l'article L251-20 (livraison qui n'est pas faite au
+consommateur, article L251-19) et qui n'est pas fournie depuis l'étranger :
+oui, sauf pour la chaleur ou le froid et sauf petit acquéreur non identifié
+en France (article L232-10). Succède au second alinéa du 2 quinquies de
+l'article 283 du code général des impôts. La rédaction du 1er septembre 2026,
+reportée avant d'entrer en vigueur, n'est pas codée. Avant le 1er janvier
+2027, pas de règle (AucunTexte).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl25124_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération ÉnergieDeRéseau:
+  -- Électricité
+  -- GazNaturel
+  -- ChaleurOuFroid
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  entrée énergie contenu ÉnergieDeRéseau
+  # La livraison relève de l'article L251-20 (elle n'est pas faite au
+  # consommateur au sens de l'article L251-19).
+  entrée livraison_article_l251_20 contenu booléen
+  entrée fournie_depuis_l_étranger contenu booléen
+  entrée petit_acquéreur_non_identifié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat destinataire_redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl25124_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524043
+
+Par dérogation à l'article L. 215-2, le destinataire est redevable de la taxe
+à laquelle est soumise la livraison d'une énergie de réseau mentionnée à
+l'article L. 251-20 qui n'est pas fournie depuis l'étranger.
+
+Le premier alinéa n'est pas applicable à la livraison de chaleur ou de froid.
+
+Il n'est pas non plus applicable lorsque le destinataire est un petit
+acquéreur non identifié en France au sens de l'article L. 232-10.
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cibsl25124_2027_01_01
+  # « le destinataire est redevable [...] de la livraison d'une énergie de
+  # réseau mentionnée à l'article L. 251-20 qui n'est pas fournie depuis
+  # l'étranger. Le premier alinéa n'est pas applicable à la livraison de
+  # chaleur ou de froid [...] ni lorsque le destinataire est un petit
+  # acquéreur non identifié en France ».
+  définition destinataire_redevable égal à
+    applicable et livraison_article_l251_20 et non fournie_depuis_l_étranger
+    et non (énergie sous forme ChaleurOuFroid)
+    et non petit_acquéreur_non_identifié
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevable:
+  résultat électricité contenu Redevable
+  résultat chaleur contenu Redevable
+  résultat consommateur contenu Redevable
+  résultat étranger contenu Redevable
+  résultat veille contenu Redevable
+
+champ d'application TestRedevable:
+  définition électricité égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- énergie: Électricité
+    -- livraison_article_l251_20: vrai -- fournie_depuis_l_étranger: faux
+    -- petit_acquéreur_non_identifié: faux }
+  définition chaleur égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- énergie: ChaleurOuFroid
+    -- livraison_article_l251_20: vrai -- fournie_depuis_l_étranger: faux
+    -- petit_acquéreur_non_identifié: faux }
+  définition consommateur égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- énergie: GazNaturel
+    -- livraison_article_l251_20: faux -- fournie_depuis_l_étranger: faux
+    -- petit_acquéreur_non_identifié: faux }
+  définition étranger égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- énergie: GazNaturel
+    -- livraison_article_l251_20: vrai -- fournie_depuis_l_étranger: vrai
+    -- petit_acquéreur_non_identifié: faux }
+  définition veille égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-12-31| -- énergie: Électricité
+    -- livraison_article_l251_20: vrai -- fournie_depuis_l_étranger: faux
+    -- petit_acquéreur_non_identifié: faux }
+  assertion électricité.destinataire_redevable
+  assertion chaleur.applicable et non chaleur.destinataire_redevable
+  assertion non consommateur.destinataire_redevable
+  assertion non étranger.destinataire_redevable
+  assertion non veille.applicable et non veille.destinataire_redevable
+```

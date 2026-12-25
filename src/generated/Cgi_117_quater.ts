@@ -17,72 +17,129 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi242Quater from "./Cgi_242_quater.js"
+import * as cgi1671C from "./Cgi_1671_c.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 30, 12, 30, 17, ["Code général des impôts, article 117 quater"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 53, 12, 53, 22, ["Code général des impôts, article 117 quater"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 54, 12, 54, 26, ["Code général des impôts, article 117 quater"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 55, 12, 55, 29, ["Code général des impôts, article 117 quater"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 56, 12, 56, 20, ["Code général des impôts, article 117 quater"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 57, 12, 57, 21, ["Code général des impôts, article 117 quater"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 59, 12, 59, 31, ["Code général des impôts, article 117 quater"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 60, 12, 60, 16, ["Code général des impôts, article 117 quater"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 61, 12, 61, 23, ["Code général des impôts, article 117 quater"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 69, 27, 69, 37, ["Texte applicable", "Code général des impôts, article 117 quater"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 74, 22, 74, 45, ["Texte applicable", "Code général des impôts, article 117 quater"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 135, 5, 136, 57, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 137, 32, 137, 65, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 137, 37, 137, 42, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 140, 5, 142, 56, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 147, 5, 148, 62, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 152, 5, 152, 18, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 152, 5, 153, 51, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 154, 30, 154, 68, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 156, 5, 156, 18, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 156, 5, 158, 57, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 160, 5, 160, 41, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 162, 26, 162, 61, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 164, 5, 164, 53, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 172, 12, 172, 17, ["Tests", "Code général des impôts, article 117 quater"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 176, 5, 177, 52, ["Tests", "Code général des impôts, article 117 quater"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 178, 3, 178, 40, ["Tests", "Code général des impôts, article 117 quater"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 184, 12, 184, 17, ["Tests", "Code général des impôts, article 117 quater"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 185, 12, 185, 16, ["Tests", "Code général des impôts, article 117 quater"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 186, 12, 186, 20, ["Tests", "Code général des impôts, article 117 quater"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 187, 12, 187, 24, ["Tests", "Code général des impôts, article 117 quater"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 188, 12, 188, 20, ["Tests", "Code général des impôts, article 117 quater"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 189, 12, 189, 19, ["Tests", "Code général des impôts, article 117 quater"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 190, 12, 190, 15, ["Tests", "Code général des impôts, article 117 quater"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 191, 12, 191, 25, ["Tests", "Code général des impôts, article 117 quater"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 192, 12, 192, 38, ["Tests", "Code général des impôts, article 117 quater"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 193, 12, 193, 27, ["Tests", "Code général des impôts, article 117 quater"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 194, 12, 194, 24, ["Tests", "Code général des impôts, article 117 quater"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 195, 12, 195, 16, ["Tests", "Code général des impôts, article 117 quater"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 198, 27, 204, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 206, 26, 212, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 213, 30, 219, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 220, 34, 226, 34, ["Tests", "Code général des impôts, article 117 quater"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 227, 30, 233, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 234, 29, 240, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 241, 25, 247, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 248, 35, 254, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 256, 5, 262, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 263, 37, 269, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 270, 34, 276, 32, ["Tests", "Code général des impôts, article 117 quater"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 277, 26, 283, 36, ["Tests", "Code général des impôts, article 117 quater"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 284, 3, 284, 56, ["Tests", "Code général des impôts, article 117 quater"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 285, 3, 285, 55, ["Tests", "Code général des impôts, article 117 quater"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 286, 3, 286, 73, ["Tests", "Code général des impôts, article 117 quater"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 287, 3, 287, 56, ["Tests", "Code général des impôts, article 117 quater"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 288, 3, 288, 39, ["Tests", "Code général des impôts, article 117 quater"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 289, 3, 289, 69, ["Tests", "Code général des impôts, article 117 quater"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 290, 3, 290, 48, ["Tests", "Code général des impôts, article 117 quater"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 291, 3, 291, 77, ["Tests", "Code général des impôts, article 117 quater"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 292, 3, 292, 66, ["Tests", "Code général des impôts, article 117 quater"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 293, 3, 293, 61, ["Tests", "Code général des impôts, article 117 quater"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 294, 3, 294, 53, ["Tests", "Code général des impôts, article 117 quater"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 295, 3, 295, 81, ["Tests", "Code général des impôts, article 117 quater"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 296, 3, 296, 39, ["Tests", "Code général des impôts, article 117 quater"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 297, 3, 297, 43, ["Tests", "Code général des impôts, article 117 quater"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 42, 12, 42, 17, ["Code général des impôts, article 117 quater"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 65, 12, 65, 22, ["Code général des impôts, article 117 quater"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 66, 12, 66, 26, ["Code général des impôts, article 117 quater"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 67, 12, 67, 29, ["Code général des impôts, article 117 quater"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 68, 12, 68, 20, ["Code général des impôts, article 117 quater"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 69, 12, 69, 21, ["Code général des impôts, article 117 quater"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 71, 12, 71, 31, ["Code général des impôts, article 117 quater"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 72, 12, 72, 16, ["Code général des impôts, article 117 quater"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 73, 12, 73, 23, ["Code général des impôts, article 117 quater"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 92, 12, 92, 22, ["Code général des impôts, article 117 quater"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 94, 12, 94, 31, ["Code général des impôts, article 117 quater"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 95, 12, 95, 33, ["Code général des impôts, article 117 quater"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 96, 12, 96, 26, ["Code général des impôts, article 117 quater"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 97, 12, 97, 29, ["Code général des impôts, article 117 quater"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 98, 12, 98, 20, ["Code général des impôts, article 117 quater"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 99, 12, 99, 31, ["Code général des impôts, article 117 quater"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 100, 12, 100, 16, ["Code général des impôts, article 117 quater"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 101, 12, 101, 23, ["Code général des impôts, article 117 quater"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 103, 12, 103, 33, ["Code général des impôts, article 117 quater"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 111, 27, 111, 37, ["Texte applicable", "Code général des impôts, article 117 quater"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 116, 22, 116, 45, ["Texte applicable", "Code général des impôts, article 117 quater"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 177, 5, 178, 57, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 179, 32, 179, 65, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 179, 37, 179, 42, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 182, 5, 184, 56, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 189, 5, 190, 62, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 194, 5, 194, 18, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 194, 5, 195, 51, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 196, 30, 196, 68, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 198, 5, 198, 18, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 198, 5, 200, 57, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 202, 5, 202, 41, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 204, 26, 204, 61, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 206, 5, 206, 53, ["Version à compter du 2018-01-01", "Code général des impôts, article 117 quater"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 213, 29, 218, 39, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 219, 31, 220, 46, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 222, 5, 222, 12, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 222, 5, 223, 29, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 223, 8, 223, 15, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 224, 38, 234, 36, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 236, 5, 236, 21, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 236, 5, 236, 78, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 236, 36, 236, 43, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 236, 58, 236, 67, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 237, 41, 237, 48, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 237, 41, 237, 60, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 239, 5, 239, 66, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 239, 25, 239, 41, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 241, 5, 241, 53, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 241, 19, 241, 35, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 242, 30, 242, 69, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 242, 44, 242, 60, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 244, 5, 244, 55, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 244, 19, 244, 35, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 245, 26, 245, 77, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 245, 46, 245, 62, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 247, 5, 247, 63, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 247, 25, 247, 41, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 248, 43, 248, 52, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 248, 43, 248, 64, ["Prélèvement d'un paiement, avec sa dispense et son versement", "Code général des impôts, article 117 quater"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 256, 12, 256, 17, ["Tests", "Code général des impôts, article 117 quater"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 260, 5, 261, 52, ["Tests", "Code général des impôts, article 117 quater"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 262, 3, 262, 40, ["Tests", "Code général des impôts, article 117 quater"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 268, 12, 268, 17, ["Tests", "Code général des impôts, article 117 quater"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 269, 12, 269, 16, ["Tests", "Code général des impôts, article 117 quater"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 270, 12, 270, 20, ["Tests", "Code général des impôts, article 117 quater"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 271, 12, 271, 24, ["Tests", "Code général des impôts, article 117 quater"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 272, 12, 272, 20, ["Tests", "Code général des impôts, article 117 quater"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 273, 12, 273, 19, ["Tests", "Code général des impôts, article 117 quater"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 274, 12, 274, 15, ["Tests", "Code général des impôts, article 117 quater"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 275, 12, 275, 25, ["Tests", "Code général des impôts, article 117 quater"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 276, 12, 276, 38, ["Tests", "Code général des impôts, article 117 quater"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 277, 12, 277, 27, ["Tests", "Code général des impôts, article 117 quater"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 278, 12, 278, 24, ["Tests", "Code général des impôts, article 117 quater"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 279, 12, 279, 16, ["Tests", "Code général des impôts, article 117 quater"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 282, 27, 288, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 290, 26, 296, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 297, 30, 303, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 304, 34, 310, 34, ["Tests", "Code général des impôts, article 117 quater"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 311, 30, 317, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 318, 29, 324, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 325, 25, 331, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 332, 35, 338, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 340, 5, 346, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 347, 37, 353, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 354, 34, 360, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 361, 26, 367, 36, ["Tests", "Code général des impôts, article 117 quater"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 368, 3, 368, 56, ["Tests", "Code général des impôts, article 117 quater"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 369, 3, 369, 55, ["Tests", "Code général des impôts, article 117 quater"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 370, 3, 370, 73, ["Tests", "Code général des impôts, article 117 quater"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 371, 3, 371, 56, ["Tests", "Code général des impôts, article 117 quater"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 372, 3, 372, 39, ["Tests", "Code général des impôts, article 117 quater"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 373, 3, 373, 69, ["Tests", "Code général des impôts, article 117 quater"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 374, 3, 374, 48, ["Tests", "Code général des impôts, article 117 quater"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 375, 3, 375, 77, ["Tests", "Code général des impôts, article 117 quater"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 376, 3, 376, 66, ["Tests", "Code général des impôts, article 117 quater"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 377, 3, 377, 61, ["Tests", "Code général des impôts, article 117 quater"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 378, 3, 378, 53, ["Tests", "Code général des impôts, article 117 quater"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 379, 3, 379, 81, ["Tests", "Code général des impôts, article 117 quater"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 380, 3, 380, 39, ["Tests", "Code général des impôts, article 117 quater"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 381, 3, 381, 43, ["Tests", "Code général des impôts, article 117 quater"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 387, 12, 387, 21, ["Tests", "Code général des impôts, article 117 quater"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 388, 12, 388, 25, ["Tests", "Code général des impôts, article 117 quater"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 389, 12, 389, 19, ["Tests", "Code général des impôts, article 117 quater"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 390, 12, 390, 16, ["Tests", "Code général des impôts, article 117 quater"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 391, 12, 391, 17, ["Tests", "Code général des impôts, article 117 quater"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 395, 31, 401, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 402, 35, 409, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 410, 29, 417, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 419, 26, 425, 36, ["Tests", "Code général des impôts, article 117 quater"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 426, 27, 432, 32, ["Tests", "Code général des impôts, article 117 quater"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 433, 3, 433, 66, ["Tests", "Code général des impôts, article 117 quater"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 434, 3, 434, 70, ["Tests", "Code général des impôts, article 117 quater"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 435, 3, 435, 57, ["Tests", "Code général des impôts, article 117 quater"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 436, 3, 436, 48, ["Tests", "Code général des impôts, article 117 quater"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 437, 3, 437, 74, ["Tests", "Code général des impôts, article 117 quater"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 438, 3, 438, 44, ["Tests", "Code général des impôts, article 117 quater"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 439, 3, 439, 79, ["Tests", "Code général des impôts, article 117 quater"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 440, 3, 440, 43, ["Tests", "Code général des impôts, article 117 quater"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/vii/1_quater/article_117_quater.catala_fr", 441, 3, 441, 60, ["Tests", "Code général des impôts, article 117 quater"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -107,6 +164,19 @@ export interface PrelevementRevenusDistribues {
   readonly prelevement: R.Money;
 }
 
+export interface PrelevementDuPaiement {
+  readonly applicable: boolean;
+  readonly dateLimiteDemande: R.CDate;
+  readonly demandeDansLeDelai: boolean;
+  readonly seuilDispense: R.Money;
+  readonly dispensePossible: boolean;
+  readonly dispense: boolean;
+  readonly opereParLePayeur: boolean;
+  readonly taux: R.Decimal;
+  readonly prelevement: R.Money;
+  readonly dateLimiteVersement: R.CDate;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -126,6 +196,14 @@ export interface TestRevenusDistribues {
   readonly gros: PrelevementRevenusDistribues;
 }
 
+export interface TestPrelevementDuPaiement {
+  readonly juin2026: PrelevementDuPaiement;
+  readonly dispense2026: PrelevementDuPaiement;
+  readonly tardive: PrelevementDuPaiement;
+  readonly gros: PrelevementDuPaiement;
+  readonly avant: PrelevementDuPaiement;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -143,13 +221,29 @@ export interface PrelevementRevenusDistribuesIn {
   readonly montantBrutIn: R.Money;
 }
 
+export interface PrelevementDuPaiementIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly domicilieEnFranceIn: boolean;
+  readonly payeurEtabliEnFranceIn: boolean;
+  readonly comprisDansUnBeneficeProfessionnelIn: boolean;
+  readonly titresDUnPeaIn: boolean;
+  readonly exonere163QuinquiesIn: boolean;
+  readonly revenuFiscalDeReferenceIn: R.Money;
+  readonly impositionCommuneIn: boolean;
+  readonly dateDemandeDispenseIn: R.Option<R.CDate>;
+  readonly montantBrutIn: R.Money;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestRevenusDistribuesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64];
+export interface TestPrelevementDuPaiementIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -160,12 +254,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi117quater2018_01_01", R.UNIT, 1), loc[10]] as const);
+    texte1 = R.present([R.inj("Cgi117quater2018_01_01", R.UNIT, 1), loc[20]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[19]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -233,9 +327,9 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
   montantBrut = prelevementRevenusDistribuesIn.montantBrutIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[21]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -247,7 +341,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
   else if (applicable1.tag === "Cgi117quater2018_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[22]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -255,7 +349,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  dansLeChamp = R.present([(applicable && (domicilieEnFrance && ((!comprisDansUnBeneficeProfessionnel) && ((!titresDUnPea) && (!exonere163Quinquies))))), loc[14]] as const);
+  dansLeChamp = R.present([(applicable && (domicilieEnFrance && ((!comprisDansUnBeneficeProfessionnel) && ((!titresDUnPea) && (!exonere163Quinquies))))), loc[24]] as const);
   if ((!applicable)) {
     seuilDispense__1 = BigInt(0);
   } else {
@@ -265,7 +359,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
         seuilDispense__1 = BigInt(5000000);
      }
   }
-  seuilDispense__2 = R.present([seuilDispense__1, loc[15]] as const);
+  seuilDispense__2 = R.present([seuilDispense__1, loc[25]] as const);
   if (seuilDispense__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -274,13 +368,13 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
     seuilDispense = arg[0];
   }
   if (dansLeChamp.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[26]);
   }
   else if (dansLeChamp.tag === "Present") {
     arg = dansLeChamp.value;
     dispensePossible__1 = arg[0];
   }
-  dispensePossible__2 = R.present([(dispensePossible__1 && (payeurEtabliEnFrance && (revenuFiscalDeReference < seuilDispense))), loc[17]] as const);
+  dispensePossible__2 = R.present([(dispensePossible__1 && (payeurEtabliEnFrance && (revenuFiscalDeReference < seuilDispense))), loc[27]] as const);
   if (dispensePossible__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -288,7 +382,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
     arg = dispensePossible__2.value;
     dispensePossible = arg[0];
   }
-  dispense__1 = R.present([(dispensePossible && dispenseDemandee), loc[18]] as const);
+  dispense__1 = R.present([(dispensePossible && dispenseDemandee), loc[28]] as const);
   if (dispense__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -297,7 +391,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
     dispense = arg[0];
   }
   if (dansLeChamp.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[29]);
   }
   else if (dansLeChamp.tag === "Present") {
     arg = dansLeChamp.value;
@@ -308,7 +402,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
   } else {
      assujetti__2 = (revenuFiscalDeReference >= seuilDispense);
   }
-  assujetti__3 = R.present([(assujetti__1 && assujetti__2), loc[20]] as const);
+  assujetti__3 = R.present([(assujetti__1 && assujetti__2), loc[30]] as const);
   if (assujetti__3.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -316,7 +410,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
     arg = assujetti__3.value;
     assujetti = arg[0];
   }
-  opereParLePayeur__1 = R.present([(assujetti && payeurEtabliEnFrance), loc[21]] as const);
+  opereParLePayeur__1 = R.present([(assujetti && payeurEtabliEnFrance), loc[31]] as const);
   if (opereParLePayeur__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -329,7 +423,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
   } else {
      taux__1 = R.Decimal.of("0");
   }
-  taux__2 = R.present([taux__1, loc[22]] as const);
+  taux__2 = R.present([taux__1, loc[32]] as const);
   if (taux__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -342,7 +436,7 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
   } else {
      prelevement__1 = BigInt(0);
   }
-  prelevement__2 = R.present([prelevement__1, loc[23]] as const);
+  prelevement__2 = R.present([prelevement__1, loc[33]] as const);
   if (prelevement__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -351,6 +445,289 @@ export function prelevementRevenusDistribues(prelevementRevenusDistribuesIn: Pre
     prelevement = arg[0];
   }
   return { applicable: applicable, seuilDispense: seuilDispense, dispensePossible: dispensePossible, dispense: dispense, assujetti: assujetti, opereParLePayeur: opereParLePayeur, taux: taux, prelevement: prelevement };
+}
+
+export function prelevementDuPaiement(prelevementDuPaiementIn: PrelevementDuPaiementIn): PrelevementDuPaiement {
+  let dateAppreciation!: R.CDate;
+  let domicilieEnFrance!: boolean;
+  let payeurEtabliEnFrance!: boolean;
+  let comprisDansUnBeneficeProfessionnel!: boolean;
+  let titresDUnPea!: boolean;
+  let exonere163Quinquies!: boolean;
+  let revenuFiscalDeReference!: R.Money;
+  let impositionCommune!: boolean;
+  let dateDemandeDispense!: R.Option<R.CDate>;
+  let montantBrut!: R.Money;
+  let demande!: R.Option<readonly [cgi242Quater.DemandeDeDispense, R.SourcePosition]>;
+  let result!: cgi242Quater.DemandeDeDispense;
+  let result__1!: R.CDate;
+  let d!: R.CDate;
+  let result1!: cgi242Quater.DemandeDeDispense;
+  let versement!: R.Option<readonly [cgi1671C.Versement, R.SourcePosition]>;
+  let result__2!: cgi1671C.Versement;
+  let result1__1!: cgi1671C.Versement;
+  let dateLimiteDemande!: R.CDate;
+  let dateLimiteDemande__1!: cgi242Quater.DemandeDeDispense;
+  let arg!: any;
+  let dateLimiteDemande__2!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let demandeDansLeDelai!: boolean;
+  let demandeDansLeDelai__1!: cgi242Quater.DemandeDeDispense;
+  let demandeDansLeDelai__2!: boolean;
+  let x!: R.CDate;
+  let demandeDansLeDelai__3!: cgi242Quater.DemandeDeDispense;
+  let demandeDansLeDelai__4!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let prelevementBrut!: R.Option<readonly [PrelevementRevenusDistribues, R.SourcePosition]>;
+  let result__3!: PrelevementRevenusDistribues;
+  let result1__2!: PrelevementRevenusDistribues;
+  let applicable!: boolean;
+  let applicable__1!: PrelevementRevenusDistribues;
+  let applicable__2!: cgi242Quater.DemandeDeDispense;
+  let applicable__3!: cgi1671C.Versement;
+  let applicable__4!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let seuilDispense!: R.Money;
+  let seuilDispense__1!: R.Money;
+  let seuilDispense1!: PrelevementRevenusDistribues;
+  let seuilDispense__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let dispensePossible!: boolean;
+  let dispensePossible__1!: PrelevementRevenusDistribues;
+  let dispensePossible__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dispense!: boolean;
+  let dispense__1!: PrelevementRevenusDistribues;
+  let dispense__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let opereParLePayeur!: boolean;
+  let opereParLePayeur__1!: PrelevementRevenusDistribues;
+  let opereParLePayeur__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let taux!: R.Decimal;
+  let taux__1!: R.Decimal;
+  let taux1!: PrelevementRevenusDistribues;
+  let taux__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let prelevement!: R.Money;
+  let prelevement__1!: R.Money;
+  let prelevement1!: PrelevementRevenusDistribues;
+  let prelevement__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let dateLimiteVersement!: R.CDate;
+  let dateLimiteVersement__1!: cgi1671C.Versement;
+  let dateLimiteVersement__2!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  dateAppreciation = prelevementDuPaiementIn.dateAppreciationIn;
+  domicilieEnFrance = prelevementDuPaiementIn.domicilieEnFranceIn;
+  payeurEtabliEnFrance = prelevementDuPaiementIn.payeurEtabliEnFranceIn;
+  comprisDansUnBeneficeProfessionnel = prelevementDuPaiementIn.comprisDansUnBeneficeProfessionnelIn;
+  titresDUnPea = prelevementDuPaiementIn.titresDUnPeaIn;
+  exonere163Quinquies = prelevementDuPaiementIn.exonere163QuinquiesIn;
+  revenuFiscalDeReference = prelevementDuPaiementIn.revenuFiscalDeReferenceIn;
+  impositionCommune = prelevementDuPaiementIn.impositionCommuneIn;
+  dateDemandeDispense = prelevementDuPaiementIn.dateDemandeDispenseIn;
+  montantBrut = prelevementDuPaiementIn.montantBrutIn;
+  if (dateDemandeDispense.tag === "Absent") {
+    result__1 = dateAppreciation;
+  }
+  else if (dateDemandeDispense.tag === "Present") {
+    d = dateDemandeDispense.value;
+    result__1 = d;
+  }
+  result = cgi242Quater.demandeDeDispense({ dateAppreciationIn: dateAppreciation, dateDemandeIn: result__1 });
+  result1 = { applicable: result.applicable, dateLimite: result.dateLimite, anneeRevenuFiscalDeReference: result.anneeRevenuFiscalDeReference, dansLeDelai: result.dansLeDelai };
+  demande = R.present([result1, loc[34]] as const);
+  result__2 = cgi1671C.versement({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { applicable: result__2.applicable, dateLimite: result__2.dateLimite, prisEnChargeParLeDebiteurInterdit: result__2.prisEnChargeParLeDebiteurInterdit };
+  versement = R.present([result1__1, loc[35]] as const);
+  if (demande.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (demande.tag === "Present") {
+    arg = demande.value;
+    dateLimiteDemande__1 = arg[0];
+  }
+  dateLimiteDemande__2 = R.present([dateLimiteDemande__1.dateLimite, loc[45]] as const);
+  if (dateLimiteDemande__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (dateLimiteDemande__2.tag === "Present") {
+    arg = dateLimiteDemande__2.value;
+    dateLimiteDemande = arg[0];
+  }
+  if (demande.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (demande.tag === "Present") {
+    arg = demande.value;
+    demandeDansLeDelai__1 = arg[0];
+  }
+  if (dateDemandeDispense.tag === "Absent") {
+    demandeDansLeDelai__2 = false;
+  }
+  else if (dateDemandeDispense.tag === "Present") {
+    x = dateDemandeDispense.value;
+    demandeDansLeDelai__2 = true;
+  }
+  if (demande.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (demande.tag === "Present") {
+    arg = demande.value;
+    demandeDansLeDelai__3 = arg[0];
+  }
+  demandeDansLeDelai__4 = R.present([(demandeDansLeDelai__1.applicable && (demandeDansLeDelai__2 && demandeDansLeDelai__3.dansLeDelai)), loc[37]] as const);
+  if (demandeDansLeDelai__4.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (demandeDansLeDelai__4.tag === "Present") {
+    arg = demandeDansLeDelai__4.value;
+    demandeDansLeDelai = arg[0];
+  }
+  result__3 = prelevementRevenusDistribues({ dateAppreciationIn: dateAppreciation, domicilieEnFranceIn: domicilieEnFrance, payeurEtabliEnFranceIn: payeurEtabliEnFrance, comprisDansUnBeneficeProfessionnelIn: comprisDansUnBeneficeProfessionnel, titresDUnPeaIn: titresDUnPea, exonere163QuinquiesIn: exonere163Quinquies, revenuFiscalDeReferenceIn: revenuFiscalDeReference, impositionCommuneIn: impositionCommune, dispenseDemandeeIn: demandeDansLeDelai, montantBrutIn: montantBrut });
+  result1__2 = { applicable: result__3.applicable, seuilDispense: result__3.seuilDispense, dispensePossible: result__3.dispensePossible, dispense: result__3.dispense, assujetti: result__3.assujetti, opereParLePayeur: result__3.opereParLePayeur, taux: result__3.taux, prelevement: result__3.prelevement };
+  prelevementBrut = R.present([result1__2, loc[39]] as const);
+  if (prelevementBrut.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (prelevementBrut.tag === "Present") {
+    arg = prelevementBrut.value;
+    applicable__1 = arg[0];
+  }
+  if (demande.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (demande.tag === "Present") {
+    arg = demande.value;
+    applicable__2 = arg[0];
+  }
+  if (versement.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (versement.tag === "Present") {
+    arg = versement.value;
+    applicable__3 = arg[0];
+  }
+  applicable__4 = R.present([(applicable__1.applicable && (applicable__2.applicable && applicable__3.applicable)), loc[41]] as const);
+  if (applicable__4.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (applicable__4.tag === "Present") {
+    arg = applicable__4.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    if (prelevementBrut.tag === "Absent") {
+      R.error("NoValue", loc[47]);
+    }
+    else if (prelevementBrut.tag === "Present") {
+      arg = prelevementBrut.value;
+      seuilDispense1 = arg[0];
+    }
+    seuilDispense__1 = seuilDispense1.seuilDispense;
+  } else {
+     seuilDispense__1 = BigInt(0);
+  }
+  seuilDispense__2 = R.present([seuilDispense__1, loc[46]] as const);
+  if (seuilDispense__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (seuilDispense__2.tag === "Present") {
+    arg = seuilDispense__2.value;
+    seuilDispense = arg[0];
+  }
+  if (prelevementBrut.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (prelevementBrut.tag === "Present") {
+    arg = prelevementBrut.value;
+    dispensePossible__1 = arg[0];
+  }
+  dispensePossible__2 = R.present([(applicable && dispensePossible__1.dispensePossible), loc[48]] as const);
+  if (dispensePossible__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (dispensePossible__2.tag === "Present") {
+    arg = dispensePossible__2.value;
+    dispensePossible = arg[0];
+  }
+  if (prelevementBrut.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (prelevementBrut.tag === "Present") {
+    arg = prelevementBrut.value;
+    dispense__1 = arg[0];
+  }
+  dispense__2 = R.present([(applicable && dispense__1.dispense), loc[50]] as const);
+  if (dispense__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (dispense__2.tag === "Present") {
+    arg = dispense__2.value;
+    dispense = arg[0];
+  }
+  if (prelevementBrut.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (prelevementBrut.tag === "Present") {
+    arg = prelevementBrut.value;
+    opereParLePayeur__1 = arg[0];
+  }
+  opereParLePayeur__2 = R.present([(applicable && opereParLePayeur__1.opereParLePayeur), loc[52]] as const);
+  if (opereParLePayeur__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (opereParLePayeur__2.tag === "Present") {
+    arg = opereParLePayeur__2.value;
+    opereParLePayeur = arg[0];
+  }
+  if (applicable) {
+    if (prelevementBrut.tag === "Absent") {
+      R.error("NoValue", loc[55]);
+    }
+    else if (prelevementBrut.tag === "Present") {
+      arg = prelevementBrut.value;
+      taux1 = arg[0];
+    }
+    taux__1 = taux1.taux;
+  } else {
+     taux__1 = R.Decimal.of("0");
+  }
+  taux__2 = R.present([taux__1, loc[54]] as const);
+  if (taux__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (taux__2.tag === "Present") {
+    arg = taux__2.value;
+    taux = arg[0];
+  }
+  if (applicable) {
+    if (prelevementBrut.tag === "Absent") {
+      R.error("NoValue", loc[57]);
+    }
+    else if (prelevementBrut.tag === "Present") {
+      arg = prelevementBrut.value;
+      prelevement1 = arg[0];
+    }
+    prelevement__1 = prelevement1.prelevement;
+  } else {
+     prelevement__1 = BigInt(0);
+  }
+  prelevement__2 = R.present([prelevement__1, loc[56]] as const);
+  if (prelevement__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (prelevement__2.tag === "Present") {
+    arg = prelevement__2.value;
+    prelevement = arg[0];
+  }
+  if (versement.tag === "Absent") {
+    R.error("NoValue", loc[58]);
+  }
+  else if (versement.tag === "Present") {
+    arg = versement.value;
+    dateLimiteVersement__1 = arg[0];
+  }
+  dateLimiteVersement__2 = R.present([dateLimiteVersement__1.dateLimite, loc[59]] as const);
+  if (dateLimiteVersement__2.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (dateLimiteVersement__2.tag === "Present") {
+    arg = dateLimiteVersement__2.value;
+    dateLimiteVersement = arg[0];
+  }
+  return { applicable: applicable, dateLimiteDemande: dateLimiteDemande, demandeDansLeDelai: demandeDansLeDelai, seuilDispense: seuilDispense, dispensePossible: dispensePossible, dispense: dispense, opereParLePayeur: opereParLePayeur, taux: taux, prelevement: prelevement, dateLimiteVersement: dateLimiteVersement };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -362,9 +739,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2017, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[25]] as const);
+  texte__1 = R.present([result1.texte, loc[61]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[60]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -378,7 +755,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[62]);
   }
   return { texte: texte };
 }
@@ -435,9 +812,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   let gros__1!: R.Option<readonly [PrelevementRevenusDistribues, R.SourcePosition]>;
   result = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2017, 12, 31), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(8000000), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(1000000) });
   result1 = { applicable: result.applicable, seuilDispense: result.seuilDispense, dispensePossible: result.dispensePossible, dispense: result.dispense, assujetti: result.assujetti, opereParLePayeur: result.opereParLePayeur, taux: result.taux, prelevement: result.prelevement };
-  avant__1 = R.present([result1, loc[39]] as const);
+  avant__1 = R.present([result1, loc[75]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[63]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -445,9 +822,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__1 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2018, 1, 1), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(8000000), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(1000000) });
   result1__1 = { applicable: result__1.applicable, seuilDispense: result__1.seuilDispense, dispensePossible: result__1.dispensePossible, dispense: result__1.dispense, assujetti: result__1.assujetti, opereParLePayeur: result__1.opereParLePayeur, taux: result__1.taux, prelevement: result__1.prelevement };
-  sasu__1 = R.present([result1__1, loc[40]] as const);
+  sasu__1 = R.present([result1__1, loc[76]] as const);
   if (sasu__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[64]);
   }
   else if (sasu__1.tag === "Present") {
     arg = sasu__1.value;
@@ -455,9 +832,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__2 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(4999999), impositionCommuneIn: false, dispenseDemandeeIn: true, montantBrutIn: BigInt(1000000) });
   result1__2 = { applicable: result__2.applicable, seuilDispense: result__2.seuilDispense, dispensePossible: result__2.dispensePossible, dispense: result__2.dispense, assujetti: result__2.assujetti, opereParLePayeur: result__2.opereParLePayeur, taux: result__2.taux, prelevement: result__2.prelevement };
-  dispense__1 = R.present([result1__2, loc[41]] as const);
+  dispense__1 = R.present([result1__2, loc[77]] as const);
   if (dispense__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[65]);
   }
   else if (dispense__1.tag === "Present") {
     arg = dispense__1.value;
@@ -465,9 +842,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__3 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(1000000), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(123456) });
   result1__3 = { applicable: result__3.applicable, seuilDispense: result__3.seuilDispense, dispensePossible: result__3.dispensePossible, dispense: result__3.dispense, assujetti: result__3.assujetti, opereParLePayeur: result__3.opereParLePayeur, taux: result__3.taux, prelevement: result__3.prelevement };
-  sansDemande__1 = R.present([result1__3, loc[42]] as const);
+  sansDemande__1 = R.present([result1__3, loc[78]] as const);
   if (sansDemande__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[66]);
   }
   else if (sansDemande__1.tag === "Present") {
     arg = sansDemande__1.value;
@@ -475,9 +852,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__4 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(5000000), impositionCommuneIn: false, dispenseDemandeeIn: true, montantBrutIn: BigInt(1000000) });
   result1__4 = { applicable: result__4.applicable, seuilDispense: result__4.seuilDispense, dispensePossible: result__4.dispensePossible, dispense: result__4.dispense, assujetti: result__4.assujetti, opereParLePayeur: result__4.opereParLePayeur, taux: result__4.taux, prelevement: result__4.prelevement };
-  auSeuil__1 = R.present([result1__4, loc[43]] as const);
+  auSeuil__1 = R.present([result1__4, loc[79]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[67]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -485,9 +862,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__5 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(7499900), impositionCommuneIn: true, dispenseDemandeeIn: true, montantBrutIn: BigInt(1000000) });
   result1__5 = { applicable: result__5.applicable, seuilDispense: result__5.seuilDispense, dispensePossible: result__5.dispensePossible, dispense: result__5.dispense, assujetti: result__5.assujetti, opereParLePayeur: result__5.opereParLePayeur, taux: result__5.taux, prelevement: result__5.prelevement };
-  commune__1 = R.present([result1__5, loc[44]] as const);
+  commune__1 = R.present([result1__5, loc[80]] as const);
   if (commune__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[68]);
   }
   else if (commune__1.tag === "Present") {
     arg = commune__1.value;
@@ -495,9 +872,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__6 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: true, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(8000000), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(1000000) });
   result1__6 = { applicable: result__6.applicable, seuilDispense: result__6.seuilDispense, dispensePossible: result__6.dispensePossible, dispense: result__6.dispense, assujetti: result__6.assujetti, opereParLePayeur: result__6.opereParLePayeur, taux: result__6.taux, prelevement: result__6.prelevement };
-  pea__1 = R.present([result1__6, loc[45]] as const);
+  pea__1 = R.present([result1__6, loc[81]] as const);
   if (pea__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[69]);
   }
   else if (pea__1.tag === "Present") {
     arg = pea__1.value;
@@ -505,9 +882,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__7 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: true, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(8000000), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(1000000) });
   result1__7 = { applicable: result__7.applicable, seuilDispense: result__7.seuilDispense, dispensePossible: result__7.dispensePossible, dispense: result__7.dispense, assujetti: result__7.assujetti, opereParLePayeur: result__7.opereParLePayeur, taux: result__7.taux, prelevement: result__7.prelevement };
-  professionnel__1 = R.present([result1__7, loc[46]] as const);
+  professionnel__1 = R.present([result1__7, loc[82]] as const);
   if (professionnel__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[70]);
   }
   else if (professionnel__1.tag === "Present") {
     arg = professionnel__1.value;
@@ -515,9 +892,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__8 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: false, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(4900000), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(1000000) });
   result1__8 = { applicable: result__8.applicable, seuilDispense: result__8.seuilDispense, dispensePossible: result__8.dispensePossible, dispense: result__8.dispense, assujetti: result__8.assujetti, opereParLePayeur: result__8.opereParLePayeur, taux: result__8.taux, prelevement: result__8.prelevement };
-  payeurEtrangerSousSeuil__1 = R.present([result1__8, loc[47]] as const);
+  payeurEtrangerSousSeuil__1 = R.present([result1__8, loc[83]] as const);
   if (payeurEtrangerSousSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[71]);
   }
   else if (payeurEtrangerSousSeuil__1.tag === "Present") {
     arg = payeurEtrangerSousSeuil__1.value;
@@ -525,9 +902,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__9 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: false, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(5000000), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(1000000) });
   result1__9 = { applicable: result__9.applicable, seuilDispense: result__9.seuilDispense, dispensePossible: result__9.dispensePossible, dispense: result__9.dispense, assujetti: result__9.assujetti, opereParLePayeur: result__9.opereParLePayeur, taux: result__9.taux, prelevement: result__9.prelevement };
-  payeurEtranger__1 = R.present([result1__9, loc[48]] as const);
+  payeurEtranger__1 = R.present([result1__9, loc[84]] as const);
   if (payeurEtranger__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[72]);
   }
   else if (payeurEtranger__1.tag === "Present") {
     arg = payeurEtranger__1.value;
@@ -535,9 +912,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__10 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: false, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(0), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(1000000) });
   result1__10 = { applicable: result__10.applicable, seuilDispense: result__10.seuilDispense, dispensePossible: result__10.dispensePossible, dispense: result__10.dispense, assujetti: result__10.assujetti, opereParLePayeur: result__10.opereParLePayeur, taux: result__10.taux, prelevement: result__10.prelevement };
-  nonResident__1 = R.present([result1__10, loc[49]] as const);
+  nonResident__1 = R.present([result1__10, loc[85]] as const);
   if (nonResident__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[73]);
   }
   else if (nonResident__1.tag === "Present") {
     arg = nonResident__1.value;
@@ -545,9 +922,9 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   result__11 = prelevementRevenusDistribues({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(0), impositionCommuneIn: false, dispenseDemandeeIn: false, montantBrutIn: BigInt(3000000000) });
   result1__11 = { applicable: result__11.applicable, seuilDispense: result__11.seuilDispense, dispensePossible: result__11.dispensePossible, dispense: result__11.dispense, assujetti: result__11.assujetti, opereParLePayeur: result__11.opereParLePayeur, taux: result__11.taux, prelevement: result__11.prelevement };
-  gros__1 = R.present([result1__11, loc[50]] as const);
+  gros__1 = R.present([result1__11, loc[86]] as const);
   if (gros__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[74]);
   }
   else if (gros__1.tag === "Present") {
     arg = gros__1.value;
@@ -555,62 +932,173 @@ export function testRevenusDistribues(testRevenusDistribuesIn: TestRevenusDistri
   }
   if ((!((!avant.applicable) && (!avant.assujetti)))) {
     avant;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!(sasu.assujetti && sasu.opereParLePayeur))) {
     sasu;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[88]);
   }
   if ((!((sasu.prelevement === BigInt(128000)) && (sasu.seuilDispense === BigInt(5000000))))) {
     sasu;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[89]);
   }
   if ((!(dispense.dispense && (!dispense.assujetti)))) {
     dispense;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(dispense.prelevement === BigInt(0)))) {
     dispense;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!(sansDemande.dispensePossible && sansDemande.assujetti))) {
     sansDemande;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[92]);
   }
   if ((!(sansDemande.prelevement === BigInt(15802)))) {
     sansDemande;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[93]);
   }
   if ((!((!auSeuil.dispensePossible) && (auSeuil.prelevement === BigInt(128000))))) {
     auSeuil;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!((commune.seuilDispense === BigInt(7500000)) && commune.dispense))) {
     commune;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!((!pea.assujetti) && (!professionnel.assujetti)))) {
     professionnel;
     pea;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[96]);
   }
   if ((!(!payeurEtrangerSousSeuil.assujetti))) {
     payeurEtrangerSousSeuil;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[97]);
   }
   if ((!(payeurEtranger.assujetti && (!payeurEtranger.opereParLePayeur)))) {
     payeurEtranger;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[98]);
   }
   if ((!(!nonResident.assujetti))) {
     nonResident;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[99]);
   }
   if ((!(gros.prelevement === BigInt(384000000)))) {
     gros;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[100]);
   }
   return { avant: avant, sasu: sasu, dispense: dispense, sansDemande: sansDemande, auSeuil: auSeuil, commune: commune, pea: pea, professionnel: professionnel, payeurEtrangerSousSeuil: payeurEtrangerSousSeuil, payeurEtranger: payeurEtranger, nonResident: nonResident, gros: gros };
+}
+
+export function testPrelevementDuPaiement(testPrelevementDuPaiementIn: TestPrelevementDuPaiementIn): TestPrelevementDuPaiement {
+  let juin2026!: PrelevementDuPaiement;
+  let result!: PrelevementDuPaiement;
+  let result1!: PrelevementDuPaiement;
+  let juin2026__1!: R.Option<readonly [PrelevementDuPaiement, R.SourcePosition]>;
+  let arg!: readonly [PrelevementDuPaiement, R.SourcePosition];
+  let dispense2026!: PrelevementDuPaiement;
+  let result__1!: PrelevementDuPaiement;
+  let result1__1!: PrelevementDuPaiement;
+  let dispense2026__1!: R.Option<readonly [PrelevementDuPaiement, R.SourcePosition]>;
+  let tardive!: PrelevementDuPaiement;
+  let result__2!: PrelevementDuPaiement;
+  let result1__2!: PrelevementDuPaiement;
+  let tardive__1!: R.Option<readonly [PrelevementDuPaiement, R.SourcePosition]>;
+  let gros!: PrelevementDuPaiement;
+  let result__3!: PrelevementDuPaiement;
+  let result1__3!: PrelevementDuPaiement;
+  let gros__1!: R.Option<readonly [PrelevementDuPaiement, R.SourcePosition]>;
+  let avant!: PrelevementDuPaiement;
+  let result__4!: PrelevementDuPaiement;
+  let result1__4!: PrelevementDuPaiement;
+  let avant__1!: R.Option<readonly [PrelevementDuPaiement, R.SourcePosition]>;
+  result = prelevementDuPaiement({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(8000000), impositionCommuneIn: false, dateDemandeDispenseIn: R.absent, montantBrutIn: BigInt(1000000) });
+  result1 = { applicable: result.applicable, dateLimiteDemande: result.dateLimiteDemande, demandeDansLeDelai: result.demandeDansLeDelai, seuilDispense: result.seuilDispense, dispensePossible: result.dispensePossible, dispense: result.dispense, opereParLePayeur: result.opereParLePayeur, taux: result.taux, prelevement: result.prelevement, dateLimiteVersement: result.dateLimiteVersement };
+  juin2026__1 = R.present([result1, loc[106]] as const);
+  if (juin2026__1.tag === "Absent") {
+    R.error("NoValue", loc[101]);
+  }
+  else if (juin2026__1.tag === "Present") {
+    arg = juin2026__1.value;
+    juin2026 = arg[0];
+  }
+  result__1 = prelevementDuPaiement({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(3000000), impositionCommuneIn: false, dateDemandeDispenseIn: R.present(R.date(2025, 11, 20)), montantBrutIn: BigInt(1000000) });
+  result1__1 = { applicable: result__1.applicable, dateLimiteDemande: result__1.dateLimiteDemande, demandeDansLeDelai: result__1.demandeDansLeDelai, seuilDispense: result__1.seuilDispense, dispensePossible: result__1.dispensePossible, dispense: result__1.dispense, opereParLePayeur: result__1.opereParLePayeur, taux: result__1.taux, prelevement: result__1.prelevement, dateLimiteVersement: result__1.dateLimiteVersement };
+  dispense2026__1 = R.present([result1__1, loc[107]] as const);
+  if (dispense2026__1.tag === "Absent") {
+    R.error("NoValue", loc[102]);
+  }
+  else if (dispense2026__1.tag === "Present") {
+    arg = dispense2026__1.value;
+    dispense2026 = arg[0];
+  }
+  result__2 = prelevementDuPaiement({ dateAppreciationIn: R.date(2026, 6, 15), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(3000000), impositionCommuneIn: false, dateDemandeDispenseIn: R.present(R.date(2025, 12, 1)), montantBrutIn: BigInt(1000000) });
+  result1__2 = { applicable: result__2.applicable, dateLimiteDemande: result__2.dateLimiteDemande, demandeDansLeDelai: result__2.demandeDansLeDelai, seuilDispense: result__2.seuilDispense, dispensePossible: result__2.dispensePossible, dispense: result__2.dispense, opereParLePayeur: result__2.opereParLePayeur, taux: result__2.taux, prelevement: result__2.prelevement, dateLimiteVersement: result__2.dateLimiteVersement };
+  tardive__1 = R.present([result1__2, loc[108]] as const);
+  if (tardive__1.tag === "Absent") {
+    R.error("NoValue", loc[103]);
+  }
+  else if (tardive__1.tag === "Present") {
+    arg = tardive__1.value;
+    tardive = arg[0];
+  }
+  result__3 = prelevementDuPaiement({ dateAppreciationIn: R.date(2026, 12, 31), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(8000000), impositionCommuneIn: false, dateDemandeDispenseIn: R.absent, montantBrutIn: BigInt(5000000000) });
+  result1__3 = { applicable: result__3.applicable, dateLimiteDemande: result__3.dateLimiteDemande, demandeDansLeDelai: result__3.demandeDansLeDelai, seuilDispense: result__3.seuilDispense, dispensePossible: result__3.dispensePossible, dispense: result__3.dispense, opereParLePayeur: result__3.opereParLePayeur, taux: result__3.taux, prelevement: result__3.prelevement, dateLimiteVersement: result__3.dateLimiteVersement };
+  gros__1 = R.present([result1__3, loc[109]] as const);
+  if (gros__1.tag === "Absent") {
+    R.error("NoValue", loc[104]);
+  }
+  else if (gros__1.tag === "Present") {
+    arg = gros__1.value;
+    gros = arg[0];
+  }
+  result__4 = prelevementDuPaiement({ dateAppreciationIn: R.date(2017, 12, 31), domicilieEnFranceIn: true, payeurEtabliEnFranceIn: true, comprisDansUnBeneficeProfessionnelIn: false, titresDUnPeaIn: false, exonere163QuinquiesIn: false, revenuFiscalDeReferenceIn: BigInt(8000000), impositionCommuneIn: false, dateDemandeDispenseIn: R.absent, montantBrutIn: BigInt(1000000) });
+  result1__4 = { applicable: result__4.applicable, dateLimiteDemande: result__4.dateLimiteDemande, demandeDansLeDelai: result__4.demandeDansLeDelai, seuilDispense: result__4.seuilDispense, dispensePossible: result__4.dispensePossible, dispense: result__4.dispense, opereParLePayeur: result__4.opereParLePayeur, taux: result__4.taux, prelevement: result__4.prelevement, dateLimiteVersement: result__4.dateLimiteVersement };
+  avant__1 = R.present([result1__4, loc[110]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[105]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(juin2026.applicable && juin2026.opereParLePayeur))) {
+    juin2026;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!((juin2026.prelevement === BigInt(128000)) && (R.compareRat(juin2026.taux, R.Decimal.of("16/125")) === 0)))) {
+    juin2026;
+    R.error("AssertionFailed", loc[112]);
+  }
+  if ((!(R.compareDate(juin2026.dateLimiteDemande, R.date(2025, 11, 30)) === 0))) {
+    juin2026;
+    R.error("AssertionFailed", loc[113]);
+  }
+  if ((!(!juin2026.demandeDansLeDelai))) {
+    juin2026;
+    R.error("AssertionFailed", loc[114]);
+  }
+  if ((!(dispense2026.demandeDansLeDelai && dispense2026.dispense))) {
+    dispense2026;
+    R.error("AssertionFailed", loc[115]);
+  }
+  if ((!(dispense2026.prelevement === BigInt(0)))) {
+    dispense2026;
+    R.error("AssertionFailed", loc[116]);
+  }
+  if ((!((!tardive.demandeDansLeDelai) && (tardive.prelevement === BigInt(128000))))) {
+    tardive;
+    R.error("AssertionFailed", loc[117]);
+  }
+  if ((!(gros.prelevement === BigInt(640000000)))) {
+    gros;
+    R.error("AssertionFailed", loc[118]);
+  }
+  if ((!((!avant.applicable) && (avant.prelevement === BigInt(0))))) {
+    avant;
+    R.error("AssertionFailed", loc[119]);
+  }
+  return { juin2026: juin2026, dispense2026: dispense2026, tardive: tardive, gros: gros, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -619,9 +1107,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[24], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[60], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[24], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[60], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1016,6 +1504,213 @@ export const __tests: Record<string, () => unknown> = {
     }
     testRevenusDistribuesTest = testRevenusDistribues1;
     return testRevenusDistribuesTest;
+  },
+  "TestPrélèvementDuPaiement": () => {
+    let testPrelevementDuPaiement1!: TestPrelevementDuPaiement;
+    let testPrelevementDuPaiementTest!: TestPrelevementDuPaiement;
+    testPrelevementDuPaiement1 = testPrelevementDuPaiement({  });
+    if ((!(testPrelevementDuPaiement1.juin2026.applicable === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.juin2026.dateLimiteDemande, R.date(2025, 11, 30)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.juin2026.demandeDansLeDelai === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[11], "Automatic test for demande_dans_le_délai: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.juin2026.seuilDispense === BigInt(5000000)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_dispense: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.juin2026.dispensePossible === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[13], "Automatic test for dispense_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.juin2026.dispense === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[14], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.juin2026.opereParLePayeur === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for opéré_par_le_payeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPrelevementDuPaiement1.juin2026.taux, R.Decimal.of("16/125")) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.juin2026.prelevement === BigInt(128000)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[17], "Automatic test for prélèvement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.juin2026.dateLimiteVersement, R.date(2026, 7, 15)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.dispense2026.applicable === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.dispense2026.dateLimiteDemande, R.date(2025, 11, 30)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.dispense2026.demandeDansLeDelai === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[11], "Automatic test for demande_dans_le_délai: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.dispense2026.seuilDispense === BigInt(5000000)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_dispense: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.dispense2026.dispensePossible === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[13], "Automatic test for dispense_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.dispense2026.dispense === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[14], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.dispense2026.opereParLePayeur === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for opéré_par_le_payeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPrelevementDuPaiement1.dispense2026.taux, R.Decimal.of("16/125")) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.dispense2026.prelevement === BigInt(0)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[17], "Automatic test for prélèvement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.dispense2026.dateLimiteVersement, R.date(2026, 7, 15)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.tardive.applicable === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.tardive.dateLimiteDemande, R.date(2025, 11, 30)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.tardive.demandeDansLeDelai === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[11], "Automatic test for demande_dans_le_délai: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.tardive.seuilDispense === BigInt(5000000)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_dispense: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.tardive.dispensePossible === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[13], "Automatic test for dispense_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.tardive.dispense === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[14], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.tardive.opereParLePayeur === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for opéré_par_le_payeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPrelevementDuPaiement1.tardive.taux, R.Decimal.of("16/125")) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.tardive.prelevement === BigInt(128000)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[17], "Automatic test for prélèvement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.tardive.dateLimiteVersement, R.date(2026, 7, 15)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.gros.applicable === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.gros.dateLimiteDemande, R.date(2025, 11, 30)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.gros.demandeDansLeDelai === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[11], "Automatic test for demande_dans_le_délai: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.gros.seuilDispense === BigInt(5000000)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_dispense: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.gros.dispensePossible === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[13], "Automatic test for dispense_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.gros.dispense === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[14], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.gros.opereParLePayeur === true))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for opéré_par_le_payeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPrelevementDuPaiement1.gros.taux, R.Decimal.of("16/125")) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.gros.prelevement === BigInt(640000000)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[17], "Automatic test for prélèvement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.gros.dateLimiteVersement, R.date(2027, 1, 15)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite_versement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.avant.applicable === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.avant.dateLimiteDemande, R.date(2016, 11, 30)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.avant.demandeDansLeDelai === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[11], "Automatic test for demande_dans_le_délai: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.avant.seuilDispense === BigInt(0)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_dispense: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.avant.dispensePossible === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[13], "Automatic test for dispense_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.avant.dispense === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[14], "Automatic test for dispensé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.avant.opereParLePayeur === false))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for opéré_par_le_payeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPrelevementDuPaiement1.avant.taux, R.Decimal.of("0")) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPrelevementDuPaiement1.avant.prelevement === BigInt(0)))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[17], "Automatic test for prélèvement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPrelevementDuPaiement1.avant.dateLimiteVersement, R.date(2018, 1, 15)) === 0))) {
+      testPrelevementDuPaiement1;
+      R.error("AssertionFailed", loc[18], "Automatic test for date_limite_versement: inconsistency between interpreter and runtime detected");
+    }
+    testPrelevementDuPaiementTest = testPrelevementDuPaiement1;
+    return testPrelevementDuPaiementTest;
   },
 }
 

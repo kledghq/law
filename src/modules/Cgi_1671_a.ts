@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  retenueEtVersement,
   texteApplicable,
   versement,
 } from '../generated/Cgi_1671_a.js'
 export type {
+  RetenueEtVersement,
+  RetenueEtVersementIn,
   TexteApplicable,
   TexteApplicableIn,
   Versement,

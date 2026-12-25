@@ -2,12 +2,18 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Acte,
+  ActeDUneSociete,
+  ArticleDuDroit,
+  DroitDeLActe,
   ModeAugmentation,
   Texte,
+  acteDeSociete,
   enregistrement,
   texteApplicable,
 } from '../generated/Cgi_635.js'
 export type {
+  ActeDeSociete,
+  ActeDeSocieteIn,
   Enregistrement,
   EnregistrementIn,
   TexteApplicable,

@@ -67,6 +67,17 @@
 > Usage de Cibs_l224_8
 > Usage de Cgi_286
 > Usage de Cibs_l216_40
+> Usage de Cgi_257
+> Usage de Cibs_l211_45
+> Usage de Cgi_1692
+> Usage de Cibs_l171_2
+> Usage de Cgi_257_bis
+> Usage de Cibs_l211_108
+> Usage de Cibs_l215_6
+> Usage de Cibs_l215_8
+> Usage de Cibs_l215_10
+> Usage de Cibs_l215_12
+> Usage de Cibs_l251_24
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -98,7 +109,9 @@ autoliquidation interne, exonérations et options, déduction du carburant,
 exigibilité, naissance du droit à déduction, exigibilité intracommunautaire,
 taxe d'un encaissement, taxe d'une créance impayée, franchise en base et ses
 plafonds, mention de la franchise, régularisations des biens autres que les
-immobilisations, logiciels de caisse. La date d'appréciation est celle du
+immobilisations et livraison assimilée à la cessation, logiciels de caisse,
+paiement de la taxe au dépôt de la déclaration, transmission d'une
+universalité de biens. La date d'appréciation est celle du
 fait générateur ou de l'exigibilité de l'opération, non celle de sa
 déclaration ; les dispositions dont l'article 15 reporte l'abrogation restent
 appliquées après 2026 (voir chaque champ).
@@ -440,6 +453,9 @@ déclaration énumération ÉvénementRégularisation:
   -- UtilisationNonTaxée
   # Utilisation ouvrant droit à déduction ; contenu : part déductible.
   -- UtilisationTaxée contenu décimal
+  # Cessation de l'activité économique taxable, biens détenus par
+  # l'assujetti ou ses ayants droit (CGI 257, II, 1, 4°, puis L211-45, 2°).
+  -- Cessation
 
 déclaration champ d'application RégularisationAutresBiens:
   entrée date_appréciation contenu date
@@ -457,12 +473,51 @@ déclaration champ d'application RégularisationAutresBiens:
   interne disparition contenu Cibs_l221_17.Disparition
   interne complément contenu Cibs_l224_8.ComplémentOuMinoration
   interne r_cgi contenu Cgian2_207.RégularisationAutresBiens
+  interne cgi_257 contenu booléen
+  interne cessation contenu booléen
   résultat code contenu CodeApplicable
   résultat applicable contenu booléen
+  # Cessation : la détention des biens est assimilée à une livraison de
+  # biens à titre onéreux (la taxe de cette livraison n'est pas calculée).
+  résultat livraison_assimilée contenu booléen
   # Pas de régularisation (destruction, vol justifiés ; lien non rompu).
   résultat dispense contenu booléen
   résultat reversement contenu argent
   résultat déduction contenu argent
+  # À compter de 2027 : le complément ou la minoration est exigible au jour
+  # de l'évènement (L224-8) ; faux sinon.
+  résultat exigible contenu booléen
+  # Jusqu'en 2026 : dernier jour du reversement (207, VI) ; Absent sinon.
+  résultat date_limite contenu optionnel de date
+
+déclaration champ d'application PaiementAuDépôt:
+  # Jour examiné (celui de l'échéance de la déclaration).
+  entrée date_appréciation contenu date
+  entrée date_dépôt_déclaration contenu date
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat paiement_au_dépôt contenu booléen
+  # Jour du paiement ; Absent quand la taxe n'est pas payée au dépôt.
+  résultat date_paiement contenu optionnel de date
+
+déclaration champ d'application TransmissionUniversalité:
+  # Jour de la transmission.
+  entrée date_appréciation contenu date
+  # Le bénéficiaire poursuit l'exploitation de l'activité transmise.
+  entrée poursuite_activité contenu booléen
+  # Les éléments transmis forment un ensemble suffisant pour une activité
+  # économique autonome.
+  entrée ensemble_suffisant contenu booléen
+  # Entre redevables de la taxe (article 257 bis).
+  entrée entre_redevables contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Aucune livraison ni prestation (257 bis), opérations réputées ne pas
+  # être intervenues (L211-108).
+  résultat aucune_livraison contenu booléen
+  résultat bénéficiaire_continue contenu booléen
 
 déclaration champ d'application LogicielDeCaisse:
   entrée date_appréciation contenu date
@@ -1122,11 +1177,22 @@ quinquies à 2 decies de l'article 283) : à compter de 2027, les travaux
 immobiliers sous-traités relèvent de l'article L231-38 ; les opérations du
 2 septies restent régies par l'article 283 tant que le décret qui doit les
 reprendre n'est pas en vigueur (article 15 de l'ordonnance ; le champ
-Redevable du module Cgi_283 le dit, résultat en_vigueur). Non écrits ici :
-les articles L215-8 (déchets), L215-10 (communications électroniques) et
-L215-12 (fraude), et celui du gaz et de l'électricité, qui reprennent les 2
-sexies, 2 octies, 2 decies et 2 quinquies : pour ces opérations, AucunCode à
-compter de 2027.
+Redevable du module Cgi_283 le dit, résultat en_vigueur). À compter de 2027
+encore : les déchets neufs d'industrie et matières de récupération (2
+sexies) relèvent de l'article L215-8, les communications électroniques (2
+octies) de l'article L215-10, les opérations visées par un arrêté en cas de
+fraude (2 decies) de l'article L215-12, ces trois dans le champ de l'article
+L215-6, et le gaz naturel ou l'électricité livrés à un destinataire qui n'en
+est pas le consommateur (second alinéa du 2 quinquies, b du III de l'article
+258) de l'article L251-24. Lectures retenues : le destinataire, identifié en
+France comme le suppose ce champ, n'est pas un petit acquéreur non identifié
+(L215-6, L251-24) ; l'opération CommunicationsElectroniques, que le 2 octies
+limite aux services non soumis à la taxe sur les services de communications
+électroniques, est celle dont le destinataire n'est pas un service taxable au
+sens de l'article L453-4 (2° de L215-10) ; la livraison du premier alinéa du
+2 quinquies (EnergieArticle258_III) par un fournisseur établi en France
+n'est pas autoliquidée, ni avant ni après 2027 (code CIBS, destinataire non
+redevable). Les autres opérations : AucunCode à compter de 2027.
 
 ```catala
 champ d'application AutoliquidationInterne:
@@ -1146,7 +1212,15 @@ champ d'application AutoliquidationInterne:
       -- destinataire_établi_en_france: vrai }).en_vigueur
   définition code égal à
     si cgi alors CodeGénéralDesImpôts
-    sinon si cibs et opération sous forme Cgi_283.Opération.TravauxImmobiliersSousTraites
+    sinon si cibs et
+      (selon opération sous forme
+       -- Cgi_283.Opération.TravauxImmobiliersSousTraites: vrai
+       -- Cgi_283.Opération.DechetsEtMatieresDeRecuperation: vrai
+       -- Cgi_283.Opération.CommunicationsElectroniques: vrai
+       -- Cgi_283.Opération.OperationViseeParArreteAntifraude: vrai
+       -- Cgi_283.Opération.GazOuElectriciteArticle258_III_b: vrai
+       -- Cgi_283.Opération.EnergieArticle258_III: vrai
+       -- n'importe quel: faux)
     alors CodeDesImpositionsSurLesBiensEtServices
     sinon AucunCode
   définition destinataire_redevable égal à
@@ -1159,12 +1233,45 @@ champ d'application AutoliquidationInterne:
         -- destinataire_identifié_en_france: vrai
         -- destinataire_établi_en_france: vrai }).destinataire_redevable
     sinon code sous forme CodeDesImpositionsSurLesBiensEtServices et
-      (résultat de Cibs_l231_38.Redevable avec {
-        -- date_appréciation: date_appréciation
-        -- travaux_immobiliers: vrai
-        -- fournisseur_sous_traitant: vrai
-        -- destinataire_assujetti: destinataire_assujetti
-        -- fournie_depuis_l_étranger: faux }).destinataire_redevable
+      (selon opération sous forme
+       -- Cgi_283.Opération.TravauxImmobiliersSousTraites:
+         (résultat de Cibs_l231_38.Redevable avec {
+           -- date_appréciation: date_appréciation
+           -- travaux_immobiliers: vrai
+           -- fournisseur_sous_traitant: vrai
+           -- destinataire_assujetti: destinataire_assujetti
+           -- fournie_depuis_l_étranger: faux }).destinataire_redevable
+       -- Cgi_283.Opération.DechetsEtMatieresDeRecuperation:
+         (résultat de Cibs_l215_6.ChampDesCasParticuliers avec {
+           -- date_appréciation: date_appréciation
+           -- fournie_depuis_l_étranger: faux
+           -- petit_acquéreur_non_identifié: faux }).autres_articles
+         et (résultat de Cibs_l215_8.Redevable avec {
+           -- date_appréciation: date_appréciation
+           -- déchets_ou_matières_de_récupération: vrai }).destinataire_redevable
+       -- Cgi_283.Opération.CommunicationsElectroniques:
+         (résultat de Cibs_l215_6.ChampDesCasParticuliers avec {
+           -- date_appréciation: date_appréciation
+           -- fournie_depuis_l_étranger: faux
+           -- petit_acquéreur_non_identifié: faux }).autres_articles
+         et (résultat de Cibs_l215_10.Redevable avec {
+           -- date_appréciation: date_appréciation
+           -- communications_électroniques: vrai
+           -- exempté_l453_3: faux
+           -- non_service_taxable_l453_4: vrai }).destinataire_redevable
+       -- Cgi_283.Opération.OperationViseeParArreteAntifraude:
+         (résultat de Cibs_l215_12.Redevable avec {
+           -- date_appréciation: date_appréciation
+           -- catégorie_de_l_arrêté: vrai
+           -- destinataire_assujetti: destinataire_assujetti }).destinataire_redevable
+       -- Cgi_283.Opération.GazOuElectriciteArticle258_III_b:
+         (résultat de Cibs_l251_24.Redevable avec {
+           -- date_appréciation: date_appréciation
+           -- énergie: Cibs_l251_24.ÉnergieDeRéseau.Électricité
+           -- livraison_article_l251_20: vrai
+           -- fournie_depuis_l_étranger: faux
+           -- petit_acquéreur_non_identifié: faux }).destinataire_redevable
+       -- n'importe quel: faux)
 ```
 
 
@@ -2005,9 +2112,20 @@ LEGI garde l'article 207 en vigueur après 2026, mais ses règles mettent en
 œuvre les articles 271 et 207 bis abrogés et sont reprises par les articles
 L221-17 et L224-8, de rang législatif, qui s'appliquent à compter de 2027 ;
 la perte, cause de l'article L221-17, est une autre cause pour l'article 207.
+La cessation de l'activité taxable (événement Cessation) n'est pas une
+régularisation mais une livraison assimilée : article 257, II, 1, 4° jusqu'au
+31 décembre 2026, article L211-45, 2° à compter de 2027 (résultat
+livraison_assimilée ; ni reversement ni déduction). Lecture retenue : `taxe`
+est alors la taxe déduite des biens détenus, et les biens ont ouvert droit à
+déduction lorsqu'elle n'est pas nulle.
 
 ```catala
 champ d'application RégularisationAutresBiens:
+  définition cessation égal à événement sous forme Cessation
+  définition cgi_257 égal à
+    non ((résultat de Cgi_257.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_257.Texte.AucunTexte)
   définition cibs égal à
     (résultat de RecodificationAppliquée avec
       { -- date_appréciation: date_appréciation }).appliquée
@@ -2017,7 +2135,8 @@ champ d'application RégularisationAutresBiens:
       sous forme Cgian2_207.Texte.AucunTexte)
   définition code égal à
     si cibs alors CodeDesImpositionsSurLesBiensEtServices
-    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+    sinon (si (si cessation alors cgi_257 sinon cgi) alors CodeGénéralDesImpôts
+           sinon AucunCode)
   définition disparition égal à résultat de Cibs_l221_17.Disparition avec {
     -- date_appréciation: date_appréciation
     -- cause: cause
@@ -2031,7 +2150,8 @@ champ d'application RégularisationAutresBiens:
          si disparition.lien_rompu alors Cibs_l224_8.Évènement.RuptureDuLien
          sinon Cibs_l224_8.Évènement.AutreÉvènement
        -- UtilisationNonTaxée: Cibs_l224_8.Évènement.UtilisationNOuvrantPasDroit
-       -- UtilisationTaxée contenu part: Cibs_l224_8.Évènement.UtilisationOuvrantDroit)
+       -- UtilisationTaxée contenu part: Cibs_l224_8.Évènement.UtilisationOuvrantDroit
+       -- Cessation: Cibs_l224_8.Évènement.AutreÉvènement)
     -- taxe: taxe
     -- taxe_déduite:
       (selon événement sous forme
@@ -2048,7 +2168,8 @@ champ d'application RégularisationAutresBiens:
        -- Disparition: Cgian2_207.ÉvénementAutresBiens.Disparition
        -- UtilisationNonTaxée: Cgian2_207.ÉvénementAutresBiens.OpérationNonSoumise
        -- UtilisationTaxée contenu part:
-         Cgian2_207.ÉvénementAutresBiens.UtilisationOuvrantDroit contenu part)
+         Cgian2_207.ÉvénementAutresBiens.UtilisationOuvrantDroit contenu part
+       -- Cessation: Cgian2_207.ÉvénementAutresBiens.OpérationNonSoumise)
     -- taxe: taxe
     -- cause:
       (selon cause sous forme
@@ -2059,21 +2180,46 @@ champ d'application RégularisationAutresBiens:
     -- justifiée: cause_établie
     -- utilisé_ou_cédé_avant: utilisé_ou_cédé_avant }
   définition applicable égal à
-    si cibs alors complément.applicable sinon cgi et r_cgi.applicable
+    si cessation alors
+      (si cibs alors
+        (résultat de Cibs_l211_45.ConsommationFinale avec {
+          -- date_appréciation: date_appréciation
+          -- évènement: Cibs_l211_45.Évènement.CessationDesActivités
+          -- ouvert_droit_à_déduction: taxe > 0 € }).applicable
+       sinon cgi_257)
+    sinon si cibs alors complément.applicable sinon cgi et r_cgi.applicable
+  définition livraison_assimilée égal à
+    cessation et
+    (si cibs alors
+      (résultat de Cibs_l211_45.ConsommationFinale avec {
+        -- date_appréciation: date_appréciation
+        -- évènement: Cibs_l211_45.Évènement.CessationDesActivités
+        -- ouvert_droit_à_déduction: taxe > 0 € }).consommation_finale
+     sinon cgi_257 et
+      (résultat de Cgi_257.DétentionÀLaCessation avec {
+        -- date_appréciation: date_appréciation
+        -- ouvert_droit_à_déduction: taxe > 0 € }).livraison_assimilée)
   définition dispense égal à
-    si cibs alors
+    si cessation alors faux
+    sinon si cibs alors
       (selon événement sous forme
        -- Disparition: non disparition.lien_rompu
        -- n'importe quel: faux)
     sinon cgi et r_cgi.dispense
   définition reversement égal à
-    si cibs alors
+    si cessation alors 0 €
+    sinon si cibs alors
       (si complément.montant < 0 € alors 0 € - complément.montant sinon 0 €)
     sinon si cgi alors r_cgi.reversement sinon 0 €
   définition déduction égal à
-    si cibs alors
+    si cessation alors 0 €
+    sinon si cibs alors
       (si complément.montant > 0 € alors complément.montant sinon 0 €)
     sinon si cgi alors r_cgi.déduction sinon 0 €
+  définition exigible égal à
+    non cessation et cibs et complément.exigible
+  définition date_limite égal à
+    si cessation ou cibs ou non cgi alors Absent sinon r_cgi.date_limite
 ```
 
 #### Logiciels et systèmes de caisse
@@ -2084,8 +2230,13 @@ pour leur application : l'article L216-40 renvoie au décret les
 caractéristiques des procédés ; d'ici là, le 3° bis du I de l'article 286
 les donne. Lecture retenue : à compter de 2027, l'obligation et les
 conditions sont celles de l'article L216-40, les dispenses et la preuve
-(certificat, attestation de l'éditeur) celles de l'article 286 maintenu ; la
-franchise de l'article 293 B y est celle de l'article L233-3.
+(certificat) celles de l'article 286 maintenu ; la franchise de l'article
+293 B y est celle de l'article L233-3. L'attestation individuelle de l'éditeur
+n'est plus admise à compter de 2027 : l'article 1770 duodecies dans sa
+rédaction du 1er janvier 2027 sanctionne le fait « de ne pas produire le
+certificat prévu en application de l'article L. 216-40 », sans plus citer
+l'attestation que visait sa rédaction du 21 février 2026 ; produire
+l'attestation de l'article 286, 3° bis n'évite donc plus l'amende.
 
 ```catala
 champ d'application LogicielDeCaisse:
@@ -2129,7 +2280,99 @@ champ d'application LogicielDeCaisse:
   définition certificat_admis égal à
     obligation et cgi et r_cgi.certificat_admis
   définition attestation_de_l_éditeur_admise égal à
-    obligation et cgi et r_cgi.attestation_de_l_éditeur_admise
+    obligation et non cibs et cgi et r_cgi.attestation_de_l_éditeur_admise
+```
+
+#### Paiement de la taxe au dépôt de la déclaration
+
+Article 1692 jusqu'au 31 décembre 2026, article L171-2 à compter de 2027
+(hors déclaration en douane). Le jour de paiement n'est donné que lorsque la
+taxe est payée au dépôt.
+
+```catala
+champ d'application PaiementAuDépôt:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+    et non ((résultat de Cibs_l171_2.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cibs_l171_2.Texte.AucunTexte)
+  définition cgi égal à
+    non ((résultat de Cgi_1692.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1692.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition paiement_au_dépôt égal à
+    si cibs alors
+      (résultat de Cibs_l171_2.PaiementDesImpositions avec {
+        -- date_appréciation: date_appréciation
+        -- date_dépôt_déclaration: date_dépôt_déclaration
+        -- déclaration_en_douane: faux }).paiement_au_dépôt
+    sinon cgi et
+      (résultat de Cgi_1692.PaiementDesTaxes avec {
+        -- date_appréciation: date_appréciation
+        -- date_dépôt_déclaration: date_dépôt_déclaration }).paiement_au_dépôt
+  définition date_paiement égal à
+    si non paiement_au_dépôt alors Absent
+    sinon si cibs alors
+      Présent contenu (résultat de Cibs_l171_2.PaiementDesImpositions avec {
+        -- date_appréciation: date_appréciation
+        -- date_dépôt_déclaration: date_dépôt_déclaration
+        -- déclaration_en_douane: faux }).date_paiement
+    sinon
+      Présent contenu (résultat de Cgi_1692.PaiementDesTaxes avec {
+        -- date_appréciation: date_appréciation
+        -- date_dépôt_déclaration: date_dépôt_déclaration }).date_paiement
+```
+
+#### Transmission d'une universalité de biens
+
+Article 257 bis jusqu'au 31 décembre 2026, articles L211-107 et L211-108 à
+compter de 2027. Lecture retenue : l'universalité totale ou partielle de
+biens de l'article 257 bis est l'ensemble suffisant pour une activité
+économique autonome dont le bénéficiaire poursuit l'exploitation, les deux
+conditions de l'article L211-107 ; la condition « entre redevables » n'est
+plus posée à compter de 2027.
+
+```catala
+champ d'application TransmissionUniversalité:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+    et non ((résultat de Cibs_l211_108.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cibs_l211_108.Texte.AucunTexte)
+  définition cgi égal à
+    non ((résultat de Cgi_257_bis.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_257_bis.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition aucune_livraison égal à
+    si cibs alors
+      (résultat de Cibs_l211_108.TransmissionActivité avec {
+        -- date_appréciation: date_appréciation
+        -- poursuite_activité: poursuite_activité
+        -- ensemble_suffisant: ensemble_suffisant }).opérations_réputées_non_intervenues
+    sinon cgi et
+      (résultat de Cgi_257_bis.TransmissionUniversalité avec {
+        -- date_appréciation: date_appréciation
+        -- universalité: poursuite_activité et ensemble_suffisant
+        -- entre_redevables: entre_redevables }).aucune_livraison
+  définition bénéficiaire_continue égal à
+    si cibs alors
+      (résultat de Cibs_l211_108.TransmissionActivité avec {
+        -- date_appréciation: date_appréciation
+        -- poursuite_activité: poursuite_activité
+        -- ensemble_suffisant: ensemble_suffisant }).bénéficiaire_continue_l_auteur
+    sinon cgi et
+      (résultat de Cgi_257_bis.TransmissionUniversalité avec {
+        -- date_appréciation: date_appréciation
+        -- universalité: poursuite_activité et ensemble_suffisant
+        -- entre_redevables: entre_redevables }).bénéficiaire_continue_le_cédant
 ```
 
 ### Tests
@@ -2502,8 +2745,55 @@ déclaration champ d'application TestAutoliquidationInterne:
   résultat quotas_janvier contenu AutoliquidationInterne
   résultat déchets_veille contenu AutoliquidationInterne
   résultat déchets_janvier contenu AutoliquidationInterne
+  résultat communications_veille contenu AutoliquidationInterne
+  résultat communications_janvier contenu AutoliquidationInterne
+  résultat fraude_janvier contenu AutoliquidationInterne
+  résultat fraude_non_assujetti contenu AutoliquidationInterne
+  résultat gaz_veille contenu AutoliquidationInterne
+  résultat gaz_janvier contenu AutoliquidationInterne
+  résultat énergie_janvier contenu AutoliquidationInterne
 
 champ d'application TestAutoliquidationInterne:
+  définition communications_veille égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Cgi_283.Opération.CommunicationsElectroniques
+    -- destinataire_assujetti: vrai }
+  définition communications_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.CommunicationsElectroniques
+    -- destinataire_assujetti: vrai }
+  définition fraude_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.OperationViseeParArreteAntifraude
+    -- destinataire_assujetti: vrai }
+  définition fraude_non_assujetti égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.OperationViseeParArreteAntifraude
+    -- destinataire_assujetti: faux }
+  définition gaz_veille égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Cgi_283.Opération.GazOuElectriciteArticle258_III_b
+    -- destinataire_assujetti: vrai }
+  définition gaz_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.GazOuElectriciteArticle258_III_b
+    -- destinataire_assujetti: vrai }
+  définition énergie_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.EnergieArticle258_III
+    -- destinataire_assujetti: vrai }
+  assertion communications_veille.code sous forme CodeGénéralDesImpôts
+  assertion communications_veille.destinataire_redevable
+  assertion communications_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion communications_janvier.destinataire_redevable
+  assertion fraude_janvier.destinataire_redevable
+  assertion non fraude_non_assujetti.destinataire_redevable
+  assertion gaz_veille.code sous forme CodeGénéralDesImpôts
+  assertion gaz_veille.destinataire_redevable
+  assertion gaz_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion gaz_janvier.destinataire_redevable
+  assertion énergie_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion non énergie_janvier.destinataire_redevable
   définition sous_traitance_veille égal à résultat de AutoliquidationInterne avec {
     -- date_appréciation: |2026-12-31|
     -- opération: Cgi_283.Opération.TravauxImmobiliersSousTraites
@@ -2531,8 +2821,8 @@ champ d'application TestAutoliquidationInterne:
   assertion quotas_janvier.code sous forme CodeGénéralDesImpôts
   assertion quotas_janvier.destinataire_redevable
   assertion déchets_veille.destinataire_redevable
-  assertion déchets_janvier.code sous forme AucunCode
-  assertion non déchets_janvier.destinataire_redevable
+  assertion déchets_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion déchets_janvier.destinataire_redevable
 ```
 
 ```catala
@@ -2876,8 +3166,39 @@ déclaration champ d'application TestRégularisation:
   résultat non_taxée_veille contenu RégularisationAutresBiens
   résultat non_taxée_janvier contenu RégularisationAutresBiens
   résultat taxée_janvier contenu RégularisationAutresBiens
+  résultat cessation_veille contenu RégularisationAutresBiens
+  résultat cessation_janvier contenu RégularisationAutresBiens
+  résultat cessation_sans_déduction contenu RégularisationAutresBiens
 
 champ d'application TestRégularisation:
+  définition cessation_veille égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-12-31| -- événement: Cessation
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition cessation_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: Cessation
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition cessation_sans_déduction égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: Cessation
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 0 € }
+  assertion cessation_veille.code sous forme CodeGénéralDesImpôts
+  assertion cessation_veille.applicable et cessation_veille.livraison_assimilée
+  assertion cessation_veille.reversement = 0 € et cessation_veille.déduction = 0 €
+  assertion cessation_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion cessation_janvier.applicable et cessation_janvier.livraison_assimilée
+  assertion non cessation_janvier.dispense
+  assertion non cessation_sans_déduction.livraison_assimilée
+  assertion non vol_janvier.livraison_assimilée
+  assertion non_taxée_janvier.exigible
+  assertion non_taxée_janvier.date_limite = Absent
+  assertion non_taxée_veille.date_limite sous forme Présent
+  assertion non non_taxée_veille.exigible
+  assertion non cessation_janvier.exigible et cessation_veille.date_limite = Absent
   définition vol_veille égal à résultat de RégularisationAutresBiens avec {
     -- date_appréciation: |2026-12-31| -- événement: Disparition
     -- cause: Cibs_l221_17.CauseDeLaDisparition.Vol -- cause_établie: vrai
@@ -2948,6 +3269,8 @@ champ d'application TestLogicielDeCaisse:
     Cgi_286.Condition.Sécurisation; Cgi_286.Condition.Conservation;
     Cgi_286.Condition.Archivage]
   assertion janvier.certificat_admis
+  assertion veille.attestation_de_l_éditeur_admise
+  assertion non janvier.attestation_de_l_éditeur_admise
   assertion franchise_janvier.dispensé et non franchise_janvier.obligation
 ```
 
@@ -3051,4 +3374,62 @@ champ d'application TestAvantPremièreRédaction:
   assertion régularisation.code sous forme AucunCode
   assertion non régularisation.applicable
   assertion caisse.code sous forme AucunCode et non caisse.obligation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPaiementAuDépôt:
+  résultat veille contenu PaiementAuDépôt
+  résultat janvier contenu PaiementAuDépôt
+  résultat avant contenu PaiementAuDépôt
+
+champ d'application TestPaiementAuDépôt:
+  définition veille égal à résultat de PaiementAuDépôt avec {
+    -- date_appréciation: |2026-12-31| -- date_dépôt_déclaration: |2026-12-19| }
+  définition janvier égal à résultat de PaiementAuDépôt avec {
+    -- date_appréciation: |2027-01-01| -- date_dépôt_déclaration: |2027-01-19| }
+  définition avant égal à résultat de PaiementAuDépôt avec {
+    -- date_appréciation: |2009-01-01| -- date_dépôt_déclaration: |2009-01-19| }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.paiement_au_dépôt
+  assertion veille.date_paiement = Présent contenu |2026-12-19|
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.paiement_au_dépôt
+  assertion janvier.date_paiement = Présent contenu |2027-01-19|
+  assertion avant.code sous forme AucunCode
+  assertion non avant.paiement_au_dépôt et avant.date_paiement = Absent
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransmissionUniversalité:
+  résultat veille contenu TransmissionUniversalité
+  résultat janvier contenu TransmissionUniversalité
+  résultat janvier_non_redevables contenu TransmissionUniversalité
+  résultat insuffisant_janvier contenu TransmissionUniversalité
+  résultat avant contenu TransmissionUniversalité
+
+champ d'application TestTransmissionUniversalité:
+  définition veille égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2026-12-31| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai -- entre_redevables: vrai }
+  définition janvier égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2027-01-01| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai -- entre_redevables: vrai }
+  définition janvier_non_redevables égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2027-01-01| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai -- entre_redevables: faux }
+  définition insuffisant_janvier égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2027-01-01| -- poursuite_activité: vrai
+    -- ensemble_suffisant: faux -- entre_redevables: vrai }
+  définition avant égal à résultat de TransmissionUniversalité avec {
+    -- date_appréciation: |2022-12-31| -- poursuite_activité: vrai
+    -- ensemble_suffisant: vrai -- entre_redevables: vrai }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.aucune_livraison et veille.bénéficiaire_continue
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.aucune_livraison et janvier.bénéficiaire_continue
+  assertion janvier_non_redevables.aucune_livraison
+  assertion non insuffisant_janvier.aucune_livraison
+  assertion avant.code sous forme AucunCode et non avant.aucune_livraison
 ```
