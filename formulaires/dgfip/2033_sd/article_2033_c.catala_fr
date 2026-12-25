@@ -1,0 +1,531 @@
+> Module F2033_2033_c
+
+> Usage de F2033_2025_2033_c
+
+> Usage de F2033_2026_2033_c
+
+## Formulaire n° 2033-SD, tableau n° 2033-C-SD : Immobilisations, amortissements, plus-values, moins-values, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2033_2025_2033_c, F2033_2026_2033_c). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application Immobilisations:
+  entrée millésime contenu entier
+  entrée début contenu liste de argent
+  entrée augmentations contenu liste de argent
+  entrée diminutions contenu liste de argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_c.Immobilisations
+  interne champ_2026 contenu optionnel de F2033_2026_2033_c.Immobilisations
+  résultat total_début contenu argent
+  résultat total_augmentations contenu argent
+  résultat total_diminutions contenu argent
+  résultat total_fin contenu argent
+```
+
+```catala
+champ d'application Immobilisations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_c.Immobilisations avec {
+      -- début: début
+      -- augmentations: augmentations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_c.Immobilisations avec {
+      -- début: début
+      -- augmentations: augmentations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition total_début égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_début
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_début
+      -- Absent: impossible
+  définition total_augmentations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_augmentations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_augmentations
+      -- Absent: impossible
+  définition total_diminutions égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_diminutions
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_diminutions
+      -- Absent: impossible
+  définition total_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_fin
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Amortissements:
+  entrée millésime contenu entier
+  entrée début contenu liste de argent
+  entrée augmentations contenu liste de argent
+  entrée diminutions contenu liste de argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_c.Amortissements
+  interne champ_2026 contenu optionnel de F2033_2026_2033_c.Amortissements
+  résultat total_début contenu argent
+  résultat total_augmentations contenu argent
+  résultat total_diminutions contenu argent
+  résultat total_fin contenu argent
+```
+
+```catala
+champ d'application Amortissements:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_c.Amortissements avec {
+      -- début: début
+      -- augmentations: augmentations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_c.Amortissements avec {
+      -- début: début
+      -- augmentations: augmentations
+      -- diminutions: diminutions
+    }) sinon Absent
+  définition total_début égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_début
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_début
+      -- Absent: impossible
+  définition total_augmentations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_augmentations
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_augmentations
+      -- Absent: impossible
+  définition total_diminutions égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_diminutions
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_diminutions
+      -- Absent: impossible
+  définition total_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_fin
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application PlusValues:
+  entrée millésime contenu entier
+  entrée valeurs_d_actif contenu liste de argent
+  entrée amortissements contenu liste de argent
+  entrée prix_de_cession contenu liste de argent
+  entrée court_terme contenu liste de argent
+  entrée long_terme_19 contenu liste de argent
+  entrée long_terme_15 contenu liste de argent
+  entrée long_terme_0 contenu liste de argent
+  entrée ligne_590 contenu argent
+  entrée ligne_594 contenu argent
+  entrée ligne_595 contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_c.PlusValues
+  interne champ_2026 contenu optionnel de F2033_2026_2033_c.PlusValues
+  résultat ligne_578 contenu argent
+  résultat ligne_580 contenu argent
+  résultat ligne_582 contenu argent
+  résultat ligne_584 contenu argent
+  résultat plus_ou_moins_value contenu argent
+  résultat ligne_586 contenu argent
+  résultat ligne_581 contenu argent
+  résultat ligne_587 contenu argent
+  résultat ligne_589 contenu argent
+  résultat ventilation_complète contenu booléen
+  résultat ligne_596 contenu argent
+  résultat ligne_597 contenu argent
+  résultat ligne_599 contenu argent
+```
+
+```catala
+champ d'application PlusValues:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_c.PlusValues avec {
+      -- valeurs_d_actif: valeurs_d_actif
+      -- amortissements: amortissements
+      -- prix_de_cession: prix_de_cession
+      -- court_terme: court_terme
+      -- long_terme_19: long_terme_19
+      -- long_terme_15: long_terme_15
+      -- long_terme_0: long_terme_0
+      -- ligne_590: ligne_590
+      -- ligne_594: ligne_594
+      -- ligne_595: ligne_595
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_c.PlusValues avec {
+      -- valeurs_d_actif: valeurs_d_actif
+      -- amortissements: amortissements
+      -- prix_de_cession: prix_de_cession
+      -- court_terme: court_terme
+      -- long_terme_19: long_terme_19
+      -- long_terme_15: long_terme_15
+      -- long_terme_0: long_terme_0
+      -- ligne_590: ligne_590
+      -- ligne_594: ligne_594
+      -- ligne_595: ligne_595
+    }) sinon Absent
+  définition ligne_578 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_578
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_578
+      -- Absent: impossible
+  définition ligne_580 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_580
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_580
+      -- Absent: impossible
+  définition ligne_582 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_582
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_582
+      -- Absent: impossible
+  définition ligne_584 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_584
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_584
+      -- Absent: impossible
+  définition plus_ou_moins_value égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.plus_ou_moins_value
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.plus_ou_moins_value
+      -- Absent: impossible
+  définition ligne_586 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_586
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_586
+      -- Absent: impossible
+  définition ligne_581 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_581
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_581
+      -- Absent: impossible
+  définition ligne_587 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_587
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_587
+      -- Absent: impossible
+  définition ligne_589 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_589
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_589
+      -- Absent: impossible
+  définition ventilation_complète égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ventilation_complète
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ventilation_complète
+      -- Absent: impossible
+  définition ligne_596 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_596
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_596
+      -- Absent: impossible
+  définition ligne_597 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_597
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_597
+      -- Absent: impossible
+  définition ligne_599 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_599
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_599
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application PlusValuesTaxablesÀ19PourCent:
+  entrée millésime contenu entier
+  entrée plus_values contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_c.PlusValuesTaxablesÀ19PourCent
+  interne champ_2026 contenu optionnel de F2033_2026_2033_c.PlusValuesTaxablesÀ19PourCent
+  résultat ligne_579 contenu argent
+```
+
+```catala
+champ d'application PlusValuesTaxablesÀ19PourCent:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_c.PlusValuesTaxablesÀ19PourCent avec {
+      -- plus_values: plus_values
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_c.PlusValuesTaxablesÀ19PourCent avec {
+      -- plus_values: plus_values
+    }) sinon Absent
+  définition ligne_579 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_579
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_579
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImmobilisations:
+  résultat d_2025 contenu Immobilisations
+  résultat m_2025 contenu F2033_2025_2033_c.Immobilisations
+  résultat d_2026 contenu Immobilisations
+  résultat m_2026 contenu F2033_2026_2033_c.Immobilisations
+
+champ d'application TestImmobilisations:
+  définition d_2025 égal à résultat de Immobilisations avec {
+    -- millésime: 2025
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_c.Immobilisations avec {
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2025.total_début = m_2025.total_début
+  assertion d_2025.total_augmentations = m_2025.total_augmentations
+  assertion d_2025.total_diminutions = m_2025.total_diminutions
+  assertion d_2025.total_fin = m_2025.total_fin
+  définition d_2026 égal à résultat de Immobilisations avec {
+    -- millésime: 2026
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_c.Immobilisations avec {
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2026.total_début = m_2026.total_début
+  assertion d_2026.total_augmentations = m_2026.total_augmentations
+  assertion d_2026.total_diminutions = m_2026.total_diminutions
+  assertion d_2026.total_fin = m_2026.total_fin
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmortissements:
+  résultat d_2025 contenu Amortissements
+  résultat m_2025 contenu F2033_2025_2033_c.Amortissements
+  résultat d_2026 contenu Amortissements
+  résultat m_2026 contenu F2033_2026_2033_c.Amortissements
+
+champ d'application TestAmortissements:
+  définition d_2025 égal à résultat de Amortissements avec {
+    -- millésime: 2025
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_c.Amortissements avec {
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2025.total_début = m_2025.total_début
+  assertion d_2025.total_augmentations = m_2025.total_augmentations
+  assertion d_2025.total_diminutions = m_2025.total_diminutions
+  assertion d_2025.total_fin = m_2025.total_fin
+  définition d_2026 égal à résultat de Amortissements avec {
+    -- millésime: 2026
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_c.Amortissements avec {
+    -- début: [30 000 000 €]
+    -- augmentations: [30 000 000 €]
+    -- diminutions: [30 000 000 €]
+  }
+  assertion d_2026.total_début = m_2026.total_début
+  assertion d_2026.total_augmentations = m_2026.total_augmentations
+  assertion d_2026.total_diminutions = m_2026.total_diminutions
+  assertion d_2026.total_fin = m_2026.total_fin
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlusValues:
+  résultat d_2025 contenu PlusValues
+  résultat m_2025 contenu F2033_2025_2033_c.PlusValues
+  résultat d_2026 contenu PlusValues
+  résultat m_2026 contenu F2033_2026_2033_c.PlusValues
+
+champ d'application TestPlusValues:
+  définition d_2025 égal à résultat de PlusValues avec {
+    -- millésime: 2025
+    -- valeurs_d_actif: [30 000 000 €]
+    -- amortissements: [30 000 000 €]
+    -- prix_de_cession: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- ligne_590: 30 000 000 €
+    -- ligne_594: 30 000 000 €
+    -- ligne_595: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_c.PlusValues avec {
+    -- valeurs_d_actif: [30 000 000 €]
+    -- amortissements: [30 000 000 €]
+    -- prix_de_cession: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- ligne_590: 30 000 000 €
+    -- ligne_594: 30 000 000 €
+    -- ligne_595: 30 000 000 €
+  }
+  assertion d_2025.ligne_578 = m_2025.ligne_578
+  assertion d_2025.ligne_580 = m_2025.ligne_580
+  assertion d_2025.ligne_582 = m_2025.ligne_582
+  assertion d_2025.ligne_584 = m_2025.ligne_584
+  assertion d_2025.plus_ou_moins_value = m_2025.plus_ou_moins_value
+  assertion d_2025.ligne_586 = m_2025.ligne_586
+  assertion d_2025.ligne_581 = m_2025.ligne_581
+  assertion d_2025.ligne_587 = m_2025.ligne_587
+  assertion d_2025.ligne_589 = m_2025.ligne_589
+  assertion d_2025.ventilation_complète = m_2025.ventilation_complète
+  assertion d_2025.ligne_596 = m_2025.ligne_596
+  assertion d_2025.ligne_597 = m_2025.ligne_597
+  assertion d_2025.ligne_599 = m_2025.ligne_599
+  définition d_2026 égal à résultat de PlusValues avec {
+    -- millésime: 2026
+    -- valeurs_d_actif: [30 000 000 €]
+    -- amortissements: [30 000 000 €]
+    -- prix_de_cession: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- ligne_590: 30 000 000 €
+    -- ligne_594: 30 000 000 €
+    -- ligne_595: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_c.PlusValues avec {
+    -- valeurs_d_actif: [30 000 000 €]
+    -- amortissements: [30 000 000 €]
+    -- prix_de_cession: [30 000 000 €]
+    -- court_terme: [30 000 000 €]
+    -- long_terme_19: [30 000 000 €]
+    -- long_terme_15: [30 000 000 €]
+    -- long_terme_0: [30 000 000 €]
+    -- ligne_590: 30 000 000 €
+    -- ligne_594: 30 000 000 €
+    -- ligne_595: 30 000 000 €
+  }
+  assertion d_2026.ligne_578 = m_2026.ligne_578
+  assertion d_2026.ligne_580 = m_2026.ligne_580
+  assertion d_2026.ligne_582 = m_2026.ligne_582
+  assertion d_2026.ligne_584 = m_2026.ligne_584
+  assertion d_2026.plus_ou_moins_value = m_2026.plus_ou_moins_value
+  assertion d_2026.ligne_586 = m_2026.ligne_586
+  assertion d_2026.ligne_581 = m_2026.ligne_581
+  assertion d_2026.ligne_587 = m_2026.ligne_587
+  assertion d_2026.ligne_589 = m_2026.ligne_589
+  assertion d_2026.ventilation_complète = m_2026.ventilation_complète
+  assertion d_2026.ligne_596 = m_2026.ligne_596
+  assertion d_2026.ligne_597 = m_2026.ligne_597
+  assertion d_2026.ligne_599 = m_2026.ligne_599
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlusValuesTaxablesÀ19PourCent:
+  résultat d_2025 contenu PlusValuesTaxablesÀ19PourCent
+  résultat m_2025 contenu F2033_2025_2033_c.PlusValuesTaxablesÀ19PourCent
+  résultat d_2026 contenu PlusValuesTaxablesÀ19PourCent
+  résultat m_2026 contenu F2033_2026_2033_c.PlusValuesTaxablesÀ19PourCent
+
+champ d'application TestPlusValuesTaxablesÀ19PourCent:
+  définition d_2025 égal à résultat de PlusValuesTaxablesÀ19PourCent avec {
+    -- millésime: 2025
+    -- plus_values: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_c.PlusValuesTaxablesÀ19PourCent avec {
+    -- plus_values: 30 000 000 €
+  }
+  assertion d_2025.ligne_579 = m_2025.ligne_579
+  définition d_2026 égal à résultat de PlusValuesTaxablesÀ19PourCent avec {
+    -- millésime: 2026
+    -- plus_values: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_c.PlusValuesTaxablesÀ19PourCent avec {
+    -- plus_values: 30 000 000 €
+  }
+  assertion d_2026.ligne_579 = m_2026.ligne_579
+```
