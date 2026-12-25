@@ -3,10 +3,15 @@
 export {
   Seuil,
   Texte,
+  participationsDeLExercice,
   priseDeParticipation,
   texteApplicable,
 } from '../generated/Ccom_l233_6.js'
 export type {
+  Detention,
+  Participation,
+  ParticipationsDeLExercice,
+  ParticipationsDeLExerciceIn,
   PriseDeParticipation,
   PriseDeParticipationIn,
   TexteApplicable,

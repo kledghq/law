@@ -1,5 +1,9 @@
 > Module Ccom_l233_6
 
+> Usage de Ccom_l233_13
+
+> Usage de Ccom_l233_15
+
 ## Code de commerce, article L233-6
 
 _Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre III : Des filiales, des participations et des sociétés contrôlées ; Section 2 : Des notifications et des informations_
@@ -20,6 +24,15 @@ la clôture dépasse un seuil qu'elle ne dépassait pas à l'ouverture ; le tier
 est exact (trois fois la fraction contre 1). Laissé à l'appréciation : la
 prise de contrôle (entrée, article L. 233-3), le siège de la société, et le
 compte rendu de l'activité des filiales par branche d'activité (alinéa 2).
+
+Le champ ParticipationsDeLExercice lit ensemble, à la clôture de
+l'exercice, les prises de participation du présent article (une par
+participation détenue), le tableau des filiales et participations de
+l'annexe de l'article L233-15 et les détenteurs du capital nommés de
+l'article L233-13 (un par détenteur), dans l'ordre des listes données.
+Sans rédaction des articles L233-15 ou L233-13 ce jour-là, tableau_applicable
+ou détenteurs_applicable est faux ; sans rédaction du présent article,
+applicable est faux.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -58,6 +71,32 @@ déclaration champ d'application PriseDeParticipation:
   # Un seuil a été franchi à la hausse pendant l'exercice.
   résultat seuil_franchi contenu booléen
   résultat mention_requise contenu booléen
+
+# Une participation détenue dans une autre société.
+déclaration structure Participation:
+  donnée fraction_à_l_ouverture contenu décimal
+  donnée fraction_à_la_clôture contenu décimal
+  donnée siège_en_france contenu booléen
+  donnée contrôle_pris contenu booléen
+
+# Un détenteur du capital de la société.
+déclaration structure Détention:
+  donnée fraction_à_l_ouverture contenu décimal
+  donnée fraction_à_la_clôture contenu décimal
+
+déclaration champ d'application ParticipationsDeLExercice:
+  # Clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée participations contenu liste de Participation
+  entrée détenteurs contenu liste de Détention
+  résultat applicable contenu booléen
+  # Une par participation, dans l'ordre de la liste.
+  résultat prises_de_participation contenu liste de PriseDeParticipation
+  résultat tableau_applicable contenu booléen
+  résultat tableau_requis contenu booléen
+  résultat détenteurs_applicable contenu booléen
+  # Un par détenteur, dans l'ordre de la liste.
+  résultat détentions contenu liste de Ccom_l233_13.Détenteur
 ```
 
 ### Texte applicable
@@ -136,6 +175,47 @@ champ d'application PriseDeParticipation:
   # société ».
   définition mention_requise sous condition texte sous forme Ccoml2336_2000_09_21
   conséquence égal à siège_en_france et (seuil_franchi ou contrôle_pris)
+```
+
+### Participations de l'exercice
+
+```catala
+champ d'application ParticipationsDeLExercice:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+  définition prises_de_participation égal à
+    si non applicable alors []
+    sinon transforme chaque p parmi participations en
+      résultat de PriseDeParticipation avec {
+        -- date_appréciation: date_appréciation
+        -- fraction_à_l_ouverture: p.fraction_à_l_ouverture
+        -- fraction_à_la_clôture: p.fraction_à_la_clôture
+        -- siège_en_france: p.siège_en_france
+        -- contrôle_pris: p.contrôle_pris }
+  définition tableau_applicable égal à
+    applicable et non ((résultat de Ccom_l233_15.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ccom_l233_15.Texte.AucunTexte)
+  définition tableau_requis égal à
+    tableau_applicable et
+    (résultat de Ccom_l233_15.Tableau avec {
+      -- date_appréciation: date_appréciation
+      -- fractions_détenues:
+        transforme chaque p parmi participations en p.fraction_à_la_clôture
+    }).tableau_requis
+  définition détenteurs_applicable égal à
+    applicable et non ((résultat de Ccom_l233_13.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ccom_l233_13.Texte.AucunTexte)
+  définition détentions égal à
+    si non détenteurs_applicable alors []
+    sinon transforme chaque d parmi détenteurs en
+      résultat de Ccom_l233_13.Détenteur avec {
+        -- date_appréciation: date_appréciation
+        -- fraction_à_l_ouverture: d.fraction_à_l_ouverture
+        -- fraction_à_la_clôture: d.fraction_à_la_clôture
+        -- société_contrôlée: faux }
 ```
 
 ### Tests
@@ -249,4 +329,33 @@ champ d'application TestContrôleSansSeuil:
   }
   assertion non r.seuil_franchi
   assertion r.mention_requise
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParticipationsDeLExercice:
+  résultat r contenu ParticipationsDeLExercice
+  résultat avant contenu ParticipationsDeLExercice
+
+champ d'application TestParticipationsDeLExercice:
+  # Une filiale prise à 60 % pendant l'exercice clos le 31 décembre 2026 ;
+  # un associé à 100 % du capital.
+  définition r égal à résultat de ParticipationsDeLExercice avec {
+    -- date_appréciation: |2026-12-31|
+    -- participations: [ Participation {
+      -- fraction_à_l_ouverture: 0,0 -- fraction_à_la_clôture: 0,6
+      -- siège_en_france: vrai -- contrôle_pris: vrai } ]
+    -- détenteurs: [ Détention {
+      -- fraction_à_l_ouverture: 1,0 -- fraction_à_la_clôture: 1,0 } ] }
+  définition avant égal à résultat de ParticipationsDeLExercice avec {
+    -- date_appréciation: |2000-09-20|
+    -- participations: [] -- détenteurs: [] }
+  assertion r.applicable et r.tableau_requis
+  assertion (transforme chaque p parmi r.prises_de_participation en
+    p.mention_requise) = [vrai]
+  assertion (transforme chaque p parmi r.prises_de_participation en
+    p.seuil_dépassé) = [Moitié]
+  assertion (transforme chaque d parmi r.détentions en d.identité_mentionnée)
+    = [vrai]
+  assertion non avant.applicable et non avant.tableau_applicable
 ```
