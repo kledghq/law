@@ -5,6 +5,14 @@
 > Usage de Ccom_r227_1
 
 > Usage de Ccom_d227_1
+> Usage de Ccom_l823_2_2
+> Usage de Ccom_l821_43
+> Usage de Ccom_d823_1_1
+> Usage de Ccom_d821_172
+> Usage de Ccom_l823_3
+> Usage de Ccom_l821_44
+> Usage de Ccom_l823_3_2
+> Usage de Ccom_l821_46
 
 ## Code de commerce, article L227-9-1
 
@@ -37,6 +45,30 @@ appréciée au même jour. La nomination pour l'application de l'article
 L. 225-146 (alinéa 4 de la troisième rédaction) n'est pas écrite. L'article
 20, III de la loi (outre-mer, 2021) n'est pas écrit. Depuis 2009 ; avant,
 pas de règle tenue ici.
+
+Le champ CommissaireDUneSociétéParActions réunit, pour l'exercice clos au
+jour donné, les règles de la désignation d'un commissaire aux comptes dans
+une société par actions simplifiée : la désignation du présent article
+(seuils de l'article R227-1 puis D227-1 et D221-5), les petits groupes de
+l'article L823-2-2 jusqu'en 2023 puis L821-43 (tête de groupe, société
+contrôlée), la fin de l'obligation à l'expiration du mandat (R227-1 puis
+D227-1 pour la société, D823-1-1 puis D821-172 pour la société contrôlée),
+la durée du mandat (L823-3 puis L821-44) et le mandat de trois exercices
+(L823-3-2 puis L821-46), chaque article par sa rédaction en vigueur.
+
+Lectures retenues : les petits groupes ne jouent qu'à compter des exercices
+clos après le 27 mai 2019 (rédaction de 2009 du présent article, qui retient
+le contrôle lui-même) ; l'obligation ne prend fin à l'expiration du mandat
+que si la société et, contrôlée, ses propres seuils restent sous deux des
+trois seuils pendant les deux derniers exercices, jamais quand elle tient au
+contrôle (rédaction de 2009) ou à la demande du tiers du capital ; pour une
+tête de groupe, les chiffres de l'ensemble de l'exercice précédent ne sont
+pas en entrée et la fin n'est pas dite (Absent), de même sans les chiffres
+de l'exercice précédent ; la nomination en justice n'est pas ouverte quand
+la désignation tient au groupe ; le mandat est celui d'un premier
+commissaire, non d'un remplaçant. La société d'exercice libéral par actions
+simplifiée est une société par actions simplifiée (article 1 de la loi
+n° 90-1258 jusqu'au 31 août 2024) : l'appelant la donne comme telle.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -79,6 +111,43 @@ déclaration champ d'application Désignation:
   résultat mandat_de_trois_exercices contenu booléen
   résultat nomination_volontaire_possible contenu booléen
   résultat nomination_en_justice_possible contenu booléen
+
+déclaration champ d'application CommissaireDUneSociétéParActions:
+  # Jour de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée ouverture_de_l_exercice contenu date
+  entrée chiffres contenu Chiffres
+  entrée exercice_précédent_connu contenu booléen
+  entrée exercice_précédent contenu Chiffres
+  # La société contrôle des sociétés ; chiffres cumulés de l'ensemble.
+  entrée contrôle_des_sociétés contenu booléen
+  entrée ensemble contenu Chiffres
+  entrée comptes_consolidés_ou_entité_d_intérêt_public contenu booléen
+  entrée contrôlée_par_une_entité_ayant_un_commissaire contenu booléen
+  # La société est contrôlée, par une tête de groupe tenue de désigner un
+  # commissaire.
+  entrée contrôlée contenu booléen
+  entrée contrôlée_par_une_tête_de_groupe_tenue contenu booléen
+  entrée demande_du_tiers_du_capital contenu booléen
+  interne d contenu Désignation
+  interne rédaction_de_2009 contenu booléen
+  interne groupe_l821_43 contenu booléen
+  interne groupe_l823_2_2 contenu booléen
+  résultat applicable contenu booléen
+  résultat seuils contenu Chiffres
+  résultat seuils_dépassés contenu booléen
+  résultat obligation_par_les_seuils contenu booléen
+  résultat obligation_par_le_contrôle contenu booléen
+  résultat obligation_par_la_demande contenu booléen
+  résultat tête_de_groupe contenu booléen
+  résultat société_contrôlée contenu booléen
+  résultat désignation_obligatoire contenu booléen
+  résultat nomination_volontaire_possible contenu booléen
+  résultat nomination_en_justice_possible contenu booléen
+  résultat durée_du_mandat contenu entier
+  résultat mandat_de_trois_exercices contenu booléen
+  résultat mandat_de_trois_exercices_possible contenu booléen
+  résultat fin_à_l_expiration_du_mandat contenu optionnel de booléen
 ```
 
 ### Texte applicable
@@ -229,6 +298,227 @@ champ d'application Désignation:
   conséquence égal à demande_du_tiers_du_capital
 ```
 
+### Commissaire aux comptes d'une société par actions simplifiée
+
+```catala
+champ d'application CommissaireDUneSociétéParActions:
+  définition d égal à résultat de Désignation avec {
+    -- date_appréciation: date_appréciation
+    -- ouverture_de_l_exercice: ouverture_de_l_exercice
+    -- chiffres: chiffres
+    -- contrôle_ou_contrôlée: contrôle_des_sociétés ou contrôlée
+    -- demande_du_tiers_du_capital: demande_du_tiers_du_capital }
+  définition applicable égal à d.applicable
+  définition rédaction_de_2009 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+    sous forme Ccoml22791_2009_01_01
+  définition groupe_l821_43 égal à
+    applicable et non rédaction_de_2009
+    et (contrôle_des_sociétés ou contrôlée)
+    et non ((résultat de Ccom_l821_43.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ccom_l821_43.Texte.AucunTexte)
+  définition groupe_l823_2_2 égal à
+    applicable et non rédaction_de_2009 et non groupe_l821_43
+    et (contrôle_des_sociétés ou contrôlée)
+    et non ((résultat de Ccom_l823_2_2.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ccom_l823_2_2.Texte.AucunTexte)
+  définition tête_de_groupe égal à
+    si groupe_l821_43 alors
+      (résultat de Ccom_l821_43.DésignationGroupe avec {
+        -- date_appréciation: date_appréciation
+        -- ouverture_de_l_exercice: ouverture_de_l_exercice
+        -- contrôle_des_sociétés: contrôle_des_sociétés
+        -- comptes_consolidés_ou_entité_d_intérêt_public:
+          comptes_consolidés_ou_entité_d_intérêt_public
+        -- contrôlée_par_une_entité_ayant_un_commissaire:
+          contrôlée_par_une_entité_ayant_un_commissaire
+        -- ensemble: Ccom_l821_43.Chiffres {
+          -- total_bilan: ensemble.total_bilan
+          -- chiffre_affaires: ensemble.chiffre_affaires
+          -- salariés: ensemble.salariés }
+        -- contrôlée_par_une_tête_de_groupe_tenue:
+          contrôlée et contrôlée_par_une_tête_de_groupe_tenue
+        -- chiffres: Ccom_l821_43.Chiffres {
+          -- total_bilan: chiffres.total_bilan
+          -- chiffre_affaires: chiffres.chiffre_affaires
+          -- salariés: chiffres.salariés } }).désignation_par_la_tête_de_groupe
+    sinon si groupe_l823_2_2 alors
+      (résultat de Ccom_l823_2_2.DésignationGroupe avec {
+        -- date_appréciation: date_appréciation
+        -- ouverture_de_l_exercice: ouverture_de_l_exercice
+        -- contrôle_des_sociétés: contrôle_des_sociétés
+        -- comptes_consolidés_ou_entité_d_intérêt_public:
+          comptes_consolidés_ou_entité_d_intérêt_public
+        -- contrôlée_par_une_entité_ayant_un_commissaire:
+          contrôlée_par_une_entité_ayant_un_commissaire
+        -- ensemble: Ccom_l823_2_2.Chiffres {
+          -- total_bilan: ensemble.total_bilan
+          -- chiffre_affaires: ensemble.chiffre_affaires
+          -- salariés: ensemble.salariés }
+        -- contrôlée_par_une_tête_de_groupe_tenue:
+          contrôlée et contrôlée_par_une_tête_de_groupe_tenue
+        -- chiffres: Ccom_l823_2_2.Chiffres {
+          -- total_bilan: chiffres.total_bilan
+          -- chiffre_affaires: chiffres.chiffre_affaires
+          -- salariés: chiffres.salariés } }).désignation_par_la_tête_de_groupe
+    sinon faux
+  définition société_contrôlée égal à
+    si groupe_l821_43 alors
+      (résultat de Ccom_l821_43.DésignationGroupe avec {
+        -- date_appréciation: date_appréciation
+        -- ouverture_de_l_exercice: ouverture_de_l_exercice
+        -- contrôle_des_sociétés: contrôle_des_sociétés
+        -- comptes_consolidés_ou_entité_d_intérêt_public:
+          comptes_consolidés_ou_entité_d_intérêt_public
+        -- contrôlée_par_une_entité_ayant_un_commissaire:
+          contrôlée_par_une_entité_ayant_un_commissaire
+        -- ensemble: Ccom_l821_43.Chiffres {
+          -- total_bilan: ensemble.total_bilan
+          -- chiffre_affaires: ensemble.chiffre_affaires
+          -- salariés: ensemble.salariés }
+        -- contrôlée_par_une_tête_de_groupe_tenue:
+          contrôlée et contrôlée_par_une_tête_de_groupe_tenue
+        -- chiffres: Ccom_l821_43.Chiffres {
+          -- total_bilan: chiffres.total_bilan
+          -- chiffre_affaires: chiffres.chiffre_affaires
+          -- salariés: chiffres.salariés } }).désignation_par_la_société_contrôlée
+    sinon si groupe_l823_2_2 alors
+      (résultat de Ccom_l823_2_2.DésignationGroupe avec {
+        -- date_appréciation: date_appréciation
+        -- ouverture_de_l_exercice: ouverture_de_l_exercice
+        -- contrôle_des_sociétés: contrôle_des_sociétés
+        -- comptes_consolidés_ou_entité_d_intérêt_public:
+          comptes_consolidés_ou_entité_d_intérêt_public
+        -- contrôlée_par_une_entité_ayant_un_commissaire:
+          contrôlée_par_une_entité_ayant_un_commissaire
+        -- ensemble: Ccom_l823_2_2.Chiffres {
+          -- total_bilan: ensemble.total_bilan
+          -- chiffre_affaires: ensemble.chiffre_affaires
+          -- salariés: ensemble.salariés }
+        -- contrôlée_par_une_tête_de_groupe_tenue:
+          contrôlée et contrôlée_par_une_tête_de_groupe_tenue
+        -- chiffres: Ccom_l823_2_2.Chiffres {
+          -- total_bilan: chiffres.total_bilan
+          -- chiffre_affaires: chiffres.chiffre_affaires
+          -- salariés: chiffres.salariés } }).désignation_par_la_société_contrôlée
+    sinon faux
+  définition seuils égal à d.seuils
+  définition seuils_dépassés égal à d.seuils_dépassés
+  définition obligation_par_les_seuils égal à d.obligation_par_les_seuils
+  définition obligation_par_le_contrôle égal à d.obligation_par_le_contrôle
+  définition obligation_par_la_demande égal à d.obligation_par_la_demande
+  définition désignation_obligatoire égal à
+    d.désignation_obligatoire ou tête_de_groupe ou société_contrôlée
+  définition nomination_volontaire_possible égal à d.nomination_volontaire_possible
+  définition nomination_en_justice_possible égal à
+    d.nomination_en_justice_possible et non tête_de_groupe
+    et non société_contrôlée
+  définition mandat_de_trois_exercices égal à d.mandat_de_trois_exercices
+  définition durée_du_mandat égal à
+    si non applicable alors 0
+    sinon si (résultat de Ccom_l821_44.Mandat avec {
+        -- date_appréciation: date_appréciation -- en_remplacement: faux
+        -- exercices_restants_du_prédécesseur: 0 }).applicable
+    alors (résultat de Ccom_l821_44.Mandat avec {
+        -- date_appréciation: date_appréciation -- en_remplacement: faux
+        -- exercices_restants_du_prédécesseur: 0 }).durée_en_exercices
+    sinon (résultat de Ccom_l823_3.Mandat avec {
+        -- date_appréciation: date_appréciation -- en_remplacement: faux
+        -- exercices_restants_du_prédécesseur: 0 }).durée_en_exercices
+  définition mandat_de_trois_exercices_possible égal à
+    si non applicable alors faux
+    sinon si non ((résultat de Ccom_l821_46.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l821_46.Texte.AucunTexte)
+    alors (résultat de Ccom_l821_46.MandatDeTroisExercices avec {
+        -- date_appréciation: date_appréciation
+        -- désignation:
+          (si tête_de_groupe alors Ccom_l821_46.Désignation.TêteDeGroupe
+           sinon si société_contrôlée alors Ccom_l821_46.Désignation.SociétéContrôlée
+           sinon si désignation_obligatoire
+           alors Ccom_l821_46.Désignation.AutreDésignation
+           sinon Ccom_l821_46.Désignation.Volontaire) }).limitation_possible
+    sinon si non ((résultat de Ccom_l823_3_2.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l823_3_2.Texte.AucunTexte)
+    alors (résultat de Ccom_l823_3_2.MandatDeTroisExercices avec {
+        -- date_appréciation: date_appréciation
+        -- désignation:
+          (si tête_de_groupe alors Ccom_l823_3_2.Désignation.TêteDeGroupe
+           sinon si société_contrôlée alors Ccom_l823_3_2.Désignation.SociétéContrôlée
+           sinon si désignation_obligatoire
+           alors Ccom_l823_3_2.Désignation.AutreDésignation
+           sinon Ccom_l823_3_2.Désignation.Volontaire) }).limitation_possible
+    sinon faux
+  définition fin_à_l_expiration_du_mandat égal à
+    si non applicable ou non exercice_précédent_connu ou tête_de_groupe
+    alors Absent
+    sinon Présent contenu (
+      non obligation_par_le_contrôle et non obligation_par_la_demande
+      et (si rédaction_de_2009 alors
+            (résultat de Ccom_r227_1.FinDeLObligation avec {
+              -- date_appréciation: date_appréciation
+              -- dernier_exercice: Ccom_r227_1.Chiffres {
+                -- total_bilan: chiffres.total_bilan
+                -- chiffre_affaires: chiffres.chiffre_affaires
+                -- salariés: chiffres.salariés }
+              -- exercice_précédent: Ccom_r227_1.Chiffres {
+                -- total_bilan: exercice_précédent.total_bilan
+                -- chiffre_affaires: exercice_précédent.chiffre_affaires
+                -- salariés: exercice_précédent.salariés } }).plus_tenue
+          sinon
+            (résultat de Ccom_d227_1.FinDeLObligation avec {
+              -- date_appréciation: date_appréciation
+              -- ouverture_de_l_exercice: ouverture_de_l_exercice
+              -- dernier_exercice: Ccom_d227_1.Chiffres {
+                -- total_bilan: chiffres.total_bilan
+                -- chiffre_affaires: chiffres.chiffre_affaires
+                -- salariés: chiffres.salariés }
+              -- exercice_précédent: Ccom_d227_1.Chiffres {
+                -- total_bilan: exercice_précédent.total_bilan
+                -- chiffre_affaires: exercice_précédent.chiffre_affaires
+                -- salariés: exercice_précédent.salariés } }).plus_tenue)
+      et (non société_contrôlée ou
+          (si (résultat de Ccom_d821_172.FinDeLObligation avec {
+                -- date_appréciation: date_appréciation
+                -- ouverture_de_l_exercice: ouverture_de_l_exercice
+                -- dernier_exercice: Ccom_d821_172.Chiffres {
+                  -- total_bilan: chiffres.total_bilan
+                  -- chiffre_affaires: chiffres.chiffre_affaires
+                  -- salariés: chiffres.salariés }
+                -- exercice_précédent: Ccom_d821_172.Chiffres {
+                  -- total_bilan: exercice_précédent.total_bilan
+                  -- chiffre_affaires: exercice_précédent.chiffre_affaires
+                  -- salariés: exercice_précédent.salariés } }).applicable
+           alors
+             (résultat de Ccom_d821_172.FinDeLObligation avec {
+               -- date_appréciation: date_appréciation
+               -- ouverture_de_l_exercice: ouverture_de_l_exercice
+               -- dernier_exercice: Ccom_d821_172.Chiffres {
+                 -- total_bilan: chiffres.total_bilan
+                 -- chiffre_affaires: chiffres.chiffre_affaires
+                 -- salariés: chiffres.salariés }
+               -- exercice_précédent: Ccom_d821_172.Chiffres {
+                 -- total_bilan: exercice_précédent.total_bilan
+                 -- chiffre_affaires: exercice_précédent.chiffre_affaires
+                 -- salariés: exercice_précédent.salariés } }).plus_tenue
+           sinon
+             (résultat de Ccom_d823_1_1.FinDeLObligation avec {
+               -- date_appréciation: date_appréciation
+               -- ouverture_de_l_exercice: ouverture_de_l_exercice
+               -- dernier_exercice: Ccom_d823_1_1.Chiffres {
+                 -- total_bilan: chiffres.total_bilan
+                 -- chiffre_affaires: chiffres.chiffre_affaires
+                 -- salariés: chiffres.salariés }
+               -- exercice_précédent: Ccom_d823_1_1.Chiffres {
+                 -- total_bilan: exercice_précédent.total_bilan
+                 -- chiffre_affaires: exercice_précédent.chiffre_affaires
+                 -- salariés: exercice_précédent.salariés } }).plus_tenue)))
+```
+
 ### Tests
 
 ```catala
@@ -332,4 +622,105 @@ champ d'application TestDésignation:
   assertion ouvert_2023.désignation_obligatoire
   assertion non sasu_simple.désignation_obligatoire
   assertion sasu_simple.nomination_volontaire_possible
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCommissaireDUneSociétéParActions:
+  résultat petite contenu CommissaireDUneSociétéParActions
+  résultat grande contenu CommissaireDUneSociétéParActions
+  résultat tête contenu CommissaireDUneSociétéParActions
+  résultat contrôlée_2018 contenu CommissaireDUneSociétéParActions
+  résultat demande contenu CommissaireDUneSociétéParActions
+  résultat avant contenu CommissaireDUneSociétéParActions
+
+champ d'application TestCommissaireDUneSociétéParActions:
+  définition petite égal à résultat de CommissaireDUneSociétéParActions avec {
+    -- date_appréciation: |2026-12-31| -- ouverture_de_l_exercice: |2026-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- exercice_précédent_connu: vrai
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- contrôle_des_sociétés: faux
+    -- ensemble: Chiffres { -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 100,0 }
+    -- comptes_consolidés_ou_entité_d_intérêt_public: faux
+    -- contrôlée_par_une_entité_ayant_un_commissaire: faux
+    -- contrôlée: faux
+    -- contrôlée_par_une_tête_de_groupe_tenue: faux
+    -- demande_du_tiers_du_capital: faux }
+  définition grande égal à résultat de CommissaireDUneSociétéParActions avec {
+    -- date_appréciation: |2026-12-31| -- ouverture_de_l_exercice: |2026-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 10 000 000 € -- chiffre_affaires: 30 000 000 € -- salariés: 60,0 }
+    -- exercice_précédent_connu: vrai
+    -- exercice_précédent: Chiffres { -- total_bilan: 10 000 000 € -- chiffre_affaires: 30 000 000 € -- salariés: 60,0 }
+    -- contrôle_des_sociétés: faux
+    -- ensemble: Chiffres { -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 100,0 }
+    -- comptes_consolidés_ou_entité_d_intérêt_public: faux
+    -- contrôlée_par_une_entité_ayant_un_commissaire: faux
+    -- contrôlée: faux
+    -- contrôlée_par_une_tête_de_groupe_tenue: faux
+    -- demande_du_tiers_du_capital: faux }
+  définition tête égal à résultat de CommissaireDUneSociétéParActions avec {
+    -- date_appréciation: |2026-12-31| -- ouverture_de_l_exercice: |2026-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- exercice_précédent_connu: vrai
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- contrôle_des_sociétés: vrai
+    -- ensemble: Chiffres { -- total_bilan: 50 000 000 € -- chiffre_affaires: 50 000 000 € -- salariés: 100,0 }
+    -- comptes_consolidés_ou_entité_d_intérêt_public: faux
+    -- contrôlée_par_une_entité_ayant_un_commissaire: faux
+    -- contrôlée: faux
+    -- contrôlée_par_une_tête_de_groupe_tenue: faux
+    -- demande_du_tiers_du_capital: faux }
+  définition contrôlée_2018 égal à résultat de CommissaireDUneSociétéParActions avec {
+    -- date_appréciation: |2018-12-31| -- ouverture_de_l_exercice: |2018-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- exercice_précédent_connu: vrai
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- contrôle_des_sociétés: faux
+    -- ensemble: Chiffres { -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 100,0 }
+    -- comptes_consolidés_ou_entité_d_intérêt_public: faux
+    -- contrôlée_par_une_entité_ayant_un_commissaire: faux
+    -- contrôlée: vrai
+    -- contrôlée_par_une_tête_de_groupe_tenue: faux
+    -- demande_du_tiers_du_capital: faux }
+  définition demande égal à résultat de CommissaireDUneSociétéParActions avec {
+    -- date_appréciation: |2027-01-01| -- ouverture_de_l_exercice: |2026-01-02|
+    -- chiffres: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- exercice_précédent_connu: vrai
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- contrôle_des_sociétés: faux
+    -- ensemble: Chiffres { -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 100,0 }
+    -- comptes_consolidés_ou_entité_d_intérêt_public: faux
+    -- contrôlée_par_une_entité_ayant_un_commissaire: faux
+    -- contrôlée: faux
+    -- contrôlée_par_une_tête_de_groupe_tenue: faux
+    -- demande_du_tiers_du_capital: vrai }
+  définition avant égal à résultat de CommissaireDUneSociétéParActions avec {
+    -- date_appréciation: |2008-12-31| -- ouverture_de_l_exercice: |2008-01-01|
+    -- chiffres: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- exercice_précédent_connu: vrai
+    -- exercice_précédent: Chiffres { -- total_bilan: 1 000 000 € -- chiffre_affaires: 2 000 000 € -- salariés: 10,0 }
+    -- contrôle_des_sociétés: faux
+    -- ensemble: Chiffres { -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 100,0 }
+    -- comptes_consolidés_ou_entité_d_intérêt_public: faux
+    -- contrôlée_par_une_entité_ayant_un_commissaire: faux
+    -- contrôlée: faux
+    -- contrôlée_par_une_tête_de_groupe_tenue: faux
+    -- demande_du_tiers_du_capital: faux }
+  assertion petite.applicable et non petite.désignation_obligatoire
+  assertion petite.nomination_volontaire_possible
+  assertion petite.fin_à_l_expiration_du_mandat = Présent contenu vrai
+  assertion grande.désignation_obligatoire et grande.obligation_par_les_seuils
+  assertion grande.durée_du_mandat = 6
+  assertion grande.fin_à_l_expiration_du_mandat = Présent contenu faux
+  assertion tête.tête_de_groupe et tête.désignation_obligatoire
+  assertion tête.fin_à_l_expiration_du_mandat = Absent
+  assertion non tête.nomination_en_justice_possible
+  assertion contrôlée_2018.obligation_par_le_contrôle
+  assertion non contrôlée_2018.société_contrôlée
+  assertion contrôlée_2018.fin_à_l_expiration_du_mandat = Présent contenu faux
+  assertion demande.obligation_par_la_demande et demande.désignation_obligatoire
+  assertion demande.fin_à_l_expiration_du_mandat = Présent contenu faux
+  assertion non avant.applicable et non avant.désignation_obligatoire
+  assertion avant.fin_à_l_expiration_du_mandat = Absent
 ```
