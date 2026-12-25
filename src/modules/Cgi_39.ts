@@ -9,6 +9,7 @@ export {
   plafondAmortissementVehicule,
   provisionDeductible,
   repriseDeProvision,
+  tauxLimiteComptesAssocies,
   texteApplicable,
 } from '../generated/Cgi_39.js'
 export type {
@@ -24,8 +25,12 @@ export type {
   ProvisionDeductibleIn,
   RepriseDeProvision,
   RepriseDeProvisionIn,
+  TauxLimiteComptesAssocies,
+  TauxLimiteComptesAssociesIn,
+  TauxTrimestriel,
   TexteApplicable,
   TexteApplicableIn,
+  TrimestreRetenu,
 } from '../generated/Cgi_39.js'
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
