@@ -54,6 +54,19 @@
 > Usage de Cgi_272
 > Usage de Cibs_l214_12
 > Usage de Cibs_l214_14
+> Usage de Cgi_293_b
+> Usage de Cgi_293_d
+> Usage de Cgi_293_e
+> Usage de Cibs_l233_3
+> Usage de Cibs_l233_9
+> Usage de Cibs_l233_13
+> Usage de Cibs_l233_14
+> Usage de Cibs_l233_21
+> Usage de Cgian2_207
+> Usage de Cibs_l221_17
+> Usage de Cibs_l224_8
+> Usage de Cgi_286
+> Usage de Cibs_l216_40
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -351,6 +364,107 @@ déclaration champ d'application RécupérationTaxeImpayé:
   résultat code contenu CodeApplicable
   résultat récupérable contenu booléen
   résultat taxe_récupérable contenu argent
+
+déclaration champ d'application Franchise:
+  entrée date_appréciation contenu date
+  entrée activité contenu Cibs_l233_3.Activité
+  # En France métropolitaine, en Guadeloupe, en Martinique ou à La Réunion.
+  entrée territoire contenu booléen
+  entrée renonciation contenu booléen
+  entrée chiffre_affaires_année_précédente contenu Cibs_l233_3.ChiffreAffaires
+  entrée chiffre_affaires_année_en_cours contenu Cibs_l233_3.ChiffreAffaires
+  entrée début_activité contenu optionnel de date
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat plafond_principal contenu Cibs_l233_9.Plafond
+  résultat plafond_secondaire contenu Cibs_l233_9.Plafond
+  résultat dépassement_année_précédente contenu booléen
+  résultat dépassement_année_en_cours contenu booléen
+  résultat franchisée contenu booléen
+  # Dispense du paiement (293 B), puis exonération dérogatoire (L233-21).
+  résultat dispense_du_paiement contenu booléen
+
+déclaration champ d'application PlafondAjustéFranchise:
+  entrée date_appréciation contenu date
+  entrée année contenu entier
+  entrée début_activité contenu date
+  entrée plafond contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat plafond_ajusté contenu argent
+
+déclaration champ d'application MontantComparéAuPlafondFrançais:
+  entrée date_appréciation contenu date
+  # Opérations réalisées sur les territoires nationaux (en France), hors
+  # cessions de biens d'investissement.
+  entrée opérations_nationales contenu argent
+  entrée opérations_autres_états_membres contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Faux quand le texte ne définit pas le montant (avant 2025).
+  résultat défini contenu booléen
+  résultat montant contenu argent
+
+déclaration champ d'application MentionFranchise:
+  entrée date_appréciation contenu date
+  entrée base contenu Cgi_293_e.BaseDeLaFranchise
+  résultat code contenu CodeApplicable
+  résultat taxe_sur_facture_interdite contenu booléen
+  résultat mention contenu Cgi_293_e.Mention
+  résultat référence_article_284_directive_admise contenu booléen
+
+déclaration énumération ÉvénementRégularisation:
+  -- Disparition
+  # Utilisation pour une opération n'ouvrant pas droit à déduction.
+  -- UtilisationNonTaxée
+  # Utilisation ouvrant droit à déduction ; contenu : part déductible.
+  -- UtilisationTaxée contenu décimal
+
+déclaration champ d'application RégularisationAutresBiens:
+  entrée date_appréciation contenu date
+  entrée événement contenu ÉvénementRégularisation
+  entrée cause contenu Cibs_l221_17.CauseDeLaDisparition
+  entrée cause_établie contenu booléen
+  entrée liée_aux_activités_économiques contenu booléen
+  # Le bien a été utilisé ou cédé avant sa disparition (ann. II, 207, IV).
+  entrée utilisé_ou_cédé_avant contenu booléen
+  # Taxe déduite (disparition, utilisation non taxée) ou non déduite
+  # (utilisation taxée) du bien ou service.
+  entrée taxe contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  interne disparition contenu Cibs_l221_17.Disparition
+  interne complément contenu Cibs_l224_8.ComplémentOuMinoration
+  interne r_cgi contenu Cgian2_207.RégularisationAutresBiens
+  résultat code contenu CodeApplicable
+  résultat applicable contenu booléen
+  # Pas de régularisation (destruction, vol justifiés ; lien non rompu).
+  résultat dispense contenu booléen
+  résultat reversement contenu argent
+  résultat déduction contenu argent
+
+déclaration champ d'application LogicielDeCaisse:
+  entrée date_appréciation contenu date
+  entrée opérations_sans_facture contenu booléen
+  # Franchise de l'article 293 B (L233-3 à compter de 2027) ou 293 B bis.
+  entrée franchise_293_b contenu booléen
+  entrée franchise_293_b_bis contenu booléen
+  entrée remboursement_forfaitaire contenu booléen
+  entrée exclusivement_exonérées contenu booléen
+  entrée discothèque_ou_spectacle_sur_billet contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  interne r_cgi contenu Cgi_286.LogicielDeCaisse
+  interne r_cibs contenu Cibs_l216_40.Procédés
+  résultat code contenu CodeApplicable
+  résultat dispensé contenu booléen
+  résultat obligation contenu booléen
+  résultat conditions contenu liste de Cgi_286.Condition
+  résultat certificat_admis contenu booléen
+  résultat attestation_de_l_éditeur_admise contenu booléen
 ```
 
 ### Texte applicable
@@ -1552,6 +1666,454 @@ champ d'application RécupérationTaxeImpayé:
         -- taxe: taxe }).taxe_récupérable
 ```
 
+
+#### Franchise en base
+
+Franchise : article 293 B (I, I bis et II), puis L233-3 (plafonds des
+articles L233-9 et L233-10) et L233-21 (exonération dérogatoire des
+opérations franchisées, qui prend la place de la dispense du paiement).
+
+```catala
+champ d'application Franchise:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_293_b.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_b.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition plafond_principal égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.plafond_principal)
+    sinon si non cgi alors
+      Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € }
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans
+      Cibs_l233_9.Plafond {
+        -- année_civile_précédente: r.plafond_principal.année_civile_précédente
+        -- année_en_cours: r.plafond_principal.année_en_cours })
+  définition plafond_secondaire égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.plafond_secondaire)
+    sinon si non cgi alors
+      Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € }
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans
+      Cibs_l233_9.Plafond {
+        -- année_civile_précédente: r.plafond_secondaire.année_civile_précédente
+        -- année_en_cours: r.plafond_secondaire.année_en_cours })
+  définition dépassement_année_précédente égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.dépassement_année_précédente)
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.dépassement_année_précédente)
+  définition dépassement_année_en_cours égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.dépassement_année_en_cours)
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.dépassement_année_en_cours)
+  définition franchisée égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.franchisée)
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.franchisée)
+  définition dispense_du_paiement égal à
+    si cibs alors
+      (résultat de Cibs_l233_21.OpérationFranchisée avec {
+        -- date_appréciation: date_appréciation
+        -- soumise_à_la_franchise_française: franchisée
+      }).exonération_dérogatoire
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.dispense_du_paiement)
+```
+
+Plafond de la première année : article 293 D, III, puis L233-13.
+
+```catala
+champ d'application PlafondAjustéFranchise:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_293_d.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_d.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition plafond_ajusté égal à
+    si cibs alors
+      (résultat de Cibs_l233_13.PlafondAjusté avec {
+        -- date_appréciation: date_appréciation
+        -- année: année
+        -- début_activité: début_activité
+        -- plafond: plafond }).plafond_ajusté
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_293_d.PlafondAjusté avec {
+        -- date_appréciation: date_appréciation
+        -- année: année
+        -- début_activité: début_activité
+        -- plafond: plafond }).plafond_ajusté
+```
+
+Montant comparé au plafond français : chiffre d'affaires réalisé en France
+de l'article 293 D, I (rédactions de 2025 ; la rédaction de 2008 n'en
+définit pas), puis montant de l'article L233-14. Lecture retenue : les
+opérations nationales entrent comme opérations taxables du 1° du B du I de
+l'article 293 D, les cinq catégories comptant de même.
+
+```catala
+champ d'application MontantComparéAuPlafondFrançais:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    ((résultat de Cgi_293_d.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_d.Texte.Cgi293d_2025_01_01)
+    ou ((résultat de Cgi_293_d.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_d.Texte.Cgi293d_2025_03_01)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition défini égal à cibs ou cgi
+  définition montant égal à
+    si cibs alors
+      (résultat de Cibs_l233_14.MontantsDeRéférence avec {
+        -- date_appréciation: date_appréciation
+        -- opérations_territoires_nationaux: opérations_nationales
+        -- opérations_autres_états_membres: opérations_autres_états_membres
+      }).montant_plafond_français
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_293_d.ChiffreAffairesDeRéférence avec {
+        -- date_appréciation: date_appréciation
+        -- opérations: Cgi_293_d.Opérations {
+          -- taxables: opérations_nationales
+          -- exonérées_avec_déduction: 0 €
+          -- exonérées_262_263: 0 €
+          -- exonérées_262_ter: 0 €
+          -- immobilières_financières: 0 €
+          -- cessions_biens_investissement: 0 € }
+        -- chiffre_affaires_autres_états_membres: opérations_autres_états_membres
+      }).chiffre_affaires_france
+```
+
+Mention de la franchise sur les factures : article 293 E, II, avant comme
+après le 1er janvier 2027. L'article 15 de l'ordonnance reporte l'abrogation
+du II de l'article 293 E jusqu'à l'entrée en vigueur du texte réglementaire
+pris pour l'application de l'article L216-33 ; l'article L233-21 ne prévoit
+aucune mention. Lecture retenue : la franchise de l'article 293 B que vise
+le II est, à compter de 2027, celle de l'article L233-3 (article 46 de
+l'ordonnance), et la mention reste celle que le II cite mot pour mot.
+
+```catala
+champ d'application MentionFranchise:
+  définition code égal à
+    si (résultat de Cgi_293_e.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_293_e.Texte.AucunTexte
+    alors AucunCode
+    sinon CodeGénéralDesImpôts
+  définition taxe_sur_facture_interdite égal à
+    si code sous forme AucunCode alors faux sinon
+    (résultat de Cgi_293_e.ConséquencesFranchise avec {
+      -- date_appréciation: date_appréciation
+      -- base: base }).taxe_sur_facture_interdite
+  définition mention égal à
+    si code sous forme AucunCode alors Cgi_293_e.Mention.AucuneMention
+    sinon (résultat de Cgi_293_e.ConséquencesFranchise avec {
+      -- date_appréciation: date_appréciation
+      -- base: base }).mention
+  définition référence_article_284_directive_admise égal à
+    si code sous forme AucunCode alors faux sinon
+    (résultat de Cgi_293_e.ConséquencesFranchise avec {
+      -- date_appréciation: date_appréciation
+      -- base: base }).référence_article_284_directive_admise
+```
+
+#### Régularisations des biens autres que les immobilisations
+
+Article 207 de l'annexe II, IV, 2 et VI, jusqu'au 31 décembre 2026, puis
+L221-17 (disparition), L224-8 (complément ou minoration). Lecture retenue :
+LEGI garde l'article 207 en vigueur après 2026, mais ses règles mettent en
+œuvre les articles 271 et 207 bis abrogés et sont reprises par les articles
+L221-17 et L224-8, de rang législatif, qui s'appliquent à compter de 2027 ;
+la perte, cause de l'article L221-17, est une autre cause pour l'article 207.
+
+```catala
+champ d'application RégularisationAutresBiens:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgian2_207.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgian2_207.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition disparition égal à résultat de Cibs_l221_17.Disparition avec {
+    -- date_appréciation: date_appréciation
+    -- cause: cause
+    -- cause_établie: cause_établie
+    -- liée_aux_activités_économiques: liée_aux_activités_économiques }
+  définition complément égal à résultat de Cibs_l224_8.ComplémentOuMinoration avec {
+    -- date_appréciation: date_appréciation
+    -- évènement:
+      (selon événement sous forme
+       -- Disparition:
+         si disparition.lien_rompu alors Cibs_l224_8.Évènement.RuptureDuLien
+         sinon Cibs_l224_8.Évènement.AutreÉvènement
+       -- UtilisationNonTaxée: Cibs_l224_8.Évènement.UtilisationNOuvrantPasDroit
+       -- UtilisationTaxée contenu part: Cibs_l224_8.Évènement.UtilisationOuvrantDroit)
+    -- taxe: taxe
+    -- taxe_déduite:
+      (selon événement sous forme
+       -- UtilisationTaxée contenu part: 0 €
+       -- n'importe quel: taxe)
+    -- part_déductible:
+      (selon événement sous forme
+       -- UtilisationTaxée contenu part: part
+       -- n'importe quel: 0,0) }
+  définition r_cgi égal à résultat de Cgian2_207.RégularisationAutresBiens avec {
+    -- date_appréciation: date_appréciation
+    -- événement:
+      (selon événement sous forme
+       -- Disparition: Cgian2_207.ÉvénementAutresBiens.Disparition
+       -- UtilisationNonTaxée: Cgian2_207.ÉvénementAutresBiens.OpérationNonSoumise
+       -- UtilisationTaxée contenu part:
+         Cgian2_207.ÉvénementAutresBiens.UtilisationOuvrantDroit contenu part)
+    -- taxe: taxe
+    -- cause:
+      (selon cause sous forme
+       -- Cibs_l221_17.CauseDeLaDisparition.Destruction:
+         Cgian2_207.CauseDeLaDisparition.Destruction
+       -- Cibs_l221_17.CauseDeLaDisparition.Vol: Cgian2_207.CauseDeLaDisparition.Vol
+       -- n'importe quel: Cgian2_207.CauseDeLaDisparition.AutreCause)
+    -- justifiée: cause_établie
+    -- utilisé_ou_cédé_avant: utilisé_ou_cédé_avant }
+  définition applicable égal à
+    si cibs alors complément.applicable sinon cgi et r_cgi.applicable
+  définition dispense égal à
+    si cibs alors
+      (selon événement sous forme
+       -- Disparition: non disparition.lien_rompu
+       -- n'importe quel: faux)
+    sinon cgi et r_cgi.dispense
+  définition reversement égal à
+    si cibs alors
+      (si complément.montant < 0 € alors 0 € - complément.montant sinon 0 €)
+    sinon si cgi alors r_cgi.reversement sinon 0 €
+  définition déduction égal à
+    si cibs alors
+      (si complément.montant > 0 € alors complément.montant sinon 0 €)
+    sinon si cgi alors r_cgi.déduction sinon 0 €
+```
+
+#### Logiciels et systèmes de caisse
+
+Article 286, I, 3° bis, puis L216-40. L'article 15 de l'ordonnance reporte
+l'abrogation des articles 286 et 286 bis jusqu'au texte réglementaire pris
+pour leur application : l'article L216-40 renvoie au décret les
+caractéristiques des procédés ; d'ici là, le 3° bis du I de l'article 286
+les donne. Lecture retenue : à compter de 2027, l'obligation et les
+conditions sont celles de l'article L216-40, les dispenses et la preuve
+(certificat, attestation de l'éditeur) celles de l'article 286 maintenu ; la
+franchise de l'article 293 B y est celle de l'article L233-3.
+
+```catala
+champ d'application LogicielDeCaisse:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_286.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_286.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition r_cgi égal à résultat de Cgi_286.LogicielDeCaisse avec {
+    -- date_appréciation: date_appréciation
+    -- opérations_sans_facture: opérations_sans_facture
+    -- enregistrées_par_logiciel_ou_caisse: vrai
+    -- franchise_293_b: franchise_293_b
+    -- franchise_293_b_bis: franchise_293_b_bis
+    -- remboursement_forfaitaire: remboursement_forfaitaire
+    -- exclusivement_exonérées: exclusivement_exonérées }
+  définition r_cibs égal à résultat de Cibs_l216_40.Procédés avec {
+    -- date_appréciation: date_appréciation
+    -- opérations_sans_facturation: opérations_sans_facture
+    -- discothèque_ou_spectacle_sur_billet: discothèque_ou_spectacle_sur_billet }
+  définition dispensé égal à cgi et r_cgi.dispensé
+  définition obligation égal à
+    si cibs alors r_cibs.obligation et non dispensé
+    sinon cgi et r_cgi.obligation
+  définition conditions égal à
+    si cibs alors
+      (si obligation alors
+        (transforme chaque c parmi r_cibs.conditions en
+          selon c sous forme
+          -- Cibs_l216_40.Condition.Inaltérabilité: Cgi_286.Condition.Inaltérabilité
+          -- Cibs_l216_40.Condition.Sécurisation: Cgi_286.Condition.Sécurisation
+          -- Cibs_l216_40.Condition.Conservation: Cgi_286.Condition.Conservation
+          -- Cibs_l216_40.Condition.Archivage: Cgi_286.Condition.Archivage)
+       sinon [])
+    sinon si cgi alors r_cgi.conditions sinon []
+  définition certificat_admis égal à
+    obligation et cgi et r_cgi.certificat_admis
+  définition attestation_de_l_éditeur_admise égal à
+    obligation et cgi et r_cgi.attestation_de_l_éditeur_admise
+```
+
 ### Tests
 
 ```catala
@@ -2175,4 +2737,198 @@ champ d'application TestImpayés:
   assertion liquidation_janvier.code sous forme CodeGénéralDesImpôts
   assertion liquidation_janvier.récupérable
   assertion non impayé_janvier.récupérable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchise:
+  résultat veille contenu Franchise
+  résultat janvier contenu Franchise
+  résultat dépassée contenu Franchise
+  résultat avant contenu Franchise
+
+champ d'application TestFranchise:
+  définition veille égal à résultat de Franchise avec {
+    -- date_appréciation: |2026-12-31|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 30 000 € -- prestations_de_services: 30 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 30 000 € -- prestations_de_services: 30 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition janvier égal à résultat de Franchise avec {
+    -- date_appréciation: |2027-01-01|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 30 000 € -- prestations_de_services: 30 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  # Plus de 2^31 centimes.
+  définition dépassée égal à résultat de Franchise avec {
+    -- date_appréciation: |2027-06-30|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 21 474 836,49 € -- prestations_de_services: 21 474 836,49 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition avant égal à résultat de Franchise avec {
+    -- date_appréciation: |1990-01-01|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.franchisée et veille.dispense_du_paiement
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.franchisée et janvier.dispense_du_paiement
+  assertion dépassée.dépassement_année_précédente et non dépassée.franchisée
+  assertion avant.code sous forme AucunCode et non avant.franchisée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchiseMontants:
+  résultat ajusté_veille contenu PlafondAjustéFranchise
+  résultat ajusté_janvier contenu PlafondAjustéFranchise
+  résultat montant_2024 contenu MontantComparéAuPlafondFrançais
+  résultat montant_veille contenu MontantComparéAuPlafondFrançais
+  résultat montant_janvier contenu MontantComparéAuPlafondFrançais
+  résultat mention_veille contenu MentionFranchise
+  résultat mention_janvier contenu MentionFranchise
+  résultat mention_2024 contenu MentionFranchise
+
+champ d'application TestFranchiseMontants:
+  définition ajusté_veille égal à résultat de PlafondAjustéFranchise avec {
+    -- date_appréciation: |2026-12-31| -- année: 2026
+    -- début_activité: |2026-07-01| -- plafond: 36 800 € }
+  définition ajusté_janvier égal à résultat de PlafondAjustéFranchise avec {
+    -- date_appréciation: |2027-01-01| -- année: 2027
+    -- début_activité: |2027-07-01| -- plafond: 36 800 € }
+  définition montant_2024 égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |2024-12-31|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 5 000 € }
+  définition montant_veille égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |2026-12-31|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 5 000 € }
+  définition montant_janvier égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |2027-01-01|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 5 000 € }
+  définition mention_veille égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |2026-12-31| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  définition mention_janvier égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |2027-01-01| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  définition mention_2024 égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |2024-12-31| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  assertion ajusté_veille.code sous forme CodeGénéralDesImpôts
+  assertion ajusté_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion ajusté_janvier.plafond_ajusté < 36 800 €
+  assertion non montant_2024.défini
+  assertion montant_veille.défini et montant_veille.montant = 30 000 €
+  assertion montant_janvier.défini
+  assertion montant_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion mention_veille.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
+  assertion mention_janvier.code sous forme CodeGénéralDesImpôts
+  assertion mention_janvier.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
+  assertion mention_janvier.taxe_sur_facture_interdite
+  assertion mention_2024.code sous forme AucunCode
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégularisation:
+  résultat vol_veille contenu RégularisationAutresBiens
+  résultat vol_janvier contenu RégularisationAutresBiens
+  résultat perte_janvier contenu RégularisationAutresBiens
+  résultat non_taxée_veille contenu RégularisationAutresBiens
+  résultat non_taxée_janvier contenu RégularisationAutresBiens
+  résultat taxée_janvier contenu RégularisationAutresBiens
+
+champ d'application TestRégularisation:
+  définition vol_veille égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-12-31| -- événement: Disparition
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.Vol -- cause_établie: vrai
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition vol_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: Disparition
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.Vol -- cause_établie: vrai
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition perte_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: Disparition
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: faux -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition non_taxée_veille égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-12-31| -- événement: UtilisationNonTaxée
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition non_taxée_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: UtilisationNonTaxée
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition taxée_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: UtilisationTaxée contenu 1,0
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  assertion vol_veille.code sous forme CodeGénéralDesImpôts
+  assertion vol_veille.dispense et vol_veille.reversement = 0 €
+  assertion vol_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion vol_janvier.dispense et vol_janvier.reversement = 0 €
+  assertion non perte_janvier.dispense et perte_janvier.reversement = 200 €
+  assertion non_taxée_veille.reversement = 200 €
+  assertion non_taxée_janvier.reversement = 200 €
+  assertion taxée_janvier.déduction = 200 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLogicielDeCaisse:
+  résultat veille contenu LogicielDeCaisse
+  résultat janvier contenu LogicielDeCaisse
+  résultat franchise_janvier contenu LogicielDeCaisse
+
+champ d'application TestLogicielDeCaisse:
+  définition veille égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2026-12-31| -- opérations_sans_facture: vrai
+    -- franchise_293_b: faux -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  définition janvier égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2027-01-01| -- opérations_sans_facture: vrai
+    -- franchise_293_b: faux -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  définition franchise_janvier égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2027-01-01| -- opérations_sans_facture: vrai
+    -- franchise_293_b: vrai -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  assertion veille.code sous forme CodeGénéralDesImpôts et veille.obligation
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.obligation et non janvier.dispensé
+  assertion janvier.conditions = [Cgi_286.Condition.Inaltérabilité;
+    Cgi_286.Condition.Sécurisation; Cgi_286.Condition.Conservation;
+    Cgi_286.Condition.Archivage]
+  assertion janvier.certificat_admis
+  assertion franchise_janvier.dispensé et non franchise_janvier.obligation
 ```
