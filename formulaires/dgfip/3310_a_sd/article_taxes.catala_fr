@@ -1,0 +1,301 @@
+> Module A3310_taxes
+
+> Usage de A3310_2025_taxes
+
+> Usage de A3310_2026_taxes
+
+## Formulaire n° 3310-A-SD, taxes assimilées : Décompte des taxes assimilées, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(A3310_2025_taxes, A3310_2026_taxes). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application TaxesAssimilées:
+  entrée millésime contenu entier
+  entrée taxes contenu liste de argent
+  interne champ_2025 contenu optionnel de A3310_2025_taxes.TaxesAssimilées
+  interne champ_2026 contenu optionnel de A3310_2026_taxes.TaxesAssimilées
+  résultat total_lignes_47_à_133 contenu argent
+```
+
+```catala
+champ d'application TaxesAssimilées:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de A3310_2025_taxes.TaxesAssimilées avec {
+      -- taxes: taxes
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de A3310_2026_taxes.TaxesAssimilées avec {
+      -- taxes: taxes
+    }) sinon Absent
+  définition total_lignes_47_à_133 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_lignes_47_à_133
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_lignes_47_à_133
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxePublicitéImprimés:
+  entrée millésime contenu entier
+  entrée base_imposable contenu argent
+  interne champ_2025 contenu optionnel de A3310_2025_taxes.TaxePublicitéImprimés
+  interne champ_2026 contenu optionnel de A3310_2026_taxes.TaxePublicitéImprimés
+  résultat ligne_47 contenu argent
+```
+
+```catala
+champ d'application TaxePublicitéImprimés:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de A3310_2025_taxes.TaxePublicitéImprimés avec {
+      -- base_imposable: base_imposable
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de A3310_2026_taxes.TaxePublicitéImprimés avec {
+      -- base_imposable: base_imposable
+    }) sinon Absent
+  définition ligne_47 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_47
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_47
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application TaxeProduitsPhytopharmaceutiques:
+  entrée millésime contenu entier
+  entrée base_a contenu argent
+  entrée base_b contenu argent
+  interne champ_2025 contenu optionnel de A3310_2025_taxes.TaxeProduitsPhytopharmaceutiques
+  interne champ_2026 contenu optionnel de A3310_2026_taxes.TaxeProduitsPhytopharmaceutiques
+  résultat ligne_90a contenu argent
+```
+
+```catala
+champ d'application TaxeProduitsPhytopharmaceutiques:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de A3310_2025_taxes.TaxeProduitsPhytopharmaceutiques avec {
+      -- base_a: base_a
+      -- base_b: base_b
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de A3310_2026_taxes.TaxeProduitsPhytopharmaceutiques avec {
+      -- base_a: base_a
+      -- base_b: base_b
+    }) sinon Absent
+  définition ligne_90a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_90a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_90a
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application PénalitésDuCadreRéservé:
+  entrée millésime contenu entier
+  entrée somme_due contenu argent
+  entrée taux_9007 contenu décimal
+  entrée taux_9006 contenu décimal
+  interne champ_2025 contenu optionnel de A3310_2025_taxes.PénalitésDuCadreRéservé
+  interne champ_2026 contenu optionnel de A3310_2026_taxes.PénalitésDuCadreRéservé
+  résultat case_9005 contenu argent
+  résultat case_9007 contenu argent
+  résultat case_9006 contenu argent
+```
+
+```catala
+champ d'application PénalitésDuCadreRéservé:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de A3310_2025_taxes.PénalitésDuCadreRéservé avec {
+      -- somme_due: somme_due
+      -- taux_9007: taux_9007
+      -- taux_9006: taux_9006
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de A3310_2026_taxes.PénalitésDuCadreRéservé avec {
+      -- somme_due: somme_due
+      -- taux_9007: taux_9007
+      -- taux_9006: taux_9006
+    }) sinon Absent
+  définition case_9005 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_9005
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_9005
+      -- Absent: impossible
+  définition case_9007 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_9007
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_9007
+      -- Absent: impossible
+  définition case_9006 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_9006
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_9006
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxesAssimilées:
+  résultat d_2025 contenu TaxesAssimilées
+  résultat m_2025 contenu A3310_2025_taxes.TaxesAssimilées
+  résultat d_2026 contenu TaxesAssimilées
+  résultat m_2026 contenu A3310_2026_taxes.TaxesAssimilées
+
+champ d'application TestTaxesAssimilées:
+  définition d_2025 égal à résultat de TaxesAssimilées avec {
+    -- millésime: 2025
+    -- taxes: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de A3310_2025_taxes.TaxesAssimilées avec {
+    -- taxes: [30 000 000 €]
+  }
+  assertion d_2025.total_lignes_47_à_133 = m_2025.total_lignes_47_à_133
+  définition d_2026 égal à résultat de TaxesAssimilées avec {
+    -- millésime: 2026
+    -- taxes: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de A3310_2026_taxes.TaxesAssimilées avec {
+    -- taxes: [30 000 000 €]
+  }
+  assertion d_2026.total_lignes_47_à_133 = m_2026.total_lignes_47_à_133
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxePublicitéImprimés:
+  résultat d_2025 contenu TaxePublicitéImprimés
+  résultat m_2025 contenu A3310_2025_taxes.TaxePublicitéImprimés
+  résultat d_2026 contenu TaxePublicitéImprimés
+  résultat m_2026 contenu A3310_2026_taxes.TaxePublicitéImprimés
+
+champ d'application TestTaxePublicitéImprimés:
+  définition d_2025 égal à résultat de TaxePublicitéImprimés avec {
+    -- millésime: 2025
+    -- base_imposable: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de A3310_2025_taxes.TaxePublicitéImprimés avec {
+    -- base_imposable: 30 000 000 €
+  }
+  assertion d_2025.ligne_47 = m_2025.ligne_47
+  définition d_2026 égal à résultat de TaxePublicitéImprimés avec {
+    -- millésime: 2026
+    -- base_imposable: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de A3310_2026_taxes.TaxePublicitéImprimés avec {
+    -- base_imposable: 30 000 000 €
+  }
+  assertion d_2026.ligne_47 = m_2026.ligne_47
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeProduitsPhytopharmaceutiques:
+  résultat d_2025 contenu TaxeProduitsPhytopharmaceutiques
+  résultat m_2025 contenu A3310_2025_taxes.TaxeProduitsPhytopharmaceutiques
+  résultat d_2026 contenu TaxeProduitsPhytopharmaceutiques
+  résultat m_2026 contenu A3310_2026_taxes.TaxeProduitsPhytopharmaceutiques
+
+champ d'application TestTaxeProduitsPhytopharmaceutiques:
+  définition d_2025 égal à résultat de TaxeProduitsPhytopharmaceutiques avec {
+    -- millésime: 2025
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de A3310_2025_taxes.TaxeProduitsPhytopharmaceutiques avec {
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  assertion d_2025.ligne_90a = m_2025.ligne_90a
+  définition d_2026 égal à résultat de TaxeProduitsPhytopharmaceutiques avec {
+    -- millésime: 2026
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de A3310_2026_taxes.TaxeProduitsPhytopharmaceutiques avec {
+    -- base_a: 30 000 000 €
+    -- base_b: 30 000 000 €
+  }
+  assertion d_2026.ligne_90a = m_2026.ligne_90a
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPénalitésDuCadreRéservé:
+  résultat d_2025 contenu PénalitésDuCadreRéservé
+  résultat m_2025 contenu A3310_2025_taxes.PénalitésDuCadreRéservé
+  résultat d_2026 contenu PénalitésDuCadreRéservé
+  résultat m_2026 contenu A3310_2026_taxes.PénalitésDuCadreRéservé
+
+champ d'application TestPénalitésDuCadreRéservé:
+  définition d_2025 égal à résultat de PénalitésDuCadreRéservé avec {
+    -- millésime: 2025
+    -- somme_due: 30 000 000 €
+    -- taux_9007: 0,5
+    -- taux_9006: 0,5
+  }
+  définition m_2025 égal à résultat de A3310_2025_taxes.PénalitésDuCadreRéservé avec {
+    -- somme_due: 30 000 000 €
+    -- taux_9007: 0,5
+    -- taux_9006: 0,5
+  }
+  assertion d_2025.case_9005 = m_2025.case_9005
+  assertion d_2025.case_9007 = m_2025.case_9007
+  assertion d_2025.case_9006 = m_2025.case_9006
+  définition d_2026 égal à résultat de PénalitésDuCadreRéservé avec {
+    -- millésime: 2026
+    -- somme_due: 30 000 000 €
+    -- taux_9007: 0,5
+    -- taux_9006: 0,5
+  }
+  définition m_2026 égal à résultat de A3310_2026_taxes.PénalitésDuCadreRéservé avec {
+    -- somme_due: 30 000 000 €
+    -- taux_9007: 0,5
+    -- taux_9006: 0,5
+  }
+  assertion d_2026.case_9005 = m_2026.case_9005
+  assertion d_2026.case_9007 = m_2026.case_9007
+  assertion d_2026.case_9006 = m_2026.case_9006
+```
