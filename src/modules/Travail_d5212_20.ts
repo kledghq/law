@@ -3,10 +3,13 @@
 export {
   Texte,
   contribution,
+  contributionDue,
   texteApplicable,
 } from '../generated/Travail_d5212_20.js'
 export type {
   Contribution,
+  ContributionDue,
+  ContributionDueIn,
   ContributionIn,
   TexteApplicable,
   TexteApplicableIn,

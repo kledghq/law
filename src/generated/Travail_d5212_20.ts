@@ -20,53 +20,127 @@ import * as stdlibFr from "./Stdlib_fr.js"
 import * as travailL5212_2 from "./Travail_l5212_2.js"
 import * as travailD5212_2 from "./Travail_d5212_2.js"
 import * as travailD5212_21 from "./Travail_d5212_21.js"
+import * as travailD5212_3 from "./Travail_d5212_3.js"
+import * as travailD5212_22 from "./Travail_d5212_22.js"
+import * as travailD5212_23 from "./Travail_d5212_23.js"
+import * as travailD5212_24 from "./Travail_d5212_24.js"
 
-const $P0 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 35, 12, 35, 17, ["Code du travail, article D5212-20"])
-const $P1 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 49, 12, 49, 22, ["Code du travail, article D5212-20"])
-const $P2 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 50, 12, 50, 30, ["Code du travail, article D5212-20"])
-const $P3 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 51, 12, 51, 21, ["Code du travail, article D5212-20"])
-const $P4 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 52, 12, 52, 25, ["Code du travail, article D5212-20"])
-const $P5 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 53, 12, 53, 24, ["Code du travail, article D5212-20"])
-const $P6 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 61, 27, 61, 37, ["Texte applicable", "Code du travail, article D5212-20"])
-const $P7 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 66, 22, 66, 47, ["Texte applicable", "Code du travail, article D5212-20"])
-const $P8 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 71, 22, 71, 47, ["Texte applicable", "Code du travail, article D5212-20"])
-const $P9 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 141, 5, 142, 57, ["Règles", "Code du travail, article D5212-20"])
-const $P10 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 143, 32, 143, 65, ["Règles", "Code du travail, article D5212-20"])
-const $P11 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 143, 37, 143, 42, ["Règles", "Code du travail, article D5212-20"])
-const $P12 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 146, 5, 148, 75, ["Règles", "Code du travail, article D5212-20"])
-const $P13 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 154, 5, 155, 89, ["Règles", "Code du travail, article D5212-20"])
-const $P14 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 159, 5, 169, 16, ["Règles", "Code du travail, article D5212-20"])
-const $P15 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 172, 5, 172, 47, ["Règles", "Code du travail, article D5212-20"])
-const $P16 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 180, 12, 180, 17, ["Tests", "Code du travail, article D5212-20"])
-const $P17 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 184, 5, 185, 52, ["Tests", "Code du travail, article D5212-20"])
-const $P18 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 186, 3, 186, 40, ["Tests", "Code du travail, article D5212-20"])
-const $P19 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 192, 12, 192, 18, ["Tests", "Code du travail, article D5212-20"])
-const $P20 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 193, 12, 193, 19, ["Tests", "Code du travail, article D5212-20"])
-const $P21 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 194, 12, 194, 18, ["Tests", "Code du travail, article D5212-20"])
-const $P22 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 195, 12, 195, 18, ["Tests", "Code du travail, article D5212-20"])
-const $P23 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 196, 12, 196, 19, ["Tests", "Code du travail, article D5212-20"])
-const $P24 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 197, 12, 197, 17, ["Tests", "Code du travail, article D5212-20"])
-const $P25 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 198, 12, 198, 23, ["Tests", "Code du travail, article D5212-20"])
-const $P26 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 202, 28, 206, 74, ["Tests", "Code du travail, article D5212-20"])
-const $P27 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 207, 3, 207, 42, ["Tests", "Code du travail, article D5212-20"])
-const $P28 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 208, 3, 208, 42, ["Tests", "Code du travail, article D5212-20"])
-const $P29 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 209, 29, 213, 74, ["Tests", "Code du travail, article D5212-20"])
-const $P30 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 214, 3, 214, 44, ["Tests", "Code du travail, article D5212-20"])
-const $P31 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 215, 3, 215, 36, ["Tests", "Code du travail, article D5212-20"])
-const $P32 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 216, 3, 216, 44, ["Tests", "Code du travail, article D5212-20"])
-const $P33 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 217, 28, 221, 74, ["Tests", "Code du travail, article D5212-20"])
-const $P34 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 222, 3, 222, 41, ["Tests", "Code du travail, article D5212-20"])
-const $P35 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 223, 3, 223, 43, ["Tests", "Code du travail, article D5212-20"])
-const $P36 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 224, 28, 228, 74, ["Tests", "Code du travail, article D5212-20"])
-const $P37 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 229, 3, 229, 38, ["Tests", "Code du travail, article D5212-20"])
-const $P38 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 230, 29, 234, 74, ["Tests", "Code du travail, article D5212-20"])
-const $P39 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 235, 3, 235, 44, ["Tests", "Code du travail, article D5212-20"])
-const $P40 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 236, 27, 240, 74, ["Tests", "Code du travail, article D5212-20"])
-const $P41 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 241, 3, 241, 33, ["Tests", "Code du travail, article D5212-20"])
-const $P42 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 242, 3, 242, 37, ["Tests", "Code du travail, article D5212-20"])
-const $P43 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 244, 33, 248, 74, ["Tests", "Code du travail, article D5212-20"])
-const $P44 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 249, 3, 249, 51, ["Tests", "Code du travail, article D5212-20"])
-const $P45 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 250, 3, 250, 53, ["Tests", "Code du travail, article D5212-20"])
+const $P0 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 49, 12, 49, 17, ["Code du travail, article D5212-20"])
+const $P1 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 63, 12, 63, 22, ["Code du travail, article D5212-20"])
+const $P2 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 64, 12, 64, 30, ["Code du travail, article D5212-20"])
+const $P3 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 65, 12, 65, 21, ["Code du travail, article D5212-20"])
+const $P4 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 66, 12, 66, 25, ["Code du travail, article D5212-20"])
+const $P5 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 67, 12, 67, 24, ["Code du travail, article D5212-20"])
+const $P6 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 90, 12, 90, 22, ["Code du travail, article D5212-20"])
+const $P7 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 91, 12, 91, 34, ["Code du travail, article D5212-20"])
+const $P8 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 92, 12, 92, 30, ["Code du travail, article D5212-20"])
+const $P9 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 93, 12, 93, 21, ["Code du travail, article D5212-20"])
+const $P10 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 94, 12, 94, 25, ["Code du travail, article D5212-20"])
+const $P11 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 95, 12, 95, 35, ["Code du travail, article D5212-20"])
+const $P12 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 96, 12, 96, 41, ["Code du travail, article D5212-20"])
+const $P13 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 97, 12, 97, 30, ["Code du travail, article D5212-20"])
+const $P14 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 98, 12, 98, 30, ["Code du travail, article D5212-20"])
+const $P15 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 99, 12, 99, 29, ["Code du travail, article D5212-20"])
+const $P16 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 100, 12, 100, 28, ["Code du travail, article D5212-20"])
+const $P17 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 108, 27, 108, 37, ["Texte applicable", "Code du travail, article D5212-20"])
+const $P18 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 113, 22, 113, 47, ["Texte applicable", "Code du travail, article D5212-20"])
+const $P19 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 118, 22, 118, 47, ["Texte applicable", "Code du travail, article D5212-20"])
+const $P20 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 188, 5, 189, 57, ["Règles", "Code du travail, article D5212-20"])
+const $P21 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 190, 32, 190, 65, ["Règles", "Code du travail, article D5212-20"])
+const $P22 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 190, 37, 190, 42, ["Règles", "Code du travail, article D5212-20"])
+const $P23 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 193, 5, 195, 75, ["Règles", "Code du travail, article D5212-20"])
+const $P24 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 201, 5, 202, 89, ["Règles", "Code du travail, article D5212-20"])
+const $P25 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 206, 5, 216, 16, ["Règles", "Code du travail, article D5212-20"])
+const $P26 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 219, 5, 219, 47, ["Règles", "Code du travail, article D5212-20"])
+const $P27 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 227, 5, 230, 70, ["Contribution due", "Code du travail, article D5212-20"])
+const $P28 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 231, 44, 231, 57, ["Contribution due", "Code du travail, article D5212-20"])
+const $P29 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 231, 44, 231, 66, ["Contribution due", "Code du travail, article D5212-20"])
+const $P30 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 233, 5, 240, 52, ["Contribution due", "Code du travail, article D5212-20"])
+const $P31 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 241, 32, 241, 48, ["Contribution due", "Code du travail, article D5212-20"])
+const $P32 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 241, 32, 241, 59, ["Contribution due", "Code du travail, article D5212-20"])
+const $P33 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 242, 40, 242, 56, ["Contribution due", "Code du travail, article D5212-20"])
+const $P34 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 242, 40, 242, 75, ["Contribution due", "Code du travail, article D5212-20"])
+const $P35 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 243, 31, 243, 47, ["Contribution due", "Code du travail, article D5212-20"])
+const $P36 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 243, 31, 243, 57, ["Contribution due", "Code du travail, article D5212-20"])
+const $P37 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 244, 35, 244, 51, ["Contribution due", "Code du travail, article D5212-20"])
+const $P38 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 244, 35, 244, 65, ["Contribution due", "Code du travail, article D5212-20"])
+const $P39 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 245, 51, 245, 67, ["Contribution due", "Code du travail, article D5212-20"])
+const $P40 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 245, 51, 245, 80, ["Contribution due", "Code du travail, article D5212-20"])
+const $P41 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 247, 5, 247, 86, ["Contribution due", "Code du travail, article D5212-20"])
+const $P42 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 251, 5, 252, 59, ["Contribution due", "Code du travail, article D5212-20"])
+const $P43 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 252, 35, 252, 48, ["Contribution due", "Code du travail, article D5212-20"])
+const $P44 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 254, 5, 258, 60, ["Contribution due", "Code du travail, article D5212-20"])
+const $P45 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 260, 5, 263, 72, ["Contribution due", "Code du travail, article D5212-20"])
+const $P46 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 265, 5, 268, 38, ["Contribution due", "Code du travail, article D5212-20"])
+const $P47 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 270, 5, 270, 62, ["Contribution due", "Code du travail, article D5212-20"])
+const $P48 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 270, 8, 270, 16, ["Contribution due", "Code du travail, article D5212-20"])
+const $P49 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 270, 34, 270, 42, ["Contribution due", "Code du travail, article D5212-20"])
+const $P50 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 272, 5, 272, 80, ["Contribution due", "Code du travail, article D5212-20"])
+const $P51 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 272, 8, 272, 25, ["Contribution due", "Code du travail, article D5212-20"])
+const $P52 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 272, 43, 272, 60, ["Contribution due", "Code du travail, article D5212-20"])
+const $P53 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 274, 5, 274, 60, ["Contribution due", "Code du travail, article D5212-20"])
+const $P54 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 274, 8, 274, 15, ["Contribution due", "Code du travail, article D5212-20"])
+const $P55 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 274, 33, 274, 40, ["Contribution due", "Code du travail, article D5212-20"])
+const $P56 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 276, 5, 278, 49, ["Contribution due", "Code du travail, article D5212-20"])
+const $P57 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 286, 12, 286, 17, ["Tests", "Code du travail, article D5212-20"])
+const $P58 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 290, 5, 291, 52, ["Tests", "Code du travail, article D5212-20"])
+const $P59 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 292, 3, 292, 40, ["Tests", "Code du travail, article D5212-20"])
+const $P60 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 298, 12, 298, 18, ["Tests", "Code du travail, article D5212-20"])
+const $P61 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 299, 12, 299, 19, ["Tests", "Code du travail, article D5212-20"])
+const $P62 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 300, 12, 300, 18, ["Tests", "Code du travail, article D5212-20"])
+const $P63 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 301, 12, 301, 18, ["Tests", "Code du travail, article D5212-20"])
+const $P64 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 302, 12, 302, 19, ["Tests", "Code du travail, article D5212-20"])
+const $P65 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 303, 12, 303, 17, ["Tests", "Code du travail, article D5212-20"])
+const $P66 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 304, 12, 304, 23, ["Tests", "Code du travail, article D5212-20"])
+const $P67 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 308, 28, 312, 74, ["Tests", "Code du travail, article D5212-20"])
+const $P68 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 313, 3, 313, 42, ["Tests", "Code du travail, article D5212-20"])
+const $P69 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 314, 3, 314, 42, ["Tests", "Code du travail, article D5212-20"])
+const $P70 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 315, 29, 319, 74, ["Tests", "Code du travail, article D5212-20"])
+const $P71 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 320, 3, 320, 44, ["Tests", "Code du travail, article D5212-20"])
+const $P72 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 321, 3, 321, 36, ["Tests", "Code du travail, article D5212-20"])
+const $P73 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 322, 3, 322, 44, ["Tests", "Code du travail, article D5212-20"])
+const $P74 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 323, 28, 327, 74, ["Tests", "Code du travail, article D5212-20"])
+const $P75 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 328, 3, 328, 41, ["Tests", "Code du travail, article D5212-20"])
+const $P76 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 329, 3, 329, 43, ["Tests", "Code du travail, article D5212-20"])
+const $P77 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 330, 28, 334, 74, ["Tests", "Code du travail, article D5212-20"])
+const $P78 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 335, 3, 335, 38, ["Tests", "Code du travail, article D5212-20"])
+const $P79 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 336, 29, 340, 74, ["Tests", "Code du travail, article D5212-20"])
+const $P80 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 341, 3, 341, 44, ["Tests", "Code du travail, article D5212-20"])
+const $P81 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 342, 27, 346, 74, ["Tests", "Code du travail, article D5212-20"])
+const $P82 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 347, 3, 347, 33, ["Tests", "Code du travail, article D5212-20"])
+const $P83 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 348, 3, 348, 37, ["Tests", "Code du travail, article D5212-20"])
+const $P84 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 350, 33, 354, 74, ["Tests", "Code du travail, article D5212-20"])
+const $P85 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 355, 3, 355, 51, ["Tests", "Code du travail, article D5212-20"])
+const $P86 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 356, 3, 356, 53, ["Tests", "Code du travail, article D5212-20"])
+const $P87 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 362, 12, 362, 17, ["Tests", "Code du travail, article D5212-20"])
+const $P88 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 363, 12, 363, 17, ["Tests", "Code du travail, article D5212-20"])
+const $P89 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 364, 12, 364, 17, ["Tests", "Code du travail, article D5212-20"])
+const $P90 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 365, 12, 365, 18, ["Tests", "Code du travail, article D5212-20"])
+const $P91 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 366, 12, 366, 17, ["Tests", "Code du travail, article D5212-20"])
+const $P92 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 367, 12, 367, 23, ["Tests", "Code du travail, article D5212-20"])
+const $P93 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 370, 27, 375, 84, ["Tests", "Code du travail, article D5212-20"])
+const $P94 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 377, 27, 382, 84, ["Tests", "Code du travail, article D5212-20"])
+const $P95 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 387, 27, 393, 40, ["Tests", "Code du travail, article D5212-20"])
+const $P96 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 395, 28, 401, 40, ["Tests", "Code du travail, article D5212-20"])
+const $P97 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 403, 27, 409, 41, ["Tests", "Code du travail, article D5212-20"])
+const $P98 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 411, 33, 416, 84, ["Tests", "Code du travail, article D5212-20"])
+const $P99 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 417, 3, 417, 33, ["Tests", "Code du travail, article D5212-20"])
+const $P100 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 418, 3, 418, 41, ["Tests", "Code du travail, article D5212-20"])
+const $P101 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 419, 3, 419, 42, ["Tests", "Code du travail, article D5212-20"])
+const $P102 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 420, 3, 420, 73, ["Tests", "Code du travail, article D5212-20"])
+const $P103 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 421, 3, 421, 41, ["Tests", "Code du travail, article D5212-20"])
+const $P104 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 422, 3, 422, 46, ["Tests", "Code du travail, article D5212-20"])
+const $P105 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 423, 3, 423, 59, ["Tests", "Code du travail, article D5212-20"])
+const $P106 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 424, 3, 424, 47, ["Tests", "Code du travail, article D5212-20"])
+const $P107 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 425, 3, 425, 49, ["Tests", "Code du travail, article D5212-20"])
+const $P108 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 426, 3, 426, 47, ["Tests", "Code du travail, article D5212-20"])
+const $P109 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 427, 3, 427, 48, ["Tests", "Code du travail, article D5212-20"])
+const $P110 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 428, 3, 428, 48, ["Tests", "Code du travail, article D5212-20"])
+const $P111 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 429, 3, 429, 43, ["Tests", "Code du travail, article D5212-20"])
+const $P112 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 431, 3, 431, 49, ["Tests", "Code du travail, article D5212-20"])
+const $P113 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 432, 3, 432, 46, ["Tests", "Code du travail, article D5212-20"])
+const $P114 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 433, 3, 433, 41, ["Tests", "Code du travail, article D5212-20"])
+const $P115 = R.pos("codes/code_du_travail/partie_reglementaire/partie_5/livre_2/titre_1/chapitre_2/section_2/sous_section_3/article_d5212_20.catala_fr", 434, 3, 434, 56, ["Tests", "Code du travail, article D5212-20"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -90,6 +164,20 @@ export interface Contribution {
   readonly contribution: R.Money;
 }
 
+export interface ContributionDue {
+  readonly applicable: boolean;
+  readonly beneficiairesEmployes: R.Decimal;
+  readonly nombreObligatoire: R.Integer;
+  readonly manquants: R.Decimal;
+  readonly multipleSmic: R.Decimal;
+  readonly auMoinsMoitieDuTaux: boolean;
+  readonly contributionAvantDeductions: R.Money;
+  readonly deductionContrats: R.Money;
+  readonly deductionDepenses: R.Money;
+  readonly deductionEmplois: R.Money;
+  readonly contributionDue: R.Money;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -102,6 +190,15 @@ export interface TestContribution {
   readonly majoree: Contribution;
   readonly avant: Contribution;
   readonly tresGrande: Contribution;
+}
+
+export interface TestContributionDue {
+  readonly avant: ContributionDue;
+  readonly r2020: ContributionDue;
+  readonly r2026: ContributionDue;
+  readonly moitie: ContributionDue;
+  readonly nulle: ContributionDue;
+  readonly tresGrande: ContributionDue;
 }
 
 export interface TexteApplicableIn {
@@ -118,13 +215,30 @@ export interface ContributionIn {
   readonly contratsQuatreAnsIn: R.Money;
 }
 
+export interface ContributionDueIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly effectifAssujettissementIn: R.Decimal;
+  readonly beneficiairesMoinsDe50AnsIn: R.Decimal;
+  readonly beneficiaires50AnsEtPlusIn: R.Decimal;
+  readonly smicHoraireIn: R.Money;
+  readonly aucunBeneficiaireEmployeTroisAnsIn: boolean;
+  readonly aucunAccordL5212_8TroisAnsIn: boolean;
+  readonly contratsQuatreAnsIn: R.Money;
+  readonly prixNetDesCoutsIn: R.Money;
+  readonly depensesIn: R.Money;
+  readonly effectifEmploisAptitudeIn: R.Decimal;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestContributionIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45];
+export interface TestContributionDueIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -136,13 +250,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2023, 4, 23)) >= 0)) {
-    texte1__1 = R.present([R.inj("Travaild521220_2023_04_23", R.UNIT, 2), loc[8]] as const);
+    texte1__1 = R.present([R.inj("Travaild521220_2023_04_23", R.UNIT, 2), loc[19]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Travaild521220_2020_01_01", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Travaild521220_2020_01_01", R.UNIT, 1), loc[18]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -152,7 +266,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[17]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -208,9 +322,9 @@ export function contribution(contributionIn: ContributionIn): Contribution {
   contratsQuatreAns = contributionIn.contratsQuatreAnsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[20]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -225,7 +339,7 @@ export function contribution(contributionIn: ContributionIn): Contribution {
   else if (applicable1.tag === "Travaild521220_2023_04_23") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[21]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -235,7 +349,7 @@ export function contribution(contributionIn: ContributionIn): Contribution {
   }
   result__1 = travailD5212_2.nombreObligatoire({ dateAppreciationIn: dateAppreciation, effectifAssujettissementIn: effectifAssujettissement });
   result1__1 = { applicable: result__1.applicable, nombreDu: result__1.nombreDu };
-  nombreObligatoire__1 = R.present([result1__1.nombreDu, loc[12]] as const);
+  nombreObligatoire__1 = R.present([result1__1.nombreDu, loc[23]] as const);
   if (nombreObligatoire__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -248,7 +362,7 @@ export function contribution(contributionIn: ContributionIn): Contribution {
   } else {
      manquants__1 = decimalFr.max(R.subRat(R.decimalOfInteger(nombreObligatoire), beneficiairesEmployes), R.Decimal.of("0"));
   }
-  manquants__2 = R.present([manquants__1, loc[13]] as const);
+  manquants__2 = R.present([manquants__1, loc[24]] as const);
   if (manquants__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -276,7 +390,7 @@ export function contribution(contributionIn: ContributionIn): Contribution {
         }
      }
   }
-  multipleSmic__2 = R.present([multipleSmic__1, loc[14]] as const);
+  multipleSmic__2 = R.present([multipleSmic__1, loc[25]] as const);
   if (multipleSmic__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -284,7 +398,7 @@ export function contribution(contributionIn: ContributionIn): Contribution {
     arg = multipleSmic__2.value;
     multipleSmic = arg[0];
   }
-  contribution1__1 = R.present([R.multMonRat(smicHoraire, R.mulRat(manquants, multipleSmic)), loc[15]] as const);
+  contribution1__1 = R.present([R.multMonRat(smicHoraire, R.mulRat(manquants, multipleSmic)), loc[26]] as const);
   if (contribution1__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -293,6 +407,301 @@ export function contribution(contributionIn: ContributionIn): Contribution {
     contribution1 = arg[0];
   }
   return { applicable: applicable, nombreObligatoire: nombreObligatoire, manquants: manquants, multipleSmic: multipleSmic, contribution: contribution1 };
+}
+
+export function contributionDue(contributionDueIn: ContributionDueIn): ContributionDue {
+  let dateAppreciation!: R.CDate;
+  let effectifAssujettissement!: R.Decimal;
+  let beneficiairesMoinsDe50Ans!: R.Decimal;
+  let beneficiaires50AnsEtPlus!: R.Decimal;
+  let smicHoraire!: R.Money;
+  let aucunBeneficiaireEmployeTroisAns!: boolean;
+  let aucunAccordL5212_8TroisAns!: boolean;
+  let contratsQuatreAns!: R.Money;
+  let prixNetDesCouts!: R.Money;
+  let depenses!: R.Money;
+  let effectifEmploisAptitude!: R.Decimal;
+  let beneficiaires!: R.Option<readonly [travailD5212_3.EffectifBeneficiaires, R.SourcePosition]>;
+  let result!: travailD5212_3.EffectifBeneficiaires;
+  let result1!: travailD5212_3.EffectifBeneficiaires;
+  let tauxDEmploi!: R.Option<readonly [travailL5212_2.Taux, R.SourcePosition]>;
+  let result__1!: travailL5212_2.Taux;
+  let result1__1!: travailL5212_2.Taux;
+  let emplois!: R.Option<readonly [travailD5212_24.DeductionEmplois, R.SourcePosition]>;
+  let result__2!: travailD5212_24.DeductionEmplois;
+  let result1__2!: travailD5212_24.DeductionEmplois;
+  let beneficiairesEmployes!: R.Decimal;
+  let beneficiairesEmployes__1!: travailD5212_3.EffectifBeneficiaires;
+  let arg!: any;
+  let beneficiairesEmployes__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let avantDeductions!: R.Option<readonly [Contribution, R.SourcePosition]>;
+  let result__3!: Contribution;
+  let result1__3!: Contribution;
+  let applicable!: boolean;
+  let applicable__1!: Contribution;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let nombreObligatoire!: R.Integer;
+  let nombreObligatoire__1!: Contribution;
+  let nombreObligatoire__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let manquants!: R.Decimal;
+  let manquants__1!: Contribution;
+  let manquants__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let multipleSmic!: R.Decimal;
+  let multipleSmic__1!: Contribution;
+  let multipleSmic__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let auMoinsMoitieDuTaux!: boolean;
+  let auMoinsMoitieDuTaux__1!: travailL5212_2.Taux;
+  let auMoinsMoitieDuTaux__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let contributionAvantDeductions!: R.Money;
+  let contributionAvantDeductions__1!: Contribution;
+  let contributionAvantDeductions__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let contrats!: R.Option<readonly [travailD5212_22.DeductionContrats, R.SourcePosition]>;
+  let result__4!: travailD5212_22.DeductionContrats;
+  let result1__4!: travailD5212_22.DeductionContrats;
+  let depensesDeduites!: R.Option<readonly [travailD5212_23.DeductionDepenses, R.SourcePosition]>;
+  let result__5!: travailD5212_23.DeductionDepenses;
+  let result1__5!: travailD5212_23.DeductionDepenses;
+  let deductionContrats!: R.Money;
+  let deductionContrats__1!: R.Money;
+  let deductionContrats1!: travailD5212_22.DeductionContrats;
+  let deductionContrats1__1!: travailD5212_22.DeductionContrats;
+  let deductionContrats__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let deductionDepenses!: R.Money;
+  let deductionDepenses__1!: R.Money;
+  let deductionDepenses1!: travailD5212_23.DeductionDepenses;
+  let deductionDepenses1__1!: travailD5212_23.DeductionDepenses;
+  let deductionDepenses__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let deductionEmplois!: R.Money;
+  let deductionEmplois__1!: R.Money;
+  let deductionEmplois1!: travailD5212_24.DeductionEmplois;
+  let deductionEmplois1__1!: travailD5212_24.DeductionEmplois;
+  let deductionEmplois__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let contributionDue1!: R.Money;
+  let contributionDue1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = contributionDueIn.dateAppreciationIn;
+  effectifAssujettissement = contributionDueIn.effectifAssujettissementIn;
+  beneficiairesMoinsDe50Ans = contributionDueIn.beneficiairesMoinsDe50AnsIn;
+  beneficiaires50AnsEtPlus = contributionDueIn.beneficiaires50AnsEtPlusIn;
+  smicHoraire = contributionDueIn.smicHoraireIn;
+  aucunBeneficiaireEmployeTroisAns = contributionDueIn.aucunBeneficiaireEmployeTroisAnsIn;
+  aucunAccordL5212_8TroisAns = contributionDueIn.aucunAccordL5212_8TroisAnsIn;
+  contratsQuatreAns = contributionDueIn.contratsQuatreAnsIn;
+  prixNetDesCouts = contributionDueIn.prixNetDesCoutsIn;
+  depenses = contributionDueIn.depensesIn;
+  effectifEmploisAptitude = contributionDueIn.effectifEmploisAptitudeIn;
+  result = travailD5212_3.effectifBeneficiaires({ dateAppreciationIn: dateAppreciation, beneficiairesMoinsDe50AnsIn: beneficiairesMoinsDe50Ans, beneficiaires50AnsEtPlusIn: beneficiaires50AnsEtPlus });
+  result1 = { applicable: result.applicable, effectif: result.effectif };
+  beneficiaires = R.present([result1, loc[27]] as const);
+  result__1 = travailL5212_2.taux({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { applicable: result__1.applicable, taux: result__1.taux };
+  tauxDEmploi = R.present([result1__1, loc[41]] as const);
+  result__2 = travailD5212_24.deductionEmplois({ dateAppreciationIn: dateAppreciation, effectifEmploisAptitudeIn: effectifEmploisAptitude, smicHoraireIn: smicHoraire });
+  result1__2 = { applicable: result__2.applicable, deduction: result__2.deduction };
+  emplois = R.present([result1__2, loc[46]] as const);
+  if (beneficiaires.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (beneficiaires.tag === "Present") {
+    arg = beneficiaires.value;
+    beneficiairesEmployes__1 = arg[0];
+  }
+  beneficiairesEmployes__2 = R.present([beneficiairesEmployes__1.effectif, loc[29]] as const);
+  if (beneficiairesEmployes__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (beneficiairesEmployes__2.tag === "Present") {
+    arg = beneficiairesEmployes__2.value;
+    beneficiairesEmployes = arg[0];
+  }
+  result__3 = contribution({ dateAppreciationIn: dateAppreciation, effectifAssujettissementIn: effectifAssujettissement, beneficiairesEmployesIn: beneficiairesEmployes, smicHoraireIn: smicHoraire, aucunBeneficiaireEmployeTroisAnsIn: aucunBeneficiaireEmployeTroisAns, aucunAccordL5212_8TroisAnsIn: aucunAccordL5212_8TroisAns, contratsQuatreAnsIn: contratsQuatreAns });
+  result1__3 = { applicable: result__3.applicable, nombreObligatoire: result__3.nombreObligatoire, manquants: result__3.manquants, multipleSmic: result__3.multipleSmic, contribution: result__3.contribution };
+  avantDeductions = R.present([result1__3, loc[30]] as const);
+  if (avantDeductions.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (avantDeductions.tag === "Present") {
+    arg = avantDeductions.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[32]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (avantDeductions.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (avantDeductions.tag === "Present") {
+    arg = avantDeductions.value;
+    nombreObligatoire__1 = arg[0];
+  }
+  nombreObligatoire__2 = R.present([nombreObligatoire__1.nombreObligatoire, loc[34]] as const);
+  if (nombreObligatoire__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (nombreObligatoire__2.tag === "Present") {
+    arg = nombreObligatoire__2.value;
+    nombreObligatoire = arg[0];
+  }
+  if (avantDeductions.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (avantDeductions.tag === "Present") {
+    arg = avantDeductions.value;
+    manquants__1 = arg[0];
+  }
+  manquants__2 = R.present([manquants__1.manquants, loc[36]] as const);
+  if (manquants__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (manquants__2.tag === "Present") {
+    arg = manquants__2.value;
+    manquants = arg[0];
+  }
+  if (avantDeductions.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (avantDeductions.tag === "Present") {
+    arg = avantDeductions.value;
+    multipleSmic__1 = arg[0];
+  }
+  multipleSmic__2 = R.present([multipleSmic__1.multipleSmic, loc[38]] as const);
+  if (multipleSmic__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (multipleSmic__2.tag === "Present") {
+    arg = multipleSmic__2.value;
+    multipleSmic = arg[0];
+  }
+  if (tauxDEmploi.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (tauxDEmploi.tag === "Present") {
+    arg = tauxDEmploi.value;
+    auMoinsMoitieDuTaux__1 = arg[0];
+  }
+  auMoinsMoitieDuTaux__2 = R.present([(R.compareRat(beneficiairesEmployes, R.mulRat(R.mulRat(effectifAssujettissement, auMoinsMoitieDuTaux__1.taux), R.Decimal.of("1/2"))) >= 0), loc[42]] as const);
+  if (auMoinsMoitieDuTaux__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (auMoinsMoitieDuTaux__2.tag === "Present") {
+    arg = auMoinsMoitieDuTaux__2.value;
+    auMoinsMoitieDuTaux = arg[0];
+  }
+  if (avantDeductions.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (avantDeductions.tag === "Present") {
+    arg = avantDeductions.value;
+    contributionAvantDeductions__1 = arg[0];
+  }
+  contributionAvantDeductions__2 = R.present([contributionAvantDeductions__1.contribution, loc[40]] as const);
+  if (contributionAvantDeductions__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (contributionAvantDeductions__2.tag === "Present") {
+    arg = contributionAvantDeductions__2.value;
+    contributionAvantDeductions = arg[0];
+  }
+  result__4 = travailD5212_22.deductionContrats({ dateAppreciationIn: dateAppreciation, prixNetDesCoutsIn: prixNetDesCouts, contributionAvantDeductionsIn: contributionAvantDeductions, auMoinsMoitieDuTauxIn: auMoinsMoitieDuTaux });
+  result1__4 = { applicable: result__4.applicable, deductionAvantLimite: result__4.deductionAvantLimite, limite: result__4.limite, deduction: result__4.deduction };
+  contrats = R.present([result1__4, loc[44]] as const);
+  result__5 = travailD5212_23.deductionDepenses({ dateAppreciationIn: dateAppreciation, depensesIn: depenses, contributionAvantDeductionsIn: contributionAvantDeductions });
+  result1__5 = { applicable: result__5.applicable, limite: result__5.limite, deduction: result__5.deduction };
+  depensesDeduites = R.present([result1__5, loc[45]] as const);
+  if (contrats.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (contrats.tag === "Present") {
+    arg = contrats.value;
+    deductionContrats1 = arg[0];
+  }
+  if (deductionContrats1.applicable) {
+    if (contrats.tag === "Absent") {
+      R.error("NoValue", loc[49]);
+    }
+    else if (contrats.tag === "Present") {
+      arg = contrats.value;
+      deductionContrats1__1 = arg[0];
+    }
+    deductionContrats__1 = deductionContrats1__1.deduction;
+  } else {
+     deductionContrats__1 = BigInt(0);
+  }
+  deductionContrats__2 = R.present([deductionContrats__1, loc[47]] as const);
+  if (deductionContrats__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (deductionContrats__2.tag === "Present") {
+    arg = deductionContrats__2.value;
+    deductionContrats = arg[0];
+  }
+  if (depensesDeduites.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (depensesDeduites.tag === "Present") {
+    arg = depensesDeduites.value;
+    deductionDepenses1 = arg[0];
+  }
+  if (deductionDepenses1.applicable) {
+    if (depensesDeduites.tag === "Absent") {
+      R.error("NoValue", loc[52]);
+    }
+    else if (depensesDeduites.tag === "Present") {
+      arg = depensesDeduites.value;
+      deductionDepenses1__1 = arg[0];
+    }
+    deductionDepenses__1 = deductionDepenses1__1.deduction;
+  } else {
+     deductionDepenses__1 = BigInt(0);
+  }
+  deductionDepenses__2 = R.present([deductionDepenses__1, loc[50]] as const);
+  if (deductionDepenses__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (deductionDepenses__2.tag === "Present") {
+    arg = deductionDepenses__2.value;
+    deductionDepenses = arg[0];
+  }
+  if (emplois.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (emplois.tag === "Present") {
+    arg = emplois.value;
+    deductionEmplois1 = arg[0];
+  }
+  if (deductionEmplois1.applicable) {
+    if (emplois.tag === "Absent") {
+      R.error("NoValue", loc[55]);
+    }
+    else if (emplois.tag === "Present") {
+      arg = emplois.value;
+      deductionEmplois1__1 = arg[0];
+    }
+    deductionEmplois__1 = deductionEmplois1__1.deduction;
+  } else {
+     deductionEmplois__1 = BigInt(0);
+  }
+  deductionEmplois__2 = R.present([deductionEmplois__1, loc[53]] as const);
+  if (deductionEmplois__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (deductionEmplois__2.tag === "Present") {
+    arg = deductionEmplois__2.value;
+    deductionEmplois = arg[0];
+  }
+  contributionDue1__1 = R.present([moneyFr.max(BigInt(0), (((contributionAvantDeductions - deductionContrats) - deductionDepenses) - deductionEmplois)), loc[56]] as const);
+  if (contributionDue1__1.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (contributionDue1__1.tag === "Present") {
+    arg = contributionDue1__1.value;
+    contributionDue1 = arg[0];
+  }
+  return { applicable: applicable, beneficiairesEmployes: beneficiairesEmployes, nombreObligatoire: nombreObligatoire, manquants: manquants, multipleSmic: multipleSmic, auMoinsMoitieDuTaux: auMoinsMoitieDuTaux, contributionAvantDeductions: contributionAvantDeductions, deductionContrats: deductionContrats, deductionDepenses: deductionDepenses, deductionEmplois: deductionEmplois, contributionDue: contributionDue1 };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -304,9 +713,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[17]] as const);
+  texte__1 = R.present([result1.texte, loc[58]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[57]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -323,7 +732,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { texte: texte };
 }
@@ -360,9 +769,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   let tresGrande__1!: R.Option<readonly [Contribution, R.SourcePosition]>;
   result = contribution({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("30"), beneficiairesEmployesIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0) });
   result1 = { applicable: result.applicable, nombreObligatoire: result.nombreObligatoire, manquants: result.manquants, multipleSmic: result.multipleSmic, contribution: result.contribution };
-  petite__1 = R.present([result1, loc[26]] as const);
+  petite__1 = R.present([result1, loc[67]] as const);
   if (petite__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[60]);
   }
   else if (petite__1.tag === "Present") {
     arg = petite__1.value;
@@ -370,9 +779,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__1 = contribution({ dateAppreciationIn: R.date(2023, 4, 22), effectifAssujettissementIn: R.Decimal.of("250"), beneficiairesEmployesIn: R.Decimal.of("21/2"), smicHoraireIn: BigInt(1152), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0) });
   result1__1 = { applicable: result__1.applicable, nombreObligatoire: result__1.nombreObligatoire, manquants: result__1.manquants, multipleSmic: result__1.multipleSmic, contribution: result__1.contribution };
-  moyenne__1 = R.present([result1__1, loc[29]] as const);
+  moyenne__1 = R.present([result1__1, loc[70]] as const);
   if (moyenne__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[61]);
   }
   else if (moyenne__1.tag === "Present") {
     arg = moyenne__1.value;
@@ -380,9 +789,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__2 = contribution({ dateAppreciationIn: R.date(2023, 4, 23), effectifAssujettissementIn: R.Decimal.of("74999/100"), beneficiairesEmployesIn: R.Decimal.of("40"), smicHoraireIn: BigInt(1152), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0) });
   result1__2 = { applicable: result__2.applicable, nombreObligatoire: result__2.nombreObligatoire, manquants: result__2.manquants, multipleSmic: result__2.multipleSmic, contribution: result__2.contribution };
-  grande__1 = R.present([result1__2, loc[33]] as const);
+  grande__1 = R.present([result1__2, loc[74]] as const);
   if (grande__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[62]);
   }
   else if (grande__1.tag === "Present") {
     arg = grande__1.value;
@@ -390,9 +799,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__3 = contribution({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("100"), beneficiairesEmployesIn: R.Decimal.of("7"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0) });
   result1__3 = { applicable: result__3.applicable, nombreObligatoire: result__3.nombreObligatoire, manquants: result__3.manquants, multipleSmic: result__3.multipleSmic, contribution: result__3.contribution };
-  aJour__1 = R.present([result1__3, loc[36]] as const);
+  aJour__1 = R.present([result1__3, loc[77]] as const);
   if (aJour__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[63]);
   }
   else if (aJour__1.tag === "Present") {
     arg = aJour__1.value;
@@ -400,9 +809,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__4 = contribution({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("30"), beneficiairesEmployesIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: true, aucunAccordL5212_8TroisAnsIn: true, contratsQuatreAnsIn: BigInt(0) });
   result1__4 = { applicable: result__4.applicable, nombreObligatoire: result__4.nombreObligatoire, manquants: result__4.manquants, multipleSmic: result__4.multipleSmic, contribution: result__4.contribution };
-  majoree__1 = R.present([result1__4, loc[38]] as const);
+  majoree__1 = R.present([result1__4, loc[79]] as const);
   if (majoree__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[64]);
   }
   else if (majoree__1.tag === "Present") {
     arg = majoree__1.value;
@@ -410,9 +819,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__5 = contribution({ dateAppreciationIn: R.date(2019, 12, 31), effectifAssujettissementIn: R.Decimal.of("30"), beneficiairesEmployesIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1003), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0) });
   result1__5 = { applicable: result__5.applicable, nombreObligatoire: result__5.nombreObligatoire, manquants: result__5.manquants, multipleSmic: result__5.multipleSmic, contribution: result__5.contribution };
-  avant__1 = R.present([result1__5, loc[40]] as const);
+  avant__1 = R.present([result1__5, loc[81]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[65]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -420,9 +829,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__6 = contribution({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("500000"), beneficiairesEmployesIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0) });
   result1__6 = { applicable: result__6.applicable, nombreObligatoire: result__6.nombreObligatoire, manquants: result__6.manquants, multipleSmic: result__6.multipleSmic, contribution: result__6.contribution };
-  tresGrande__1 = R.present([result1__6, loc[43]] as const);
+  tresGrande__1 = R.present([result1__6, loc[84]] as const);
   if (tresGrande__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[66]);
   }
   else if (tresGrande__1.tag === "Present") {
     arg = tresGrande__1.value;
@@ -430,57 +839,214 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   if ((!(petite.nombreObligatoire === BigInt(1)))) {
     petite;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[68]);
   }
   if ((!(petite.contribution === BigInt(480800)))) {
     petite;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(moyenne.nombreObligatoire === BigInt(15)))) {
     moyenne;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(R.compareRat(moyenne.manquants, R.Decimal.of("9/2")) === 0))) {
     moyenne;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(moyenne.contribution === BigInt(2592000)))) {
     moyenne;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(R.compareRat(grande.multipleSmic, R.Decimal.of("500")) === 0))) {
     grande;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(grande.contribution === BigInt(2304000)))) {
     grande;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(aJour.contribution === BigInt(0)))) {
     aJour;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(majoree.contribution === BigInt(1803000)))) {
     majoree;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(avant.contribution === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[83]);
   }
   if ((!(tresGrande.nombreObligatoire === BigInt(30000)))) {
     tresGrande;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(tresGrande.contribution === BigInt(21636000000)))) {
     tresGrande;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[86]);
   }
   return { petite: petite, moyenne: moyenne, grande: grande, aJour: aJour, majoree: majoree, avant: avant, tresGrande: tresGrande };
+}
+
+export function testContributionDue(testContributionDueIn: TestContributionDueIn): TestContributionDue {
+  let avant!: ContributionDue;
+  let result!: ContributionDue;
+  let result1!: ContributionDue;
+  let avant__1!: R.Option<readonly [ContributionDue, R.SourcePosition]>;
+  let arg!: readonly [ContributionDue, R.SourcePosition];
+  let r2020!: ContributionDue;
+  let result__1!: ContributionDue;
+  let result1__1!: ContributionDue;
+  let r2020__1!: R.Option<readonly [ContributionDue, R.SourcePosition]>;
+  let r2026!: ContributionDue;
+  let result__2!: ContributionDue;
+  let result1__2!: ContributionDue;
+  let r2026__1!: R.Option<readonly [ContributionDue, R.SourcePosition]>;
+  let moitie!: ContributionDue;
+  let result__3!: ContributionDue;
+  let result1__3!: ContributionDue;
+  let moitie__1!: R.Option<readonly [ContributionDue, R.SourcePosition]>;
+  let nulle!: ContributionDue;
+  let result__4!: ContributionDue;
+  let result1__4!: ContributionDue;
+  let nulle__1!: R.Option<readonly [ContributionDue, R.SourcePosition]>;
+  let tresGrande!: ContributionDue;
+  let result__5!: ContributionDue;
+  let result1__5!: ContributionDue;
+  let tresGrande__1!: R.Option<readonly [ContributionDue, R.SourcePosition]>;
+  result = contributionDue({ dateAppreciationIn: R.date(2019, 12, 31), effectifAssujettissementIn: R.Decimal.of("100"), beneficiairesMoinsDe50AnsIn: R.Decimal.of("0"), beneficiaires50AnsEtPlusIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1003), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0), prixNetDesCoutsIn: BigInt(0), depensesIn: BigInt(0), effectifEmploisAptitudeIn: R.Decimal.of("0") });
+  result1 = { applicable: result.applicable, beneficiairesEmployes: result.beneficiairesEmployes, nombreObligatoire: result.nombreObligatoire, manquants: result.manquants, multipleSmic: result.multipleSmic, auMoinsMoitieDuTaux: result.auMoinsMoitieDuTaux, contributionAvantDeductions: result.contributionAvantDeductions, deductionContrats: result.deductionContrats, deductionDepenses: result.deductionDepenses, deductionEmplois: result.deductionEmplois, contributionDue: result.contributionDue };
+  avant__1 = R.present([result1, loc[93]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[87]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = contributionDue({ dateAppreciationIn: R.date(2020, 12, 31), effectifAssujettissementIn: R.Decimal.of("100"), beneficiairesMoinsDe50AnsIn: R.Decimal.of("2"), beneficiaires50AnsEtPlusIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1015), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0), prixNetDesCoutsIn: BigInt(0), depensesIn: BigInt(0), effectifEmploisAptitudeIn: R.Decimal.of("1") });
+  result1__1 = { applicable: result__1.applicable, beneficiairesEmployes: result__1.beneficiairesEmployes, nombreObligatoire: result__1.nombreObligatoire, manquants: result__1.manquants, multipleSmic: result__1.multipleSmic, auMoinsMoitieDuTaux: result__1.auMoinsMoitieDuTaux, contributionAvantDeductions: result__1.contributionAvantDeductions, deductionContrats: result__1.deductionContrats, deductionDepenses: result__1.deductionDepenses, deductionEmplois: result__1.deductionEmplois, contributionDue: result__1.contributionDue };
+  r2020__1 = R.present([result1__1, loc[94]] as const);
+  if (r2020__1.tag === "Absent") {
+    R.error("NoValue", loc[88]);
+  }
+  else if (r2020__1.tag === "Present") {
+    arg = r2020__1.value;
+    r2020 = arg[0];
+  }
+  result__2 = contributionDue({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("100"), beneficiairesMoinsDe50AnsIn: R.Decimal.of("2"), beneficiaires50AnsEtPlusIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0), prixNetDesCoutsIn: BigInt(1000000), depensesIn: BigInt(500000), effectifEmploisAptitudeIn: R.Decimal.of("1") });
+  result1__2 = { applicable: result__2.applicable, beneficiairesEmployes: result__2.beneficiairesEmployes, nombreObligatoire: result__2.nombreObligatoire, manquants: result__2.manquants, multipleSmic: result__2.multipleSmic, auMoinsMoitieDuTaux: result__2.auMoinsMoitieDuTaux, contributionAvantDeductions: result__2.contributionAvantDeductions, deductionContrats: result__2.deductionContrats, deductionDepenses: result__2.deductionDepenses, deductionEmplois: result__2.deductionEmplois, contributionDue: result__2.contributionDue };
+  r2026__1 = R.present([result1__2, loc[95]] as const);
+  if (r2026__1.tag === "Absent") {
+    R.error("NoValue", loc[89]);
+  }
+  else if (r2026__1.tag === "Present") {
+    arg = r2026__1.value;
+    r2026 = arg[0];
+  }
+  result__3 = contributionDue({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("100"), beneficiairesMoinsDe50AnsIn: R.Decimal.of("0"), beneficiaires50AnsEtPlusIn: R.Decimal.of("2"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0), prixNetDesCoutsIn: BigInt(10000000), depensesIn: BigInt(0), effectifEmploisAptitudeIn: R.Decimal.of("0") });
+  result1__3 = { applicable: result__3.applicable, beneficiairesEmployes: result__3.beneficiairesEmployes, nombreObligatoire: result__3.nombreObligatoire, manquants: result__3.manquants, multipleSmic: result__3.multipleSmic, auMoinsMoitieDuTaux: result__3.auMoinsMoitieDuTaux, contributionAvantDeductions: result__3.contributionAvantDeductions, deductionContrats: result__3.deductionContrats, deductionDepenses: result__3.deductionDepenses, deductionEmplois: result__3.deductionEmplois, contributionDue: result__3.contributionDue };
+  moitie__1 = R.present([result1__3, loc[96]] as const);
+  if (moitie__1.tag === "Absent") {
+    R.error("NoValue", loc[90]);
+  }
+  else if (moitie__1.tag === "Present") {
+    arg = moitie__1.value;
+    moitie = arg[0];
+  }
+  result__4 = contributionDue({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("25"), beneficiairesMoinsDe50AnsIn: R.Decimal.of("0"), beneficiaires50AnsEtPlusIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0), prixNetDesCoutsIn: BigInt(0), depensesIn: BigInt(0), effectifEmploisAptitudeIn: R.Decimal.of("25") });
+  result1__4 = { applicable: result__4.applicable, beneficiairesEmployes: result__4.beneficiairesEmployes, nombreObligatoire: result__4.nombreObligatoire, manquants: result__4.manquants, multipleSmic: result__4.multipleSmic, auMoinsMoitieDuTaux: result__4.auMoinsMoitieDuTaux, contributionAvantDeductions: result__4.contributionAvantDeductions, deductionContrats: result__4.deductionContrats, deductionDepenses: result__4.deductionDepenses, deductionEmplois: result__4.deductionEmplois, contributionDue: result__4.contributionDue };
+  nulle__1 = R.present([result1__4, loc[97]] as const);
+  if (nulle__1.tag === "Absent") {
+    R.error("NoValue", loc[91]);
+  }
+  else if (nulle__1.tag === "Present") {
+    arg = nulle__1.value;
+    nulle = arg[0];
+  }
+  result__5 = contributionDue({ dateAppreciationIn: R.date(2026, 12, 31), effectifAssujettissementIn: R.Decimal.of("100000"), beneficiairesMoinsDe50AnsIn: R.Decimal.of("0"), beneficiaires50AnsEtPlusIn: R.Decimal.of("0"), smicHoraireIn: BigInt(1202), aucunBeneficiaireEmployeTroisAnsIn: false, aucunAccordL5212_8TroisAnsIn: false, contratsQuatreAnsIn: BigInt(0), prixNetDesCoutsIn: BigInt(0), depensesIn: BigInt(0), effectifEmploisAptitudeIn: R.Decimal.of("0") });
+  result1__5 = { applicable: result__5.applicable, beneficiairesEmployes: result__5.beneficiairesEmployes, nombreObligatoire: result__5.nombreObligatoire, manquants: result__5.manquants, multipleSmic: result__5.multipleSmic, auMoinsMoitieDuTaux: result__5.auMoinsMoitieDuTaux, contributionAvantDeductions: result__5.contributionAvantDeductions, deductionContrats: result__5.deductionContrats, deductionDepenses: result__5.deductionDepenses, deductionEmplois: result__5.deductionEmplois, contributionDue: result__5.contributionDue };
+  tresGrande__1 = R.present([result1__5, loc[98]] as const);
+  if (tresGrande__1.tag === "Absent") {
+    R.error("NoValue", loc[92]);
+  }
+  else if (tresGrande__1.tag === "Present") {
+    arg = tresGrande__1.value;
+    tresGrande = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[99]);
+  }
+  if ((!(avant.contributionDue === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[100]);
+  }
+  if ((!(r2020.deductionEmplois === BigInt(0)))) {
+    r2020;
+    R.error("AssertionFailed", loc[101]);
+  }
+  if ((!(r2020.contributionDue === r2020.contributionAvantDeductions))) {
+    r2020;
+    R.error("AssertionFailed", loc[102]);
+  }
+  if ((!(r2026.nombreObligatoire === BigInt(6)))) {
+    r2026;
+    R.error("AssertionFailed", loc[103]);
+  }
+  if ((!(!r2026.auMoinsMoitieDuTaux))) {
+    r2026;
+    R.error("AssertionFailed", loc[104]);
+  }
+  if ((!(r2026.contributionAvantDeductions === BigInt(1923200)))) {
+    r2026;
+    R.error("AssertionFailed", loc[105]);
+  }
+  if ((!(r2026.deductionContrats === BigInt(300000)))) {
+    r2026;
+    R.error("AssertionFailed", loc[106]);
+  }
+  if ((!(r2026.deductionDepenses === BigInt(192320)))) {
+    r2026;
+    R.error("AssertionFailed", loc[107]);
+  }
+  if ((!(r2026.deductionEmplois === BigInt(20434)))) {
+    r2026;
+    R.error("AssertionFailed", loc[108]);
+  }
+  if ((!(r2026.contributionDue === BigInt(1410446)))) {
+    r2026;
+    R.error("AssertionFailed", loc[109]);
+  }
+  if ((!(R.compareRat(moitie.beneficiairesEmployes, R.Decimal.of("3")) === 0))) {
+    moitie;
+    R.error("AssertionFailed", loc[110]);
+  }
+  if ((!moitie.auMoinsMoitieDuTaux)) {
+    moitie;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!(moitie.deductionContrats === BigInt(1081800)))) {
+    moitie;
+    R.error("AssertionFailed", loc[112]);
+  }
+  if ((!(moitie.contributionDue === BigInt(360600)))) {
+    moitie;
+    R.error("AssertionFailed", loc[113]);
+  }
+  if ((!(nulle.contributionDue === BigInt(0)))) {
+    nulle;
+    R.error("AssertionFailed", loc[114]);
+  }
+  if ((!(tresGrande.contributionDue === BigInt(4327200000)))) {
+    tresGrande;
+    R.error("AssertionFailed", loc[115]);
+  }
+  return { avant: avant, r2020: r2020, r2026: r2026, moitie: moitie, nulle: nulle, tresGrande: tresGrande };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -489,9 +1055,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[16], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[57], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[16], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[57], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -642,6 +1208,277 @@ export const __tests: Record<string, () => unknown> = {
     }
     testContributionTest = testContribution1;
     return testContributionTest;
+  },
+  "TestContributionDue": () => {
+    let testContributionDue1!: TestContributionDue;
+    let testContributionDueTest!: TestContributionDue;
+    testContributionDue1 = testContributionDue({  });
+    if ((!(testContributionDue1.avant.applicable === false))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.avant.beneficiairesEmployes, R.Decimal.of("0")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bénéficiaires_employés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.avant.nombreObligatoire === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[8], "Automatic test for nombre_obligatoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.avant.manquants, R.Decimal.of("0")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[9], "Automatic test for manquants: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.avant.multipleSmic, R.Decimal.of("0")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[10], "Automatic test for multiple_smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.avant.auMoinsMoitieDuTaux === false))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[11], "Automatic test for au_moins_moitié_du_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.avant.contributionAvantDeductions === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[12], "Automatic test for contribution_avant_déductions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.avant.deductionContrats === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déduction_contrats: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.avant.deductionDepenses === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[14], "Automatic test for déduction_dépenses: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.avant.deductionEmplois === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[15], "Automatic test for déduction_emplois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.avant.contributionDue === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[16], "Automatic test for contribution_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.applicable === true))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.r2020.beneficiairesEmployes, R.Decimal.of("2")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bénéficiaires_employés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.nombreObligatoire === BigInt(6)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[8], "Automatic test for nombre_obligatoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.r2020.manquants, R.Decimal.of("4")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[9], "Automatic test for manquants: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.r2020.multipleSmic, R.Decimal.of("400")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[10], "Automatic test for multiple_smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.auMoinsMoitieDuTaux === false))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[11], "Automatic test for au_moins_moitié_du_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.contributionAvantDeductions === BigInt(1624000)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[12], "Automatic test for contribution_avant_déductions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.deductionContrats === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déduction_contrats: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.deductionDepenses === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[14], "Automatic test for déduction_dépenses: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.deductionEmplois === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[15], "Automatic test for déduction_emplois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2020.contributionDue === BigInt(1624000)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[16], "Automatic test for contribution_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.applicable === true))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.r2026.beneficiairesEmployes, R.Decimal.of("2")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bénéficiaires_employés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.nombreObligatoire === BigInt(6)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[8], "Automatic test for nombre_obligatoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.r2026.manquants, R.Decimal.of("4")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[9], "Automatic test for manquants: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.r2026.multipleSmic, R.Decimal.of("400")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[10], "Automatic test for multiple_smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.auMoinsMoitieDuTaux === false))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[11], "Automatic test for au_moins_moitié_du_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.contributionAvantDeductions === BigInt(1923200)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[12], "Automatic test for contribution_avant_déductions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.deductionContrats === BigInt(300000)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déduction_contrats: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.deductionDepenses === BigInt(192320)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[14], "Automatic test for déduction_dépenses: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.deductionEmplois === BigInt(20434)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[15], "Automatic test for déduction_emplois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.r2026.contributionDue === BigInt(1410446)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[16], "Automatic test for contribution_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.applicable === true))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.moitie.beneficiairesEmployes, R.Decimal.of("3")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bénéficiaires_employés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.nombreObligatoire === BigInt(6)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[8], "Automatic test for nombre_obligatoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.moitie.manquants, R.Decimal.of("3")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[9], "Automatic test for manquants: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.moitie.multipleSmic, R.Decimal.of("400")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[10], "Automatic test for multiple_smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.auMoinsMoitieDuTaux === true))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[11], "Automatic test for au_moins_moitié_du_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.contributionAvantDeductions === BigInt(1442400)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[12], "Automatic test for contribution_avant_déductions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.deductionContrats === BigInt(1081800)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déduction_contrats: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.deductionDepenses === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[14], "Automatic test for déduction_dépenses: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.deductionEmplois === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[15], "Automatic test for déduction_emplois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.moitie.contributionDue === BigInt(360600)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[16], "Automatic test for contribution_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.applicable === true))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.nulle.beneficiairesEmployes, R.Decimal.of("0")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bénéficiaires_employés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.nombreObligatoire === BigInt(1)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[8], "Automatic test for nombre_obligatoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.nulle.manquants, R.Decimal.of("1")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[9], "Automatic test for manquants: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.nulle.multipleSmic, R.Decimal.of("400")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[10], "Automatic test for multiple_smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.auMoinsMoitieDuTaux === false))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[11], "Automatic test for au_moins_moitié_du_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.contributionAvantDeductions === BigInt(480800)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[12], "Automatic test for contribution_avant_déductions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.deductionContrats === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déduction_contrats: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.deductionDepenses === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[14], "Automatic test for déduction_dépenses: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.deductionEmplois === BigInt(510850)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[15], "Automatic test for déduction_emplois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.nulle.contributionDue === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[16], "Automatic test for contribution_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.applicable === true))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.tresGrande.beneficiairesEmployes, R.Decimal.of("0")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[7], "Automatic test for bénéficiaires_employés: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.nombreObligatoire === BigInt(6000)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[8], "Automatic test for nombre_obligatoire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.tresGrande.manquants, R.Decimal.of("6000")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[9], "Automatic test for manquants: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testContributionDue1.tresGrande.multipleSmic, R.Decimal.of("600")) === 0))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[10], "Automatic test for multiple_smic: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.auMoinsMoitieDuTaux === false))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[11], "Automatic test for au_moins_moitié_du_taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.contributionAvantDeductions === BigInt(4327200000)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[12], "Automatic test for contribution_avant_déductions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.deductionContrats === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déduction_contrats: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.deductionDepenses === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[14], "Automatic test for déduction_dépenses: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.deductionEmplois === BigInt(0)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[15], "Automatic test for déduction_emplois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testContributionDue1.tresGrande.contributionDue === BigInt(4327200000)))) {
+      testContributionDue1;
+      R.error("AssertionFailed", loc[16], "Automatic test for contribution_due: inconsistency between interpreter and runtime detected");
+    }
+    testContributionDueTest = testContributionDue1;
+    return testContributionDueTest;
   },
 }
 
