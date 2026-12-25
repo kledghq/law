@@ -8,6 +8,42 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.54.0 - 2026-12-26
+
+### Added
+
+- Registration duties: `Cgi_635.acteDeSociete` (formality and duty of a
+  company act), `Cgi_719.droitsDeLaMutation` (business purchase, with the
+  departmental and communal taxes), `Ordonnance_2025_1247_49.transmissionUniversalite`.
+- Other taxes: C3S (`Securite_sociale_l137_35.c3SDeLAnnee`), printed
+  advertising (`Cibs_l454_37`, `Cibs_d454_9`), TGAP by date (`Cgi_299`,
+  `Cgi_299_quater`, `Cgi_299_septies`), waste taxes (`Cibs_l433_56`,
+  `Cibs_l433_85`, `Cibs_l433_89`).
+- Dividends: `Cgi_117_quater.prelevementDuPaiement`,
+  `Securite_sociale_l136_7.prelevementsSociauxALaSource`,
+  `Cgi_242_ter.declarationDeLAnnee`; non-residents:
+  `Cgi_1671_a.retenueEtVersement`.
+- VAT: payment with the return (`Ordonnance_2025_1247_49.paiementAuDepot`),
+  cessation in `regularisationAutresBiens` (with `Cgi_257`), the internal
+  reverse charge from 2027 (`Cibs_l215_6`, `L215_8`, `L215_10`, `L215_12`,
+  `Cibs_l251_24`), the annual return due date for any closing
+  (`Cgian2_242_septies_a`).
+- The auditor of an SAS (`Ccom_l227_9_1.commissaireDUneSocieteParActions`),
+  the CVAE settlement of a year (`Cgi_1586_septies.liquidationDeLAnnee`),
+  the five-year rule on each headcount threshold (`regleDesCinqAns`),
+  arrêté of 25 February 2025 art. 6 and 10.
+
+### Changed
+
+- `logicielDeCaisse` admits the publisher's attestation only until 2026:
+  from 2027 CGI 1770 duodecies sanctions only the lack of the certificate
+  of CIBS L216-40.
+
+### Fixed
+
+- `versions` of a module whose rules apply before LEGI dates its text
+  takes the first later version (arrêté of 25 February 2025).
+
 ## 0.53.2 - 2026-12-26
 
 ### Fixed
