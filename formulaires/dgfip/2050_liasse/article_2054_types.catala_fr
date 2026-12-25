@@ -1,0 +1,211 @@
+> Module F2050_2054_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2054-SD : Immobilisations, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2054, F2050_2026_2054) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération PosteDuTableau:
+  -- FraisDÉtablissement
+  -- AutresIncorporelles
+  -- Terrains
+  -- ConstructionsSurSolPropre
+  -- ConstructionsSurSolDAutrui
+  -- AménagementsDesConstructions
+  -- InstallationsTechniques
+  -- AménagementsDivers
+  -- MatérielDeTransport
+  -- MatérielDeBureau
+  -- AutresCorporelles
+  -- CorporellesEnCours
+  -- AvancesEtAcomptes
+  -- TotalCorporelles
+  -- MiseEnÉquivalence
+  -- AutresParticipations
+  -- AutresTitres
+  -- PrêtsEtAutres
+  -- TotalFinancières
+  -- TotalGénéral
+
+déclaration énumération ColonneDuTableau:
+  -- Début
+  -- Réévaluations
+  -- Augmentations
+  -- Virements
+  -- Cessions
+  -- Fin
+  -- ValeurDOrigine
+
+déclaration énumération CaseDuTableau:
+  -- CaseCZ
+  -- CaseD8
+  -- CaseD9
+  -- CaseIN
+  -- CaseC0
+  -- CaseD0
+  -- CaseD7
+  -- CaseKD
+  -- CaseKE
+  -- CaseKF
+  -- CaseIO
+  -- CaseLV
+  -- CaseLW
+  -- Case1X
+  -- CaseKG
+  -- CaseKH
+  -- CaseKI
+  -- CaseIP
+  -- CaseLX
+  -- CaseLY
+  -- CaseLZ
+  -- CaseKJ
+  -- CaseKK
+  -- CaseKL
+  -- CaseIQ
+  -- CaseMA
+  -- CaseMB
+  -- CaseMC
+  -- CaseKM
+  -- CaseKN
+  -- CaseKO
+  -- CaseIR
+  -- CaseMD
+  -- CaseME
+  -- CaseMF
+  -- CaseKP
+  -- CaseKQ
+  -- CaseKR
+  -- CaseIS
+  -- CaseMG
+  -- CaseMH
+  -- CaseMI
+  -- CaseKS
+  -- CaseKT
+  -- CaseKU
+  -- CaseIT
+  -- CaseMJ
+  -- CaseMK
+  -- CaseML
+  -- CaseKV
+  -- CaseKW
+  -- CaseKX
+  -- CaseIU
+  -- CaseMM
+  -- CaseMN
+  -- CaseMO
+  -- CaseKY
+  -- CaseKZ
+  -- CaseLA
+  -- CaseIV
+  -- CaseMP
+  -- CaseMQ
+  -- CaseMR
+  -- CaseLB
+  -- CaseLC
+  -- CaseLD
+  -- CaseIW
+  -- CaseMS
+  -- CaseMT
+  -- CaseMU
+  -- CaseLE
+  -- CaseLF
+  -- CaseLG
+  -- CaseIX
+  -- CaseMV
+  -- CaseMW
+  -- CaseMX
+  -- CaseLH
+  -- CaseLI
+  -- CaseLJ
+  -- CaseMY
+  -- CaseMZ
+  -- CaseNA
+  -- CaseNB
+  -- CaseLK
+  -- CaseLL
+  -- CaseLM
+  -- CaseNC
+  -- CaseND
+  -- CaseNE
+  -- CaseNF
+  -- CaseLN
+  -- CaseLO
+  -- CaseLP
+  -- CaseIY
+  -- CaseNG
+  -- CaseNH
+  -- CaseNI
+  -- Case8G
+  -- Case8M
+  -- Case8T
+  -- CaseIZ
+  -- Case0U
+  -- CaseM7
+  -- Case0W
+  -- Case8U
+  -- Case8V
+  -- Case8W
+  -- CaseI0
+  -- Case0X
+  -- Case0Y
+  -- Case0Z
+  -- Case1P
+  -- Case1R
+  -- Case1S
+  -- CaseI1
+  -- Case2B
+  -- Case2C
+  -- Case2D
+  -- Case1T
+  -- Case1U
+  -- Case1V
+  -- CaseI2
+  -- Case2E
+  -- Case2F
+  -- Case2G
+  -- CaseLQ
+  -- CaseLR
+  -- CaseLS
+  -- CaseI3
+  -- CaseNJ
+  -- CaseNK
+  -- Case2H
+  -- Case0G
+  -- Case0H
+  -- Case0J
+  -- CaseI4
+  -- Case0K
+  -- Case0L
+  -- Case0M
+
+déclaration énumération CaseDeComposants:
+  # Constructions sur sol propre, dont composants | L9
+  -- L9
+  # Constructions sur sol d'autrui, dont composants | M1
+  -- M1
+  # Installations générales, agencements et aménagements des constructions,
+  # dont composants | M2
+  -- M2
+  # Installations techniques, matériel et outillage industriels, dont
+  # composants | M3
+  -- M3
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeComposants
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration structure CaseDesComposants:
+  donnée case_du_renvoi contenu CaseDeComposants
+  # La case de la valeur brute au début de l'exercice dont elle est une part.
+  donnée case_du_tableau contenu CaseDuTableau
+```
