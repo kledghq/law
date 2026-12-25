@@ -1,0 +1,136 @@
+> Module Cibs_l226_5
+
+## Code des impositions sur les biens et services, article L226-5
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre VI : CONSTATATION DU DROIT À DÉDUCTION ; Section 1 : Existence et étendue de la déduction_
+
+**What this article computes.** The amount of a complement or a reduction
+of the right to deduct the tax on a good or service, when it becomes due under
+the regularisation rules (scope MontantRégularisation): the right determined
+by the downstream operations given the use up to that moment (an input),
+corrected by the positive or negative amounts found before for the same good
+or service (the deduction first found and the earlier complements or
+reductions, inputs). For a good not used, the amount follows article L226-3,
+not held here (output déterminé_par_l226_3). Versions held: one section per version
+below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2265_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantRégularisation:
+  entrée date_appréciation contenu date
+  entrée bien_utilisé contenu booléen
+  # Droit à déduction déterminé en fonction des opérations d'aval, compte
+  # tenu de l'utilisation jusqu'au moment de l'exigibilité inclus.
+  entrée droit_déterminé contenu argent
+  # Montants constatés antérieurement pour le même bien ou service : la
+  # déduction initiale et les compléments (positifs) ou minorations
+  # (négatifs) antérieurs.
+  entrée montants_antérieurs contenu liste de argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déterminé_par_l226_3 contenu booléen
+  # Complément (positif) ou minoration (négatif) constaté.
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2265_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525019
+
+Le montant du droit à déduction de la taxe grevant un bien ou service qui est
+constaté lors de tout complément ou minoration de ce droit devenu exigible en
+application des dispositions de la section 2 du chapitre IV du présent titre
+relative aux régularisations, est déterminé en fonction des opérations d'aval
+dont ce bien ou service est l'intrant, compte tenu de son utilisation jusqu'à
+ce moment inclus, corrigé, le cas échéant, des montants positifs ou négatifs
+constatés antérieurement lors de l'exigibilité d'autres compléments ou
+minorations du droit à déduction se rapportant au même bien ou service.
+
+Si le bien n'a pas été utilisé, ce montant est déterminé dans les conditions
+prévues à l'article L. 226-3.
+
+```catala
+champ d'application MontantRégularisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Cibsl2265_2027_01_01 et bien_utilisé
+  # « Si le bien n'a pas été utilisé, ce montant est déterminé dans les
+  # conditions prévues à l'article L. 226-3. »
+  définition déterminé_par_l226_3 égal à
+    texte sous forme Cibsl2265_2027_01_01 et non bien_utilisé
+  # « déterminé en fonction des opérations d'aval [...] corrigé, le cas
+  # échéant, des montants positifs ou négatifs constatés antérieurement ».
+  définition montant égal à
+    si applicable
+    alors droit_déterminé - (somme argent de montants_antérieurs)
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontant:
+  résultat veille contenu MontantRégularisation
+  résultat minoration contenu MontantRégularisation
+  résultat complément contenu MontantRégularisation
+  résultat non_utilisé contenu MontantRégularisation
+  résultat gros contenu MontantRégularisation
+
+champ d'application TestMontant:
+  définition veille égal à résultat de MontantRégularisation avec {
+    -- date_appréciation: |2026-12-31| -- bien_utilisé: vrai
+    -- droit_déterminé: 800 € -- montants_antérieurs: [1 000 €] }
+  # Déduction initiale de 1 000 €, utilisation ouvrant droit à 80 %.
+  définition minoration égal à résultat de MontantRégularisation avec {
+    -- date_appréciation: |2027-01-01| -- bien_utilisé: vrai
+    -- droit_déterminé: 800 € -- montants_antérieurs: [1 000 €] }
+  # Après une minoration de 200 €, le droit remonte à 900 €.
+  définition complément égal à résultat de MontantRégularisation avec {
+    -- date_appréciation: |2027-12-31| -- bien_utilisé: vrai
+    -- droit_déterminé: 900 € -- montants_antérieurs: [1 000 €; -200 €] }
+  définition non_utilisé égal à résultat de MontantRégularisation avec {
+    -- date_appréciation: |2027-01-01| -- bien_utilisé: faux
+    -- droit_déterminé: 800 € -- montants_antérieurs: [1 000 €] }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de MontantRégularisation avec {
+    -- date_appréciation: |2027-06-30| -- bien_utilisé: vrai
+    -- droit_déterminé: 30 000 000 € -- montants_antérieurs: [21 474 836,48 €] }
+  assertion non veille.applicable et veille.montant = 0 €
+  assertion minoration.montant = -200 €
+  assertion complément.montant = 100 €
+  assertion non_utilisé.déterminé_par_l226_3 et non_utilisé.montant = 0 €
+  assertion gros.montant = 8 525 163,52 €
+```
