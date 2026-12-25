@@ -17,243 +17,184 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as solde2572ReleveTypes from "./Solde2572_releve_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 76, 11, 76, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P1 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 77, 12, 77, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P2 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 78, 12, 78, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P3 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 79, 12, 79, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P4 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 80, 12, 80, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P5 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 81, 12, 81, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P6 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 82, 12, 82, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P7 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 83, 12, 83, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P8 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 84, 12, 84, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P9 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 85, 12, 85, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P10 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 86, 12, 86, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P11 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 87, 12, 87, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P12 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 88, 12, 88, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P13 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 89, 12, 89, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P14 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 90, 12, 90, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P15 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 91, 12, 91, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P16 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 92, 12, 92, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P17 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 93, 12, 93, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P18 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 94, 12, 94, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P19 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 95, 12, 95, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P20 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 96, 12, 96, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P21 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 97, 12, 97, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P22 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 98, 12, 98, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P23 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 99, 12, 99, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P24 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 100, 12, 100, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P25 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 101, 12, 101, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P26 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 102, 12, 102, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P27 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 103, 12, 103, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P28 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 104, 12, 104, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P29 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 105, 12, 105, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P30 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 106, 12, 106, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P31 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 107, 12, 107, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P32 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 108, 12, 108, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P33 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 144, 12, 144, 16, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P34 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1350, 40, 1350, 80, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P35 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1353, 27, 1353, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P36 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1354, 27, 1354, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P37 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1357, 5, 1357, 89, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P38 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1361, 5, 1362, 32, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P39 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1365, 28, 1365, 55, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P40 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1370, 5, 1371, 32, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P41 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1374, 28, 1374, 56, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P42 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1379, 5, 1380, 32, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P43 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1383, 28, 1383, 56, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P44 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1387, 28, 1387, 54, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P45 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1388, 29, 1388, 57, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P46 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1389, 29, 1389, 57, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P47 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1393, 29, 1393, 88, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P48 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1395, 5, 1395, 79, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P49 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1400, 5, 1400, 72, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P50 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1402, 5, 1402, 72, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P51 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1406, 28, 1406, 87, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P52 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1407, 29, 1407, 91, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P53 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1408, 29, 1408, 91, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P54 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1413, 27, 1413, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P55 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1414, 27, 1414, 82, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P56 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1415, 29, 1415, 85, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P57 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1416, 29, 1416, 85, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P58 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1420, 28, 1420, 73, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P59 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1421, 29, 1421, 86, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P60 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1422, 29, 1422, 86, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P61 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1425, 29, 1425, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P62 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1426, 29, 1426, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P63 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1429, 29, 1429, 59, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P64 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1430, 29, 1430, 59, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P65 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1435, 5, 1436, 73, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P66 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1440, 5, 1440, 81, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P67 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1451, 5, 1464, 21, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P68 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1514, 12, 1514, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P69 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1517, 12, 1517, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P70 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1520, 12, 1520, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P71 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1521, 12, 1521, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P72 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1524, 12, 1524, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P73 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1525, 12, 1525, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P74 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1529, 12, 1529, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P75 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1530, 12, 1530, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P76 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1531, 12, 1531, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P77 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1536, 12, 1536, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P78 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1537, 12, 1537, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P79 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1538, 12, 1538, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P80 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1539, 12, 1539, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P81 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1542, 12, 1542, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P82 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1543, 12, 1543, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P83 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1544, 12, 1544, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P84 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1549, 28, 1570, 72, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P85 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1571, 28, 1571, 72, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P86 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1572, 28, 1572, 73, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P87 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1573, 28, 1573, 34, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P88 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1573, 28, 1573, 57, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P89 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1573, 44, 1573, 50, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P90 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1574, 28, 1574, 65, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P91 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1575, 30, 1575, 36, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P92 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1575, 30, 1575, 44, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P93 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1576, 30, 1576, 79, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P94 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1577, 28, 1577, 66, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P95 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1578, 28, 1578, 34, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P96 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1578, 28, 1578, 50, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P97 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1579, 27, 1579, 60, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P98 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1580, 30, 1580, 36, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P99 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1580, 30, 1580, 42, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P100 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1581, 30, 1581, 62, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P101 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1582, 27, 1582, 60, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P102 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1583, 27, 1583, 33, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P103 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1583, 27, 1583, 47, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P104 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1584, 28, 1584, 61, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P105 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1585, 28, 1585, 61, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P106 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1586, 28, 1586, 34, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P107 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1586, 28, 1586, 50, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P108 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1594, 12, 1594, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P109 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1599, 23, 1621, 4, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P110 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1622, 3, 1622, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P111 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1623, 3, 1623, 30, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P112 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1624, 3, 1624, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P113 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1625, 3, 1625, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P114 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1626, 3, 1626, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P115 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1627, 3, 1627, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P116 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1628, 3, 1628, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P117 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1629, 3, 1629, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P118 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1630, 3, 1630, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P119 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1634, 12, 1634, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P120 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1639, 23, 1661, 4, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P121 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1662, 3, 1662, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P122 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1663, 3, 1663, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P123 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1664, 3, 1664, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P124 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1665, 3, 1665, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P125 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1666, 3, 1666, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P126 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1667, 3, 1667, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P127 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1668, 3, 1668, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P128 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1669, 3, 1669, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P129 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1670, 3, 1670, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P130 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1671, 3, 1671, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P131 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1672, 3, 1672, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P132 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1673, 3, 1673, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P133 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1674, 3, 1674, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P134 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1675, 3, 1675, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P135 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1676, 3, 1676, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P136 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1680, 12, 1680, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P137 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1685, 23, 1707, 4, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P138 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1708, 3, 1708, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P139 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1709, 3, 1709, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P140 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1710, 3, 1710, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P141 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1711, 3, 1711, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P142 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1712, 3, 1712, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P143 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1713, 3, 1713, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P144 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1714, 3, 1714, 34, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P145 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1715, 3, 1715, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P146 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1716, 3, 1716, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P147 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1717, 3, 1717, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P148 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1718, 3, 1718, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P149 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1719, 3, 1719, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P150 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1723, 12, 1723, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P151 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1724, 12, 1724, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P152 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1727, 23, 1727, 74, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P153 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1728, 3, 1728, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P154 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1728, 13, 1728, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P155 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1729, 23, 1729, 73, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P156 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1730, 3, 1730, 26, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P157 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1730, 13, 1730, 26, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P158 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1736, 12, 1736, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P159 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1740, 23, 1766, 49, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P160 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1767, 3, 1767, 21, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P161 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1768, 3, 1768, 25, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P162 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1771, 3, 1771, 37, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P163 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1772, 3, 1772, 39, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P164 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1773, 3, 1773, 37, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P165 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1774, 3, 1774, 34, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P166 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1775, 3, 1775, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P167 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1776, 3, 1776, 30, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P168 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1777, 3, 1777, 38, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P169 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1778, 3, 1778, 29, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P170 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1779, 3, 1779, 29, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P171 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1780, 3, 1780, 34, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P172 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1781, 3, 1781, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P173 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1782, 3, 1782, 39, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P174 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1783, 3, 1783, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P175 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1784, 3, 1784, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-
-export type LigneDuReleve =
-  | R.Enum<"RIA01", R.Unit>
-  | R.Enum<"RIA02", R.Unit>
-  | R.Enum<"RIA05", R.Unit>
-  | R.Enum<"RIIA05", R.Unit>
-  | R.Enum<"RIIA06", R.Unit>
-  | R.Enum<"RIIB22", R.Unit>
-  | R.Enum<"RIIB23", R.Unit>
-  | R.Enum<"RIIC24", R.Unit>
-  | R.Enum<"RIIC25", R.Unit>
-  | R.Enum<"RIID01", R.Unit>
-  | R.Enum<"RIIIA01", R.Unit>
-  | R.Enum<"RIIIA03", R.Unit>
-  | R.Enum<"RIVA02", R.Unit>;
-export const LigneDuReleve = {
-  RIA01: (v: R.Unit): LigneDuReleve => R.inj("RIA01", v, 0),
-  RIA02: (v: R.Unit): LigneDuReleve => R.inj("RIA02", v, 1),
-  RIA05: (v: R.Unit): LigneDuReleve => R.inj("RIA05", v, 2),
-  RIIA05: (v: R.Unit): LigneDuReleve => R.inj("RIIA05", v, 3),
-  RIIA06: (v: R.Unit): LigneDuReleve => R.inj("RIIA06", v, 4),
-  RIIB22: (v: R.Unit): LigneDuReleve => R.inj("RIIB22", v, 5),
-  RIIB23: (v: R.Unit): LigneDuReleve => R.inj("RIIB23", v, 6),
-  RIIC24: (v: R.Unit): LigneDuReleve => R.inj("RIIC24", v, 7),
-  RIIC25: (v: R.Unit): LigneDuReleve => R.inj("RIIC25", v, 8),
-  RIID01: (v: R.Unit): LigneDuReleve => R.inj("RIID01", v, 9),
-  RIIIA01: (v: R.Unit): LigneDuReleve => R.inj("RIIIA01", v, 10),
-  RIIIA03: (v: R.Unit): LigneDuReleve => R.inj("RIIIA03", v, 11),
-  RIVA02: (v: R.Unit): LigneDuReleve => R.inj("RIVA02", v, 12),
-} as const
-
-export type CodeImprime =
-  | R.Enum<"IA01", R.Unit>
-  | R.Enum<"IA02", R.Unit>
-  | R.Enum<"IA05", R.Unit>
-  | R.Enum<"IIA05", R.Unit>
-  | R.Enum<"IIA06", R.Unit>
-  | R.Enum<"IIB22", R.Unit>
-  | R.Enum<"IIB23", R.Unit>
-  | R.Enum<"IIC24", R.Unit>
-  | R.Enum<"IIC25", R.Unit>
-  | R.Enum<"IID01", R.Unit>
-  | R.Enum<"IIIA01", R.Unit>
-  | R.Enum<"IIIA03", R.Unit>
-  | R.Enum<"IVA02", R.Unit>;
-export const CodeImprime = {
-  IA01: (v: R.Unit): CodeImprime => R.inj("IA01", v, 0),
-  IA02: (v: R.Unit): CodeImprime => R.inj("IA02", v, 1),
-  IA05: (v: R.Unit): CodeImprime => R.inj("IA05", v, 2),
-  IIA05: (v: R.Unit): CodeImprime => R.inj("IIA05", v, 3),
-  IIA06: (v: R.Unit): CodeImprime => R.inj("IIA06", v, 4),
-  IIB22: (v: R.Unit): CodeImprime => R.inj("IIB22", v, 5),
-  IIB23: (v: R.Unit): CodeImprime => R.inj("IIB23", v, 6),
-  IIC24: (v: R.Unit): CodeImprime => R.inj("IIC24", v, 7),
-  IIC25: (v: R.Unit): CodeImprime => R.inj("IIC25", v, 8),
-  IID01: (v: R.Unit): CodeImprime => R.inj("IID01", v, 9),
-  IIIA01: (v: R.Unit): CodeImprime => R.inj("IIIA01", v, 10),
-  IIIA03: (v: R.Unit): CodeImprime => R.inj("IIIA03", v, 11),
-  IVA02: (v: R.Unit): CodeImprime => R.inj("IVA02", v, 12),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 78, 11, 78, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P1 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 79, 12, 79, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P2 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 80, 12, 80, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P3 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 81, 12, 81, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P4 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 82, 12, 82, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P5 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 83, 12, 83, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P6 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 84, 12, 84, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P7 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 85, 12, 85, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P8 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 86, 12, 86, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P9 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 87, 12, 87, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P10 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 88, 12, 88, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P11 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 89, 12, 89, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P12 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 90, 12, 90, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P13 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 91, 12, 91, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P14 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 92, 12, 92, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P15 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 93, 12, 93, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P16 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 94, 12, 94, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P17 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 95, 12, 95, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P18 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 96, 12, 96, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P19 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 97, 12, 97, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P20 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 98, 12, 98, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P21 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 99, 12, 99, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P22 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 100, 12, 100, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P23 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 101, 12, 101, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P24 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 102, 12, 102, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P25 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 103, 12, 103, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P26 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 104, 12, 104, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P27 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 105, 12, 105, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P28 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 106, 12, 106, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P29 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 107, 12, 107, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P30 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 108, 12, 108, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P31 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 109, 12, 109, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P32 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 110, 12, 110, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P33 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 115, 12, 115, 16, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P34 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1321, 40, 1321, 80, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P35 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1324, 27, 1324, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P36 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1325, 27, 1325, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P37 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1328, 5, 1328, 89, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P38 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1332, 5, 1333, 32, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P39 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1336, 28, 1336, 55, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P40 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1341, 5, 1342, 32, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P41 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1345, 28, 1345, 56, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P42 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1350, 5, 1351, 32, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P43 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1354, 28, 1354, 56, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P44 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1358, 28, 1358, 54, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P45 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1359, 29, 1359, 57, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P46 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1360, 29, 1360, 57, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P47 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1364, 29, 1364, 88, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P48 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1366, 5, 1366, 79, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P49 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1371, 5, 1371, 72, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P50 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1373, 5, 1373, 72, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P51 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1377, 28, 1377, 87, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P52 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1378, 29, 1378, 91, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P53 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1379, 29, 1379, 91, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P54 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1384, 27, 1384, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P55 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1385, 27, 1385, 82, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P56 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1386, 29, 1386, 85, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P57 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1387, 29, 1387, 85, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P58 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1391, 28, 1391, 73, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P59 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1392, 29, 1392, 86, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P60 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1393, 29, 1393, 86, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P61 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1396, 29, 1396, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P62 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1397, 29, 1397, 76, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P63 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1400, 29, 1400, 59, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P64 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1401, 29, 1401, 59, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P65 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1406, 5, 1407, 73, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P66 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1411, 5, 1411, 81, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P67 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1422, 5, 1435, 21, ["Notice", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P68 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1485, 12, 1485, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P69 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1488, 12, 1488, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P70 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1491, 12, 1491, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P71 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1492, 12, 1492, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P72 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1495, 12, 1495, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P73 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1496, 12, 1496, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P74 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1500, 12, 1500, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P75 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1501, 12, 1501, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P76 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1502, 12, 1502, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P77 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1507, 12, 1507, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P78 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1508, 12, 1508, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P79 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1509, 12, 1509, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P80 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1510, 12, 1510, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P81 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1513, 12, 1513, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P82 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1514, 12, 1514, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P83 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1515, 12, 1515, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P84 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1520, 28, 1541, 72, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P85 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1542, 28, 1542, 72, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P86 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1543, 28, 1543, 73, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P87 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1544, 28, 1544, 34, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P88 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1544, 28, 1544, 57, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P89 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1544, 44, 1544, 50, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P90 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1545, 28, 1545, 65, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P91 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1546, 30, 1546, 36, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P92 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1546, 30, 1546, 44, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P93 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1547, 30, 1547, 79, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P94 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1548, 28, 1548, 66, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P95 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1549, 28, 1549, 34, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P96 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1549, 28, 1549, 50, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P97 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1550, 27, 1550, 60, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P98 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1551, 30, 1551, 36, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P99 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1551, 30, 1551, 42, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P100 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1552, 30, 1552, 62, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P101 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1553, 27, 1553, 60, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P102 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1554, 27, 1554, 33, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P103 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1554, 27, 1554, 47, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P104 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1555, 28, 1555, 61, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P105 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1556, 28, 1556, 61, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P106 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1557, 28, 1557, 34, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P107 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1557, 28, 1557, 50, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P108 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1565, 12, 1565, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P109 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1570, 23, 1592, 4, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P110 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1593, 3, 1593, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P111 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1594, 3, 1594, 30, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P112 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1595, 3, 1595, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P113 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1596, 3, 1596, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P114 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1597, 3, 1597, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P115 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1598, 3, 1598, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P116 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1599, 3, 1599, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P117 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1600, 3, 1600, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P118 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1601, 3, 1601, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P119 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1605, 12, 1605, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P120 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1610, 23, 1632, 4, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P121 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1633, 3, 1633, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P122 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1634, 3, 1634, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P123 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1635, 3, 1635, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P124 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1636, 3, 1636, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P125 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1637, 3, 1637, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P126 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1638, 3, 1638, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P127 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1639, 3, 1639, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P128 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1640, 3, 1640, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P129 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1641, 3, 1641, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P130 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1642, 3, 1642, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P131 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1643, 3, 1643, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P132 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1644, 3, 1644, 28, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P133 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1645, 3, 1645, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P134 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1646, 3, 1646, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P135 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1647, 3, 1647, 32, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P136 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1651, 12, 1651, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P137 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1656, 23, 1678, 4, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P138 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1679, 3, 1679, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P139 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1680, 3, 1680, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P140 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1681, 3, 1681, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P141 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1682, 3, 1682, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P142 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1683, 3, 1683, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P143 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1684, 3, 1684, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P144 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1685, 3, 1685, 34, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P145 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1686, 3, 1686, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P146 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1687, 3, 1687, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P147 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1688, 3, 1688, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P148 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1689, 3, 1689, 33, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P149 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1690, 3, 1690, 36, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P150 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1694, 12, 1694, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P151 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1695, 12, 1695, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P152 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1698, 23, 1698, 74, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P153 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1699, 3, 1699, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P154 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1699, 13, 1699, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P155 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1700, 23, 1700, 73, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P156 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1701, 3, 1701, 26, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P157 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1701, 13, 1701, 26, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P158 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1707, 12, 1707, 13, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P159 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1711, 23, 1737, 49, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P160 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1738, 3, 1738, 21, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P161 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1739, 3, 1739, 25, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P162 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1742, 3, 1742, 37, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P163 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1743, 3, 1743, 39, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P164 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1744, 3, 1744, 37, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P165 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1745, 3, 1745, 34, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P166 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1746, 3, 1746, 31, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P167 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1747, 3, 1747, 30, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P168 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1748, 3, 1748, 38, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P169 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1749, 3, 1749, 29, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P170 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1750, 3, 1750, 29, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P171 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1751, 3, 1751, 34, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P172 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1752, 3, 1752, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P173 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1753, 3, 1753, 39, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P174 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1754, 3, 1754, 27, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P175 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1755, 3, 1755, 35, ["Tests", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
 
 export interface ReleveDeSolde {
   readonly iA01: R.Money;
@@ -291,7 +232,7 @@ export interface ReleveDeSolde {
 }
 
 export interface CodeDeLaLigne {
-  readonly code: CodeImprime;
+  readonly code: solde2572ReleveTypes.CodeImprime;
 }
 
 export interface LignesComplementaires {
@@ -359,7 +300,7 @@ export interface ReleveDeSoldeIn {
 }
 
 export interface CodeDeLaLigneIn {
-  readonly ligneIn: LigneDuReleve;
+  readonly ligneIn: solde2572ReleveTypes.LigneDuReleve;
 }
 
 export interface LignesComplementairesIn {
@@ -813,11 +754,11 @@ export function releveDeSolde(releveDeSoldeIn: ReleveDeSoldeIn): ReleveDeSolde {
 }
 
 export function codeDeLaLigne(codeDeLaLigneIn: CodeDeLaLigneIn): CodeDeLaLigne {
-  let ligne!: LigneDuReleve;
-  let code!: CodeImprime;
-  let code__1!: CodeImprime;
-  let code__2!: R.Option<readonly [CodeImprime, R.SourcePosition]>;
-  let arg!: readonly [CodeImprime, R.SourcePosition];
+  let ligne!: solde2572ReleveTypes.LigneDuReleve;
+  let code!: solde2572ReleveTypes.CodeImprime;
+  let code__1!: solde2572ReleveTypes.CodeImprime;
+  let code__2!: R.Option<readonly [solde2572ReleveTypes.CodeImprime, R.SourcePosition]>;
+  let arg!: readonly [solde2572ReleveTypes.CodeImprime, R.SourcePosition];
   ligne = codeDeLaLigneIn.ligneIn;
   if (ligne.tag === "RIA01") {
     code__1 = R.inj("IA01", R.UNIT, 0);
@@ -835,28 +776,28 @@ export function codeDeLaLigne(codeDeLaLigneIn: CodeDeLaLigneIn): CodeDeLaLigne {
     code__1 = R.inj("IIA06", R.UNIT, 4);
   }
   else if (ligne.tag === "RIIB22") {
-    code__1 = R.inj("IIB22", R.UNIT, 5);
+    code__1 = R.inj("IIB22", R.UNIT, 6);
   }
   else if (ligne.tag === "RIIB23") {
-    code__1 = R.inj("IIB23", R.UNIT, 6);
+    code__1 = R.inj("IIB23", R.UNIT, 7);
   }
   else if (ligne.tag === "RIIC24") {
-    code__1 = R.inj("IIC24", R.UNIT, 7);
+    code__1 = R.inj("IIC24", R.UNIT, 8);
   }
   else if (ligne.tag === "RIIC25") {
-    code__1 = R.inj("IIC25", R.UNIT, 8);
+    code__1 = R.inj("IIC25", R.UNIT, 9);
   }
   else if (ligne.tag === "RIID01") {
-    code__1 = R.inj("IID01", R.UNIT, 9);
+    code__1 = R.inj("IID01", R.UNIT, 11);
   }
   else if (ligne.tag === "RIIIA01") {
-    code__1 = R.inj("IIIA01", R.UNIT, 10);
+    code__1 = R.inj("IIIA01", R.UNIT, 12);
   }
   else if (ligne.tag === "RIIIA03") {
-    code__1 = R.inj("IIIA03", R.UNIT, 11);
+    code__1 = R.inj("IIIA03", R.UNIT, 13);
   }
   else if (ligne.tag === "RIVA02") {
-    code__1 = R.inj("IVA02", R.UNIT, 12);
+    code__1 = R.inj("IVA02", R.UNIT, 14);
   }
   code__2 = R.present([code__1, loc[67]] as const);
   if (code__2.tag === "Absent") {
@@ -1379,7 +1320,7 @@ export function testCodesImprimes(testCodesImprimesIn: TestCodesImprimesIn): Tes
     arg = a__1.value;
     a = arg[0];
   }
-  if ((!R.eq(loc[154], c.code, R.inj("IIC25", R.UNIT, 8)))) {
+  if ((!R.eq(loc[154], c.code, R.inj("IIC25", R.UNIT, 9)))) {
     c;
     R.error("AssertionFailed", loc[153]);
   }
@@ -1884,7 +1825,7 @@ export const __tests: Record<string, () => unknown> = {
     let testCodesImprimes1!: TestCodesImprimes;
     let testCodesImprimesTest!: TestCodesImprimes;
     testCodesImprimes1 = testCodesImprimes({  });
-    if ((!R.eq(loc[33], testCodesImprimes1.c.code, R.inj("IIC25", R.UNIT, 8)))) {
+    if ((!R.eq(loc[33], testCodesImprimes1.c.code, R.inj("IIC25", R.UNIT, 9)))) {
       testCodesImprimes1;
       R.error("AssertionFailed", loc[33], "Automatic test for code: inconsistency between interpreter and runtime detected");
     }
@@ -1968,3 +1909,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Solde2572_releve_types.js'

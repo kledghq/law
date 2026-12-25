@@ -1,5 +1,7 @@
 > Module Solde2572_2025_releve
 
+> Usage de Solde2572_releve_types
+
 ## Formulaire n° 2572-SD 2025, relevé : Relevé de solde
 
 _Cerfa n° 12404*22, notice n° 51017#22, impots.gouv.fr, retrieved 2026-12-13: 2572-sd_4905.pdf, pages 1 à 2; 2572-sd_4906.pdf, pages 1 à 5._
@@ -114,41 +116,10 @@ déclaration champ d'application RelevéDeSolde:
   résultat case_13 contenu argent
   résultat case_14 contenu argent
 
-déclaration énumération LigneDuRelevé:
-  # Les résultats du champ RelevéDeSolde, sous leurs noms de 2026.
-  -- RIA01
-  -- RIA02
-  -- RIA05
-  -- RIIA05
-  -- RIIA06
-  -- RIIB22
-  -- RIIB23
-  -- RIIC24
-  -- RIIC25
-  -- RIID01
-  -- RIIIA01
-  -- RIIIA03
-  -- RIVA02
-
-déclaration énumération CodeImprimé:
-  -- IA01
-  -- IA02
-  -- IA05
-  -- IIA06
-  -- IIA07
-  -- IIB22
-  -- IIB23
-  -- IIC25
-  -- IIC26
-  -- IID01
-  -- IIIA01
-  -- IIIA03
-  -- IVA02
-
 déclaration champ d'application CodeDeLaLigne:
-  entrée ligne contenu LigneDuRelevé
+  entrée ligne contenu Solde2572_releve_types.LigneDuRelevé
   # Le code que le relevé imprime pour la ligne.
-  résultat code contenu CodeImprimé
+  résultat code contenu Solde2572_releve_types.CodeImprimé
 ```
 
 ### Formulaire
