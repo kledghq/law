@@ -1,0 +1,163 @@
+> Module Ca12_cadre_iii
+
+> Usage de Ca12_2025_cadre_iii
+
+> Usage de Ca12_2026_cadre_iii
+
+## Formulaire n° 3517-S-SD, cadre III : TVA nette, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca12_2025_cadre_iii, Ca12_2026_cadre_iii). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application TvaNette:
+  entrée millésime contenu entier
+  entrée ligne_19 contenu argent
+  entrée ligne_26 contenu argent
+  entrée acomptes_payés contenu argent
+  entrée acomptes_restant_à_payer contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iii.TvaNette
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iii.TvaNette
+  résultat ligne_28 contenu argent
+  résultat ligne_29 contenu argent
+  résultat ligne_30 contenu argent
+  résultat ligne_33 contenu argent
+  résultat ligne_34 contenu argent
+  résultat ligne_35 contenu argent
+```
+
+```catala
+champ d'application TvaNette:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iii.TvaNette avec {
+      -- ligne_19: ligne_19
+      -- ligne_26: ligne_26
+      -- acomptes_payés: acomptes_payés
+      -- acomptes_restant_à_payer: acomptes_restant_à_payer
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iii.TvaNette avec {
+      -- ligne_19: ligne_19
+      -- ligne_26: ligne_26
+      -- acomptes_payés: acomptes_payés
+      -- acomptes_restant_à_payer: acomptes_restant_à_payer
+    }) sinon Absent
+  définition ligne_28 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_28
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_28
+      -- Absent: impossible
+  définition ligne_29 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_29
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_29
+      -- Absent: impossible
+  définition ligne_30 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_30
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_30
+      -- Absent: impossible
+  définition ligne_33 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_33
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_33
+      -- Absent: impossible
+  définition ligne_34 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_34
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_34
+      -- Absent: impossible
+  définition ligne_35 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_35
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_35
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTvaNette:
+  résultat d_2025 contenu TvaNette
+  résultat m_2025 contenu Ca12_2025_cadre_iii.TvaNette
+  résultat d_2026 contenu TvaNette
+  résultat m_2026 contenu Ca12_2026_cadre_iii.TvaNette
+
+champ d'application TestTvaNette:
+  définition d_2025 égal à résultat de TvaNette avec {
+    -- millésime: 2025
+    -- ligne_19: 30 000 000 €
+    -- ligne_26: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iii.TvaNette avec {
+    -- ligne_19: 30 000 000 €
+    -- ligne_26: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+  }
+  assertion d_2025.ligne_28 = m_2025.ligne_28
+  assertion d_2025.ligne_29 = m_2025.ligne_29
+  assertion d_2025.ligne_30 = m_2025.ligne_30
+  assertion d_2025.ligne_33 = m_2025.ligne_33
+  assertion d_2025.ligne_34 = m_2025.ligne_34
+  assertion d_2025.ligne_35 = m_2025.ligne_35
+  définition d_2026 égal à résultat de TvaNette avec {
+    -- millésime: 2026
+    -- ligne_19: 30 000 000 €
+    -- ligne_26: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iii.TvaNette avec {
+    -- ligne_19: 30 000 000 €
+    -- ligne_26: 30 000 000 €
+    -- acomptes_payés: 30 000 000 €
+    -- acomptes_restant_à_payer: 30 000 000 €
+  }
+  assertion d_2026.ligne_28 = m_2026.ligne_28
+  assertion d_2026.ligne_29 = m_2026.ligne_29
+  assertion d_2026.ligne_30 = m_2026.ligne_30
+  assertion d_2026.ligne_33 = m_2026.ligne_33
+  assertion d_2026.ligne_34 = m_2026.ligne_34
+  assertion d_2026.ligne_35 = m_2026.ligne_35
+```
