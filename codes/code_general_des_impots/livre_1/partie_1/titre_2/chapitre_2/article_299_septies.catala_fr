@@ -1,5 +1,7 @@
 > Module Cgi_299_septies
 
+> Usage de Douanes_266_undecies
+
 ## Code général des impôts, article 299 septies
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre II : Taxe spéciale sur les activités bancaires et financières_
@@ -27,6 +29,15 @@ dates et les montants des acomptes relèvent d'un texte réglementaire que les
 données locales ne tiennent pas. La taxe exigible avant le 31 mars 2026 suit
 l'article 266 undecies du code des douanes ; la date d'appréciation est
 donc le jour où la taxe est devenue exigible.
+
+Le champ DéclarationÀLaDate dit où et quand se déclare la taxe générale
+sur les activités polluantes due au jour donné, et ses acomptes, par le
+texte en vigueur : l'article 266 undecies du code des douanes (module
+Douanes_266_undecies) jusqu'au 30 mars 2026, le présent article à compter du
+31 mars 2026. Le support et le régime sont nommés comme à l'article 266
+undecies ; le présent article ne fixe pas les jours des acomptes (liste
+vide). Sans texte en vigueur, le support est le service de recouvrement,
+sans date limite ni acompte (valeurs de repli, le code le dit).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -67,6 +78,25 @@ déclaration champ d'application Déclaration:
   résultat date_limite contenu optionnel de date
   résultat nombre_maximal_acomptes contenu entier
   # Les acomptes sont définis par voie réglementaire (II).
+  résultat acomptes_réglementaires contenu booléen
+
+déclaration énumération CodeDeLaDéclaration:
+  -- AucunCodeDeLaDéclaration
+  -- Article266Undecies
+  -- Article299Septies
+
+déclaration champ d'application DéclarationÀLaDate:
+  entrée date_appréciation contenu date
+  entrée régime_tva contenu Douanes_266_undecies.RégimeTva
+  # Taxe portant sur des déchets (article 266 undecies seulement).
+  entrée déchets contenu booléen
+  interne r_douanes contenu optionnel de Douanes_266_undecies.Déclaration
+  interne r_cgi contenu optionnel de Déclaration
+  résultat code contenu CodeDeLaDéclaration
+  résultat support contenu Douanes_266_undecies.Support
+  résultat date_limite contenu optionnel de date
+  résultat acomptes contenu liste de date
+  résultat nombre_maximal_acomptes contenu entier
   résultat acomptes_réglementaires contenu booléen
 ```
 
@@ -297,6 +327,73 @@ valeur ajoutée établi en France qui s'engage à remplir les formalités au nom
 et pour le compte du représenté et, le cas échéant, à acquitter la taxe à sa
 place.
 
+### Déclaration à une date, par le code en vigueur
+
+```catala
+champ d'application DéclarationÀLaDate:
+  définition code égal à
+    si date_appréciation >= |2026-03-31| alors
+      (si (résultat de TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte
+       alors AucunCodeDeLaDéclaration sinon Article299Septies)
+    sinon
+      (si (résultat de Douanes_266_undecies.TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte
+          sous forme Douanes_266_undecies.Texte.AucunTexte
+       alors AucunCodeDeLaDéclaration sinon Article266Undecies)
+  définition r_douanes égal à
+    si non (code sous forme Article266Undecies) alors Absent
+    sinon Présent contenu résultat de Douanes_266_undecies.Déclaration avec {
+    -- date_appréciation: date_appréciation -- régime_tva: régime_tva
+    -- déchets: déchets }
+  définition r_cgi égal à
+    si non (code sous forme Article299Septies) alors Absent
+    sinon Présent contenu résultat de Déclaration avec {
+    -- date_appréciation: date_appréciation
+    -- régime_tva:
+      (selon régime_tva sous forme
+       -- Douanes_266_undecies.RégimeTva.RéelNormal: RéelNormal
+       -- Douanes_266_undecies.RégimeTva.RéelSimplifié: RéelSimplifié
+       -- Douanes_266_undecies.RégimeTva.AutreCas: AutreCas) }
+  définition support égal à
+    selon r_cgi sous forme
+    -- Présent contenu c:
+      (selon c.support sous forme
+       -- TvaPremierTrimestreOuAvril:
+         Douanes_266_undecies.Support.TvaPremierTrimestreOuAvril
+       -- TvaAnnuelle: Douanes_266_undecies.Support.TvaAnnuelle
+       -- ServiceDeRecouvrement: Douanes_266_undecies.Support.ServiceDeRecouvrement)
+    -- Absent:
+      (selon r_douanes sous forme
+       -- Présent contenu d: d.support
+       -- Absent: Douanes_266_undecies.Support.ServiceDeRecouvrement)
+  définition date_limite égal à
+    selon r_cgi sous forme
+    -- Présent contenu c: c.date_limite
+    -- Absent:
+      (selon r_douanes sous forme
+       -- Présent contenu d: d.date_limite
+       -- Absent: Absent)
+  définition acomptes égal à
+    selon r_douanes sous forme
+    -- Présent contenu d: d.acomptes
+    -- Absent: []
+  définition nombre_maximal_acomptes égal à
+    selon r_cgi sous forme
+    -- Présent contenu c: c.nombre_maximal_acomptes
+    -- Absent:
+      (selon r_douanes sous forme
+       -- Présent contenu d: d.nombre_maximal_acomptes
+       -- Absent: 0)
+  définition acomptes_réglementaires égal à
+    selon r_cgi sous forme
+    -- Présent contenu c: c.acomptes_réglementaires
+    -- Absent:
+      (selon r_douanes sous forme
+       -- Présent contenu d: d.acomptes_réglementaires
+       -- Absent: faux)
+```
+
 ### Tests
 
 ```catala
@@ -339,4 +436,35 @@ champ d'application TestCalendrier:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2026-03-30| }).texte
   assertion avant sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationÀLaDate:
+  résultat normal_avant contenu DéclarationÀLaDate
+  résultat normal_après contenu DéclarationÀLaDate
+  résultat simplifié_2027 contenu DéclarationÀLaDate
+  résultat avant_2017 contenu DéclarationÀLaDate
+
+champ d'application TestDéclarationÀLaDate:
+  définition normal_avant égal à résultat de DéclarationÀLaDate avec {
+    -- date_appréciation: |2026-03-30|
+    -- régime_tva: Douanes_266_undecies.RégimeTva.RéelNormal -- déchets: faux }
+  définition normal_après égal à résultat de DéclarationÀLaDate avec {
+    -- date_appréciation: |2026-03-31|
+    -- régime_tva: Douanes_266_undecies.RégimeTva.RéelNormal -- déchets: faux }
+  définition simplifié_2027 égal à résultat de DéclarationÀLaDate avec {
+    -- date_appréciation: |2027-01-01|
+    -- régime_tva: Douanes_266_undecies.RégimeTva.RéelSimplifié -- déchets: faux }
+  définition avant_2017 égal à résultat de DéclarationÀLaDate avec {
+    -- date_appréciation: |2016-12-31|
+    -- régime_tva: Douanes_266_undecies.RégimeTva.RéelNormal -- déchets: faux }
+  assertion normal_avant.code sous forme Article266Undecies
+  assertion normal_après.code sous forme Article299Septies
+  assertion normal_après.acomptes = []
+  assertion simplifié_2027.code sous forme Article299Septies
+  # Le 2° (déclaration annuelle de TVA) est abrogé en 2027.
+  assertion simplifié_2027.support sous forme Douanes_266_undecies.Support.TvaPremierTrimestreOuAvril
+  assertion avant_2017.code sous forme AucunCodeDeLaDéclaration
+  assertion avant_2017.date_limite = Absent
 ```

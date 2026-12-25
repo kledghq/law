@@ -1,6 +1,11 @@
 > Module Cgi_299_quater
 
 > Usage de Cgi_299
+> Usage de Douanes_266_nonies
+> Usage de Douanes_266_sexies
+> Usage de Arrete_2022_12_13_820130_10_13
+> Usage de Arrete_2022_12_13_820130_10_14
+> Usage de Arrete_2022_12_13_820130_10_16
 
 ## Code général des impôts, article 299 quater
 
@@ -26,6 +31,20 @@ Le champ ComposanteDeLOpération donne la composante de l'article 299 dont
 relève une opération du tableau : les substances émises dans l'atmosphère,
 des émissions ; les lessives et les matériaux d'extraction, de leur
 composante. Avant la rédaction, AucunTexte et `prévue` est faux.
+
+Le champ TarifÀLaDate donne le tarif de la taxe générale sur les activités
+polluantes d'une opération, par le texte en vigueur au jour donné :
+l'article 266 nonies du code des douanes (module Douanes_266_nonies)
+jusqu'au 30 mars 2026, le présent article à compter du 31 mars 2026. Quand
+le texte prévoit l'opération sans donner son tarif de l'année, le tarif
+constaté par l'arrêté du 13 décembre 2022 (articles 10-13, 10-14 et 10-16)
+le remplace ; tarif_donné dit alors si l'un d'eux en constate un. Le résultat
+composantes donne les composantes de l'article 266 sexies auxquelles
+l'opération appartient. L'opération est nommée comme à l'article 266
+nonies ; une opération que le présent article ne reprend pas (stockage et
+traitement thermique de déchets, oxydes de soufre, acide chlorhydrique,
+lubrifiants) n'est pas prévue à compter du 31 mars 2026. Le montant minimal
+par installation n'est donné que par l'article 266 nonies.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -80,6 +99,35 @@ déclaration champ d'application ComposanteDeLOpération:
   interne texte contenu Texte
   résultat prévue contenu booléen
   résultat composante contenu Cgi_299.Composante
+
+déclaration énumération CodeDuTarif:
+  -- AucunCodeDuTarif
+  -- Article266Nonies
+  -- Article299Quater
+
+déclaration champ d'application TarifÀLaDate:
+  entrée date_appréciation contenu date
+  entrée opération contenu Douanes_266_nonies.Opération
+  interne opération_cgi contenu optionnel de Opération
+  interne r_douanes contenu Douanes_266_nonies.TarifTgap
+  interne arrêté_10_13 contenu Arrete_2022_12_13_820130_10_13.TarifDeLAnnée
+  interne arrêté_10_14 contenu Arrete_2022_12_13_820130_10_14.TarifDeLAnnée
+  interne arrêté_10_16 contenu Arrete_2022_12_13_820130_10_16.TarifDeLAnnée
+  interne prévu_code contenu booléen
+  interne donné_code contenu booléen
+  interne quotité_code contenu décimal
+  interne constaté contenu booléen
+  résultat code contenu CodeDuTarif
+  résultat prévu contenu booléen
+  résultat tarif_donné contenu booléen
+  # Tarif constaté par l'arrêté (vrai) ou donné par le code (faux).
+  résultat tarif_constaté_par_l_arrêté contenu booléen
+  résultat quotité contenu décimal
+  # Quotité du code, donnée ou de base.
+  résultat quotité_du_code contenu décimal
+  résultat unité contenu Douanes_266_nonies.Unité
+  résultat montant_minimal contenu argent
+  résultat composantes contenu liste de Douanes_266_sexies.Composante
 ```
 
 ### Texte applicable
@@ -369,6 +417,135 @@ exprimé en équivalent dioxyde d'azote hormis pour le protoxyde d'azote.
 8. Le seuil d'assujettissement des émissions de poussières totales en
 suspension mentionnées au 2 de l'article 299 est fixé à 5 tonnes par an.
 
+### Tarif d'une opération à une date, par le code en vigueur
+
+```catala
+champ d'application TarifÀLaDate:
+  définition opération_cgi égal à
+    selon opération sous forme
+    -- Douanes_266_nonies.Opération.ProtoxydeDAzote: Présent contenu ProtoxydeDAzote
+    -- Douanes_266_nonies.Opération.OxydesDAzote: Présent contenu OxydesDAzote
+    -- Douanes_266_nonies.Opération.ComposésOrganiquesVolatils: Présent contenu ComposésOrganiquesVolatils
+    -- Douanes_266_nonies.Opération.Poussières: Présent contenu Poussières
+    -- Douanes_266_nonies.Opération.Arsenic: Présent contenu Arsenic
+    -- Douanes_266_nonies.Opération.Sélénium: Présent contenu Sélénium
+    -- Douanes_266_nonies.Opération.Mercure: Présent contenu Mercure
+    -- Douanes_266_nonies.Opération.Benzène: Présent contenu Benzène
+    -- Douanes_266_nonies.Opération.HydrocarburesAromatiquesPolycycliques: Présent contenu HydrocarburesAromatiquesPolycycliques
+    -- Douanes_266_nonies.Opération.Plomb: Présent contenu Plomb
+    -- Douanes_266_nonies.Opération.Zinc: Présent contenu Zinc
+    -- Douanes_266_nonies.Opération.Chrome: Présent contenu Chrome
+    -- Douanes_266_nonies.Opération.Cuivre: Présent contenu Cuivre
+    -- Douanes_266_nonies.Opération.Nickel: Présent contenu Nickel
+    -- Douanes_266_nonies.Opération.Cadmium: Présent contenu Cadmium
+    -- Douanes_266_nonies.Opération.Vanadium: Présent contenu Vanadium
+    -- Douanes_266_nonies.Opération.LessivesMoinsDe5: Présent contenu LessivesMoinsDe5
+    -- Douanes_266_nonies.Opération.LessivesDe5À30: Présent contenu LessivesDe5À30
+    -- Douanes_266_nonies.Opération.LessivesPlusDe30: Présent contenu LessivesPlusDe30
+    -- Douanes_266_nonies.Opération.MatériauxExtraction: Présent contenu MatériauxExtraction
+    -- n'importe quel: Absent
+  définition code égal à
+    si date_appréciation >= |2026-03-31| alors
+      (si (résultat de TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte
+       alors AucunCodeDuTarif sinon Article299Quater)
+    sinon
+      (si (résultat de Douanes_266_nonies.TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte
+          sous forme Douanes_266_nonies.Texte.AucunTexte
+       alors AucunCodeDuTarif sinon Article266Nonies)
+  définition r_douanes égal à résultat de Douanes_266_nonies.TarifTgap avec {
+    -- date_appréciation: date_appréciation -- opération: opération }
+  définition arrêté_10_13 égal à
+    résultat de Arrete_2022_12_13_820130_10_13.TarifDeLAnnée avec {
+      -- date_appréciation: date_appréciation -- opération: opération }
+  définition arrêté_10_14 égal à
+    résultat de Arrete_2022_12_13_820130_10_14.TarifDeLAnnée avec {
+      -- date_appréciation: date_appréciation -- opération: opération }
+  définition arrêté_10_16 égal à
+    résultat de Arrete_2022_12_13_820130_10_16.TarifDeLAnnée avec {
+      -- date_appréciation: date_appréciation -- opération: opération }
+  définition prévu_code égal à
+    selon code sous forme
+    -- AucunCodeDuTarif: faux
+    -- Article266Nonies: r_douanes.prévu
+    -- Article299Quater:
+      (selon opération_cgi sous forme
+       -- Absent: faux
+       -- Présent contenu o:
+         (résultat de TarifTgap avec {
+           -- date_appréciation: date_appréciation -- opération: o }).prévu)
+  définition donné_code égal à
+    selon code sous forme
+    -- AucunCodeDuTarif: faux
+    -- Article266Nonies: r_douanes.tarif_donné
+    -- Article299Quater:
+      (selon opération_cgi sous forme
+       -- Absent: faux
+       -- Présent contenu o:
+         (résultat de TarifTgap avec {
+           -- date_appréciation: date_appréciation -- opération: o }).tarif_donné)
+  définition quotité_code égal à
+    selon code sous forme
+    -- AucunCodeDuTarif: 0,0
+    -- Article266Nonies: r_douanes.quotité
+    -- Article299Quater:
+      (selon opération_cgi sous forme
+       -- Absent: 0,0
+       -- Présent contenu o:
+         (résultat de TarifTgap avec {
+           -- date_appréciation: date_appréciation -- opération: o }).quotité)
+  définition constaté égal à
+    prévu_code et non donné_code et
+    (arrêté_10_13.constaté ou arrêté_10_14.constaté ou arrêté_10_16.constaté)
+  définition prévu égal à prévu_code
+  définition tarif_donné égal à donné_code ou constaté
+  définition tarif_constaté_par_l_arrêté égal à constaté
+  définition quotité_du_code égal à quotité_code
+  définition quotité égal à
+    si non constaté alors quotité_code
+    sinon si arrêté_10_13.constaté alors arrêté_10_13.tarif
+    sinon si arrêté_10_14.constaté alors arrêté_10_14.tarif
+    sinon arrêté_10_16.tarif
+  définition unité égal à
+    selon code sous forme
+    -- Article299Quater:
+      (selon opération_cgi sous forme
+       -- Absent: Douanes_266_nonies.Unité.Tonne
+       -- Présent contenu o:
+         (selon (résultat de TarifTgap avec {
+             -- date_appréciation: date_appréciation -- opération: o }).unité
+          sous forme
+          -- Kilogramme: Douanes_266_nonies.Unité.Kilogramme
+          -- Tonne: Douanes_266_nonies.Unité.Tonne))
+    -- n'importe quel: r_douanes.unité
+  définition montant_minimal égal à
+    selon code sous forme
+    -- Article266Nonies: r_douanes.montant_minimal
+    -- n'importe quel: 0 €
+  définition composantes égal à
+    selon code sous forme
+    -- AucunCodeDuTarif: []
+    -- Article266Nonies:
+      (résultat de Douanes_266_nonies.ComposantesDeLOpération avec {
+        -- date_appréciation: date_appréciation -- opération: opération }).composantes
+    -- Article299Quater:
+      (selon opération_cgi sous forme
+       -- Absent: []
+       -- Présent contenu o:
+         (si (résultat de ComposanteDeLOpération avec {
+               -- date_appréciation: date_appréciation -- opération: o }).prévue
+          alors
+            [selon (résultat de ComposanteDeLOpération avec {
+                -- date_appréciation: date_appréciation -- opération: o }).composante
+             sous forme
+             -- Cgi_299.Composante.Émissions: Douanes_266_sexies.Composante.Émissions
+             -- Cgi_299.Composante.Lessives: Douanes_266_sexies.Composante.Lessives
+             -- Cgi_299.Composante.MatériauxExtraction:
+               Douanes_266_sexies.Composante.MatériauxExtraction]
+          sinon []))
+```
+
 ### Tests
 
 ```catala
@@ -428,4 +605,41 @@ champ d'application TestComposante:
   assertion lessive.composante sous forme Cgi_299.Composante.Lessives
   assertion extraction.composante sous forme Cgi_299.Composante.MatériauxExtraction
   assertion non avant.prévue
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTarifÀLaDate:
+  résultat stockage_2026 contenu TarifÀLaDate
+  résultat stockage_après contenu TarifÀLaDate
+  résultat lessives_après contenu TarifÀLaDate
+  résultat lessives_avant contenu TarifÀLaDate
+  résultat avant_2018 contenu TarifÀLaDate
+
+champ d'application TestTarifÀLaDate:
+  # Le stockage de déchets quitte l'article 266 nonies le 1er mars 2026.
+  définition stockage_2026 égal à résultat de TarifÀLaDate avec {
+    -- date_appréciation: |2026-02-28|
+    -- opération: Douanes_266_nonies.Opération.StockageAutre }
+  définition stockage_après égal à résultat de TarifÀLaDate avec {
+    -- date_appréciation: |2026-03-31|
+    -- opération: Douanes_266_nonies.Opération.StockageAutre }
+  définition lessives_après égal à résultat de TarifÀLaDate avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Douanes_266_nonies.Opération.LessivesPlusDe30 }
+  définition lessives_avant égal à résultat de TarifÀLaDate avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Douanes_266_nonies.Opération.LessivesPlusDe30 }
+  définition avant_2018 égal à résultat de TarifÀLaDate avec {
+    -- date_appréciation: |2017-12-31|
+    -- opération: Douanes_266_nonies.Opération.LessivesPlusDe30 }
+  assertion stockage_2026.code sous forme Article266Nonies
+  assertion stockage_2026.prévu et stockage_2026.tarif_constaté_par_l_arrêté
+  assertion stockage_2026.quotité = 66,2 et stockage_2026.quotité_du_code = 65,0
+  assertion stockage_après.code sous forme Article299Quater
+  assertion non stockage_après.prévu et stockage_après.composantes = []
+  assertion lessives_après.prévu
+  assertion lessives_après.composantes = [Douanes_266_sexies.Composante.Lessives]
+  assertion lessives_avant.code sous forme Article299Quater
+  assertion avant_2018.code sous forme AucunCodeDuTarif et non avant_2018.prévu
 ```

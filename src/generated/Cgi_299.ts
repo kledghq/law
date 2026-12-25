@@ -17,29 +17,54 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as douanes266Sexies from "./Douanes_266_sexies.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 29, 12, 29, 17, ["Code général des impôts, article 299"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 47, 12, 47, 21, ["Code général des impôts, article 299"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 55, 27, 55, 37, ["Texte applicable", "Code général des impôts, article 299"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 60, 22, 60, 39, ["Texte applicable", "Code général des impôts, article 299"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 66, 5, 67, 57, ["Texte applicable", "Code général des impôts, article 299"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 70, 5, 74, 33, ["Texte applicable", "Code général des impôts, article 299"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 70, 10, 70, 15, ["Texte applicable", "Code général des impôts, article 299"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 201, 12, 201, 17, ["Tests", "Code général des impôts, article 299"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 205, 5, 206, 52, ["Tests", "Code général des impôts, article 299"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 207, 3, 207, 40, ["Tests", "Code général des impôts, article 299"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 213, 12, 213, 17, ["Tests", "Code général des impôts, article 299"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 214, 12, 214, 21, ["Tests", "Code général des impôts, article 299"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 215, 12, 215, 22, ["Tests", "Code général des impôts, article 299"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 216, 12, 216, 22, ["Tests", "Code général des impôts, article 299"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 219, 27, 221, 54, ["Tests", "Code général des impôts, article 299"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 222, 3, 222, 32, ["Tests", "Code général des impôts, article 299"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 223, 31, 225, 54, ["Tests", "Code général des impôts, article 299"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 226, 3, 226, 32, ["Tests", "Code général des impôts, article 299"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 227, 32, 229, 54, ["Tests", "Code général des impôts, article 299"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 230, 3, 230, 37, ["Tests", "Code général des impôts, article 299"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 231, 32, 233, 54, ["Tests", "Code général des impôts, article 299"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 234, 3, 234, 33, ["Tests", "Code général des impôts, article 299"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 41, 12, 41, 17, ["Code général des impôts, article 299"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 59, 12, 59, 21, ["Code général des impôts, article 299"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 74, 12, 74, 16, ["Code général des impôts, article 299"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 75, 12, 75, 29, ["Code général des impôts, article 299"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 76, 12, 76, 21, ["Code général des impôts, article 299"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 84, 27, 84, 37, ["Texte applicable", "Code général des impôts, article 299"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 89, 22, 89, 39, ["Texte applicable", "Code général des impôts, article 299"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 95, 5, 96, 57, ["Texte applicable", "Code général des impôts, article 299"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 99, 5, 103, 33, ["Texte applicable", "Code général des impôts, article 299"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 99, 10, 99, 15, ["Texte applicable", "Code général des impôts, article 299"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 230, 5, 235, 30, ["Redevable à une date, par le code en vigueur", "Code général des impôts, article 299"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 237, 5, 245, 49, ["Redevable à une date, par le code en vigueur", "Code général des impôts, article 299"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 247, 5, 254, 65, ["Redevable à une date, par le code en vigueur", "Code général des impôts, article 299"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 249, 30, 249, 44, ["Redevable à une date, par le code en vigueur", "Code général des impôts, article 299"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 256, 5, 270, 57, ["Redevable à une date, par le code en vigueur", "Code général des impôts, article 299"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 259, 14, 259, 28, ["Redevable à une date, par le code en vigueur", "Code général des impôts, article 299"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 278, 12, 278, 17, ["Tests", "Code général des impôts, article 299"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 282, 5, 283, 52, ["Tests", "Code général des impôts, article 299"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 284, 3, 284, 40, ["Tests", "Code général des impôts, article 299"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 290, 12, 290, 17, ["Tests", "Code général des impôts, article 299"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 291, 12, 291, 21, ["Tests", "Code général des impôts, article 299"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 292, 12, 292, 22, ["Tests", "Code général des impôts, article 299"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 293, 12, 293, 22, ["Tests", "Code général des impôts, article 299"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 296, 27, 298, 54, ["Tests", "Code général des impôts, article 299"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 299, 3, 299, 32, ["Tests", "Code général des impôts, article 299"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 300, 31, 302, 54, ["Tests", "Code général des impôts, article 299"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 303, 3, 303, 32, ["Tests", "Code général des impôts, article 299"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 304, 32, 306, 54, ["Tests", "Code général des impôts, article 299"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 307, 3, 307, 37, ["Tests", "Code général des impôts, article 299"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 308, 32, 310, 54, ["Tests", "Code général des impôts, article 299"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 311, 3, 311, 33, ["Tests", "Code général des impôts, article 299"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 317, 12, 317, 26, ["Tests", "Code général des impôts, article 299"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 318, 12, 318, 26, ["Tests", "Code général des impôts, article 299"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 319, 12, 319, 29, ["Tests", "Code général des impôts, article 299"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 320, 12, 320, 22, ["Tests", "Code général des impôts, article 299"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 323, 36, 326, 77, ["Tests", "Code général des impôts, article 299"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 327, 36, 330, 77, ["Tests", "Code général des impôts, article 299"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 331, 39, 334, 77, ["Tests", "Code général des impôts, article 299"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 335, 32, 338, 77, ["Tests", "Code général des impôts, article 299"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 339, 3, 339, 58, ["Tests", "Code général des impôts, article 299"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 340, 3, 340, 45, ["Tests", "Code général des impôts, article 299"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 341, 3, 341, 64, ["Tests", "Code général des impôts, article 299"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 342, 3, 342, 37, ["Tests", "Code général des impôts, article 299"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 343, 3, 343, 52, ["Tests", "Code général des impôts, article 299"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 344, 3, 344, 44, ["Tests", "Code général des impôts, article 299"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_2/article_299.catala_fr", 345, 3, 345, 81, ["Tests", "Code général des impôts, article 299"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -59,11 +84,27 @@ export const Composante = {
   MateriauxExtraction: (v: R.Unit): Composante => R.inj("MateriauxExtraction", v, 2),
 } as const
 
+export type CodeTgap =
+  | R.Enum<"AucunCodeTgap", R.Unit>
+  | R.Enum<"CodeDesDouanes", R.Unit>
+  | R.Enum<"CodeGeneralDesImpots", R.Unit>;
+export const CodeTgap = {
+  AucunCodeTgap: (v: R.Unit): CodeTgap => R.inj("AucunCodeTgap", v, 0),
+  CodeDesDouanes: (v: R.Unit): CodeTgap => R.inj("CodeDesDouanes", v, 1),
+  CodeGeneralDesImpots: (v: R.Unit): CodeTgap => R.inj("CodeGeneralDesImpots", v, 2),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface Redevable {
+  readonly redevable: boolean;
+}
+
+export interface RedevableALaDate {
+  readonly code: CodeTgap;
+  readonly composantePrevue: boolean;
   readonly redevable: boolean;
 }
 
@@ -78,6 +119,13 @@ export interface TestRedevables {
   readonly extraction: Redevable;
 }
 
+export interface TestRedevableALaDate {
+  readonly lessivesAvant: RedevableALaDate;
+  readonly lessivesApres: RedevableALaDate;
+  readonly lubrifiantsApres: RedevableALaDate;
+  readonly avant2018: RedevableALaDate;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -89,13 +137,24 @@ export interface RedevableIn {
   readonly auDelaDesSeuilsIn: boolean;
 }
 
+export interface RedevableALaDateIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly composanteIn: douanes266Sexies.Composante;
+  readonly activiteIn: boolean;
+  readonly auDelaDesSeuilsIn: boolean;
+  readonly dechetsPropresIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestRedevablesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21];
+export interface TestRedevableALaDateIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -106,12 +165,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 3, 31)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi299_2026_03_31", R.UNIT, 1), loc[3]] as const);
+    texte1 = R.present([R.inj("Cgi299_2026_03_31", R.UNIT, 1), loc[6]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[2]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -147,9 +206,9 @@ export function redevable(redevableIn: RedevableIn): Redevable {
   auDelaDesSeuils = redevableIn.auDelaDesSeuilsIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[4]] as const);
+  texte = R.present([result1.texte, loc[7]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -170,7 +229,7 @@ export function redevable(redevableIn: RedevableIn): Redevable {
   else if (composante.tag === "MateriauxExtraction") {
     redevable1__2 = true;
   }
-  redevable1__3 = R.present([((!redevable1__1) && (activite && redevable1__2)), loc[5]] as const);
+  redevable1__3 = R.present([((!redevable1__1) && (activite && redevable1__2)), loc[8]] as const);
   if (redevable1__3.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -179,6 +238,197 @@ export function redevable(redevableIn: RedevableIn): Redevable {
     redevable1 = arg[0];
   }
   return { redevable: redevable1 };
+}
+
+export function redevableALaDate(redevableALaDateIn: RedevableALaDateIn): RedevableALaDate {
+  let dateAppreciation!: R.CDate;
+  let composante!: douanes266Sexies.Composante;
+  let activite!: boolean;
+  let auDelaDesSeuils!: boolean;
+  let dechetsPropres!: boolean;
+  let composanteCgi!: R.Option<readonly [R.Option<Composante>, R.SourcePosition]>;
+  let composanteCgi__1!: R.Option<Composante>;
+  let code!: CodeTgap;
+  let code__1!: CodeTgap;
+  let code1!: boolean;
+  let result!: any;
+  let result1!: any;
+  let code1__1!: any;
+  let code__2!: R.Option<readonly [CodeTgap, R.SourcePosition]>;
+  let arg!: any;
+  let composantePrevue!: boolean;
+  let composantePrevue__1!: boolean;
+  let composantePrevue1!: R.Option<Composante>;
+  let x1!: Composante;
+  let composantePrevue__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let redevable1!: boolean;
+  let redevable1__1!: boolean;
+  let redevable11!: R.Option<Composante>;
+  let c!: Composante;
+  let redevable1__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = redevableALaDateIn.dateAppreciationIn;
+  composante = redevableALaDateIn.composanteIn;
+  activite = redevableALaDateIn.activiteIn;
+  auDelaDesSeuils = redevableALaDateIn.auDelaDesSeuilsIn;
+  dechetsPropres = redevableALaDateIn.dechetsPropresIn;
+  if (composante.tag === "ReceptionDechets") {
+    composanteCgi__1 = R.absent;
+  }
+  else if (composante.tag === "TransfertDechets") {
+    composanteCgi__1 = R.absent;
+  }
+  else if (composante.tag === "DechetsRadioactifsMetalliques") {
+    composanteCgi__1 = R.absent;
+  }
+  else if (composante.tag === "Emissions") {
+    composanteCgi__1 = R.present(R.inj("Emissions", R.UNIT, 0));
+  }
+  else if (composante.tag === "Lubrifiants") {
+    composanteCgi__1 = R.absent;
+  }
+  else if (composante.tag === "Lessives") {
+    composanteCgi__1 = R.present(R.inj("Lessives", R.UNIT, 1));
+  }
+  else if (composante.tag === "MateriauxExtraction") {
+    composanteCgi__1 = R.present(R.inj("MateriauxExtraction", R.UNIT, 2));
+  }
+  composanteCgi = R.present([composanteCgi__1, loc[10]] as const);
+  if ((R.compareDate(dateAppreciation, R.date(2026, 3, 31)) >= 0)) {
+    result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+    result1 = { texte: result.texte };
+    code1__1 = result1.texte;
+    if (code1__1.tag === "AucunTexte") {
+      code1 = true;
+    }
+    else if (code1__1.tag === "Cgi299_2026_03_31") {
+      code1 = false;
+    }
+    if (code1) {
+      code__1 = R.inj("AucunCodeTgap", R.UNIT, 0);
+    } else {
+       code__1 = R.inj("CodeGeneralDesImpots", R.UNIT, 2);
+    }
+  } else {
+     result = douanes266Sexies.texteApplicable({ dateAppreciationIn: dateAppreciation });
+     result1 = { texte: result.texte };
+     code1__1 = result1.texte;
+     if (code1__1.tag === "AucunTexte") {
+       code1 = true;
+     }
+     else if (code1__1.tag === "Douanes266sexies2018_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2019_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2019_03_06") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2020_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2020_12_31") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2022_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2023_01_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2023_12_31") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2025_02_16") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2025_03_01") {
+       code1 = false;
+     }
+     else if (code1__1.tag === "Douanes266sexies2026_03_01") {
+       code1 = false;
+     }
+     if (code1) {
+       code__1 = R.inj("AucunCodeTgap", R.UNIT, 0);
+     } else {
+        code__1 = R.inj("CodeDesDouanes", R.UNIT, 1);
+     }
+  }
+  code__2 = R.present([code__1, loc[11]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  if (code.tag === "AucunCodeTgap") {
+    composantePrevue__1 = false;
+  }
+  else if (code.tag === "CodeDesDouanes") {
+    result = douanes266Sexies.redevable({ dateAppreciationIn: dateAppreciation, composanteIn: composante, activiteIn: activite, auDelaDesSeuilsIn: auDelaDesSeuils, dechetsPropresIn: dechetsPropres });
+    result1 = { composantePrevue: result.composantePrevue, redevable: result.redevable };
+    composantePrevue__1 = result1.composantePrevue;
+  }
+  else if (code.tag === "CodeGeneralDesImpots") {
+    if (composanteCgi.tag === "Absent") {
+      R.error("NoValue", loc[13]);
+    }
+    else if (composanteCgi.tag === "Present") {
+      arg = composanteCgi.value;
+      composantePrevue1 = arg[0];
+    }
+    if (composantePrevue1.tag === "Absent") {
+      composantePrevue__1 = false;
+    }
+    else if (composantePrevue1.tag === "Present") {
+      x1 = composantePrevue1.value;
+      composantePrevue__1 = true;
+    }
+  }
+  composantePrevue__2 = R.present([composantePrevue__1, loc[12]] as const);
+  if (composantePrevue__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (composantePrevue__2.tag === "Present") {
+    arg = composantePrevue__2.value;
+    composantePrevue = arg[0];
+  }
+  if (code.tag === "AucunCodeTgap") {
+    redevable1__1 = false;
+  }
+  else if (code.tag === "CodeDesDouanes") {
+    result = douanes266Sexies.redevable({ dateAppreciationIn: dateAppreciation, composanteIn: composante, activiteIn: activite, auDelaDesSeuilsIn: auDelaDesSeuils, dechetsPropresIn: dechetsPropres });
+    result1 = { composantePrevue: result.composantePrevue, redevable: result.redevable };
+    redevable1__1 = result1.redevable;
+  }
+  else if (code.tag === "CodeGeneralDesImpots") {
+    if (composanteCgi.tag === "Absent") {
+      R.error("NoValue", loc[15]);
+    }
+    else if (composanteCgi.tag === "Present") {
+      arg = composanteCgi.value;
+      redevable11 = arg[0];
+    }
+    if (redevable11.tag === "Absent") {
+      redevable1__1 = false;
+    }
+    else if (redevable11.tag === "Present") {
+      c = redevable11.value;
+      result = redevable({ dateAppreciationIn: dateAppreciation, composanteIn: c, activiteIn: activite, auDelaDesSeuilsIn: auDelaDesSeuils });
+      result1 = { redevable: result.redevable };
+      redevable1__1 = result1.redevable;
+    }
+  }
+  redevable1__2 = R.present([redevable1__1, loc[14]] as const);
+  if (redevable1__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (redevable1__2.tag === "Present") {
+    arg = redevable1__2.value;
+    redevable1 = arg[0];
+  }
+  return { code: code, composantePrevue: composantePrevue, redevable: redevable1 };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -190,9 +440,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 3, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[8]] as const);
+  texte__1 = R.present([result1.texte, loc[17]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[16]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -206,7 +456,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[18]);
   }
   return { texte: texte };
 }
@@ -231,9 +481,9 @@ export function testRedevables(testRedevablesIn: TestRedevablesIn): TestRedevabl
   let extraction__1!: R.Option<readonly [Redevable, R.SourcePosition]>;
   result = redevable({ dateAppreciationIn: R.date(2026, 3, 30), composanteIn: R.inj("Lessives", R.UNIT, 1), activiteIn: true, auDelaDesSeuilsIn: false });
   result1 = { redevable: result.redevable };
-  avant__1 = R.present([result1, loc[14]] as const);
+  avant__1 = R.present([result1, loc[23]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[19]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -241,9 +491,9 @@ export function testRedevables(testRedevablesIn: TestRedevablesIn): TestRedevabl
   }
   result__1 = redevable({ dateAppreciationIn: R.date(2026, 3, 31), composanteIn: R.inj("Emissions", R.UNIT, 0), activiteIn: true, auDelaDesSeuilsIn: true });
   result1__1 = { redevable: result__1.redevable };
-  emissions__1 = R.present([result1__1, loc[16]] as const);
+  emissions__1 = R.present([result1__1, loc[25]] as const);
   if (emissions__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[20]);
   }
   else if (emissions__1.tag === "Present") {
     arg = emissions__1.value;
@@ -251,9 +501,9 @@ export function testRedevables(testRedevablesIn: TestRedevablesIn): TestRedevabl
   }
   result__2 = redevable({ dateAppreciationIn: R.date(2026, 6, 30), composanteIn: R.inj("Emissions", R.UNIT, 0), activiteIn: true, auDelaDesSeuilsIn: false });
   result1__2 = { redevable: result__2.redevable };
-  sousSeuil__1 = R.present([result1__2, loc[18]] as const);
+  sousSeuil__1 = R.present([result1__2, loc[27]] as const);
   if (sousSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[21]);
   }
   else if (sousSeuil__1.tag === "Present") {
     arg = sousSeuil__1.value;
@@ -261,9 +511,9 @@ export function testRedevables(testRedevablesIn: TestRedevablesIn): TestRedevabl
   }
   result__3 = redevable({ dateAppreciationIn: R.date(2027, 1, 1), composanteIn: R.inj("MateriauxExtraction", R.UNIT, 2), activiteIn: true, auDelaDesSeuilsIn: false });
   result1__3 = { redevable: result__3.redevable };
-  extraction__1 = R.present([result1__3, loc[20]] as const);
+  extraction__1 = R.present([result1__3, loc[29]] as const);
   if (extraction__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[22]);
   }
   else if (extraction__1.tag === "Present") {
     arg = extraction__1.value;
@@ -271,21 +521,146 @@ export function testRedevables(testRedevablesIn: TestRedevablesIn): TestRedevabl
   }
   if ((!(!avant.redevable))) {
     avant;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[24]);
   }
   if ((!emissions.redevable)) {
     emissions;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(!sousSeuil.redevable))) {
     sousSeuil;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[28]);
   }
   if ((!extraction.redevable)) {
     extraction;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[30]);
   }
   return { avant: avant, emissions: emissions, sousSeuil: sousSeuil, extraction: extraction };
+}
+
+export function testRedevableALaDate(testRedevableALaDateIn: TestRedevableALaDateIn): TestRedevableALaDate {
+  let lessivesAvant!: RedevableALaDate;
+  let result!: RedevableALaDate;
+  let result1!: RedevableALaDate;
+  let lessivesAvant__1!: R.Option<readonly [RedevableALaDate, R.SourcePosition]>;
+  let arg!: readonly [RedevableALaDate, R.SourcePosition];
+  let lessivesApres!: RedevableALaDate;
+  let result__1!: RedevableALaDate;
+  let result1__1!: RedevableALaDate;
+  let lessivesApres__1!: R.Option<readonly [RedevableALaDate, R.SourcePosition]>;
+  let lubrifiantsApres!: RedevableALaDate;
+  let result__2!: RedevableALaDate;
+  let result1__2!: RedevableALaDate;
+  let lubrifiantsApres__1!: R.Option<readonly [RedevableALaDate, R.SourcePosition]>;
+  let avant2018!: RedevableALaDate;
+  let result__3!: RedevableALaDate;
+  let result1__3!: RedevableALaDate;
+  let avant2018__1!: R.Option<readonly [RedevableALaDate, R.SourcePosition]>;
+  let testRedevableALaDate__1!: boolean;
+  let testRedevableALaDate1!: CodeTgap;
+  let testRedevableALaDate__2!: boolean;
+  let testRedevableALaDate2!: CodeTgap;
+  let testRedevableALaDate__3!: boolean;
+  let testRedevableALaDate3!: CodeTgap;
+  result = redevableALaDate({ dateAppreciationIn: R.date(2026, 3, 30), composanteIn: R.inj("Lessives", R.UNIT, 5), activiteIn: true, auDelaDesSeuilsIn: true, dechetsPropresIn: false });
+  result1 = { code: result.code, composantePrevue: result.composantePrevue, redevable: result.redevable };
+  lessivesAvant__1 = R.present([result1, loc[35]] as const);
+  if (lessivesAvant__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (lessivesAvant__1.tag === "Present") {
+    arg = lessivesAvant__1.value;
+    lessivesAvant = arg[0];
+  }
+  result__1 = redevableALaDate({ dateAppreciationIn: R.date(2026, 3, 31), composanteIn: R.inj("Lessives", R.UNIT, 5), activiteIn: true, auDelaDesSeuilsIn: true, dechetsPropresIn: false });
+  result1__1 = { code: result__1.code, composantePrevue: result__1.composantePrevue, redevable: result__1.redevable };
+  lessivesApres__1 = R.present([result1__1, loc[36]] as const);
+  if (lessivesApres__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (lessivesApres__1.tag === "Present") {
+    arg = lessivesApres__1.value;
+    lessivesApres = arg[0];
+  }
+  result__2 = redevableALaDate({ dateAppreciationIn: R.date(2027, 1, 1), composanteIn: R.inj("Lubrifiants", R.UNIT, 4), activiteIn: true, auDelaDesSeuilsIn: true, dechetsPropresIn: false });
+  result1__2 = { code: result__2.code, composantePrevue: result__2.composantePrevue, redevable: result__2.redevable };
+  lubrifiantsApres__1 = R.present([result1__2, loc[37]] as const);
+  if (lubrifiantsApres__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (lubrifiantsApres__1.tag === "Present") {
+    arg = lubrifiantsApres__1.value;
+    lubrifiantsApres = arg[0];
+  }
+  result__3 = redevableALaDate({ dateAppreciationIn: R.date(2017, 12, 31), composanteIn: R.inj("Lessives", R.UNIT, 5), activiteIn: true, auDelaDesSeuilsIn: true, dechetsPropresIn: false });
+  result1__3 = { code: result__3.code, composantePrevue: result__3.composantePrevue, redevable: result__3.redevable };
+  avant2018__1 = R.present([result1__3, loc[38]] as const);
+  if (avant2018__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (avant2018__1.tag === "Present") {
+    arg = avant2018__1.value;
+    avant2018 = arg[0];
+  }
+  testRedevableALaDate1 = lessivesAvant.code;
+  if (testRedevableALaDate1.tag === "AucunCodeTgap") {
+    testRedevableALaDate__1 = false;
+  }
+  else if (testRedevableALaDate1.tag === "CodeDesDouanes") {
+    testRedevableALaDate__1 = true;
+  }
+  else if (testRedevableALaDate1.tag === "CodeGeneralDesImpots") {
+    testRedevableALaDate__1 = false;
+  }
+  if ((!testRedevableALaDate__1)) {
+    lessivesAvant;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!lessivesAvant.composantePrevue)) {
+    lessivesAvant;
+    R.error("AssertionFailed", loc[40]);
+  }
+  testRedevableALaDate2 = lessivesApres.code;
+  if (testRedevableALaDate2.tag === "AucunCodeTgap") {
+    testRedevableALaDate__2 = false;
+  }
+  else if (testRedevableALaDate2.tag === "CodeDesDouanes") {
+    testRedevableALaDate__2 = false;
+  }
+  else if (testRedevableALaDate2.tag === "CodeGeneralDesImpots") {
+    testRedevableALaDate__2 = true;
+  }
+  if ((!testRedevableALaDate__2)) {
+    lessivesApres;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!lessivesApres.redevable)) {
+    lessivesApres;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(!lubrifiantsApres.composantePrevue))) {
+    lubrifiantsApres;
+    R.error("AssertionFailed", loc[43]);
+  }
+  if ((!(!lubrifiantsApres.redevable))) {
+    lubrifiantsApres;
+    R.error("AssertionFailed", loc[44]);
+  }
+  testRedevableALaDate3 = avant2018.code;
+  if (testRedevableALaDate3.tag === "AucunCodeTgap") {
+    testRedevableALaDate__3 = (!avant2018.redevable);
+  }
+  else if (testRedevableALaDate3.tag === "CodeDesDouanes") {
+    testRedevableALaDate__3 = false;
+  }
+  else if (testRedevableALaDate3.tag === "CodeGeneralDesImpots") {
+    testRedevableALaDate__3 = false;
+  }
+  if ((!testRedevableALaDate__3)) {
+    avant2018;
+    R.error("AssertionFailed", loc[45]);
+  }
+  return { lessivesAvant: lessivesAvant, lessivesApres: lessivesApres, lubrifiantsApres: lubrifiantsApres, avant2018: avant2018 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -294,9 +669,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[7], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[16], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -323,6 +698,61 @@ export const __tests: Record<string, () => unknown> = {
     }
     testRedevablesTest = testRedevables1;
     return testRedevablesTest;
+  },
+  "TestRedevableÀLaDate": () => {
+    let testRedevableALaDate1!: TestRedevableALaDate;
+    let testRedevableALaDateTest!: TestRedevableALaDate;
+    testRedevableALaDate1 = testRedevableALaDate({  });
+    if ((!R.eq(loc[2], testRedevableALaDate1.lessivesAvant.code, R.inj("CodeDesDouanes", R.UNIT, 1)))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[2], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.lessivesAvant.composantePrevue === true))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[3], "Automatic test for composante_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.lessivesAvant.redevable === true))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedevableALaDate1.lessivesApres.code, R.inj("CodeGeneralDesImpots", R.UNIT, 2)))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[2], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.lessivesApres.composantePrevue === true))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[3], "Automatic test for composante_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.lessivesApres.redevable === true))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedevableALaDate1.lubrifiantsApres.code, R.inj("CodeGeneralDesImpots", R.UNIT, 2)))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[2], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.lubrifiantsApres.composantePrevue === false))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[3], "Automatic test for composante_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.lubrifiantsApres.redevable === false))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedevableALaDate1.avant2018.code, R.inj("AucunCodeTgap", R.UNIT, 0)))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[2], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.avant2018.composantePrevue === false))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[3], "Automatic test for composante_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedevableALaDate1.avant2018.redevable === false))) {
+      testRedevableALaDate1;
+      R.error("AssertionFailed", loc[4], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    testRedevableALaDateTest = testRedevableALaDate1;
+    return testRedevableALaDateTest;
   },
 }
 
