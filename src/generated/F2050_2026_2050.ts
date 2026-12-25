@@ -17,250 +17,81 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2050_2050Types from "./F2050_2050_types.js"
 import * as f2050_2026Arrondis from "./F2050_2026_arrondis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 40, 11, 40, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 41, 12, 41, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 42, 12, 42, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 43, 12, 43, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 44, 12, 44, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 45, 12, 45, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 46, 12, 46, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 47, 12, 47, 29, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 53, 5, 53, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 57, 5, 57, 104, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 59, 5, 59, 114, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 63, 5, 63, 103, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 65, 5, 65, 113, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 69, 5, 70, 54, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 71, 30, 71, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 72, 39, 72, 58, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 452, 12, 452, 17, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 455, 12, 455, 20, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 457, 12, 457, 34, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 462, 27, 531, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 532, 30, 532, 32, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 533, 44, 533, 50, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 600, 11, 600, 21, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 601, 11, 601, 15, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 605, 12, 605, 19, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 607, 12, 607, 27, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 613, 5, 613, 97, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 616, 5, 621, 6, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 623, 29, 626, 4, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 629, 5, 629, 56, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 648, 11, 648, 18, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 649, 11, 649, 21, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 650, 12, 650, 19, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 656, 5, 656, 69, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 658, 5, 658, 69, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 660, 29, 668, 4, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 676, 12, 676, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 682, 23, 691, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 692, 3, 692, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 693, 3, 693, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 694, 3, 694, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 695, 3, 695, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 696, 3, 696, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 697, 3, 697, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 698, 3, 698, 47, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 704, 12, 704, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 707, 23, 707, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 708, 3, 708, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 709, 3, 709, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 709, 44, 709, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 710, 3, 710, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 710, 13, 710, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 711, 3, 711, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 717, 12, 717, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 720, 23, 741, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 742, 3, 742, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 743, 3, 744, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 744, 5, 744, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 745, 3, 745, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 749, 12, 749, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 752, 23, 773, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 774, 3, 775, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 775, 5, 775, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 776, 3, 776, 30, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 782, 12, 782, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 785, 23, 785, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 786, 3, 786, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 788, 3, 794, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 788, 46, 788, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 788, 71, 794, 57, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 795, 3, 795, 94, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 795, 46, 795, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
-
-export type CaseDuFormulaire =
-  | R.Enum<"AA", R.Unit>
-  | R.Enum<"AB", R.Unit>
-  | R.Enum<"AC", R.Unit>
-  | R.Enum<"CX", R.Unit>
-  | R.Enum<"CQ", R.Unit>
-  | R.Enum<"AF", R.Unit>
-  | R.Enum<"AG", R.Unit>
-  | R.Enum<"AH", R.Unit>
-  | R.Enum<"AI", R.Unit>
-  | R.Enum<"AJ", R.Unit>
-  | R.Enum<"AK", R.Unit>
-  | R.Enum<"AL", R.Unit>
-  | R.Enum<"AM", R.Unit>
-  | R.Enum<"AN", R.Unit>
-  | R.Enum<"AO", R.Unit>
-  | R.Enum<"AP", R.Unit>
-  | R.Enum<"AQ", R.Unit>
-  | R.Enum<"AR", R.Unit>
-  | R.Enum<"AS", R.Unit>
-  | R.Enum<"AT", R.Unit>
-  | R.Enum<"AU", R.Unit>
-  | R.Enum<"AV", R.Unit>
-  | R.Enum<"AW", R.Unit>
-  | R.Enum<"CS", R.Unit>
-  | R.Enum<"CT", R.Unit>
-  | R.Enum<"CU", R.Unit>
-  | R.Enum<"CV", R.Unit>
-  | R.Enum<"BB", R.Unit>
-  | R.Enum<"BC", R.Unit>
-  | R.Enum<"BD", R.Unit>
-  | R.Enum<"BE", R.Unit>
-  | R.Enum<"BF", R.Unit>
-  | R.Enum<"BG", R.Unit>
-  | R.Enum<"BH", R.Unit>
-  | R.Enum<"BI", R.Unit>
-  | R.Enum<"BJ", R.Unit>
-  | R.Enum<"BK", R.Unit>
-  | R.Enum<"BL", R.Unit>
-  | R.Enum<"BM", R.Unit>
-  | R.Enum<"BN", R.Unit>
-  | R.Enum<"BO", R.Unit>
-  | R.Enum<"BP", R.Unit>
-  | R.Enum<"BQ", R.Unit>
-  | R.Enum<"BR", R.Unit>
-  | R.Enum<"BS", R.Unit>
-  | R.Enum<"BT", R.Unit>
-  | R.Enum<"BU", R.Unit>
-  | R.Enum<"BV", R.Unit>
-  | R.Enum<"BW", R.Unit>
-  | R.Enum<"BX", R.Unit>
-  | R.Enum<"BY", R.Unit>
-  | R.Enum<"BZ", R.Unit>
-  | R.Enum<"CA", R.Unit>
-  | R.Enum<"CB", R.Unit>
-  | R.Enum<"CC", R.Unit>
-  | R.Enum<"CD", R.Unit>
-  | R.Enum<"CE", R.Unit>
-  | R.Enum<"CF", R.Unit>
-  | R.Enum<"CG", R.Unit>
-  | R.Enum<"CH", R.Unit>
-  | R.Enum<"CI", R.Unit>
-  | R.Enum<"CJ", R.Unit>
-  | R.Enum<"CK", R.Unit>
-  | R.Enum<"CW", R.Unit>
-  | R.Enum<"CM", R.Unit>
-  | R.Enum<"CN", R.Unit>
-  | R.Enum<"CO", R.Unit>
-  | R.Enum<"Case1A", R.Unit>;
-export const CaseDuFormulaire = {
-  AA: (v: R.Unit): CaseDuFormulaire => R.inj("AA", v, 0),
-  AB: (v: R.Unit): CaseDuFormulaire => R.inj("AB", v, 1),
-  AC: (v: R.Unit): CaseDuFormulaire => R.inj("AC", v, 2),
-  CX: (v: R.Unit): CaseDuFormulaire => R.inj("CX", v, 3),
-  CQ: (v: R.Unit): CaseDuFormulaire => R.inj("CQ", v, 4),
-  AF: (v: R.Unit): CaseDuFormulaire => R.inj("AF", v, 5),
-  AG: (v: R.Unit): CaseDuFormulaire => R.inj("AG", v, 6),
-  AH: (v: R.Unit): CaseDuFormulaire => R.inj("AH", v, 7),
-  AI: (v: R.Unit): CaseDuFormulaire => R.inj("AI", v, 8),
-  AJ: (v: R.Unit): CaseDuFormulaire => R.inj("AJ", v, 9),
-  AK: (v: R.Unit): CaseDuFormulaire => R.inj("AK", v, 10),
-  AL: (v: R.Unit): CaseDuFormulaire => R.inj("AL", v, 11),
-  AM: (v: R.Unit): CaseDuFormulaire => R.inj("AM", v, 12),
-  AN: (v: R.Unit): CaseDuFormulaire => R.inj("AN", v, 13),
-  AO: (v: R.Unit): CaseDuFormulaire => R.inj("AO", v, 14),
-  AP: (v: R.Unit): CaseDuFormulaire => R.inj("AP", v, 15),
-  AQ: (v: R.Unit): CaseDuFormulaire => R.inj("AQ", v, 16),
-  AR: (v: R.Unit): CaseDuFormulaire => R.inj("AR", v, 17),
-  AS: (v: R.Unit): CaseDuFormulaire => R.inj("AS", v, 18),
-  AT: (v: R.Unit): CaseDuFormulaire => R.inj("AT", v, 19),
-  AU: (v: R.Unit): CaseDuFormulaire => R.inj("AU", v, 20),
-  AV: (v: R.Unit): CaseDuFormulaire => R.inj("AV", v, 21),
-  AW: (v: R.Unit): CaseDuFormulaire => R.inj("AW", v, 22),
-  CS: (v: R.Unit): CaseDuFormulaire => R.inj("CS", v, 23),
-  CT: (v: R.Unit): CaseDuFormulaire => R.inj("CT", v, 24),
-  CU: (v: R.Unit): CaseDuFormulaire => R.inj("CU", v, 25),
-  CV: (v: R.Unit): CaseDuFormulaire => R.inj("CV", v, 26),
-  BB: (v: R.Unit): CaseDuFormulaire => R.inj("BB", v, 27),
-  BC: (v: R.Unit): CaseDuFormulaire => R.inj("BC", v, 28),
-  BD: (v: R.Unit): CaseDuFormulaire => R.inj("BD", v, 29),
-  BE: (v: R.Unit): CaseDuFormulaire => R.inj("BE", v, 30),
-  BF: (v: R.Unit): CaseDuFormulaire => R.inj("BF", v, 31),
-  BG: (v: R.Unit): CaseDuFormulaire => R.inj("BG", v, 32),
-  BH: (v: R.Unit): CaseDuFormulaire => R.inj("BH", v, 33),
-  BI: (v: R.Unit): CaseDuFormulaire => R.inj("BI", v, 34),
-  BJ: (v: R.Unit): CaseDuFormulaire => R.inj("BJ", v, 35),
-  BK: (v: R.Unit): CaseDuFormulaire => R.inj("BK", v, 36),
-  BL: (v: R.Unit): CaseDuFormulaire => R.inj("BL", v, 37),
-  BM: (v: R.Unit): CaseDuFormulaire => R.inj("BM", v, 38),
-  BN: (v: R.Unit): CaseDuFormulaire => R.inj("BN", v, 39),
-  BO: (v: R.Unit): CaseDuFormulaire => R.inj("BO", v, 40),
-  BP: (v: R.Unit): CaseDuFormulaire => R.inj("BP", v, 41),
-  BQ: (v: R.Unit): CaseDuFormulaire => R.inj("BQ", v, 42),
-  BR: (v: R.Unit): CaseDuFormulaire => R.inj("BR", v, 43),
-  BS: (v: R.Unit): CaseDuFormulaire => R.inj("BS", v, 44),
-  BT: (v: R.Unit): CaseDuFormulaire => R.inj("BT", v, 45),
-  BU: (v: R.Unit): CaseDuFormulaire => R.inj("BU", v, 46),
-  BV: (v: R.Unit): CaseDuFormulaire => R.inj("BV", v, 47),
-  BW: (v: R.Unit): CaseDuFormulaire => R.inj("BW", v, 48),
-  BX: (v: R.Unit): CaseDuFormulaire => R.inj("BX", v, 49),
-  BY: (v: R.Unit): CaseDuFormulaire => R.inj("BY", v, 50),
-  BZ: (v: R.Unit): CaseDuFormulaire => R.inj("BZ", v, 51),
-  CA: (v: R.Unit): CaseDuFormulaire => R.inj("CA", v, 52),
-  CB: (v: R.Unit): CaseDuFormulaire => R.inj("CB", v, 53),
-  CC: (v: R.Unit): CaseDuFormulaire => R.inj("CC", v, 54),
-  CD: (v: R.Unit): CaseDuFormulaire => R.inj("CD", v, 55),
-  CE: (v: R.Unit): CaseDuFormulaire => R.inj("CE", v, 56),
-  CF: (v: R.Unit): CaseDuFormulaire => R.inj("CF", v, 57),
-  CG: (v: R.Unit): CaseDuFormulaire => R.inj("CG", v, 58),
-  CH: (v: R.Unit): CaseDuFormulaire => R.inj("CH", v, 59),
-  CI: (v: R.Unit): CaseDuFormulaire => R.inj("CI", v, 60),
-  CJ: (v: R.Unit): CaseDuFormulaire => R.inj("CJ", v, 61),
-  CK: (v: R.Unit): CaseDuFormulaire => R.inj("CK", v, 62),
-  CW: (v: R.Unit): CaseDuFormulaire => R.inj("CW", v, 63),
-  CM: (v: R.Unit): CaseDuFormulaire => R.inj("CM", v, 64),
-  CN: (v: R.Unit): CaseDuFormulaire => R.inj("CN", v, 65),
-  CO: (v: R.Unit): CaseDuFormulaire => R.inj("CO", v, 66),
-  Case1A: (v: R.Unit): CaseDuFormulaire => R.inj("Case1A", v, 67),
-} as const
-
-export type RoleDeLaCase =
-  | R.Enum<"Montant", R.Unit>
-  | R.Enum<"Total", R.Unit>
-  | R.Enum<"Resultat", R.Unit>
-  | R.Enum<"ResultatDeLExercice", R.Unit>
-  | R.Enum<"Dont", CaseDuFormulaire>;
-export const RoleDeLaCase = {
-  Montant: (v: R.Unit): RoleDeLaCase => R.inj("Montant", v, 0),
-  Total: (v: R.Unit): RoleDeLaCase => R.inj("Total", v, 1),
-  Resultat: (v: R.Unit): RoleDeLaCase => R.inj("Resultat", v, 2),
-  ResultatDeLExercice: (v: R.Unit): RoleDeLaCase => R.inj("ResultatDeLExercice", v, 3),
-  Dont: (v: CaseDuFormulaire): RoleDeLaCase => R.inj("Dont", v, 4),
-} as const
-
-export type ColonneDeLaCase =
-  | R.Enum<"Brut", R.Unit>
-  | R.Enum<"AmortissementsEtDepreciations", R.Unit>;
-export const ColonneDeLaCase = {
-  Brut: (v: R.Unit): ColonneDeLaCase => R.inj("Brut", v, 0),
-  AmortissementsEtDepreciations: (v: R.Unit): ColonneDeLaCase => R.inj("AmortissementsEtDepreciations", v, 1),
-} as const
-
-export type CaseDeRenvoi =
-  | R.Enum<"CP", R.Unit>
-  | R.Enum<"CR", R.Unit>;
-export const CaseDeRenvoi = {
-  CP: (v: R.Unit): CaseDeRenvoi => R.inj("CP", v, 0),
-  CR: (v: R.Unit): CaseDeRenvoi => R.inj("CR", v, 1),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 42, 11, 42, 21, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P1 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 43, 12, 43, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P2 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 44, 12, 44, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P3 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 45, 12, 45, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P4 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 46, 12, 46, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P5 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 47, 12, 47, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P6 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 48, 12, 48, 20, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P7 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 49, 12, 49, 29, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 55, 5, 55, 97, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 59, 5, 59, 104, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 61, 5, 61, 114, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 65, 5, 65, 103, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 67, 5, 67, 113, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 71, 5, 72, 54, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 73, 30, 73, 49, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 74, 39, 74, 58, ["Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 349, 12, 349, 17, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 352, 12, 352, 20, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 354, 12, 354, 34, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 359, 27, 428, 4, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 429, 30, 429, 32, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 430, 44, 430, 50, ["Cases du tableau", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 481, 11, 481, 21, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 482, 11, 482, 15, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 486, 12, 486, 19, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 488, 12, 488, 27, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 494, 5, 494, 97, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 497, 5, 502, 6, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 504, 29, 507, 4, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 510, 5, 510, 56, ["Renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 524, 11, 524, 18, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 525, 11, 525, 21, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 526, 12, 526, 19, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 532, 5, 532, 86, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 534, 5, 534, 86, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 536, 29, 544, 4, ["Cases des renvois", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 552, 12, 552, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 558, 23, 567, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 568, 3, 568, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 569, 3, 569, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 570, 3, 570, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 571, 3, 571, 33, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 572, 3, 572, 38, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P43 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 573, 3, 573, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P44 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 574, 3, 574, 47, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P45 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 580, 12, 580, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P46 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 583, 23, 583, 49, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P47 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 584, 3, 584, 35, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P48 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 585, 3, 585, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P49 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 585, 44, 585, 66, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P50 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 586, 3, 586, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P51 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 586, 13, 586, 46, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P52 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 587, 3, 587, 37, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P53 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 593, 12, 593, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P54 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 596, 23, 617, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P55 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 618, 3, 618, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P56 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 619, 3, 620, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P57 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 620, 5, 620, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P58 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 621, 3, 621, 34, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P59 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 625, 12, 625, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P60 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 628, 23, 649, 4, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P61 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 650, 3, 651, 68, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P62 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 651, 5, 651, 26, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P63 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 652, 3, 652, 30, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P64 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 658, 12, 658, 13, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P65 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 661, 23, 661, 50, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P66 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 662, 3, 662, 36, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P67 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 664, 3, 670, 74, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P68 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 664, 46, 664, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P69 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 664, 71, 670, 74, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P70 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 671, 3, 671, 94, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
+const $P71 = R.pos("formulaires/dgfip/2050_liasse/2026/article_2050.catala_fr", 671, 46, 671, 67, ["Tests", "Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif"])
 
 export interface BilanActif {
   readonly ligneBj: R.Money;
@@ -272,47 +103,19 @@ export interface BilanActif {
   readonly netTotalGeneral: R.Money;
 }
 
-export interface CaseDuTableau {
-  readonly caseDuTableau: CaseDuFormulaire;
-  readonly role: RoleDeLaCase;
-  readonly colonne: ColonneDeLaCase;
-}
-
-export interface Terme {
-  readonly caseDuTableau: CaseDuFormulaire;
-  readonly retranche: boolean;
-}
-
-export interface Formule {
-  readonly caseDuTableau: CaseDuFormulaire;
-  readonly termes: readonly (Terme)[];
-}
-
 export interface CasesDuTableau {
-  readonly cases: readonly (CaseDuTableau)[];
-  readonly formules: readonly (Formule)[];
-  readonly resultatDeLExercice: R.Option<CaseDuFormulaire>;
-}
-
-export interface PartDUneCase {
-  readonly caseDuRenvoi: CaseDeRenvoi;
-  readonly montant: R.Money;
-  readonly montantDeLaCase: R.Money;
-  readonly comprise: boolean;
+  readonly cases: readonly (f2050_2050Types.CaseDuTableau)[];
+  readonly formules: readonly (f2050_2050Types.Formule)[];
+  readonly resultatDeLExercice: R.Option<f2050_2050Types.CaseDuFormulaire>;
 }
 
 export interface Renvois {
-  readonly renvois: readonly (PartDUneCase)[];
+  readonly renvois: readonly (f2050_2050Types.PartDUneCase)[];
   readonly renvoisCompris: boolean;
 }
 
-export interface CasesDuRenvoi {
-  readonly caseDuRenvoi: CaseDeRenvoi;
-  readonly termes: readonly (Terme)[];
-}
-
 export interface CasesDesRenvois {
-  readonly renvois: readonly (CasesDuRenvoi)[];
+  readonly renvois: readonly (f2050_2050Types.CasesDuRenvoi)[];
 }
 
 export interface TestActif {
@@ -517,14 +320,14 @@ export function bilanActif(bilanActifIn: BilanActifIn): BilanActif {
 }
 
 export function casesDuTableau(casesDuTableauIn: CasesDuTableauIn): CasesDuTableau {
-  let cases!: readonly (CaseDuTableau)[];
-  let cases__1!: R.Option<readonly [readonly (CaseDuTableau)[], R.SourcePosition]>;
+  let cases!: readonly (f2050_2050Types.CaseDuTableau)[];
+  let cases__1!: R.Option<readonly [readonly (f2050_2050Types.CaseDuTableau)[], R.SourcePosition]>;
   let arg!: any;
-  let formules!: readonly (Formule)[];
-  let formules__1!: R.Option<readonly [readonly (Formule)[], R.SourcePosition]>;
-  let resultatDeLExercice!: R.Option<CaseDuFormulaire>;
-  let resultatDeLExercice__1!: R.Option<readonly [R.Option<CaseDuFormulaire>, R.SourcePosition]>;
-  cases__1 = R.present([[{ caseDuTableau: R.inj("AA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AC", R.UNIT, 2), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CX", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CQ", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AF", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AI", R.UNIT, 8), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AJ", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AK", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AL", R.UNIT, 11), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AQ", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AR", R.UNIT, 17), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AS", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AT", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AU", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AV", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AW", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CS", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CT", R.UNIT, 24), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CU", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CV", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BB", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BC", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BD", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BE", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BF", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BG", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BH", R.UNIT, 33), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BI", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BJ", R.UNIT, 35), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BK", R.UNIT, 36), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BL", R.UNIT, 37), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BM", R.UNIT, 38), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BN", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BO", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BP", R.UNIT, 41), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BQ", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BR", R.UNIT, 43), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BS", R.UNIT, 44), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BT", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BU", R.UNIT, 46), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BV", R.UNIT, 47), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BW", R.UNIT, 48), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BX", R.UNIT, 49), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BY", R.UNIT, 50), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BZ", R.UNIT, 51), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CA", R.UNIT, 52), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CB", R.UNIT, 53), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CC", R.UNIT, 54), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CD", R.UNIT, 55), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CE", R.UNIT, 56), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CF", R.UNIT, 57), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CG", R.UNIT, 58), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CH", R.UNIT, 59), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CI", R.UNIT, 60), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CJ", R.UNIT, 61), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CK", R.UNIT, 62), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CW", R.UNIT, 63), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CM", R.UNIT, 64), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CN", R.UNIT, 65), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CO", R.UNIT, 66), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("Case1A", R.UNIT, 67), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }], loc[19]] as const);
+  let formules!: readonly (f2050_2050Types.Formule)[];
+  let formules__1!: R.Option<readonly [readonly (f2050_2050Types.Formule)[], R.SourcePosition]>;
+  let resultatDeLExercice!: R.Option<f2050_2050Types.CaseDuFormulaire>;
+  let resultatDeLExercice__1!: R.Option<readonly [R.Option<f2050_2050Types.CaseDuFormulaire>, R.SourcePosition]>;
+  cases__1 = R.present([[{ caseDuTableau: R.inj("AA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AC", R.UNIT, 2), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CX", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CQ", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AF", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AI", R.UNIT, 8), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AJ", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AK", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AL", R.UNIT, 11), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AQ", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AR", R.UNIT, 17), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AS", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AT", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AU", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AV", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AW", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CS", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CT", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CU", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CV", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BB", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BC", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BD", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BE", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BF", R.UNIT, 33), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BG", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BH", R.UNIT, 35), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BI", R.UNIT, 36), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BJ", R.UNIT, 37), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BK", R.UNIT, 38), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BL", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BM", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BN", R.UNIT, 41), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BO", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BP", R.UNIT, 43), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BQ", R.UNIT, 44), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BR", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BS", R.UNIT, 46), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BT", R.UNIT, 47), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BU", R.UNIT, 48), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BV", R.UNIT, 49), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BW", R.UNIT, 50), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BX", R.UNIT, 51), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BY", R.UNIT, 52), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BZ", R.UNIT, 53), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CA", R.UNIT, 54), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CB", R.UNIT, 55), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CC", R.UNIT, 56), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CD", R.UNIT, 57), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CE", R.UNIT, 58), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CF", R.UNIT, 59), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CG", R.UNIT, 60), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CH", R.UNIT, 61), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CI", R.UNIT, 62), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CJ", R.UNIT, 63), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CK", R.UNIT, 64), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CW", R.UNIT, 65), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CM", R.UNIT, 66), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CN", R.UNIT, 67), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CO", R.UNIT, 68), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("Case1A", R.UNIT, 69), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }], loc[19]] as const);
   if (cases__1.tag === "Absent") {
     R.error("NoValue", loc[16]);
   }
@@ -573,12 +376,12 @@ export function renvois(renvoisIn: RenvoisIn): Renvois {
   let ligneCh!: R.Money;
   let ligneCi!: R.Money;
   let arrondiDe!: ((a0: R.Money) => R.Money);
-  let part!: ((a0: CaseDeRenvoi, a1: R.Money, a2: R.Money) => PartDUneCase);
-  let renvois1!: readonly (PartDUneCase)[];
-  let renvois1__1!: R.Option<readonly [readonly (PartDUneCase)[], R.SourcePosition]>;
+  let part!: ((a0: f2050_2050Types.CaseDeRenvoi, a1: R.Money, a2: R.Money) => f2050_2050Types.PartDUneCase);
+  let renvois1!: readonly (f2050_2050Types.PartDUneCase)[];
+  let renvois1__1!: R.Option<readonly [readonly (f2050_2050Types.PartDUneCase)[], R.SourcePosition]>;
   let arg!: any;
   let renvoisCompris!: boolean;
-  let renvoisCompris__1!: ((a0: PartDUneCase) => boolean);
+  let renvoisCompris__1!: ((a0: f2050_2050Types.PartDUneCase) => boolean);
   let renvoisCompris__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   ligneCp = renvoisIn.ligneCpIn;
   ligneCr = renvoisIn.ligneCrIn;
@@ -616,9 +419,9 @@ export function renvois(renvoisIn: RenvoisIn): Renvois {
                   return arg[0];
                 }
   };
-  part = (caseDuRenvoi: CaseDeRenvoi, montant__1: R.Money, montantDeLaCase: R.Money): PartDUneCase => {
-           let part__1!: R.Option<readonly [PartDUneCase, R.SourcePosition]>;
-           let arg!: readonly [PartDUneCase, R.SourcePosition];
+  part = (caseDuRenvoi: f2050_2050Types.CaseDeRenvoi, montant__1: R.Money, montantDeLaCase: R.Money): f2050_2050Types.PartDUneCase => {
+           let part__1!: R.Option<readonly [f2050_2050Types.PartDUneCase, R.SourcePosition]>;
+           let arg!: readonly [f2050_2050Types.PartDUneCase, R.SourcePosition];
            part__1 = R.present([{ caseDuRenvoi: caseDuRenvoi, montant: arrondiDe(montant__1), montantDeLaCase: montantDeLaCase, comprise: (arrondiDe(montant__1) <= montantDeLaCase) }, loc[27]] as const);
            if (part__1.tag === "Absent") {
              R.error("NoValue", loc[23]);
@@ -636,7 +439,7 @@ export function renvois(renvoisIn: RenvoisIn): Renvois {
     arg = renvois1__1.value;
     renvois1 = arg[0];
   }
-  renvoisCompris__1 = (r: PartDUneCase): boolean => {
+  renvoisCompris__1 = (r: f2050_2050Types.PartDUneCase): boolean => {
                         return (!r.comprise);
   };
   renvoisCompris__2 = R.present([(!(R.find(renvoisCompris__1, renvois1).tag === "Present")), loc[29]] as const);
@@ -651,14 +454,14 @@ export function renvois(renvoisIn: RenvoisIn): Renvois {
 }
 
 export function casesDesRenvois(casesDesRenvoisIn: CasesDesRenvoisIn): CasesDesRenvois {
-  let ajoutee!: ((a0: CaseDuFormulaire) => Terme);
-  let retranchee!: ((a0: CaseDuFormulaire) => Terme);
-  let renvois1!: readonly (CasesDuRenvoi)[];
-  let renvois1__1!: R.Option<readonly [readonly (CasesDuRenvoi)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (CasesDuRenvoi)[], R.SourcePosition];
-  ajoutee = (caseDuTableau: CaseDuFormulaire): Terme => {
-              let ajoutee__1!: R.Option<readonly [Terme, R.SourcePosition]>;
-              let arg!: readonly [Terme, R.SourcePosition];
+  let ajoutee!: ((a0: f2050_2050Types.CaseDuFormulaire) => f2050_2050Types.Terme);
+  let retranchee!: ((a0: f2050_2050Types.CaseDuFormulaire) => f2050_2050Types.Terme);
+  let renvois1!: readonly (f2050_2050Types.CasesDuRenvoi)[];
+  let renvois1__1!: R.Option<readonly [readonly (f2050_2050Types.CasesDuRenvoi)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2050_2050Types.CasesDuRenvoi)[], R.SourcePosition];
+  ajoutee = (caseDuTableau: f2050_2050Types.CaseDuFormulaire): f2050_2050Types.Terme => {
+              let ajoutee__1!: R.Option<readonly [f2050_2050Types.Terme, R.SourcePosition]>;
+              let arg!: readonly [f2050_2050Types.Terme, R.SourcePosition];
               ajoutee__1 = R.present([{ caseDuTableau: caseDuTableau, retranche: false }, loc[33]] as const);
               if (ajoutee__1.tag === "Absent") {
                 R.error("NoValue", loc[30]);
@@ -668,9 +471,9 @@ export function casesDesRenvois(casesDesRenvoisIn: CasesDesRenvoisIn): CasesDesR
                 return arg[0];
               }
   };
-  retranchee = (caseDuTableau__1: CaseDuFormulaire): Terme => {
-                 let retranchee__1!: R.Option<readonly [Terme, R.SourcePosition]>;
-                 let arg!: readonly [Terme, R.SourcePosition];
+  retranchee = (caseDuTableau__1: f2050_2050Types.CaseDuFormulaire): f2050_2050Types.Terme => {
+                 let retranchee__1!: R.Option<readonly [f2050_2050Types.Terme, R.SourcePosition]>;
+                 let arg!: readonly [f2050_2050Types.Terme, R.SourcePosition];
                  retranchee__1 = R.present([{ caseDuTableau: caseDuTableau__1, retranche: true }, loc[34]] as const);
                  if (retranchee__1.tag === "Absent") {
                    R.error("NoValue", loc[31]);
@@ -680,7 +483,7 @@ export function casesDesRenvois(casesDesRenvoisIn: CasesDesRenvoisIn): CasesDesR
                    return arg[0];
                  }
   };
-  renvois1__1 = R.present([[{ caseDuRenvoi: R.inj("CP", R.UNIT, 0), termes: [ajoutee(R.inj("CS", R.UNIT, 23)), retranchee(R.inj("CT", R.UNIT, 24)), ajoutee(R.inj("CU", R.UNIT, 25)), retranchee(R.inj("CV", R.UNIT, 26)), ajoutee(R.inj("BB", R.UNIT, 27)), retranchee(R.inj("BC", R.UNIT, 28)), ajoutee(R.inj("BD", R.UNIT, 29)), retranchee(R.inj("BE", R.UNIT, 30)), ajoutee(R.inj("BF", R.UNIT, 31)), retranchee(R.inj("BG", R.UNIT, 32)), ajoutee(R.inj("BH", R.UNIT, 33)), retranchee(R.inj("BI", R.UNIT, 34))] }, { caseDuRenvoi: R.inj("CR", R.UNIT, 1), termes: [ajoutee(R.inj("BX", R.UNIT, 49)), retranchee(R.inj("BY", R.UNIT, 50)), ajoutee(R.inj("BZ", R.UNIT, 51)), retranchee(R.inj("CA", R.UNIT, 52)), ajoutee(R.inj("CH", R.UNIT, 59)), retranchee(R.inj("CI", R.UNIT, 60))] }], loc[35]] as const);
+  renvois1__1 = R.present([[{ caseDuRenvoi: R.inj("CP", R.UNIT, 0), termes: [ajoutee(R.inj("CS", R.UNIT, 25)), retranchee(R.inj("CT", R.UNIT, 26)), ajoutee(R.inj("CU", R.UNIT, 27)), retranchee(R.inj("CV", R.UNIT, 28)), ajoutee(R.inj("BB", R.UNIT, 29)), retranchee(R.inj("BC", R.UNIT, 30)), ajoutee(R.inj("BD", R.UNIT, 31)), retranchee(R.inj("BE", R.UNIT, 32)), ajoutee(R.inj("BF", R.UNIT, 33)), retranchee(R.inj("BG", R.UNIT, 34)), ajoutee(R.inj("BH", R.UNIT, 35)), retranchee(R.inj("BI", R.UNIT, 36))] }, { caseDuRenvoi: R.inj("CR", R.UNIT, 1), termes: [ajoutee(R.inj("BX", R.UNIT, 51)), retranchee(R.inj("BY", R.UNIT, 52)), ajoutee(R.inj("BZ", R.UNIT, 53)), retranchee(R.inj("CA", R.UNIT, 54)), ajoutee(R.inj("CH", R.UNIT, 61)), retranchee(R.inj("CI", R.UNIT, 62))] }], loc[35]] as const);
   if (renvois1__1.tag === "Absent") {
     R.error("NoValue", loc[32]);
   }
@@ -744,7 +547,7 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
   let result1!: CasesDuTableau;
   let r__1!: R.Option<readonly [CasesDuTableau, R.SourcePosition]>;
   let arg!: readonly [CasesDuTableau, R.SourcePosition];
-  let testCasesDuTableau__1!: ((a0: CaseDuTableau) => boolean);
+  let testCasesDuTableau__1!: ((a0: f2050_2050Types.CaseDuTableau) => boolean);
   result = casesDuTableau({  });
   result1 = { cases: result.cases, formules: result.formules, resultatDeLExercice: result.resultatDeLExercice };
   r__1 = R.present([result1, loc[46]] as const);
@@ -759,7 +562,7 @@ export function testCasesDuTableau(testCasesDuTableauIn: TestCasesDuTableauIn): 
     r;
     R.error("AssertionFailed", loc[47]);
   }
-  testCasesDuTableau__1 = (c: CaseDuTableau): boolean => {
+  testCasesDuTableau__1 = (c: f2050_2050Types.CaseDuTableau): boolean => {
                             return R.eq(loc[49], c.caseDuTableau, R.inj("AA", R.UNIT, 0));
   };
   if ((!(R.find(testCasesDuTableau__1, r.cases).tag === "Present"))) {
@@ -783,7 +586,7 @@ export function testRenvoisDepassement(testRenvoisDepassementIn: TestRenvoisDepa
   let result1!: Renvois;
   let r__1!: R.Option<readonly [Renvois, R.SourcePosition]>;
   let arg!: readonly [Renvois, R.SourcePosition];
-  let testRenvoisDepassement__1!: ((a0: PartDUneCase) => boolean);
+  let testRenvoisDepassement__1!: ((a0: f2050_2050Types.PartDUneCase) => boolean);
   result = renvois({ ligneCpIn: BigInt(0), ligneCrIn: BigInt(100000), ligneCsIn: BigInt(0), ligneCtIn: BigInt(0), ligneCuIn: BigInt(0), ligneCvIn: BigInt(0), ligneBbIn: BigInt(0), ligneBcIn: BigInt(0), ligneBdIn: BigInt(0), ligneBeIn: BigInt(0), ligneBfIn: BigInt(0), ligneBgIn: BigInt(0), ligneBhIn: BigInt(0), ligneBiIn: BigInt(0), ligneBxIn: BigInt(40000), ligneByIn: BigInt(0), ligneBzIn: BigInt(0), ligneCaIn: BigInt(0), ligneChIn: BigInt(0), ligneCiIn: BigInt(0) });
   result1 = { renvois: result.renvois, renvoisCompris: result.renvoisCompris };
   r__1 = R.present([result1, loc[54]] as const);
@@ -798,7 +601,7 @@ export function testRenvoisDepassement(testRenvoisDepassementIn: TestRenvoisDepa
     r;
     R.error("AssertionFailed", loc[55]);
   }
-  testRenvoisDepassement__1 = (p: PartDUneCase): boolean => {
+  testRenvoisDepassement__1 = (p: f2050_2050Types.PartDUneCase): boolean => {
                                 return (R.eq(loc[57], p.caseDuRenvoi, R.inj("CR", R.UNIT, 1)) && ((p.montant === BigInt(100000)) && (!p.comprise)));
   };
   if ((!(R.find(testRenvoisDepassement__1, r.renvois).tag === "Present"))) {
@@ -818,7 +621,7 @@ export function testRenvoisAuDelaDe2Puissance31(testRenvoisAuDelaDe2Puissance31I
   let result1!: Renvois;
   let r__1!: R.Option<readonly [Renvois, R.SourcePosition]>;
   let arg!: readonly [Renvois, R.SourcePosition];
-  let testRenvoisAuDelaDe2Puissance31__1!: ((a0: PartDUneCase) => boolean);
+  let testRenvoisAuDelaDe2Puissance31__1!: ((a0: f2050_2050Types.PartDUneCase) => boolean);
   result = renvois({ ligneCpIn: BigInt(3000000050), ligneCrIn: BigInt(0), ligneCsIn: BigInt(3000000100), ligneCtIn: BigInt(0), ligneCuIn: BigInt(3000000100), ligneCvIn: BigInt(0), ligneBbIn: BigInt(3000000100), ligneBcIn: BigInt(0), ligneBdIn: BigInt(3000000100), ligneBeIn: BigInt(0), ligneBfIn: BigInt(3000000100), ligneBgIn: BigInt(0), ligneBhIn: BigInt(3000000100), ligneBiIn: BigInt(0), ligneBxIn: BigInt(0), ligneByIn: BigInt(0), ligneBzIn: BigInt(0), ligneCaIn: BigInt(0), ligneChIn: BigInt(0), ligneCiIn: BigInt(0) });
   result1 = { renvois: result.renvois, renvoisCompris: result.renvoisCompris };
   r__1 = R.present([result1, loc[60]] as const);
@@ -829,7 +632,7 @@ export function testRenvoisAuDelaDe2Puissance31(testRenvoisAuDelaDe2Puissance31I
     arg = r__1.value;
     r = arg[0];
   }
-  testRenvoisAuDelaDe2Puissance31__1 = (p: PartDUneCase): boolean => {
+  testRenvoisAuDelaDe2Puissance31__1 = (p: f2050_2050Types.PartDUneCase): boolean => {
                                          return (R.eq(loc[62], p.caseDuRenvoi, R.inj("CP", R.UNIT, 0)) && ((p.montant === BigInt(3000000100)) && p.comprise));
   };
   if ((!(R.find(testRenvoisAuDelaDe2Puissance31__1, r.renvois).tag === "Present"))) {
@@ -849,8 +652,8 @@ export function testCasesDesRenvois(testCasesDesRenvoisIn: TestCasesDesRenvoisIn
   let result1!: CasesDesRenvois;
   let r__1!: R.Option<readonly [CasesDesRenvois, R.SourcePosition]>;
   let arg!: readonly [CasesDesRenvois, R.SourcePosition];
-  let testCasesDesRenvois__1!: ((a0: CasesDuRenvoi) => boolean);
-  let testCasesDesRenvois__2!: ((a0: CasesDuRenvoi) => boolean);
+  let testCasesDesRenvois__1!: ((a0: f2050_2050Types.CasesDuRenvoi) => boolean);
+  let testCasesDesRenvois__2!: ((a0: f2050_2050Types.CasesDuRenvoi) => boolean);
   result = casesDesRenvois({  });
   result1 = { renvois: result.renvois };
   r__1 = R.present([result1, loc[65]] as const);
@@ -865,14 +668,14 @@ export function testCasesDesRenvois(testCasesDesRenvoisIn: TestCasesDesRenvoisIn
     r;
     R.error("AssertionFailed", loc[66]);
   }
-  testCasesDesRenvois__1 = (c: CasesDuRenvoi): boolean => {
-                             return (R.eq(loc[68], c.caseDuRenvoi, R.inj("CR", R.UNIT, 1)) && R.eq(loc[69], c.termes, [{ caseDuTableau: R.inj("BX", R.UNIT, 49), retranche: false }, { caseDuTableau: R.inj("BY", R.UNIT, 50), retranche: true }, { caseDuTableau: R.inj("BZ", R.UNIT, 51), retranche: false }, { caseDuTableau: R.inj("CA", R.UNIT, 52), retranche: true }, { caseDuTableau: R.inj("CH", R.UNIT, 59), retranche: false }, { caseDuTableau: R.inj("CI", R.UNIT, 60), retranche: true }]));
+  testCasesDesRenvois__1 = (c: f2050_2050Types.CasesDuRenvoi): boolean => {
+                             return (R.eq(loc[68], c.caseDuRenvoi, R.inj("CR", R.UNIT, 1)) && R.eq(loc[69], c.termes, [{ caseDuTableau: R.inj("BX", R.UNIT, 51), retranche: false }, { caseDuTableau: R.inj("BY", R.UNIT, 52), retranche: true }, { caseDuTableau: R.inj("BZ", R.UNIT, 53), retranche: false }, { caseDuTableau: R.inj("CA", R.UNIT, 54), retranche: true }, { caseDuTableau: R.inj("CH", R.UNIT, 61), retranche: false }, { caseDuTableau: R.inj("CI", R.UNIT, 62), retranche: true }]));
   };
   if ((!(R.find(testCasesDesRenvois__1, r.renvois).tag === "Present"))) {
     r;
     R.error("AssertionFailed", loc[67]);
   }
-  testCasesDesRenvois__2 = (c__1: CasesDuRenvoi): boolean => {
+  testCasesDesRenvois__2 = (c__1: f2050_2050Types.CasesDuRenvoi): boolean => {
                              return (R.eq(loc[71], c__1.caseDuRenvoi, R.inj("CP", R.UNIT, 0)) && (R.length(c__1.termes) === BigInt(12)));
   };
   if ((!(R.find(testCasesDesRenvois__2, r.renvois).tag === "Present"))) {
@@ -923,7 +726,7 @@ export const __tests: Record<string, () => unknown> = {
     let testCasesDuTableau1!: TestCasesDuTableau;
     let testCasesDuTableauTest!: TestCasesDuTableau;
     testCasesDuTableau1 = testCasesDuTableau({  });
-    if ((!R.eq(loc[16], testCasesDuTableau1.r.cases, [{ caseDuTableau: R.inj("AA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AC", R.UNIT, 2), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CX", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CQ", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AF", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AI", R.UNIT, 8), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AJ", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AK", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AL", R.UNIT, 11), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AQ", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AR", R.UNIT, 17), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AS", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AT", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AU", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AV", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AW", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CS", R.UNIT, 23), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CT", R.UNIT, 24), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CU", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CV", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BB", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BC", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BD", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BE", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BF", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BG", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BH", R.UNIT, 33), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BI", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BJ", R.UNIT, 35), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BK", R.UNIT, 36), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BL", R.UNIT, 37), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BM", R.UNIT, 38), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BN", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BO", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BP", R.UNIT, 41), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BQ", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BR", R.UNIT, 43), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BS", R.UNIT, 44), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BT", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BU", R.UNIT, 46), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BV", R.UNIT, 47), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BW", R.UNIT, 48), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BX", R.UNIT, 49), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BY", R.UNIT, 50), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BZ", R.UNIT, 51), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CA", R.UNIT, 52), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CB", R.UNIT, 53), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CC", R.UNIT, 54), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CD", R.UNIT, 55), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CE", R.UNIT, 56), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CF", R.UNIT, 57), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CG", R.UNIT, 58), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CH", R.UNIT, 59), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CI", R.UNIT, 60), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CJ", R.UNIT, 61), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CK", R.UNIT, 62), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CW", R.UNIT, 63), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CM", R.UNIT, 64), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CN", R.UNIT, 65), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CO", R.UNIT, 66), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("Case1A", R.UNIT, 67), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }]))) {
+    if ((!R.eq(loc[16], testCasesDuTableau1.r.cases, [{ caseDuTableau: R.inj("AA", R.UNIT, 0), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AB", R.UNIT, 1), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AC", R.UNIT, 2), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CX", R.UNIT, 3), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CQ", R.UNIT, 4), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AF", R.UNIT, 5), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AG", R.UNIT, 6), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AH", R.UNIT, 7), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AI", R.UNIT, 8), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AJ", R.UNIT, 9), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AK", R.UNIT, 10), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AL", R.UNIT, 11), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AM", R.UNIT, 12), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AN", R.UNIT, 13), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AO", R.UNIT, 14), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AP", R.UNIT, 15), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AQ", R.UNIT, 16), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AR", R.UNIT, 17), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AS", R.UNIT, 18), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AT", R.UNIT, 19), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AU", R.UNIT, 20), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("AV", R.UNIT, 21), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("AW", R.UNIT, 22), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CS", R.UNIT, 25), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CT", R.UNIT, 26), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CU", R.UNIT, 27), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CV", R.UNIT, 28), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BB", R.UNIT, 29), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BC", R.UNIT, 30), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BD", R.UNIT, 31), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BE", R.UNIT, 32), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BF", R.UNIT, 33), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BG", R.UNIT, 34), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BH", R.UNIT, 35), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BI", R.UNIT, 36), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BJ", R.UNIT, 37), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BK", R.UNIT, 38), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BL", R.UNIT, 39), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BM", R.UNIT, 40), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BN", R.UNIT, 41), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BO", R.UNIT, 42), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BP", R.UNIT, 43), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BQ", R.UNIT, 44), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BR", R.UNIT, 45), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BS", R.UNIT, 46), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BT", R.UNIT, 47), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BU", R.UNIT, 48), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BV", R.UNIT, 49), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BW", R.UNIT, 50), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BX", R.UNIT, 51), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("BY", R.UNIT, 52), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("BZ", R.UNIT, 53), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CA", R.UNIT, 54), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CB", R.UNIT, 55), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CC", R.UNIT, 56), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CD", R.UNIT, 57), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CE", R.UNIT, 58), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CF", R.UNIT, 59), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CG", R.UNIT, 60), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CH", R.UNIT, 61), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CI", R.UNIT, 62), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CJ", R.UNIT, 63), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CK", R.UNIT, 64), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }, { caseDuTableau: R.inj("CW", R.UNIT, 65), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CM", R.UNIT, 66), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CN", R.UNIT, 67), role: R.inj("Montant", R.UNIT, 0), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("CO", R.UNIT, 68), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("Brut", R.UNIT, 0) }, { caseDuTableau: R.inj("Case1A", R.UNIT, 69), role: R.inj("Total", R.UNIT, 1), colonne: R.inj("AmortissementsEtDepreciations", R.UNIT, 1) }]))) {
       testCasesDuTableau1;
       R.error("AssertionFailed", loc[16], "Automatic test for cases: inconsistency between interpreter and runtime detected");
     }
@@ -972,7 +775,7 @@ export const __tests: Record<string, () => unknown> = {
     let testCasesDesRenvois1!: TestCasesDesRenvois;
     let testCasesDesRenvoisTest!: TestCasesDesRenvois;
     testCasesDesRenvois1 = testCasesDesRenvois({  });
-    if ((!R.eq(loc[32], testCasesDesRenvois1.r.renvois, [{ caseDuRenvoi: R.inj("CP", R.UNIT, 0), termes: [{ caseDuTableau: R.inj("CS", R.UNIT, 23), retranche: false }, { caseDuTableau: R.inj("CT", R.UNIT, 24), retranche: true }, { caseDuTableau: R.inj("CU", R.UNIT, 25), retranche: false }, { caseDuTableau: R.inj("CV", R.UNIT, 26), retranche: true }, { caseDuTableau: R.inj("BB", R.UNIT, 27), retranche: false }, { caseDuTableau: R.inj("BC", R.UNIT, 28), retranche: true }, { caseDuTableau: R.inj("BD", R.UNIT, 29), retranche: false }, { caseDuTableau: R.inj("BE", R.UNIT, 30), retranche: true }, { caseDuTableau: R.inj("BF", R.UNIT, 31), retranche: false }, { caseDuTableau: R.inj("BG", R.UNIT, 32), retranche: true }, { caseDuTableau: R.inj("BH", R.UNIT, 33), retranche: false }, { caseDuTableau: R.inj("BI", R.UNIT, 34), retranche: true }] }, { caseDuRenvoi: R.inj("CR", R.UNIT, 1), termes: [{ caseDuTableau: R.inj("BX", R.UNIT, 49), retranche: false }, { caseDuTableau: R.inj("BY", R.UNIT, 50), retranche: true }, { caseDuTableau: R.inj("BZ", R.UNIT, 51), retranche: false }, { caseDuTableau: R.inj("CA", R.UNIT, 52), retranche: true }, { caseDuTableau: R.inj("CH", R.UNIT, 59), retranche: false }, { caseDuTableau: R.inj("CI", R.UNIT, 60), retranche: true }] }]))) {
+    if ((!R.eq(loc[32], testCasesDesRenvois1.r.renvois, [{ caseDuRenvoi: R.inj("CP", R.UNIT, 0), termes: [{ caseDuTableau: R.inj("CS", R.UNIT, 25), retranche: false }, { caseDuTableau: R.inj("CT", R.UNIT, 26), retranche: true }, { caseDuTableau: R.inj("CU", R.UNIT, 27), retranche: false }, { caseDuTableau: R.inj("CV", R.UNIT, 28), retranche: true }, { caseDuTableau: R.inj("BB", R.UNIT, 29), retranche: false }, { caseDuTableau: R.inj("BC", R.UNIT, 30), retranche: true }, { caseDuTableau: R.inj("BD", R.UNIT, 31), retranche: false }, { caseDuTableau: R.inj("BE", R.UNIT, 32), retranche: true }, { caseDuTableau: R.inj("BF", R.UNIT, 33), retranche: false }, { caseDuTableau: R.inj("BG", R.UNIT, 34), retranche: true }, { caseDuTableau: R.inj("BH", R.UNIT, 35), retranche: false }, { caseDuTableau: R.inj("BI", R.UNIT, 36), retranche: true }] }, { caseDuRenvoi: R.inj("CR", R.UNIT, 1), termes: [{ caseDuTableau: R.inj("BX", R.UNIT, 51), retranche: false }, { caseDuTableau: R.inj("BY", R.UNIT, 52), retranche: true }, { caseDuTableau: R.inj("BZ", R.UNIT, 53), retranche: false }, { caseDuTableau: R.inj("CA", R.UNIT, 54), retranche: true }, { caseDuTableau: R.inj("CH", R.UNIT, 61), retranche: false }, { caseDuTableau: R.inj("CI", R.UNIT, 62), retranche: true }] }]))) {
       testCasesDesRenvois1;
       R.error("AssertionFailed", loc[32], "Automatic test for renvois: inconsistency between interpreter and runtime detected");
     }
@@ -981,3 +784,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2050_2050_types.js'

@@ -1,0 +1,145 @@
+> Module F2050_2050_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2050-SD : Bilan, actif, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2050, F2050_2026_2050) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- CaseDuFormulaire : AX, AY, millésime 2025 seulement.
+
+```catala-metadata
+# Les cases du corps du tableau, dans l'ordre du formulaire (les renvois en
+# pied de tableau n'y sont pas).
+déclaration énumération CaseDuFormulaire:
+  -- AA
+  -- AB
+  -- AC
+  -- CX
+  -- CQ
+  -- AF
+  -- AG
+  -- AH
+  -- AI
+  -- AJ
+  -- AK
+  -- AL
+  -- AM
+  -- AN
+  -- AO
+  -- AP
+  -- AQ
+  -- AR
+  -- AS
+  -- AT
+  -- AU
+  -- AV
+  -- AW
+  # Millésime 2025 seulement.
+  -- AX
+  # Millésime 2025 seulement.
+  -- AY
+  -- CS
+  -- CT
+  -- CU
+  -- CV
+  -- BB
+  -- BC
+  -- BD
+  -- BE
+  -- BF
+  -- BG
+  -- BH
+  -- BI
+  -- BJ
+  -- BK
+  -- BL
+  -- BM
+  -- BN
+  -- BO
+  -- BP
+  -- BQ
+  -- BR
+  -- BS
+  -- BT
+  -- BU
+  -- BV
+  -- BW
+  -- BX
+  -- BY
+  -- BZ
+  -- CA
+  -- CB
+  -- CC
+  -- CD
+  -- CE
+  -- CF
+  -- CG
+  -- CH
+  -- CI
+  -- CJ
+  -- CK
+  -- CW
+  -- CM
+  -- CN
+  -- CO
+  -- Case1A
+
+déclaration énumération RôleDeLaCase:
+  # Un montant reporté par le déclarant.
+  -- Montant
+  # Un total imprimé, que le tableau fait.
+  -- Total
+  # Un résultat intermédiaire, qu'une ligne « RÉSULTAT » du tableau fait.
+  -- Résultat
+  # Le résultat de l'exercice (bénéfice ou perte).
+  -- RésultatDeLExercice
+  # Une case « dont » : une part du montant d'une autre case, qui n'entre
+  # dans aucun total.
+  -- Dont contenu CaseDuFormulaire
+
+déclaration énumération ColonneDeLaCase:
+  # Colonne 1, brut.
+  -- Brut
+  # Colonne 2, amortissements, provisions (dépréciations).
+  -- AmortissementsEtDépréciations
+
+déclaration structure CaseDuTableau:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée rôle contenu RôleDeLaCase
+  donnée colonne contenu ColonneDeLaCase
+
+# Un terme d'une formule : la case et son signe.
+déclaration structure Terme:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée retranché contenu booléen
+
+déclaration structure Formule:
+  donnée case_du_tableau contenu CaseDuFormulaire
+  donnée termes contenu liste de Terme
+
+déclaration énumération CaseDeRenvoi:
+  # (2) Part à moins d'1 an des immobilisations financières nettes | CP
+  -- CP
+  # (3) Part à plus d'1 an des créances | CR
+  -- CR
+
+déclaration structure PartDUneCase:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Le montant de la case, arrondi à l'euro.
+  donnée montant contenu argent
+  # Le montant de la case dont elle fait partie, arrondi à l'euro (la somme
+  # des cases quand le renvoi en appelle plusieurs).
+  donnée montant_de_la_case contenu argent
+  # La part tient dans la case : son montant ne dépasse pas celui de la case.
+  donnée comprise contenu booléen
+
+déclaration structure CasesDuRenvoi:
+  donnée case_du_renvoi contenu CaseDeRenvoi
+  # Les cases dont la case du renvoi est une part, avec leur signe.
+  donnée termes contenu liste de Terme
+```
