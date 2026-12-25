@@ -85,6 +85,24 @@ dispositions exceptées, qui « entrent en vigueur aux dates qu'elles
 prévoient », ne sont pas écrites ici : chacune a ses dates dans son article.
 Avant le 21 décembre 2025, pas de règle.
 
+Le texte de chaque règle de la TVA au jour de l'opération (section du même
+nom, après les rédactions) : un champ par règle donne la réponse de l'article
+du code général des impôts jusqu'au 31 décembre 2026 et celle de l'article du
+code des impositions sur les biens et services qui le reprend à compter du
+1er janvier 2027, avec le résultat `code` (AucunCode avant la première
+rédaction tenue) : niveaux de taux d'un territoire (NiveauxDeTaux), taux de
+la presse, de la restauration et de l'abonnement d'énergie, application de la
+taxe dans une collectivité, lieu d'une prestation à un assujetti, ventes à
+distance, redevable d'une opération d'un fournisseur non établi,
+autoliquidation interne, exonérations et options, déduction du carburant,
+exigibilité, naissance du droit à déduction, exigibilité intracommunautaire,
+taxe d'un encaissement, taxe d'une créance impayée, franchise en base et ses
+plafonds, mention de la franchise, régularisations des biens autres que les
+immobilisations, logiciels de caisse. La date d'appréciation est celle du
+fait générateur ou de l'exigibilité de l'opération, non celle de sa
+déclaration ; les dispositions dont l'article 15 reporte l'abrogation restent
+appliquées après 2026 (voir chaque champ).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -2931,4 +2949,106 @@ champ d'application TestLogicielDeCaisse:
     Cgi_286.Condition.Archivage]
   assertion janvier.certificat_admis
   assertion franchise_janvier.dispensé et non franchise_janvier.obligation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantPremièreRédaction:
+  résultat presse contenu TauxPresse
+  résultat restauration contenu TauxRestauration
+  résultat abonnement contenu TauxAbonnementÉnergie
+  résultat lieu contenu LieuPrestationÀUnAssujetti
+  résultat distance contenu VenteÀDistance
+  résultat redevable contenu RedevableFournisseurNonÉtabli
+  résultat autoliquidation contenu AutoliquidationInterne
+  résultat carburant contenu DéductionCarburant
+  résultat exigibilité contenu Exigibilité
+  résultat déduction contenu NaissanceDroitDéduction
+  résultat encaissement contenu TaxeDUnEncaissement
+  résultat impayé contenu RécupérationTaxeImpayé
+  résultat ajusté contenu PlafondAjustéFranchise
+  résultat montant contenu MontantComparéAuPlafondFrançais
+  résultat régularisation contenu RégularisationAutresBiens
+  résultat caisse contenu LogicielDeCaisse
+
+champ d'application TestAvantPremièreRédaction:
+  définition presse égal à résultat de TauxPresse avec
+    { -- date_appréciation: |1990-01-01| -- territoire: Métropole
+      -- conditions_remplies: vrai }
+  définition restauration égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |1990-01-01|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: faux }
+  définition abonnement égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |1990-01-01|
+      -- énergie: Cgi_278_0_bis.Énergie.ÉnergieCalorifique }
+  définition lieu égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |1990-01-01|
+    -- siège: Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition distance égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |1990-01-01| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 0 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  définition redevable égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |1990-01-01| -- opération: LivraisonDeBiens
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition autoliquidation égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |1990-01-01|
+    -- opération: Cgi_283.Opération.TravauxImmobiliersSousTraites
+    -- destinataire_assujetti: vrai }
+  définition carburant égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |1990-01-01|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.Essences
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  définition exigibilité égal à résultat de Exigibilité avec {
+    -- date_appréciation: |1990-01-01| -- opération: Prestation
+    -- option_débits: faux }
+  définition déduction égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |1990-01-01| -- opération: Prestation
+    -- option_débits_du_fournisseur: faux }
+  définition encaissement égal à résultat de TaxeDUnEncaissement avec {
+    -- date_appréciation: |1990-01-01| -- taxe: 200 € -- prix: 1 200 €
+    -- encaissement: 600 € }
+  définition impayé égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |1990-01-01|
+    -- événement: Cgi_272.Événement.VenteRésiliéeOuAnnulée
+    -- facture_rectifiée: vrai -- accord_des_parties: vrai -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition ajusté égal à résultat de PlafondAjustéFranchise avec {
+    -- date_appréciation: |1990-01-01| -- année: 1990
+    -- début_activité: |1990-01-01| -- plafond: 36 800 € }
+  définition montant égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |1990-01-01|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 0 € }
+  définition régularisation égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |1990-01-01| -- événement: UtilisationNonTaxée
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition caisse égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |1990-01-01| -- opérations_sans_facture: vrai
+    -- franchise_293_b: faux -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  assertion presse.code sous forme AucunCode et non presse.éligible
+  assertion restauration.code sous forme AucunCode et restauration.taux = 0%
+  assertion abonnement.code sous forme AucunCode
+  assertion lieu.code sous forme AucunCode et non lieu.situé_en_france
+  assertion distance.code sous forme AucunCode et non distance.seuil_prévu
+  assertion redevable.code sous forme AucunCode
+  assertion autoliquidation.code sous forme AucunCode
+  assertion carburant.code sous forme AucunCode et carburant.taxe_déductible = 0 €
+  assertion exigibilité.code sous forme AucunCode
+  assertion déduction.code sous forme AucunCode
+  assertion encaissement.code sous forme AucunCode
+  assertion impayé.code sous forme AucunCode et non impayé.récupérable
+  assertion ajusté.code sous forme AucunCode
+  assertion montant.code sous forme AucunCode et non montant.défini
+  assertion régularisation.code sous forme AucunCode
+  assertion non régularisation.applicable
+  assertion caisse.code sous forme AucunCode et non caisse.obligation
 ```
