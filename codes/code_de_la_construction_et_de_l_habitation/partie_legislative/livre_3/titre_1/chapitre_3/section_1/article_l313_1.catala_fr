@@ -1,5 +1,7 @@
 > Module Construction_et_de_l_habitation_l313_1
 
+> Usage de Securite_sociale_l130_1
+
 ## Code de la construction et de l'habitation, article L313-1
 
 _Partie législative ; Livre III : Aides diverses à la construction d'habitations et à l'amélioration de l'habitat - Aide personnalisée au logement ; Titre Ier : Mesures tendant à favoriser la construction d'habitations. ; Chapitre III : Participation des employeurs à l'effort de construction. ; Section 1 : Participation des employeurs à l'effort de construction._
@@ -32,6 +34,11 @@ règle.
 
 Le champ SeuilEffectif donne le seuil de la rédaction en vigueur à une
 date : vingt salariés, cinquante depuis le 1er janvier 2020.
+
+Le résultat règle_des_cinq_ans de SeuilEffectif dit si le franchissement
+du seuil suit les cinq années civiles consécutives du II de l'article L.
+130-1 du code de la sécurité sociale (module Securite_sociale_l130_1), par
+le renvoi que fait le texte et quand ce II est en vigueur.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -79,6 +86,9 @@ déclaration champ d'application SeuilEffectif:
   résultat applicable contenu booléen
   # Nombre de salariés de l'employeur à partir duquel la règle change.
   résultat seuil contenu entier
+  # Le franchissement du seuil suit la règle des cinq années civiles
+  # consécutives du II de l'article L. 130-1 du code de la sécurité sociale.
+  résultat règle_des_cinq_ans contenu booléen
 ```
 
 ### Texte applicable
@@ -292,6 +302,13 @@ champ d'application SeuilEffectif:
   # janvier 2020.
   définition seuil égal à
     si texte sous forme Constructionetdelhabitationl3131_2020_01_01 alors 50 sinon 20
+  # Règle des cinq ans : « le franchissement du seuil de cinquante salariés
+  # [est] déterminé selon les modalités prévues à l'article L. 130-1 du code de
+  # la sécurité sociale » (rédaction de 2020).
+  définition règle_des_cinq_ans égal à
+    applicable et texte sous forme Constructionetdelhabitationl3131_2020_01_01 et (non ((résultat de Securite_sociale_l130_1.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_l130_1.Texte.AucunTexte))
 ```
 
 ### Tests
@@ -414,4 +431,21 @@ champ d'application TestSeuilEffectif:
   assertion s_milieu.seuil = 20
   assertion s_dernier.applicable
   assertion s_dernier.seuil = 50
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRègleDesCinqAns:
+  résultat r_2026 contenu SeuilEffectif
+  résultat r_2027 contenu SeuilEffectif
+  résultat r_2019 contenu SeuilEffectif
+
+champ d'application TestRègleDesCinqAns:
+  définition r_2026 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2026-12-31| }
+  définition r_2027 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2027-01-01| }
+  # Avant le II de l'article L. 130-1 (1er janvier 2020).
+  définition r_2019 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2019-12-31| }
+  assertion r_2026.règle_des_cinq_ans
+  assertion r_2027.règle_des_cinq_ans
+  assertion non r_2019.règle_des_cinq_ans
 ```

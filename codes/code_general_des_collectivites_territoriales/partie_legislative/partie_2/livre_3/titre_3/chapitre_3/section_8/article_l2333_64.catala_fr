@@ -1,5 +1,7 @@
 > Module General_des_collectivites_territoriales_l2333_64
 
+> Usage de Securite_sociale_l130_1
+
 ## Code général des collectivités territoriales, article L2333-64
 
 _Partie législative ; DEUXIÈME PARTIE : LA COMMUNE ; LIVRE III : FINANCES COMMUNALES ; TITRE III : RECETTES ; CHAPITRE III : Taxes, redevances ou versements non prévus par le code général des impôts ; Section 8 : Versement destiné aux transports en commun_
@@ -25,6 +27,11 @@ codifiée, qui n'est pas écrite ici. L'institution du versement et son taux
 sont locaux (articles L. 2333-66 et L. 2333-67) ; l'Île-de-France relève des
 articles L. 2531-2 et suivants, non écrits. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) :
 même seuil de onze salariés.
+
+Le résultat règle_des_cinq_ans de SeuilEffectif dit si le franchissement
+du seuil suit les cinq années civiles consécutives du II de l'article L.
+130-1 du code de la sécurité sociale (module Securite_sociale_l130_1), par
+le renvoi que fait le texte et quand ce II est en vigueur.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -66,6 +73,9 @@ déclaration champ d'application SeuilEffectif:
   résultat applicable contenu booléen
   # Nombre de salariés de l'employeur à partir duquel la règle change.
   résultat seuil contenu entier
+  # Le franchissement du seuil suit la règle des cinq années civiles
+  # consécutives du II de l'article L. 130-1 du code de la sécurité sociale.
+  résultat règle_des_cinq_ans contenu booléen
 ```
 
 ### Texte applicable
@@ -253,6 +263,13 @@ champ d'application SeuilEffectif:
   définition applicable égal à non (texte sous forme AucunTexte)
   # I : employeurs « qui emploient au moins onze salariés ».
   définition seuil égal à 11
+  # Règle des cinq ans : « le franchissement du seuil de onze salariés [est]
+  # décompté selon les modalités prévues à l'article L. 130-1 du code de la
+  # sécurité sociale » (rédactions de 2020).
+  définition règle_des_cinq_ans égal à
+    applicable et non (texte sous forme Generaldescollectivitesterritorialesl233364_2016_01_01) et (non ((résultat de Securite_sociale_l130_1.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_l130_1.Texte.AucunTexte))
 ```
 
 ### Tests
@@ -396,4 +413,21 @@ champ d'application TestEffectifDécimal:
     -- rang_année_franchissement: 0
   }
   assertion non r.assujetti
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRègleDesCinqAns:
+  résultat r_2026 contenu SeuilEffectif
+  résultat r_2027 contenu SeuilEffectif
+  résultat r_2019 contenu SeuilEffectif
+
+champ d'application TestRègleDesCinqAns:
+  définition r_2026 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2026-12-31| }
+  définition r_2027 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2027-01-01| }
+  # Avant le II de l'article L. 130-1 (1er janvier 2020).
+  définition r_2019 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2019-12-31| }
+  assertion r_2026.règle_des_cinq_ans
+  assertion r_2027.règle_des_cinq_ans
+  assertion non r_2019.règle_des_cinq_ans
 ```

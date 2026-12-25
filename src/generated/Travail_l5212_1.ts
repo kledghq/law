@@ -17,70 +17,84 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as securiteSocialeR130_1 from "./Securite_sociale_r130_1.js"
+import * as securiteSocialeL130_1 from "./Securite_sociale_l130_1.js"
 
-const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 34, 12, 34, 17, ["Code du travail, article L5212-1"])
-const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 43, 12, 43, 22, ["Code du travail, article L5212-1"])
-const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 44, 12, 44, 21, ["Code du travail, article L5212-1"])
-const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 45, 12, 45, 35, ["Code du travail, article L5212-1"])
-const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 52, 12, 52, 22, ["Code du travail, article L5212-1"])
-const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 54, 12, 54, 17, ["Code du travail, article L5212-1"])
-const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 62, 27, 62, 37, ["Texte applicable", "Code du travail, article L5212-1"])
-const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 67, 22, 67, 46, ["Texte applicable", "Code du travail, article L5212-1"])
-const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 72, 22, 72, 46, ["Texte applicable", "Code du travail, article L5212-1"])
-const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 77, 22, 77, 46, ["Texte applicable", "Code du travail, article L5212-1"])
-const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 149, 5, 150, 57, ["Règles", "Code du travail, article L5212-1"])
-const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 151, 32, 151, 65, ["Règles", "Code du travail, article L5212-1"])
-const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 151, 37, 151, 42, ["Règles", "Code du travail, article L5212-1"])
-const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 158, 5, 160, 32, ["Règles", "Code du travail, article L5212-1"])
-const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 159, 9, 159, 14, ["Règles", "Code du travail, article L5212-1"])
-const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 166, 5, 166, 81, ["Règles", "Code du travail, article L5212-1"])
-const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 166, 38, 166, 43, ["Règles", "Code du travail, article L5212-1"])
-const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 173, 5, 174, 57, ["Règles", "Code du travail, article L5212-1"])
-const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 175, 32, 175, 65, ["Règles", "Code du travail, article L5212-1"])
-const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 175, 37, 175, 42, ["Règles", "Code du travail, article L5212-1"])
-const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 178, 27, 178, 29, ["Règles", "Code du travail, article L5212-1"])
-const $P21 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 186, 12, 186, 17, ["Tests", "Code du travail, article L5212-1"])
-const $P22 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 190, 5, 191, 52, ["Tests", "Code du travail, article L5212-1"])
-const $P23 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 192, 3, 192, 40, ["Tests", "Code du travail, article L5212-1"])
-const $P24 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 198, 12, 198, 22, ["Tests", "Code du travail, article L5212-1"])
-const $P25 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 199, 12, 199, 25, ["Tests", "Code du travail, article L5212-1"])
-const $P26 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 200, 12, 200, 25, ["Tests", "Code du travail, article L5212-1"])
-const $P27 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 201, 12, 201, 24, ["Tests", "Code du travail, article L5212-1"])
-const $P28 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 202, 12, 202, 17, ["Tests", "Code du travail, article L5212-1"])
-const $P29 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 205, 32, 206, 88, ["Tests", "Code du travail, article L5212-1"])
-const $P30 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 207, 3, 207, 33, ["Tests", "Code du travail, article L5212-1"])
-const $P31 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 208, 35, 209, 89, ["Tests", "Code du travail, article L5212-1"])
-const $P32 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 210, 3, 210, 40, ["Tests", "Code du travail, article L5212-1"])
-const $P33 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 211, 3, 211, 54, ["Tests", "Code du travail, article L5212-1"])
-const $P34 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 212, 35, 213, 88, ["Tests", "Code du travail, article L5212-1"])
-const $P35 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 214, 3, 214, 40, ["Tests", "Code du travail, article L5212-1"])
-const $P36 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 215, 3, 215, 50, ["Tests", "Code du travail, article L5212-1"])
-const $P37 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 216, 34, 217, 88, ["Tests", "Code du travail, article L5212-1"])
-const $P38 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 218, 3, 218, 35, ["Tests", "Code du travail, article L5212-1"])
-const $P39 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 219, 27, 220, 88, ["Tests", "Code du travail, article L5212-1"])
-const $P40 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 221, 3, 221, 33, ["Tests", "Code du travail, article L5212-1"])
-const $P41 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 222, 3, 222, 32, ["Tests", "Code du travail, article L5212-1"])
-const $P42 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 228, 12, 228, 18, ["Tests", "Code du travail, article L5212-1"])
-const $P43 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 229, 12, 229, 19, ["Tests", "Code du travail, article L5212-1"])
-const $P44 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 232, 28, 233, 50, ["Tests", "Code du travail, article L5212-1"])
-const $P45 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 234, 3, 234, 55, ["Tests", "Code du travail, article L5212-1"])
-const $P46 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 235, 29, 236, 50, ["Tests", "Code du travail, article L5212-1"])
-const $P47 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 237, 3, 237, 56, ["Tests", "Code du travail, article L5212-1"])
-const $P48 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 243, 12, 243, 19, ["Tests", "Code du travail, article L5212-1"])
-const $P49 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 244, 12, 244, 21, ["Tests", "Code du travail, article L5212-1"])
-const $P50 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 245, 12, 245, 20, ["Tests", "Code du travail, article L5212-1"])
-const $P51 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 246, 12, 246, 21, ["Tests", "Code du travail, article L5212-1"])
-const $P52 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 249, 29, 250, 41, ["Tests", "Code du travail, article L5212-1"])
-const $P53 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 251, 31, 252, 41, ["Tests", "Code du travail, article L5212-1"])
-const $P54 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 253, 30, 254, 41, ["Tests", "Code du travail, article L5212-1"])
-const $P55 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 255, 31, 256, 41, ["Tests", "Code du travail, article L5212-1"])
-const $P56 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 257, 3, 257, 35, ["Tests", "Code du travail, article L5212-1"])
-const $P57 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 258, 3, 258, 33, ["Tests", "Code du travail, article L5212-1"])
-const $P58 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 259, 3, 259, 33, ["Tests", "Code du travail, article L5212-1"])
-const $P59 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 260, 3, 260, 32, ["Tests", "Code du travail, article L5212-1"])
-const $P60 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 261, 3, 261, 32, ["Tests", "Code du travail, article L5212-1"])
-const $P61 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 262, 3, 262, 33, ["Tests", "Code du travail, article L5212-1"])
-const $P62 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 263, 3, 263, 33, ["Tests", "Code du travail, article L5212-1"])
+const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 41, 12, 41, 17, ["Code du travail, article L5212-1"])
+const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 50, 12, 50, 22, ["Code du travail, article L5212-1"])
+const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 51, 12, 51, 21, ["Code du travail, article L5212-1"])
+const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 52, 12, 52, 35, ["Code du travail, article L5212-1"])
+const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 59, 12, 59, 22, ["Code du travail, article L5212-1"])
+const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 61, 12, 61, 17, ["Code du travail, article L5212-1"])
+const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 64, 12, 64, 30, ["Code du travail, article L5212-1"])
+const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 72, 27, 72, 37, ["Texte applicable", "Code du travail, article L5212-1"])
+const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 77, 22, 77, 46, ["Texte applicable", "Code du travail, article L5212-1"])
+const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 82, 22, 82, 46, ["Texte applicable", "Code du travail, article L5212-1"])
+const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 87, 22, 87, 46, ["Texte applicable", "Code du travail, article L5212-1"])
+const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 159, 5, 160, 57, ["Règles", "Code du travail, article L5212-1"])
+const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 161, 32, 161, 65, ["Règles", "Code du travail, article L5212-1"])
+const $P13 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 161, 37, 161, 42, ["Règles", "Code du travail, article L5212-1"])
+const $P14 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 168, 5, 170, 32, ["Règles", "Code du travail, article L5212-1"])
+const $P15 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 169, 9, 169, 14, ["Règles", "Code du travail, article L5212-1"])
+const $P16 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 176, 5, 176, 81, ["Règles", "Code du travail, article L5212-1"])
+const $P17 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 176, 38, 176, 43, ["Règles", "Code du travail, article L5212-1"])
+const $P18 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 183, 5, 184, 57, ["Règles", "Code du travail, article L5212-1"])
+const $P19 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 185, 32, 185, 65, ["Règles", "Code du travail, article L5212-1"])
+const $P20 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 185, 37, 185, 42, ["Règles", "Code du travail, article L5212-1"])
+const $P21 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 188, 27, 188, 29, ["Règles", "Code du travail, article L5212-1"])
+const $P22 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 193, 5, 195, 60, ["Règles", "Code du travail, article L5212-1"])
+const $P23 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 193, 24, 193, 29, ["Règles", "Code du travail, article L5212-1"])
+const $P24 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 203, 12, 203, 17, ["Tests", "Code du travail, article L5212-1"])
+const $P25 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 207, 5, 208, 52, ["Tests", "Code du travail, article L5212-1"])
+const $P26 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 209, 3, 209, 40, ["Tests", "Code du travail, article L5212-1"])
+const $P27 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 215, 12, 215, 22, ["Tests", "Code du travail, article L5212-1"])
+const $P28 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 216, 12, 216, 25, ["Tests", "Code du travail, article L5212-1"])
+const $P29 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 217, 12, 217, 25, ["Tests", "Code du travail, article L5212-1"])
+const $P30 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 218, 12, 218, 24, ["Tests", "Code du travail, article L5212-1"])
+const $P31 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 219, 12, 219, 17, ["Tests", "Code du travail, article L5212-1"])
+const $P32 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 222, 32, 223, 88, ["Tests", "Code du travail, article L5212-1"])
+const $P33 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 224, 3, 224, 33, ["Tests", "Code du travail, article L5212-1"])
+const $P34 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 225, 35, 226, 89, ["Tests", "Code du travail, article L5212-1"])
+const $P35 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 227, 3, 227, 40, ["Tests", "Code du travail, article L5212-1"])
+const $P36 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 228, 3, 228, 54, ["Tests", "Code du travail, article L5212-1"])
+const $P37 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 229, 35, 230, 88, ["Tests", "Code du travail, article L5212-1"])
+const $P38 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 231, 3, 231, 40, ["Tests", "Code du travail, article L5212-1"])
+const $P39 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 232, 3, 232, 50, ["Tests", "Code du travail, article L5212-1"])
+const $P40 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 233, 34, 234, 88, ["Tests", "Code du travail, article L5212-1"])
+const $P41 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 235, 3, 235, 35, ["Tests", "Code du travail, article L5212-1"])
+const $P42 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 236, 27, 237, 88, ["Tests", "Code du travail, article L5212-1"])
+const $P43 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 238, 3, 238, 33, ["Tests", "Code du travail, article L5212-1"])
+const $P44 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 239, 3, 239, 32, ["Tests", "Code du travail, article L5212-1"])
+const $P45 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 245, 12, 245, 18, ["Tests", "Code du travail, article L5212-1"])
+const $P46 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 246, 12, 246, 19, ["Tests", "Code du travail, article L5212-1"])
+const $P47 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 249, 28, 250, 50, ["Tests", "Code du travail, article L5212-1"])
+const $P48 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 251, 3, 251, 55, ["Tests", "Code du travail, article L5212-1"])
+const $P49 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 252, 29, 253, 50, ["Tests", "Code du travail, article L5212-1"])
+const $P50 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 254, 3, 254, 56, ["Tests", "Code du travail, article L5212-1"])
+const $P51 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 260, 12, 260, 19, ["Tests", "Code du travail, article L5212-1"])
+const $P52 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 261, 12, 261, 21, ["Tests", "Code du travail, article L5212-1"])
+const $P53 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 262, 12, 262, 20, ["Tests", "Code du travail, article L5212-1"])
+const $P54 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 263, 12, 263, 21, ["Tests", "Code du travail, article L5212-1"])
+const $P55 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 266, 29, 267, 41, ["Tests", "Code du travail, article L5212-1"])
+const $P56 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 268, 31, 269, 41, ["Tests", "Code du travail, article L5212-1"])
+const $P57 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 270, 30, 271, 41, ["Tests", "Code du travail, article L5212-1"])
+const $P58 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 272, 31, 273, 41, ["Tests", "Code du travail, article L5212-1"])
+const $P59 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 274, 3, 274, 35, ["Tests", "Code du travail, article L5212-1"])
+const $P60 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 275, 3, 275, 33, ["Tests", "Code du travail, article L5212-1"])
+const $P61 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 276, 3, 276, 33, ["Tests", "Code du travail, article L5212-1"])
+const $P62 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 277, 3, 277, 32, ["Tests", "Code du travail, article L5212-1"])
+const $P63 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 278, 3, 278, 32, ["Tests", "Code du travail, article L5212-1"])
+const $P64 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 279, 3, 279, 33, ["Tests", "Code du travail, article L5212-1"])
+const $P65 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 280, 3, 280, 33, ["Tests", "Code du travail, article L5212-1"])
+const $P66 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 286, 12, 286, 18, ["Tests", "Code du travail, article L5212-1"])
+const $P67 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 287, 12, 287, 18, ["Tests", "Code du travail, article L5212-1"])
+const $P68 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 288, 12, 288, 18, ["Tests", "Code du travail, article L5212-1"])
+const $P69 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 291, 28, 291, 97, ["Tests", "Code du travail, article L5212-1"])
+const $P70 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 292, 28, 292, 97, ["Tests", "Code du travail, article L5212-1"])
+const $P71 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 294, 28, 294, 97, ["Tests", "Code du travail, article L5212-1"])
+const $P72 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 295, 3, 295, 38, ["Tests", "Code du travail, article L5212-1"])
+const $P73 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 296, 3, 296, 38, ["Tests", "Code du travail, article L5212-1"])
+const $P74 = R.pos("codes/code_du_travail/partie_legislative/partie_5/livre_2/titre_1/chapitre_2/section_1/article_l5212_1.catala_fr", 297, 3, 297, 42, ["Tests", "Code du travail, article L5212-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -107,6 +121,7 @@ export interface Assujettissement {
 export interface SeuilEffectif {
   readonly applicable: boolean;
   readonly seuil: R.Integer;
+  readonly regleDesCinqAns: boolean;
 }
 
 export interface TestAvant {
@@ -131,6 +146,12 @@ export interface TestSeuilEffectif {
   readonly sPremier: SeuilEffectif;
   readonly sMilieu: SeuilEffectif;
   readonly sDernier: SeuilEffectif;
+}
+
+export interface TestRegleDesCinqAns {
+  readonly r2026: SeuilEffectif;
+  readonly r2027: SeuilEffectif;
+  readonly r2019: SeuilEffectif;
 }
 
 export interface TexteApplicableIn {
@@ -159,7 +180,10 @@ export interface TestVersionsIn {
 export interface TestSeuilEffectifIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62];
+export interface TestRegleDesCinqAnsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -172,13 +196,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-    texte11 = R.present([R.inj("Travaill52121_2022_01_01", R.UNIT, 3), loc[9]] as const);
+    texte11 = R.present([R.inj("Travaill52121_2022_01_01", R.UNIT, 3), loc[10]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Travaill52121_2020_01_01", R.UNIT, 2), loc[8]] as const);
+      texte1__1 = R.present([R.inj("Travaill52121_2020_01_01", R.UNIT, 2), loc[9]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -189,7 +213,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2012, 3, 24)) >= 0)) {
-      texte1 = R.present([R.inj("Travaill52121_2012_03_24", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Travaill52121_2012_03_24", R.UNIT, 1), loc[8]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -199,7 +223,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -241,9 +265,9 @@ export function assujettissement(assujettissementIn: AssujettissementIn): Assuje
   seuilVingtFranchi = assujettissementIn.seuilVingtFranchiIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -261,7 +285,7 @@ export function assujettissement(assujettissementIn: AssujettissementIn): Assuje
   else if (applicable1.tag === "Travaill52121_2022_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[11]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -270,7 +294,7 @@ export function assujettissement(assujettissementIn: AssujettissementIn): Assuje
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -293,7 +317,7 @@ export function assujettissement(assujettissementIn: AssujettissementIn): Assuje
   } else {
      assujetti__1 = seuilVingtFranchi;
   }
-  assujetti__2 = R.present([(applicable && assujetti__1), loc[13]] as const);
+  assujetti__2 = R.present([(applicable && assujetti__1), loc[14]] as const);
   if (assujetti__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -302,7 +326,7 @@ export function assujettissement(assujettissementIn: AssujettissementIn): Assuje
     assujetti = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[17]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -320,7 +344,7 @@ export function assujettissement(assujettissementIn: AssujettissementIn): Assuje
   else if (declarationObligatoire1.tag === "Travaill52121_2022_01_01") {
     declarationObligatoire__1 = false;
   }
-  declarationObligatoire__2 = R.present([(assujetti || (applicable && (!declarationObligatoire__1))), loc[15]] as const);
+  declarationObligatoire__2 = R.present([(assujetti || (applicable && (!declarationObligatoire__1))), loc[16]] as const);
   if (declarationObligatoire__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -343,12 +367,20 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let seuil!: R.Integer;
   let seuil__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let regleDesCinqAns!: boolean;
+  let regleDesCinqAns__1!: boolean;
+  let regleDesCinqAns1!: Texte;
+  let regleDesCinqAns__2!: boolean;
+  let result__1!: securiteSocialeL130_1.TexteApplicable;
+  let result1__1!: securiteSocialeL130_1.TexteApplicable;
+  let regleDesCinqAns2!: securiteSocialeL130_1.Texte;
+  let regleDesCinqAns__3!: R.Option<readonly [boolean, R.SourcePosition]>;
   dateAppreciation = seuilEffectifIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[17]] as const);
+  texte = R.present([result1.texte, loc[18]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[20]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -366,7 +398,7 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
   else if (applicable1.tag === "Travaill52121_2022_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[18]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[19]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -374,7 +406,7 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  seuil__1 = R.present([BigInt(20), loc[20]] as const);
+  seuil__1 = R.present([BigInt(20), loc[21]] as const);
   if (seuil__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -382,7 +414,46 @@ export function seuilEffectif(seuilEffectifIn: SeuilEffectifIn): SeuilEffectif {
     arg = seuil__1.value;
     seuil = arg[0];
   }
-  return { applicable: applicable, seuil: seuil };
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    regleDesCinqAns1 = arg[0];
+  }
+  if (regleDesCinqAns1.tag === "AucunTexte") {
+    regleDesCinqAns__1 = false;
+  }
+  else if (regleDesCinqAns1.tag === "Travaill52121_2012_03_24") {
+    regleDesCinqAns__1 = true;
+  }
+  else if (regleDesCinqAns1.tag === "Travaill52121_2020_01_01") {
+    regleDesCinqAns__1 = false;
+  }
+  else if (regleDesCinqAns1.tag === "Travaill52121_2022_01_01") {
+    regleDesCinqAns__1 = false;
+  }
+  result__1 = securiteSocialeL130_1.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { texte: result__1.texte };
+  regleDesCinqAns2 = result1__1.texte;
+  if (regleDesCinqAns2.tag === "AucunTexte") {
+    regleDesCinqAns__2 = true;
+  }
+  else if (regleDesCinqAns2.tag === "Securitesocialel1301_2020_01_01") {
+    regleDesCinqAns__2 = false;
+  }
+  else if (regleDesCinqAns2.tag === "Securitesocialel1301_2025_01_01") {
+    regleDesCinqAns__2 = false;
+  }
+  regleDesCinqAns__3 = R.present([(applicable && ((!regleDesCinqAns__1) && (!regleDesCinqAns__2))), loc[22]] as const);
+  if (regleDesCinqAns__3.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (regleDesCinqAns__3.tag === "Present") {
+    arg = regleDesCinqAns__3.value;
+    regleDesCinqAns = arg[0];
+  }
+  return { applicable: applicable, seuil: seuil, regleDesCinqAns: regleDesCinqAns };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -394,9 +465,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2012, 3, 23) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[22]] as const);
+  texte__1 = R.present([result1.texte, loc[25]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -416,7 +487,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[26]);
   }
   return { texte: texte };
 }
@@ -445,9 +516,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   let avant__1!: R.Option<readonly [Assujettissement, R.SourcePosition]>;
   result = assujettissement({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: R.Decimal.of("20"), seuilVingtFranchiIn: false });
   result1 = { applicable: result.applicable, assujetti: result.assujetti, declarationObligatoire: result.declarationObligatoire };
-  vingt2019__1 = R.present([result1, loc[29]] as const);
+  vingt2019__1 = R.present([result1, loc[32]] as const);
   if (vingt2019__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[27]);
   }
   else if (vingt2019__1.tag === "Present") {
     arg = vingt2019__1.value;
@@ -455,9 +526,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__1 = assujettissement({ dateAppreciationIn: R.date(2019, 12, 31), effectifIn: R.Decimal.of("1999/100"), seuilVingtFranchiIn: false });
   result1__1 = { applicable: result__1.applicable, assujetti: result__1.assujetti, declarationObligatoire: result__1.declarationObligatoire };
-  dixNeuf2019__1 = R.present([result1__1, loc[31]] as const);
+  dixNeuf2019__1 = R.present([result1__1, loc[34]] as const);
   if (dixNeuf2019__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[28]);
   }
   else if (dixNeuf2019__1.tag === "Present") {
     arg = dixNeuf2019__1.value;
@@ -465,9 +536,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__2 = assujettissement({ dateAppreciationIn: R.date(2020, 1, 1), effectifIn: R.Decimal.of("19"), seuilVingtFranchiIn: false });
   result1__2 = { applicable: result__2.applicable, assujetti: result__2.assujetti, declarationObligatoire: result__2.declarationObligatoire };
-  dixNeuf2020__1 = R.present([result1__2, loc[34]] as const);
+  dixNeuf2020__1 = R.present([result1__2, loc[37]] as const);
   if (dixNeuf2020__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[29]);
   }
   else if (dixNeuf2020__1.tag === "Present") {
     arg = dixNeuf2020__1.value;
@@ -475,9 +546,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__3 = assujettissement({ dateAppreciationIn: R.date(2022, 1, 1), effectifIn: R.Decimal.of("22"), seuilVingtFranchiIn: true });
   result1__3 = { applicable: result__3.applicable, assujetti: result__3.assujetti, declarationObligatoire: result__3.declarationObligatoire };
-  franchi2022__1 = R.present([result1__3, loc[37]] as const);
+  franchi2022__1 = R.present([result1__3, loc[40]] as const);
   if (franchi2022__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[30]);
   }
   else if (franchi2022__1.tag === "Present") {
     arg = franchi2022__1.value;
@@ -485,9 +556,9 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   result__4 = assujettissement({ dateAppreciationIn: R.date(2012, 3, 23), effectifIn: R.Decimal.of("30"), seuilVingtFranchiIn: true });
   result1__4 = { applicable: result__4.applicable, assujetti: result__4.assujetti, declarationObligatoire: result__4.declarationObligatoire };
-  avant__1 = R.present([result1__4, loc[39]] as const);
+  avant__1 = R.present([result1__4, loc[42]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[31]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -495,35 +566,35 @@ export function testAssujettissement(testAssujettissementIn: TestAssujettissemen
   }
   if ((!vingt2019.assujetti)) {
     vingt2019;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!(!dixNeuf2019.assujetti))) {
     dixNeuf2019;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[35]);
   }
   if ((!(!dixNeuf2019.declarationObligatoire))) {
     dixNeuf2019;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(!dixNeuf2020.assujetti))) {
     dixNeuf2020;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!dixNeuf2020.declarationObligatoire)) {
     dixNeuf2020;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!franchi2022.assujetti)) {
     franchi2022;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(!avant.assujetti))) {
     avant;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[44]);
   }
   return { vingt2019: vingt2019, dixNeuf2019: dixNeuf2019, dixNeuf2020: dixNeuf2020, franchi2022: franchi2022, avant: avant };
 }
@@ -542,9 +613,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   let testVersions__2!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 12, 31) });
   result1 = { texte: result.texte };
-  veille__1 = R.present([result1.texte, loc[44]] as const);
+  veille__1 = R.present([result1.texte, loc[47]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[45]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -552,9 +623,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2022, 1, 1) });
   result1__1 = { texte: result__1.texte };
-  leJour__1 = R.present([result1__1.texte, loc[46]] as const);
+  leJour__1 = R.present([result1__1.texte, loc[49]] as const);
   if (leJour__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[46]);
   }
   else if (leJour__1.tag === "Present") {
     arg = leJour__1.value;
@@ -574,7 +645,7 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__1)) {
     veille;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[48]);
   }
   if (leJour.tag === "AucunTexte") {
     testVersions__2 = false;
@@ -590,7 +661,7 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__2)) {
     leJour;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[50]);
   }
   return { veille: veille, leJour: leJour };
 }
@@ -614,40 +685,40 @@ export function testSeuilEffectif(testSeuilEffectifIn: TestSeuilEffectifIn): Tes
   let result1__3!: SeuilEffectif;
   let sDernier__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
   result = seuilEffectif({ dateAppreciationIn: R.date(2012, 3, 23) });
-  result1 = { applicable: result.applicable, seuil: result.seuil };
-  sAvant__1 = R.present([result1, loc[52]] as const);
+  result1 = { applicable: result.applicable, seuil: result.seuil, regleDesCinqAns: result.regleDesCinqAns };
+  sAvant__1 = R.present([result1, loc[55]] as const);
   if (sAvant__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[51]);
   }
   else if (sAvant__1.tag === "Present") {
     arg = sAvant__1.value;
     sAvant = arg[0];
   }
   result__1 = seuilEffectif({ dateAppreciationIn: R.date(2012, 3, 24) });
-  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil };
-  sPremier__1 = R.present([result1__1, loc[53]] as const);
+  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil, regleDesCinqAns: result__1.regleDesCinqAns };
+  sPremier__1 = R.present([result1__1, loc[56]] as const);
   if (sPremier__1.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[52]);
   }
   else if (sPremier__1.tag === "Present") {
     arg = sPremier__1.value;
     sPremier = arg[0];
   }
   result__2 = seuilEffectif({ dateAppreciationIn: R.date(2020, 1, 1) });
-  result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil };
-  sMilieu__1 = R.present([result1__2, loc[54]] as const);
+  result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil, regleDesCinqAns: result__2.regleDesCinqAns };
+  sMilieu__1 = R.present([result1__2, loc[57]] as const);
   if (sMilieu__1.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[53]);
   }
   else if (sMilieu__1.tag === "Present") {
     arg = sMilieu__1.value;
     sMilieu = arg[0];
   }
   result__3 = seuilEffectif({ dateAppreciationIn: R.date(2026, 12, 31) });
-  result1__3 = { applicable: result__3.applicable, seuil: result__3.seuil };
-  sDernier__1 = R.present([result1__3, loc[55]] as const);
+  result1__3 = { applicable: result__3.applicable, seuil: result__3.seuil, regleDesCinqAns: result__3.regleDesCinqAns };
+  sDernier__1 = R.present([result1__3, loc[58]] as const);
   if (sDernier__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[54]);
   }
   else if (sDernier__1.tag === "Present") {
     arg = sDernier__1.value;
@@ -655,33 +726,92 @@ export function testSeuilEffectif(testSeuilEffectifIn: TestSeuilEffectifIn): Tes
   }
   if ((!(!sAvant.applicable))) {
     sAvant;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!sPremier.applicable)) {
     sPremier;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!(sPremier.seuil === BigInt(20)))) {
     sPremier;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!sMilieu.applicable)) {
     sMilieu;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!(sMilieu.seuil === BigInt(20)))) {
     sMilieu;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[63]);
   }
   if ((!sDernier.applicable)) {
     sDernier;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(sDernier.seuil === BigInt(20)))) {
     sDernier;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[65]);
   }
   return { sAvant: sAvant, sPremier: sPremier, sMilieu: sMilieu, sDernier: sDernier };
+}
+
+export function testRegleDesCinqAns(testRegleDesCinqAnsIn: TestRegleDesCinqAnsIn): TestRegleDesCinqAns {
+  let r2026!: SeuilEffectif;
+  let result!: SeuilEffectif;
+  let result1!: SeuilEffectif;
+  let r2026__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  let arg!: readonly [SeuilEffectif, R.SourcePosition];
+  let r2027!: SeuilEffectif;
+  let result__1!: SeuilEffectif;
+  let result1__1!: SeuilEffectif;
+  let r2027__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  let r2019!: SeuilEffectif;
+  let result__2!: SeuilEffectif;
+  let result1__2!: SeuilEffectif;
+  let r2019__1!: R.Option<readonly [SeuilEffectif, R.SourcePosition]>;
+  result = seuilEffectif({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1 = { applicable: result.applicable, seuil: result.seuil, regleDesCinqAns: result.regleDesCinqAns };
+  r2026__1 = R.present([result1, loc[69]] as const);
+  if (r2026__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (r2026__1.tag === "Present") {
+    arg = r2026__1.value;
+    r2026 = arg[0];
+  }
+  result__1 = seuilEffectif({ dateAppreciationIn: R.date(2027, 1, 1) });
+  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil, regleDesCinqAns: result__1.regleDesCinqAns };
+  r2027__1 = R.present([result1__1, loc[70]] as const);
+  if (r2027__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (r2027__1.tag === "Present") {
+    arg = r2027__1.value;
+    r2027 = arg[0];
+  }
+  result__2 = seuilEffectif({ dateAppreciationIn: R.date(2019, 12, 31) });
+  result1__2 = { applicable: result__2.applicable, seuil: result__2.seuil, regleDesCinqAns: result__2.regleDesCinqAns };
+  r2019__1 = R.present([result1__2, loc[71]] as const);
+  if (r2019__1.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (r2019__1.tag === "Present") {
+    arg = r2019__1.value;
+    r2019 = arg[0];
+  }
+  if ((!r2026.regleDesCinqAns)) {
+    r2026;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!r2027.regleDesCinqAns)) {
+    r2027;
+    R.error("AssertionFailed", loc[73]);
+  }
+  if ((!(!r2019.regleDesCinqAns))) {
+    r2019;
+    R.error("AssertionFailed", loc[74]);
+  }
+  return { r2026: r2026, r2027: r2027, r2019: r2019 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -690,9 +820,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[21], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[24], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[21], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -768,13 +898,13 @@ export const __tests: Record<string, () => unknown> = {
     let testVersions1!: TestVersions;
     let testVersionsTest!: TestVersions;
     testVersions1 = testVersions({  });
-    if ((!R.eq(loc[42], testVersions1.veille, R.inj("Travaill52121_2020_01_01", R.UNIT, 2)))) {
+    if ((!R.eq(loc[45], testVersions1.veille, R.inj("Travaill52121_2020_01_01", R.UNIT, 2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[42], "Automatic test for veille: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[45], "Automatic test for veille: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[43], testVersions1.leJour, R.inj("Travaill52121_2022_01_01", R.UNIT, 3)))) {
+    if ((!R.eq(loc[46], testVersions1.leJour, R.inj("Travaill52121_2022_01_01", R.UNIT, 3)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[43], "Automatic test for le_jour: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[46], "Automatic test for le_jour: inconsistency between interpreter and runtime detected");
     }
     testVersionsTest = testVersions1;
     return testVersionsTest;
@@ -791,6 +921,10 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[5], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilEffectif1.sAvant.regleDesCinqAns === false))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[6], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuilEffectif1.sPremier.applicable === true))) {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
@@ -798,6 +932,10 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testSeuilEffectif1.sPremier.seuil === BigInt(20)))) {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[5], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeuilEffectif1.sPremier.regleDesCinqAns === false))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[6], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSeuilEffectif1.sMilieu.applicable === true))) {
       testSeuilEffectif1;
@@ -807,6 +945,10 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[5], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilEffectif1.sMilieu.regleDesCinqAns === true))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[6], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuilEffectif1.sDernier.applicable === true))) {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
@@ -815,8 +957,55 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilEffectif1;
       R.error("AssertionFailed", loc[5], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilEffectif1.sDernier.regleDesCinqAns === true))) {
+      testSeuilEffectif1;
+      R.error("AssertionFailed", loc[6], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
     testSeuilEffectifTest = testSeuilEffectif1;
     return testSeuilEffectifTest;
+  },
+  "TestRègleDesCinqAns": () => {
+    let testRegleDesCinqAns1!: TestRegleDesCinqAns;
+    let testRegleDesCinqAnsTest!: TestRegleDesCinqAns;
+    testRegleDesCinqAns1 = testRegleDesCinqAns({  });
+    if ((!(testRegleDesCinqAns1.r2026.applicable === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2026.seuil === BigInt(20)))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2026.regleDesCinqAns === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2027.applicable === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2027.seuil === BigInt(20)))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2027.regleDesCinqAns === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2019.applicable === true))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2019.seuil === BigInt(20)))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRegleDesCinqAns1.r2019.regleDesCinqAns === false))) {
+      testRegleDesCinqAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for règle_des_cinq_ans: inconsistency between interpreter and runtime detected");
+    }
+    testRegleDesCinqAnsTest = testRegleDesCinqAns1;
+    return testRegleDesCinqAnsTest;
   },
 }
 

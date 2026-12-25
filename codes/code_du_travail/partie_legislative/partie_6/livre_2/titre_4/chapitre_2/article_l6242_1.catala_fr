@@ -48,6 +48,11 @@ II, qui compte l'année et les cinq qui la précèdent). Lecture retenue :
 l'excède pas. Le résultat plus_de_2000_salariés est l'entrée du même nom du
 champ Contribution.
 
+Le résultat règle_des_cinq_ans de SeuilEffectif dit si le franchissement
+du seuil suit les cinq années civiles consécutives du II de l'article L.
+130-1 du code de la sécurité sociale (module Securite_sociale_l130_1), par
+le renvoi que fait le texte et quand ce II est en vigueur.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -91,6 +96,9 @@ déclaration champ d'application SeuilEffectif:
   résultat applicable contenu booléen
   # Nombre de salariés de l'employeur à partir duquel la règle change.
   résultat seuil contenu entier
+  # Le franchissement du seuil suit la règle des cinq années civiles
+  # consécutives du II de l'article L. 130-1 du code de la sécurité sociale.
+  résultat règle_des_cinq_ans contenu booléen
 
 # IV, 1° : taux « porté à 0,6 % lorsque l'effectif salarié annuel excède deux
 # mille salariés » (rédactions de 2022 et de 2023).
@@ -375,6 +383,14 @@ champ d'application SeuilEffectif:
   définition applicable égal à non (texte sous forme AucunTexte)
   # I : « entreprises d'au moins deux cent cinquante salariés ».
   définition seuil égal à 250
+  # Règle des cinq ans : V, « en cas de franchissement du seuil de deux cent
+  # cinquante salariés ou du seuil de deux mille salariés, les dispositions du
+  # II du même article L. 130-1 sont applicables » (rédactions de 2022 et de
+  # 2023 ; pas celle de 2014).
+  définition règle_des_cinq_ans égal à
+    applicable et non (texte sous forme Travaill62421_2014_08_10) et (non ((résultat de Securite_sociale_l130_1.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_l130_1.Texte.AucunTexte))
 ```
 
 ```catala
@@ -655,4 +671,21 @@ champ d'application TestTauxMajoréPrisEnCompte:
   assertion non quatre_ans.plus_de_2000_salariés
   assertion non sous_le_seuil.excède_cette_année
   assertion non sous_le_seuil.plus_de_2000_salariés
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRègleDesCinqAns:
+  résultat r_2026 contenu SeuilEffectif
+  résultat r_2027 contenu SeuilEffectif
+  résultat r_2019 contenu SeuilEffectif
+
+champ d'application TestRègleDesCinqAns:
+  définition r_2026 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2026-12-31| }
+  définition r_2027 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2027-01-01| }
+  # Avant le II de l'article L. 130-1 (1er janvier 2020).
+  définition r_2019 égal à résultat de SeuilEffectif avec { -- date_appréciation: |2019-12-31| }
+  assertion r_2026.règle_des_cinq_ans
+  assertion r_2027.règle_des_cinq_ans
+  assertion non r_2019.règle_des_cinq_ans
 ```
