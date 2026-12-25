@@ -5,6 +5,7 @@ export {
   Texte,
   categorieEntreprise,
   situation,
+  tailleDeLEntreprise,
   texteApplicable,
 } from '../generated/Ccom_l123_16.js'
 export type {
@@ -12,6 +13,8 @@ export type {
   CategorieEntrepriseIn,
   Situation,
   SituationIn,
+  TailleDeLEntreprise,
+  TailleDeLEntrepriseIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Ccom_l123_16.js'

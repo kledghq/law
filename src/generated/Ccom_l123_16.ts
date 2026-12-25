@@ -20,67 +20,95 @@ import * as stdlibFr from "./Stdlib_fr.js"
 import * as ccomD123_200 from "./Ccom_d123_200.js"
 import * as ccomL123_16_1 from "./Ccom_l123_16_1.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 48, 12, 48, 17, ["Code de commerce, article L123-16"])
-const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 56, 12, 56, 36, ["Code de commerce, article L123-16"])
-const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 57, 12, 57, 27, ["Code de commerce, article L123-16"])
-const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 66, 12, 66, 17, ["Code de commerce, article L123-16"])
-const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 67, 12, 67, 18, ["Code de commerce, article L123-16"])
-const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 68, 12, 68, 19, ["Code de commerce, article L123-16"])
-const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 69, 12, 69, 21, ["Code de commerce, article L123-16"])
-const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 71, 12, 71, 35, ["Code de commerce, article L123-16"])
-const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 79, 27, 79, 37, ["Texte applicable", "Code de commerce, article L123-16"])
-const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 84, 22, 84, 30, ["Texte applicable", "Code de commerce, article L123-16"])
-const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 88, 22, 88, 30, ["Texte applicable", "Code de commerce, article L123-16"])
-const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 92, 5, 93, 57, ["Texte applicable", "Code de commerce, article L123-16"])
-const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 95, 5, 96, 50, ["Texte applicable", "Code de commerce, article L123-16"])
-const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 118, 36, 118, 41, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
-const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 119, 5, 125, 23, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
-const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 122, 17, 122, 23, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
-const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 128, 37, 128, 42, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
-const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 129, 5, 129, 9, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
-const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 163, 5, 164, 65, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 170, 5, 177, 43, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 181, 5, 187, 13, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 189, 36, 189, 41, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 190, 5, 196, 23, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 193, 17, 193, 23, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 198, 37, 198, 42, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 199, 5, 207, 25, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 199, 11, 199, 17, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 210, 5, 213, 17, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 216, 5, 226, 17, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 217, 43, 217, 49, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 219, 43, 219, 49, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 220, 21, 220, 27, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
-const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 234, 12, 234, 17, ["Tests", "Code de commerce, article L123-16"])
-const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 238, 5, 239, 52, ["Tests", "Code de commerce, article L123-16"])
-const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 240, 3, 240, 40, ["Tests", "Code de commerce, article L123-16"])
-const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 244, 12, 244, 17, ["Tests", "Code de commerce, article L123-16"])
-const $P36 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 248, 5, 249, 52, ["Tests", "Code de commerce, article L123-16"])
-const $P37 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 250, 3, 250, 38, ["Tests", "Code de commerce, article L123-16"])
-const $P38 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 254, 12, 254, 13, ["Tests", "Code de commerce, article L123-16"])
-const $P39 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 259, 23, 264, 4, ["Tests", "Code de commerce, article L123-16"])
-const $P40 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 265, 3, 265, 42, ["Tests", "Code de commerce, article L123-16"])
-const $P41 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 269, 12, 269, 13, ["Tests", "Code de commerce, article L123-16"])
-const $P42 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 275, 23, 280, 4, ["Tests", "Code de commerce, article L123-16"])
-const $P43 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 281, 3, 281, 56, ["Tests", "Code de commerce, article L123-16"])
-const $P44 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 282, 3, 282, 42, ["Tests", "Code de commerce, article L123-16"])
-const $P45 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 286, 12, 286, 13, ["Tests", "Code de commerce, article L123-16"])
-const $P46 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 290, 23, 295, 4, ["Tests", "Code de commerce, article L123-16"])
-const $P47 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 296, 3, 296, 42, ["Tests", "Code de commerce, article L123-16"])
-const $P48 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 300, 12, 300, 13, ["Tests", "Code de commerce, article L123-16"])
-const $P49 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 305, 23, 310, 4, ["Tests", "Code de commerce, article L123-16"])
-const $P50 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 311, 3, 311, 42, ["Tests", "Code de commerce, article L123-16"])
-const $P51 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 315, 12, 315, 13, ["Tests", "Code de commerce, article L123-16"])
-const $P52 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 320, 23, 325, 4, ["Tests", "Code de commerce, article L123-16"])
-const $P53 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 326, 3, 326, 57, ["Tests", "Code de commerce, article L123-16"])
-const $P54 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 327, 3, 327, 42, ["Tests", "Code de commerce, article L123-16"])
-const $P55 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 331, 12, 331, 13, ["Tests", "Code de commerce, article L123-16"])
-const $P56 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 336, 23, 341, 4, ["Tests", "Code de commerce, article L123-16"])
-const $P57 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 342, 3, 342, 42, ["Tests", "Code de commerce, article L123-16"])
-const $P58 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 346, 12, 346, 13, ["Tests", "Code de commerce, article L123-16"])
-const $P59 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 350, 23, 355, 4, ["Tests", "Code de commerce, article L123-16"])
-const $P60 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 356, 3, 356, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 58, 12, 58, 17, ["Code de commerce, article L123-16"])
+const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 66, 12, 66, 36, ["Code de commerce, article L123-16"])
+const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 67, 12, 67, 27, ["Code de commerce, article L123-16"])
+const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 76, 12, 76, 17, ["Code de commerce, article L123-16"])
+const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 77, 12, 77, 18, ["Code de commerce, article L123-16"])
+const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 78, 12, 78, 19, ["Code de commerce, article L123-16"])
+const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 79, 12, 79, 21, ["Code de commerce, article L123-16"])
+const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 81, 12, 81, 35, ["Code de commerce, article L123-16"])
+const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 88, 12, 88, 22, ["Code de commerce, article L123-16"])
+const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 90, 12, 90, 18, ["Code de commerce, article L123-16"])
+const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 91, 12, 91, 32, ["Code de commerce, article L123-16"])
+const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 92, 12, 92, 21, ["Code de commerce, article L123-16"])
+const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 93, 12, 93, 35, ["Code de commerce, article L123-16"])
+const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 95, 12, 95, 35, ["Code de commerce, article L123-16"])
+const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 103, 27, 103, 37, ["Texte applicable", "Code de commerce, article L123-16"])
+const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 108, 22, 108, 30, ["Texte applicable", "Code de commerce, article L123-16"])
+const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 112, 22, 112, 30, ["Texte applicable", "Code de commerce, article L123-16"])
+const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 116, 5, 117, 57, ["Texte applicable", "Code de commerce, article L123-16"])
+const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 119, 5, 120, 50, ["Texte applicable", "Code de commerce, article L123-16"])
+const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 142, 36, 142, 41, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
+const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 143, 5, 149, 23, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
+const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 146, 17, 146, 23, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
+const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 152, 37, 152, 42, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
+const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 153, 5, 153, 9, ["Version du 2014-02-02 au 2019-05-24", "Code de commerce, article L123-16"])
+const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 187, 5, 188, 65, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 194, 5, 201, 43, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 205, 5, 211, 13, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 213, 36, 213, 41, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 214, 5, 220, 23, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 217, 17, 217, 23, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 222, 37, 222, 42, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 223, 5, 231, 25, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 223, 11, 223, 17, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 234, 5, 237, 17, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 240, 5, 250, 17, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 241, 43, 241, 49, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P36 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 243, 43, 243, 49, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P37 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 244, 21, 244, 27, ["Version à compter du 2019-05-24", "Code de commerce, article L123-16"])
+const $P38 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 258, 5, 262, 49, ["Taille de l'entreprise à partir des deux derniers exercices", "Code de commerce, article L123-16"])
+const $P39 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 264, 5, 266, 17, ["Taille de l'entreprise à partir des deux derniers exercices", "Code de commerce, article L123-16"])
+const $P40 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 268, 5, 276, 52, ["Taille de l'entreprise à partir des deux derniers exercices", "Code de commerce, article L123-16"])
+const $P41 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 278, 5, 283, 65, ["Taille de l'entreprise à partir des deux derniers exercices", "Code de commerce, article L123-16"])
+const $P42 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 285, 5, 290, 79, ["Taille de l'entreprise à partir des deux derniers exercices", "Code de commerce, article L123-16"])
+const $P43 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 292, 5, 297, 53, ["Taille de l'entreprise à partir des deux derniers exercices", "Code de commerce, article L123-16"])
+const $P44 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 305, 12, 305, 17, ["Tests", "Code de commerce, article L123-16"])
+const $P45 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 309, 5, 310, 52, ["Tests", "Code de commerce, article L123-16"])
+const $P46 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 311, 3, 311, 40, ["Tests", "Code de commerce, article L123-16"])
+const $P47 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 315, 12, 315, 17, ["Tests", "Code de commerce, article L123-16"])
+const $P48 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 319, 5, 320, 52, ["Tests", "Code de commerce, article L123-16"])
+const $P49 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 321, 3, 321, 38, ["Tests", "Code de commerce, article L123-16"])
+const $P50 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 325, 12, 325, 13, ["Tests", "Code de commerce, article L123-16"])
+const $P51 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 330, 23, 335, 4, ["Tests", "Code de commerce, article L123-16"])
+const $P52 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 336, 3, 336, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P53 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 340, 12, 340, 13, ["Tests", "Code de commerce, article L123-16"])
+const $P54 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 346, 23, 351, 4, ["Tests", "Code de commerce, article L123-16"])
+const $P55 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 352, 3, 352, 56, ["Tests", "Code de commerce, article L123-16"])
+const $P56 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 353, 3, 353, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P57 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 357, 12, 357, 13, ["Tests", "Code de commerce, article L123-16"])
+const $P58 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 361, 23, 366, 4, ["Tests", "Code de commerce, article L123-16"])
+const $P59 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 367, 3, 367, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P60 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 371, 12, 371, 13, ["Tests", "Code de commerce, article L123-16"])
+const $P61 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 376, 23, 381, 4, ["Tests", "Code de commerce, article L123-16"])
+const $P62 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 382, 3, 382, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P63 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 386, 12, 386, 13, ["Tests", "Code de commerce, article L123-16"])
+const $P64 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 391, 23, 396, 4, ["Tests", "Code de commerce, article L123-16"])
+const $P65 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 397, 3, 397, 57, ["Tests", "Code de commerce, article L123-16"])
+const $P66 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 398, 3, 398, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P67 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 402, 12, 402, 13, ["Tests", "Code de commerce, article L123-16"])
+const $P68 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 407, 23, 412, 4, ["Tests", "Code de commerce, article L123-16"])
+const $P69 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 413, 3, 413, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P70 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 417, 12, 417, 13, ["Tests", "Code de commerce, article L123-16"])
+const $P71 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 421, 23, 426, 4, ["Tests", "Code de commerce, article L123-16"])
+const $P72 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 427, 3, 427, 42, ["Tests", "Code de commerce, article L123-16"])
+const $P73 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 433, 12, 433, 17, ["Tests", "Code de commerce, article L123-16"])
+const $P74 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 434, 12, 434, 20, ["Tests", "Code de commerce, article L123-16"])
+const $P75 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 435, 12, 435, 18, ["Tests", "Code de commerce, article L123-16"])
+const $P76 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 436, 12, 436, 17, ["Tests", "Code de commerce, article L123-16"])
+const $P77 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 441, 27, 446, 36, ["Tests", "Code de commerce, article L123-16"])
+const $P78 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 450, 30, 457, 44, ["Tests", "Code de commerce, article L123-16"])
+const $P79 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 460, 28, 465, 36, ["Tests", "Code de commerce, article L123-16"])
+const $P80 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 466, 27, 470, 36, ["Tests", "Code de commerce, article L123-16"])
+const $P81 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 471, 3, 471, 65, ["Tests", "Code de commerce, article L123-16"])
+const $P82 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 472, 3, 472, 54, ["Tests", "Code de commerce, article L123-16"])
+const $P83 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 473, 3, 473, 50, ["Tests", "Code de commerce, article L123-16"])
+const $P84 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 474, 3, 474, 61, ["Tests", "Code de commerce, article L123-16"])
+const $P85 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 475, 3, 475, 47, ["Tests", "Code de commerce, article L123-16"])
+const $P86 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 476, 3, 476, 61, ["Tests", "Code de commerce, article L123-16"])
+const $P87 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 477, 3, 477, 58, ["Tests", "Code de commerce, article L123-16"])
+const $P88 = R.pos("codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr", 478, 3, 478, 72, ["Tests", "Code de commerce, article L123-16"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -121,6 +149,15 @@ export interface CategorieEntreprise {
   readonly categorieDeLExercice: Categorie;
 }
 
+export interface TailleDeLEntreprise {
+  readonly applicable: boolean;
+  readonly seuils: R.Option<ccomD123_200.Seuils>;
+  readonly categorieAnterieure: Categorie;
+  readonly categorie: Categorie;
+  readonly categorieDeLExercice: Categorie;
+  readonly chiffreAffairesAnnuel: R.Money;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -157,6 +194,13 @@ export interface TestGrande {
   readonly r: CategorieEntreprise;
 }
 
+export interface TestTailleDeLEntreprise {
+  readonly seule: TailleDeLEntreprise;
+  readonly deuxAns: TailleDeLEntreprise;
+  readonly grande: TailleDeLEntreprise;
+  readonly avant: TailleDeLEntreprise;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -173,6 +217,12 @@ export interface CategorieEntrepriseIn {
   readonly exerciceIn: ccomL123_16_1.Exercice;
   readonly exercicePrecedentIn: R.Option<ccomL123_16_1.Exercice>;
   readonly categorieAnterieureIn: Categorie;
+}
+
+export interface TailleDeLEntrepriseIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly exerciceIn: ccomL123_16_1.Exercice;
+  readonly exercicePrecedentIn: R.Option<ccomL123_16_1.Exercice>;
 }
 
 export interface TestAvantIn {
@@ -202,7 +252,10 @@ export interface TestMoyenneRedevientPetiteIn {
 export interface TestGrandeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60];
+export interface TestTailleDeLEntrepriseIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -214,13 +267,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2019, 5, 24)) >= 0)) {
-    texte1__1 = R.present([R.inj("Ccom2019", R.UNIT, 2), loc[10]] as const);
+    texte1__1 = R.present([R.inj("Ccom2019", R.UNIT, 2), loc[16]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2014, 2, 2)) >= 0)) {
-      texte1 = R.present([R.inj("Ccom2014", R.UNIT, 1), loc[9]] as const);
+      texte1 = R.present([R.inj("Ccom2014", R.UNIT, 1), loc[15]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -230,7 +283,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[14]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -268,7 +321,7 @@ export function situation(situationIn: SituationIn): Situation {
   dansLesSeuilsAnterieurement = situationIn.dansLesSeuilsAnterieurementIn;
   result = ccomL123_16_1.dansLesSeuils({ exerciceIn: exercice, seuilIn: seuil });
   result1 = { chiffreAffairesAnnuel: result.chiffreAffairesAnnuel, seuilsDepasses: result.seuilsDepasses, dansLesSeuils: result.dansLesSeuils };
-  dansLesSeuilsExercice__1 = R.present([result1.dansLesSeuils, loc[18]] as const);
+  dansLesSeuilsExercice__1 = R.present([result1.dansLesSeuils, loc[24]] as const);
   if (dansLesSeuilsExercice__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -289,7 +342,7 @@ export function situation(situationIn: SituationIn): Situation {
        dansLesSeuils__1 = dansLesSeuilsAnterieurement;
     }
   }
-  dansLesSeuils__2 = R.present([dansLesSeuils__1, loc[19]] as const);
+  dansLesSeuils__2 = R.present([dansLesSeuils__1, loc[25]] as const);
   if (dansLesSeuils__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -362,10 +415,10 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
   categorieAnterieure = categorieEntrepriseIn.categorieAnterieureIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[17]] as const);
   result__1 = ccomD123_200.seuils({ dateAppreciationIn: dateAppreciation });
   result1__1 = { micro: result__1.micro, petite: result__1.petite, moyenne: result__1.moyenne };
-  seuils = R.present([result1__1, loc[12]] as const);
+  seuils = R.present([result1__1, loc[18]] as const);
   if (categorieAnterieure.tag === "Micro") {
     result2 = true;
   }
@@ -380,7 +433,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
   }
   result__2 = ccomL123_16_1.microEntreprise({ dateAppreciationIn: dateAppreciation, exerciceIn: exercice, exercicePrecedentIn: exercicePrecedent, microAnterieurementIn: result2, gestionDeTitresIn: false });
   result1__2 = { dansLesSeuilsExercice: result__2.dansLesSeuilsExercice, micro: result__2.micro, dispenseeDAnnexe: result__2.dispenseeDAnnexe };
-  micro__1 = R.present([result1__2.micro, loc[20]] as const);
+  micro__1 = R.present([result1__2.micro, loc[26]] as const);
   if (micro__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -389,7 +442,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     micro = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -406,7 +459,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
   }
   if (petite1__1) {
     if (seuils.tag === "Absent") {
-      R.error("NoValue", loc[23]);
+      R.error("NoValue", loc[29]);
     }
     else if (seuils.tag === "Present") {
       arg = seuils.value;
@@ -438,13 +491,13 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     }
     result__3 = situation({ exerciceIn: exercice, exercicePrecedentIn: exercicePrecedent, seuilIn: result3.petite, dansLesSeuilsAnterieurementIn: (result3__1 || result3__2) });
     result1__3 = { dansLesSeuilsExercice: result__3.dansLesSeuilsExercice, dansLesSeuils: result__3.dansLesSeuils };
-    petite1 = R.present([result1__3.dansLesSeuils, loc[22]] as const);
+    petite1 = R.present([result1__3.dansLesSeuils, loc[28]] as const);
   } else {
      petite1 = R.absent;
   }
   if (petite1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[13]);
+      R.error("NoValue", loc[19]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -461,7 +514,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     }
     if (petite1__2) {
       if (seuils.tag === "Absent") {
-        R.error("NoValue", loc[15]);
+        R.error("NoValue", loc[21]);
       }
       else if (seuils.tag === "Present") {
         arg = seuils.value;
@@ -493,7 +546,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
       }
       result__3 = situation({ exerciceIn: exercice, exercicePrecedentIn: exercicePrecedent, seuilIn: result3.petite, dansLesSeuilsAnterieurementIn: (result3__1 || result3__2) });
       result1__3 = { dansLesSeuilsExercice: result__3.dansLesSeuilsExercice, dansLesSeuils: result__3.dansLesSeuils };
-      petite__1 = R.present([result1__3.dansLesSeuils, loc[14]] as const);
+      petite__1 = R.present([result1__3.dansLesSeuils, loc[20]] as const);
     } else {
        petite__1 = R.absent;
     }
@@ -510,7 +563,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     petite = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -526,12 +579,12 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     moyenne1 = false;
   }
   if (moyenne1) {
-    moyenne__1 = R.present([false, loc[17]] as const);
+    moyenne__1 = R.present([false, loc[23]] as const);
   } else {
      moyenne__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[30]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -548,7 +601,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
   }
   if (moyenne2) {
     if (seuils.tag === "Absent") {
-      R.error("NoValue", loc[26]);
+      R.error("NoValue", loc[32]);
     }
     else if (seuils.tag === "Present") {
       arg = seuils.value;
@@ -576,7 +629,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
       result1__3 = { dansLesSeuilsExercice: result__3.dansLesSeuilsExercice, dansLesSeuils: result__3.dansLesSeuils };
       moyenne2__2 = result1__3.dansLesSeuils;
     }
-    moyenne__2 = R.present([moyenne2__2, loc[25]] as const);
+    moyenne__2 = R.present([moyenne2__2, loc[31]] as const);
   } else {
      moyenne__2 = R.absent;
   }
@@ -601,7 +654,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
         }
      }
   }
-  categorie__2 = R.present([categorie__1, loc[27]] as const);
+  categorie__2 = R.present([categorie__1, loc[33]] as const);
   if (categorie__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -610,7 +663,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     categorie = arg[0];
   }
   if (seuils.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[35]);
   }
   else if (seuils.tag === "Present") {
     arg = seuils.value;
@@ -622,7 +675,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     categorieDeLExercice__1 = R.inj("Micro", R.UNIT, 0);
   } else {
      if (seuils.tag === "Absent") {
-       R.error("NoValue", loc[30]);
+       R.error("NoValue", loc[36]);
      }
      else if (seuils.tag === "Present") {
        arg = seuils.value;
@@ -634,7 +687,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
        categorieDeLExercice__1 = R.inj("Petite", R.UNIT, 1);
      } else {
         if (seuils.tag === "Absent") {
-          R.error("NoValue", loc[31]);
+          R.error("NoValue", loc[37]);
         }
         else if (seuils.tag === "Present") {
           arg = seuils.value;
@@ -657,7 +710,7 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
         }
      }
   }
-  categorieDeLExercice__2 = R.present([categorieDeLExercice__1, loc[28]] as const);
+  categorieDeLExercice__2 = R.present([categorieDeLExercice__1, loc[34]] as const);
   if (categorieDeLExercice__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -666,6 +719,167 @@ export function categorieEntreprise(categorieEntrepriseIn: CategorieEntrepriseIn
     categorieDeLExercice = arg[0];
   }
   return { micro: micro, petite: petite, moyenne: moyenne, categorie: categorie, categorieDeLExercice: categorieDeLExercice };
+}
+
+export function tailleDeLEntreprise(tailleDeLEntrepriseIn: TailleDeLEntrepriseIn): TailleDeLEntreprise {
+  let dateAppreciation!: R.CDate;
+  let exercice!: ccomL123_16_1.Exercice;
+  let exercicePrecedent!: R.Option<ccomL123_16_1.Exercice>;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable1!: Texte;
+  let applicable__2!: boolean;
+  let result__1!: ccomD123_200.TexteApplicable;
+  let result1__1!: ccomD123_200.TexteApplicable;
+  let applicable2!: ccomD123_200.Texte;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let seuils!: R.Option<ccomD123_200.Seuils>;
+  let seuils__1!: R.Option<ccomD123_200.Seuils>;
+  let result__2!: any;
+  let result1__2!: any;
+  let seuils__2!: R.Option<readonly [R.Option<ccomD123_200.Seuils>, R.SourcePosition]>;
+  let categorieAnterieure!: Categorie;
+  let categorieAnterieure__1!: Categorie;
+  let e!: ccomL123_16_1.Exercice;
+  let categorieAnterieure__2!: R.Option<readonly [Categorie, R.SourcePosition]>;
+  let categorie!: Categorie;
+  let categorie__1!: Categorie;
+  let categorie__2!: R.Option<readonly [Categorie, R.SourcePosition]>;
+  let categorieDeLExercice!: Categorie;
+  let categorieDeLExercice__1!: Categorie;
+  let categorieDeLExercice__2!: R.Option<readonly [Categorie, R.SourcePosition]>;
+  let chiffreAffairesAnnuel!: R.Money;
+  let chiffreAffairesAnnuel__1!: R.Money;
+  let t!: ccomD123_200.Seuils;
+  let chiffreAffairesAnnuel__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = tailleDeLEntrepriseIn.dateAppreciationIn;
+  exercice = tailleDeLEntrepriseIn.exerciceIn;
+  exercicePrecedent = tailleDeLEntrepriseIn.exercicePrecedentIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  applicable1 = result1.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Ccom2014") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Ccom2019") {
+    applicable__1 = false;
+  }
+  result__1 = ccomD123_200.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__1 = { texte: result__1.texte };
+  applicable2 = result1__1.texte;
+  if (applicable2.tag === "AucunTexte") {
+    applicable__2 = true;
+  }
+  else if (applicable2.tag === "Ccom2014") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Ccom2019") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Ccom2020") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Ccom2024") {
+    applicable__2 = false;
+  }
+  applicable__3 = R.present([((!applicable__1) && (!applicable__2)), loc[38]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    result__2 = ccomD123_200.seuils({ dateAppreciationIn: dateAppreciation });
+    result1__2 = { micro: result__2.micro, petite: result__2.petite, moyenne: result__2.moyenne };
+    seuils__1 = R.present(result1__2);
+  } else {
+     seuils__1 = R.absent;
+  }
+  seuils__2 = R.present([seuils__1, loc[39]] as const);
+  if (seuils__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (seuils__2.tag === "Present") {
+    arg = seuils__2.value;
+    seuils = arg[0];
+  }
+  if ((!applicable)) {
+    categorieAnterieure__1 = R.inj("Micro", R.UNIT, 0);
+  } else {
+     if (exercicePrecedent.tag === "Absent") {
+       categorieAnterieure__1 = R.inj("Micro", R.UNIT, 0);
+     }
+     else if (exercicePrecedent.tag === "Present") {
+       e = exercicePrecedent.value;
+       result__2 = categorieEntreprise({ dateAppreciationIn: dateAppreciation, exerciceIn: e, exercicePrecedentIn: R.absent, categorieAnterieureIn: R.inj("Micro", R.UNIT, 0) });
+       result1__2 = { micro: result__2.micro, petite: result__2.petite, moyenne: result__2.moyenne, categorie: result__2.categorie, categorieDeLExercice: result__2.categorieDeLExercice };
+       categorieAnterieure__1 = result1__2.categorie;
+     }
+  }
+  categorieAnterieure__2 = R.present([categorieAnterieure__1, loc[40]] as const);
+  if (categorieAnterieure__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (categorieAnterieure__2.tag === "Present") {
+    arg = categorieAnterieure__2.value;
+    categorieAnterieure = arg[0];
+  }
+  if ((!applicable)) {
+    categorie__1 = R.inj("Micro", R.UNIT, 0);
+  } else {
+     result__2 = categorieEntreprise({ dateAppreciationIn: dateAppreciation, exerciceIn: exercice, exercicePrecedentIn: exercicePrecedent, categorieAnterieureIn: categorieAnterieure });
+     result1__2 = { micro: result__2.micro, petite: result__2.petite, moyenne: result__2.moyenne, categorie: result__2.categorie, categorieDeLExercice: result__2.categorieDeLExercice };
+     categorie__1 = result1__2.categorie;
+  }
+  categorie__2 = R.present([categorie__1, loc[41]] as const);
+  if (categorie__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (categorie__2.tag === "Present") {
+    arg = categorie__2.value;
+    categorie = arg[0];
+  }
+  if ((!applicable)) {
+    categorieDeLExercice__1 = R.inj("Micro", R.UNIT, 0);
+  } else {
+     result__2 = categorieEntreprise({ dateAppreciationIn: dateAppreciation, exerciceIn: exercice, exercicePrecedentIn: exercicePrecedent, categorieAnterieureIn: categorieAnterieure });
+     result1__2 = { micro: result__2.micro, petite: result__2.petite, moyenne: result__2.moyenne, categorie: result__2.categorie, categorieDeLExercice: result__2.categorieDeLExercice };
+     categorieDeLExercice__1 = result1__2.categorieDeLExercice;
+  }
+  categorieDeLExercice__2 = R.present([categorieDeLExercice__1, loc[42]] as const);
+  if (categorieDeLExercice__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (categorieDeLExercice__2.tag === "Present") {
+    arg = categorieDeLExercice__2.value;
+    categorieDeLExercice = arg[0];
+  }
+  if (seuils.tag === "Absent") {
+    chiffreAffairesAnnuel__1 = BigInt(0);
+  }
+  else if (seuils.tag === "Present") {
+    t = seuils.value;
+    result__2 = ccomL123_16_1.dansLesSeuils({ exerciceIn: exercice, seuilIn: t.micro });
+    result1__2 = { chiffreAffairesAnnuel: result__2.chiffreAffairesAnnuel, seuilsDepasses: result__2.seuilsDepasses, dansLesSeuils: result__2.dansLesSeuils };
+    chiffreAffairesAnnuel__1 = result1__2.chiffreAffairesAnnuel;
+  }
+  chiffreAffairesAnnuel__2 = R.present([chiffreAffairesAnnuel__1, loc[43]] as const);
+  if (chiffreAffairesAnnuel__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (chiffreAffairesAnnuel__2.tag === "Present") {
+    arg = chiffreAffairesAnnuel__2.value;
+    chiffreAffairesAnnuel = arg[0];
+  }
+  return { applicable: applicable, seuils: seuils, categorieAnterieure: categorieAnterieure, categorie: categorie, categorieDeLExercice: categorieDeLExercice, chiffreAffairesAnnuel: chiffreAffairesAnnuel };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -677,9 +891,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2014, 2, 1) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[33]] as const);
+  texte__1 = R.present([result1.texte, loc[45]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[44]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -696,7 +910,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { texte: texte };
 }
@@ -710,9 +924,9 @@ export function testVeille2019(testVeille2019In: TestVeille2019In): TestVeille20
   let testVeille2019__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 5, 23) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[36]] as const);
+  texte__1 = R.present([result1.texte, loc[48]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[47]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -729,7 +943,7 @@ export function testVeille2019(testVeille2019In: TestVeille2019In): TestVeille20
   }
   if ((!testVeille2019__1)) {
     texte;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[49]);
   }
   return { texte: texte };
 }
@@ -744,9 +958,9 @@ export function testPetite2016(testPetite2016In: TestPetite2016In): TestPetite20
   let testPetite20161!: Categorie;
   result = categorieEntreprise({ dateAppreciationIn: R.date(2016, 1, 1), exerciceIn: { totalBilan: BigInt(390000000), chiffreAffaires: BigInt(790000000), salaries: BigInt(60), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(300000000), chiffreAffaires: BigInt(600000000), salaries: BigInt(40), dureeMois: BigInt(12) }), categorieAnterieureIn: R.inj("Petite", R.UNIT, 1) });
   result1 = { micro: result.micro, petite: result.petite, moyenne: result.moyenne, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice };
-  r__1 = R.present([result1, loc[39]] as const);
+  r__1 = R.present([result1, loc[51]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[50]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -767,7 +981,7 @@ export function testPetite2016(testPetite2016In: TestPetite2016In): TestPetite20
   }
   if ((!testPetite2016__1)) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { r: r };
 }
@@ -784,9 +998,9 @@ export function testAuDela2016(testAuDela2016In: TestAuDela2016In): TestAuDela20
   let testAuDela20162!: Categorie;
   result = categorieEntreprise({ dateAppreciationIn: R.date(2016, 1, 1), exerciceIn: { totalBilan: BigInt(500000000), chiffreAffaires: BigInt(1000000000), salaries: BigInt(30), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(500000000), chiffreAffaires: BigInt(1000000000), salaries: BigInt(30), dureeMois: BigInt(12) }), categorieAnterieureIn: R.inj("Grande", R.UNIT, 3) });
   result1 = { micro: result.micro, petite: result.petite, moyenne: result.moyenne, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice };
-  r__1 = R.present([result1, loc[42]] as const);
+  r__1 = R.present([result1, loc[54]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[53]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -807,7 +1021,7 @@ export function testAuDela2016(testAuDela2016In: TestAuDela2016In): TestAuDela20
   }
   if ((!testAuDela2016__1)) {
     r;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[55]);
   }
   testAuDela20162 = r.categorie;
   if (testAuDela20162.tag === "Micro") {
@@ -824,7 +1038,7 @@ export function testAuDela2016(testAuDela2016In: TestAuDela2016In): TestAuDela20
   }
   if ((!testAuDela2016__2)) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { r: r };
 }
@@ -839,9 +1053,9 @@ export function testPetite2019(testPetite2019In: TestPetite2019In): TestPetite20
   let testPetite20191!: Categorie;
   result = categorieEntreprise({ dateAppreciationIn: R.date(2019, 6, 1), exerciceIn: { totalBilan: BigInt(500000000), chiffreAffaires: BigInt(1000000000), salaries: BigInt(30), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(500000000), chiffreAffaires: BigInt(1000000000), salaries: BigInt(30), dureeMois: BigInt(12) }), categorieAnterieureIn: R.inj("Grande", R.UNIT, 3) });
   result1 = { micro: result.micro, petite: result.petite, moyenne: result.moyenne, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice };
-  r__1 = R.present([result1, loc[46]] as const);
+  r__1 = R.present([result1, loc[58]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[45]);
+    R.error("NoValue", loc[57]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -862,7 +1076,7 @@ export function testPetite2019(testPetite2019In: TestPetite2019In): TestPetite20
   }
   if ((!testPetite2019__1)) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { r: r };
 }
@@ -877,9 +1091,9 @@ export function testPetiteDeuxAns(testPetiteDeuxAnsIn: TestPetiteDeuxAnsIn): Tes
   let testPetiteDeuxAns1!: Categorie;
   result = categorieEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), exerciceIn: { totalBilan: BigInt(200000000), chiffreAffaires: BigInt(300000000), salaries: BigInt(20), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(180000000), chiffreAffaires: BigInt(250000000), salaries: BigInt(18), dureeMois: BigInt(12) }), categorieAnterieureIn: R.inj("Petite", R.UNIT, 1) });
   result1 = { micro: result.micro, petite: result.petite, moyenne: result.moyenne, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice };
-  r__1 = R.present([result1, loc[49]] as const);
+  r__1 = R.present([result1, loc[61]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[60]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -900,7 +1114,7 @@ export function testPetiteDeuxAns(testPetiteDeuxAnsIn: TestPetiteDeuxAnsIn): Tes
   }
   if ((!testPetiteDeuxAns__1)) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[62]);
   }
   return { r: r };
 }
@@ -917,9 +1131,9 @@ export function testMoyenneUnAnSeulement(testMoyenneUnAnSeulementIn: TestMoyenne
   let testMoyenneUnAnSeulement2!: Categorie;
   result = categorieEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), exerciceIn: { totalBilan: BigInt(800000000), chiffreAffaires: BigInt(1600000000), salaries: BigInt(30), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(500000000), chiffreAffaires: BigInt(1000000000), salaries: BigInt(30), dureeMois: BigInt(12) }), categorieAnterieureIn: R.inj("Petite", R.UNIT, 1) });
   result1 = { micro: result.micro, petite: result.petite, moyenne: result.moyenne, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice };
-  r__1 = R.present([result1, loc[52]] as const);
+  r__1 = R.present([result1, loc[64]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[63]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -940,7 +1154,7 @@ export function testMoyenneUnAnSeulement(testMoyenneUnAnSeulementIn: TestMoyenne
   }
   if ((!testMoyenneUnAnSeulement__1)) {
     r;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[65]);
   }
   testMoyenneUnAnSeulement2 = r.categorie;
   if (testMoyenneUnAnSeulement2.tag === "Micro") {
@@ -957,7 +1171,7 @@ export function testMoyenneUnAnSeulement(testMoyenneUnAnSeulementIn: TestMoyenne
   }
   if ((!testMoyenneUnAnSeulement__2)) {
     r;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[66]);
   }
   return { r: r };
 }
@@ -972,9 +1186,9 @@ export function testMoyenneRedevientPetite(testMoyenneRedevientPetiteIn: TestMoy
   let testMoyenneRedevientPetite1!: Categorie;
   result = categorieEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), exerciceIn: { totalBilan: BigInt(500000000), chiffreAffaires: BigInt(1000000000), salaries: BigInt(40), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(600000000), chiffreAffaires: BigInt(1100000000), salaries: BigInt(45), dureeMois: BigInt(12) }), categorieAnterieureIn: R.inj("Moyenne", R.UNIT, 2) });
   result1 = { micro: result.micro, petite: result.petite, moyenne: result.moyenne, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice };
-  r__1 = R.present([result1, loc[56]] as const);
+  r__1 = R.present([result1, loc[68]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[67]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -995,7 +1209,7 @@ export function testMoyenneRedevientPetite(testMoyenneRedevientPetiteIn: TestMoy
   }
   if ((!testMoyenneRedevientPetite__1)) {
     r;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[69]);
   }
   return { r: r };
 }
@@ -1010,9 +1224,9 @@ export function testGrande(testGrandeIn: TestGrandeIn): TestGrande {
   let testGrande1!: Categorie;
   result = categorieEntreprise({ dateAppreciationIn: R.date(2025, 1, 1), exerciceIn: { totalBilan: BigInt(3000000000), chiffreAffaires: BigInt(6000000000), salaries: BigInt(300), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(2800000000), chiffreAffaires: BigInt(5500000000), salaries: BigInt(260), dureeMois: BigInt(12) }), categorieAnterieureIn: R.inj("Moyenne", R.UNIT, 2) });
   result1 = { micro: result.micro, petite: result.petite, moyenne: result.moyenne, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice };
-  r__1 = R.present([result1, loc[59]] as const);
+  r__1 = R.present([result1, loc[71]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[70]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1033,9 +1247,177 @@ export function testGrande(testGrandeIn: TestGrandeIn): TestGrande {
   }
   if ((!testGrande__1)) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[72]);
   }
   return { r: r };
+}
+
+export function testTailleDeLEntreprise(testTailleDeLEntrepriseIn: TestTailleDeLEntrepriseIn): TestTailleDeLEntreprise {
+  let seule!: TailleDeLEntreprise;
+  let result!: TailleDeLEntreprise;
+  let result1!: TailleDeLEntreprise;
+  let seule__1!: R.Option<readonly [TailleDeLEntreprise, R.SourcePosition]>;
+  let arg!: readonly [TailleDeLEntreprise, R.SourcePosition];
+  let deuxAns!: TailleDeLEntreprise;
+  let result__1!: TailleDeLEntreprise;
+  let result1__1!: TailleDeLEntreprise;
+  let deuxAns__1!: R.Option<readonly [TailleDeLEntreprise, R.SourcePosition]>;
+  let grande!: TailleDeLEntreprise;
+  let result__2!: TailleDeLEntreprise;
+  let result1__2!: TailleDeLEntreprise;
+  let grande__1!: R.Option<readonly [TailleDeLEntreprise, R.SourcePosition]>;
+  let avant!: TailleDeLEntreprise;
+  let result__3!: TailleDeLEntreprise;
+  let result1__3!: TailleDeLEntreprise;
+  let avant__1!: R.Option<readonly [TailleDeLEntreprise, R.SourcePosition]>;
+  let testTailleDeLEntreprise__1!: boolean;
+  let testTailleDeLEntreprise1!: Categorie;
+  let testTailleDeLEntreprise__2!: boolean;
+  let testTailleDeLEntreprise2!: Categorie;
+  let testTailleDeLEntreprise__3!: boolean;
+  let testTailleDeLEntreprise3!: Categorie;
+  let testTailleDeLEntreprise__4!: boolean;
+  let testTailleDeLEntreprise4!: Categorie;
+  let testTailleDeLEntreprise__5!: boolean;
+  let testTailleDeLEntreprise5!: Categorie;
+  result = tailleDeLEntreprise({ dateAppreciationIn: R.date(2026, 7, 1), exerciceIn: { totalBilan: BigInt(10000000), chiffreAffaires: BigInt(20000000), salaries: BigInt(2), dureeMois: BigInt(6) }, exercicePrecedentIn: R.absent });
+  result1 = { applicable: result.applicable, seuils: result.seuils, categorieAnterieure: result.categorieAnterieure, categorie: result.categorie, categorieDeLExercice: result.categorieDeLExercice, chiffreAffairesAnnuel: result.chiffreAffairesAnnuel };
+  seule__1 = R.present([result1, loc[77]] as const);
+  if (seule__1.tag === "Absent") {
+    R.error("NoValue", loc[73]);
+  }
+  else if (seule__1.tag === "Present") {
+    arg = seule__1.value;
+    seule = arg[0];
+  }
+  result__1 = tailleDeLEntreprise({ dateAppreciationIn: R.date(2027, 1, 1), exerciceIn: { totalBilan: BigInt(800000000), chiffreAffaires: BigInt(2000000000), salaries: BigInt(60), dureeMois: BigInt(12) }, exercicePrecedentIn: R.present({ totalBilan: BigInt(800000000), chiffreAffaires: BigInt(2000000000), salaries: BigInt(60), dureeMois: BigInt(12) }) });
+  result1__1 = { applicable: result__1.applicable, seuils: result__1.seuils, categorieAnterieure: result__1.categorieAnterieure, categorie: result__1.categorie, categorieDeLExercice: result__1.categorieDeLExercice, chiffreAffairesAnnuel: result__1.chiffreAffairesAnnuel };
+  deuxAns__1 = R.present([result1__1, loc[78]] as const);
+  if (deuxAns__1.tag === "Absent") {
+    R.error("NoValue", loc[74]);
+  }
+  else if (deuxAns__1.tag === "Present") {
+    arg = deuxAns__1.value;
+    deuxAns = arg[0];
+  }
+  result__2 = tailleDeLEntreprise({ dateAppreciationIn: R.date(2026, 12, 31), exerciceIn: { totalBilan: BigInt(3000000000), chiffreAffaires: BigInt(6000000000), salaries: BigInt(300), dureeMois: BigInt(12) }, exercicePrecedentIn: R.absent });
+  result1__2 = { applicable: result__2.applicable, seuils: result__2.seuils, categorieAnterieure: result__2.categorieAnterieure, categorie: result__2.categorie, categorieDeLExercice: result__2.categorieDeLExercice, chiffreAffairesAnnuel: result__2.chiffreAffairesAnnuel };
+  grande__1 = R.present([result1__2, loc[79]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[75]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  result__3 = tailleDeLEntreprise({ dateAppreciationIn: R.date(2014, 2, 1), exerciceIn: { totalBilan: BigInt(0), chiffreAffaires: BigInt(0), salaries: BigInt(0), dureeMois: BigInt(12) }, exercicePrecedentIn: R.absent });
+  result1__3 = { applicable: result__3.applicable, seuils: result__3.seuils, categorieAnterieure: result__3.categorieAnterieure, categorie: result__3.categorie, categorieDeLExercice: result__3.categorieDeLExercice, chiffreAffairesAnnuel: result__3.chiffreAffairesAnnuel };
+  avant__1 = R.present([result1__3, loc[80]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[76]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  testTailleDeLEntreprise1 = seule.categorie;
+  if (testTailleDeLEntreprise1.tag === "Micro") {
+    testTailleDeLEntreprise__1 = true;
+  }
+  else if (testTailleDeLEntreprise1.tag === "Petite") {
+    testTailleDeLEntreprise__1 = false;
+  }
+  else if (testTailleDeLEntreprise1.tag === "Moyenne") {
+    testTailleDeLEntreprise__1 = false;
+  }
+  else if (testTailleDeLEntreprise1.tag === "Grande") {
+    testTailleDeLEntreprise__1 = false;
+  }
+  if ((!(seule.applicable && testTailleDeLEntreprise__1))) {
+    seule;
+    R.error("AssertionFailed", loc[81]);
+  }
+  if ((!(seule.chiffreAffairesAnnuel === BigInt(40000000)))) {
+    seule;
+    R.error("AssertionFailed", loc[82]);
+  }
+  testTailleDeLEntreprise2 = deuxAns.categorie;
+  if (testTailleDeLEntreprise2.tag === "Micro") {
+    testTailleDeLEntreprise__2 = false;
+  }
+  else if (testTailleDeLEntreprise2.tag === "Petite") {
+    testTailleDeLEntreprise__2 = false;
+  }
+  else if (testTailleDeLEntreprise2.tag === "Moyenne") {
+    testTailleDeLEntreprise__2 = true;
+  }
+  else if (testTailleDeLEntreprise2.tag === "Grande") {
+    testTailleDeLEntreprise__2 = false;
+  }
+  if ((!testTailleDeLEntreprise__2)) {
+    deuxAns;
+    R.error("AssertionFailed", loc[83]);
+  }
+  testTailleDeLEntreprise3 = deuxAns.categorieAnterieure;
+  if (testTailleDeLEntreprise3.tag === "Micro") {
+    testTailleDeLEntreprise__3 = false;
+  }
+  else if (testTailleDeLEntreprise3.tag === "Petite") {
+    testTailleDeLEntreprise__3 = false;
+  }
+  else if (testTailleDeLEntreprise3.tag === "Moyenne") {
+    testTailleDeLEntreprise__3 = true;
+  }
+  else if (testTailleDeLEntreprise3.tag === "Grande") {
+    testTailleDeLEntreprise__3 = false;
+  }
+  if ((!testTailleDeLEntreprise__3)) {
+    deuxAns;
+    R.error("AssertionFailed", loc[84]);
+  }
+  testTailleDeLEntreprise4 = grande.categorie;
+  if (testTailleDeLEntreprise4.tag === "Micro") {
+    testTailleDeLEntreprise__4 = false;
+  }
+  else if (testTailleDeLEntreprise4.tag === "Petite") {
+    testTailleDeLEntreprise__4 = false;
+  }
+  else if (testTailleDeLEntreprise4.tag === "Moyenne") {
+    testTailleDeLEntreprise__4 = false;
+  }
+  else if (testTailleDeLEntreprise4.tag === "Grande") {
+    testTailleDeLEntreprise__4 = true;
+  }
+  if ((!testTailleDeLEntreprise__4)) {
+    grande;
+    R.error("AssertionFailed", loc[85]);
+  }
+  testTailleDeLEntreprise5 = grande.categorieDeLExercice;
+  if (testTailleDeLEntreprise5.tag === "Micro") {
+    testTailleDeLEntreprise__5 = false;
+  }
+  else if (testTailleDeLEntreprise5.tag === "Petite") {
+    testTailleDeLEntreprise__5 = false;
+  }
+  else if (testTailleDeLEntreprise5.tag === "Moyenne") {
+    testTailleDeLEntreprise__5 = false;
+  }
+  else if (testTailleDeLEntreprise5.tag === "Grande") {
+    testTailleDeLEntreprise__5 = true;
+  }
+  if ((!testTailleDeLEntreprise__5)) {
+    grande;
+    R.error("AssertionFailed", loc[86]);
+  }
+  if ((!(grande.chiffreAffairesAnnuel === BigInt(6000000000)))) {
+    grande;
+    R.error("AssertionFailed", loc[87]);
+  }
+  if ((!((!avant.applicable) && (avant.chiffreAffairesAnnuel === BigInt(0))))) {
+    avant;
+    R.error("AssertionFailed", loc[88]);
+  }
+  return { seule: seule, deuxAns: deuxAns, grande: grande, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1044,9 +1426,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[32], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[44], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[32], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1055,9 +1437,9 @@ export const __tests: Record<string, () => unknown> = {
     let testVeille20191!: TestVeille2019;
     let testVeille2019Test!: TestVeille2019;
     testVeille20191 = testVeille2019({  });
-    if ((!R.eq(loc[35], testVeille20191.texte, R.inj("Ccom2014", R.UNIT, 1)))) {
+    if ((!R.eq(loc[47], testVeille20191.texte, R.inj("Ccom2014", R.UNIT, 1)))) {
       testVeille20191;
-      R.error("AssertionFailed", loc[35], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testVeille2019Test = testVeille20191;
     return testVeille2019Test;
@@ -1250,6 +1632,109 @@ export const __tests: Record<string, () => unknown> = {
     }
     testGrandeTest = testGrande1;
     return testGrandeTest;
+  },
+  "TestTailleDeLEntreprise": () => {
+    let testTailleDeLEntreprise1!: TestTailleDeLEntreprise;
+    let testTailleDeLEntrepriseTest!: TestTailleDeLEntreprise;
+    testTailleDeLEntreprise1 = testTailleDeLEntreprise({  });
+    if ((!(testTailleDeLEntreprise1.seule.applicable === true))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testTailleDeLEntreprise1.seule.seuils, R.present({ micro: { totalBilan: BigInt(45000000), chiffreAffaires: BigInt(90000000), salaries: BigInt(10) }, petite: { totalBilan: BigInt(750000000), chiffreAffaires: BigInt(1500000000), salaries: BigInt(50) }, moyenne: R.present({ totalBilan: BigInt(2500000000), chiffreAffaires: BigInt(5000000000), salaries: BigInt(250) }) })))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[9], "Automatic test for seuils: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testTailleDeLEntreprise1.seule.categorieAnterieure, R.inj("Micro", R.UNIT, 0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[10], "Automatic test for catégorie_antérieure: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[11], testTailleDeLEntreprise1.seule.categorie, R.inj("Micro", R.UNIT, 0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[11], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[12], testTailleDeLEntreprise1.seule.categorieDeLExercice, R.inj("Micro", R.UNIT, 0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[12], "Automatic test for catégorie_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTailleDeLEntreprise1.seule.chiffreAffairesAnnuel === BigInt(40000000)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[13], "Automatic test for chiffre_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTailleDeLEntreprise1.deuxAns.applicable === true))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testTailleDeLEntreprise1.deuxAns.seuils, R.present({ micro: { totalBilan: BigInt(45000000), chiffreAffaires: BigInt(90000000), salaries: BigInt(10) }, petite: { totalBilan: BigInt(750000000), chiffreAffaires: BigInt(1500000000), salaries: BigInt(50) }, moyenne: R.present({ totalBilan: BigInt(2500000000), chiffreAffaires: BigInt(5000000000), salaries: BigInt(250) }) })))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[9], "Automatic test for seuils: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testTailleDeLEntreprise1.deuxAns.categorieAnterieure, R.inj("Moyenne", R.UNIT, 2)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[10], "Automatic test for catégorie_antérieure: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[11], testTailleDeLEntreprise1.deuxAns.categorie, R.inj("Moyenne", R.UNIT, 2)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[11], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[12], testTailleDeLEntreprise1.deuxAns.categorieDeLExercice, R.inj("Moyenne", R.UNIT, 2)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[12], "Automatic test for catégorie_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTailleDeLEntreprise1.deuxAns.chiffreAffairesAnnuel === BigInt(2000000000)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[13], "Automatic test for chiffre_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTailleDeLEntreprise1.grande.applicable === true))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testTailleDeLEntreprise1.grande.seuils, R.present({ micro: { totalBilan: BigInt(45000000), chiffreAffaires: BigInt(90000000), salaries: BigInt(10) }, petite: { totalBilan: BigInt(750000000), chiffreAffaires: BigInt(1500000000), salaries: BigInt(50) }, moyenne: R.present({ totalBilan: BigInt(2500000000), chiffreAffaires: BigInt(5000000000), salaries: BigInt(250) }) })))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[9], "Automatic test for seuils: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testTailleDeLEntreprise1.grande.categorieAnterieure, R.inj("Micro", R.UNIT, 0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[10], "Automatic test for catégorie_antérieure: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[11], testTailleDeLEntreprise1.grande.categorie, R.inj("Grande", R.UNIT, 3)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[11], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[12], testTailleDeLEntreprise1.grande.categorieDeLExercice, R.inj("Grande", R.UNIT, 3)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[12], "Automatic test for catégorie_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTailleDeLEntreprise1.grande.chiffreAffairesAnnuel === BigInt(6000000000)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[13], "Automatic test for chiffre_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTailleDeLEntreprise1.avant.applicable === false))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[9], testTailleDeLEntreprise1.avant.seuils, R.absent))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[9], "Automatic test for seuils: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testTailleDeLEntreprise1.avant.categorieAnterieure, R.inj("Micro", R.UNIT, 0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[10], "Automatic test for catégorie_antérieure: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[11], testTailleDeLEntreprise1.avant.categorie, R.inj("Micro", R.UNIT, 0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[11], "Automatic test for catégorie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[12], testTailleDeLEntreprise1.avant.categorieDeLExercice, R.inj("Micro", R.UNIT, 0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[12], "Automatic test for catégorie_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTailleDeLEntreprise1.avant.chiffreAffairesAnnuel === BigInt(0)))) {
+      testTailleDeLEntreprise1;
+      R.error("AssertionFailed", loc[13], "Automatic test for chiffre_affaires_annuel: inconsistency between interpreter and runtime detected");
+    }
+    testTailleDeLEntrepriseTest = testTailleDeLEntreprise1;
+    return testTailleDeLEntrepriseTest;
   },
 }
 
