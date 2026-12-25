@@ -17,35 +17,54 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cibsL213_151 from "./Cibs_l213_151.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 18, 12, 18, 17, ["Code des impositions sur les biens et services, article L213-190"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 25, 12, 25, 17, ["Code des impositions sur les biens et services, article L213-190"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 26, 12, 26, 21, ["Code des impositions sur les biens et services, article L213-190"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 34, 27, 34, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L213-190"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 39, 22, 39, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-190"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 44, 22, 44, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-190"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 149, 5, 150, 57, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 151, 35, 151, 40, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 152, 22, 152, 27, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 154, 35, 154, 40, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 155, 22, 155, 24, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 156, 44, 156, 49, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 157, 22, 157, 24, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 165, 12, 165, 17, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 169, 5, 170, 52, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 171, 3, 171, 40, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 177, 12, 177, 13, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 180, 23, 180, 95, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 181, 3, 181, 28, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 181, 13, 181, 28, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 182, 3, 182, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 182, 13, 182, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 186, 12, 186, 13, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 189, 23, 189, 95, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 190, 3, 190, 25, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 190, 13, 190, 25, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 191, 3, 191, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 191, 13, 191, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 24, 12, 24, 17, ["Code des impositions sur les biens et services, article L213-190"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 31, 12, 31, 17, ["Code des impositions sur les biens et services, article L213-190"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 32, 12, 32, 21, ["Code des impositions sur les biens et services, article L213-190"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 44, 12, 44, 24, ["Code des impositions sur les biens et services, article L213-190"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 45, 12, 45, 16, ["Code des impositions sur les biens et services, article L213-190"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 53, 27, 53, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L213-190"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 58, 22, 58, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-190"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 63, 22, 63, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-190"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 168, 5, 169, 57, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 170, 35, 170, 40, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 171, 22, 171, 27, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 173, 35, 173, 40, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 174, 22, 174, 24, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 175, 44, 175, 49, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 176, 22, 176, 24, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 186, 5, 187, 57, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 188, 47, 188, 52, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 189, 22, 189, 63, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 190, 39, 190, 44, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 192, 5, 200, 73, ["Version à compter du 2222-02-22", "Code des impositions sur les biens et services, article L213-190"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 208, 12, 208, 17, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 212, 5, 213, 52, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 214, 3, 214, 40, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 220, 12, 220, 13, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 223, 23, 223, 95, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 224, 3, 224, 28, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 224, 13, 224, 28, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 225, 3, 225, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 225, 13, 225, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 229, 12, 229, 13, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 232, 23, 232, 95, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 233, 3, 233, 25, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 233, 13, 233, 25, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 234, 3, 234, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 234, 13, 234, 29, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 240, 12, 240, 21, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 241, 12, 241, 17, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 242, 12, 242, 21, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 245, 31, 248, 24, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 249, 27, 252, 24, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 253, 31, 256, 24, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 257, 3, 257, 34, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 258, 3, 258, 53, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 259, 3, 259, 30, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 260, 3, 260, 53, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr", 261, 3, 261, 34, ["Tests", "Code des impositions sur les biens et services, article L213-190"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -57,6 +76,14 @@ export const Texte = {
   Cibsl213190_2222_02_22: (v: R.Unit): Texte => R.inj("Cibsl213190_2222_02_22", v, 2),
 } as const
 
+export type Denomination =
+  | R.Enum<"Reduit", R.Unit>
+  | R.Enum<"TresReduit", R.Unit>;
+export const Denomination = {
+  Reduit: (v: R.Unit): Denomination => R.inj("Reduit", v, 0),
+  TresReduit: (v: R.Unit): Denomination => R.inj("TresReduit", v, 1),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
@@ -64,6 +91,11 @@ export interface TexteApplicable {
 export interface TauxParticuliers {
   readonly corse: readonly (R.Decimal)[];
   readonly outreMer: readonly (R.Decimal)[];
+}
+
+export interface TauxPartFixeChaleur {
+  readonly denomination: Denomination;
+  readonly taux: R.Decimal;
 }
 
 export interface TestAvant {
@@ -78,12 +110,24 @@ export interface TestVersionAVenir {
   readonly r: TauxParticuliers;
 }
 
+export interface TestPartFixeChaleur {
+  readonly metropole: TauxPartFixeChaleur;
+  readonly corse: TauxPartFixeChaleur;
+  readonly outreMer: TauxPartFixeChaleur;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
 export interface TauxParticuliersIn {
   readonly dateAppreciationIn: R.CDate;
+}
+
+export interface TauxPartFixeChaleurIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly territoireIn: cibsL213_151.Territoire;
+  readonly enCorseIn: boolean;
 }
 
 export interface TestAvantIn {
@@ -95,7 +139,10 @@ export interface Test2027In {
 export interface TestVersionAVenirIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27];
+export interface TestPartFixeChaleurIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -107,13 +154,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2222, 2, 22)) >= 0)) {
-    texte1__1 = R.present([R.inj("Cibsl213190_2222_02_22", R.UNIT, 2), loc[5]] as const);
+    texte1__1 = R.present([R.inj("Cibsl213190_2222_02_22", R.UNIT, 2), loc[7]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cibsl213190_2027_01_01", R.UNIT, 1), loc[4]] as const);
+      texte1 = R.present([R.inj("Cibsl213190_2027_01_01", R.UNIT, 1), loc[6]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -123,7 +170,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -160,9 +207,9 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
   dateAppreciation = tauxParticuliersIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -178,12 +225,12 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
     corse1 = false;
   }
   if (corse1) {
-    corse__1 = R.present([[R.Decimal.of("13/100")], loc[8]] as const);
+    corse__1 = R.present([[R.Decimal.of("13/100")], loc[10]] as const);
   } else {
      corse__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -199,7 +246,7 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
     corse2 = true;
   }
   if (corse2) {
-    corse__2 = R.present([[], loc[10]] as const);
+    corse__2 = R.present([[], loc[12]] as const);
   } else {
      corse__2 = R.absent;
   }
@@ -212,7 +259,7 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
     corse = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -228,7 +275,7 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
     outreMer1 = false;
   }
   if ((!outreMer1)) {
-    outreMer__1 = R.present([[], loc[12]] as const);
+    outreMer__1 = R.present([[], loc[14]] as const);
   } else {
      outreMer__1 = R.absent;
   }
@@ -242,6 +289,106 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
   return { corse: corse, outreMer: outreMer };
 }
 
+export function tauxPartFixeChaleur(tauxPartFixeChaleurIn: TauxPartFixeChaleurIn): TauxPartFixeChaleur {
+  let dateAppreciation!: R.CDate;
+  let territoire!: cibsL213_151.Territoire;
+  let enCorse!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let denomination!: Denomination;
+  let denomination__1!: R.Option<readonly [Denomination, R.SourcePosition]>;
+  let denomination1!: boolean;
+  let denomination1__1!: Texte;
+  let arg!: any;
+  let denomination1__2!: Denomination;
+  let taux!: R.Decimal;
+  let taux__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let taux1!: boolean;
+  let taux1__1!: Texte;
+  let taux1__2!: R.Decimal;
+  let result__1!: cibsL213_151.NiveauxTaux;
+  let result1__1!: cibsL213_151.NiveauxTaux;
+  dateAppreciation = tauxPartFixeChaleurIn.dateAppreciationIn;
+  territoire = tauxPartFixeChaleurIn.territoireIn;
+  enCorse = tauxPartFixeChaleurIn.enCorseIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[15]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    denomination1__1 = arg[0];
+  }
+  if (denomination1__1.tag === "AucunTexte") {
+    denomination1 = true;
+  }
+  else if (denomination1__1.tag === "Cibsl213190_2027_01_01") {
+    denomination1 = false;
+  }
+  else if (denomination1__1.tag === "Cibsl213190_2222_02_22") {
+    denomination1 = false;
+  }
+  if ((!denomination1)) {
+    if (enCorse) {
+      denomination1__2 = R.inj("TresReduit", R.UNIT, 1);
+    } else {
+       denomination1__2 = R.inj("Reduit", R.UNIT, 0);
+    }
+    denomination__1 = R.present([denomination1__2, loc[17]] as const);
+  } else {
+     denomination__1 = R.absent;
+  }
+  if (denomination__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (denomination__1.tag === "Present") {
+    arg = denomination__1.value;
+    denomination = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    taux1__1 = arg[0];
+  }
+  if (taux1__1.tag === "AucunTexte") {
+    taux1 = true;
+  }
+  else if (taux1__1.tag === "Cibsl213190_2027_01_01") {
+    taux1 = false;
+  }
+  else if (taux1__1.tag === "Cibsl213190_2222_02_22") {
+    taux1 = false;
+  }
+  if ((!taux1)) {
+    if (denomination.tag === "Reduit") {
+      result__1 = cibsL213_151.niveauxTaux({ dateAppreciationIn: dateAppreciation, territoireIn: territoire });
+      result1__1 = { normal: result__1.normal, intermediaire: result__1.intermediaire, reduit: result__1.reduit, tresReduit: result__1.tresReduit, nul: result__1.nul };
+      taux1__2 = result1__1.reduit;
+    }
+    else if (denomination.tag === "TresReduit") {
+      result__1 = cibsL213_151.niveauxTaux({ dateAppreciationIn: dateAppreciation, territoireIn: R.inj("Metropole", R.UNIT, 0) });
+      result1__1 = { normal: result__1.normal, intermediaire: result__1.intermediaire, reduit: result__1.reduit, tresReduit: result__1.tresReduit, nul: result__1.nul };
+      taux1__2 = result1__1.tresReduit;
+    }
+    taux__1 = R.present([taux1__2, loc[19]] as const);
+  } else {
+     taux__1 = R.absent;
+  }
+  if (taux__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (taux__1.tag === "Present") {
+    arg = taux__1.value;
+    taux = arg[0];
+  }
+  return { denomination: denomination, taux: taux };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte!: Texte;
   let result!: TexteApplicable;
@@ -251,9 +398,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[14]] as const);
+  texte__1 = R.present([result1.texte, loc[21]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[20]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -270,7 +417,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[22]);
   }
   return { texte: texte };
 }
@@ -283,21 +430,21 @@ export function test2027(test2027In: Test2027In): Test2027 {
   let arg!: readonly [TauxParticuliers, R.SourcePosition];
   result = tauxParticuliers({ dateAppreciationIn: R.date(2027, 1, 1) });
   result1 = { corse: result.corse, outreMer: result.outreMer };
-  r__1 = R.present([result1, loc[17]] as const);
+  r__1 = R.present([result1, loc[24]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[23]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[19], r.corse, [R.Decimal.of("13/100")]))) {
+  if ((!R.eq(loc[26], r.corse, [R.Decimal.of("13/100")]))) {
     r;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[25]);
   }
-  if ((!R.eq(loc[21], r.outreMer, []))) {
+  if ((!R.eq(loc[28], r.outreMer, []))) {
     r;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[27]);
   }
   return { r: r };
 }
@@ -310,23 +457,108 @@ export function testVersionAVenir(testVersionAVenirIn: TestVersionAVenirIn): Tes
   let arg!: readonly [TauxParticuliers, R.SourcePosition];
   result = tauxParticuliers({ dateAppreciationIn: R.date(2222, 2, 22) });
   result1 = { corse: result.corse, outreMer: result.outreMer };
-  r__1 = R.present([result1, loc[23]] as const);
+  r__1 = R.present([result1, loc[30]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[29]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[25], r.corse, []))) {
+  if ((!R.eq(loc[32], r.corse, []))) {
     r;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[31]);
   }
-  if ((!R.eq(loc[27], r.outreMer, []))) {
+  if ((!R.eq(loc[34], r.outreMer, []))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
+}
+
+export function testPartFixeChaleur(testPartFixeChaleurIn: TestPartFixeChaleurIn): TestPartFixeChaleur {
+  let metropole!: TauxPartFixeChaleur;
+  let result!: TauxPartFixeChaleur;
+  let result1!: TauxPartFixeChaleur;
+  let metropole__1!: R.Option<readonly [TauxPartFixeChaleur, R.SourcePosition]>;
+  let arg!: readonly [TauxPartFixeChaleur, R.SourcePosition];
+  let corse!: TauxPartFixeChaleur;
+  let result__1!: TauxPartFixeChaleur;
+  let result1__1!: TauxPartFixeChaleur;
+  let corse__1!: R.Option<readonly [TauxPartFixeChaleur, R.SourcePosition]>;
+  let outreMer!: TauxPartFixeChaleur;
+  let result__2!: TauxPartFixeChaleur;
+  let result1__2!: TauxPartFixeChaleur;
+  let outreMer__1!: R.Option<readonly [TauxPartFixeChaleur, R.SourcePosition]>;
+  let testPartFixeChaleur__1!: boolean;
+  let testPartFixeChaleur1!: Denomination;
+  let testPartFixeChaleur__2!: boolean;
+  let testPartFixeChaleur2!: Denomination;
+  result = tauxPartFixeChaleur({ dateAppreciationIn: R.date(2027, 1, 1), territoireIn: R.inj("Metropole", R.UNIT, 0), enCorseIn: false });
+  result1 = { denomination: result.denomination, taux: result.taux };
+  metropole__1 = R.present([result1, loc[38]] as const);
+  if (metropole__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (metropole__1.tag === "Present") {
+    arg = metropole__1.value;
+    metropole = arg[0];
+  }
+  result__1 = tauxPartFixeChaleur({ dateAppreciationIn: R.date(2027, 1, 1), territoireIn: R.inj("Metropole", R.UNIT, 0), enCorseIn: true });
+  result1__1 = { denomination: result__1.denomination, taux: result__1.taux };
+  corse__1 = R.present([result1__1, loc[39]] as const);
+  if (corse__1.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (corse__1.tag === "Present") {
+    arg = corse__1.value;
+    corse = arg[0];
+  }
+  result__2 = tauxPartFixeChaleur({ dateAppreciationIn: R.date(2027, 6, 30), territoireIn: R.inj("GuadeloupeMartiniqueReunion", R.UNIT, 1), enCorseIn: false });
+  result1__2 = { denomination: result__2.denomination, taux: result__2.taux };
+  outreMer__1 = R.present([result1__2, loc[40]] as const);
+  if (outreMer__1.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (outreMer__1.tag === "Present") {
+    arg = outreMer__1.value;
+    outreMer = arg[0];
+  }
+  if ((!(R.compareRat(metropole.taux, R.Decimal.of("11/200")) === 0))) {
+    metropole;
+    R.error("AssertionFailed", loc[41]);
+  }
+  testPartFixeChaleur1 = metropole.denomination;
+  if (testPartFixeChaleur1.tag === "Reduit") {
+    testPartFixeChaleur__1 = true;
+  }
+  else if (testPartFixeChaleur1.tag === "TresReduit") {
+    testPartFixeChaleur__1 = false;
+  }
+  if ((!testPartFixeChaleur__1)) {
+    metropole;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(R.compareRat(corse.taux, R.Decimal.of("21/1000")) === 0))) {
+    corse;
+    R.error("AssertionFailed", loc[43]);
+  }
+  testPartFixeChaleur2 = corse.denomination;
+  if (testPartFixeChaleur2.tag === "Reduit") {
+    testPartFixeChaleur__2 = false;
+  }
+  else if (testPartFixeChaleur2.tag === "TresReduit") {
+    testPartFixeChaleur__2 = true;
+  }
+  if ((!testPartFixeChaleur__2)) {
+    corse;
+    R.error("AssertionFailed", loc[44]);
+  }
+  if ((!(R.compareRat(outreMer.taux, R.Decimal.of("21/1000")) === 0))) {
+    outreMer;
+    R.error("AssertionFailed", loc[45]);
+  }
+  return { metropole: metropole, corse: corse, outreMer: outreMer };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -335,9 +567,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[20], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -371,6 +603,37 @@ export const __tests: Record<string, () => unknown> = {
     }
     testVersionAVenirTest = testVersionAVenir1;
     return testVersionAVenirTest;
+  },
+  "TestPartFixeChaleur": () => {
+    let testPartFixeChaleur1!: TestPartFixeChaleur;
+    let testPartFixeChaleurTest!: TestPartFixeChaleur;
+    testPartFixeChaleur1 = testPartFixeChaleur({  });
+    if ((!R.eq(loc[3], testPartFixeChaleur1.metropole.denomination, R.inj("Reduit", R.UNIT, 0)))) {
+      testPartFixeChaleur1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPartFixeChaleur1.metropole.taux, R.Decimal.of("11/200")) === 0))) {
+      testPartFixeChaleur1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testPartFixeChaleur1.corse.denomination, R.inj("TresReduit", R.UNIT, 1)))) {
+      testPartFixeChaleur1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPartFixeChaleur1.corse.taux, R.Decimal.of("21/1000")) === 0))) {
+      testPartFixeChaleur1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testPartFixeChaleur1.outreMer.denomination, R.inj("Reduit", R.UNIT, 0)))) {
+      testPartFixeChaleur1;
+      R.error("AssertionFailed", loc[3], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPartFixeChaleur1.outreMer.taux, R.Decimal.of("21/1000")) === 0))) {
+      testPartFixeChaleur1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    testPartFixeChaleurTest = testPartFixeChaleur1;
+    return testPartFixeChaleurTest;
   },
 }
 

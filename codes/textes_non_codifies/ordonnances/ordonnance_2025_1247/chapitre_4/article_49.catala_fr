@@ -1,5 +1,73 @@
 > Module Ordonnance_2025_1247_49
 
+> Usage de Cgi_278
+> Usage de Cgi_279
+> Usage de Cgi_278_0_bis
+> Usage de Cgi_281_quater
+> Usage de Cgi_281_sexies
+> Usage de Cgi_296
+> Usage de Cgi_296_bis
+> Usage de Cgi_297
+> Usage de Cgi_298_septies
+> Usage de Cibs_l213_151
+> Usage de Cibs_l213_167
+> Usage de Cibs_l213_190
+> Usage de Cibs_l213_212
+> Usage de Cibs_l213_230
+> Usage de Cibs_l213_262
+> Usage de Cgi_294
+> Usage de Cibs_l211_7
+> Usage de Cgi_259
+> Usage de Cibs_l211_31
+> Usage de Cibs_l211_92
+> Usage de Cgi_259_d
+> Usage de Cgi_258_a
+> Usage de Cibs_l232_16
+> Usage de Cibs_l232_18
+> Usage de Cgi_283
+> Usage de Cibs_l215_5
+> Usage de Cibs_l231_38
+> Usage de Cgi_260
+> Usage de Cgi_260_b
+> Usage de Cgi_261
+> Usage de Cgi_261_c
+> Usage de Cgi_261_d
+> Usage de Cibs_l213_93
+> Usage de Cibs_l213_121
+> Usage de Cibs_l213_123
+> Usage de Cibs_l213_129
+> Usage de Cibs_l213_134
+> Usage de Cibs_l213_137
+> Usage de Cibs_l213_140
+> Usage de Cibs_l231_27
+> Usage de Cibs_l231_28
+> Usage de Cgi_298
+> Usage de Cibs_l221_38
+> Usage de Cgi_269
+> Usage de Cgi_271
+> Usage de Cibs_l214_2
+> Usage de Cibs_l214_3
+> Usage de Cibs_l214_6
+> Usage de Cibs_l214_7
+> Usage de Cibs_l222_2
+> Usage de Cibs_l216_7
+> Usage de Cgi_272
+> Usage de Cibs_l214_12
+> Usage de Cibs_l214_14
+> Usage de Cgi_293_b
+> Usage de Cgi_293_d
+> Usage de Cgi_293_e
+> Usage de Cibs_l233_3
+> Usage de Cibs_l233_9
+> Usage de Cibs_l233_13
+> Usage de Cibs_l233_14
+> Usage de Cibs_l233_21
+> Usage de Cgian2_207
+> Usage de Cibs_l221_17
+> Usage de Cibs_l224_8
+> Usage de Cgi_286
+> Usage de Cibs_l216_40
+
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
 _Chapitre IV : Dispositions diverses et finales_
@@ -17,6 +85,24 @@ dispositions exceptées, qui « entrent en vigueur aux dates qu'elles
 prévoient », ne sont pas écrites ici : chacune a ses dates dans son article.
 Avant le 21 décembre 2025, pas de règle.
 
+Le texte de chaque règle de la TVA au jour de l'opération (section du même
+nom, après les rédactions) : un champ par règle donne la réponse de l'article
+du code général des impôts jusqu'au 31 décembre 2026 et celle de l'article du
+code des impositions sur les biens et services qui le reprend à compter du
+1er janvier 2027, avec le résultat `code` (AucunCode avant la première
+rédaction tenue) : niveaux de taux d'un territoire (NiveauxDeTaux), taux de
+la presse, de la restauration et de l'abonnement d'énergie, application de la
+taxe dans une collectivité, lieu d'une prestation à un assujetti, ventes à
+distance, redevable d'une opération d'un fournisseur non établi,
+autoliquidation interne, exonérations et options, déduction du carburant,
+exigibilité, naissance du droit à déduction, exigibilité intracommunautaire,
+taxe d'un encaissement, taxe d'une créance impayée, franchise en base et ses
+plafonds, mention de la franchise, régularisations des biens autres que les
+immobilisations, logiciels de caisse. La date d'appréciation est celle du
+fait générateur ou de l'exigibilité de l'opération, non celle de sa
+déclaration ; les dispositions dont l'article 15 reporte l'abrogation restent
+appliquées après 2026 (voir chaque champ).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -33,6 +119,370 @@ déclaration champ d'application EntréeEnVigueur:
   interne texte contenu Texte
   résultat date_d_entrée_en_vigueur contenu date
   résultat en_vigueur contenu booléen
+
+# --- Le texte de chaque règle de la TVA, du code général des impôts au code
+# des impositions sur les biens et services ---
+
+# Code dont relève la règle au jour examiné ; AucunCode avant la première
+# rédaction tenue : les autres résultats valent alors zéro ou faux.
+déclaration énumération CodeApplicable:
+  -- AucunCode
+  -- CodeGénéralDesImpôts
+  -- CodeDesImpositionsSurLesBiensEtServices
+
+déclaration champ d'application RecodificationAppliquée:
+  # Jour de l'opération (fait générateur), ou jour examiné pour une
+  # obligation.
+  entrée date_appréciation contenu date
+  résultat appliquée contenu booléen
+
+déclaration énumération TerritoireDesTaux:
+  -- Métropole
+  -- Corse
+  -- GuadeloupeMartiniqueRéunion
+
+déclaration champ d'application NiveauxDeTaux:
+  entrée date_appréciation contenu date
+  entrée territoire contenu TerritoireDesTaux
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  interne niveaux contenu Cibs_l213_151.NiveauxTaux dépend de t contenu Cibs_l213_151.Territoire
+  résultat code contenu CodeApplicable
+  résultat normal contenu décimal
+  # Absent outre-mer avant 2027 (articles 296 et 296 bis : deux niveaux).
+  résultat intermédiaire contenu optionnel de décimal
+  résultat réduit contenu décimal
+  # 2,1 % des articles 281 quater et 281 sexies avant 2027 (métropole et
+  # Corse), taux très réduit de l'article L213-151 ensuite.
+  résultat très_réduit contenu optionnel de décimal
+  # Taux nul de l'article L213-151, à compter de 2027.
+  résultat nul contenu optionnel de décimal
+  # Taux particuliers de la Corse ou de l'outre-mer (articles 297 et 296 bis,
+  # puis L213-167, L213-190, L213-212 et L213-230).
+  résultat particuliers contenu liste de décimal
+
+déclaration champ d'application TauxPresse:
+  entrée date_appréciation contenu date
+  entrée territoire contenu TerritoireDesTaux
+  # Conditions de la publication de presse (article 298 septies, puis
+  # L213-212 et suivants).
+  entrée conditions_remplies contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat éligible contenu booléen
+  résultat taux contenu décimal
+
+déclaration champ d'application TauxRestauration:
+  entrée date_appréciation contenu date
+  entrée vente contenu Cgi_279.VenteDeRestauration
+  entrée boisson_alcoolique contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat applicable contenu booléen
+  résultat taux_normal contenu booléen
+  résultat taux contenu décimal
+
+déclaration champ d'application TauxAbonnementÉnergie:
+  entrée date_appréciation contenu date
+  # L'abonnement (la part fixe), en métropole hors Corse.
+  entrée énergie contenu Cgi_278_0_bis.Énergie
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat taux_réduit contenu booléen
+  résultat taux contenu décimal
+
+déclaration champ d'application TerritoireDeTaxation:
+  entrée date_appréciation contenu date
+  entrée collectivité contenu Cibs_l211_7.Collectivité
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat taxe_applicable contenu booléen
+
+déclaration champ d'application LieuPrestationÀUnAssujetti:
+  entrée date_appréciation contenu date
+  # Implantation du preneur assujetti : siège, établissement stable auquel
+  # le service est fourni, domicile ou résidence habituelle.
+  entrée siège contenu Cibs_l211_31.Implantation
+  entrée établissement_stable contenu Cibs_l211_31.Implantation
+  entrée résidence_sur_le_territoire contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat situé_en_france contenu booléen
+
+déclaration énumération NatureVenteÀDistance:
+  # Vente à distance intracommunautaire de biens.
+  -- Biens
+  # Service de télécommunication, de radiodiffusion ou électronique à un
+  # non-assujetti d'un autre État membre.
+  -- Services
+
+déclaration champ d'application VenteÀDistance:
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureVenteÀDistance
+  # Le vendeur, établi en France, n'a d'établissement que dans cet État.
+  entrée établi_dans_un_seul_état_membre contenu booléen
+  # Ventes à des non-assujettis des autres États membres, hors taxe.
+  entrée valeur_année_précédente contenu argent
+  entrée valeur_année_en_cours contenu argent
+  # Option pour la taxation dans l'État du client (article 258 A, 2 ou
+  # 259 D, I, 2 ; renonciation de l'article L232-17).
+  entrée option contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Faux quand le texte ne fixe pas de seuil commun (avant le 1er janvier
+  # 2019 pour les services, avant le 1er juillet 2021 pour les biens).
+  résultat seuil_prévu contenu booléen
+  résultat seuil contenu argent
+  résultat seuil_dépassé contenu booléen
+  # L'opération est située en France, État du vendeur.
+  résultat située_en_france contenu booléen
+
+déclaration énumération OpérationFournieDeLÉtranger:
+  -- LivraisonDeBiens
+  # Prestation de services située en France par le 1° de l'article 259,
+  # puis par l'article L211-92.
+  -- PrestationDeServices
+
+déclaration champ d'application RedevableFournisseurNonÉtabli:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationFournieDeLÉtranger
+  entrée destinataire contenu Cibs_l215_5.Destinataire
+  entrée destinataire_identifié_en_france contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat destinataire_redevable contenu booléen
+
+déclaration champ d'application AutoliquidationInterne:
+  entrée date_appréciation contenu date
+  # Une opération des 2 quinquies à 2 decies de l'article 283.
+  entrée opération contenu Cgi_283.Opération
+  entrée destinataire_assujetti contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat destinataire_redevable contenu booléen
+
+déclaration énumération OpérationExonérée:
+  # Formation professionnelle continue ; contenu : l'organisme est une
+  # personne morale de droit public ou titulaire de l'attestation (CGI), un
+  # organisme public ou un organisme privé reconnu (CIBS).
+  -- FormationProfessionnelleContinue contenu booléen
+  # Octroi d'un crédit.
+  -- Crédit
+  # Transfert d'argent ; contenu : il s'agit d'un recouvrement de créances.
+  -- TransfertDArgent contenu booléen
+  # Opération d'assurance ou de réassurance.
+  -- Assurance
+  # Service universel postal ; contenu : fourni par le prestataire désigné.
+  -- ServiceUniverselPostal contenu booléen
+  # Timbre ; contenu : vendu à sa valeur officielle.
+  -- Timbres contenu booléen
+  # Location nue de locaux, ni stationnement ni poursuite d'exploitation.
+  -- LocationNue
+
+déclaration champ d'application Exonération:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationExonérée
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat exonérée contenu booléen
+  # Option pour la taxation : article 260 B (opérations bancaires et
+  # financières) ou 260, 2° (locaux nus), puis L213-134 ou L231-27.
+  résultat option_possible contenu booléen
+
+déclaration champ d'application DéductionCarburant:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Cibs_l221_38.CatégorieCarburant
+  # Véhicule ou engin exclu du droit à déduction.
+  entrée véhicule_exclu contenu booléen
+  # Le véhicule échappe à la limitation (298, 4, 1°, puis L221-39).
+  entrée hors_limitation contenu booléen
+  entrée taxe contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat fraction_non_déductible contenu décimal
+  résultat taxe_déductible contenu argent
+
+déclaration énumération OpérationExigibilité:
+  -- Livraison
+  -- Prestation
+  # Prestation fournie par un prestataire non établi en France dont le
+  # preneur est redevable (269, 2, b bis, puis L214-7).
+  -- PrestationDueParLePreneur
+
+déclaration champ d'application Exigibilité:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationExigibilité
+  # Option du fournisseur pour les débits (269, 2, c, puis L214-9).
+  entrée option_débits contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Fait générateur, encaissement (perception), débit (émission de la
+  # facture sous l'option).
+  résultat moment contenu Cgi_269.Moment
+  # Taxe exigible à l'encaissement d'un acompte, avant le fait générateur.
+  résultat acompte_exigible contenu booléen
+
+déclaration champ d'application NaissanceDroitDéduction:
+  entrée date_appréciation contenu date
+  entrée opération contenu OpérationExigibilité
+  entrée option_débits_du_fournisseur contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat moment contenu Cgi_269.Moment
+  résultat acompte_ouvre_droit contenu booléen
+
+déclaration champ d'application ExigibilitéIntracommunautaire:
+  entrée date_appréciation contenu date
+  entrée date_fait_générateur contenu date
+  entrée facture_délivrée contenu booléen
+  entrée date_facture contenu date
+  entrée facture_acompte contenu booléen
+  # Transfert de biens assimilé à une acquisition (L214-3).
+  entrée transfert contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat quinze_du_mois_suivant contenu date
+  résultat date_exigibilité contenu date
+
+déclaration champ d'application TaxeDUnEncaissement:
+  entrée date_appréciation contenu date
+  entrée taxe contenu argent
+  entrée prix contenu argent
+  entrée encaissement contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat taxe_exigible contenu argent
+
+déclaration champ d'application RécupérationTaxeImpayé:
+  entrée date_appréciation contenu date
+  entrée événement contenu Cgi_272.Événement
+  # Facture initiale rectifiée (272, 1).
+  entrée facture_rectifiée contenu booléen
+  # Absence de réalisation constatée par accord des parties ou par le juge
+  # (L214-12).
+  entrée accord_des_parties contenu booléen
+  entrée constat_du_juge contenu booléen
+  entrée taxe contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat récupérable contenu booléen
+  résultat taxe_récupérable contenu argent
+
+déclaration champ d'application Franchise:
+  entrée date_appréciation contenu date
+  entrée activité contenu Cibs_l233_3.Activité
+  # En France métropolitaine, en Guadeloupe, en Martinique ou à La Réunion.
+  entrée territoire contenu booléen
+  entrée renonciation contenu booléen
+  entrée chiffre_affaires_année_précédente contenu Cibs_l233_3.ChiffreAffaires
+  entrée chiffre_affaires_année_en_cours contenu Cibs_l233_3.ChiffreAffaires
+  entrée début_activité contenu optionnel de date
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat plafond_principal contenu Cibs_l233_9.Plafond
+  résultat plafond_secondaire contenu Cibs_l233_9.Plafond
+  résultat dépassement_année_précédente contenu booléen
+  résultat dépassement_année_en_cours contenu booléen
+  résultat franchisée contenu booléen
+  # Dispense du paiement (293 B), puis exonération dérogatoire (L233-21).
+  résultat dispense_du_paiement contenu booléen
+
+déclaration champ d'application PlafondAjustéFranchise:
+  entrée date_appréciation contenu date
+  entrée année contenu entier
+  entrée début_activité contenu date
+  entrée plafond contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat plafond_ajusté contenu argent
+
+déclaration champ d'application MontantComparéAuPlafondFrançais:
+  entrée date_appréciation contenu date
+  # Opérations réalisées sur les territoires nationaux (en France), hors
+  # cessions de biens d'investissement.
+  entrée opérations_nationales contenu argent
+  entrée opérations_autres_états_membres contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Faux quand le texte ne définit pas le montant (avant 2025).
+  résultat défini contenu booléen
+  résultat montant contenu argent
+
+déclaration champ d'application MentionFranchise:
+  entrée date_appréciation contenu date
+  entrée base contenu Cgi_293_e.BaseDeLaFranchise
+  résultat code contenu CodeApplicable
+  résultat taxe_sur_facture_interdite contenu booléen
+  résultat mention contenu Cgi_293_e.Mention
+  résultat référence_article_284_directive_admise contenu booléen
+
+déclaration énumération ÉvénementRégularisation:
+  -- Disparition
+  # Utilisation pour une opération n'ouvrant pas droit à déduction.
+  -- UtilisationNonTaxée
+  # Utilisation ouvrant droit à déduction ; contenu : part déductible.
+  -- UtilisationTaxée contenu décimal
+
+déclaration champ d'application RégularisationAutresBiens:
+  entrée date_appréciation contenu date
+  entrée événement contenu ÉvénementRégularisation
+  entrée cause contenu Cibs_l221_17.CauseDeLaDisparition
+  entrée cause_établie contenu booléen
+  entrée liée_aux_activités_économiques contenu booléen
+  # Le bien a été utilisé ou cédé avant sa disparition (ann. II, 207, IV).
+  entrée utilisé_ou_cédé_avant contenu booléen
+  # Taxe déduite (disparition, utilisation non taxée) ou non déduite
+  # (utilisation taxée) du bien ou service.
+  entrée taxe contenu argent
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  interne disparition contenu Cibs_l221_17.Disparition
+  interne complément contenu Cibs_l224_8.ComplémentOuMinoration
+  interne r_cgi contenu Cgian2_207.RégularisationAutresBiens
+  résultat code contenu CodeApplicable
+  résultat applicable contenu booléen
+  # Pas de régularisation (destruction, vol justifiés ; lien non rompu).
+  résultat dispense contenu booléen
+  résultat reversement contenu argent
+  résultat déduction contenu argent
+
+déclaration champ d'application LogicielDeCaisse:
+  entrée date_appréciation contenu date
+  entrée opérations_sans_facture contenu booléen
+  # Franchise de l'article 293 B (L233-3 à compter de 2027) ou 293 B bis.
+  entrée franchise_293_b contenu booléen
+  entrée franchise_293_b_bis contenu booléen
+  entrée remboursement_forfaitaire contenu booléen
+  entrée exclusivement_exonérées contenu booléen
+  entrée discothèque_ou_spectacle_sur_billet contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  interne r_cgi contenu Cgi_286.LogicielDeCaisse
+  interne r_cibs contenu Cibs_l216_40.Procédés
+  résultat code contenu CodeApplicable
+  résultat dispensé contenu booléen
+  résultat obligation contenu booléen
+  résultat conditions contenu liste de Cgi_286.Condition
+  résultat certificat_admis contenu booléen
+  résultat attestation_de_l_éditeur_admise contenu booléen
 ```
 
 ### Texte applicable
@@ -93,6 +543,1595 @@ champ d'application EntréeEnVigueur:
   conséquence égal à |2027-01-01|
 ```
 
+
+### Le texte de chaque règle de la TVA au jour de l'opération
+
+Les champs qui suivent donnent, pour une règle de la taxe sur la valeur
+ajoutée, la réponse du texte en vigueur : l'article du code général des
+impôts jusqu'à l'entrée en vigueur de l'ordonnance (le 31 décembre 2026 dans
+la rédaction du 29 juillet 2026), l'article du code des impositions sur les
+biens et services qui le reprend à compter de cette entrée en vigueur (le 1er
+janvier 2027). Le résultat `code` dit lequel ; AucunCode avant la première
+rédaction tenue de l'article du code général des impôts, et les autres
+résultats valent alors zéro ou faux.
+
+Lectures retenues. L'ordonnance ne prévoit pas de disposition transitoire qui
+rattache une opération à l'un ou l'autre code selon la date de sa
+déclaration : la règle est celle en vigueur au jour du fait générateur ou de
+l'exigibilité de l'opération (la loi fiscale ne dispose que pour l'avenir),
+et date_appréciation est ce jour, non celui du dépôt de la déclaration. Une
+opération du 31 décembre 2026 déclarée en 2027 relève du code général des
+impôts. Plusieurs articles du code général des impôts n'ont pas de date de
+fin dans LEGI (2222-02-22) parce que l'article 15 de l'ordonnance reporte
+l'abrogation de certaines de leurs parties ; pour une partie que l'article 15
+ne cite pas, la règle passe au code des impositions sur les biens et services
+le 1er janvier 2027, et c'est l'entrée en vigueur de l'ordonnance (champ
+RecodificationAppliquée) qui fait le partage, non la fin de l'article dans
+LEGI.
+
+```catala
+champ d'application RecodificationAppliquée:
+  définition appliquée égal à
+    si (résultat de TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+        sous forme AucunTexte
+    alors faux
+    sinon (résultat de EntréeEnVigueur avec
+             { -- date_appréciation: date_appréciation }).en_vigueur
+```
+
+#### Taux
+
+Niveaux de taux d'un territoire : articles 278 (normal), 279 (intermédiaire),
+278-0 bis (réduit), 281 quater et 281 sexies (2,1 %), 297 (taux particuliers
+de la Corse), 296 et 296 bis (Guadeloupe, Martinique, La Réunion) ; à compter
+de 2027, article L213-151 et les taux particuliers des articles L213-167,
+L213-190, L213-212 et L213-230. Lecture retenue : la Corse prend les niveaux
+de la métropole et ses taux particuliers (articles 297, puis L213-152 et
+suivants) ; la fin de l'article 297 au 1er janvier 2027 est celle que lit le
+module Cgi_297.
+
+```catala
+champ d'application NiveauxDeTaux:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_278.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_278.Texte.AucunTexte)
+    et (selon territoire sous forme
+        -- GuadeloupeMartiniqueRéunion:
+          non ((résultat de Cgi_296.TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte
+            sous forme Cgi_296.Texte.AucunTexte)
+        -- n'importe quel: vrai)
+  définition niveaux de t égal à
+    résultat de Cibs_l213_151.NiveauxTaux avec {
+      -- date_appréciation: date_appréciation
+      -- territoire: t }
+
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+
+  définition normal égal à
+    si cibs alors
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (niveaux de Cibs_l213_151.Territoire.GuadeloupeMartiniqueRéunion).normal
+       -- n'importe quel: (niveaux de Cibs_l213_151.Territoire.Métropole).normal)
+    sinon si non cgi alors 0%
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cgi_296.Taux avec
+           { -- date_appréciation: date_appréciation }).taux_normal
+       -- n'importe quel:
+         (résultat de Cgi_278.Taux avec
+           { -- date_appréciation: date_appréciation }).taux)
+
+  définition intermédiaire égal à
+    si cibs alors
+      Présent contenu
+        (selon territoire sous forme
+         -- GuadeloupeMartiniqueRéunion:
+           (niveaux de Cibs_l213_151.Territoire.GuadeloupeMartiniqueRéunion).intermédiaire
+         -- n'importe quel: (niveaux de Cibs_l213_151.Territoire.Métropole).intermédiaire)
+    sinon si non cgi alors Absent
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion: Absent
+       -- n'importe quel:
+         Présent contenu
+           (résultat de Cgi_279.Taux avec
+             { -- date_appréciation: date_appréciation }).taux)
+
+  définition réduit égal à
+    si cibs alors
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (niveaux de Cibs_l213_151.Territoire.GuadeloupeMartiniqueRéunion).réduit
+       -- n'importe quel: (niveaux de Cibs_l213_151.Territoire.Métropole).réduit)
+    sinon si non cgi alors 0%
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cgi_296.Taux avec
+           { -- date_appréciation: date_appréciation }).taux_réduit
+       -- n'importe quel:
+         (résultat de Cgi_278_0_bis.Taux avec
+           { -- date_appréciation: date_appréciation }).taux)
+
+  définition très_réduit égal à
+    si cibs alors
+      Présent contenu (niveaux de Cibs_l213_151.Territoire.Métropole).très_réduit
+    sinon si non cgi alors Absent
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion: Absent
+       -- n'importe quel:
+         (si non ((résultat de Cgi_281_quater.TexteApplicable avec
+                    { -- date_appréciation: date_appréciation }).texte
+                  sous forme Cgi_281_quater.Texte.AucunTexte)
+          alors Présent contenu
+            (résultat de Cgi_281_quater.Taux avec
+              { -- date_appréciation: date_appréciation }).taux
+          sinon si non ((résultat de Cgi_281_sexies.TexteApplicable avec
+                    { -- date_appréciation: date_appréciation }).texte
+                  sous forme Cgi_281_sexies.Texte.AucunTexte)
+          alors Présent contenu
+            (résultat de Cgi_281_sexies.Taux avec
+              { -- date_appréciation: date_appréciation }).taux
+          sinon Absent))
+
+  définition nul égal à
+    si cibs alors Présent contenu (niveaux de Cibs_l213_151.Territoire.Métropole).nul
+    sinon Absent
+
+  définition particuliers égal à
+    si cibs alors
+      (selon territoire sous forme
+       -- Métropole: []
+       -- Corse:
+         (résultat de Cibs_l213_167.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+         ++ (résultat de Cibs_l213_190.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+         ++ (résultat de Cibs_l213_212.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+         ++ (résultat de Cibs_l213_230.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cibs_l213_167.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer
+         ++ (résultat de Cibs_l213_190.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer
+         ++ (résultat de Cibs_l213_212.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer
+         ++ (résultat de Cibs_l213_230.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer)
+    sinon si non cgi alors []
+    sinon
+      (selon territoire sous forme
+       -- Métropole: []
+       -- Corse:
+         si (résultat de Cgi_297.TexteApplicable avec
+               { -- date_appréciation: date_appréciation }).texte
+             sous forme Cgi_297.Texte.AucunTexte
+         alors []
+         sinon (résultat de Cgi_297.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cgi_296_bis.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer)
+```
+
+Taux de la presse : article 298 septies (publications imprimées), puis
+L213-212 (publications de presse). La Corse prend le taux de la métropole.
+
+```catala
+champ d'application TauxPresse:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_298_septies.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_298_septies.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition éligible égal à
+    si cibs alors
+      (résultat de Cibs_l213_212.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cibs_l213_212.Opération.PublicationDePresse
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cibs_l213_212.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cibs_l213_212.Territoire.Métropole)
+        -- conditions_remplies: conditions_remplies }).éligible
+    sinon cgi et
+      (résultat de Cgi_298_septies.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- support: Cgi_298_septies.Support.PublicationImprimée
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cgi_298_septies.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cgi_298_septies.Territoire.FranceMétropolitaine)
+        -- conditions_remplies: conditions_remplies }).éligible
+  définition taux égal à
+    si cibs alors
+      (résultat de Cibs_l213_212.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cibs_l213_212.Opération.PublicationDePresse
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cibs_l213_212.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cibs_l213_212.Territoire.Métropole)
+        -- conditions_remplies: conditions_remplies }).taux
+    sinon si non cgi alors 0%
+    sinon
+      (résultat de Cgi_298_septies.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- support: Cgi_298_septies.Support.PublicationImprimée
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cgi_298_septies.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cgi_298_septies.Territoire.FranceMétropolitaine)
+        -- conditions_remplies: conditions_remplies }).taux
+```
+
+Taux des ventes de restauration : article 279, m (consommation sur place) et
+278-0 bis (à emporter), puis L213-262 (1° service de restauration, 2°
+produit alimentaire préparé).
+
+```catala
+champ d'application TauxRestauration:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_279.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_279.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition applicable égal à
+    si cibs alors
+      (résultat de Cibs_l213_262.TauxDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon vente sous forme
+           -- ÀConsommerSurPlace: Cibs_l213_262.Opération.ServiceDeRestauration
+           -- ÀEmporterOuÀLivrer:
+             Cibs_l213_262.Opération.ProduitAlimentairePréparé)
+        -- boisson_alcoolique: boisson_alcoolique }).applicable
+    sinon cgi et
+      (résultat de Cgi_279.TauxDesVentesDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- vente: vente
+        -- boisson_alcoolique: boisson_alcoolique }).applicable
+  définition taux_normal égal à
+    si cibs alors
+      (résultat de Cibs_l213_262.TauxDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon vente sous forme
+           -- ÀConsommerSurPlace: Cibs_l213_262.Opération.ServiceDeRestauration
+           -- ÀEmporterOuÀLivrer:
+             Cibs_l213_262.Opération.ProduitAlimentairePréparé)
+        -- boisson_alcoolique: boisson_alcoolique }).taux_normal
+    sinon cgi et
+      (résultat de Cgi_279.TauxDesVentesDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- vente: vente
+        -- boisson_alcoolique: boisson_alcoolique }).taux_normal
+  définition taux égal à
+    si cibs alors
+      (résultat de Cibs_l213_262.TauxDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon vente sous forme
+           -- ÀConsommerSurPlace: Cibs_l213_262.Opération.ServiceDeRestauration
+           -- ÀEmporterOuÀLivrer:
+             Cibs_l213_262.Opération.ProduitAlimentairePréparé)
+        -- boisson_alcoolique: boisson_alcoolique }).taux
+    sinon si non cgi alors 0%
+    sinon
+      (résultat de Cgi_279.TauxDesVentesDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- vente: vente
+        -- boisson_alcoolique: boisson_alcoolique }).taux
+```
+
+Taux de l'abonnement d'électricité, de gaz naturel ou d'énergie calorifique
+distribués par réseaux : B de l'article 278-0 bis (taux réduit), sinon le
+taux normal de l'article 278 ; à compter de 2027, la part fixe de la chaleur
+d'un réseau prend le taux réduit de l'article L213-190 (module Cibs_l213_190,
+champ TauxPartFixeChaleur), l'électricité et le gaz naturel le taux normal de
+l'article L213-151 (aucun taux dérogatoire de l'article L213-190 pour leur
+abonnement). Lecture retenue : « énergie calorifique distribuée par réseaux »
+de l'article 278-0 bis est la « chaleur fournie par les autres réseaux » de
+l'article L213-190, sa part fixe étant l'abonnement.
+
+```catala
+champ d'application TauxAbonnementÉnergie:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_278_0_bis.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_278_0_bis.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition taux_réduit égal à
+    si cibs alors énergie sous forme Cgi_278_0_bis.Énergie.ÉnergieCalorifique
+    sinon cgi et
+      (résultat de Cgi_278_0_bis.Abonnement avec {
+        -- date_appréciation: date_appréciation
+        -- énergie: énergie }).taux_réduit
+  définition taux égal à
+    si cibs alors
+      (si taux_réduit
+       alors (résultat de Cibs_l213_190.TauxPartFixeChaleur avec {
+         -- date_appréciation: date_appréciation
+         -- territoire: Cibs_l213_151.Territoire.Métropole
+         -- en_corse: faux }).taux
+       sinon (résultat de Cibs_l213_151.NiveauxTaux avec {
+         -- date_appréciation: date_appréciation
+         -- territoire: Cibs_l213_151.Territoire.Métropole }).normal)
+    sinon si non cgi alors 0%
+    sinon si taux_réduit
+    alors (résultat de Cgi_278_0_bis.Taux avec
+      { -- date_appréciation: date_appréciation }).taux
+    sinon (résultat de Cgi_278.Taux avec
+      { -- date_appréciation: date_appréciation }).taux
+```
+
+
+#### Territoire, lieu des opérations, redevable
+
+Application de la taxe dans une collectivité : article 294, 1, puis L211-7.
+
+```catala
+champ d'application TerritoireDeTaxation:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_294.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_294.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition taxe_applicable égal à
+    si cibs alors
+      (résultat de Cibs_l211_7.TerritoireDeTaxation avec {
+        -- date_appréciation: date_appréciation
+        -- collectivité: collectivité }).taxe_applicable
+    sinon cgi et
+      (résultat de Cgi_294.Applicabilité avec {
+        -- date_appréciation: date_appréciation
+        -- collectivité:
+          (selon collectivité sous forme
+           -- Cibs_l211_7.Collectivité.Métropole: Cgi_294.Collectivité.Métropole
+           -- Cibs_l211_7.Collectivité.Corse: Cgi_294.Collectivité.Corse
+           -- Cibs_l211_7.Collectivité.Monaco: Cgi_294.Collectivité.Monaco
+           -- Cibs_l211_7.Collectivité.Guadeloupe: Cgi_294.Collectivité.Guadeloupe
+           -- Cibs_l211_7.Collectivité.Martinique: Cgi_294.Collectivité.Martinique
+           -- Cibs_l211_7.Collectivité.LaRéunion: Cgi_294.Collectivité.LaRéunion
+           -- Cibs_l211_7.Collectivité.Guyane: Cgi_294.Collectivité.Guyane
+           -- Cibs_l211_7.Collectivité.Mayotte: Cgi_294.Collectivité.Mayotte
+           -- Cibs_l211_7.Collectivité.SaintBarthélemy: Cgi_294.Collectivité.SaintBarthélemy
+           -- Cibs_l211_7.Collectivité.SaintMartin: Cgi_294.Collectivité.SaintMartin
+           -- Cibs_l211_7.Collectivité.SaintPierreEtMiquelon: Cgi_294.Collectivité.SaintPierreEtMiquelon
+           -- Cibs_l211_7.Collectivité.AutreCollectivitéDOutreMer:
+             Cgi_294.Collectivité.AutreCollectivitéDOutreMer) }).taxe_applicable
+```
+
+Lieu d'une prestation de services fournie à un assujetti : 1° de l'article
+259, puis L211-92 (avec L211-31). Lecture retenue : le territoire de
+taxation de l'article L211-31 est la France de l'article 259.
+
+```catala
+champ d'application LieuPrestationÀUnAssujetti:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_259.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_259.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition situé_en_france égal à
+    si cibs alors
+      (résultat de Cibs_l211_92.LieuPrestation avec {
+        -- date_appréciation: date_appréciation
+        -- siège: siège
+        -- établissement_stable: établissement_stable
+        -- résidence_sur_le_territoire: résidence_sur_le_territoire
+      }).situé_sur_le_territoire_de_taxation
+    sinon cgi et
+      (résultat de Cgi_259.LieuPrestation avec {
+        -- date_appréciation: date_appréciation
+        -- preneur_assujetti: vrai
+        -- siège:
+          (selon siège sous forme
+           -- Cibs_l211_31.Implantation.Aucune: Cgi_259.Implantation.Aucune
+           -- Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation: Cgi_259.Implantation.EnFrance
+           -- Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation: Cgi_259.Implantation.HorsDeFrance)
+        -- établissement_stable:
+          (selon établissement_stable sous forme
+           -- Cibs_l211_31.Implantation.Aucune: Cgi_259.Implantation.Aucune
+           -- Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation: Cgi_259.Implantation.EnFrance
+           -- Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation: Cgi_259.Implantation.HorsDeFrance)
+        -- domicile_en_france: résidence_sur_le_territoire }).situé_en_france
+```
+
+Ventes à distance à des non-assujettis des autres États membres par un
+vendeur établi en France : seuil de 10 000 € de l'article 259 D, I, 1° et
+lieu des articles 258 A (biens) et 259 D (services de télécommunication, de
+radiodiffusion ou électroniques), puis petit vendeur à distance des articles
+L232-16 et L232-18 (les deux natures d'opérations de l'article L232-15).
+Lecture retenue : le 2 du II de l'article 259 D, dont l'abrogation est
+reportée (article 15), ne porte pas sur ce seuil ni sur ce lieu.
+
+```catala
+champ d'application VenteÀDistance:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    selon nature sous forme
+    -- Biens:
+      non ((résultat de Cgi_258_a.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_258_a.Texte.AucunTexte)
+    -- Services:
+      non ((résultat de Cgi_259_d.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_259_d.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition seuil_prévu égal à
+    si cibs alors vrai
+    sinon cgi et
+      non ((résultat de Cgi_259_d.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_259_d.Texte.AucunTexte)
+      et (résultat de Cgi_259_d.Seuil avec {
+        -- date_appréciation: date_appréciation
+        -- valeur_année_précédente: valeur_année_précédente
+        -- valeur_année_en_cours: valeur_année_en_cours }).prévu
+  définition seuil égal à
+    si cibs alors
+      (résultat de Cibs_l232_16.PetitVendeurÀDistance avec {
+        -- date_appréciation: date_appréciation
+        -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+        -- contrevaleurs_année_précédente: valeur_année_précédente
+        -- contrevaleurs_année_en_cours: valeur_année_en_cours
+        -- renonciation: option }).plafond
+    sinon si seuil_prévu alors
+      (résultat de Cgi_259_d.Seuil avec {
+        -- date_appréciation: date_appréciation
+        -- valeur_année_précédente: valeur_année_précédente
+        -- valeur_année_en_cours: valeur_année_en_cours }).seuil
+    sinon 0 €
+  définition seuil_dépassé égal à
+    si cibs alors
+      (résultat de Cibs_l232_16.PetitVendeurÀDistance avec {
+        -- date_appréciation: date_appréciation
+        -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+        -- contrevaleurs_année_précédente: valeur_année_précédente
+        -- contrevaleurs_année_en_cours: valeur_année_en_cours
+        -- renonciation: option }).plafond_dépassé
+    sinon seuil_prévu et
+      (résultat de Cgi_259_d.Seuil avec {
+        -- date_appréciation: date_appréciation
+        -- valeur_année_précédente: valeur_année_précédente
+        -- valeur_année_en_cours: valeur_année_en_cours }).dépassé
+  définition située_en_france égal à
+    si cibs alors
+      (résultat de Cibs_l232_18.LieuOpération avec {
+        -- date_appréciation: date_appréciation
+        -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+        -- contrevaleurs_année_précédente: valeur_année_précédente
+        -- contrevaleurs_année_en_cours: valeur_année_en_cours
+        -- renonciation: option }).située_dans_l_état_du_vendeur
+    sinon cgi et
+      (selon nature sous forme
+       -- Biens:
+         (résultat de Cgi_258_a.LieuVenteÀDistance avec {
+           -- date_appréciation: date_appréciation
+           -- sens: Cgi_258_a.Sens.DepuisLaFrance
+           -- valeur_année_précédente: valeur_année_précédente
+           -- valeur_année_en_cours: valeur_année_en_cours
+           -- seuil_état_d_arrivée: 0 €
+           -- option: option
+           -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+           -- exclue: faux }).situé_en_france
+       -- Services:
+         (résultat de Cgi_259_d.LieuServiceNumérique avec {
+           -- date_appréciation: date_appréciation
+           -- prestataire:
+             si établi_dans_un_seul_état_membre
+             alors Cgi_259_d.Prestataire.UniquementEnFrance
+             sinon Cgi_259_d.Prestataire.DansPlusieursÉtatsMembres
+           -- preneur: Cgi_259_d.Preneur.DansUnAutreÉtatMembre
+           -- valeur_année_précédente: valeur_année_précédente
+           -- valeur_année_en_cours: valeur_année_en_cours
+           -- option: option }).situé_en_france)
+```
+
+Redevable d'une opération d'un fournisseur non établi en France : 1 (biens)
+et 2 (services du 1° de l'article 259) de l'article 283, puis L215-5 (avec
+L215-4 : l'opération est fournie depuis l'étranger). Lecture retenue : le
+fournisseur n'a ni siège ni établissement en France, l'opération y est
+située ; le destinataire est établi en France.
+
+```catala
+champ d'application RedevableFournisseurNonÉtabli:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_283.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_283.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition destinataire_redevable égal à
+    si cibs alors
+      (résultat de Cibs_l215_5.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- opération_assimilée: faux
+        -- située_sur_un_territoire_de_taxation: vrai
+        -- siège_fournisseur_sur_un_territoire_de_taxation: faux
+        -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+        -- destinataire: destinataire
+        -- petit_acquéreur_non_identifié: faux }).destinataire_redevable
+    sinon cgi et
+      (résultat de Cgi_283.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- LivraisonDeBiens: Cgi_283.Opération.LivraisonDeBiens
+           -- PrestationDeServices: Cgi_283.Opération.PrestationArticle259_1)
+        -- fournisseur_établi_en_france: faux
+        -- destinataire_assujetti: destinataire sous forme Cibs_l215_5.Destinataire.Assujetti
+        -- destinataire_identifié_en_france: destinataire_identifié_en_france
+        -- destinataire_établi_en_france: vrai }).destinataire_redevable
+```
+
+Autoliquidation des opérations entre assujettis établis en France (2
+quinquies à 2 decies de l'article 283) : à compter de 2027, les travaux
+immobiliers sous-traités relèvent de l'article L231-38 ; les opérations du
+2 septies restent régies par l'article 283 tant que le décret qui doit les
+reprendre n'est pas en vigueur (article 15 de l'ordonnance ; le champ
+Redevable du module Cgi_283 le dit, résultat en_vigueur). Non écrits ici :
+les articles L215-8 (déchets), L215-10 (communications électroniques) et
+L215-12 (fraude), et celui du gaz et de l'électricité, qui reprennent les 2
+sexies, 2 octies, 2 decies et 2 quinquies : pour ces opérations, AucunCode à
+compter de 2027.
+
+```catala
+champ d'application AutoliquidationInterne:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_283.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_283.Texte.AucunTexte)
+    et (résultat de Cgi_283.Redevable avec {
+      -- date_appréciation: date_appréciation
+      -- opération: opération
+      -- fournisseur_établi_en_france: vrai
+      -- destinataire_assujetti: destinataire_assujetti
+      -- destinataire_identifié_en_france: vrai
+      -- destinataire_établi_en_france: vrai }).en_vigueur
+  définition code égal à
+    si cgi alors CodeGénéralDesImpôts
+    sinon si cibs et opération sous forme Cgi_283.Opération.TravauxImmobiliersSousTraites
+    alors CodeDesImpositionsSurLesBiensEtServices
+    sinon AucunCode
+  définition destinataire_redevable égal à
+    si cgi alors
+      (résultat de Cgi_283.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- opération: opération
+        -- fournisseur_établi_en_france: vrai
+        -- destinataire_assujetti: destinataire_assujetti
+        -- destinataire_identifié_en_france: vrai
+        -- destinataire_établi_en_france: vrai }).destinataire_redevable
+    sinon code sous forme CodeDesImpositionsSurLesBiensEtServices et
+      (résultat de Cibs_l231_38.Redevable avec {
+        -- date_appréciation: date_appréciation
+        -- travaux_immobiliers: vrai
+        -- fournisseur_sous_traitant: vrai
+        -- destinataire_assujetti: destinataire_assujetti
+        -- fournie_depuis_l_étranger: faux }).destinataire_redevable
+```
+
+
+#### Exonérations et options
+
+Exonérations : 261, 4, 4° a (formation professionnelle continue), 261, 4,
+11° (service universel postal), 261 C, 1° a (crédit), 1° c (dépôts et
+paiements), 2° (assurance), 3° (timbres), 261 D, 2° (location nue) ; options
+des articles 260 B et 260, 2°. À compter de 2027 : L213-93, L213-121,
+L213-137, L213-140, L213-129, L213-123, L231-28 ; options des articles
+L213-134 et L231-27. L'article 15 de l'ordonnance reporte l'abrogation des
+deuxième à dernier alinéas de l'article 260 B (modalités de l'option), non
+du premier (la faculté d'opter) : la faculté relève de L213-134 à compter de
+2027.
+
+```catala
+champ d'application Exonération:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    selon opération sous forme
+    -- FormationProfessionnelleContinue contenu reconnu:
+      non ((résultat de Cgi_261.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261.Texte.AucunTexte)
+    -- ServiceUniverselPostal contenu prestataire:
+      non ((résultat de Cgi_261.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261.Texte.AucunTexte)
+    -- LocationNue:
+      non ((résultat de Cgi_261_d.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261_d.Texte.AucunTexte)
+    -- n'importe quel:
+      non ((résultat de Cgi_261_c.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261_c.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+
+  définition exonérée égal à
+    si cibs alors
+      (selon opération sous forme
+       -- FormationProfessionnelleContinue contenu reconnu:
+         (résultat de Cibs_l213_93.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- formation_professionnelle_continue: vrai
+           -- organisme_public: faux
+           -- organisme_privé_reconnu: reconnu }).exonérée
+       -- Crédit:
+         (résultat de Cibs_l213_137.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- octroi_d_un_crédit: vrai
+           -- gestion_d_un_crédit: faux
+           -- par_le_prêteur: faux }).exonérée
+       -- TransfertDArgent contenu recouvrement:
+         (résultat de Cibs_l213_140.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- transfert_d_argent: vrai
+           -- recouvrement_de_créances: recouvrement }).exonérée
+       -- Assurance:
+         (résultat de Cibs_l213_129.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- assurance_ou_réassurance: vrai
+           -- intermédiation_en_assurance: faux
+           -- service_afférent_de_l_intermédiaire: faux
+           -- relève_de_l_article_l213_25: faux }).exonérée
+       -- ServiceUniverselPostal contenu prestataire:
+         (résultat de Cibs_l213_121.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- service_universel_postal: vrai
+           -- fourni_par_le_prestataire: prestataire }).exonérée
+       -- Timbres contenu officielle:
+         (résultat de Cibs_l213_123.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- timbre: vrai
+           -- à_sa_valeur_officielle: officielle }).exonérée
+       -- LocationNue:
+         (résultat de Cibs_l231_28.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- terrain_non_aménagé: faux
+           -- activité_étroitement_associée: faux
+           -- usage_agricole: faux }).exonérée)
+    sinon cgi et
+      (selon opération sous forme
+       -- FormationProfessionnelleContinue contenu reconnu:
+         (résultat de Cgi_261.ExonérationsDuQuatre avec {
+           -- date_appréciation: date_appréciation
+           -- formation_professionnelle_continue: vrai
+           -- personne_morale_de_droit_public: faux
+           -- titulaire_de_l_attestation: reconnu
+           -- service_universel_postal: faux
+           -- prestataire_du_service_universel: faux }).formation_exonérée
+       -- ServiceUniverselPostal contenu prestataire:
+         (résultat de Cgi_261.ExonérationsDuQuatre avec {
+           -- date_appréciation: date_appréciation
+           -- formation_professionnelle_continue: faux
+           -- personne_morale_de_droit_public: faux
+           -- titulaire_de_l_attestation: faux
+           -- service_universel_postal: vrai
+           -- prestataire_du_service_universel: prestataire }).service_postal_exonéré
+       -- LocationNue:
+         (résultat de Cgi_261_d.LocationNue avec {
+           -- date_appréciation: date_appréciation
+           -- stationnement: faux
+           -- poursuite_d_exploitation: faux
+           -- bailleur_participe_aux_résultats: faux }).exonérée
+       -- Crédit:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_261_c.OpérationExonérable.Crédit }).exonérée
+       -- TransfertDArgent contenu recouvrement:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_261_c.OpérationExonérable.DépôtsEtPaiements contenu recouvrement
+         }).exonérée
+       -- Assurance:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération: Cgi_261_c.OpérationExonérable.Assurance }).exonérée
+       -- Timbres contenu officielle:
+         (résultat de Cgi_261_c.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- opération:
+             si officielle alors Cgi_261_c.OpérationExonérable.Timbres
+             sinon Cgi_261_c.OpérationExonérable.AutreOpération }).exonérée)
+
+  définition option_possible égal à
+    exonérée et
+    (selon opération sous forme
+     -- Crédit: vrai
+     -- TransfertDArgent contenu recouvrement: vrai
+     -- LocationNue: vrai
+     -- n'importe quel: faux) et
+    (si cibs alors
+      (selon opération sous forme
+       -- LocationNue:
+         (résultat de Cibs_l231_28.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- terrain_non_aménagé: faux
+           -- activité_étroitement_associée: faux
+           -- usage_agricole: faux }).option_possible
+         et (résultat de Cibs_l231_27.Option avec {
+           -- date_appréciation: date_appréciation
+           -- exonérée_par_le_paragraphe: vrai }).option_possible
+       -- n'importe quel:
+         (résultat de Cibs_l213_134.Option avec {
+           -- date_appréciation: date_appréciation
+           -- exonérée_par_le_paragraphe: vrai }).option_possible)
+     sinon
+      (selon opération sous forme
+       -- LocationNue:
+         (résultat de Cgi_260.LocationDeLocauxNus avec {
+           -- date_appréciation: date_appréciation
+           -- preneur_assujetti: vrai
+           -- bail_conclu_depuis_1991: vrai
+           -- bail_mentionne_l_option: faux
+           -- habitation_ou_usage_agricole: faux }).option_possible
+       -- n'importe quel:
+         (résultat de Cgi_260_b.Option avec {
+           -- date_appréciation: date_appréciation
+           -- opération_bancaire_ou_financière: vrai
+           -- exonérée: vrai }).option_possible))
+```
+
+
+#### Déduction du carburant
+
+Article 298, 4, 1° jusqu'en 2026, L221-38 (avec L221-39) ensuite. Lecture
+retenue : le 2 de l'article 298, dont l'abrogation est reportée (article 15),
+porte sur les produits pétroliers, non sur la déduction du 4. Le lubrifiant
+de l'article 298 n'a pas de catégorie à l'article L221-38 : non proposé ici.
+
+```catala
+champ d'application DéductionCarburant:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_298.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_298.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition fraction_non_déductible égal à
+    si cibs alors
+      (résultat de Cibs_l221_38.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- catégorie: catégorie
+        -- véhicule_exclu: véhicule_exclu
+        -- exception_l221_39: hors_limitation
+        -- taxe: taxe }).fraction_non_déductible
+    sinon si non cgi alors 0,0
+    sinon
+      (résultat de Cgi_298.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- carburant:
+          (selon catégorie sous forme
+           -- Cibs_l221_38.CatégorieCarburant.Gazoles: Cgi_298.Carburant.Gazole
+           -- Cibs_l221_38.CatégorieCarburant.Carburéacteurs: Cgi_298.Carburant.Carburéacteur
+           -- Cibs_l221_38.CatégorieCarburant.Essences: Cgi_298.Carburant.Essence
+           -- Cibs_l221_38.CatégorieCarburant.GazDePétrolesLiquéfiés:
+             Cgi_298.Carburant.GazDePétroleLiquéfié
+           -- Cibs_l221_38.CatégorieCarburant.GazNaturels: Cgi_298.Carburant.GazNaturel)
+        -- véhicule_exclu: véhicule_exclu
+        -- hors_limitation: hors_limitation
+        -- taxe: taxe }).fraction_non_déductible
+  définition taxe_déductible égal à
+    si cibs alors
+      (résultat de Cibs_l221_38.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- catégorie: catégorie
+        -- véhicule_exclu: véhicule_exclu
+        -- exception_l221_39: hors_limitation
+        -- taxe: taxe }).taxe_déductible
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_298.DéductionCarburant avec {
+        -- date_appréciation: date_appréciation
+        -- carburant:
+          (selon catégorie sous forme
+           -- Cibs_l221_38.CatégorieCarburant.Gazoles: Cgi_298.Carburant.Gazole
+           -- Cibs_l221_38.CatégorieCarburant.Carburéacteurs: Cgi_298.Carburant.Carburéacteur
+           -- Cibs_l221_38.CatégorieCarburant.Essences: Cgi_298.Carburant.Essence
+           -- Cibs_l221_38.CatégorieCarburant.GazDePétrolesLiquéfiés:
+             Cgi_298.Carburant.GazDePétroleLiquéfié
+           -- Cibs_l221_38.CatégorieCarburant.GazNaturels: Cgi_298.Carburant.GazNaturel)
+        -- véhicule_exclu: véhicule_exclu
+        -- hors_limitation: hors_limitation
+        -- taxe: taxe }).taxe_déductible
+```
+
+#### Exigibilité, droit à déduction, impayés
+
+Exigibilité : article 269, 2, a (livraisons), b bis (prestations dues par le
+preneur), c (prestations, option pour les débits), puis L214-2, L214-7 et
+L214-6 (avec L214-9). L'article 15 reporte l'abrogation des premier et
+dernier alinéas du c du 2 de l'article 269 au profit de l'article L234-15
+(membres d'un assujetti unique) : hors de ce cas, L214-6 s'applique.
+Lecture retenue : la perception de l'article L214-6 est l'encaissement de
+l'article 269, l'émission de la facture sous l'option est le débit.
+
+```catala
+champ d'application Exigibilité:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition moment égal à
+    si cibs alors
+      (selon opération sous forme
+       -- Prestation:
+         si (résultat de Cibs_l214_6.ExigibilitéPrestation avec {
+               -- date_appréciation: date_appréciation
+               -- option_débits: option_débits }).exigible_à_l_émission_de_la_facture
+         alors Cgi_269.Moment.Débit
+         sinon Cgi_269.Moment.Encaissement
+       -- n'importe quel: Cgi_269.Moment.FaitGénérateur)
+    sinon
+      (résultat de Cgi_269.Exigibilité avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits: option_débits }).moment
+  définition acompte_exigible égal à
+    si cibs alors
+      (selon opération sous forme
+       -- Livraison:
+         (résultat de Cibs_l214_2.ExigibilitéLivraison avec
+           { -- date_appréciation: date_appréciation }).exigible_à_la_perception_anticipée
+       -- PrestationDueParLePreneur:
+         (résultat de Cibs_l214_7.ExigibilitéServiceÉtranger avec
+           { -- date_appréciation: date_appréciation }).exigible_à_la_perception_anticipée
+       -- Prestation:
+         (résultat de Cibs_l214_6.ExigibilitéPrestation avec {
+           -- date_appréciation: date_appréciation
+           -- option_débits: option_débits }).exigible_à_la_perception)
+    sinon cgi et
+      (résultat de Cgi_269.Exigibilité avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits: option_débits }).acompte_exigible
+```
+
+Naissance du droit à déduction : article 271, I, 2 (la taxe devient
+déductible quand elle devient exigible chez le redevable), puis L222-2.
+
+```catala
+champ d'application NaissanceDroitDéduction:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_271.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_271.Texte.AucunTexte)
+    et non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition moment égal à
+    si cibs alors
+      (si (résultat de Cibs_l222_2.DroitÀDéduction avec {
+             -- date_appréciation: date_appréciation
+             -- opération:
+               (selon opération sous forme
+                -- Livraison: Cibs_l222_2.OpérationDAmont.LivraisonDeBiens
+                -- Prestation: Cibs_l222_2.OpérationDAmont.PrestationDeServices
+                -- PrestationDueParLePreneur:
+                  Cibs_l222_2.OpérationDAmont.PrestationFournieDeLÉtranger)
+             -- option_débits_du_fournisseur: option_débits_du_fournisseur
+           }).à_la_perception
+       alors Cgi_269.Moment.Encaissement
+       sinon si (résultat de Cibs_l222_2.DroitÀDéduction avec {
+             -- date_appréciation: date_appréciation
+             -- opération:
+               (selon opération sous forme
+                -- Livraison: Cibs_l222_2.OpérationDAmont.LivraisonDeBiens
+                -- Prestation: Cibs_l222_2.OpérationDAmont.PrestationDeServices
+                -- PrestationDueParLePreneur:
+                  Cibs_l222_2.OpérationDAmont.PrestationFournieDeLÉtranger)
+             -- option_débits_du_fournisseur: option_débits_du_fournisseur
+           }).à_l_émission_de_la_facture
+       alors Cgi_269.Moment.Débit
+       sinon Cgi_269.Moment.FaitGénérateur)
+    sinon
+      (résultat de Cgi_271.NaissanceDroitDéduction avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits_redevable: option_débits_du_fournisseur }).moment
+  définition acompte_ouvre_droit égal à
+    si cibs alors
+      (résultat de Cibs_l222_2.DroitÀDéduction avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cibs_l222_2.OpérationDAmont.LivraisonDeBiens
+           -- Prestation: Cibs_l222_2.OpérationDAmont.PrestationDeServices
+           -- PrestationDueParLePreneur:
+             Cibs_l222_2.OpérationDAmont.PrestationFournieDeLÉtranger)
+        -- option_débits_du_fournisseur: option_débits_du_fournisseur
+      }).à_la_perception_anticipée
+    sinon cgi et
+      (résultat de Cgi_271.NaissanceDroitDéduction avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon opération sous forme
+           -- Livraison: Cgi_269.Opération.LivraisonDeBiens
+           -- Prestation: Cgi_269.Opération.PrestationDeServices
+           -- PrestationDueParLePreneur: Cgi_269.Opération.PrestationDueParLePreneur)
+        -- option_débits_redevable: option_débits_du_fournisseur }).acompte_ouvre_droit
+```
+
+Exigibilité d'une acquisition intracommunautaire : article 269, 2, d, puis
+L214-3. Lecture retenue : « tout facturé » de l'article L214-3 est une
+facture délivrée qui n'est pas une facture d'acompte.
+
+```catala
+champ d'application ExigibilitéIntracommunautaire:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition quinze_du_mois_suivant égal à
+    si cibs alors
+      (résultat de Cibs_l214_3.ExigibilitéIntraEuropéenne avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- tout_facturé: facture_délivrée et non facture_acompte
+        -- date_facture: date_facture
+        -- transfert: transfert }).quinze_du_mois_suivant
+    sinon
+      (résultat de Cgi_269.ExigibilitéIntracommunautaire avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- facture_délivrée: facture_délivrée
+        -- date_facture: date_facture
+        -- facture_acompte: facture_acompte }).quinze_du_mois_suivant
+  définition date_exigibilité égal à
+    si cibs alors
+      (résultat de Cibs_l214_3.ExigibilitéIntraEuropéenne avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- tout_facturé: facture_délivrée et non facture_acompte
+        -- date_facture: date_facture
+        -- transfert: transfert }).date_exigibilité
+    sinon
+      (résultat de Cgi_269.ExigibilitéIntracommunautaire avec {
+        -- date_appréciation: date_appréciation
+        -- date_fait_générateur: date_fait_générateur
+        -- facture_délivrée: facture_délivrée
+        -- date_facture: date_facture
+        -- facture_acompte: facture_acompte }).date_exigibilité
+```
+
+Taxe d'un encaissement partiel : article 269, 2 (taxe exigible à
+l'encaissement), puis L216-7 (taxe grevant la contrepartie perçue).
+
+```catala
+champ d'application TaxeDUnEncaissement:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_269.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_269.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition taxe_exigible égal à
+    si cibs alors
+      (résultat de Cibs_l216_7.TaxeGrevantContrepartie avec {
+        -- date_appréciation: date_appréciation
+        -- taxe: taxe
+        -- prix: prix
+        -- perception: encaissement }).taxe_constatée
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_269.TaxeExigibleEncaissement avec {
+        -- date_appréciation: date_appréciation
+        -- taxe: taxe
+        -- prix: prix
+        -- encaissement: encaissement }).taxe_exigible
+```
+
+Taxe d'une créance impayée : article 272, 1, puis L214-12 (absence de
+réalisation, résiliation ou annulation) et L214-14 (irrécouvrabilité). Le
+deuxième alinéa du 1 de l'article 272 (liquidation judiciaire) reste en
+vigueur après 2026 (article 15 de l'ordonnance, au profit de l'article
+L161-1) : pour ce cas, l'article 272 s'applique aussi à compter de 2027. Un
+simple impayé ne permet pas la récupération, dans les deux codes.
+
+```catala
+champ d'application RécupérationTaxeImpayé:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+    et non (événement sous forme Cgi_272.Événement.LiquidationJudiciairePrononcée)
+  définition cgi égal à
+    non ((résultat de Cgi_272.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_272.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition récupérable égal à
+    si cibs alors
+      (selon événement sous forme
+       -- Cgi_272.Événement.VenteRésiliéeOuAnnulée:
+         (résultat de Cibs_l214_12.MinorationAbsenceRéalisation avec {
+           -- date_appréciation: date_appréciation
+           -- accord_des_parties: accord_des_parties
+           -- constat_du_juge: constat_du_juge
+           -- taxe: taxe }).exigible
+       -- Cgi_272.Événement.CréanceDéfinitivementIrrécouvrable:
+         (résultat de Cibs_l214_14.MinorationIrrécouvrabilité avec {
+           -- date_appréciation: date_appréciation
+           -- irrécouvrabilité_constatée: vrai
+           -- taxe: taxe }).exigible
+       -- n'importe quel: faux)
+    sinon cgi et
+      (résultat de Cgi_272.RécupérationTaxe avec {
+        -- date_appréciation: date_appréciation
+        -- événement: événement
+        -- facture_rectifiée: facture_rectifiée
+        -- taxe: taxe }).récupérable
+  définition taxe_récupérable égal à
+    si cibs alors
+      (selon événement sous forme
+       -- Cgi_272.Événement.VenteRésiliéeOuAnnulée:
+         (résultat de Cibs_l214_12.MinorationAbsenceRéalisation avec {
+           -- date_appréciation: date_appréciation
+           -- accord_des_parties: accord_des_parties
+           -- constat_du_juge: constat_du_juge
+           -- taxe: taxe }).minoration
+       -- Cgi_272.Événement.CréanceDéfinitivementIrrécouvrable:
+         (résultat de Cibs_l214_14.MinorationIrrécouvrabilité avec {
+           -- date_appréciation: date_appréciation
+           -- irrécouvrabilité_constatée: vrai
+           -- taxe: taxe }).minoration
+       -- n'importe quel: 0 €)
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_272.RécupérationTaxe avec {
+        -- date_appréciation: date_appréciation
+        -- événement: événement
+        -- facture_rectifiée: facture_rectifiée
+        -- taxe: taxe }).taxe_récupérable
+```
+
+
+#### Franchise en base
+
+Franchise : article 293 B (I, I bis et II), puis L233-3 (plafonds des
+articles L233-9 et L233-10) et L233-21 (exonération dérogatoire des
+opérations franchisées, qui prend la place de la dispense du paiement).
+
+```catala
+champ d'application Franchise:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_293_b.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_b.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition plafond_principal égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.plafond_principal)
+    sinon si non cgi alors
+      Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € }
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans
+      Cibs_l233_9.Plafond {
+        -- année_civile_précédente: r.plafond_principal.année_civile_précédente
+        -- année_en_cours: r.plafond_principal.année_en_cours })
+  définition plafond_secondaire égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.plafond_secondaire)
+    sinon si non cgi alors
+      Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € }
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans
+      Cibs_l233_9.Plafond {
+        -- année_civile_précédente: r.plafond_secondaire.année_civile_précédente
+        -- année_en_cours: r.plafond_secondaire.année_en_cours })
+  définition dépassement_année_précédente égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.dépassement_année_précédente)
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.dépassement_année_précédente)
+  définition dépassement_année_en_cours égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.dépassement_année_en_cours)
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.dépassement_année_en_cours)
+  définition franchisée égal à
+    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité } dans r.franchisée)
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.franchisée)
+  définition dispense_du_paiement égal à
+    si cibs alors
+      (résultat de Cibs_l233_21.OpérationFranchisée avec {
+        -- date_appréciation: date_appréciation
+        -- soumise_à_la_franchise_française: franchisée
+      }).exonération_dérogatoire
+    sinon si non cgi alors faux
+    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
+      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
+        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
+        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
+        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
+        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
+      -- début_activité: début_activité } dans r.dispense_du_paiement)
+```
+
+Plafond de la première année : article 293 D, III, puis L233-13.
+
+```catala
+champ d'application PlafondAjustéFranchise:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_293_d.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_d.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition plafond_ajusté égal à
+    si cibs alors
+      (résultat de Cibs_l233_13.PlafondAjusté avec {
+        -- date_appréciation: date_appréciation
+        -- année: année
+        -- début_activité: début_activité
+        -- plafond: plafond }).plafond_ajusté
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_293_d.PlafondAjusté avec {
+        -- date_appréciation: date_appréciation
+        -- année: année
+        -- début_activité: début_activité
+        -- plafond: plafond }).plafond_ajusté
+```
+
+Montant comparé au plafond français : chiffre d'affaires réalisé en France
+de l'article 293 D, I (rédactions de 2025 ; la rédaction de 2008 n'en
+définit pas), puis montant de l'article L233-14. Lecture retenue : les
+opérations nationales entrent comme opérations taxables du 1° du B du I de
+l'article 293 D, les cinq catégories comptant de même.
+
+```catala
+champ d'application MontantComparéAuPlafondFrançais:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    ((résultat de Cgi_293_d.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_d.Texte.Cgi293d_2025_01_01)
+    ou ((résultat de Cgi_293_d.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_293_d.Texte.Cgi293d_2025_03_01)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition défini égal à cibs ou cgi
+  définition montant égal à
+    si cibs alors
+      (résultat de Cibs_l233_14.MontantsDeRéférence avec {
+        -- date_appréciation: date_appréciation
+        -- opérations_territoires_nationaux: opérations_nationales
+        -- opérations_autres_états_membres: opérations_autres_états_membres
+      }).montant_plafond_français
+    sinon si non cgi alors 0 €
+    sinon
+      (résultat de Cgi_293_d.ChiffreAffairesDeRéférence avec {
+        -- date_appréciation: date_appréciation
+        -- opérations: Cgi_293_d.Opérations {
+          -- taxables: opérations_nationales
+          -- exonérées_avec_déduction: 0 €
+          -- exonérées_262_263: 0 €
+          -- exonérées_262_ter: 0 €
+          -- immobilières_financières: 0 €
+          -- cessions_biens_investissement: 0 € }
+        -- chiffre_affaires_autres_états_membres: opérations_autres_états_membres
+      }).chiffre_affaires_france
+```
+
+Mention de la franchise sur les factures : article 293 E, II, avant comme
+après le 1er janvier 2027. L'article 15 de l'ordonnance reporte l'abrogation
+du II de l'article 293 E jusqu'à l'entrée en vigueur du texte réglementaire
+pris pour l'application de l'article L216-33 ; l'article L233-21 ne prévoit
+aucune mention. Lecture retenue : la franchise de l'article 293 B que vise
+le II est, à compter de 2027, celle de l'article L233-3 (article 46 de
+l'ordonnance), et la mention reste celle que le II cite mot pour mot.
+
+```catala
+champ d'application MentionFranchise:
+  définition code égal à
+    si (résultat de Cgi_293_e.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_293_e.Texte.AucunTexte
+    alors AucunCode
+    sinon CodeGénéralDesImpôts
+  définition taxe_sur_facture_interdite égal à
+    si code sous forme AucunCode alors faux sinon
+    (résultat de Cgi_293_e.ConséquencesFranchise avec {
+      -- date_appréciation: date_appréciation
+      -- base: base }).taxe_sur_facture_interdite
+  définition mention égal à
+    si code sous forme AucunCode alors Cgi_293_e.Mention.AucuneMention
+    sinon (résultat de Cgi_293_e.ConséquencesFranchise avec {
+      -- date_appréciation: date_appréciation
+      -- base: base }).mention
+  définition référence_article_284_directive_admise égal à
+    si code sous forme AucunCode alors faux sinon
+    (résultat de Cgi_293_e.ConséquencesFranchise avec {
+      -- date_appréciation: date_appréciation
+      -- base: base }).référence_article_284_directive_admise
+```
+
+#### Régularisations des biens autres que les immobilisations
+
+Article 207 de l'annexe II, IV, 2 et VI, jusqu'au 31 décembre 2026, puis
+L221-17 (disparition), L224-8 (complément ou minoration). Lecture retenue :
+LEGI garde l'article 207 en vigueur après 2026, mais ses règles mettent en
+œuvre les articles 271 et 207 bis abrogés et sont reprises par les articles
+L221-17 et L224-8, de rang législatif, qui s'appliquent à compter de 2027 ;
+la perte, cause de l'article L221-17, est une autre cause pour l'article 207.
+
+```catala
+champ d'application RégularisationAutresBiens:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgian2_207.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgian2_207.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition disparition égal à résultat de Cibs_l221_17.Disparition avec {
+    -- date_appréciation: date_appréciation
+    -- cause: cause
+    -- cause_établie: cause_établie
+    -- liée_aux_activités_économiques: liée_aux_activités_économiques }
+  définition complément égal à résultat de Cibs_l224_8.ComplémentOuMinoration avec {
+    -- date_appréciation: date_appréciation
+    -- évènement:
+      (selon événement sous forme
+       -- Disparition:
+         si disparition.lien_rompu alors Cibs_l224_8.Évènement.RuptureDuLien
+         sinon Cibs_l224_8.Évènement.AutreÉvènement
+       -- UtilisationNonTaxée: Cibs_l224_8.Évènement.UtilisationNOuvrantPasDroit
+       -- UtilisationTaxée contenu part: Cibs_l224_8.Évènement.UtilisationOuvrantDroit)
+    -- taxe: taxe
+    -- taxe_déduite:
+      (selon événement sous forme
+       -- UtilisationTaxée contenu part: 0 €
+       -- n'importe quel: taxe)
+    -- part_déductible:
+      (selon événement sous forme
+       -- UtilisationTaxée contenu part: part
+       -- n'importe quel: 0,0) }
+  définition r_cgi égal à résultat de Cgian2_207.RégularisationAutresBiens avec {
+    -- date_appréciation: date_appréciation
+    -- événement:
+      (selon événement sous forme
+       -- Disparition: Cgian2_207.ÉvénementAutresBiens.Disparition
+       -- UtilisationNonTaxée: Cgian2_207.ÉvénementAutresBiens.OpérationNonSoumise
+       -- UtilisationTaxée contenu part:
+         Cgian2_207.ÉvénementAutresBiens.UtilisationOuvrantDroit contenu part)
+    -- taxe: taxe
+    -- cause:
+      (selon cause sous forme
+       -- Cibs_l221_17.CauseDeLaDisparition.Destruction:
+         Cgian2_207.CauseDeLaDisparition.Destruction
+       -- Cibs_l221_17.CauseDeLaDisparition.Vol: Cgian2_207.CauseDeLaDisparition.Vol
+       -- n'importe quel: Cgian2_207.CauseDeLaDisparition.AutreCause)
+    -- justifiée: cause_établie
+    -- utilisé_ou_cédé_avant: utilisé_ou_cédé_avant }
+  définition applicable égal à
+    si cibs alors complément.applicable sinon cgi et r_cgi.applicable
+  définition dispense égal à
+    si cibs alors
+      (selon événement sous forme
+       -- Disparition: non disparition.lien_rompu
+       -- n'importe quel: faux)
+    sinon cgi et r_cgi.dispense
+  définition reversement égal à
+    si cibs alors
+      (si complément.montant < 0 € alors 0 € - complément.montant sinon 0 €)
+    sinon si cgi alors r_cgi.reversement sinon 0 €
+  définition déduction égal à
+    si cibs alors
+      (si complément.montant > 0 € alors complément.montant sinon 0 €)
+    sinon si cgi alors r_cgi.déduction sinon 0 €
+```
+
+#### Logiciels et systèmes de caisse
+
+Article 286, I, 3° bis, puis L216-40. L'article 15 de l'ordonnance reporte
+l'abrogation des articles 286 et 286 bis jusqu'au texte réglementaire pris
+pour leur application : l'article L216-40 renvoie au décret les
+caractéristiques des procédés ; d'ici là, le 3° bis du I de l'article 286
+les donne. Lecture retenue : à compter de 2027, l'obligation et les
+conditions sont celles de l'article L216-40, les dispenses et la preuve
+(certificat, attestation de l'éditeur) celles de l'article 286 maintenu ; la
+franchise de l'article 293 B y est celle de l'article L233-3.
+
+```catala
+champ d'application LogicielDeCaisse:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_286.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_286.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition r_cgi égal à résultat de Cgi_286.LogicielDeCaisse avec {
+    -- date_appréciation: date_appréciation
+    -- opérations_sans_facture: opérations_sans_facture
+    -- enregistrées_par_logiciel_ou_caisse: vrai
+    -- franchise_293_b: franchise_293_b
+    -- franchise_293_b_bis: franchise_293_b_bis
+    -- remboursement_forfaitaire: remboursement_forfaitaire
+    -- exclusivement_exonérées: exclusivement_exonérées }
+  définition r_cibs égal à résultat de Cibs_l216_40.Procédés avec {
+    -- date_appréciation: date_appréciation
+    -- opérations_sans_facturation: opérations_sans_facture
+    -- discothèque_ou_spectacle_sur_billet: discothèque_ou_spectacle_sur_billet }
+  définition dispensé égal à cgi et r_cgi.dispensé
+  définition obligation égal à
+    si cibs alors r_cibs.obligation et non dispensé
+    sinon cgi et r_cgi.obligation
+  définition conditions égal à
+    si cibs alors
+      (si obligation alors
+        (transforme chaque c parmi r_cibs.conditions en
+          selon c sous forme
+          -- Cibs_l216_40.Condition.Inaltérabilité: Cgi_286.Condition.Inaltérabilité
+          -- Cibs_l216_40.Condition.Sécurisation: Cgi_286.Condition.Sécurisation
+          -- Cibs_l216_40.Condition.Conservation: Cgi_286.Condition.Conservation
+          -- Cibs_l216_40.Condition.Archivage: Cgi_286.Condition.Archivage)
+       sinon [])
+    sinon si cgi alors r_cgi.conditions sinon []
+  définition certificat_admis égal à
+    obligation et cgi et r_cgi.certificat_admis
+  définition attestation_de_l_éditeur_admise égal à
+    obligation et cgi et r_cgi.attestation_de_l_éditeur_admise
+```
+
 ### Tests
 
 ```catala
@@ -147,4 +2186,869 @@ champ d'application Test2027:
     { -- date_appréciation: |2027-01-01| }
   assertion r.date_d_entrée_en_vigueur = |2027-01-01|
   assertion r.en_vigueur
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRecodification:
+  résultat avant contenu RecodificationAppliquée
+  résultat veille contenu RecodificationAppliquée
+  résultat janvier contenu RecodificationAppliquée
+
+champ d'application TestRecodification:
+  définition avant égal à résultat de RecodificationAppliquée avec
+    { -- date_appréciation: |2019-01-01| }
+  définition veille égal à résultat de RecodificationAppliquée avec
+    { -- date_appréciation: |2026-12-31| }
+  définition janvier égal à résultat de RecodificationAppliquée avec
+    { -- date_appréciation: |2027-01-01| }
+  assertion non avant.appliquée
+  assertion non veille.appliquée
+  assertion janvier.appliquée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNiveauxDeTaux:
+  résultat avant contenu NiveauxDeTaux
+  résultat m2019 contenu NiveauxDeTaux
+  résultat veille contenu NiveauxDeTaux
+  résultat janvier contenu NiveauxDeTaux
+  résultat corse_veille contenu NiveauxDeTaux
+  résultat corse_jour contenu NiveauxDeTaux
+  résultat dom_veille contenu NiveauxDeTaux
+  résultat dom_jour contenu NiveauxDeTaux
+
+champ d'application TestNiveauxDeTaux:
+  définition avant égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2013-12-31| -- territoire: Métropole }
+  définition m2019 égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2019-01-01| -- territoire: Métropole }
+  définition veille égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2026-12-31| -- territoire: Métropole }
+  définition janvier égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2027-01-01| -- territoire: Métropole }
+  définition corse_veille égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2026-12-31| -- territoire: Corse }
+  définition corse_jour égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2027-01-01| -- territoire: Corse }
+  définition dom_veille égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2026-12-31| -- territoire: GuadeloupeMartiniqueRéunion }
+  définition dom_jour égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2027-01-01| -- territoire: GuadeloupeMartiniqueRéunion }
+  assertion avant.code sous forme AucunCode
+  assertion m2019.code sous forme CodeGénéralDesImpôts
+  assertion m2019.normal = 20% et m2019.intermédiaire = Présent contenu 10%
+  assertion m2019.réduit = 5,5% et m2019.très_réduit = Présent contenu 2,1%
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.normal = 20% et veille.nul = Absent
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.normal = 20% et janvier.intermédiaire = Présent contenu 10%
+  assertion janvier.réduit = 5,5% et janvier.très_réduit = Présent contenu 2,1%
+  assertion janvier.nul = Présent contenu 0% et janvier.particuliers = []
+  assertion corse_veille.particuliers = [0,9%; 13%]
+  assertion corse_jour.particuliers = [0,9%; 13%; 0,9%]
+  assertion dom_veille.normal = 8,5% et dom_veille.réduit = 2,1%
+  assertion dom_veille.intermédiaire = Absent
+  assertion dom_veille.particuliers = [1,05%; 1,75%]
+  assertion dom_jour.normal = 8,5% et dom_jour.intermédiaire = Présent contenu 2,1%
+  assertion dom_jour.particuliers = [1,75%; 1,05%; 1,05%]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxPresse:
+  résultat veille contenu TauxPresse
+  résultat janvier contenu TauxPresse
+  résultat dom_jour contenu TauxPresse
+
+champ d'application TestTauxPresse:
+  définition veille égal à résultat de TauxPresse avec
+    { -- date_appréciation: |2026-12-31| -- territoire: Métropole
+      -- conditions_remplies: vrai }
+  définition janvier égal à résultat de TauxPresse avec
+    { -- date_appréciation: |2027-01-01| -- territoire: Métropole
+      -- conditions_remplies: vrai }
+  définition dom_jour égal à résultat de TauxPresse avec
+    { -- date_appréciation: |2027-01-01| -- territoire: GuadeloupeMartiniqueRéunion
+      -- conditions_remplies: vrai }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.éligible et veille.taux = 2,1%
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.éligible et janvier.taux = 2,1%
+  assertion dom_jour.taux = 1,05%
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxRestauration:
+  résultat veille contenu TauxRestauration
+  résultat janvier contenu TauxRestauration
+  résultat alcool contenu TauxRestauration
+
+champ d'application TestTauxRestauration:
+  définition veille égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |2026-12-31|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: faux }
+  définition janvier égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |2027-01-01|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: faux }
+  définition alcool égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |2027-01-01|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: vrai }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.taux = 10% et non veille.taux_normal
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.taux = 10% et non janvier.taux_normal
+  assertion alcool.taux_normal et alcool.taux = 20%
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxAbonnementÉnergie:
+  résultat chaleur_veille contenu TauxAbonnementÉnergie
+  résultat chaleur_jour contenu TauxAbonnementÉnergie
+  résultat électricité_veille contenu TauxAbonnementÉnergie
+  résultat électricité_jour contenu TauxAbonnementÉnergie
+  résultat électricité_2024 contenu TauxAbonnementÉnergie
+
+champ d'application TestTauxAbonnementÉnergie:
+  définition chaleur_veille égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2026-12-31|
+      -- énergie: Cgi_278_0_bis.Énergie.ÉnergieCalorifique }
+  définition chaleur_jour égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2027-01-01|
+      -- énergie: Cgi_278_0_bis.Énergie.ÉnergieCalorifique }
+  définition électricité_veille égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2026-12-31|
+      -- énergie: Cgi_278_0_bis.Énergie.Électricité contenu 6,0 }
+  définition électricité_jour égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2027-01-01|
+      -- énergie: Cgi_278_0_bis.Énergie.Électricité contenu 6,0 }
+  définition électricité_2024 égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2024-06-30|
+      -- énergie: Cgi_278_0_bis.Énergie.Électricité contenu 6,0 }
+  assertion chaleur_veille.taux_réduit et chaleur_veille.taux = 5,5%
+  assertion chaleur_jour.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion chaleur_jour.taux_réduit et chaleur_jour.taux = 5,5%
+  assertion non électricité_veille.taux_réduit et électricité_veille.taux = 20%
+  assertion non électricité_jour.taux_réduit et électricité_jour.taux = 20%
+  assertion électricité_2024.taux_réduit et électricité_2024.taux = 5,5%
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTerritoireDeTaxation:
+  résultat guyane_veille contenu TerritoireDeTaxation
+  résultat guyane_janvier contenu TerritoireDeTaxation
+  résultat réunion_janvier contenu TerritoireDeTaxation
+  résultat avant contenu TerritoireDeTaxation
+
+champ d'application TestTerritoireDeTaxation:
+  définition guyane_veille égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2026-12-31| -- collectivité: Cibs_l211_7.Collectivité.Guyane }
+  définition guyane_janvier égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2027-01-01| -- collectivité: Cibs_l211_7.Collectivité.Guyane }
+  définition réunion_janvier égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2027-01-01| -- collectivité: Cibs_l211_7.Collectivité.LaRéunion }
+  définition avant égal à résultat de TerritoireDeTaxation avec
+    { -- date_appréciation: |2013-12-31| -- collectivité: Cibs_l211_7.Collectivité.Métropole }
+  assertion guyane_veille.code sous forme CodeGénéralDesImpôts
+  assertion non guyane_veille.taxe_applicable
+  assertion guyane_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion non guyane_janvier.taxe_applicable
+  assertion réunion_janvier.taxe_applicable
+  assertion avant.code sous forme AucunCode et non avant.taxe_applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLieuPrestation:
+  résultat france_veille contenu LieuPrestationÀUnAssujetti
+  résultat étranger_veille contenu LieuPrestationÀUnAssujetti
+  résultat france_janvier contenu LieuPrestationÀUnAssujetti
+  résultat étranger_janvier contenu LieuPrestationÀUnAssujetti
+
+champ d'application TestLieuPrestation:
+  définition france_veille égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2026-12-31|
+    -- siège: Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition étranger_veille égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2026-12-31|
+    -- siège: Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition france_janvier égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2027-01-01|
+    -- siège: Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition étranger_janvier égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |2027-01-01|
+    -- siège: Cibs_l211_31.Implantation.HorsDuTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  assertion france_veille.code sous forme CodeGénéralDesImpôts et france_veille.situé_en_france
+  assertion non étranger_veille.situé_en_france
+  assertion france_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion france_janvier.situé_en_france
+  assertion non étranger_janvier.situé_en_france
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVenteÀDistance:
+  résultat biens_sous_veille contenu VenteÀDistance
+  résultat biens_au_dessus_veille contenu VenteÀDistance
+  résultat services_sous_veille contenu VenteÀDistance
+  résultat biens_sous_janvier contenu VenteÀDistance
+  résultat services_au_dessus_janvier contenu VenteÀDistance
+  résultat grosses_ventes contenu VenteÀDistance
+
+champ d'application TestVenteÀDistance:
+  définition biens_sous_veille égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2026-12-31| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 10 000 € -- valeur_année_en_cours: 4 000 €
+    -- option: faux }
+  définition biens_au_dessus_veille égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2026-12-31| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 10 000,01 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  définition services_sous_veille égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2026-12-31| -- nature: Services
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 3 000 € -- valeur_année_en_cours: 3 000 €
+    -- option: faux }
+  définition biens_sous_janvier égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2027-01-01| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 10 000 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  définition services_au_dessus_janvier égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2027-01-01| -- nature: Services
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 12 000 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  # Plus de 2^31 centimes.
+  définition grosses_ventes égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |2027-03-01| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 21 474 836,49 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  assertion biens_sous_veille.code sous forme CodeGénéralDesImpôts
+  assertion biens_sous_veille.seuil_prévu et biens_sous_veille.seuil = 10 000 €
+  assertion non biens_sous_veille.seuil_dépassé et biens_sous_veille.située_en_france
+  assertion biens_au_dessus_veille.seuil_dépassé
+  assertion non biens_au_dessus_veille.située_en_france
+  assertion services_sous_veille.située_en_france
+  assertion biens_sous_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion biens_sous_janvier.seuil = 10 000 € et biens_sous_janvier.située_en_france
+  assertion services_au_dessus_janvier.seuil_dépassé
+  assertion non services_au_dessus_janvier.située_en_france
+  assertion grosses_ventes.seuil_dépassé et non grosses_ventes.située_en_france
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevable:
+  résultat biens_veille contenu RedevableFournisseurNonÉtabli
+  résultat services_veille contenu RedevableFournisseurNonÉtabli
+  résultat services_janvier contenu RedevableFournisseurNonÉtabli
+  résultat biens_janvier contenu RedevableFournisseurNonÉtabli
+  résultat particulier_janvier contenu RedevableFournisseurNonÉtabli
+
+champ d'application TestRedevable:
+  définition biens_veille égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2026-12-31| -- opération: LivraisonDeBiens
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition services_veille égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2026-12-31| -- opération: PrestationDeServices
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition services_janvier égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2027-01-01| -- opération: PrestationDeServices
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition biens_janvier égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2027-01-01| -- opération: LivraisonDeBiens
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition particulier_janvier égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |2027-01-01| -- opération: PrestationDeServices
+    -- destinataire: Cibs_l215_5.Destinataire.Particulier
+    -- destinataire_identifié_en_france: faux }
+  assertion biens_veille.code sous forme CodeGénéralDesImpôts
+  assertion biens_veille.destinataire_redevable
+  assertion services_veille.destinataire_redevable
+  assertion services_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion services_janvier.destinataire_redevable
+  assertion biens_janvier.destinataire_redevable
+  assertion non particulier_janvier.destinataire_redevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAutoliquidationInterne:
+  résultat sous_traitance_veille contenu AutoliquidationInterne
+  résultat sous_traitance_janvier contenu AutoliquidationInterne
+  résultat quotas_janvier contenu AutoliquidationInterne
+  résultat déchets_veille contenu AutoliquidationInterne
+  résultat déchets_janvier contenu AutoliquidationInterne
+
+champ d'application TestAutoliquidationInterne:
+  définition sous_traitance_veille égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Cgi_283.Opération.TravauxImmobiliersSousTraites
+    -- destinataire_assujetti: vrai }
+  définition sous_traitance_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.TravauxImmobiliersSousTraites
+    -- destinataire_assujetti: vrai }
+  définition quotas_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.QuotasDEmission
+    -- destinataire_assujetti: vrai }
+  définition déchets_veille égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: Cgi_283.Opération.DechetsEtMatieresDeRecuperation
+    -- destinataire_assujetti: vrai }
+  définition déchets_janvier égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: Cgi_283.Opération.DechetsEtMatieresDeRecuperation
+    -- destinataire_assujetti: vrai }
+  assertion sous_traitance_veille.code sous forme CodeGénéralDesImpôts
+  assertion sous_traitance_veille.destinataire_redevable
+  assertion sous_traitance_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion sous_traitance_janvier.destinataire_redevable
+  assertion quotas_janvier.code sous forme CodeGénéralDesImpôts
+  assertion quotas_janvier.destinataire_redevable
+  assertion déchets_veille.destinataire_redevable
+  assertion déchets_janvier.code sous forme AucunCode
+  assertion non déchets_janvier.destinataire_redevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat formation_veille contenu Exonération
+  résultat formation_janvier contenu Exonération
+  résultat crédit_veille contenu Exonération
+  résultat crédit_janvier contenu Exonération
+  résultat recouvrement_janvier contenu Exonération
+  résultat assurance_janvier contenu Exonération
+  résultat poste_janvier contenu Exonération
+  résultat timbres_veille contenu Exonération
+  résultat timbres_janvier contenu Exonération
+  résultat location_veille contenu Exonération
+  résultat location_janvier contenu Exonération
+  résultat avant contenu Exonération
+
+champ d'application TestExonération:
+  définition formation_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31|
+      -- opération: FormationProfessionnelleContinue contenu vrai }
+  définition formation_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01|
+      -- opération: FormationProfessionnelleContinue contenu vrai }
+  définition crédit_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31| -- opération: Crédit }
+  définition crédit_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: Crédit }
+  définition recouvrement_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: TransfertDArgent contenu vrai }
+  définition assurance_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: Assurance }
+  définition poste_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: ServiceUniverselPostal contenu vrai }
+  définition timbres_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31| -- opération: Timbres contenu vrai }
+  définition timbres_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: Timbres contenu faux }
+  définition location_veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31| -- opération: LocationNue }
+  définition location_janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: LocationNue }
+  définition avant égal à résultat de Exonération avec
+    { -- date_appréciation: |2009-12-31| -- opération: LocationNue }
+  assertion formation_veille.code sous forme CodeGénéralDesImpôts
+  assertion formation_veille.exonérée et non formation_veille.option_possible
+  assertion formation_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion formation_janvier.exonérée
+  assertion crédit_veille.exonérée et crédit_veille.option_possible
+  assertion crédit_janvier.exonérée et crédit_janvier.option_possible
+  assertion non recouvrement_janvier.exonérée
+  assertion non recouvrement_janvier.option_possible
+  assertion assurance_janvier.exonérée et non assurance_janvier.option_possible
+  assertion poste_janvier.exonérée
+  assertion timbres_veille.exonérée
+  assertion non timbres_janvier.exonérée
+  assertion location_veille.exonérée et location_veille.option_possible
+  assertion location_janvier.exonérée et location_janvier.option_possible
+  assertion avant.code sous forme AucunCode et non avant.exonérée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéductionCarburant:
+  résultat essence_veille contenu DéductionCarburant
+  résultat essence_janvier contenu DéductionCarburant
+  résultat gpl_janvier contenu DéductionCarburant
+
+champ d'application TestDéductionCarburant:
+  définition essence_veille égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-12-31|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.Essences
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  définition essence_janvier égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-01-01|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.Essences
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  définition gpl_janvier égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-01-01|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.GazDePétrolesLiquéfiés
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  assertion essence_veille.code sous forme CodeGénéralDesImpôts
+  assertion essence_veille.taxe_déductible = 80 €
+  assertion essence_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion essence_janvier.taxe_déductible = 80 €
+  assertion gpl_janvier.fraction_non_déductible = 0,5
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExigibilité:
+  résultat services_veille contenu Exigibilité
+  résultat services_janvier contenu Exigibilité
+  résultat débits_janvier contenu Exigibilité
+  résultat biens_janvier contenu Exigibilité
+  résultat déduction_veille contenu NaissanceDroitDéduction
+  résultat déduction_janvier contenu NaissanceDroitDéduction
+  résultat déduction_biens contenu NaissanceDroitDéduction
+
+champ d'application TestExigibilité:
+  définition services_veille égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2026-12-31| -- opération: Prestation
+    -- option_débits: faux }
+  définition services_janvier égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2027-01-01| -- opération: Prestation
+    -- option_débits: faux }
+  définition débits_janvier égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2027-01-01| -- opération: Prestation
+    -- option_débits: vrai }
+  définition biens_janvier égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2027-01-01| -- opération: Livraison
+    -- option_débits: faux }
+  définition déduction_veille égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2026-12-31| -- opération: Prestation
+    -- option_débits_du_fournisseur: faux }
+  définition déduction_janvier égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2027-01-01| -- opération: Prestation
+    -- option_débits_du_fournisseur: faux }
+  définition déduction_biens égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2027-01-01| -- opération: Livraison
+    -- option_débits_du_fournisseur: faux }
+  assertion services_veille.code sous forme CodeGénéralDesImpôts
+  assertion services_veille.moment sous forme Cgi_269.Moment.Encaissement
+  assertion services_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion services_janvier.moment sous forme Cgi_269.Moment.Encaissement
+  assertion services_janvier.acompte_exigible
+  assertion débits_janvier.moment sous forme Cgi_269.Moment.Débit
+  assertion biens_janvier.moment sous forme Cgi_269.Moment.FaitGénérateur
+  assertion biens_janvier.acompte_exigible
+  assertion déduction_veille.moment sous forme Cgi_269.Moment.Encaissement
+  assertion déduction_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion déduction_janvier.moment sous forme Cgi_269.Moment.Encaissement
+  assertion déduction_biens.moment sous forme Cgi_269.Moment.FaitGénérateur
+  assertion déduction_biens.acompte_ouvre_droit
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExigibilitéIntracommunautaire:
+  résultat veille contenu ExigibilitéIntracommunautaire
+  résultat janvier contenu ExigibilitéIntracommunautaire
+  résultat acompte contenu ExigibilitéIntracommunautaire
+
+champ d'application TestExigibilitéIntracommunautaire:
+  # Livraison du 31 décembre 2026, facturée le 5 janvier 2027 : l'article
+  # 269 régit l'opération.
+  définition veille égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2026-12-31| -- date_fait_générateur: |2026-12-31|
+    -- facture_délivrée: vrai -- date_facture: |2027-01-05|
+    -- facture_acompte: faux -- transfert: faux }
+  définition janvier égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2027-01-01| -- date_fait_générateur: |2027-01-01|
+    -- facture_délivrée: vrai -- date_facture: |2027-01-05|
+    -- facture_acompte: faux -- transfert: faux }
+  définition acompte égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2027-01-01| -- date_fait_générateur: |2027-01-01|
+    -- facture_délivrée: vrai -- date_facture: |2027-01-05|
+    -- facture_acompte: vrai -- transfert: faux }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.date_exigibilité = |2027-01-05|
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.date_exigibilité = |2027-01-05|
+  assertion acompte.date_exigibilité = |2027-02-15|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImpayés:
+  résultat encaissement_veille contenu TaxeDUnEncaissement
+  résultat encaissement_janvier contenu TaxeDUnEncaissement
+  résultat annulée_veille contenu RécupérationTaxeImpayé
+  résultat annulée_janvier contenu RécupérationTaxeImpayé
+  résultat irrécouvrable_janvier contenu RécupérationTaxeImpayé
+  résultat liquidation_janvier contenu RécupérationTaxeImpayé
+  résultat impayé_janvier contenu RécupérationTaxeImpayé
+
+champ d'application TestImpayés:
+  définition encaissement_veille égal à résultat de TaxeDUnEncaissement avec {
+    -- date_appréciation: |2026-12-31| -- taxe: 200 € -- prix: 1 200 €
+    -- encaissement: 600 € }
+  # Plus de 2^31 centimes.
+  définition encaissement_janvier égal à résultat de TaxeDUnEncaissement avec {
+    -- date_appréciation: |2027-01-01| -- taxe: 5 000 000 € -- prix: 30 000 000 €
+    -- encaissement: 30 000 000 € }
+  définition annulée_veille égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2026-12-31|
+    -- événement: Cgi_272.Événement.VenteRésiliéeOuAnnulée
+    -- facture_rectifiée: vrai -- accord_des_parties: vrai -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition annulée_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.VenteRésiliéeOuAnnulée
+    -- facture_rectifiée: vrai -- accord_des_parties: vrai -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition irrécouvrable_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.CréanceDéfinitivementIrrécouvrable
+    -- facture_rectifiée: vrai -- accord_des_parties: faux -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition liquidation_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.LiquidationJudiciairePrononcée
+    -- facture_rectifiée: vrai -- accord_des_parties: faux -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition impayé_janvier égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |2027-01-01|
+    -- événement: Cgi_272.Événement.SimpleImpayé
+    -- facture_rectifiée: vrai -- accord_des_parties: faux -- constat_du_juge: faux
+    -- taxe: 200 € }
+  assertion encaissement_veille.code sous forme CodeGénéralDesImpôts
+  assertion encaissement_veille.taxe_exigible = 100 €
+  assertion encaissement_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion encaissement_janvier.taxe_exigible = 5 000 000 €
+  assertion annulée_veille.code sous forme CodeGénéralDesImpôts
+  assertion annulée_veille.récupérable et annulée_veille.taxe_récupérable = 200 €
+  assertion annulée_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion annulée_janvier.récupérable et annulée_janvier.taxe_récupérable = 200 €
+  assertion irrécouvrable_janvier.récupérable
+  assertion liquidation_janvier.code sous forme CodeGénéralDesImpôts
+  assertion liquidation_janvier.récupérable
+  assertion non impayé_janvier.récupérable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchise:
+  résultat veille contenu Franchise
+  résultat janvier contenu Franchise
+  résultat dépassée contenu Franchise
+  résultat avant contenu Franchise
+
+champ d'application TestFranchise:
+  définition veille égal à résultat de Franchise avec {
+    -- date_appréciation: |2026-12-31|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 30 000 € -- prestations_de_services: 30 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 30 000 € -- prestations_de_services: 30 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition janvier égal à résultat de Franchise avec {
+    -- date_appréciation: |2027-01-01|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 30 000 € -- prestations_de_services: 30 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  # Plus de 2^31 centimes.
+  définition dépassée égal à résultat de Franchise avec {
+    -- date_appréciation: |2027-06-30|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 21 474 836,49 € -- prestations_de_services: 21 474 836,49 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition avant égal à résultat de Franchise avec {
+    -- date_appréciation: |1990-01-01|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.franchisée et veille.dispense_du_paiement
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.franchisée et janvier.dispense_du_paiement
+  assertion dépassée.dépassement_année_précédente et non dépassée.franchisée
+  assertion avant.code sous forme AucunCode et non avant.franchisée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchiseMontants:
+  résultat ajusté_veille contenu PlafondAjustéFranchise
+  résultat ajusté_janvier contenu PlafondAjustéFranchise
+  résultat montant_2024 contenu MontantComparéAuPlafondFrançais
+  résultat montant_veille contenu MontantComparéAuPlafondFrançais
+  résultat montant_janvier contenu MontantComparéAuPlafondFrançais
+  résultat mention_veille contenu MentionFranchise
+  résultat mention_janvier contenu MentionFranchise
+  résultat mention_2024 contenu MentionFranchise
+
+champ d'application TestFranchiseMontants:
+  définition ajusté_veille égal à résultat de PlafondAjustéFranchise avec {
+    -- date_appréciation: |2026-12-31| -- année: 2026
+    -- début_activité: |2026-07-01| -- plafond: 36 800 € }
+  définition ajusté_janvier égal à résultat de PlafondAjustéFranchise avec {
+    -- date_appréciation: |2027-01-01| -- année: 2027
+    -- début_activité: |2027-07-01| -- plafond: 36 800 € }
+  définition montant_2024 égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |2024-12-31|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 5 000 € }
+  définition montant_veille égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |2026-12-31|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 5 000 € }
+  définition montant_janvier égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |2027-01-01|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 5 000 € }
+  définition mention_veille égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |2026-12-31| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  définition mention_janvier égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |2027-01-01| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  définition mention_2024 égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |2024-12-31| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  assertion ajusté_veille.code sous forme CodeGénéralDesImpôts
+  assertion ajusté_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion ajusté_janvier.plafond_ajusté < 36 800 €
+  assertion non montant_2024.défini
+  assertion montant_veille.défini et montant_veille.montant = 30 000 €
+  assertion montant_janvier.défini
+  assertion montant_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion mention_veille.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
+  assertion mention_janvier.code sous forme CodeGénéralDesImpôts
+  assertion mention_janvier.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
+  assertion mention_janvier.taxe_sur_facture_interdite
+  assertion mention_2024.code sous forme AucunCode
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégularisation:
+  résultat vol_veille contenu RégularisationAutresBiens
+  résultat vol_janvier contenu RégularisationAutresBiens
+  résultat perte_janvier contenu RégularisationAutresBiens
+  résultat non_taxée_veille contenu RégularisationAutresBiens
+  résultat non_taxée_janvier contenu RégularisationAutresBiens
+  résultat taxée_janvier contenu RégularisationAutresBiens
+
+champ d'application TestRégularisation:
+  définition vol_veille égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-12-31| -- événement: Disparition
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.Vol -- cause_établie: vrai
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition vol_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: Disparition
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.Vol -- cause_établie: vrai
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition perte_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: Disparition
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: faux -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition non_taxée_veille égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2026-12-31| -- événement: UtilisationNonTaxée
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition non_taxée_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: UtilisationNonTaxée
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition taxée_janvier égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |2027-01-01| -- événement: UtilisationTaxée contenu 1,0
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  assertion vol_veille.code sous forme CodeGénéralDesImpôts
+  assertion vol_veille.dispense et vol_veille.reversement = 0 €
+  assertion vol_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion vol_janvier.dispense et vol_janvier.reversement = 0 €
+  assertion non perte_janvier.dispense et perte_janvier.reversement = 200 €
+  assertion non_taxée_veille.reversement = 200 €
+  assertion non_taxée_janvier.reversement = 200 €
+  assertion taxée_janvier.déduction = 200 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLogicielDeCaisse:
+  résultat veille contenu LogicielDeCaisse
+  résultat janvier contenu LogicielDeCaisse
+  résultat franchise_janvier contenu LogicielDeCaisse
+
+champ d'application TestLogicielDeCaisse:
+  définition veille égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2026-12-31| -- opérations_sans_facture: vrai
+    -- franchise_293_b: faux -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  définition janvier égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2027-01-01| -- opérations_sans_facture: vrai
+    -- franchise_293_b: faux -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  définition franchise_janvier égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |2027-01-01| -- opérations_sans_facture: vrai
+    -- franchise_293_b: vrai -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  assertion veille.code sous forme CodeGénéralDesImpôts et veille.obligation
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.obligation et non janvier.dispensé
+  assertion janvier.conditions = [Cgi_286.Condition.Inaltérabilité;
+    Cgi_286.Condition.Sécurisation; Cgi_286.Condition.Conservation;
+    Cgi_286.Condition.Archivage]
+  assertion janvier.certificat_admis
+  assertion franchise_janvier.dispensé et non franchise_janvier.obligation
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantPremièreRédaction:
+  résultat presse contenu TauxPresse
+  résultat restauration contenu TauxRestauration
+  résultat abonnement contenu TauxAbonnementÉnergie
+  résultat lieu contenu LieuPrestationÀUnAssujetti
+  résultat distance contenu VenteÀDistance
+  résultat redevable contenu RedevableFournisseurNonÉtabli
+  résultat autoliquidation contenu AutoliquidationInterne
+  résultat carburant contenu DéductionCarburant
+  résultat exigibilité contenu Exigibilité
+  résultat déduction contenu NaissanceDroitDéduction
+  résultat encaissement contenu TaxeDUnEncaissement
+  résultat impayé contenu RécupérationTaxeImpayé
+  résultat ajusté contenu PlafondAjustéFranchise
+  résultat montant contenu MontantComparéAuPlafondFrançais
+  résultat régularisation contenu RégularisationAutresBiens
+  résultat caisse contenu LogicielDeCaisse
+
+champ d'application TestAvantPremièreRédaction:
+  définition presse égal à résultat de TauxPresse avec
+    { -- date_appréciation: |1990-01-01| -- territoire: Métropole
+      -- conditions_remplies: vrai }
+  définition restauration égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |1990-01-01|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: faux }
+  définition abonnement égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |1990-01-01|
+      -- énergie: Cgi_278_0_bis.Énergie.ÉnergieCalorifique }
+  définition lieu égal à résultat de LieuPrestationÀUnAssujetti avec {
+    -- date_appréciation: |1990-01-01|
+    -- siège: Cibs_l211_31.Implantation.SurLeTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_31.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux }
+  définition distance égal à résultat de VenteÀDistance avec {
+    -- date_appréciation: |1990-01-01| -- nature: Biens
+    -- établi_dans_un_seul_état_membre: vrai
+    -- valeur_année_précédente: 0 € -- valeur_année_en_cours: 0 €
+    -- option: faux }
+  définition redevable égal à résultat de RedevableFournisseurNonÉtabli avec {
+    -- date_appréciation: |1990-01-01| -- opération: LivraisonDeBiens
+    -- destinataire: Cibs_l215_5.Destinataire.Assujetti
+    -- destinataire_identifié_en_france: vrai }
+  définition autoliquidation égal à résultat de AutoliquidationInterne avec {
+    -- date_appréciation: |1990-01-01|
+    -- opération: Cgi_283.Opération.TravauxImmobiliersSousTraites
+    -- destinataire_assujetti: vrai }
+  définition carburant égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |1990-01-01|
+    -- catégorie: Cibs_l221_38.CatégorieCarburant.Essences
+    -- véhicule_exclu: vrai -- hors_limitation: faux -- taxe: 100 € }
+  définition exigibilité égal à résultat de Exigibilité avec {
+    -- date_appréciation: |1990-01-01| -- opération: Prestation
+    -- option_débits: faux }
+  définition déduction égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |1990-01-01| -- opération: Prestation
+    -- option_débits_du_fournisseur: faux }
+  définition encaissement égal à résultat de TaxeDUnEncaissement avec {
+    -- date_appréciation: |1990-01-01| -- taxe: 200 € -- prix: 1 200 €
+    -- encaissement: 600 € }
+  définition impayé égal à résultat de RécupérationTaxeImpayé avec {
+    -- date_appréciation: |1990-01-01|
+    -- événement: Cgi_272.Événement.VenteRésiliéeOuAnnulée
+    -- facture_rectifiée: vrai -- accord_des_parties: vrai -- constat_du_juge: faux
+    -- taxe: 200 € }
+  définition ajusté égal à résultat de PlafondAjustéFranchise avec {
+    -- date_appréciation: |1990-01-01| -- année: 1990
+    -- début_activité: |1990-01-01| -- plafond: 36 800 € }
+  définition montant égal à résultat de MontantComparéAuPlafondFrançais avec {
+    -- date_appréciation: |1990-01-01|
+    -- opérations_nationales: 30 000 € -- opérations_autres_états_membres: 0 € }
+  définition régularisation égal à résultat de RégularisationAutresBiens avec {
+    -- date_appréciation: |1990-01-01| -- événement: UtilisationNonTaxée
+    -- cause: Cibs_l221_17.CauseDeLaDisparition.AutreCause -- cause_établie: faux
+    -- liée_aux_activités_économiques: vrai -- utilisé_ou_cédé_avant: faux
+    -- taxe: 200 € }
+  définition caisse égal à résultat de LogicielDeCaisse avec {
+    -- date_appréciation: |1990-01-01| -- opérations_sans_facture: vrai
+    -- franchise_293_b: faux -- franchise_293_b_bis: faux
+    -- remboursement_forfaitaire: faux -- exclusivement_exonérées: faux
+    -- discothèque_ou_spectacle_sur_billet: faux }
+  assertion presse.code sous forme AucunCode et non presse.éligible
+  assertion restauration.code sous forme AucunCode et restauration.taux = 0%
+  assertion abonnement.code sous forme AucunCode
+  assertion lieu.code sous forme AucunCode et non lieu.situé_en_france
+  assertion distance.code sous forme AucunCode et non distance.seuil_prévu
+  assertion redevable.code sous forme AucunCode
+  assertion autoliquidation.code sous forme AucunCode
+  assertion carburant.code sous forme AucunCode et carburant.taxe_déductible = 0 €
+  assertion exigibilité.code sous forme AucunCode
+  assertion déduction.code sous forme AucunCode
+  assertion encaissement.code sous forme AucunCode
+  assertion impayé.code sous forme AucunCode et non impayé.récupérable
+  assertion ajusté.code sous forme AucunCode
+  assertion montant.code sous forme AucunCode et non montant.défini
+  assertion régularisation.code sous forme AucunCode
+  assertion non régularisation.applicable
+  assertion caisse.code sous forme AucunCode et non caisse.obligation
 ```

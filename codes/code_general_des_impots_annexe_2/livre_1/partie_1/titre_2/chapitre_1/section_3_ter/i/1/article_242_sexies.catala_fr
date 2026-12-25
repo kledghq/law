@@ -1,5 +1,6 @@
 > Module Cgian2_242_sexies
 
+> Usage de Cibs_a161_28
 > Usage de Travail_l3133_1
 
 ## Code général des impôts, annexe II, article 242 sexies
@@ -13,8 +14,10 @@ déclaration annuelle (CA12) de l'année : « au plus tard le deuxième jour ouv
 suivant le 1er mai » de l'année suivante, dans les rédactions du 23 mars 2009
 et du 1er janvier 2015. Depuis le 1er janvier 2025, l'article renvoie aux
 échéances de la section 5 du chapitre Ier du titre VI du livre Ier du code des
-impositions sur les biens et services (article A. 161-28, module
-Cibs_a161_28) : la date limite est alors Absent ici.
+impositions sur les biens et services : la date limite est alors celle de
+l'article A. 161-28 pour le régime simplifié et un exercice qui coïncide avec
+l'année civile (deuxième jour ouvré du mois de mai de l'année suivante, module
+Cibs_a161_28).
 
 Lectures retenues. La date d'appréciation est le dernier jour de l'année
 déclarée (31 décembre) : la déclaration de l'année 2024 relève de la
@@ -59,8 +62,7 @@ déclaration champ d'application DéclarationAnnuelle:
   interne deuxième_jour_ouvré_après_1er_mai contenu date
   # Rédaction dont le délai s'applique (voir plus haut).
   résultat texte_du_dépôt contenu Texte
-  # Absent : l'article renvoie au code des impositions sur les biens et
-  # services (rédaction de 2025).
+  # Rédaction de 2025 : l'échéance de l'article A. 161-28.
   résultat date_limite contenu optionnel de date
 ```
 
@@ -265,7 +267,14 @@ champ d'application DéclarationAnnuelle:
   # Renvoi aux échéances du code des impositions sur les biens et services.
   définition date_limite sous condition
     texte_du_dépôt sous forme Cgian2242sexies_2025_01_01
-  conséquence égal à Absent
+  conséquence égal à
+    (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+      -- date_appréciation: date_appréciation
+      -- régime: Cibs_a161_28.Régime.Simplifié
+      -- période: Cibs_a161_28.Période.AnnéeCivile
+      -- fin_période: date_appréciation
+      -- clôture_exercice: date_appréciation
+      -- jour_a161_29: 15 }).échéance
 ```
 
 ### Tests
@@ -376,10 +385,21 @@ déclaration champ d'application TestAnnée2025:
   résultat d contenu optionnel de date
 
 champ d'application TestAnnée2025:
-  # Renvoi au code des impositions sur les biens et services.
+  # Renvoi à l'article A. 161-28 : 1er mai 2026 un vendredi férié, lundi 4,
+  # mardi 5.
   définition d égal à (résultat de DéclarationAnnuelle avec
     { -- date_appréciation: |2025-12-31| }).date_limite
-  assertion d = Absent
+  assertion d = Présent contenu |2026-05-05|
+
+#[test]
+déclaration champ d'application TestAnnée2026:
+  résultat d contenu optionnel de date
+
+champ d'application TestAnnée2026:
+  # Année 2026 déclarée en 2027 : 1er mai 2027 un samedi, lundi 3, mardi 4.
+  définition d égal à (résultat de DéclarationAnnuelle avec
+    { -- date_appréciation: |2026-12-31| }).date_limite
+  assertion d = Présent contenu |2027-05-04|
 
 #[test]
 déclaration champ d'application TestBornes2015:

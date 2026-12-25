@@ -1,5 +1,8 @@
 > Module Cgian4_39
 
+> Usage de Cibs_a161_29
+> Usage de Cibs_a161_30
+
 ## Code général des impôts, annexe IV, article 39
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Obligations des redevables ; I : Obligations générales ; A : Déclarations d'existence et comptabilité. Déclarations de recettes_
@@ -11,8 +14,13 @@ or name (1, 1°, b and c), the 19th for the taxpayers not established in
 France (e), the 24th for the summary return of a payment group (f), for the
 taxpayers liable to the VAT of petroleum products (g, from 16 January 2021)
 and for a return showing imports (2°, from 5 February 2022). From 1 January
-2025 the article refers to the CIBS: the result is Absent and the day is in
-CIBS art. A161-29 and A161-30 (modules Cibs_a161_29, Cibs_a161_30). Not
+2025 the article refers to the section 5 of the regulatory part of the CIBS:
+the day is the one of CIBS art. A161-29, or the 24th of A161-30 when the VAT
+became due on an import or on petroleum products leaving a suspension
+(modules Cibs_a161_29, Cibs_a161_30). Reading: from 2025 the 24th of the
+summary return of a payment group (f) is not in these articles and is no
+longer given; the taxpayers not established in France are the non-residents
+of A161-29. Not
 written: the 5th of May, August, November and February of the quarterly
 return of the simplified agricultural regime (a), the instalments of the
 simplified regime, due on the same days (d), and the move of a day falling on
@@ -67,6 +75,7 @@ déclaration champ d'application JourLimite:
   interne texte contenu Texte
   interne jour_b_c_e contenu entier
   interne le_24 contenu booléen
+  interne jour_a161_29 contenu entier
   # Absent : aucune rédaction en vigueur, ou renvoi au code des impositions
   # sur les biens et services (à compter du 1er janvier 2025).
   résultat jour_limite contenu optionnel de entier
@@ -552,12 +561,40 @@ champ d'application JourLimite:
     déclaration_récapitulative_groupe ou tva_produits_pétroliers
     ou importations_déclarées
 
+  # Rédaction de 2025 : « dans les conditions prévues par l'article D. 161-11
+  # du code des impositions sur les biens et services et par les dispositions
+  # de la section 5 », soit le jour des articles A161-29 et A161-30.
+  définition jour_a161_29 égal à
+    si texte sous forme Cgian439_2025_01_01
+    alors (résultat de Cibs_a161_29.JourLimite avec {
+      -- date_appréciation: date_appréciation
+      -- lieu:
+        (selon lieu sous forme
+         -- ParisPetiteCouronne: Cibs_a161_29.LieuDépôt.ParisPetiteCouronne
+         -- AutresDépartements: Cibs_a161_29.LieuDépôt.AutresDépartements
+         -- NonÉtablis: Cibs_a161_29.LieuDépôt.NonRésidents)
+      -- forme:
+        (selon forme sous forme
+         -- EntrepriseIndividuelle: Cibs_a161_29.FormeJuridique.EntrepriseIndividuelle
+         -- SociétéAutreQueSA: Cibs_a161_29.FormeJuridique.SociétéAutreQueSA
+         -- SociétéAnonyme: Cibs_a161_29.FormeJuridique.SociétéAnonyme
+         -- Autre: Cibs_a161_29.FormeJuridique.Autre)
+      -- nom_de_a_à_h: nom_de_a_à_h
+      -- siren_deux_premiers_chiffres: siren_deux_premiers_chiffres }).jour_limite
+    sinon 0
+
   # « + 0 » : le compilateur vers TypeScript refuse une variable du champ
   # placée telle quelle dans « Présent contenu ».
   définition jour_limite égal à
     selon texte sous forme
     -- AucunTexte: Absent
-    -- Cgian439_2025_01_01: Absent
+    -- Cgian439_2025_01_01:
+      Présent contenu
+        (résultat de Cibs_a161_30.Jour avec {
+          -- date_appréciation: date_appréciation
+          -- jour_a161_29: jour_a161_29
+          -- tva_importation_ou_sortie_de_suspension:
+            importations_déclarées ou tva_produits_pétroliers }).jour_limite
     -- n'importe quel:
       Présent contenu (si le_24 alors 24 sinon jour_b_c_e + 0)
 ```
@@ -744,6 +781,38 @@ champ d'application TestLe24:
   assertion pétrole_2021.jour_limite = Présent contenu 24
   assertion importations_avant.jour_limite = Présent contenu 19
   assertion importations_2022.jour_limite = Présent contenu 24
-  assertion cibs.jour_limite = Absent
+  assertion cibs.jour_limite = Présent contenu 19
   assertion avant.jour_limite = Absent
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRenvoiAuCibs:
+  résultat importations contenu JourLimite
+  résultat non_établi contenu JourLimite
+  résultat en_2027 contenu JourLimite
+
+champ d'application TestRenvoiAuCibs:
+  définition importations égal à résultat de JourLimite avec {
+    -- date_appréciation: |2025-06-30| -- lieu: AutresDépartements
+    -- forme: SociétéAutreQueSA -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 12
+    -- déclaration_récapitulative_groupe: faux
+    -- tva_produits_pétroliers: faux -- importations_déclarées: vrai }
+  définition non_établi égal à résultat de JourLimite avec {
+    -- date_appréciation: |2026-12-31| -- lieu: NonÉtablis
+    -- forme: SociétéAutreQueSA -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 12
+    -- déclaration_récapitulative_groupe: faux
+    -- tva_produits_pétroliers: faux -- importations_déclarées: faux }
+  # Une SAS de province, cas courant.
+  définition en_2027 égal à résultat de JourLimite avec {
+    -- date_appréciation: |2027-01-01| -- lieu: AutresDépartements
+    -- forme: SociétéAutreQueSA -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 85
+    -- déclaration_récapitulative_groupe: faux
+    -- tva_produits_pétroliers: faux -- importations_déclarées: faux }
+  assertion importations.jour_limite = Présent contenu 24
+  assertion non_établi.jour_limite = Présent contenu 19
+  assertion en_2027.jour_limite = Présent contenu 21
 ```

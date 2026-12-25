@@ -64,3 +64,20 @@ codes/
     partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/
       article_l441_10.catala_fr          payment terms
 ```
+
+The choice between two codes, by date: when a rule moves from one code to
+another, one scope answers with the text in force on the day and calls each
+text's scopes. It sits in the article of the text that makes the move: the
+VAT rules that pass from the code général des impôts to the code des
+impositions sur les biens et services on 1 January 2027 are in the article of
+ordonnance n° 2025-1247 that sets that date (its entry into force), each scope
+with a `code` result naming the text applied:
+
+```
+codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/
+  article_49.catala_fr                   > Module Ordonnance_2025_1247_49: entry into force; NiveauxDeTaux, Franchise, Exigibilité...
+```
+
+When an article refers to another text for its rule (a CGI annex article that
+sends to the CIBS), the composition is in the referring article, under its
+version that makes the reference (Cgian4_39, Cgian2_242_sexies).

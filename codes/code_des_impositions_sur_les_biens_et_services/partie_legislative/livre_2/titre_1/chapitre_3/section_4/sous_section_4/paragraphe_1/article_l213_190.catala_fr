@@ -1,10 +1,16 @@
 > Module Cibs_l213_190
 
+> Usage de Cibs_l213_151
+
 ## Code des impositions sur les biens et services, article L213-190
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 4 : Energies, transports, environnement ; Paragraphe 1 : Energies_
 
-**What this article computes.** The taux particulier of petroleum products in Corsica, 13 % (scope TauxParticuliers); the version to come (date not yet set, 2222-02-22 in LEGI) no longer has it. Versions held: one section per version
+**What this article computes.** The taux particulier of petroleum products in Corsica, 13 % (scope TauxParticuliers); the version to come (date not yet set, 2222-02-22 in LEGI) no longer has it. TauxPartFixeChaleur gives the rate of the fixed part of
+the supply of heat by a network other than one mainly fed with renewable
+energy (the subscription): the taux réduit of article L213-151 in the
+territory, the taux très réduit in Corsica (« Biens mentionnés à chacune des
+deux lignes précédentes, en Corse »), in both versions. Versions held: one section per version
 below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
 
 ```catala-metadata
@@ -24,6 +30,19 @@ déclaration champ d'application TauxParticuliers:
   # Guadeloupe, en Martinique et à La Réunion.
   résultat corse contenu liste de décimal
   résultat outre_mer contenu liste de décimal
+
+déclaration énumération Dénomination:
+  -- Réduit
+  -- TrèsRéduit
+
+déclaration champ d'application TauxPartFixeChaleur:
+  entrée date_appréciation contenu date
+  # Territoire de l'article L213-151 où la chaleur est livrée.
+  entrée territoire contenu Cibs_l213_151.Territoire
+  entrée en_corse contenu booléen
+  interne texte contenu Texte
+  résultat dénomination contenu Dénomination
+  résultat taux contenu décimal
 ```
 
 ### Texte applicable
@@ -157,6 +176,30 @@ champ d'application TauxParticuliers:
   conséquence égal à []
 ```
 
+```catala
+# « Chaleur fournie par les autres réseaux, pour la part fixe de la
+# livraison » : réduit ; « Biens mentionnés à chacune des deux lignes
+# précédentes, en Corse » : très réduit. Même ligne dans les deux
+# rédactions (« distribuée » dans la seconde).
+champ d'application TauxPartFixeChaleur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition dénomination sous condition non (texte sous forme AucunTexte)
+  conséquence égal à si en_corse alors TrèsRéduit sinon Réduit
+  définition taux sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon dénomination sous forme
+    -- Réduit:
+      (résultat de Cibs_l213_151.NiveauxTaux avec {
+        -- date_appréciation: date_appréciation
+        -- territoire: territoire }).réduit
+    -- TrèsRéduit:
+      (résultat de Cibs_l213_151.NiveauxTaux avec {
+        -- date_appréciation: date_appréciation
+        -- territoire: Cibs_l213_151.Territoire.Métropole }).très_réduit
+```
+
 ### Tests
 
 ```catala
@@ -189,4 +232,31 @@ champ d'application TestVersionAVenir:
   définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2222-02-22| }
   assertion r.corse = []
   assertion r.outre_mer = []
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPartFixeChaleur:
+  résultat métropole contenu TauxPartFixeChaleur
+  résultat corse contenu TauxPartFixeChaleur
+  résultat outre_mer contenu TauxPartFixeChaleur
+
+champ d'application TestPartFixeChaleur:
+  définition métropole égal à résultat de TauxPartFixeChaleur avec {
+    -- date_appréciation: |2027-01-01|
+    -- territoire: Cibs_l213_151.Territoire.Métropole
+    -- en_corse: faux }
+  définition corse égal à résultat de TauxPartFixeChaleur avec {
+    -- date_appréciation: |2027-01-01|
+    -- territoire: Cibs_l213_151.Territoire.Métropole
+    -- en_corse: vrai }
+  définition outre_mer égal à résultat de TauxPartFixeChaleur avec {
+    -- date_appréciation: |2027-06-30|
+    -- territoire: Cibs_l213_151.Territoire.GuadeloupeMartiniqueRéunion
+    -- en_corse: faux }
+  assertion métropole.taux = 5,5%
+  assertion métropole.dénomination sous forme Réduit
+  assertion corse.taux = 2,1%
+  assertion corse.dénomination sous forme TrèsRéduit
+  assertion outre_mer.taux = 2,1%
 ```
