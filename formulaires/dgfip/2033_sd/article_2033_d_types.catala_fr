@@ -1,0 +1,150 @@
+> Module F2033_2033_d_types
+
+## Formulaire n° 2033-SD, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2033_2025_2033_d, F2033_2026_2033_d) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération CaseDesDéficits:
+  # 982
+  -- Case982
+  # 982 bis
+  -- Case982Bis
+  # 982 ter
+  -- Case982Ter
+  # 983
+  -- Case983
+  # 984
+  -- Case984
+  # 860
+  -- Case860
+  # 870
+  -- Case870
+
+déclaration énumération CaseDuFormulaire:
+  -- Case600
+  -- Case602
+  -- Case604
+  -- Case606
+  -- Case601
+  -- Case603
+  -- Case605
+  -- Case607
+  -- Case610
+  -- Case612
+  -- Case614
+  -- Case616
+  -- Case620
+  -- Case622
+  -- Case624
+  -- Case626
+  -- Case630
+  -- Case632
+  -- Case634
+  -- Case636
+  -- Case640
+  -- Case642
+  -- Case644
+  -- Case646
+  -- Case650
+  -- Case652
+  -- Case654
+  -- Case656
+  -- Case660
+  -- Case662
+  -- Case664
+  -- Case666
+  -- Case680
+  -- Case682
+  -- Case684
+  -- Case686
+  -- Case681
+  -- Case683
+  -- Case700
+  -- Case705
+  -- Case710
+  -- Case715
+  -- Case720
+  -- Case725
+  -- Case730
+  -- Case735
+  -- Case740
+  -- Case745
+  -- Case750
+  -- Case755
+  -- Case760
+  -- Case765
+  -- Case770
+  -- Case775
+
+déclaration énumération LigneDuTableau:
+  # « Amortissements dérogatoires »
+  -- AmortissementsDérogatoires
+  # « Dont majorations exceptionnelles de 30 % »
+  -- MajorationsExceptionnelles
+  # « Autres provisions réglementées »
+  -- AutresProvisionsRéglementées
+  # « Provisions pour risques et charges »
+  -- ProvisionsPourRisquesEtCharges
+  # « Provisions pour dépréciation sur immobilisations »
+  -- DépréciationSurImmobilisations
+  # « Provisions pour dépréciation sur stocks et en cours »
+  -- DépréciationSurStocks
+  # « Provisions pour dépréciation sur comptes clients »
+  -- DépréciationSurComptesClients
+  # « Autres provisions pour dépréciation »
+  -- AutresProvisionsPourDépréciation
+  # « TOTAL »
+  -- TotalDuRelevé
+  # « Fonds commercial »
+  -- FondsCommercial
+  # « Autres immobilisations incorporelles »
+  -- AutresImmobilisationsIncorporelles
+  # « Terrains »
+  -- Terrains
+  # « Constructions »
+  -- Constructions
+  # « Installations techniques, matériel et outillage »
+  -- InstallationsTechniques
+  # « Inst. générales, agencements et aménagements divers »
+  -- InstallationsGénérales
+  # « Matériel de transport »
+  -- MatérielDeTransport
+  # « Autres immobilisations corporelles »
+  -- AutresImmobilisationsCorporelles
+  # « TOTAL » du cadre I B
+  -- TotalDesAmortissementsDérogatoires
+
+déclaration énumération RôleDeLaLigne:
+  -- Montant
+  -- Total
+  # Une part du montant d'une autre ligne.
+  -- Dont contenu LigneDuTableau
+
+déclaration énumération CadreDuTableau:
+  -- CadreA
+  -- CadreB
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+déclaration structure Ligne:
+  donnée ligne contenu LigneDuTableau
+  donnée cadre contenu CadreDuTableau
+  # Les cases de la ligne, dans l'ordre des colonnes.
+  donnée cases contenu liste de CaseDuFormulaire
+  donnée rôle contenu RôleDeLaLigne
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
+  donnée sous_condition contenu booléen
+```
