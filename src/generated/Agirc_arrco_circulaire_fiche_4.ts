@@ -17,56 +17,171 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as agircArrco32 from "./Agirc_arrco_32.js"
 import * as agircArrco35 from "./Agirc_arrco_35.js"
 import * as agircArrco36 from "./Agirc_arrco_36.js"
 import * as agircArrco37 from "./Agirc_arrco_37.js"
 import * as agircArrco38 from "./Agirc_arrco_38.js"
+import * as agircArrcoApec from "./Agirc_arrco_apec.js"
 
-const $P0 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 33, 12, 33, 17, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P1 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 44, 12, 44, 22, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P2 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 45, 12, 45, 21, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P3 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 46, 12, 46, 21, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P4 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 47, 12, 47, 25, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P5 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 48, 12, 48, 25, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P6 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 49, 12, 49, 15, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P7 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 57, 27, 57, 37, ["Texte applicable", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P8 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 62, 22, 62, 53, ["Texte applicable", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P9 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 87, 3, 87, 42, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P10 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 91, 5, 92, 57, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P11 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 94, 5, 95, 48, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P12 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 97, 5, 98, 48, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P13 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 100, 5, 101, 32, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P14 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 100, 10, 100, 15, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P15 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 100, 42, 100, 49, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P16 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 101, 8, 101, 21, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P17 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 107, 31, 109, 46, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P18 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 109, 21, 109, 28, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P19 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 110, 31, 112, 46, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P20 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 112, 21, 112, 28, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P21 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 113, 35, 115, 56, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P22 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 115, 21, 115, 34, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P23 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 116, 35, 118, 56, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P24 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 118, 21, 118, 34, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P25 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 119, 25, 121, 46, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P26 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 121, 21, 121, 34, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P27 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 130, 8, 130, 17, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P28 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 131, 8, 131, 15, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P29 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 139, 12, 139, 13, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P30 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 142, 23, 143, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P31 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 144, 3, 144, 29, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P32 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 150, 12, 150, 13, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P33 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 153, 23, 154, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P34 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 155, 3, 155, 25, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P35 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 156, 3, 156, 43, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P36 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 157, 3, 157, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P37 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 158, 3, 158, 44, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P38 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 159, 3, 159, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P39 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 160, 3, 160, 47, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P40 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 161, 3, 161, 45, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P41 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 162, 3, 162, 47, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P42 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 163, 3, 163, 45, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P43 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 164, 3, 164, 37, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P44 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 165, 3, 165, 35, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P0 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 46, 12, 46, 17, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P1 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 57, 12, 57, 22, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P2 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 58, 12, 58, 21, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P3 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 59, 12, 59, 21, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P4 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 60, 12, 60, 25, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P5 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 61, 12, 61, 25, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P6 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 62, 12, 62, 15, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P7 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 86, 12, 86, 22, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P8 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 87, 12, 87, 30, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P9 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 88, 12, 88, 30, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P10 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 89, 12, 89, 25, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P11 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 90, 12, 90, 21, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P12 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 91, 12, 91, 19, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P13 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 93, 12, 93, 21, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P14 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 96, 12, 96, 36, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P15 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 104, 27, 104, 37, ["Texte applicable", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P16 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 109, 22, 109, 53, ["Texte applicable", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P17 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 134, 3, 134, 42, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P18 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 138, 5, 139, 57, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P19 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 141, 5, 142, 48, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P20 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 144, 5, 145, 48, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P21 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 147, 5, 148, 32, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P22 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 147, 10, 147, 15, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P23 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 147, 42, 147, 49, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P24 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 148, 8, 148, 21, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P25 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 154, 31, 156, 46, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P26 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 156, 21, 156, 28, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P27 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 157, 31, 159, 46, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P28 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 159, 21, 159, 28, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P29 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 160, 35, 162, 56, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P30 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 162, 21, 162, 34, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P31 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 163, 35, 165, 56, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P32 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 165, 21, 165, 34, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P33 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 166, 25, 168, 46, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P34 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 168, 21, 168, 34, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P35 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 177, 8, 177, 17, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P36 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 178, 8, 178, 15, ["Règles", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P37 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 186, 5, 186, 55, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P38 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 188, 5, 188, 78, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P39 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 190, 5, 193, 28, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P40 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 192, 20, 192, 28, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P41 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 195, 5, 198, 33, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P42 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 197, 24, 197, 32, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P43 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 200, 5, 203, 28, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P44 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 202, 24, 202, 32, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P45 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 204, 32, 204, 36, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P46 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 204, 32, 204, 70, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P47 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 204, 51, 204, 59, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P48 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 205, 40, 205, 48, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P49 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 205, 40, 205, 58, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P50 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 206, 40, 206, 48, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P51 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 206, 40, 206, 58, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P52 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 208, 5, 208, 62, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P53 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 208, 17, 208, 21, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P54 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 208, 39, 208, 43, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P55 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 210, 5, 212, 54, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P56 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 210, 17, 210, 21, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P57 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 211, 18, 211, 27, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P58 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 211, 29, 211, 33, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P59 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 211, 52, 211, 59, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P60 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 211, 61, 211, 65, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P61 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 212, 22, 212, 31, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P62 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 212, 40, 212, 47, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P63 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 214, 5, 223, 53, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P64 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 215, 10, 215, 19, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P65 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 215, 21, 215, 29, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P66 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 215, 42, 215, 46, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P67 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 216, 10, 216, 19, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P68 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 216, 21, 216, 29, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P69 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 216, 42, 216, 46, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P70 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 217, 10, 217, 23, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P71 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 217, 25, 217, 33, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P72 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 217, 46, 217, 50, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P73 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 218, 10, 218, 23, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P74 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 218, 25, 218, 33, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P75 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 218, 46, 218, 50, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P76 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 219, 10, 219, 13, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P77 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 220, 12, 220, 19, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P78 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 221, 12, 221, 20, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P79 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 221, 33, 221, 41, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P80 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 221, 55, 221, 59, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P81 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 223, 10, 223, 14, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P82 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 225, 5, 234, 51, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P83 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 226, 10, 226, 19, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P84 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 226, 21, 226, 29, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P85 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 226, 42, 226, 46, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P86 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 227, 10, 227, 19, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P87 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 227, 21, 227, 29, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P88 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 227, 42, 227, 46, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P89 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 228, 10, 228, 23, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P90 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 228, 25, 228, 33, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P91 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 228, 46, 228, 50, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P92 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 229, 10, 229, 23, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P93 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 229, 25, 229, 33, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P94 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 229, 46, 229, 50, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P95 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 230, 10, 230, 13, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P96 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 231, 12, 231, 19, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P97 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 232, 12, 232, 20, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P98 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 232, 33, 232, 41, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P99 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 232, 55, 232, 59, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P100 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 234, 10, 234, 14, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P101 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 236, 5, 236, 9, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P102 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 236, 5, 236, 60, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P103 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 236, 32, 236, 36, ["Cotisations", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P104 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 244, 12, 244, 13, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P105 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 247, 23, 248, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P106 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 249, 3, 249, 29, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P107 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 255, 12, 255, 13, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P108 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 258, 23, 259, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P109 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 260, 3, 260, 25, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P110 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 261, 3, 261, 43, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P111 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 262, 3, 262, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P112 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 263, 3, 263, 44, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P113 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 264, 3, 264, 41, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P114 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 265, 3, 265, 47, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P115 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 266, 3, 266, 45, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P116 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 267, 3, 267, 47, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P117 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 268, 3, 268, 45, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P118 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 269, 3, 269, 37, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P119 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 270, 3, 270, 35, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P120 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 276, 12, 276, 17, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P121 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 277, 12, 277, 17, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P122 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 278, 12, 278, 27, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P123 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 279, 12, 279, 22, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P124 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 280, 12, 280, 18, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P125 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 281, 12, 281, 21, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P126 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 284, 27, 286, 66, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P127 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 288, 27, 290, 66, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P128 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 291, 37, 293, 66, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P129 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 294, 32, 296, 66, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P130 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 298, 28, 300, 71, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P131 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 301, 31, 303, 66, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P132 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 304, 3, 304, 33, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P133 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 305, 3, 305, 43, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P134 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 306, 3, 306, 53, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P135 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 307, 3, 307, 29, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P136 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 308, 3, 308, 47, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P137 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 309, 3, 309, 45, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P138 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 310, 3, 310, 49, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P139 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 311, 3, 311, 49, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P140 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 312, 3, 312, 52, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P141 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 313, 3, 313, 52, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P142 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 314, 3, 314, 42, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P143 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 315, 3, 315, 42, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P144 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 316, 3, 316, 47, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P145 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 317, 3, 317, 46, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P146 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 318, 3, 318, 50, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P147 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 319, 3, 319, 50, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P148 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 320, 3, 320, 39, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P149 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 321, 3, 321, 40, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P150 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 322, 3, 322, 52, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P151 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 324, 3, 324, 48, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P152 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 325, 3, 325, 53, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P153 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 327, 3, 327, 44, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P154 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 328, 3, 328, 49, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P155 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 330, 3, 330, 49, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P156 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 331, 3, 331, 43, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P157 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 332, 3, 332, 44, ["Tests", "Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -94,12 +209,41 @@ export interface TauxRepartis {
   readonly cet: Parts;
 }
 
+export interface Montants {
+  readonly tranche1: R.Money;
+  readonly tranche2: R.Money;
+  readonly cegTranche1: R.Money;
+  readonly cegTranche2: R.Money;
+  readonly cet: R.Money;
+  readonly apec: R.Money;
+}
+
+export interface Cotisations {
+  readonly applicable: boolean;
+  readonly assietteTranche1: R.Money;
+  readonly assietteTranche2: R.Money;
+  readonly assietteApec: R.Money;
+  readonly employeur: Montants;
+  readonly salarie: Montants;
+  readonly tauxApec: Parts;
+  readonly tauxEmployeurTranche1: R.Decimal;
+}
+
 export interface TestAvant {
   readonly r: TauxRepartis;
 }
 
 export interface TestTaux {
   readonly r: TauxRepartis;
+}
+
+export interface TestCotisations {
+  readonly avant: Cotisations;
+  readonly cadre: Cotisations;
+  readonly sousLePlafond: Cotisations;
+  readonly avantApec: Cotisations;
+  readonly grande: Cotisations;
+  readonly nonCadre: Cotisations;
 }
 
 export interface TexteApplicableIn {
@@ -110,13 +254,23 @@ export interface TauxRepartisIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
+export interface CotisationsIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly remunerationIn: R.Money;
+  readonly plafondIn: R.Money;
+  readonly cadreIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestTauxIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44];
+export interface TestCotisationsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -127,12 +281,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Agircarrcocirculaire2019_01_01", R.UNIT, 1), loc[8]] as const);
+    texte1 = R.present([R.inj("Agircarrcocirculaire2019_01_01", R.UNIT, 1), loc[16]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[15]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -149,7 +303,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
 }
 
 export function auCentieme(taux: R.Decimal): R.Decimal {
-  return R.divRatRat(loc[9], R.roundDecimal(R.mulRat(taux, R.Decimal.of("10000"))), R.Decimal.of("10000"));
+  return R.divRatRat(loc[17], R.roundDecimal(R.mulRat(taux, R.Decimal.of("10000"))), R.Decimal.of("10000"));
 }
 
 export function parts(r: agircArrco38.Repartition): Parts {
@@ -204,15 +358,15 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
   dateAppreciation = tauxRepartisIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[18]] as const);
   result__1 = agircArrco36.tauxAppeles({ dateAppreciationIn: dateAppreciation });
   result1__1 = { applicable: result__1.applicable, pourcentageAppel: result__1.pourcentageAppel, tauxTranche1: result__1.tauxTranche1, tauxTranche2: result__1.tauxTranche2 };
-  appeles = R.present([result1__1, loc[11]] as const);
+  appeles = R.present([result1__1, loc[19]] as const);
   result__2 = agircArrco37.contributions({ dateAppreciationIn: dateAppreciation });
   result1__2 = { applicable: result__2.applicable, tauxCegTranche1: result__2.tauxCegTranche1, tauxCegTranche2: result__2.tauxCegTranche2, tauxCet: result__2.tauxCet };
-  contributions = R.present([result1__2, loc[12]] as const);
+  contributions = R.present([result1__2, loc[20]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -225,20 +379,20 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
     applicable__1 = false;
   }
   if (appeles.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[23]);
   }
   else if (appeles.tag === "Present") {
     arg = appeles.value;
     applicable__2 = arg[0];
   }
   if (contributions.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[24]);
   }
   else if (contributions.tag === "Present") {
     arg = contributions.value;
     applicable__3 = arg[0];
   }
-  applicable__4 = R.present([((!applicable__1) && (applicable__2.applicable && applicable__3.applicable)), loc[13]] as const);
+  applicable__4 = R.present([((!applicable__1) && (applicable__2.applicable && applicable__3.applicable)), loc[21]] as const);
   if (applicable__4.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -247,7 +401,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
     applicable = arg[0];
   }
   if (appeles.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[26]);
   }
   else if (appeles.tag === "Present") {
     arg = appeles.value;
@@ -255,7 +409,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
   }
   result__3 = agircArrco38.repartition({ dateAppreciationIn: dateAppreciation, tauxIn: result3.tauxTranche1 });
   result1__3 = { applicable: result__3.applicable, partEmployeur: result__3.partEmployeur, partSalarie: result__3.partSalarie };
-  tranche1__1 = R.present([parts(result1__3), loc[17]] as const);
+  tranche1__1 = R.present([parts(result1__3), loc[25]] as const);
   if (tranche1__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -264,7 +418,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
     tranche1 = arg[0];
   }
   if (appeles.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[28]);
   }
   else if (appeles.tag === "Present") {
     arg = appeles.value;
@@ -272,7 +426,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
   }
   result__4 = agircArrco38.repartition({ dateAppreciationIn: dateAppreciation, tauxIn: result4.tauxTranche2 });
   result1__4 = { applicable: result__4.applicable, partEmployeur: result__4.partEmployeur, partSalarie: result__4.partSalarie };
-  tranche2__1 = R.present([parts(result1__4), loc[19]] as const);
+  tranche2__1 = R.present([parts(result1__4), loc[27]] as const);
   if (tranche2__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -281,7 +435,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
     tranche2 = arg[0];
   }
   if (contributions.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[30]);
   }
   else if (contributions.tag === "Present") {
     arg = contributions.value;
@@ -289,7 +443,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
   }
   result__5 = agircArrco38.repartition({ dateAppreciationIn: dateAppreciation, tauxIn: result5.tauxCegTranche1 });
   result1__5 = { applicable: result__5.applicable, partEmployeur: result__5.partEmployeur, partSalarie: result__5.partSalarie };
-  cegTranche1__1 = R.present([parts(result1__5), loc[21]] as const);
+  cegTranche1__1 = R.present([parts(result1__5), loc[29]] as const);
   if (cegTranche1__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -298,7 +452,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
     cegTranche1 = arg[0];
   }
   if (contributions.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[32]);
   }
   else if (contributions.tag === "Present") {
     arg = contributions.value;
@@ -306,7 +460,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
   }
   result__6 = agircArrco38.repartition({ dateAppreciationIn: dateAppreciation, tauxIn: result6.tauxCegTranche2 });
   result1__6 = { applicable: result__6.applicable, partEmployeur: result__6.partEmployeur, partSalarie: result__6.partSalarie };
-  cegTranche2__1 = R.present([parts(result1__6), loc[23]] as const);
+  cegTranche2__1 = R.present([parts(result1__6), loc[31]] as const);
   if (cegTranche2__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -315,7 +469,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
     cegTranche2 = arg[0];
   }
   if (contributions.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[34]);
   }
   else if (contributions.tag === "Present") {
     arg = contributions.value;
@@ -323,7 +477,7 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
   }
   result__7 = agircArrco38.repartition({ dateAppreciationIn: dateAppreciation, tauxIn: result7.tauxCet });
   result1__7 = { applicable: result__7.applicable, partEmployeur: result__7.partEmployeur, partSalarie: result__7.partSalarie };
-  cet__1 = R.present([parts(result1__7), loc[25]] as const);
+  cet__1 = R.present([parts(result1__7), loc[33]] as const);
   if (cet__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -334,6 +488,459 @@ export function tauxRepartis(tauxRepartisIn: TauxRepartisIn): TauxRepartis {
   return { applicable: applicable, tranche1: tranche1, tranche2: tranche2, cegTranche1: cegTranche1, cegTranche2: cegTranche2, cet: cet };
 }
 
+export function cotisations(cotisationsIn: CotisationsIn): Cotisations {
+  let dateAppreciation!: R.CDate;
+  let remuneration!: R.Money;
+  let plafond!: R.Money;
+  let cadre!: boolean;
+  let assiette!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let assiette__1!: R.Money;
+  let taux!: R.Option<readonly [TauxRepartis, R.SourcePosition]>;
+  let result!: TauxRepartis;
+  let result1!: TauxRepartis;
+  let tranches!: R.Option<readonly [agircArrco32.Tranches, R.SourcePosition]>;
+  let result__1!: agircArrco32.Tranches;
+  let result1__1!: R.Money;
+  let arg!: any;
+  let result1__2!: agircArrco32.Tranches;
+  let cetDue!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let result__2!: agircArrco37.ContributionTechniqueDue;
+  let result2!: R.Money;
+  let result1__3!: agircArrco37.ContributionTechniqueDue;
+  let apec!: R.Option<readonly [agircArrcoApec.Cotisation, R.SourcePosition]>;
+  let result__3!: agircArrcoApec.Cotisation;
+  let result3!: R.Money;
+  let result1__4!: agircArrcoApec.Cotisation;
+  let applicable!: boolean;
+  let applicable__1!: TauxRepartis;
+  let applicable__2!: agircArrco32.Tranches;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let assietteTranche1!: R.Money;
+  let assietteTranche1__1!: agircArrco32.Tranches;
+  let assietteTranche1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let assietteTranche2!: R.Money;
+  let assietteTranche2__1!: agircArrco32.Tranches;
+  let assietteTranche2__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let assietteApec!: R.Money;
+  let assietteApec__1!: R.Money;
+  let assietteApec1!: agircArrcoApec.Cotisation;
+  let assietteApec1__1!: agircArrcoApec.Cotisation;
+  let assietteApec__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let tauxApec!: Parts;
+  let tauxApec__1!: Parts;
+  let tauxApec1!: agircArrcoApec.Cotisation;
+  let tauxApec1__1!: agircArrcoApec.Cotisation;
+  let tauxApec1__2!: agircArrcoApec.Cotisation;
+  let tauxApec__2!: R.Option<readonly [Parts, R.SourcePosition]>;
+  let employeur!: Montants;
+  let employeur__1!: agircArrco32.Tranches;
+  let employeur__2!: TauxRepartis;
+  let employeur__3!: agircArrco32.Tranches;
+  let employeur__4!: TauxRepartis;
+  let employeur__5!: agircArrco32.Tranches;
+  let employeur__6!: TauxRepartis;
+  let employeur__7!: agircArrco32.Tranches;
+  let employeur__8!: TauxRepartis;
+  let employeur__9!: R.Money;
+  let employeur9!: boolean;
+  let employeur9__1!: agircArrco32.Tranches;
+  let employeur9__2!: agircArrco32.Tranches;
+  let employeur9__3!: TauxRepartis;
+  let employeur__10!: R.Option<readonly [Montants, R.SourcePosition]>;
+  let salarie!: Montants;
+  let salarie__1!: agircArrco32.Tranches;
+  let salarie__2!: TauxRepartis;
+  let salarie__3!: agircArrco32.Tranches;
+  let salarie__4!: TauxRepartis;
+  let salarie__5!: agircArrco32.Tranches;
+  let salarie__6!: TauxRepartis;
+  let salarie__7!: agircArrco32.Tranches;
+  let salarie__8!: TauxRepartis;
+  let salarie__9!: R.Money;
+  let salarie9!: boolean;
+  let salarie9__1!: agircArrco32.Tranches;
+  let salarie9__2!: agircArrco32.Tranches;
+  let salarie9__3!: TauxRepartis;
+  let salarie__10!: R.Option<readonly [Montants, R.SourcePosition]>;
+  let tauxEmployeurTranche1!: R.Decimal;
+  let tauxEmployeurTranche1__1!: TauxRepartis;
+  let tauxEmployeurTranche1__2!: TauxRepartis;
+  let tauxEmployeurTranche1__3!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  dateAppreciation = cotisationsIn.dateAppreciationIn;
+  remuneration = cotisationsIn.remunerationIn;
+  plafond = cotisationsIn.plafondIn;
+  cadre = cotisationsIn.cadreIn;
+  if ((remuneration < BigInt(0))) {
+    assiette__1 = BigInt(0);
+  } else {
+     assiette__1 = remuneration;
+  }
+  assiette = R.present([assiette__1, loc[37]] as const);
+  result = tauxRepartis({ dateAppreciationIn: dateAppreciation });
+  result1 = { applicable: result.applicable, tranche1: result.tranche1, tranche2: result.tranche2, cegTranche1: result.cegTranche1, cegTranche2: result.cegTranche2, cet: result.cet };
+  taux = R.present([result1, loc[38]] as const);
+  if (assiette.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (assiette.tag === "Present") {
+    arg = assiette.value;
+    result1__1 = arg[0];
+  }
+  result__1 = agircArrco32.tranches({ dateAppreciationIn: dateAppreciation, assietteIn: result1__1, plafondIn: plafond });
+  result1__2 = { applicable: result__1.applicable, tranche1: result__1.tranche1, tranche2: result__1.tranche2 };
+  tranches = R.present([result1__2, loc[39]] as const);
+  if (assiette.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (assiette.tag === "Present") {
+    arg = assiette.value;
+    result2 = arg[0];
+  }
+  result__2 = agircArrco37.contributionTechniqueDue({ dateAppreciationIn: dateAppreciation, remunerationIn: result2, plafondIn: plafond });
+  result1__3 = { due: result__2.due };
+  cetDue = R.present([result1__3.due, loc[41]] as const);
+  if (assiette.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (assiette.tag === "Present") {
+    arg = assiette.value;
+    result3 = arg[0];
+  }
+  result__3 = agircArrcoApec.cotisation({ dateAppreciationIn: dateAppreciation, remunerationIn: result3, plafondIn: plafond });
+  result1__4 = { applicable: result__3.applicable, taux: result__3.taux, tauxEmployeur: result__3.tauxEmployeur, tauxSalarie: result__3.tauxSalarie, multiplePlafond: result__3.multiplePlafond, assiette: result__3.assiette };
+  apec = R.present([result1__4, loc[43]] as const);
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    applicable__1 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    applicable__2 = arg[0];
+  }
+  applicable__3 = R.present([(applicable__1.applicable && applicable__2.applicable), loc[46]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    assietteTranche1__1 = arg[0];
+  }
+  assietteTranche1__2 = R.present([assietteTranche1__1.tranche1, loc[49]] as const);
+  if (assietteTranche1__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (assietteTranche1__2.tag === "Present") {
+    arg = assietteTranche1__2.value;
+    assietteTranche1 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[50]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    assietteTranche2__1 = arg[0];
+  }
+  assietteTranche2__2 = R.present([assietteTranche2__1.tranche2, loc[51]] as const);
+  if (assietteTranche2__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (assietteTranche2__2.tag === "Present") {
+    arg = assietteTranche2__2.value;
+    assietteTranche2 = arg[0];
+  }
+  if (apec.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (apec.tag === "Present") {
+    arg = apec.value;
+    assietteApec1 = arg[0];
+  }
+  if ((cadre && assietteApec1.applicable)) {
+    if (apec.tag === "Absent") {
+      R.error("NoValue", loc[54]);
+    }
+    else if (apec.tag === "Present") {
+      arg = apec.value;
+      assietteApec1__1 = arg[0];
+    }
+    assietteApec__1 = assietteApec1__1.assiette;
+  } else {
+     assietteApec__1 = BigInt(0);
+  }
+  assietteApec__2 = R.present([assietteApec__1, loc[52]] as const);
+  if (assietteApec__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (assietteApec__2.tag === "Present") {
+    arg = assietteApec__2.value;
+    assietteApec = arg[0];
+  }
+  if (apec.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (apec.tag === "Present") {
+    arg = apec.value;
+    tauxApec1 = arg[0];
+  }
+  if ((cadre && tauxApec1.applicable)) {
+    if (apec.tag === "Absent") {
+      R.error("NoValue", loc[58]);
+    }
+    else if (apec.tag === "Present") {
+      arg = apec.value;
+      tauxApec1__1 = arg[0];
+    }
+    if (apec.tag === "Absent") {
+      R.error("NoValue", loc[60]);
+    }
+    else if (apec.tag === "Present") {
+      arg = apec.value;
+      tauxApec1__2 = arg[0];
+    }
+    tauxApec__1 = { employeur: tauxApec1__1.tauxEmployeur, salarie: tauxApec1__2.tauxSalarie };
+  } else {
+     tauxApec__1 = { employeur: R.Decimal.of("0"), salarie: R.Decimal.of("0") };
+  }
+  tauxApec__2 = R.present([tauxApec__1, loc[55]] as const);
+  if (tauxApec__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (tauxApec__2.tag === "Present") {
+    arg = tauxApec__2.value;
+    tauxApec = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    employeur__1 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    employeur__2 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    employeur__3 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[69]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    employeur__4 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    employeur__5 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[72]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    employeur__6 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[74]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    employeur__7 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[75]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    employeur__8 = arg[0];
+  }
+  if (cetDue.tag === "Absent") {
+    R.error("NoValue", loc[77]);
+  }
+  else if (cetDue.tag === "Present") {
+    arg = cetDue.value;
+    employeur9 = arg[0];
+  }
+  if (employeur9) {
+    if (tranches.tag === "Absent") {
+      R.error("NoValue", loc[78]);
+    }
+    else if (tranches.tag === "Present") {
+      arg = tranches.value;
+      employeur9__1 = arg[0];
+    }
+    if (tranches.tag === "Absent") {
+      R.error("NoValue", loc[79]);
+    }
+    else if (tranches.tag === "Present") {
+      arg = tranches.value;
+      employeur9__2 = arg[0];
+    }
+    if (taux.tag === "Absent") {
+      R.error("NoValue", loc[80]);
+    }
+    else if (taux.tag === "Present") {
+      arg = taux.value;
+      employeur9__3 = arg[0];
+    }
+    employeur__9 = R.multMonRat((employeur9__1.tranche1 + employeur9__2.tranche2), employeur9__3.cet.employeur);
+  } else {
+     employeur__9 = BigInt(0);
+  }
+  employeur__10 = R.present([{ tranche1: R.multMonRat(employeur__1.tranche1, employeur__2.tranche1.employeur), tranche2: R.multMonRat(employeur__3.tranche2, employeur__4.tranche2.employeur), cegTranche1: R.multMonRat(employeur__5.tranche1, employeur__6.cegTranche1.employeur), cegTranche2: R.multMonRat(employeur__7.tranche2, employeur__8.cegTranche2.employeur), cet: employeur__9, apec: R.multMonRat(assietteApec, tauxApec.employeur) }, loc[63]] as const);
+  if (employeur__10.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (employeur__10.tag === "Present") {
+    arg = employeur__10.value;
+    employeur = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    salarie__1 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[85]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    salarie__2 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[87]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    salarie__3 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[88]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    salarie__4 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[90]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    salarie__5 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[91]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    salarie__6 = arg[0];
+  }
+  if (tranches.tag === "Absent") {
+    R.error("NoValue", loc[93]);
+  }
+  else if (tranches.tag === "Present") {
+    arg = tranches.value;
+    salarie__7 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[94]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    salarie__8 = arg[0];
+  }
+  if (cetDue.tag === "Absent") {
+    R.error("NoValue", loc[96]);
+  }
+  else if (cetDue.tag === "Present") {
+    arg = cetDue.value;
+    salarie9 = arg[0];
+  }
+  if (salarie9) {
+    if (tranches.tag === "Absent") {
+      R.error("NoValue", loc[97]);
+    }
+    else if (tranches.tag === "Present") {
+      arg = tranches.value;
+      salarie9__1 = arg[0];
+    }
+    if (tranches.tag === "Absent") {
+      R.error("NoValue", loc[98]);
+    }
+    else if (tranches.tag === "Present") {
+      arg = tranches.value;
+      salarie9__2 = arg[0];
+    }
+    if (taux.tag === "Absent") {
+      R.error("NoValue", loc[99]);
+    }
+    else if (taux.tag === "Present") {
+      arg = taux.value;
+      salarie9__3 = arg[0];
+    }
+    salarie__9 = R.multMonRat((salarie9__1.tranche1 + salarie9__2.tranche2), salarie9__3.cet.salarie);
+  } else {
+     salarie__9 = BigInt(0);
+  }
+  salarie__10 = R.present([{ tranche1: R.multMonRat(salarie__1.tranche1, salarie__2.tranche1.salarie), tranche2: R.multMonRat(salarie__3.tranche2, salarie__4.tranche2.salarie), cegTranche1: R.multMonRat(salarie__5.tranche1, salarie__6.cegTranche1.salarie), cegTranche2: R.multMonRat(salarie__7.tranche2, salarie__8.cegTranche2.salarie), cet: salarie__9, apec: R.multMonRat(assietteApec, tauxApec.salarie) }, loc[82]] as const);
+  if (salarie__10.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (salarie__10.tag === "Present") {
+    arg = salarie__10.value;
+    salarie = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[101]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    tauxEmployeurTranche1__1 = arg[0];
+  }
+  if (taux.tag === "Absent") {
+    R.error("NoValue", loc[103]);
+  }
+  else if (taux.tag === "Present") {
+    arg = taux.value;
+    tauxEmployeurTranche1__2 = arg[0];
+  }
+  tauxEmployeurTranche1__3 = R.present([R.addRat(tauxEmployeurTranche1__1.tranche1.employeur, tauxEmployeurTranche1__2.cegTranche1.employeur), loc[102]] as const);
+  if (tauxEmployeurTranche1__3.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (tauxEmployeurTranche1__3.tag === "Present") {
+    arg = tauxEmployeurTranche1__3.value;
+    tauxEmployeurTranche1 = arg[0];
+  }
+  return { applicable: applicable, assietteTranche1: assietteTranche1, assietteTranche2: assietteTranche2, assietteApec: assietteApec, employeur: employeur, salarie: salarie, tauxApec: tauxApec, tauxEmployeurTranche1: tauxEmployeurTranche1 };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let r!: TauxRepartis;
   let result!: TauxRepartis;
@@ -342,9 +949,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let arg!: readonly [TauxRepartis, R.SourcePosition];
   result = tauxRepartis({ dateAppreciationIn: R.date(2018, 12, 31) });
   result1 = { applicable: result.applicable, tranche1: result.tranche1, tranche2: result.tranche2, cegTranche1: result.cegTranche1, cegTranche2: result.cegTranche2, cet: result.cet };
-  r__1 = R.present([result1, loc[30]] as const);
+  r__1 = R.present([result1, loc[105]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[104]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -352,7 +959,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[106]);
   }
   return { r: r };
 }
@@ -365,9 +972,9 @@ export function testTaux(testTauxIn: TestTauxIn): TestTaux {
   let arg!: readonly [TauxRepartis, R.SourcePosition];
   result = tauxRepartis({ dateAppreciationIn: R.date(2026, 12, 19) });
   result1 = { applicable: result.applicable, tranche1: result.tranche1, tranche2: result.tranche2, cegTranche1: result.cegTranche1, cegTranche2: result.cegTranche2, cet: result.cet };
-  r__1 = R.present([result1, loc[33]] as const);
+  r__1 = R.present([result1, loc[108]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[107]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -375,49 +982,242 @@ export function testTaux(testTauxIn: TestTauxIn): TestTaux {
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[109]);
   }
   if ((!(R.compareRat(r.tranche1.employeur, R.Decimal.of("59/1250")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[110]);
   }
   if ((!(R.compareRat(r.tranche1.salarie, R.Decimal.of("63/2000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[111]);
   }
   if ((!(R.compareRat(r.tranche2.employeur, R.Decimal.of("259/2000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[112]);
   }
   if ((!(R.compareRat(r.tranche2.salarie, R.Decimal.of("54/625")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[113]);
   }
   if ((!(R.compareRat(r.cegTranche1.employeur, R.Decimal.of("129/10000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[114]);
   }
   if ((!(R.compareRat(r.cegTranche1.salarie, R.Decimal.of("43/5000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[115]);
   }
   if ((!(R.compareRat(r.cegTranche2.employeur, R.Decimal.of("81/5000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[116]);
   }
   if ((!(R.compareRat(r.cegTranche2.salarie, R.Decimal.of("27/2500")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[117]);
   }
   if ((!(R.compareRat(r.cet.employeur, R.Decimal.of("21/10000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[118]);
   }
   if ((!(R.compareRat(r.cet.salarie, R.Decimal.of("7/5000")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[119]);
   }
   return { r: r };
+}
+
+export function testCotisations(testCotisationsIn: TestCotisationsIn): TestCotisations {
+  let avant!: Cotisations;
+  let result!: Cotisations;
+  let result1!: Cotisations;
+  let avant__1!: R.Option<readonly [Cotisations, R.SourcePosition]>;
+  let arg!: readonly [Cotisations, R.SourcePosition];
+  let cadre!: Cotisations;
+  let result__1!: Cotisations;
+  let result1__1!: Cotisations;
+  let cadre__1!: R.Option<readonly [Cotisations, R.SourcePosition]>;
+  let sousLePlafond!: Cotisations;
+  let result__2!: Cotisations;
+  let result1__2!: Cotisations;
+  let sousLePlafond__1!: R.Option<readonly [Cotisations, R.SourcePosition]>;
+  let avantApec!: Cotisations;
+  let result__3!: Cotisations;
+  let result1__3!: Cotisations;
+  let avantApec__1!: R.Option<readonly [Cotisations, R.SourcePosition]>;
+  let grande!: Cotisations;
+  let result__4!: Cotisations;
+  let result1__4!: Cotisations;
+  let grande__1!: R.Option<readonly [Cotisations, R.SourcePosition]>;
+  let nonCadre!: Cotisations;
+  let result__5!: Cotisations;
+  let result1__5!: Cotisations;
+  let nonCadre__1!: R.Option<readonly [Cotisations, R.SourcePosition]>;
+  result = cotisations({ dateAppreciationIn: R.date(2018, 12, 31), remunerationIn: BigInt(500000), plafondIn: BigInt(331100), cadreIn: true });
+  result1 = { applicable: result.applicable, assietteTranche1: result.assietteTranche1, assietteTranche2: result.assietteTranche2, assietteApec: result.assietteApec, employeur: result.employeur, salarie: result.salarie, tauxApec: result.tauxApec, tauxEmployeurTranche1: result.tauxEmployeurTranche1 };
+  avant__1 = R.present([result1, loc[126]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[120]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = cotisations({ dateAppreciationIn: R.date(2026, 3, 1), remunerationIn: BigInt(500000), plafondIn: BigInt(400500), cadreIn: true });
+  result1__1 = { applicable: result__1.applicable, assietteTranche1: result__1.assietteTranche1, assietteTranche2: result__1.assietteTranche2, assietteApec: result__1.assietteApec, employeur: result__1.employeur, salarie: result__1.salarie, tauxApec: result__1.tauxApec, tauxEmployeurTranche1: result__1.tauxEmployeurTranche1 };
+  cadre__1 = R.present([result1__1, loc[127]] as const);
+  if (cadre__1.tag === "Absent") {
+    R.error("NoValue", loc[121]);
+  }
+  else if (cadre__1.tag === "Present") {
+    arg = cadre__1.value;
+    cadre = arg[0];
+  }
+  result__2 = cotisations({ dateAppreciationIn: R.date(2026, 3, 1), remunerationIn: BigInt(400500), plafondIn: BigInt(400500), cadreIn: true });
+  result1__2 = { applicable: result__2.applicable, assietteTranche1: result__2.assietteTranche1, assietteTranche2: result__2.assietteTranche2, assietteApec: result__2.assietteApec, employeur: result__2.employeur, salarie: result__2.salarie, tauxApec: result__2.tauxApec, tauxEmployeurTranche1: result__2.tauxEmployeurTranche1 };
+  sousLePlafond__1 = R.present([result1__2, loc[128]] as const);
+  if (sousLePlafond__1.tag === "Absent") {
+    R.error("NoValue", loc[122]);
+  }
+  else if (sousLePlafond__1.tag === "Present") {
+    arg = sousLePlafond__1.value;
+    sousLePlafond = arg[0];
+  }
+  result__3 = cotisations({ dateAppreciationIn: R.date(2020, 12, 31), remunerationIn: BigInt(500000), plafondIn: BigInt(342800), cadreIn: true });
+  result1__3 = { applicable: result__3.applicable, assietteTranche1: result__3.assietteTranche1, assietteTranche2: result__3.assietteTranche2, assietteApec: result__3.assietteApec, employeur: result__3.employeur, salarie: result__3.salarie, tauxApec: result__3.tauxApec, tauxEmployeurTranche1: result__3.tauxEmployeurTranche1 };
+  avantApec__1 = R.present([result1__3, loc[129]] as const);
+  if (avantApec__1.tag === "Absent") {
+    R.error("NoValue", loc[123]);
+  }
+  else if (avantApec__1.tag === "Present") {
+    arg = avantApec__1.value;
+    avantApec = arg[0];
+  }
+  result__4 = cotisations({ dateAppreciationIn: R.date(2026, 3, 1), remunerationIn: BigInt(3000000000), plafondIn: BigInt(400500), cadreIn: true });
+  result1__4 = { applicable: result__4.applicable, assietteTranche1: result__4.assietteTranche1, assietteTranche2: result__4.assietteTranche2, assietteApec: result__4.assietteApec, employeur: result__4.employeur, salarie: result__4.salarie, tauxApec: result__4.tauxApec, tauxEmployeurTranche1: result__4.tauxEmployeurTranche1 };
+  grande__1 = R.present([result1__4, loc[130]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[124]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  result__5 = cotisations({ dateAppreciationIn: R.date(2026, 3, 1), remunerationIn: BigInt(500000), plafondIn: BigInt(400500), cadreIn: false });
+  result1__5 = { applicable: result__5.applicable, assietteTranche1: result__5.assietteTranche1, assietteTranche2: result__5.assietteTranche2, assietteApec: result__5.assietteApec, employeur: result__5.employeur, salarie: result__5.salarie, tauxApec: result__5.tauxApec, tauxEmployeurTranche1: result__5.tauxEmployeurTranche1 };
+  nonCadre__1 = R.present([result1__5, loc[131]] as const);
+  if (nonCadre__1.tag === "Absent") {
+    R.error("NoValue", loc[125]);
+  }
+  else if (nonCadre__1.tag === "Present") {
+    arg = nonCadre__1.value;
+    nonCadre = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[132]);
+  }
+  if ((!(nonCadre.employeur.apec === BigInt(0)))) {
+    nonCadre;
+    R.error("AssertionFailed", loc[133]);
+  }
+  if ((!(nonCadre.employeur.tranche1 === BigInt(18904)))) {
+    nonCadre;
+    R.error("AssertionFailed", loc[134]);
+  }
+  if ((!cadre.applicable)) {
+    cadre;
+    R.error("AssertionFailed", loc[135]);
+  }
+  if ((!(cadre.assietteTranche1 === BigInt(400500)))) {
+    cadre;
+    R.error("AssertionFailed", loc[136]);
+  }
+  if ((!(cadre.assietteTranche2 === BigInt(99500)))) {
+    cadre;
+    R.error("AssertionFailed", loc[137]);
+  }
+  if ((!(cadre.employeur.tranche1 === BigInt(18904)))) {
+    cadre;
+    R.error("AssertionFailed", loc[138]);
+  }
+  if ((!(cadre.employeur.tranche2 === BigInt(12885)))) {
+    cadre;
+    R.error("AssertionFailed", loc[139]);
+  }
+  if ((!(cadre.employeur.cegTranche1 === BigInt(5166)))) {
+    cadre;
+    R.error("AssertionFailed", loc[140]);
+  }
+  if ((!(cadre.employeur.cegTranche2 === BigInt(1612)))) {
+    cadre;
+    R.error("AssertionFailed", loc[141]);
+  }
+  if ((!(cadre.employeur.cet === BigInt(1050)))) {
+    cadre;
+    R.error("AssertionFailed", loc[142]);
+  }
+  if ((!(cadre.employeur.apec === BigInt(180)))) {
+    cadre;
+    R.error("AssertionFailed", loc[143]);
+  }
+  if ((!(cadre.salarie.tranche1 === BigInt(12616)))) {
+    cadre;
+    R.error("AssertionFailed", loc[144]);
+  }
+  if ((!(cadre.salarie.tranche2 === BigInt(8597)))) {
+    cadre;
+    R.error("AssertionFailed", loc[145]);
+  }
+  if ((!(cadre.salarie.cegTranche1 === BigInt(3444)))) {
+    cadre;
+    R.error("AssertionFailed", loc[146]);
+  }
+  if ((!(cadre.salarie.cegTranche2 === BigInt(1075)))) {
+    cadre;
+    R.error("AssertionFailed", loc[147]);
+  }
+  if ((!(cadre.salarie.cet === BigInt(700)))) {
+    cadre;
+    R.error("AssertionFailed", loc[148]);
+  }
+  if ((!(cadre.salarie.apec === BigInt(120)))) {
+    cadre;
+    R.error("AssertionFailed", loc[149]);
+  }
+  if ((!(R.compareRat(cadre.tauxEmployeurTranche1, R.Decimal.of("601/10000")) === 0))) {
+    cadre;
+    R.error("AssertionFailed", loc[150]);
+  }
+  if ((!(sousLePlafond.employeur.cet === BigInt(0)))) {
+    sousLePlafond;
+    R.error("AssertionFailed", loc[151]);
+  }
+  if ((!(sousLePlafond.assietteTranche2 === BigInt(0)))) {
+    sousLePlafond;
+    R.error("AssertionFailed", loc[152]);
+  }
+  if ((!(avantApec.employeur.apec === BigInt(0)))) {
+    avantApec;
+    R.error("AssertionFailed", loc[153]);
+  }
+  if ((!(R.compareRat(avantApec.tauxApec.employeur, R.Decimal.of("0")) === 0))) {
+    avantApec;
+    R.error("AssertionFailed", loc[154]);
+  }
+  if ((!(grande.assietteTranche2 === BigInt(2803500)))) {
+    grande;
+    R.error("AssertionFailed", loc[155]);
+  }
+  if ((!(grande.employeur.cet === BigInt(6728)))) {
+    grande;
+    R.error("AssertionFailed", loc[156]);
+  }
+  if ((!(grande.assietteApec === BigInt(1602000)))) {
+    grande;
+    R.error("AssertionFailed", loc[157]);
+  }
+  return { avant: avant, cadre: cadre, sousLePlafond: sousLePlafond, avantApec: avantApec, grande: grande, nonCadre: nonCadre };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -432,43 +1232,43 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(R.compareRat(testAvant1.r.tranche1.employeur, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.tranche1.salarie, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.tranche2.employeur, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.tranche2.salarie, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.cegTranche1.employeur, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.cegTranche1.salarie, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.cegTranche2.employeur, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.cegTranche2.salarie, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.cet.employeur, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testAvant1.r.cet.salarie, R.Decimal.of("0")) === 0))) {
       testAvant1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -483,46 +1283,509 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(R.compareRat(testTaux1.r.tranche1.employeur, R.Decimal.of("59/1250")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.tranche1.salarie, R.Decimal.of("63/2000")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.tranche2.employeur, R.Decimal.of("259/2000")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.tranche2.salarie, R.Decimal.of("54/625")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.cegTranche1.employeur, R.Decimal.of("129/10000")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.cegTranche1.salarie, R.Decimal.of("43/5000")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.cegTranche2.employeur, R.Decimal.of("81/5000")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.cegTranche2.salarie, R.Decimal.of("27/2500")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.cet.employeur, R.Decimal.of("21/10000")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[27], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[35], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTaux1.r.cet.salarie, R.Decimal.of("7/5000")) === 0))) {
       testTaux1;
-      R.error("AssertionFailed", loc[28], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
     }
     testTauxTest = testTaux1;
     return testTauxTest;
+  },
+  "TestCotisations": () => {
+    let testCotisations1!: TestCotisations;
+    let testCotisationsTest!: TestCotisations;
+    testCotisations1 = testCotisations({  });
+    if ((!(testCotisations1.avant.applicable === false))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.assietteTranche1 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.assietteTranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.assietteApec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for assiette_apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.employeur.tranche1 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[64], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.employeur.tranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[67], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.employeur.cegTranche1 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[70], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.employeur.cegTranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[73], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.employeur.cet === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[76], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.employeur.apec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[81], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.salarie.tranche1 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[83], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.salarie.tranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[86], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.salarie.cegTranche1 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[89], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.salarie.cegTranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[92], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.salarie.cet === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[95], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avant.salarie.apec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[100], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.avant.tauxApec.employeur, R.Decimal.of("0")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[61], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.avant.tauxApec.salarie, R.Decimal.of("0")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[62], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.avant.tauxEmployeurTranche1, R.Decimal.of("0")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_employeur_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.applicable === true))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.assietteTranche1 === BigInt(400500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.assietteTranche2 === BigInt(99500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.assietteApec === BigInt(500000)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for assiette_apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.employeur.tranche1 === BigInt(18904)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[64], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.employeur.tranche2 === BigInt(12885)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[67], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.employeur.cegTranche1 === BigInt(5166)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[70], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.employeur.cegTranche2 === BigInt(1612)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[73], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.employeur.cet === BigInt(1050)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[76], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.employeur.apec === BigInt(180)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[81], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.salarie.tranche1 === BigInt(12616)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[83], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.salarie.tranche2 === BigInt(8597)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[86], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.salarie.cegTranche1 === BigInt(3444)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[89], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.salarie.cegTranche2 === BigInt(1075)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[92], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.salarie.cet === BigInt(700)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[95], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.cadre.salarie.apec === BigInt(120)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[100], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.cadre.tauxApec.employeur, R.Decimal.of("9/25000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[57], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.cadre.tauxApec.salarie, R.Decimal.of("3/12500")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[59], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.cadre.tauxEmployeurTranche1, R.Decimal.of("601/10000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_employeur_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.applicable === true))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.assietteTranche1 === BigInt(400500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.assietteTranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.assietteApec === BigInt(400500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for assiette_apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.employeur.tranche1 === BigInt(18904)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[64], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.employeur.tranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[67], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.employeur.cegTranche1 === BigInt(5166)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[70], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.employeur.cegTranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[73], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.employeur.cet === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[76], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.employeur.apec === BigInt(144)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[81], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.salarie.tranche1 === BigInt(12616)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[83], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.salarie.tranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[86], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.salarie.cegTranche1 === BigInt(3444)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[89], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.salarie.cegTranche2 === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[92], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.salarie.cet === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[95], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.sousLePlafond.salarie.apec === BigInt(96)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[100], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.sousLePlafond.tauxApec.employeur, R.Decimal.of("9/25000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[57], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.sousLePlafond.tauxApec.salarie, R.Decimal.of("3/12500")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[59], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.sousLePlafond.tauxEmployeurTranche1, R.Decimal.of("601/10000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_employeur_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.applicable === true))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.assietteTranche1 === BigInt(342800)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.assietteTranche2 === BigInt(157200)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.assietteApec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for assiette_apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.employeur.tranche1 === BigInt(16180)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[64], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.employeur.tranche2 === BigInt(20357)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[67], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.employeur.cegTranche1 === BigInt(4422)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[70], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.employeur.cegTranche2 === BigInt(2547)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[73], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.employeur.cet === BigInt(1050)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[76], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.employeur.apec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[81], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.salarie.tranche1 === BigInt(10798)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[83], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.salarie.tranche2 === BigInt(13582)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[86], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.salarie.cegTranche1 === BigInt(2948)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[89], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.salarie.cegTranche2 === BigInt(1698)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[92], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.salarie.cet === BigInt(700)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[95], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.avantApec.salarie.apec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[100], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.avantApec.tauxApec.employeur, R.Decimal.of("0")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[61], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.avantApec.tauxApec.salarie, R.Decimal.of("0")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[62], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.avantApec.tauxEmployeurTranche1, R.Decimal.of("601/10000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_employeur_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.applicable === true))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.assietteTranche1 === BigInt(400500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.assietteTranche2 === BigInt(2803500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.assietteApec === BigInt(1602000)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for assiette_apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.employeur.tranche1 === BigInt(18904)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[64], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.employeur.tranche2 === BigInt(363053)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[67], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.employeur.cegTranche1 === BigInt(5166)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[70], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.employeur.cegTranche2 === BigInt(45417)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[73], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.employeur.cet === BigInt(6728)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[76], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.employeur.apec === BigInt(577)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[81], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.salarie.tranche1 === BigInt(12616)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[83], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.salarie.tranche2 === BigInt(242222)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[86], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.salarie.cegTranche1 === BigInt(3444)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[89], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.salarie.cegTranche2 === BigInt(30278)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[92], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.salarie.cet === BigInt(4486)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[95], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.grande.salarie.apec === BigInt(384)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[100], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.grande.tauxApec.employeur, R.Decimal.of("9/25000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[57], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.grande.tauxApec.salarie, R.Decimal.of("3/12500")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[59], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.grande.tauxEmployeurTranche1, R.Decimal.of("601/10000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_employeur_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.applicable === true))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.assietteTranche1 === BigInt(400500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.assietteTranche2 === BigInt(99500)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.assietteApec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for assiette_apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.employeur.tranche1 === BigInt(18904)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[64], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.employeur.tranche2 === BigInt(12885)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[67], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.employeur.cegTranche1 === BigInt(5166)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[70], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.employeur.cegTranche2 === BigInt(1612)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[73], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.employeur.cet === BigInt(1050)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[76], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.employeur.apec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[81], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.salarie.tranche1 === BigInt(12616)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[83], "Automatic test for tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.salarie.tranche2 === BigInt(8597)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[86], "Automatic test for tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.salarie.cegTranche1 === BigInt(3444)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[89], "Automatic test for ceg_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.salarie.cegTranche2 === BigInt(1075)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[92], "Automatic test for ceg_tranche_2: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.salarie.cet === BigInt(700)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[95], "Automatic test for cet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisations1.nonCadre.salarie.apec === BigInt(0)))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[100], "Automatic test for apec: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.nonCadre.tauxApec.employeur, R.Decimal.of("0")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[61], "Automatic test for employeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.nonCadre.tauxApec.salarie, R.Decimal.of("0")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[62], "Automatic test for salarié: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisations1.nonCadre.tauxEmployeurTranche1, R.Decimal.of("601/10000")) === 0))) {
+      testCotisations1;
+      R.error("AssertionFailed", loc[14], "Automatic test for taux_employeur_tranche_1: inconsistency between interpreter and runtime detected");
+    }
+    testCotisationsTest = testCotisations1;
+    return testCotisationsTest;
   },
 }
 

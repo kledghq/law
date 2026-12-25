@@ -2,7 +2,7 @@
   "compiler": "kledghq/catala@417fdcef0",
   "runtime": "@kledg/catala-runtime@0.1.0",
   "files": {
-    "accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr": "bbfd6b30fd9dd8aa2abe01a19146d02f2c0f85fee057294c99d5cfecf3faa2e9",
+    "accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr": "308dea4ec6b7ed1b1dd4c1b447c8a60a3bde00d83906ffa11939d41cc56fce2f",
     "accords/agirc_arrco_parametres_apec/article_apec.catala_fr": "d78b8a3168ca0b3c31fec51dd1b089c54eb9bb9d4d96e9924018a7c1ee050d77",
     "accords/ags_taux_de_cotisation/article_taux.catala_fr": "55f0b58febac58bebeaa80180904d3ebec47fb5440aba4b3b427d102b90a5821",
     "accords/ani_2017_11_17_agirc_arrco/chapitre_3/section_1/sous_section_1/article_32.catala_fr": "915557cc19e242c1ac1459d9ab692f45e92eacdb25ba73bb04362abaffc62d7b",
@@ -1092,7 +1092,7 @@
     "src/generated/Agirc_arrco_37.ts": "b963a70178edfb894915598b9cdd60673e0b7275a76a8ea7d639de3e102143a1",
     "src/generated/Agirc_arrco_38.ts": "3d29940d3f065047cb55edc5bb5ca9de588620ce491eb3560c7a699a6825ea88",
     "src/generated/Agirc_arrco_apec.ts": "6fa8907258a7c0563529bd40e45a775b9ced3a8d6e05cf6a31758204a29b7912",
-    "src/generated/Agirc_arrco_circulaire_fiche_4.ts": "f500f51ff5aff63ef5bf29bd1b6ffe9977202deeabd41fab7ba7e7f4ae234130",
+    "src/generated/Agirc_arrco_circulaire_fiche_4.ts": "02d2cd67b80b2aad349c532ac1ae3d60db5e82c4a7ca936665ea90a632eb6402",
     "src/generated/Ags_taux.ts": "d1b28f7df4e2f518e7ffa2716a7d299eb76e753eebbbad90fbd06d700a3a7e78",
     "src/generated/Arrete_2005_12_02_636240_1.ts": "cf3ea3f8222df8e2b969d09683da95218fd054954f408094d291391118ec6530",
     "src/generated/Arrete_2006_11_15_616003_1.ts": "d6a7c21aa542e86c0e465d6215e8f03b4cea9ad5090ccebc38dc52e6589ec533",

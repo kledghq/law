@@ -3,11 +3,15 @@
 export {
   Texte,
   auCentieme,
+  cotisations,
   parts,
   tauxRepartis,
   texteApplicable,
 } from '../generated/Agirc_arrco_circulaire_fiche_4.js'
 export type {
+  Cotisations,
+  CotisationsIn,
+  Montants,
   Parts,
   TauxRepartis,
   TauxRepartisIn,

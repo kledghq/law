@@ -1,8 +1,10 @@
 > Module Agirc_arrco_circulaire_fiche_4
 
+> Usage de Agirc_arrco_32
 > Usage de Agirc_arrco_36
 > Usage de Agirc_arrco_37
 > Usage de Agirc_arrco_38
+> Usage de Agirc_arrco_apec
 
 ## Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4
 
@@ -22,6 +24,17 @@ bas. Sur les taux de 2019 : 4,72 % et 3,15 % (tranche 1), 12,95 % et 8,64 %
 2), 0,21 % et 0,14 % (CET). Avant le 1er janvier 2019, pas de règle.
 
 Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : mêmes taux.
+
+Cotisations applique ces taux : les cotisations de l'employeur et du salarié
+sur les tranches 1 et 2 de l'article 32 de l'accord (cotisation de calcul des
+points et CEG), la CET de l'article 37 sur les deux tranches quand la
+rémunération dépasse le plafond, et, pour un cadre, la cotisation APEC dans la
+limite de son multiple du plafond (circulaires Agirc-Arrco, à compter de
+2021) ; chaque montant est arrondi au centime. Il donne aussi le taux de
+l'employeur de la cotisation de calcul des points et de la CEG sur la tranche
+1, la part des cotisations de retraite complémentaire que retient l'article D.
+241-7 du code de la sécurité sociale. Lecture retenue : une assiette négative
+ne donne aucune cotisation.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -47,6 +60,40 @@ déclaration champ d'application TauxRépartis:
   résultat ceg_tranche_1 contenu Parts
   résultat ceg_tranche_2 contenu Parts
   résultat cet contenu Parts
+
+déclaration structure Montants:
+  donnée tranche_1 contenu argent
+  donnée tranche_2 contenu argent
+  donnée ceg_tranche_1 contenu argent
+  donnée ceg_tranche_2 contenu argent
+  donnée cet contenu argent
+  donnée apec contenu argent
+
+déclaration champ d'application Cotisations:
+  entrée date_appréciation contenu date
+  # Assiette de cotisation des articles 30 et 31 de l'accord.
+  entrée rémunération contenu argent
+  # Plafond de l'article L. 241-3 du code de la sécurité sociale pour la
+  # période.
+  entrée plafond contenu argent
+  # Le salarié est cadre (cotisation APEC).
+  entrée cadre contenu booléen
+  interne assiette contenu argent
+  interne taux contenu TauxRépartis
+  interne tranches contenu Agirc_arrco_32.Tranches
+  interne cet_due contenu booléen
+  interne apec contenu Agirc_arrco_apec.Cotisation
+  résultat applicable contenu booléen
+  résultat assiette_tranche_1 contenu argent
+  résultat assiette_tranche_2 contenu argent
+  résultat assiette_apec contenu argent
+  résultat employeur contenu Montants
+  résultat salarié contenu Montants
+  # Taux de la cotisation APEC, nuls avant 2021 ou pour un non-cadre.
+  résultat taux_apec contenu Parts
+  # Taux de l'employeur de la cotisation de calcul des points et de la CEG
+  # sur la tranche 1.
+  résultat taux_employeur_tranche_1 contenu décimal
 ```
 
 ### Texte applicable
@@ -131,6 +178,64 @@ déclaration parts contenu Parts
     -- salarié: r.part_employeur + r.part_salarié - employeur }
 ```
 
+### Cotisations
+
+```catala
+champ d'application Cotisations:
+  définition assiette égal à
+    si rémunération < 0 € alors 0 € sinon rémunération
+  définition taux égal à
+    résultat de TauxRépartis avec { -- date_appréciation: date_appréciation }
+  définition tranches égal à
+    résultat de Agirc_arrco_32.Tranches avec {
+      -- date_appréciation: date_appréciation
+      -- assiette: assiette
+      -- plafond: plafond }
+  définition cet_due égal à
+    (résultat de Agirc_arrco_37.ContributionTechniqueDue avec {
+      -- date_appréciation: date_appréciation
+      -- rémunération: assiette
+      -- plafond: plafond }).due
+  définition apec égal à
+    résultat de Agirc_arrco_apec.Cotisation avec {
+      -- date_appréciation: date_appréciation
+      -- rémunération: assiette
+      -- plafond: plafond }
+  définition applicable égal à taux.applicable et tranches.applicable
+  définition assiette_tranche_1 égal à tranches.tranche_1
+  définition assiette_tranche_2 égal à tranches.tranche_2
+  définition assiette_apec égal à
+    si cadre et apec.applicable alors apec.assiette sinon 0 €
+  définition taux_apec égal à
+    si cadre et apec.applicable alors
+      Parts { -- employeur: apec.taux_employeur -- salarié: apec.taux_salarié }
+    sinon Parts { -- employeur: 0,0 -- salarié: 0,0 }
+  définition employeur égal à
+    Montants {
+      -- tranche_1: tranches.tranche_1 * taux.tranche_1.employeur
+      -- tranche_2: tranches.tranche_2 * taux.tranche_2.employeur
+      -- ceg_tranche_1: tranches.tranche_1 * taux.ceg_tranche_1.employeur
+      -- ceg_tranche_2: tranches.tranche_2 * taux.ceg_tranche_2.employeur
+      -- cet:
+        si cet_due alors
+          (tranches.tranche_1 + tranches.tranche_2) * taux.cet.employeur
+        sinon 0 €
+      -- apec: assiette_apec * taux_apec.employeur }
+  définition salarié égal à
+    Montants {
+      -- tranche_1: tranches.tranche_1 * taux.tranche_1.salarié
+      -- tranche_2: tranches.tranche_2 * taux.tranche_2.salarié
+      -- ceg_tranche_1: tranches.tranche_1 * taux.ceg_tranche_1.salarié
+      -- ceg_tranche_2: tranches.tranche_2 * taux.ceg_tranche_2.salarié
+      -- cet:
+        si cet_due alors
+          (tranches.tranche_1 + tranches.tranche_2) * taux.cet.salarié
+        sinon 0 €
+      -- apec: assiette_apec * taux_apec.salarié }
+  définition taux_employeur_tranche_1 égal à
+    taux.tranche_1.employeur + taux.ceg_tranche_1.employeur
+```
+
 ### Tests
 
 ```catala
@@ -163,4 +268,66 @@ champ d'application TestTaux:
   assertion r.ceg_tranche_2.salarié = 1,08 %
   assertion r.cet.employeur = 0,21 %
   assertion r.cet.salarié = 0,14 %
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisations:
+  résultat avant contenu Cotisations
+  résultat cadre contenu Cotisations
+  résultat sous_le_plafond contenu Cotisations
+  résultat avant_apec contenu Cotisations
+  résultat grande contenu Cotisations
+  résultat non_cadre contenu Cotisations
+
+champ d'application TestCotisations:
+  définition avant égal à résultat de Cotisations avec {
+    -- date_appréciation: |2018-12-31|
+    -- rémunération: 5 000 € -- plafond: 3 311 € -- cadre: vrai }
+  # 5 000 € pour un cadre en 2026, plafond de 4 005 €.
+  définition cadre égal à résultat de Cotisations avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération: 5 000 € -- plafond: 4 005 € -- cadre: vrai }
+  définition sous_le_plafond égal à résultat de Cotisations avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération: 4 005 € -- plafond: 4 005 € -- cadre: vrai }
+  définition avant_apec égal à résultat de Cotisations avec {
+    -- date_appréciation: |2020-12-31|
+    -- rémunération: 5 000 € -- plafond: 3 428 € -- cadre: vrai }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de Cotisations avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération: 30 000 000 € -- plafond: 4 005 € -- cadre: vrai }
+  définition non_cadre égal à résultat de Cotisations avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération: 5 000 € -- plafond: 4 005 € -- cadre: faux }
+  assertion non avant.applicable
+  assertion non_cadre.employeur.apec = 0 €
+  assertion non_cadre.employeur.tranche_1 = 189,04 €
+  assertion cadre.applicable
+  assertion cadre.assiette_tranche_1 = 4 005 €
+  assertion cadre.assiette_tranche_2 = 995 €
+  assertion cadre.employeur.tranche_1 = 189,04 €
+  assertion cadre.employeur.tranche_2 = 128,85 €
+  assertion cadre.employeur.ceg_tranche_1 = 51,66 €
+  assertion cadre.employeur.ceg_tranche_2 = 16,12 €
+  assertion cadre.employeur.cet = 10,50 €
+  assertion cadre.employeur.apec = 1,80 €
+  assertion cadre.salarié.tranche_1 = 126,16 €
+  assertion cadre.salarié.tranche_2 = 85,97 €
+  assertion cadre.salarié.ceg_tranche_1 = 34,44 €
+  assertion cadre.salarié.ceg_tranche_2 = 10,75 €
+  assertion cadre.salarié.cet = 7,00 €
+  assertion cadre.salarié.apec = 1,20 €
+  assertion cadre.taux_employeur_tranche_1 = 6,01 %
+  # Au plafond : pas de CET.
+  assertion sous_le_plafond.employeur.cet = 0 €
+  assertion sous_le_plafond.assiette_tranche_2 = 0 €
+  # 2020 : pas de cotisation APEC tenue.
+  assertion avant_apec.employeur.apec = 0 €
+  assertion avant_apec.taux_apec.employeur = 0,0
+  # Tranche 2 jusqu'à huit plafonds, APEC jusqu'à quatre.
+  assertion grande.assiette_tranche_2 = 28 035 €
+  assertion grande.employeur.cet = 67,28 €
+  assertion grande.assiette_apec = 16 020 €
 ```
