@@ -8,6 +8,8 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.50.0 - 2026-12-25
+
 ### Added
 
 - Every compiled Catala module is exported, with the names the Catala gives
