@@ -18,36 +18,83 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as cibsL454_36 from "./Cibs_l454_36.js"
+import * as cgi302BisMa from "./Cgi_302_bis_ma.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 31, 12, 31, 17, ["Code des impositions sur les biens et services, article L454-37"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 41, 12, 41, 20, ["Code des impositions sur les biens et services, article L454-37"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 42, 12, 42, 16, ["Code des impositions sur les biens et services, article L454-37"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 43, 12, 43, 16, ["Code des impositions sur les biens et services, article L454-37"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 51, 27, 51, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L454-37"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 56, 22, 56, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L454-37"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 73, 5, 74, 57, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 77, 5, 79, 73, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 83, 5, 83, 67, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 83, 8, 83, 13, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 86, 26, 86, 41, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 94, 12, 94, 13, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 97, 23, 99, 56, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 100, 3, 100, 25, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 106, 12, 106, 21, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 107, 12, 107, 20, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 108, 12, 108, 22, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 109, 12, 109, 22, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 110, 12, 110, 18, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 113, 31, 115, 56, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 116, 30, 118, 54, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 119, 32, 121, 54, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 122, 32, 124, 54, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 126, 28, 128, 58, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 129, 3, 129, 38, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 130, 3, 130, 53, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 131, 3, 131, 36, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 132, 3, 132, 34, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 133, 3, 133, 36, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 44, 12, 44, 17, ["Code des impositions sur les biens et services, article L454-37"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 54, 12, 54, 20, ["Code des impositions sur les biens et services, article L454-37"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 55, 12, 55, 16, ["Code des impositions sur les biens et services, article L454-37"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 56, 12, 56, 16, ["Code des impositions sur les biens et services, article L454-37"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 75, 12, 75, 17, ["Code des impositions sur les biens et services, article L454-37"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 76, 12, 76, 15, ["Code des impositions sur les biens et services, article L454-37"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 77, 12, 77, 16, ["Code des impositions sur les biens et services, article L454-37"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 80, 12, 80, 31, ["Code des impositions sur les biens et services, article L454-37"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 88, 27, 88, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L454-37"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 93, 22, 93, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L454-37"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 110, 5, 111, 57, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 114, 5, 116, 73, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 120, 5, 120, 67, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 120, 8, 120, 13, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 123, 26, 123, 41, ["Version à compter du 2024-01-01", "Code des impositions sur les biens et services, article L454-37"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 131, 5, 131, 32, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 131, 5, 131, 66, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 133, 5, 133, 32, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 133, 5, 133, 62, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 134, 27, 138, 28, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 135, 27, 135, 35, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 139, 28, 142, 78, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 140, 27, 140, 36, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 144, 5, 155, 64, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 146, 37, 146, 45, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 151, 37, 151, 46, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 153, 37, 153, 46, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 157, 5, 160, 32, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 158, 25, 158, 30, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 159, 38, 159, 44, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 162, 5, 165, 31, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 163, 25, 163, 30, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 164, 34, 164, 40, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 167, 5, 169, 17, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 167, 44, 167, 49, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 168, 27, 168, 32, ["Taxe des dépenses d'une année, par le texte qui la régit", "Code des impositions sur les biens et services, article L454-37"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 177, 12, 177, 13, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 180, 23, 182, 56, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 183, 3, 183, 25, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 189, 12, 189, 21, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 190, 12, 190, 20, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 191, 12, 191, 22, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 192, 12, 192, 22, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 193, 12, 193, 18, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 196, 31, 198, 56, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 199, 30, 201, 54, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 202, 32, 204, 54, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 205, 32, 207, 54, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 209, 28, 211, 58, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 212, 3, 212, 38, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 213, 3, 213, 53, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 214, 3, 214, 36, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 215, 3, 215, 34, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 216, 3, 216, 36, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 222, 12, 222, 25, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 223, 12, 223, 25, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 224, 12, 224, 23, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 225, 12, 225, 16, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 226, 12, 226, 17, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 229, 35, 233, 34, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 234, 35, 238, 34, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 239, 33, 243, 34, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 245, 26, 249, 34, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 250, 27, 254, 34, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 255, 3, 255, 59, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 256, 3, 256, 60, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 257, 3, 257, 77, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 257, 13, 257, 77, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 258, 3, 258, 68, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 259, 3, 259, 60, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 260, 3, 260, 55, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 260, 13, 260, 55, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 261, 3, 261, 58, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 262, 3, 262, 36, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
+const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_5/chapitre_4/section_3/article_l454_37.catala_fr", 263, 3, 263, 71, ["Tests", "Code des impositions sur les biens et services, article L454-37"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -55,6 +102,16 @@ export type Texte =
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
   Cibsl45437_2024_01_01: (v: R.Unit): Texte => R.inj("Cibsl45437_2024_01_01", v, 1),
+} as const
+
+export type TexteDeLaTaxe =
+  | R.Enum<"AucunTexteDeLaTaxe", R.Unit>
+  | R.Enum<"Article302BisMA", R.Unit>
+  | R.Enum<"ArticlesL454_36EtL454_37", R.Unit>;
+export const TexteDeLaTaxe = {
+  AucunTexteDeLaTaxe: (v: R.Unit): TexteDeLaTaxe => R.inj("AucunTexteDeLaTaxe", v, 0),
+  Article302BisMA: (v: R.Unit): TexteDeLaTaxe => R.inj("Article302BisMA", v, 1),
+  ArticlesL454_36EtL454_37: (v: R.Unit): TexteDeLaTaxe => R.inj("ArticlesL454_36EtL454_37", v, 2),
 } as const
 
 export interface TexteApplicable {
@@ -65,6 +122,13 @@ export interface Taxe {
   readonly exoneree: boolean;
   readonly taux: R.Decimal;
   readonly taxe: R.Money;
+}
+
+export interface TaxeDesDepensesDeLAnnee {
+  readonly texte: TexteDeLaTaxe;
+  readonly due: boolean;
+  readonly taxe: R.Money;
+  readonly moisDeDeclaration: R.Option<R.CDate>;
 }
 
 export interface TestAvant {
@@ -79,6 +143,14 @@ export interface TestTaxe {
   readonly grande: Taxe;
 }
 
+export interface TestTaxeDesDepensesDeLAnnee {
+  readonly depenses2023: TaxeDesDepensesDeLAnnee;
+  readonly depenses2024: TaxeDesDepensesDeLAnnee;
+  readonly petite2024: TaxeDesDepensesDeLAnnee;
+  readonly gros: TaxeDesDepensesDeLAnnee;
+  readonly avant: TaxeDesDepensesDeLAnnee;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -89,13 +161,24 @@ export interface TaxeIn {
   readonly chiffreAffairesAnneePrecedenteIn: R.Money;
 }
 
+export interface TaxeDesDepensesDeLAnneeIn {
+  readonly anneeDesDepensesIn: R.Integer;
+  readonly depensesIn: R.Money;
+  readonly chiffreAffairesAnneeDesDepensesIn: R.Money;
+  readonly chiffreAffairesAnneePrecedenteIn: R.Money;
+  readonly assujettiALaTvaIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestTaxeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28];
+export interface TestTaxeDesDepensesDeLAnneeIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -106,12 +189,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2024, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsl45437_2024_01_01", R.UNIT, 1), loc[5]] as const);
+    texte1 = R.present([R.inj("Cibsl45437_2024_01_01", R.UNIT, 1), loc[9]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -151,10 +234,10 @@ export function taxe(taxeIn: TaxeIn): Taxe {
   chiffreAffairesAnneePrecedente = taxeIn.chiffreAffairesAnneePrecedenteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[10]] as const);
   result__1 = cibsL454_36.exoneration({ dateAppreciationIn: dateAppreciation, chiffreAffairesIn: chiffreAffairesAnneePrecedente });
   result1__1 = { applicable: result__1.applicable, exoneree: result__1.exoneree };
-  exoneree__1 = R.present([result1__1.exoneree, loc[7]] as const);
+  exoneree__1 = R.present([result1__1.exoneree, loc[11]] as const);
   if (exoneree__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -163,7 +246,7 @@ export function taxe(taxeIn: TaxeIn): Taxe {
     exoneree = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -180,7 +263,7 @@ export function taxe(taxeIn: TaxeIn): Taxe {
   } else {
      taux__1 = R.Decimal.of("1/100");
   }
-  taux__2 = R.present([taux__1, loc[8]] as const);
+  taux__2 = R.present([taux__1, loc[12]] as const);
   if (taux__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -188,7 +271,7 @@ export function taxe(taxeIn: TaxeIn): Taxe {
     arg = taux__2.value;
     taux = arg[0];
   }
-  taxe1__1 = R.present([R.multMonRat(depenses, taux), loc[10]] as const);
+  taxe1__1 = R.present([R.multMonRat(depenses, taux), loc[14]] as const);
   if (taxe1__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -199,6 +282,252 @@ export function taxe(taxeIn: TaxeIn): Taxe {
   return { exoneree: exoneree, taux: taux, taxe: taxe1 };
 }
 
+export function taxeDesDepensesDeLAnnee(taxeDesDepensesDeLAnneeIn: TaxeDesDepensesDeLAnneeIn): TaxeDesDepensesDeLAnnee {
+  let anneeDesDepenses!: R.Integer;
+  let depenses!: R.Money;
+  let chiffreAffairesAnneeDesDepenses!: R.Money;
+  let chiffreAffairesAnneePrecedente!: R.Money;
+  let assujettiALaTva!: boolean;
+  let jourCgi!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let jourCibs!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let rCgi!: R.Option<readonly [cgi302BisMa.Taxe, R.SourcePosition]>;
+  let result!: cgi302BisMa.Taxe;
+  let result__1!: R.CDate;
+  let arg!: any;
+  let result1!: cgi302BisMa.Taxe;
+  let rCibs!: R.Option<readonly [Taxe, R.SourcePosition]>;
+  let result__2!: Taxe;
+  let result2!: R.CDate;
+  let result1__1!: Taxe;
+  let texte!: TexteDeLaTaxe;
+  let texte__1!: TexteDeLaTaxe;
+  let texte1!: boolean;
+  let result__3!: any;
+  let result3!: R.CDate;
+  let result1__2!: any;
+  let texte1__1!: any;
+  let texte1__2!: boolean;
+  let result__4!: cibsL454_36.TexteApplicable;
+  let result4!: R.CDate;
+  let result1__3!: cibsL454_36.TexteApplicable;
+  let texte12!: cibsL454_36.Texte;
+  let texte__2!: R.Option<readonly [TexteDeLaTaxe, R.SourcePosition]>;
+  let due!: boolean;
+  let due__1!: boolean;
+  let due1!: any;
+  let due__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let taxe1!: R.Money;
+  let taxe1__1!: R.Money;
+  let taxe11!: any;
+  let taxe1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let moisDeDeclaration!: R.Option<R.CDate>;
+  let moisDeDeclaration__1!: R.Option<R.CDate>;
+  let moisDeDeclaration1!: boolean;
+  let moisDeDeclaration1__1!: cgi302BisMa.Taxe;
+  let moisDeDeclaration__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  anneeDesDepenses = taxeDesDepensesDeLAnneeIn.anneeDesDepensesIn;
+  depenses = taxeDesDepensesDeLAnneeIn.depensesIn;
+  chiffreAffairesAnneeDesDepenses = taxeDesDepensesDeLAnneeIn.chiffreAffairesAnneeDesDepensesIn;
+  chiffreAffairesAnneePrecedente = taxeDesDepensesDeLAnneeIn.chiffreAffairesAnneePrecedenteIn;
+  assujettiALaTva = taxeDesDepensesDeLAnneeIn.assujettiALaTvaIn;
+  jourCgi = R.present([dateFr.depuisAnneeMoisJour(loc[15], (anneeDesDepenses + BigInt(1)), BigInt(3), BigInt(1)), loc[16]] as const);
+  jourCibs = R.present([dateFr.depuisAnneeMoisJour(loc[17], anneeDesDepenses, BigInt(12), BigInt(31)), loc[18]] as const);
+  if (jourCgi.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (jourCgi.tag === "Present") {
+    arg = jourCgi.value;
+    result__1 = arg[0];
+  }
+  result = cgi302BisMa.taxe({ dateAppreciationIn: result__1, assujettiALaTvaIn: assujettiALaTva, chiffreAffairesIn: chiffreAffairesAnneeDesDepenses, depensesIn: depenses });
+  result1 = { due: result.due, taux: result.taux, taxe: result.taxe, moisDeDeclaration: result.moisDeDeclaration };
+  rCgi = R.present([result1, loc[19]] as const);
+  if (jourCibs.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (jourCibs.tag === "Present") {
+    arg = jourCibs.value;
+    result2 = arg[0];
+  }
+  result__2 = taxe({ dateAppreciationIn: result2, depensesIn: depenses, chiffreAffairesAnneePrecedenteIn: chiffreAffairesAnneePrecedente });
+  result1__1 = { exoneree: result__2.exoneree, taux: result__2.taux, taxe: result__2.taxe };
+  rCibs = R.present([result1__1, loc[21]] as const);
+  if ((anneeDesDepenses <= BigInt(2023))) {
+    if (jourCgi.tag === "Absent") {
+      R.error("NoValue", loc[24]);
+    }
+    else if (jourCgi.tag === "Present") {
+      arg = jourCgi.value;
+      result3 = arg[0];
+    }
+    result__3 = cgi302BisMa.texteApplicable({ dateAppreciationIn: result3 });
+    result1__2 = { texte: result__3.texte };
+    texte1__1 = result1__2.texte;
+    if (texte1__1.tag === "AucunTexte") {
+      texte1 = true;
+    }
+    else if (texte1__1.tag === "Cgi302bisma2002_03_31") {
+      texte1 = false;
+    }
+    else if (texte1__1.tag === "Cgi302bisma2024_01_01") {
+      texte1 = false;
+    }
+    if (texte1) {
+      texte__1 = R.inj("AucunTexteDeLaTaxe", R.UNIT, 0);
+    } else {
+       texte__1 = R.inj("Article302BisMA", R.UNIT, 1);
+    }
+  } else {
+     if (jourCibs.tag === "Absent") {
+       R.error("NoValue", loc[25]);
+     }
+     else if (jourCibs.tag === "Present") {
+       arg = jourCibs.value;
+       result3 = arg[0];
+     }
+     result__3 = texteApplicable({ dateAppreciationIn: result3 });
+     result1__2 = { texte: result__3.texte };
+     texte1__1 = result1__2.texte;
+     if (texte1__1.tag === "AucunTexte") {
+       texte1 = true;
+     }
+     else if (texte1__1.tag === "Cibsl45437_2024_01_01") {
+       texte1 = false;
+     }
+     if (jourCibs.tag === "Absent") {
+       R.error("NoValue", loc[26]);
+     }
+     else if (jourCibs.tag === "Present") {
+       arg = jourCibs.value;
+       result4 = arg[0];
+     }
+     result__4 = cibsL454_36.texteApplicable({ dateAppreciationIn: result4 });
+     result1__3 = { texte: result__4.texte };
+     texte12 = result1__3.texte;
+     if (texte12.tag === "AucunTexte") {
+       texte1__2 = true;
+     }
+     else if (texte12.tag === "Cibsl45436_2024_01_01") {
+       texte1__2 = false;
+     }
+     else if (texte12.tag === "Cibsl45436_2027_01_01") {
+       texte1__2 = false;
+     }
+     if ((texte1 || texte1__2)) {
+       texte__1 = R.inj("AucunTexteDeLaTaxe", R.UNIT, 0);
+     } else {
+        texte__1 = R.inj("ArticlesL454_36EtL454_37", R.UNIT, 2);
+     }
+  }
+  texte__2 = R.present([texte__1, loc[23]] as const);
+  if (texte__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (texte__2.tag === "Present") {
+    arg = texte__2.value;
+    texte = arg[0];
+  }
+  if (texte.tag === "AucunTexteDeLaTaxe") {
+    due__1 = false;
+  }
+  else if (texte.tag === "Article302BisMA") {
+    if (rCgi.tag === "Absent") {
+      R.error("NoValue", loc[28]);
+    }
+    else if (rCgi.tag === "Present") {
+      arg = rCgi.value;
+      due1 = arg[0];
+    }
+    due__1 = due1.due;
+  }
+  else if (texte.tag === "ArticlesL454_36EtL454_37") {
+    if (rCibs.tag === "Absent") {
+      R.error("NoValue", loc[29]);
+    }
+    else if (rCibs.tag === "Present") {
+      arg = rCibs.value;
+      due1 = arg[0];
+    }
+    due__1 = (!due1.exoneree);
+  }
+  due__2 = R.present([due__1, loc[27]] as const);
+  if (due__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (due__2.tag === "Present") {
+    arg = due__2.value;
+    due = arg[0];
+  }
+  if (texte.tag === "AucunTexteDeLaTaxe") {
+    taxe1__1 = BigInt(0);
+  }
+  else if (texte.tag === "Article302BisMA") {
+    if (rCgi.tag === "Absent") {
+      R.error("NoValue", loc[31]);
+    }
+    else if (rCgi.tag === "Present") {
+      arg = rCgi.value;
+      taxe11 = arg[0];
+    }
+    taxe1__1 = taxe11.taxe;
+  }
+  else if (texte.tag === "ArticlesL454_36EtL454_37") {
+    if (rCibs.tag === "Absent") {
+      R.error("NoValue", loc[32]);
+    }
+    else if (rCibs.tag === "Present") {
+      arg = rCibs.value;
+      taxe11 = arg[0];
+    }
+    taxe1__1 = taxe11.taxe;
+  }
+  taxe1__2 = R.present([taxe1__1, loc[30]] as const);
+  if (taxe1__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (taxe1__2.tag === "Present") {
+    arg = taxe1__2.value;
+    taxe1 = arg[0];
+  }
+  if (texte.tag === "AucunTexteDeLaTaxe") {
+    moisDeDeclaration1 = false;
+  }
+  else if (texte.tag === "Article302BisMA") {
+    if (rCgi.tag === "Absent") {
+      R.error("NoValue", loc[34]);
+    }
+    else if (rCgi.tag === "Present") {
+      arg = rCgi.value;
+      moisDeDeclaration1__1 = arg[0];
+    }
+    moisDeDeclaration1 = moisDeDeclaration1__1.due;
+  }
+  else if (texte.tag === "ArticlesL454_36EtL454_37") {
+    moisDeDeclaration1 = false;
+  }
+  if (moisDeDeclaration1) {
+    if (rCgi.tag === "Absent") {
+      R.error("NoValue", loc[35]);
+    }
+    else if (rCgi.tag === "Present") {
+      arg = rCgi.value;
+      moisDeDeclaration1__1 = arg[0];
+    }
+    moisDeDeclaration__1 = R.present(moisDeDeclaration1__1.moisDeDeclaration);
+  } else {
+     moisDeDeclaration__1 = R.absent;
+  }
+  moisDeDeclaration__2 = R.present([moisDeDeclaration__1, loc[33]] as const);
+  if (moisDeDeclaration__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (moisDeDeclaration__2.tag === "Present") {
+    arg = moisDeDeclaration__2.value;
+    moisDeDeclaration = arg[0];
+  }
+  return { texte: texte, due: due, taxe: taxe1, moisDeDeclaration: moisDeDeclaration };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let r!: Taxe;
   let result!: Taxe;
@@ -207,9 +536,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let arg!: readonly [Taxe, R.SourcePosition];
   result = taxe({ dateAppreciationIn: R.date(2023, 12, 31), depensesIn: BigInt(1000000), chiffreAffairesAnneePrecedenteIn: BigInt(200000000) });
   result1 = { exoneree: result.exoneree, taux: result.taux, taxe: result.taxe };
-  r__1 = R.present([result1, loc[12]] as const);
+  r__1 = R.present([result1, loc[37]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[36]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -217,7 +546,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!(r.taxe === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[38]);
   }
   return { r: r };
 }
@@ -246,9 +575,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   let grande__1!: R.Option<readonly [Taxe, R.SourcePosition]>;
   result = taxe({ dateAppreciationIn: R.date(2024, 1, 1), depensesIn: BigInt(1234567), chiffreAffairesAnneePrecedenteIn: BigInt(200000000) });
   result1 = { exoneree: result.exoneree, taux: result.taux, taxe: result.taxe };
-  ordinaire__1 = R.present([result1, loc[19]] as const);
+  ordinaire__1 = R.present([result1, loc[44]] as const);
   if (ordinaire__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[39]);
   }
   else if (ordinaire__1.tag === "Present") {
     arg = ordinaire__1.value;
@@ -256,9 +585,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   result__1 = taxe({ dateAppreciationIn: R.date(2025, 6, 1), depensesIn: BigInt(1234567), chiffreAffairesAnneePrecedenteIn: BigInt(50000000) });
   result1__1 = { exoneree: result__1.exoneree, taux: result__1.taux, taxe: result__1.taxe };
-  exoneree__1 = R.present([result1__1, loc[20]] as const);
+  exoneree__1 = R.present([result1__1, loc[45]] as const);
   if (exoneree__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[40]);
   }
   else if (exoneree__1.tag === "Present") {
     arg = exoneree__1.value;
@@ -266,9 +595,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   result__2 = taxe({ dateAppreciationIn: R.date(2026, 12, 31), depensesIn: BigInt(1000000), chiffreAffairesAnneePrecedenteIn: BigInt(76300000) });
   result1__2 = { exoneree: result__2.exoneree, taux: result__2.taux, taxe: result__2.taxe };
-  seuil2026__1 = R.present([result1__2, loc[21]] as const);
+  seuil2026__1 = R.present([result1__2, loc[46]] as const);
   if (seuil2026__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[41]);
   }
   else if (seuil2026__1.tag === "Present") {
     arg = seuil2026__1.value;
@@ -276,9 +605,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   result__3 = taxe({ dateAppreciationIn: R.date(2027, 1, 1), depensesIn: BigInt(1000000), chiffreAffairesAnneePrecedenteIn: BigInt(76300000) });
   result1__3 = { exoneree: result__3.exoneree, taux: result__3.taux, taxe: result__3.taxe };
-  seuil2027__1 = R.present([result1__3, loc[22]] as const);
+  seuil2027__1 = R.present([result1__3, loc[47]] as const);
   if (seuil2027__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[42]);
   }
   else if (seuil2027__1.tag === "Present") {
     arg = seuil2027__1.value;
@@ -286,9 +615,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   result__4 = taxe({ dateAppreciationIn: R.date(2027, 1, 1), depensesIn: BigInt(3000000000), chiffreAffairesAnneePrecedenteIn: BigInt(50000000000) });
   result1__4 = { exoneree: result__4.exoneree, taux: result__4.taux, taxe: result__4.taxe };
-  grande__1 = R.present([result1__4, loc[23]] as const);
+  grande__1 = R.present([result1__4, loc[48]] as const);
   if (grande__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[43]);
   }
   else if (grande__1.tag === "Present") {
     arg = grande__1.value;
@@ -296,25 +625,172 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   if ((!(ordinaire.taxe === BigInt(12346)))) {
     ordinaire;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(exoneree.exoneree && (exoneree.taxe === BigInt(0))))) {
     exoneree;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(seuil2026.taxe === BigInt(10000)))) {
     seuil2026;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(seuil2027.taxe === BigInt(0)))) {
     seuil2027;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(grande.taxe === BigInt(30000000)))) {
     grande;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[53]);
   }
   return { ordinaire: ordinaire, exoneree: exoneree, seuil2026: seuil2026, seuil2027: seuil2027, grande: grande };
+}
+
+export function testTaxeDesDepensesDeLAnnee(testTaxeDesDepensesDeLAnneeIn: TestTaxeDesDepensesDeLAnneeIn): TestTaxeDesDepensesDeLAnnee {
+  let depenses2023!: TaxeDesDepensesDeLAnnee;
+  let result!: TaxeDesDepensesDeLAnnee;
+  let result1!: TaxeDesDepensesDeLAnnee;
+  let depenses2023__1!: R.Option<readonly [TaxeDesDepensesDeLAnnee, R.SourcePosition]>;
+  let arg!: readonly [TaxeDesDepensesDeLAnnee, R.SourcePosition];
+  let depenses2024!: TaxeDesDepensesDeLAnnee;
+  let result__1!: TaxeDesDepensesDeLAnnee;
+  let result1__1!: TaxeDesDepensesDeLAnnee;
+  let depenses2024__1!: R.Option<readonly [TaxeDesDepensesDeLAnnee, R.SourcePosition]>;
+  let petite2024!: TaxeDesDepensesDeLAnnee;
+  let result__2!: TaxeDesDepensesDeLAnnee;
+  let result1__2!: TaxeDesDepensesDeLAnnee;
+  let petite2024__1!: R.Option<readonly [TaxeDesDepensesDeLAnnee, R.SourcePosition]>;
+  let gros!: TaxeDesDepensesDeLAnnee;
+  let result__3!: TaxeDesDepensesDeLAnnee;
+  let result1__3!: TaxeDesDepensesDeLAnnee;
+  let gros__1!: R.Option<readonly [TaxeDesDepensesDeLAnnee, R.SourcePosition]>;
+  let avant!: TaxeDesDepensesDeLAnnee;
+  let result__4!: TaxeDesDepensesDeLAnnee;
+  let result1__4!: TaxeDesDepensesDeLAnnee;
+  let avant__1!: R.Option<readonly [TaxeDesDepensesDeLAnnee, R.SourcePosition]>;
+  let testTaxeDesDepensesDeLAnnee__1!: boolean;
+  let testTaxeDesDepensesDeLAnnee1!: TexteDeLaTaxe;
+  let testTaxeDesDepensesDeLAnnee__2!: boolean;
+  let testTaxeDesDepensesDeLAnnee2!: TexteDeLaTaxe;
+  let testTaxeDesDepensesDeLAnnee__3!: boolean;
+  let testTaxeDesDepensesDeLAnnee3!: TexteDeLaTaxe;
+  result = taxeDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2023), depensesIn: BigInt(5000000), chiffreAffairesAnneeDesDepensesIn: BigInt(200000000), chiffreAffairesAnneePrecedenteIn: BigInt(200000000), assujettiALaTvaIn: true });
+  result1 = { texte: result.texte, due: result.due, taxe: result.taxe, moisDeDeclaration: result.moisDeDeclaration };
+  depenses2023__1 = R.present([result1, loc[59]] as const);
+  if (depenses2023__1.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (depenses2023__1.tag === "Present") {
+    arg = depenses2023__1.value;
+    depenses2023 = arg[0];
+  }
+  result__1 = taxeDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2024), depensesIn: BigInt(5000000), chiffreAffairesAnneeDesDepensesIn: BigInt(200000000), chiffreAffairesAnneePrecedenteIn: BigInt(200000000), assujettiALaTvaIn: true });
+  result1__1 = { texte: result__1.texte, due: result__1.due, taxe: result__1.taxe, moisDeDeclaration: result__1.moisDeDeclaration };
+  depenses2024__1 = R.present([result1__1, loc[60]] as const);
+  if (depenses2024__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (depenses2024__1.tag === "Present") {
+    arg = depenses2024__1.value;
+    depenses2024 = arg[0];
+  }
+  result__2 = taxeDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2024), depensesIn: BigInt(5000000), chiffreAffairesAnneeDesDepensesIn: BigInt(50000000), chiffreAffairesAnneePrecedenteIn: BigInt(50000000), assujettiALaTvaIn: true });
+  result1__2 = { texte: result__2.texte, due: result__2.due, taxe: result__2.taxe, moisDeDeclaration: result__2.moisDeDeclaration };
+  petite2024__1 = R.present([result1__2, loc[61]] as const);
+  if (petite2024__1.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (petite2024__1.tag === "Present") {
+    arg = petite2024__1.value;
+    petite2024 = arg[0];
+  }
+  result__3 = taxeDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2026), depensesIn: BigInt(50000000000), chiffreAffairesAnneeDesDepensesIn: BigInt(90000000000), chiffreAffairesAnneePrecedenteIn: BigInt(90000000000), assujettiALaTvaIn: true });
+  result1__3 = { texte: result__3.texte, due: result__3.due, taxe: result__3.taxe, moisDeDeclaration: result__3.moisDeDeclaration };
+  gros__1 = R.present([result1__3, loc[62]] as const);
+  if (gros__1.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (gros__1.tag === "Present") {
+    arg = gros__1.value;
+    gros = arg[0];
+  }
+  result__4 = taxeDesDepensesDeLAnnee({ anneeDesDepensesIn: BigInt(2000), depensesIn: BigInt(5000000), chiffreAffairesAnneeDesDepensesIn: BigInt(200000000), chiffreAffairesAnneePrecedenteIn: BigInt(200000000), assujettiALaTvaIn: true });
+  result1__4 = { texte: result__4.texte, due: result__4.due, taxe: result__4.taxe, moisDeDeclaration: result__4.moisDeDeclaration };
+  avant__1 = R.present([result1__4, loc[63]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[58]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  testTaxeDesDepensesDeLAnnee1 = depenses2023.texte;
+  if (testTaxeDesDepensesDeLAnnee1.tag === "AucunTexteDeLaTaxe") {
+    testTaxeDesDepensesDeLAnnee__1 = false;
+  }
+  else if (testTaxeDesDepensesDeLAnnee1.tag === "Article302BisMA") {
+    testTaxeDesDepensesDeLAnnee__1 = true;
+  }
+  else if (testTaxeDesDepensesDeLAnnee1.tag === "ArticlesL454_36EtL454_37") {
+    testTaxeDesDepensesDeLAnnee__1 = false;
+  }
+  if ((!testTaxeDesDepensesDeLAnnee__1)) {
+    depenses2023;
+    R.error("AssertionFailed", loc[64]);
+  }
+  if ((!(depenses2023.due && (depenses2023.taxe === BigInt(50000))))) {
+    depenses2023;
+    R.error("AssertionFailed", loc[65]);
+  }
+  if ((!R.eq(loc[67], depenses2023.moisDeDeclaration, R.present(R.date(2024, 3, 1))))) {
+    depenses2023;
+    R.error("AssertionFailed", loc[66]);
+  }
+  testTaxeDesDepensesDeLAnnee2 = depenses2024.texte;
+  if (testTaxeDesDepensesDeLAnnee2.tag === "AucunTexteDeLaTaxe") {
+    testTaxeDesDepensesDeLAnnee__2 = false;
+  }
+  else if (testTaxeDesDepensesDeLAnnee2.tag === "Article302BisMA") {
+    testTaxeDesDepensesDeLAnnee__2 = false;
+  }
+  else if (testTaxeDesDepensesDeLAnnee2.tag === "ArticlesL454_36EtL454_37") {
+    testTaxeDesDepensesDeLAnnee__2 = true;
+  }
+  if ((!testTaxeDesDepensesDeLAnnee__2)) {
+    depenses2024;
+    R.error("AssertionFailed", loc[68]);
+  }
+  if ((!(depenses2024.due && (depenses2024.taxe === BigInt(50000))))) {
+    depenses2024;
+    R.error("AssertionFailed", loc[69]);
+  }
+  if ((!R.eq(loc[71], depenses2024.moisDeDeclaration, R.absent))) {
+    depenses2024;
+    R.error("AssertionFailed", loc[70]);
+  }
+  if ((!((!petite2024.due) && (petite2024.taxe === BigInt(0))))) {
+    petite2024;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(gros.taxe === BigInt(500000000)))) {
+    gros;
+    R.error("AssertionFailed", loc[73]);
+  }
+  testTaxeDesDepensesDeLAnnee3 = avant.texte;
+  if (testTaxeDesDepensesDeLAnnee3.tag === "AucunTexteDeLaTaxe") {
+    testTaxeDesDepensesDeLAnnee__3 = (!avant.due);
+  }
+  else if (testTaxeDesDepensesDeLAnnee3.tag === "Article302BisMA") {
+    testTaxeDesDepensesDeLAnnee__3 = false;
+  }
+  else if (testTaxeDesDepensesDeLAnnee3.tag === "ArticlesL454_36EtL454_37") {
+    testTaxeDesDepensesDeLAnnee__3 = false;
+  }
+  if ((!testTaxeDesDepensesDeLAnnee__3)) {
+    avant;
+    R.error("AssertionFailed", loc[74]);
+  }
+  return { depenses2023: depenses2023, depenses2024: depenses2024, petite2024: petite2024, gros: gros, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -404,6 +880,93 @@ export const __tests: Record<string, () => unknown> = {
     }
     testTaxeTest = testTaxe1;
     return testTaxeTest;
+  },
+  "TestTaxeDesDépensesDeLAnnée": () => {
+    let testTaxeDesDepensesDeLAnnee1!: TestTaxeDesDepensesDeLAnnee;
+    let testTaxeDesDepensesDeLAnneeTest!: TestTaxeDesDepensesDeLAnnee;
+    testTaxeDesDepensesDeLAnnee1 = testTaxeDesDepensesDeLAnnee({  });
+    if ((!R.eq(loc[4], testTaxeDesDepensesDeLAnnee1.depenses2023.texte, R.inj("Article302BisMA", R.UNIT, 1)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.depenses2023.due === true))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[5], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.depenses2023.taxe === BigInt(50000)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTaxeDesDepensesDeLAnnee1.depenses2023.moisDeDeclaration, R.present(R.date(2024, 3, 1))))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[7], "Automatic test for mois_de_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaxeDesDepensesDeLAnnee1.depenses2024.texte, R.inj("ArticlesL454_36EtL454_37", R.UNIT, 2)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.depenses2024.due === true))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[5], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.depenses2024.taxe === BigInt(50000)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTaxeDesDepensesDeLAnnee1.depenses2024.moisDeDeclaration, R.absent))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[7], "Automatic test for mois_de_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaxeDesDepensesDeLAnnee1.petite2024.texte, R.inj("ArticlesL454_36EtL454_37", R.UNIT, 2)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.petite2024.due === false))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[5], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.petite2024.taxe === BigInt(0)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTaxeDesDepensesDeLAnnee1.petite2024.moisDeDeclaration, R.absent))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[7], "Automatic test for mois_de_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaxeDesDepensesDeLAnnee1.gros.texte, R.inj("ArticlesL454_36EtL454_37", R.UNIT, 2)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.gros.due === true))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[5], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.gros.taxe === BigInt(500000000)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTaxeDesDepensesDeLAnnee1.gros.moisDeDeclaration, R.absent))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[7], "Automatic test for mois_de_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaxeDesDepensesDeLAnnee1.avant.texte, R.inj("AucunTexteDeLaTaxe", R.UNIT, 0)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[4], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.avant.due === false))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[5], "Automatic test for due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesDepensesDeLAnnee1.avant.taxe === BigInt(0)))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taxe: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testTaxeDesDepensesDeLAnnee1.avant.moisDeDeclaration, R.absent))) {
+      testTaxeDesDepensesDeLAnnee1;
+      R.error("AssertionFailed", loc[7], "Automatic test for mois_de_déclaration: inconsistency between interpreter and runtime detected");
+    }
+    testTaxeDesDepensesDeLAnneeTest = testTaxeDesDepensesDeLAnnee1;
+    return testTaxeDesDepensesDeLAnneeTest;
   },
 }
 
