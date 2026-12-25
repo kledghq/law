@@ -1,5 +1,7 @@
 > Module Ts2502_2025_declaration
 
+> Usage de Ts2502_declaration_types
+
 ## Formulaire n° 2502-SD 2025, déclaration : Liquidation et régularisation
 
 _Cerfa n° 11824*25, notice n° 50937#24, impots.gouv.fr, retrieved 2026-12-13: 2502-sd_5240.pdf, pages 1 à 2; 2502-sd_5241.pdf, pages 1 à 3._
@@ -35,11 +37,6 @@ périodicité des versements de 2026. Les cases, leurs codes, les taux (4,25 %,
 seuils de périodicité (4 000 €, 10 000 €) ne changent pas.
 
 ```catala-metadata
-déclaration énumération Périodicité:
-  -- Annuelle
-  -- Trimestrielle
-  -- Mensuelle
-
 déclaration champ d'application Liquidation:
   # Lignes 01 à 05 : bases A, A1, A2 (métropole), B et C (DOM).
   entrée base_a contenu argent
@@ -78,7 +75,7 @@ déclaration champ d'application Liquidation:
   résultat ligne_n contenu argent
   résultat ligne_p contenu argent
   résultat ligne_q contenu argent
-  résultat périodicité_de_l_année_suivante contenu Périodicité
+  résultat périodicité_de_l_année_suivante contenu Ts2502_declaration_types.Périodicité
 ```
 
 ### Formulaire

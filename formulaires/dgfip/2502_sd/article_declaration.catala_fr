@@ -1,5 +1,7 @@
 > Module Ts2502_declaration
 
+> Usage de Ts2502_declaration_types
+
 > Usage de Ts2502_2025_declaration
 
 > Usage de Ts2502_2026_declaration
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ts2502_declaration_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -21,6 +25,214 @@ déclaration champ d'application MillésimesDisponibles:
 ```catala
 champ d'application MillésimesDisponibles:
   définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application Liquidation:
+  entrée millésime contenu entier
+  entrée base_a contenu argent
+  entrée base_a1 contenu argent
+  entrée base_a2 contenu argent
+  entrée base_b contenu argent
+  entrée base_c contenu argent
+  entrée pourcentage_d_imposition contenu décimal
+  entrée employeur_article_1679_a contenu booléen
+  entrée acomptes_versés contenu argent
+  entrée solde_déjà_versé contenu argent
+  entrée remboursement_déjà_demandé contenu argent
+  interne champ_2025 contenu optionnel de Ts2502_2025_declaration.Liquidation
+  interne champ_2026 contenu optionnel de Ts2502_2026_declaration.Liquidation
+  résultat ligne_a contenu argent
+  résultat ligne_a1 contenu argent
+  résultat ligne_a2 contenu argent
+  résultat ligne_b contenu argent
+  résultat ligne_c contenu argent
+  résultat ligne_d0 contenu argent
+  résultat ligne_d1 contenu argent
+  résultat ligne_d2 contenu argent
+  résultat ligne_e contenu argent
+  résultat ligne_f contenu argent
+  résultat ligne_g contenu argent
+  résultat ligne_i contenu argent
+  résultat ligne_j contenu argent
+  résultat ligne_k contenu argent
+  résultat ligne_l contenu argent
+  résultat ligne_m contenu argent
+  résultat ligne_n contenu argent
+  résultat ligne_p contenu argent
+  résultat ligne_q contenu argent
+  résultat périodicité_de_l_année_suivante contenu Ts2502_declaration_types.Périodicité
+```
+
+```catala
+champ d'application Liquidation:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ts2502_2025_declaration.Liquidation avec {
+      -- base_a: base_a
+      -- base_a1: base_a1
+      -- base_a2: base_a2
+      -- base_b: base_b
+      -- base_c: base_c
+      -- pourcentage_d_imposition: pourcentage_d_imposition
+      -- employeur_article_1679_a: employeur_article_1679_a
+      -- acomptes_versés: acomptes_versés
+      -- solde_déjà_versé: solde_déjà_versé
+      -- remboursement_déjà_demandé: remboursement_déjà_demandé
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ts2502_2026_declaration.Liquidation avec {
+      -- base_a: base_a
+      -- base_a1: base_a1
+      -- base_a2: base_a2
+      -- base_b: base_b
+      -- base_c: base_c
+      -- pourcentage_d_imposition: pourcentage_d_imposition
+      -- employeur_article_1679_a: employeur_article_1679_a
+      -- acomptes_versés: acomptes_versés
+      -- solde_déjà_versé: solde_déjà_versé
+      -- remboursement_déjà_demandé: remboursement_déjà_demandé
+    }) sinon Absent
+  définition ligne_a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_a
+      -- Absent: impossible
+  définition ligne_a1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_a1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_a1
+      -- Absent: impossible
+  définition ligne_a2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_a2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_a2
+      -- Absent: impossible
+  définition ligne_b égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_b
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_b
+      -- Absent: impossible
+  définition ligne_c égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_c
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_c
+      -- Absent: impossible
+  définition ligne_d0 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_d0
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_d0
+      -- Absent: impossible
+  définition ligne_d1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_d1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_d1
+      -- Absent: impossible
+  définition ligne_d2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_d2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_d2
+      -- Absent: impossible
+  définition ligne_e égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_e
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_e
+      -- Absent: impossible
+  définition ligne_f égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_f
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_f
+      -- Absent: impossible
+  définition ligne_g égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_g
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_g
+      -- Absent: impossible
+  définition ligne_i égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_i
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_i
+      -- Absent: impossible
+  définition ligne_j égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_j
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_j
+      -- Absent: impossible
+  définition ligne_k égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_k
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_k
+      -- Absent: impossible
+  définition ligne_l égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_l
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_l
+      -- Absent: impossible
+  définition ligne_m égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m
+      -- Absent: impossible
+  définition ligne_n égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_n
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_n
+      -- Absent: impossible
+  définition ligne_p égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_p
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_p
+      -- Absent: impossible
+  définition ligne_q égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_q
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_q
+      -- Absent: impossible
+  définition périodicité_de_l_année_suivante égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.périodicité_de_l_année_suivante
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.périodicité_de_l_année_suivante
+      -- Absent: impossible
 ```
 
 ```catala-metadata
@@ -95,6 +307,107 @@ déclaration champ d'application TestMillésimesDisponibles:
 champ d'application TestMillésimesDisponibles:
   définition r égal à résultat de MillésimesDisponibles
   assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLiquidation:
+  résultat d_2025 contenu Liquidation
+  résultat m_2025 contenu Ts2502_2025_declaration.Liquidation
+  résultat d_2026 contenu Liquidation
+  résultat m_2026 contenu Ts2502_2026_declaration.Liquidation
+
+champ d'application TestLiquidation:
+  définition d_2025 égal à résultat de Liquidation avec {
+    -- millésime: 2025
+    -- base_a: 30 000 000 €
+    -- base_a1: 30 000 000 €
+    -- base_a2: 30 000 000 €
+    -- base_b: 30 000 000 €
+    -- base_c: 30 000 000 €
+    -- pourcentage_d_imposition: 0,5
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 30 000 000 €
+    -- remboursement_déjà_demandé: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ts2502_2025_declaration.Liquidation avec {
+    -- base_a: 30 000 000 €
+    -- base_a1: 30 000 000 €
+    -- base_a2: 30 000 000 €
+    -- base_b: 30 000 000 €
+    -- base_c: 30 000 000 €
+    -- pourcentage_d_imposition: 0,5
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 30 000 000 €
+    -- remboursement_déjà_demandé: 30 000 000 €
+  }
+  assertion d_2025.ligne_a = m_2025.ligne_a
+  assertion d_2025.ligne_a1 = m_2025.ligne_a1
+  assertion d_2025.ligne_a2 = m_2025.ligne_a2
+  assertion d_2025.ligne_b = m_2025.ligne_b
+  assertion d_2025.ligne_c = m_2025.ligne_c
+  assertion d_2025.ligne_d0 = m_2025.ligne_d0
+  assertion d_2025.ligne_d1 = m_2025.ligne_d1
+  assertion d_2025.ligne_d2 = m_2025.ligne_d2
+  assertion d_2025.ligne_e = m_2025.ligne_e
+  assertion d_2025.ligne_f = m_2025.ligne_f
+  assertion d_2025.ligne_g = m_2025.ligne_g
+  assertion d_2025.ligne_i = m_2025.ligne_i
+  assertion d_2025.ligne_j = m_2025.ligne_j
+  assertion d_2025.ligne_k = m_2025.ligne_k
+  assertion d_2025.ligne_l = m_2025.ligne_l
+  assertion d_2025.ligne_m = m_2025.ligne_m
+  assertion d_2025.ligne_n = m_2025.ligne_n
+  assertion d_2025.ligne_p = m_2025.ligne_p
+  assertion d_2025.ligne_q = m_2025.ligne_q
+  assertion d_2025.périodicité_de_l_année_suivante = m_2025.périodicité_de_l_année_suivante
+  définition d_2026 égal à résultat de Liquidation avec {
+    -- millésime: 2026
+    -- base_a: 30 000 000 €
+    -- base_a1: 30 000 000 €
+    -- base_a2: 30 000 000 €
+    -- base_b: 30 000 000 €
+    -- base_c: 30 000 000 €
+    -- pourcentage_d_imposition: 0,5
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 30 000 000 €
+    -- remboursement_déjà_demandé: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ts2502_2026_declaration.Liquidation avec {
+    -- base_a: 30 000 000 €
+    -- base_a1: 30 000 000 €
+    -- base_a2: 30 000 000 €
+    -- base_b: 30 000 000 €
+    -- base_c: 30 000 000 €
+    -- pourcentage_d_imposition: 0,5
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 30 000 000 €
+    -- remboursement_déjà_demandé: 30 000 000 €
+  }
+  assertion d_2026.ligne_a = m_2026.ligne_a
+  assertion d_2026.ligne_a1 = m_2026.ligne_a1
+  assertion d_2026.ligne_a2 = m_2026.ligne_a2
+  assertion d_2026.ligne_b = m_2026.ligne_b
+  assertion d_2026.ligne_c = m_2026.ligne_c
+  assertion d_2026.ligne_d0 = m_2026.ligne_d0
+  assertion d_2026.ligne_d1 = m_2026.ligne_d1
+  assertion d_2026.ligne_d2 = m_2026.ligne_d2
+  assertion d_2026.ligne_e = m_2026.ligne_e
+  assertion d_2026.ligne_f = m_2026.ligne_f
+  assertion d_2026.ligne_g = m_2026.ligne_g
+  assertion d_2026.ligne_i = m_2026.ligne_i
+  assertion d_2026.ligne_j = m_2026.ligne_j
+  assertion d_2026.ligne_k = m_2026.ligne_k
+  assertion d_2026.ligne_l = m_2026.ligne_l
+  assertion d_2026.ligne_m = m_2026.ligne_m
+  assertion d_2026.ligne_n = m_2026.ligne_n
+  assertion d_2026.ligne_p = m_2026.ligne_p
+  assertion d_2026.ligne_q = m_2026.ligne_q
+  assertion d_2026.périodicité_de_l_année_suivante = m_2026.périodicité_de_l_année_suivante
 ```
 
 ```catala

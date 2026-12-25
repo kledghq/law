@@ -1,0 +1,16 @@
+> Module Ts2502_declaration_types
+
+## Formulaire n° 2502-SD, déclaration : Liquidation et régularisation, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ts2502_2025_declaration, Ts2502_2026_declaration) les prend ici, de sorte
+qu'un champ d'application qui choisit le millésime (module de la partie, à
+côté de celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération Périodicité:
+  -- Annuelle
+  -- Trimestrielle
+  -- Mensuelle
+```
