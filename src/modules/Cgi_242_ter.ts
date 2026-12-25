@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  declarationDeLAnnee,
   declarationIFU,
   texteApplicable,
 } from '../generated/Cgi_242_ter.js'
 export type {
+  DeclarationDeLAnnee,
+  DeclarationDeLAnneeIn,
   DeclarationIFU,
   DeclarationIFUIn,
   TexteApplicable,

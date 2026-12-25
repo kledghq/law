@@ -1,5 +1,8 @@
 > Module Cgi_242_ter
 
+> Usage de Cgian3_49_d
+> Usage de Cgian3_49_i
+
 ## Code général des impôts, article 242 ter
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XIX : Déclaration des revenus de capitaux mobiliers (IFU)_
@@ -19,6 +22,15 @@ Les 1 bis (prêts de titres) et 3 (contrats de prêt) ne sont pas écrits.
 Trois versions depuis le 2018-01-01, qui ne diffèrent que par la liste des
 exonérations de l'article 157 visées au 1°, laissée à l'appelant. Avant
 2018, pas de règle.
+
+Le champ DéclarationDeLAnnée chaîne, pour les revenus de capitaux mobiliers
+payés dans une année, l'obligation de déclaration du présent article lue au
+31 décembre de cette année, son dernier jour de dépôt (annexe III, article
+49 D, module Cgian3_49_d) et la remise de l'état au bénéficiaire (annexe
+III, article 49 I, module Cgian3_49_i), lus au 1er janvier de l'année
+suivante, celle du dépôt. Lecture retenue : la copie au bénéficiaire est due
+quand le présent article la prévoit et que l'article 49 I la règle. Sans
+rédaction de l'un des trois textes ces jours-là, applicable est faux.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -47,6 +59,23 @@ déclaration champ d'application DéclarationIFU:
   résultat copie_au_bénéficiaire contenu booléen
   résultat procédé_informatique_obligatoire contenu booléen
   résultat individualiser_abattement_40 contenu booléen
+
+déclaration champ d'application DéclarationDeLAnnée:
+  # Année des paiements.
+  entrée année contenu entier
+  entrée revenus_de_capitaux_mobiliers_payés contenu booléen
+  entrée uniquement_produits_exonérés_157 contenu booléen
+  entrée uniquement_distributions_intra_groupe contenu booléen
+  interne fin_d_année contenu date
+  interne jour_du_dépôt contenu date
+  interne ifu contenu DéclarationIFU
+  interne dépôt contenu Cgian3_49_d.Dépôt
+  interne remise contenu Cgian3_49_i.RemiseAuClient
+  résultat applicable contenu booléen
+  résultat déclaration_requise contenu booléen
+  résultat procédé_informatique_obligatoire contenu booléen
+  résultat copie_au_bénéficiaire contenu booléen
+  résultat date_limite contenu date
 ```
 
 ### Texte applicable
@@ -198,6 +227,31 @@ champ d'application DéclarationIFU:
   définition individualiser_abattement_40 égal à déclaration_requise
 ```
 
+### Déclaration des paiements d'une année, son dépôt et sa copie
+
+```catala
+champ d'application DéclarationDeLAnnée:
+  définition fin_d_année égal à Date.depuis_année_mois_jour de année, 12, 31
+  définition jour_du_dépôt égal à Date.depuis_année_mois_jour de (année + 1), 1, 1
+  définition ifu égal à résultat de DéclarationIFU avec {
+    -- date_appréciation: fin_d_année
+    -- revenus_de_capitaux_mobiliers_payés: revenus_de_capitaux_mobiliers_payés
+    -- uniquement_produits_exonérés_157: uniquement_produits_exonérés_157
+    -- uniquement_distributions_intra_groupe: uniquement_distributions_intra_groupe }
+  définition dépôt égal à résultat de Cgian3_49_d.Dépôt avec {
+    -- date_appréciation: jour_du_dépôt -- année_des_paiements: année }
+  définition remise égal à résultat de Cgian3_49_i.RemiseAuClient avec {
+    -- date_appréciation: jour_du_dépôt }
+  définition applicable égal à
+    ifu.applicable et dépôt.applicable et remise.applicable
+  définition déclaration_requise égal à applicable et ifu.déclaration_requise
+  définition procédé_informatique_obligatoire égal à
+    applicable et ifu.procédé_informatique_obligatoire
+  définition copie_au_bénéficiaire égal à
+    applicable et ifu.copie_au_bénéficiaire et remise.état_remis_au_client
+  définition date_limite égal à dépôt.date_limite
+```
+
 ### Tests
 
 ```catala
@@ -263,4 +317,37 @@ champ d'application TestIFU:
   assertion non livret.déclaration_requise et non groupe.déclaration_requise
   assertion v2019 sous forme Cgi242ter_2019_06_08
   assertion v2023 sous forme Cgi242ter_2023_06_03
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDeLAnnée:
+  résultat an_2025 contenu DéclarationDeLAnnée
+  résultat an_2018 contenu DéclarationDeLAnnée
+  résultat sans_paiement contenu DéclarationDeLAnnée
+  résultat an_2017 contenu DéclarationDeLAnnée
+
+champ d'application TestDéclarationDeLAnnée:
+  définition an_2025 égal à résultat de DéclarationDeLAnnée avec {
+    -- année: 2025 -- revenus_de_capitaux_mobiliers_payés: vrai
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: faux }
+  définition an_2018 égal à résultat de DéclarationDeLAnnée avec {
+    -- année: 2018 -- revenus_de_capitaux_mobiliers_payés: vrai
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: faux }
+  définition sans_paiement égal à résultat de DéclarationDeLAnnée avec {
+    -- année: 2025 -- revenus_de_capitaux_mobiliers_payés: faux
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: faux }
+  définition an_2017 égal à résultat de DéclarationDeLAnnée avec {
+    -- année: 2017 -- revenus_de_capitaux_mobiliers_payés: vrai
+    -- uniquement_produits_exonérés_157: faux
+    -- uniquement_distributions_intra_groupe: faux }
+  assertion an_2025.applicable et an_2025.déclaration_requise
+  assertion an_2025.copie_au_bénéficiaire
+  assertion an_2025.date_limite = |2026-02-15|
+  assertion an_2018.applicable
+  assertion non sans_paiement.déclaration_requise
+  assertion non an_2017.applicable et non an_2017.déclaration_requise
 ```
