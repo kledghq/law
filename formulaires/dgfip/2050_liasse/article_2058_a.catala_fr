@@ -1,0 +1,312 @@
+> Module F2050_2058_a
+
+> Usage de F2050_2025_2058_a
+
+> Usage de F2050_2026_2058_a
+
+## Formulaire n° 2050-LIASSE, tableau n° 2058-A-SD : Détermination du résultat fiscal, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2058_a, F2050_2026_2058_a). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application RésultatFiscal:
+  entrée millésime contenu entier
+  entrée résultat_comptable contenu argent
+  entrée ligne_wb contenu argent
+  entrée charges_non_admises contenu liste de argent
+  entrée provisions_amendes_charges_financières contenu liste de argent
+  entrée quotes_parts contenu liste de argent
+  entrée autres_réintégrations contenu liste de argent
+  entrée abattements_et_exonérations contenu liste de argent
+  entrée autres_déductions contenu liste de argent
+  entrée report_en_arrière_demandé contenu argent
+  entrée bénéfice_exercice_précédent contenu argent
+  entrée déficits_antérieurs contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2058_a.RésultatFiscal
+  interne champ_2026 contenu optionnel de F2050_2026_2058_a.RésultatFiscal
+  résultat ligne_wa contenu argent
+  résultat ligne_xe contenu argent
+  résultat ligne_xw contenu argent
+  résultat ligne_k7 contenu argent
+  résultat ligne_wr contenu argent
+  résultat ligne_ws contenu argent
+  résultat ligne_xf contenu argent
+  résultat ligne_xh contenu argent
+  résultat ligne_xi contenu argent
+  résultat ligne_xj contenu argent
+  résultat plafond_report_en_arrière contenu argent
+  résultat ligne_zl contenu argent
+  résultat plafond_imputation contenu argent
+  résultat ligne_xl contenu argent
+  résultat ligne_xn contenu argent
+  résultat ligne_xo contenu argent
+```
+
+```catala
+champ d'application RésultatFiscal:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2058_a.RésultatFiscal avec {
+      -- résultat_comptable: résultat_comptable
+      -- ligne_wb: ligne_wb
+      -- charges_non_admises: charges_non_admises
+      -- provisions_amendes_charges_financières: provisions_amendes_charges_financières
+      -- quotes_parts: quotes_parts
+      -- autres_réintégrations: autres_réintégrations
+      -- abattements_et_exonérations: abattements_et_exonérations
+      -- autres_déductions: autres_déductions
+      -- report_en_arrière_demandé: report_en_arrière_demandé
+      -- bénéfice_exercice_précédent: bénéfice_exercice_précédent
+      -- déficits_antérieurs: déficits_antérieurs
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2058_a.RésultatFiscal avec {
+      -- résultat_comptable: résultat_comptable
+      -- ligne_wb: ligne_wb
+      -- charges_non_admises: charges_non_admises
+      -- provisions_amendes_charges_financières: provisions_amendes_charges_financières
+      -- quotes_parts: quotes_parts
+      -- autres_réintégrations: autres_réintégrations
+      -- abattements_et_exonérations: abattements_et_exonérations
+      -- autres_déductions: autres_déductions
+      -- report_en_arrière_demandé: report_en_arrière_demandé
+      -- bénéfice_exercice_précédent: bénéfice_exercice_précédent
+      -- déficits_antérieurs: déficits_antérieurs
+    }) sinon Absent
+  définition ligne_wa égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_wa
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_wa
+      -- Absent: impossible
+  définition ligne_xe égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xe
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xe
+      -- Absent: impossible
+  définition ligne_xw égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xw
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xw
+      -- Absent: impossible
+  définition ligne_k7 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_k7
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_k7
+      -- Absent: impossible
+  définition ligne_wr égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_wr
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_wr
+      -- Absent: impossible
+  définition ligne_ws égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ws
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ws
+      -- Absent: impossible
+  définition ligne_xf égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xf
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xf
+      -- Absent: impossible
+  définition ligne_xh égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xh
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xh
+      -- Absent: impossible
+  définition ligne_xi égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xi
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xi
+      -- Absent: impossible
+  définition ligne_xj égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xj
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xj
+      -- Absent: impossible
+  définition plafond_report_en_arrière égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.plafond_report_en_arrière
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.plafond_report_en_arrière
+      -- Absent: impossible
+  définition ligne_zl égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_zl
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_zl
+      -- Absent: impossible
+  définition plafond_imputation égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.plafond_imputation
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.plafond_imputation
+      -- Absent: impossible
+  définition ligne_xl égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xl
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xl
+      -- Absent: impossible
+  définition ligne_xn égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xn
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xn
+      -- Absent: impossible
+  définition ligne_xo égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xo
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xo
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRésultatFiscal:
+  résultat d_2025 contenu RésultatFiscal
+  résultat m_2025 contenu F2050_2025_2058_a.RésultatFiscal
+  résultat d_2026 contenu RésultatFiscal
+  résultat m_2026 contenu F2050_2026_2058_a.RésultatFiscal
+
+champ d'application TestRésultatFiscal:
+  définition d_2025 égal à résultat de RésultatFiscal avec {
+    -- millésime: 2025
+    -- résultat_comptable: 30 000 000 €
+    -- ligne_wb: 30 000 000 €
+    -- charges_non_admises: [30 000 000 €]
+    -- provisions_amendes_charges_financières: [30 000 000 €]
+    -- quotes_parts: [30 000 000 €]
+    -- autres_réintégrations: [30 000 000 €]
+    -- abattements_et_exonérations: [30 000 000 €]
+    -- autres_déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2058_a.RésultatFiscal avec {
+    -- résultat_comptable: 30 000 000 €
+    -- ligne_wb: 30 000 000 €
+    -- charges_non_admises: [30 000 000 €]
+    -- provisions_amendes_charges_financières: [30 000 000 €]
+    -- quotes_parts: [30 000 000 €]
+    -- autres_réintégrations: [30 000 000 €]
+    -- abattements_et_exonérations: [30 000 000 €]
+    -- autres_déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  assertion d_2025.ligne_wa = m_2025.ligne_wa
+  assertion d_2025.ligne_xe = m_2025.ligne_xe
+  assertion d_2025.ligne_xw = m_2025.ligne_xw
+  assertion d_2025.ligne_k7 = m_2025.ligne_k7
+  assertion d_2025.ligne_wr = m_2025.ligne_wr
+  assertion d_2025.ligne_ws = m_2025.ligne_ws
+  assertion d_2025.ligne_xf = m_2025.ligne_xf
+  assertion d_2025.ligne_xh = m_2025.ligne_xh
+  assertion d_2025.ligne_xi = m_2025.ligne_xi
+  assertion d_2025.ligne_xj = m_2025.ligne_xj
+  assertion d_2025.plafond_report_en_arrière = m_2025.plafond_report_en_arrière
+  assertion d_2025.ligne_zl = m_2025.ligne_zl
+  assertion d_2025.plafond_imputation = m_2025.plafond_imputation
+  assertion d_2025.ligne_xl = m_2025.ligne_xl
+  assertion d_2025.ligne_xn = m_2025.ligne_xn
+  assertion d_2025.ligne_xo = m_2025.ligne_xo
+  définition d_2026 égal à résultat de RésultatFiscal avec {
+    -- millésime: 2026
+    -- résultat_comptable: 30 000 000 €
+    -- ligne_wb: 30 000 000 €
+    -- charges_non_admises: [30 000 000 €]
+    -- provisions_amendes_charges_financières: [30 000 000 €]
+    -- quotes_parts: [30 000 000 €]
+    -- autres_réintégrations: [30 000 000 €]
+    -- abattements_et_exonérations: [30 000 000 €]
+    -- autres_déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2058_a.RésultatFiscal avec {
+    -- résultat_comptable: 30 000 000 €
+    -- ligne_wb: 30 000 000 €
+    -- charges_non_admises: [30 000 000 €]
+    -- provisions_amendes_charges_financières: [30 000 000 €]
+    -- quotes_parts: [30 000 000 €]
+    -- autres_réintégrations: [30 000 000 €]
+    -- abattements_et_exonérations: [30 000 000 €]
+    -- autres_déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  assertion d_2026.ligne_wa = m_2026.ligne_wa
+  assertion d_2026.ligne_xe = m_2026.ligne_xe
+  assertion d_2026.ligne_xw = m_2026.ligne_xw
+  assertion d_2026.ligne_k7 = m_2026.ligne_k7
+  assertion d_2026.ligne_wr = m_2026.ligne_wr
+  assertion d_2026.ligne_ws = m_2026.ligne_ws
+  assertion d_2026.ligne_xf = m_2026.ligne_xf
+  assertion d_2026.ligne_xh = m_2026.ligne_xh
+  assertion d_2026.ligne_xi = m_2026.ligne_xi
+  assertion d_2026.ligne_xj = m_2026.ligne_xj
+  assertion d_2026.plafond_report_en_arrière = m_2026.plafond_report_en_arrière
+  assertion d_2026.ligne_zl = m_2026.ligne_zl
+  assertion d_2026.plafond_imputation = m_2026.plafond_imputation
+  assertion d_2026.ligne_xl = m_2026.ligne_xl
+  assertion d_2026.ligne_xn = m_2026.ligne_xn
+  assertion d_2026.ligne_xo = m_2026.ligne_xo
+```
