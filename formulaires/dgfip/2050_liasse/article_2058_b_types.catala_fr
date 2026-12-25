@@ -1,0 +1,63 @@
+> Module F2050_2058_b_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2058-B-SD : Déficits, indemnités pour congés à payer et provisions non déductibles, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2058_b, F2050_2026_2058_b) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération NatureDuCadreIII:
+  # Indemnités pour congés à payer, charges sociales et fiscales
+  # correspondantes (régime de l'article 39-1-1° bis, alinéa 2).
+  -- CongésÀPayer
+  -- ProvisionsPourRisquesEtCharges
+  -- ProvisionsPourDépréciation
+  -- ChargesÀPayer
+
+déclaration énumération CaseDuCadreIII:
+  -- CaseZV
+  -- CaseZW
+  -- Case8X
+  -- Case8Y
+  -- Case8Z
+  -- Case9A
+  -- Case9B
+  -- Case9C
+  -- Case9D
+  -- Case9E
+  -- Case9F
+  -- Case9G
+  -- Case9H
+  -- Case9J
+  -- Case9K
+  -- Case9L
+  -- Case9M
+  -- Case9N
+  -- Case9P
+  -- Case9R
+  -- Case9S
+  -- Case9T
+
+déclaration structure LigneDuCadreIII:
+  donnée dotation contenu CaseDuCadreIII
+  donnée reprise contenu CaseDuCadreIII
+
+déclaration énumération CaseDesDéficits:
+  # K4
+  -- CaseK4
+  # K4 bis
+  -- CaseK4Bis
+  # K4 ter
+  -- CaseK4Ter
+  # K5
+  -- CaseK5
+  # K6
+  -- CaseK6
+  # YJ
+  -- CaseYJ
+  # YK
+  -- CaseYK
+```

@@ -2,6 +2,8 @@
 // of the module, without its test scopes. Do not edit.
 export {
   cadreIIEtComposants,
+  casesDesDeficits,
+  casesDuCadreIII,
   millesimesDisponibles,
   provisionsNonDeductibles,
   suiviDesDeficits,
@@ -9,6 +11,10 @@ export {
 export type {
   CadreIIEtComposants,
   CadreIIEtComposantsIn,
+  CasesDesDeficits,
+  CasesDesDeficitsIn,
+  CasesDuCadreIII,
+  CasesDuCadreIIIIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   ProvisionsNonDeductibles,
