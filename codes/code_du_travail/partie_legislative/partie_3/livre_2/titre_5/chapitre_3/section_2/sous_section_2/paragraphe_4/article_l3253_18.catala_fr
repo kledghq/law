@@ -1,0 +1,141 @@
+> Module Travail_l3253_18
+
+> Usage de Ags_taux
+> Usage de Travail_l5422_9
+
+## Code du travail, article L3253-18
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre V : Protection du salaire ; Chapitre III : Privilèges et assurance ; Section 2 : Privilèges et assurance en cas de procédure de sauvegarde, de redressement ou de liquidation judiciaire ; Sous-section 2 : Assurance contre le risque de non-paiement ; Paragraphe 4 : Financement._
+
+**What this article computes.** Cotisation donne la cotisation de
+l'employeur à l'assurance de garantie des salaires (AGS) : son assiette est
+celle des contributions d'assurance chômage (article L. 5422-9, dans la
+limite du multiple du plafond que fixe le texte des partenaires sociaux du
+jour), son taux celui que fixe le conseil d'administration de l'AGS
+(accords/ags_taux_de_cotisation), le montant arrondi au centime. Rédaction du
+1er mai 2008 seule tenue ; avant, pas de règle. Le recouvrement (second
+alinéa) n'est pas écrit.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill325318_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Cotisation:
+  entrée date_appréciation contenu date
+  entrée rémunération_brute contenu argent
+  # Plafond de l'article L. 241-3 du code de la sécurité sociale pour la
+  # période.
+  entrée plafond_sécurité_sociale contenu argent
+  interne texte contenu Texte
+  interne chômage contenu Travail_l5422_9.ContributionEmployeur
+  interne taux_ags contenu Ags_taux.TauxCotisation
+  # L'article, l'assiette des contributions d'assurance chômage et un taux de
+  # l'AGS s'appliquent.
+  résultat applicable contenu booléen
+  résultat assiette contenu argent
+  résultat taux contenu décimal
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaill325318_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018767219
+
+L'assurance est financée par des cotisations des employeurs assises sur les
+rémunérations servant de base au calcul des contributions au régime
+d'assurance-chômage.
+
+Le recouvrement, le contrôle de ces cotisations et leur contentieux suivent
+les règles prévues à l'article L. 5422-16.
+
+```catala
+champ d'application Cotisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition chômage égal à
+    résultat de Travail_l5422_9.ContributionEmployeur avec {
+      -- date_appréciation: date_appréciation
+      -- rémunération_brute: rémunération_brute
+      -- plafond_sécurité_sociale: plafond_sécurité_sociale }
+  définition taux_ags égal à
+    résultat de Ags_taux.TauxCotisation avec {
+      -- date_appréciation: date_appréciation }
+  définition applicable égal à
+    texte sous forme Travaill325318_2008_05_01 et chômage.applicable
+    et taux_ags.applicable
+  # « des cotisations des employeurs assises sur les rémunérations servant de
+  # base au calcul des contributions au régime d'assurance-chômage ».
+  définition assiette égal à si applicable alors chômage.assiette sinon 0 €
+  définition taux égal à si applicable alors taux_ags.taux sinon 0,0
+  définition cotisation égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisation:
+  résultat avant contenu Cotisation
+  résultat juin2024 contenu Cotisation
+  résultat juillet2024 contenu Cotisation
+  résultat r2026 contenu Cotisation
+  résultat grande contenu Cotisation
+
+champ d'application TestCotisation:
+  # Pas d'assiette d'assurance chômage tenue avant 2019.
+  définition avant égal à résultat de Cotisation avec {
+    -- date_appréciation: |2018-12-31|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 311 € }
+  définition juin2024 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2024-06-30|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 864 € }
+  définition juillet2024 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2024-07-01|
+    -- rémunération_brute: 3 000 € -- plafond_sécurité_sociale: 3 864 € }
+  définition r2026 égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération_brute: 20 000 € -- plafond_sécurité_sociale: 4 005 € }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de Cotisation avec {
+    -- date_appréciation: |2026-03-01|
+    -- rémunération_brute: 30 000 000 € -- plafond_sécurité_sociale: 10 000 000 € }
+  assertion non avant.applicable
+  assertion avant.cotisation = 0 €
+  assertion juin2024.taux = 0,20 %
+  assertion juin2024.cotisation = 6 €
+  assertion juillet2024.taux = 0,25 %
+  assertion juillet2024.cotisation = 7,50 €
+  # Quatre plafonds : 16 020 € à 0,25 %.
+  assertion r2026.assiette = 16 020 €
+  assertion r2026.cotisation = 40,05 €
+  assertion grande.cotisation = 75 000 €
+```
