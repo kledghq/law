@@ -1,5 +1,9 @@
 > Module Securite_sociale_l137_35
 > Usage de Securite_sociale_l137_32
+> Usage de Securite_sociale_l137_30
+> Usage de Securite_sociale_l651_1
+> Usage de Securite_sociale_l651_3
+> Usage de Securite_sociale_l651_5_3
 
 ## Code de la sécurité sociale, article L137-35
 
@@ -22,6 +26,19 @@ titre de laquelle la contribution est due, comme pour l'article L137-32 ;
 millions d'euros n'oblige pas à déclarer ; les majorations sont arrondies au
 centime. Jusqu'au 13 juin 2018, la règle était à l'article L651-5-3 (module
 Securite_sociale_l651_5_3). Avant le 14 juin 2018, aucune règle ici.
+
+Le champ C3SDeLAnnée chaîne la contribution sociale de solidarité des
+sociétés d'une année, lue au 1er janvier de l'année sur le chiffre
+d'affaires de l'année précédente : la forme redevable (article L137-30), la
+contribution (L137-32) et sa déclaration et son paiement (présent article) à
+compter du 14 juin 2018 ; avant, les articles L651-1, L651-3 et L651-5-3
+qu'ils reprennent (modules Securite_sociale_l651_1, Securite_sociale_l651_3,
+Securite_sociale_l651_5_3). Le résultat texte dit lesquels ; sans rédaction
+de l'un des trois ce jour-là, AucunTexteDeLaC3S et des montants nuls. Une
+forme juridique non visée (Autre) n'est pas redevable ; l'assiette, la
+contribution et la déclaration sont nulles pour une forme non redevable.
+Lecture retenue : la déclaration est dématérialisée et rien n'est versé
+autrement.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -46,6 +63,27 @@ déclaration champ d'application DéclarationEtPaiement:
   résultat date_limite contenu date
   résultat majoration_déclaration contenu argent
   résultat majoration_paiement contenu argent
+
+déclaration énumération TexteDeLaC3S:
+  -- AucunTexteDeLaC3S
+  -- ArticlesL651_1_L651_3_L651_5_3
+  -- ArticlesL137_30_L137_32_L137_35
+
+déclaration champ d'application C3SDeLAnnée:
+  entrée année contenu entier
+  entrée forme_juridique contenu Securite_sociale_l137_30.FormeJuridique
+  # Chiffre d'affaires de l'année précédente.
+  entrée chiffre_affaires contenu argent
+  interne premier_janvier contenu date
+  interne récent contenu booléen
+  résultat texte contenu TexteDeLaC3S
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat abattement contenu argent
+  résultat assiette contenu argent
+  résultat contribution contenu argent
+  résultat déclaration_requise contenu booléen
+  résultat date_limite contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -114,6 +152,123 @@ champ d'application DéclarationEtPaiement:
     si tenue alors sommes_versées_autrement * 0,2 % sinon 0 €
 ```
 
+### Contribution sociale de solidarité des sociétés d'une année
+
+```catala
+champ d'application C3SDeLAnnée:
+  définition premier_janvier égal à Date.depuis_année_mois_jour de année, 1, 1
+  définition récent égal à
+    non ((résultat de Securite_sociale_l137_30.TexteApplicable avec
+      { -- date_appréciation: premier_janvier }).texte
+      sous forme Securite_sociale_l137_30.Texte.AucunTexte)
+  définition texte égal à
+    si récent alors
+      (si (résultat de Securite_sociale_l137_32.TexteApplicable avec
+            { -- date_appréciation: premier_janvier }).texte
+          sous forme Securite_sociale_l137_32.Texte.AucunTexte
+          ou (résultat de TexteApplicable avec
+            { -- date_appréciation: premier_janvier }).texte sous forme AucunTexte
+       alors AucunTexteDeLaC3S sinon ArticlesL137_30_L137_32_L137_35)
+    sinon
+      (si (résultat de Securite_sociale_l651_1.TexteApplicable avec
+            { -- date_appréciation: premier_janvier }).texte
+          sous forme Securite_sociale_l651_1.Texte.AucunTexte
+          ou (résultat de Securite_sociale_l651_3.TexteApplicable avec
+            { -- date_appréciation: premier_janvier }).texte
+          sous forme Securite_sociale_l651_3.Texte.AucunTexte
+          ou (résultat de Securite_sociale_l651_5_3.TexteApplicable avec
+            { -- date_appréciation: premier_janvier }).texte
+          sous forme Securite_sociale_l651_5_3.Texte.AucunTexte
+       alors AucunTexteDeLaC3S sinon ArticlesL651_1_L651_3_L651_5_3)
+  définition redevable égal à
+    selon texte sous forme
+    -- AucunTexteDeLaC3S: faux
+    -- ArticlesL137_30_L137_32_L137_35:
+      (résultat de Securite_sociale_l137_30.FormeVisée avec {
+        -- date_appréciation: premier_janvier -- forme_juridique: forme_juridique }).redevable
+    -- ArticlesL651_1_L651_3_L651_5_3:
+      (résultat de Securite_sociale_l651_1.FormeVisée avec {
+        -- date_appréciation: premier_janvier
+        -- forme_juridique:
+          (selon forme_juridique sous forme
+           -- Securite_sociale_l137_30.FormeJuridique.SA: Securite_sociale_l651_1.FormeJuridique.SA
+           -- Securite_sociale_l137_30.FormeJuridique.SAS: Securite_sociale_l651_1.FormeJuridique.SAS
+           -- Securite_sociale_l137_30.FormeJuridique.SASU: Securite_sociale_l651_1.FormeJuridique.SASU
+           -- Securite_sociale_l137_30.FormeJuridique.SELAS: Securite_sociale_l651_1.FormeJuridique.SELAS
+           -- Securite_sociale_l137_30.FormeJuridique.SARL: Securite_sociale_l651_1.FormeJuridique.SARL
+           -- Securite_sociale_l137_30.FormeJuridique.EURL: Securite_sociale_l651_1.FormeJuridique.EURL
+           -- Securite_sociale_l137_30.FormeJuridique.SELARL: Securite_sociale_l651_1.FormeJuridique.SELARL
+           -- Securite_sociale_l137_30.FormeJuridique.SCS: Securite_sociale_l651_1.FormeJuridique.SCS
+           -- Securite_sociale_l137_30.FormeJuridique.SCA: Securite_sociale_l651_1.FormeJuridique.SCA
+           -- Securite_sociale_l137_30.FormeJuridique.SNC: Securite_sociale_l651_1.FormeJuridique.SNC
+           -- Securite_sociale_l137_30.FormeJuridique.GIE: Securite_sociale_l651_1.FormeJuridique.GIE
+           -- Securite_sociale_l137_30.FormeJuridique.SociétéCivile: Securite_sociale_l651_1.FormeJuridique.SociétéCivile
+           -- Securite_sociale_l137_30.FormeJuridique.EntrepreneurIndividuel: Securite_sociale_l651_1.FormeJuridique.EntrepreneurIndividuel
+           -- Securite_sociale_l137_30.FormeJuridique.Autre: Securite_sociale_l651_1.FormeJuridique.Autre) }).redevable
+  définition taux égal à
+    selon texte sous forme
+    -- AucunTexteDeLaC3S: 0,0
+    -- ArticlesL137_30_L137_32_L137_35:
+      (résultat de Securite_sociale_l137_32.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).taux
+    -- ArticlesL651_1_L651_3_L651_5_3:
+      (résultat de Securite_sociale_l651_3.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).taux
+  définition abattement égal à
+    selon texte sous forme
+    -- AucunTexteDeLaC3S: 0 €
+    -- ArticlesL137_30_L137_32_L137_35:
+      (résultat de Securite_sociale_l137_32.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).abattement
+    -- ArticlesL651_1_L651_3_L651_5_3:
+      (résultat de Securite_sociale_l651_3.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).abattement
+  définition assiette égal à
+    si non redevable alors 0 €
+    sinon selon texte sous forme
+    -- ArticlesL651_1_L651_3_L651_5_3:
+      (résultat de Securite_sociale_l651_3.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).assiette
+    -- n'importe quel:
+      (résultat de Securite_sociale_l137_32.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).assiette
+  définition contribution égal à
+    si non redevable alors 0 €
+    sinon selon texte sous forme
+    -- ArticlesL651_1_L651_3_L651_5_3:
+      (résultat de Securite_sociale_l651_3.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).contribution
+    -- n'importe quel:
+      (résultat de Securite_sociale_l137_32.Contribution avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires }).contribution
+  définition déclaration_requise égal à
+    redevable et
+    (selon texte sous forme
+     -- ArticlesL651_1_L651_3_L651_5_3:
+       (résultat de Securite_sociale_l651_5_3.DéclarationEtPaiement avec {
+         -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires
+         -- contribution: contribution -- déclaration_dématérialisée: vrai
+         -- sommes_versées_autrement: 0 € }).tenue
+     -- n'importe quel:
+       (résultat de DéclarationEtPaiement avec {
+         -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires
+         -- contribution: contribution -- déclaration_dématérialisée: vrai
+         -- sommes_versées_autrement: 0 € }).tenue)
+  définition date_limite égal à
+    selon texte sous forme
+    -- AucunTexteDeLaC3S: Absent
+    -- ArticlesL651_1_L651_3_L651_5_3:
+      Présent contenu (résultat de Securite_sociale_l651_5_3.DéclarationEtPaiement avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires
+        -- contribution: contribution -- déclaration_dématérialisée: vrai
+        -- sommes_versées_autrement: 0 € }).date_limite
+    -- ArticlesL137_30_L137_32_L137_35:
+      Présent contenu (résultat de DéclarationEtPaiement avec {
+        -- date_appréciation: premier_janvier -- chiffre_affaires: chiffre_affaires
+        -- contribution: contribution -- déclaration_dématérialisée: vrai
+        -- sommes_versées_autrement: 0 € }).date_limite
+```
+
 ### Tests
 
 ```catala
@@ -160,4 +315,47 @@ champ d'application TestDéclaration:
   assertion grande.majoration_déclaration = 0 €
   assertion papier.majoration_déclaration = 19,20 €
   assertion papier.majoration_paiement = 19,20 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestC3SDeLAnnée:
+  résultat sas_2026 contenu C3SDeLAnnée
+  résultat petite_2026 contenu C3SDeLAnnée
+  résultat sci_2026 contenu C3SDeLAnnée
+  résultat sas_2018 contenu C3SDeLAnnée
+  résultat sas_2019 contenu C3SDeLAnnée
+  résultat avant contenu C3SDeLAnnée
+
+champ d'application TestC3SDeLAnnée:
+  définition sas_2026 égal à résultat de C3SDeLAnnée avec {
+    -- année: 2026 -- forme_juridique: Securite_sociale_l137_30.FormeJuridique.SAS
+    -- chiffre_affaires: 50 000 000 € }
+  définition petite_2026 égal à résultat de C3SDeLAnnée avec {
+    -- année: 2026 -- forme_juridique: Securite_sociale_l137_30.FormeJuridique.SAS
+    -- chiffre_affaires: 10 000 000 € }
+  définition sci_2026 égal à résultat de C3SDeLAnnée avec {
+    -- année: 2026
+    -- forme_juridique: Securite_sociale_l137_30.FormeJuridique.SociétéCivile
+    -- chiffre_affaires: 50 000 000 € }
+  définition sas_2018 égal à résultat de C3SDeLAnnée avec {
+    -- année: 2018 -- forme_juridique: Securite_sociale_l137_30.FormeJuridique.SAS
+    -- chiffre_affaires: 50 000 000 € }
+  définition sas_2019 égal à résultat de C3SDeLAnnée avec {
+    -- année: 2019 -- forme_juridique: Securite_sociale_l137_30.FormeJuridique.SAS
+    -- chiffre_affaires: 50 000 000 € }
+  définition avant égal à résultat de C3SDeLAnnée avec {
+    -- année: 2000 -- forme_juridique: Securite_sociale_l137_30.FormeJuridique.SAS
+    -- chiffre_affaires: 50 000 000 € }
+  # 0,16 % de 50 000 000 € moins l'abattement de 19 000 000 € : 49 600 €.
+  assertion sas_2026.texte sous forme ArticlesL137_30_L137_32_L137_35
+  assertion sas_2026.redevable et sas_2026.contribution = 49 600 €
+  assertion sas_2026.déclaration_requise
+  assertion sas_2026.date_limite = Présent contenu |2026-05-15|
+  assertion petite_2026.contribution = 0 €
+  assertion non sci_2026.redevable et sci_2026.contribution = 0 €
+  assertion sas_2018.texte sous forme ArticlesL651_1_L651_3_L651_5_3
+  assertion sas_2018.contribution = 49 600 €
+  assertion sas_2019.texte sous forme ArticlesL137_30_L137_32_L137_35
+  assertion avant.texte sous forme AucunTexteDeLaC3S et avant.contribution = 0 €
 ```

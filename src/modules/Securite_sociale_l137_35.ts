@@ -2,10 +2,14 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  TexteDeLaC3S,
+  c3SDeLAnnee,
   declarationEtPaiement,
   texteApplicable,
 } from '../generated/Securite_sociale_l137_35.js'
 export type {
+  C3SDeLAnnee,
+  C3SDeLAnneeIn,
   DeclarationEtPaiement,
   DeclarationEtPaiementIn,
   TexteApplicable,
