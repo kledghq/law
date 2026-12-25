@@ -1,0 +1,654 @@
+> Module Ca12_cadre_v
+
+> Usage de Ca12_2025_cadre_v
+
+> Usage de Ca12_2026_cadre_v
+
+## Formulaire n° 3517-S-SD, cadre V : Consommateurs d'énergie : régularisation d'accise sur les énergies, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca12_2025_cadre_v, Ca12_2026_cadre_v). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application RégularisationAccise:
+  entrée millésime contenu entier
+  entrée ligne_33 contenu argent
+  entrée constaté_électricité contenu argent
+  entrée constaté_gaz_naturels contenu argent
+  entrée constaté_charbons contenu argent
+  entrée constaté_autres_produits contenu argent
+  entrée constaté_majoration_électricité contenu argent
+  entrée constaté_majoration_gaz_naturels contenu argent
+  entrée constaté_majoration_charbons contenu argent
+  entrée imputé_électricité contenu argent
+  entrée imputé_gaz_naturels contenu argent
+  entrée imputé_charbons contenu argent
+  entrée imputé_autres_produits contenu argent
+  entrée imputé_majoration_électricité contenu argent
+  entrée imputé_majoration_gaz_naturels contenu argent
+  entrée imputé_majoration_charbons contenu argent
+  entrée taxe_due_électricité contenu argent
+  entrée taxe_due_gaz_naturels contenu argent
+  entrée taxe_due_charbons contenu argent
+  entrée taxe_due_gazole_non_routier contenu argent
+  entrée taxe_due_majoration_électricité contenu argent
+  entrée taxe_due_majoration_gaz_naturels contenu argent
+  entrée taxe_due_majoration_charbons contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_v.RégularisationAccise
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_v.RégularisationAccise
+  résultat total_constaté contenu argent
+  résultat ligne_x1 contenu argent
+  résultat ligne_x2 contenu argent
+  résultat ligne_x3 contenu argent
+  résultat ligne_xa contenu argent
+  résultat ligne_m1 contenu argent
+  résultat ligne_m2 contenu argent
+  résultat ligne_m3 contenu argent
+  résultat ligne_x4 contenu argent
+  résultat ligne_y1 contenu argent
+  résultat ligne_y2 contenu argent
+  résultat ligne_y3 contenu argent
+  résultat ligne_ya contenu argent
+  résultat ligne_m4 contenu argent
+  résultat ligne_m5 contenu argent
+  résultat ligne_m6 contenu argent
+  résultat ligne_y4 contenu argent
+  résultat ligne_z1 contenu argent
+  résultat ligne_z2 contenu argent
+  résultat ligne_z3 contenu argent
+  résultat ligne_zb contenu argent
+  résultat ligne_m7 contenu argent
+  résultat ligne_m8 contenu argent
+  résultat ligne_m9 contenu argent
+  résultat ligne_z4 contenu argent
+  résultat imputation_conforme contenu booléen
+```
+
+```catala
+champ d'application RégularisationAccise:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_v.RégularisationAccise avec {
+      -- ligne_33: ligne_33
+      -- constaté_électricité: constaté_électricité
+      -- constaté_gaz_naturels: constaté_gaz_naturels
+      -- constaté_charbons: constaté_charbons
+      -- constaté_autres_produits: constaté_autres_produits
+      -- constaté_majoration_électricité: constaté_majoration_électricité
+      -- constaté_majoration_gaz_naturels: constaté_majoration_gaz_naturels
+      -- constaté_majoration_charbons: constaté_majoration_charbons
+      -- imputé_électricité: imputé_électricité
+      -- imputé_gaz_naturels: imputé_gaz_naturels
+      -- imputé_charbons: imputé_charbons
+      -- imputé_autres_produits: imputé_autres_produits
+      -- imputé_majoration_électricité: imputé_majoration_électricité
+      -- imputé_majoration_gaz_naturels: imputé_majoration_gaz_naturels
+      -- imputé_majoration_charbons: imputé_majoration_charbons
+      -- taxe_due_électricité: taxe_due_électricité
+      -- taxe_due_gaz_naturels: taxe_due_gaz_naturels
+      -- taxe_due_charbons: taxe_due_charbons
+      -- taxe_due_gazole_non_routier: taxe_due_gazole_non_routier
+      -- taxe_due_majoration_électricité: taxe_due_majoration_électricité
+      -- taxe_due_majoration_gaz_naturels: taxe_due_majoration_gaz_naturels
+      -- taxe_due_majoration_charbons: taxe_due_majoration_charbons
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_v.RégularisationAccise avec {
+      -- ligne_33: ligne_33
+      -- constaté_électricité: constaté_électricité
+      -- constaté_gaz_naturels: constaté_gaz_naturels
+      -- constaté_charbons: constaté_charbons
+      -- constaté_autres_produits: constaté_autres_produits
+      -- constaté_majoration_électricité: constaté_majoration_électricité
+      -- constaté_majoration_gaz_naturels: constaté_majoration_gaz_naturels
+      -- constaté_majoration_charbons: constaté_majoration_charbons
+      -- imputé_électricité: imputé_électricité
+      -- imputé_gaz_naturels: imputé_gaz_naturels
+      -- imputé_charbons: imputé_charbons
+      -- imputé_autres_produits: imputé_autres_produits
+      -- imputé_majoration_électricité: imputé_majoration_électricité
+      -- imputé_majoration_gaz_naturels: imputé_majoration_gaz_naturels
+      -- imputé_majoration_charbons: imputé_majoration_charbons
+      -- taxe_due_électricité: taxe_due_électricité
+      -- taxe_due_gaz_naturels: taxe_due_gaz_naturels
+      -- taxe_due_charbons: taxe_due_charbons
+      -- taxe_due_gazole_non_routier: taxe_due_gazole_non_routier
+      -- taxe_due_majoration_électricité: taxe_due_majoration_électricité
+      -- taxe_due_majoration_gaz_naturels: taxe_due_majoration_gaz_naturels
+      -- taxe_due_majoration_charbons: taxe_due_majoration_charbons
+    }) sinon Absent
+  définition total_constaté égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_constaté
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_constaté
+      -- Absent: impossible
+  définition ligne_x1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x1
+      -- Absent: impossible
+  définition ligne_x2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x2
+      -- Absent: impossible
+  définition ligne_x3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x3
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x3
+      -- Absent: impossible
+  définition ligne_xa égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_xa
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_xa
+      -- Absent: impossible
+  définition ligne_m1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m1
+      -- Absent: impossible
+  définition ligne_m2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m2
+      -- Absent: impossible
+  définition ligne_m3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m3
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m3
+      -- Absent: impossible
+  définition ligne_x4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_x4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_x4
+      -- Absent: impossible
+  définition ligne_y1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_y1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_y1
+      -- Absent: impossible
+  définition ligne_y2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_y2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_y2
+      -- Absent: impossible
+  définition ligne_y3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_y3
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_y3
+      -- Absent: impossible
+  définition ligne_ya égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ya
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ya
+      -- Absent: impossible
+  définition ligne_m4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m4
+      -- Absent: impossible
+  définition ligne_m5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m5
+      -- Absent: impossible
+  définition ligne_m6 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m6
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m6
+      -- Absent: impossible
+  définition ligne_y4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_y4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_y4
+      -- Absent: impossible
+  définition ligne_z1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z1
+      -- Absent: impossible
+  définition ligne_z2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z2
+      -- Absent: impossible
+  définition ligne_z3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z3
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z3
+      -- Absent: impossible
+  définition ligne_zb égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_zb
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_zb
+      -- Absent: impossible
+  définition ligne_m7 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m7
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m7
+      -- Absent: impossible
+  définition ligne_m8 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m8
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m8
+      -- Absent: impossible
+  définition ligne_m9 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m9
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m9
+      -- Absent: impossible
+  définition ligne_z4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_z4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_z4
+      -- Absent: impossible
+  définition imputation_conforme égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputation_conforme
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputation_conforme
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ImputationDansLOrdreDuFormulaire:
+  entrée millésime contenu entier
+  entrée ligne_33 contenu argent
+  entrée constaté_électricité contenu argent
+  entrée constaté_gaz_naturels contenu argent
+  entrée constaté_charbons contenu argent
+  entrée constaté_autres_produits contenu argent
+  entrée constaté_majoration_électricité contenu argent
+  entrée constaté_majoration_gaz_naturels contenu argent
+  entrée constaté_majoration_charbons contenu argent
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_v.ImputationDansLOrdreDuFormulaire
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_v.ImputationDansLOrdreDuFormulaire
+  résultat imputé_électricité contenu argent
+  résultat imputé_gaz_naturels contenu argent
+  résultat imputé_charbons contenu argent
+  résultat imputé_autres_produits contenu argent
+  résultat imputé_majoration_électricité contenu argent
+  résultat imputé_majoration_gaz_naturels contenu argent
+  résultat imputé_majoration_charbons contenu argent
+```
+
+```catala
+champ d'application ImputationDansLOrdreDuFormulaire:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_v.ImputationDansLOrdreDuFormulaire avec {
+      -- ligne_33: ligne_33
+      -- constaté_électricité: constaté_électricité
+      -- constaté_gaz_naturels: constaté_gaz_naturels
+      -- constaté_charbons: constaté_charbons
+      -- constaté_autres_produits: constaté_autres_produits
+      -- constaté_majoration_électricité: constaté_majoration_électricité
+      -- constaté_majoration_gaz_naturels: constaté_majoration_gaz_naturels
+      -- constaté_majoration_charbons: constaté_majoration_charbons
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_v.ImputationDansLOrdreDuFormulaire avec {
+      -- ligne_33: ligne_33
+      -- constaté_électricité: constaté_électricité
+      -- constaté_gaz_naturels: constaté_gaz_naturels
+      -- constaté_charbons: constaté_charbons
+      -- constaté_autres_produits: constaté_autres_produits
+      -- constaté_majoration_électricité: constaté_majoration_électricité
+      -- constaté_majoration_gaz_naturels: constaté_majoration_gaz_naturels
+      -- constaté_majoration_charbons: constaté_majoration_charbons
+    }) sinon Absent
+  définition imputé_électricité égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputé_électricité
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputé_électricité
+      -- Absent: impossible
+  définition imputé_gaz_naturels égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputé_gaz_naturels
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputé_gaz_naturels
+      -- Absent: impossible
+  définition imputé_charbons égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputé_charbons
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputé_charbons
+      -- Absent: impossible
+  définition imputé_autres_produits égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputé_autres_produits
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputé_autres_produits
+      -- Absent: impossible
+  définition imputé_majoration_électricité égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputé_majoration_électricité
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputé_majoration_électricité
+      -- Absent: impossible
+  définition imputé_majoration_gaz_naturels égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputé_majoration_gaz_naturels
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputé_majoration_gaz_naturels
+      -- Absent: impossible
+  définition imputé_majoration_charbons égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.imputé_majoration_charbons
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.imputé_majoration_charbons
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégularisationAccise:
+  résultat d_2025 contenu RégularisationAccise
+  résultat m_2025 contenu Ca12_2025_cadre_v.RégularisationAccise
+  résultat d_2026 contenu RégularisationAccise
+  résultat m_2026 contenu Ca12_2026_cadre_v.RégularisationAccise
+
+champ d'application TestRégularisationAccise:
+  définition d_2025 égal à résultat de RégularisationAccise avec {
+    -- millésime: 2025
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+    -- imputé_électricité: 30 000 000 €
+    -- imputé_gaz_naturels: 30 000 000 €
+    -- imputé_charbons: 30 000 000 €
+    -- imputé_autres_produits: 30 000 000 €
+    -- imputé_majoration_électricité: 30 000 000 €
+    -- imputé_majoration_gaz_naturels: 30 000 000 €
+    -- imputé_majoration_charbons: 30 000 000 €
+    -- taxe_due_électricité: 30 000 000 €
+    -- taxe_due_gaz_naturels: 30 000 000 €
+    -- taxe_due_charbons: 30 000 000 €
+    -- taxe_due_gazole_non_routier: 30 000 000 €
+    -- taxe_due_majoration_électricité: 30 000 000 €
+    -- taxe_due_majoration_gaz_naturels: 30 000 000 €
+    -- taxe_due_majoration_charbons: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_v.RégularisationAccise avec {
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+    -- imputé_électricité: 30 000 000 €
+    -- imputé_gaz_naturels: 30 000 000 €
+    -- imputé_charbons: 30 000 000 €
+    -- imputé_autres_produits: 30 000 000 €
+    -- imputé_majoration_électricité: 30 000 000 €
+    -- imputé_majoration_gaz_naturels: 30 000 000 €
+    -- imputé_majoration_charbons: 30 000 000 €
+    -- taxe_due_électricité: 30 000 000 €
+    -- taxe_due_gaz_naturels: 30 000 000 €
+    -- taxe_due_charbons: 30 000 000 €
+    -- taxe_due_gazole_non_routier: 30 000 000 €
+    -- taxe_due_majoration_électricité: 30 000 000 €
+    -- taxe_due_majoration_gaz_naturels: 30 000 000 €
+    -- taxe_due_majoration_charbons: 30 000 000 €
+  }
+  assertion d_2025.total_constaté = m_2025.total_constaté
+  assertion d_2025.ligne_x1 = m_2025.ligne_x1
+  assertion d_2025.ligne_x2 = m_2025.ligne_x2
+  assertion d_2025.ligne_x3 = m_2025.ligne_x3
+  assertion d_2025.ligne_xa = m_2025.ligne_xa
+  assertion d_2025.ligne_m1 = m_2025.ligne_m1
+  assertion d_2025.ligne_m2 = m_2025.ligne_m2
+  assertion d_2025.ligne_m3 = m_2025.ligne_m3
+  assertion d_2025.ligne_x4 = m_2025.ligne_x4
+  assertion d_2025.ligne_y1 = m_2025.ligne_y1
+  assertion d_2025.ligne_y2 = m_2025.ligne_y2
+  assertion d_2025.ligne_y3 = m_2025.ligne_y3
+  assertion d_2025.ligne_ya = m_2025.ligne_ya
+  assertion d_2025.ligne_m4 = m_2025.ligne_m4
+  assertion d_2025.ligne_m5 = m_2025.ligne_m5
+  assertion d_2025.ligne_m6 = m_2025.ligne_m6
+  assertion d_2025.ligne_y4 = m_2025.ligne_y4
+  assertion d_2025.ligne_z1 = m_2025.ligne_z1
+  assertion d_2025.ligne_z2 = m_2025.ligne_z2
+  assertion d_2025.ligne_z3 = m_2025.ligne_z3
+  assertion d_2025.ligne_zb = m_2025.ligne_zb
+  assertion d_2025.ligne_m7 = m_2025.ligne_m7
+  assertion d_2025.ligne_m8 = m_2025.ligne_m8
+  assertion d_2025.ligne_m9 = m_2025.ligne_m9
+  assertion d_2025.ligne_z4 = m_2025.ligne_z4
+  assertion d_2025.imputation_conforme = m_2025.imputation_conforme
+  définition d_2026 égal à résultat de RégularisationAccise avec {
+    -- millésime: 2026
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+    -- imputé_électricité: 30 000 000 €
+    -- imputé_gaz_naturels: 30 000 000 €
+    -- imputé_charbons: 30 000 000 €
+    -- imputé_autres_produits: 30 000 000 €
+    -- imputé_majoration_électricité: 30 000 000 €
+    -- imputé_majoration_gaz_naturels: 30 000 000 €
+    -- imputé_majoration_charbons: 30 000 000 €
+    -- taxe_due_électricité: 30 000 000 €
+    -- taxe_due_gaz_naturels: 30 000 000 €
+    -- taxe_due_charbons: 30 000 000 €
+    -- taxe_due_gazole_non_routier: 30 000 000 €
+    -- taxe_due_majoration_électricité: 30 000 000 €
+    -- taxe_due_majoration_gaz_naturels: 30 000 000 €
+    -- taxe_due_majoration_charbons: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_v.RégularisationAccise avec {
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+    -- imputé_électricité: 30 000 000 €
+    -- imputé_gaz_naturels: 30 000 000 €
+    -- imputé_charbons: 30 000 000 €
+    -- imputé_autres_produits: 30 000 000 €
+    -- imputé_majoration_électricité: 30 000 000 €
+    -- imputé_majoration_gaz_naturels: 30 000 000 €
+    -- imputé_majoration_charbons: 30 000 000 €
+    -- taxe_due_électricité: 30 000 000 €
+    -- taxe_due_gaz_naturels: 30 000 000 €
+    -- taxe_due_charbons: 30 000 000 €
+    -- taxe_due_gazole_non_routier: 30 000 000 €
+    -- taxe_due_majoration_électricité: 30 000 000 €
+    -- taxe_due_majoration_gaz_naturels: 30 000 000 €
+    -- taxe_due_majoration_charbons: 30 000 000 €
+  }
+  assertion d_2026.total_constaté = m_2026.total_constaté
+  assertion d_2026.ligne_x1 = m_2026.ligne_x1
+  assertion d_2026.ligne_x2 = m_2026.ligne_x2
+  assertion d_2026.ligne_x3 = m_2026.ligne_x3
+  assertion d_2026.ligne_xa = m_2026.ligne_xa
+  assertion d_2026.ligne_m1 = m_2026.ligne_m1
+  assertion d_2026.ligne_m2 = m_2026.ligne_m2
+  assertion d_2026.ligne_m3 = m_2026.ligne_m3
+  assertion d_2026.ligne_x4 = m_2026.ligne_x4
+  assertion d_2026.ligne_y1 = m_2026.ligne_y1
+  assertion d_2026.ligne_y2 = m_2026.ligne_y2
+  assertion d_2026.ligne_y3 = m_2026.ligne_y3
+  assertion d_2026.ligne_ya = m_2026.ligne_ya
+  assertion d_2026.ligne_m4 = m_2026.ligne_m4
+  assertion d_2026.ligne_m5 = m_2026.ligne_m5
+  assertion d_2026.ligne_m6 = m_2026.ligne_m6
+  assertion d_2026.ligne_y4 = m_2026.ligne_y4
+  assertion d_2026.ligne_z1 = m_2026.ligne_z1
+  assertion d_2026.ligne_z2 = m_2026.ligne_z2
+  assertion d_2026.ligne_z3 = m_2026.ligne_z3
+  assertion d_2026.ligne_zb = m_2026.ligne_zb
+  assertion d_2026.ligne_m7 = m_2026.ligne_m7
+  assertion d_2026.ligne_m8 = m_2026.ligne_m8
+  assertion d_2026.ligne_m9 = m_2026.ligne_m9
+  assertion d_2026.ligne_z4 = m_2026.ligne_z4
+  assertion d_2026.imputation_conforme = m_2026.imputation_conforme
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImputationDansLOrdreDuFormulaire:
+  résultat d_2025 contenu ImputationDansLOrdreDuFormulaire
+  résultat m_2025 contenu Ca12_2025_cadre_v.ImputationDansLOrdreDuFormulaire
+  résultat d_2026 contenu ImputationDansLOrdreDuFormulaire
+  résultat m_2026 contenu Ca12_2026_cadre_v.ImputationDansLOrdreDuFormulaire
+
+champ d'application TestImputationDansLOrdreDuFormulaire:
+  définition d_2025 égal à résultat de ImputationDansLOrdreDuFormulaire avec {
+    -- millésime: 2025
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_v.ImputationDansLOrdreDuFormulaire avec {
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+  }
+  assertion d_2025.imputé_électricité = m_2025.imputé_électricité
+  assertion d_2025.imputé_gaz_naturels = m_2025.imputé_gaz_naturels
+  assertion d_2025.imputé_charbons = m_2025.imputé_charbons
+  assertion d_2025.imputé_autres_produits = m_2025.imputé_autres_produits
+  assertion d_2025.imputé_majoration_électricité = m_2025.imputé_majoration_électricité
+  assertion d_2025.imputé_majoration_gaz_naturels = m_2025.imputé_majoration_gaz_naturels
+  assertion d_2025.imputé_majoration_charbons = m_2025.imputé_majoration_charbons
+  définition d_2026 égal à résultat de ImputationDansLOrdreDuFormulaire avec {
+    -- millésime: 2026
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_v.ImputationDansLOrdreDuFormulaire avec {
+    -- ligne_33: 30 000 000 €
+    -- constaté_électricité: 30 000 000 €
+    -- constaté_gaz_naturels: 30 000 000 €
+    -- constaté_charbons: 30 000 000 €
+    -- constaté_autres_produits: 30 000 000 €
+    -- constaté_majoration_électricité: 30 000 000 €
+    -- constaté_majoration_gaz_naturels: 30 000 000 €
+    -- constaté_majoration_charbons: 30 000 000 €
+  }
+  assertion d_2026.imputé_électricité = m_2026.imputé_électricité
+  assertion d_2026.imputé_gaz_naturels = m_2026.imputé_gaz_naturels
+  assertion d_2026.imputé_charbons = m_2026.imputé_charbons
+  assertion d_2026.imputé_autres_produits = m_2026.imputé_autres_produits
+  assertion d_2026.imputé_majoration_électricité = m_2026.imputé_majoration_électricité
+  assertion d_2026.imputé_majoration_gaz_naturels = m_2026.imputé_majoration_gaz_naturels
+  assertion d_2026.imputé_majoration_charbons = m_2026.imputé_majoration_charbons
+```
