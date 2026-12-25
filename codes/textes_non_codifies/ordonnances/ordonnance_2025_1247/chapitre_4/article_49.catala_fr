@@ -1,5 +1,21 @@
 > Module Ordonnance_2025_1247_49
 
+> Usage de Cgi_278
+> Usage de Cgi_279
+> Usage de Cgi_278_0_bis
+> Usage de Cgi_281_quater
+> Usage de Cgi_281_sexies
+> Usage de Cgi_296
+> Usage de Cgi_296_bis
+> Usage de Cgi_297
+> Usage de Cgi_298_septies
+> Usage de Cibs_l213_151
+> Usage de Cibs_l213_167
+> Usage de Cibs_l213_190
+> Usage de Cibs_l213_212
+> Usage de Cibs_l213_230
+> Usage de Cibs_l213_262
+
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
 _Chapitre IV : Dispositions diverses et finales_
@@ -33,6 +49,80 @@ déclaration champ d'application EntréeEnVigueur:
   interne texte contenu Texte
   résultat date_d_entrée_en_vigueur contenu date
   résultat en_vigueur contenu booléen
+
+# --- Le texte de chaque règle de la TVA, du code général des impôts au code
+# des impositions sur les biens et services ---
+
+# Code dont relève la règle au jour examiné ; AucunCode avant la première
+# rédaction tenue : les autres résultats valent alors zéro ou faux.
+déclaration énumération CodeApplicable:
+  -- AucunCode
+  -- CodeGénéralDesImpôts
+  -- CodeDesImpositionsSurLesBiensEtServices
+
+déclaration champ d'application RecodificationAppliquée:
+  # Jour de l'opération (fait générateur), ou jour examiné pour une
+  # obligation.
+  entrée date_appréciation contenu date
+  résultat appliquée contenu booléen
+
+déclaration énumération TerritoireDesTaux:
+  -- Métropole
+  -- Corse
+  -- GuadeloupeMartiniqueRéunion
+
+déclaration champ d'application NiveauxDeTaux:
+  entrée date_appréciation contenu date
+  entrée territoire contenu TerritoireDesTaux
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  interne niveaux contenu Cibs_l213_151.NiveauxTaux dépend de t contenu Cibs_l213_151.Territoire
+  résultat code contenu CodeApplicable
+  résultat normal contenu décimal
+  # Absent outre-mer avant 2027 (articles 296 et 296 bis : deux niveaux).
+  résultat intermédiaire contenu optionnel de décimal
+  résultat réduit contenu décimal
+  # 2,1 % des articles 281 quater et 281 sexies avant 2027 (métropole et
+  # Corse), taux très réduit de l'article L213-151 ensuite.
+  résultat très_réduit contenu optionnel de décimal
+  # Taux nul de l'article L213-151, à compter de 2027.
+  résultat nul contenu optionnel de décimal
+  # Taux particuliers de la Corse ou de l'outre-mer (articles 297 et 296 bis,
+  # puis L213-167, L213-190, L213-212 et L213-230).
+  résultat particuliers contenu liste de décimal
+
+déclaration champ d'application TauxPresse:
+  entrée date_appréciation contenu date
+  entrée territoire contenu TerritoireDesTaux
+  # Conditions de la publication de presse (article 298 septies, puis
+  # L213-212 et suivants).
+  entrée conditions_remplies contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat éligible contenu booléen
+  résultat taux contenu décimal
+
+déclaration champ d'application TauxRestauration:
+  entrée date_appréciation contenu date
+  entrée vente contenu Cgi_279.VenteDeRestauration
+  entrée boisson_alcoolique contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat applicable contenu booléen
+  résultat taux_normal contenu booléen
+  résultat taux contenu décimal
+
+déclaration champ d'application TauxAbonnementÉnergie:
+  entrée date_appréciation contenu date
+  # L'abonnement (la part fixe), en métropole hors Corse.
+  entrée énergie contenu Cgi_278_0_bis.Énergie
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat taux_réduit contenu booléen
+  résultat taux contenu décimal
 ```
 
 ### Texte applicable
@@ -93,6 +183,360 @@ champ d'application EntréeEnVigueur:
   conséquence égal à |2027-01-01|
 ```
 
+
+### Le texte de chaque règle de la TVA au jour de l'opération
+
+Les champs qui suivent donnent, pour une règle de la taxe sur la valeur
+ajoutée, la réponse du texte en vigueur : l'article du code général des
+impôts jusqu'à l'entrée en vigueur de l'ordonnance (le 31 décembre 2026 dans
+la rédaction du 29 juillet 2026), l'article du code des impositions sur les
+biens et services qui le reprend à compter de cette entrée en vigueur (le 1er
+janvier 2027). Le résultat `code` dit lequel ; AucunCode avant la première
+rédaction tenue de l'article du code général des impôts, et les autres
+résultats valent alors zéro ou faux.
+
+Lectures retenues. L'ordonnance ne prévoit pas de disposition transitoire qui
+rattache une opération à l'un ou l'autre code selon la date de sa
+déclaration : la règle est celle en vigueur au jour du fait générateur ou de
+l'exigibilité de l'opération (la loi fiscale ne dispose que pour l'avenir),
+et date_appréciation est ce jour, non celui du dépôt de la déclaration. Une
+opération du 31 décembre 2026 déclarée en 2027 relève du code général des
+impôts. Plusieurs articles du code général des impôts n'ont pas de date de
+fin dans LEGI (2222-02-22) parce que l'article 15 de l'ordonnance reporte
+l'abrogation de certaines de leurs parties ; pour une partie que l'article 15
+ne cite pas, la règle passe au code des impositions sur les biens et services
+le 1er janvier 2027, et c'est l'entrée en vigueur de l'ordonnance (champ
+RecodificationAppliquée) qui fait le partage, non la fin de l'article dans
+LEGI.
+
+```catala
+champ d'application RecodificationAppliquée:
+  définition appliquée égal à
+    si (résultat de TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+        sous forme AucunTexte
+    alors faux
+    sinon (résultat de EntréeEnVigueur avec
+             { -- date_appréciation: date_appréciation }).en_vigueur
+```
+
+#### Taux
+
+Niveaux de taux d'un territoire : articles 278 (normal), 279 (intermédiaire),
+278-0 bis (réduit), 281 quater et 281 sexies (2,1 %), 297 (taux particuliers
+de la Corse), 296 et 296 bis (Guadeloupe, Martinique, La Réunion) ; à compter
+de 2027, article L213-151 et les taux particuliers des articles L213-167,
+L213-190, L213-212 et L213-230. Lecture retenue : la Corse prend les niveaux
+de la métropole et ses taux particuliers (articles 297, puis L213-152 et
+suivants) ; la fin de l'article 297 au 1er janvier 2027 est celle que lit le
+module Cgi_297.
+
+```catala
+champ d'application NiveauxDeTaux:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_278.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_278.Texte.AucunTexte)
+    et (selon territoire sous forme
+        -- GuadeloupeMartiniqueRéunion:
+          non ((résultat de Cgi_296.TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte
+            sous forme Cgi_296.Texte.AucunTexte)
+        -- n'importe quel: vrai)
+  définition niveaux de t égal à
+    résultat de Cibs_l213_151.NiveauxTaux avec {
+      -- date_appréciation: date_appréciation
+      -- territoire: t }
+
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+
+  définition normal égal à
+    si cibs alors
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (niveaux de Cibs_l213_151.Territoire.GuadeloupeMartiniqueRéunion).normal
+       -- n'importe quel: (niveaux de Cibs_l213_151.Territoire.Métropole).normal)
+    sinon si non cgi alors 0%
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cgi_296.Taux avec
+           { -- date_appréciation: date_appréciation }).taux_normal
+       -- n'importe quel:
+         (résultat de Cgi_278.Taux avec
+           { -- date_appréciation: date_appréciation }).taux)
+
+  définition intermédiaire égal à
+    si cibs alors
+      Présent contenu
+        (selon territoire sous forme
+         -- GuadeloupeMartiniqueRéunion:
+           (niveaux de Cibs_l213_151.Territoire.GuadeloupeMartiniqueRéunion).intermédiaire
+         -- n'importe quel: (niveaux de Cibs_l213_151.Territoire.Métropole).intermédiaire)
+    sinon si non cgi alors Absent
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion: Absent
+       -- n'importe quel:
+         Présent contenu
+           (résultat de Cgi_279.Taux avec
+             { -- date_appréciation: date_appréciation }).taux)
+
+  définition réduit égal à
+    si cibs alors
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (niveaux de Cibs_l213_151.Territoire.GuadeloupeMartiniqueRéunion).réduit
+       -- n'importe quel: (niveaux de Cibs_l213_151.Territoire.Métropole).réduit)
+    sinon si non cgi alors 0%
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cgi_296.Taux avec
+           { -- date_appréciation: date_appréciation }).taux_réduit
+       -- n'importe quel:
+         (résultat de Cgi_278_0_bis.Taux avec
+           { -- date_appréciation: date_appréciation }).taux)
+
+  définition très_réduit égal à
+    si cibs alors
+      Présent contenu (niveaux de Cibs_l213_151.Territoire.Métropole).très_réduit
+    sinon si non cgi alors Absent
+    sinon
+      (selon territoire sous forme
+       -- GuadeloupeMartiniqueRéunion: Absent
+       -- n'importe quel:
+         (si non ((résultat de Cgi_281_quater.TexteApplicable avec
+                    { -- date_appréciation: date_appréciation }).texte
+                  sous forme Cgi_281_quater.Texte.AucunTexte)
+          alors Présent contenu
+            (résultat de Cgi_281_quater.Taux avec
+              { -- date_appréciation: date_appréciation }).taux
+          sinon si non ((résultat de Cgi_281_sexies.TexteApplicable avec
+                    { -- date_appréciation: date_appréciation }).texte
+                  sous forme Cgi_281_sexies.Texte.AucunTexte)
+          alors Présent contenu
+            (résultat de Cgi_281_sexies.Taux avec
+              { -- date_appréciation: date_appréciation }).taux
+          sinon Absent))
+
+  définition nul égal à
+    si cibs alors Présent contenu (niveaux de Cibs_l213_151.Territoire.Métropole).nul
+    sinon Absent
+
+  définition particuliers égal à
+    si cibs alors
+      (selon territoire sous forme
+       -- Métropole: []
+       -- Corse:
+         (résultat de Cibs_l213_167.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+         ++ (résultat de Cibs_l213_190.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+         ++ (résultat de Cibs_l213_212.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+         ++ (résultat de Cibs_l213_230.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cibs_l213_167.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer
+         ++ (résultat de Cibs_l213_190.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer
+         ++ (résultat de Cibs_l213_212.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer
+         ++ (résultat de Cibs_l213_230.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer)
+    sinon si non cgi alors []
+    sinon
+      (selon territoire sous forme
+       -- Métropole: []
+       -- Corse:
+         si (résultat de Cgi_297.TexteApplicable avec
+               { -- date_appréciation: date_appréciation }).texte
+             sous forme Cgi_297.Texte.AucunTexte
+         alors []
+         sinon (résultat de Cgi_297.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).corse
+       -- GuadeloupeMartiniqueRéunion:
+         (résultat de Cgi_296_bis.TauxParticuliers avec
+           { -- date_appréciation: date_appréciation }).outre_mer)
+```
+
+Taux de la presse : article 298 septies (publications imprimées), puis
+L213-212 (publications de presse). La Corse prend le taux de la métropole.
+
+```catala
+champ d'application TauxPresse:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_298_septies.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_298_septies.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition éligible égal à
+    si cibs alors
+      (résultat de Cibs_l213_212.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cibs_l213_212.Opération.PublicationDePresse
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cibs_l213_212.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cibs_l213_212.Territoire.Métropole)
+        -- conditions_remplies: conditions_remplies }).éligible
+    sinon cgi et
+      (résultat de Cgi_298_septies.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- support: Cgi_298_septies.Support.PublicationImprimée
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cgi_298_septies.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cgi_298_septies.Territoire.FranceMétropolitaine)
+        -- conditions_remplies: conditions_remplies }).éligible
+  définition taux égal à
+    si cibs alors
+      (résultat de Cibs_l213_212.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cibs_l213_212.Opération.PublicationDePresse
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cibs_l213_212.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cibs_l213_212.Territoire.Métropole)
+        -- conditions_remplies: conditions_remplies }).taux
+    sinon si non cgi alors 0%
+    sinon
+      (résultat de Cgi_298_septies.TauxPresse avec {
+        -- date_appréciation: date_appréciation
+        -- support: Cgi_298_septies.Support.PublicationImprimée
+        -- territoire:
+          (selon territoire sous forme
+           -- GuadeloupeMartiniqueRéunion:
+             Cgi_298_septies.Territoire.GuadeloupeMartiniqueRéunion
+           -- n'importe quel: Cgi_298_septies.Territoire.FranceMétropolitaine)
+        -- conditions_remplies: conditions_remplies }).taux
+```
+
+Taux des ventes de restauration : article 279, m (consommation sur place) et
+278-0 bis (à emporter), puis L213-262 (1° service de restauration, 2°
+produit alimentaire préparé).
+
+```catala
+champ d'application TauxRestauration:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_279.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_279.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition applicable égal à
+    si cibs alors
+      (résultat de Cibs_l213_262.TauxDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon vente sous forme
+           -- ÀConsommerSurPlace: Cibs_l213_262.Opération.ServiceDeRestauration
+           -- ÀEmporterOuÀLivrer:
+             Cibs_l213_262.Opération.ProduitAlimentairePréparé)
+        -- boisson_alcoolique: boisson_alcoolique }).applicable
+    sinon cgi et
+      (résultat de Cgi_279.TauxDesVentesDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- vente: vente
+        -- boisson_alcoolique: boisson_alcoolique }).applicable
+  définition taux_normal égal à
+    si cibs alors
+      (résultat de Cibs_l213_262.TauxDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon vente sous forme
+           -- ÀConsommerSurPlace: Cibs_l213_262.Opération.ServiceDeRestauration
+           -- ÀEmporterOuÀLivrer:
+             Cibs_l213_262.Opération.ProduitAlimentairePréparé)
+        -- boisson_alcoolique: boisson_alcoolique }).taux_normal
+    sinon cgi et
+      (résultat de Cgi_279.TauxDesVentesDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- vente: vente
+        -- boisson_alcoolique: boisson_alcoolique }).taux_normal
+  définition taux égal à
+    si cibs alors
+      (résultat de Cibs_l213_262.TauxDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- opération:
+          (selon vente sous forme
+           -- ÀConsommerSurPlace: Cibs_l213_262.Opération.ServiceDeRestauration
+           -- ÀEmporterOuÀLivrer:
+             Cibs_l213_262.Opération.ProduitAlimentairePréparé)
+        -- boisson_alcoolique: boisson_alcoolique }).taux
+    sinon si non cgi alors 0%
+    sinon
+      (résultat de Cgi_279.TauxDesVentesDeRestauration avec {
+        -- date_appréciation: date_appréciation
+        -- vente: vente
+        -- boisson_alcoolique: boisson_alcoolique }).taux
+```
+
+Taux de l'abonnement d'électricité, de gaz naturel ou d'énergie calorifique
+distribués par réseaux : B de l'article 278-0 bis (taux réduit), sinon le
+taux normal de l'article 278 ; à compter de 2027, la part fixe de la chaleur
+d'un réseau prend le taux réduit de l'article L213-190 (module Cibs_l213_190,
+champ TauxPartFixeChaleur), l'électricité et le gaz naturel le taux normal de
+l'article L213-151 (aucun taux dérogatoire de l'article L213-190 pour leur
+abonnement). Lecture retenue : « énergie calorifique distribuée par réseaux »
+de l'article 278-0 bis est la « chaleur fournie par les autres réseaux » de
+l'article L213-190, sa part fixe étant l'abonnement.
+
+```catala
+champ d'application TauxAbonnementÉnergie:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_278_0_bis.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_278_0_bis.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition taux_réduit égal à
+    si cibs alors énergie sous forme Cgi_278_0_bis.Énergie.ÉnergieCalorifique
+    sinon cgi et
+      (résultat de Cgi_278_0_bis.Abonnement avec {
+        -- date_appréciation: date_appréciation
+        -- énergie: énergie }).taux_réduit
+  définition taux égal à
+    si cibs alors
+      (si taux_réduit
+       alors (résultat de Cibs_l213_190.TauxPartFixeChaleur avec {
+         -- date_appréciation: date_appréciation
+         -- territoire: Cibs_l213_151.Territoire.Métropole
+         -- en_corse: faux }).taux
+       sinon (résultat de Cibs_l213_151.NiveauxTaux avec {
+         -- date_appréciation: date_appréciation
+         -- territoire: Cibs_l213_151.Territoire.Métropole }).normal)
+    sinon si non cgi alors 0%
+    sinon si taux_réduit
+    alors (résultat de Cgi_278_0_bis.Taux avec
+      { -- date_appréciation: date_appréciation }).taux
+    sinon (résultat de Cgi_278.Taux avec
+      { -- date_appréciation: date_appréciation }).taux
+```
+
 ### Tests
 
 ```catala
@@ -147,4 +591,155 @@ champ d'application Test2027:
     { -- date_appréciation: |2027-01-01| }
   assertion r.date_d_entrée_en_vigueur = |2027-01-01|
   assertion r.en_vigueur
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRecodification:
+  résultat avant contenu RecodificationAppliquée
+  résultat veille contenu RecodificationAppliquée
+  résultat janvier contenu RecodificationAppliquée
+
+champ d'application TestRecodification:
+  définition avant égal à résultat de RecodificationAppliquée avec
+    { -- date_appréciation: |2019-01-01| }
+  définition veille égal à résultat de RecodificationAppliquée avec
+    { -- date_appréciation: |2026-12-31| }
+  définition janvier égal à résultat de RecodificationAppliquée avec
+    { -- date_appréciation: |2027-01-01| }
+  assertion non avant.appliquée
+  assertion non veille.appliquée
+  assertion janvier.appliquée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNiveauxDeTaux:
+  résultat avant contenu NiveauxDeTaux
+  résultat m2019 contenu NiveauxDeTaux
+  résultat veille contenu NiveauxDeTaux
+  résultat janvier contenu NiveauxDeTaux
+  résultat corse_veille contenu NiveauxDeTaux
+  résultat corse_jour contenu NiveauxDeTaux
+  résultat dom_veille contenu NiveauxDeTaux
+  résultat dom_jour contenu NiveauxDeTaux
+
+champ d'application TestNiveauxDeTaux:
+  définition avant égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2013-12-31| -- territoire: Métropole }
+  définition m2019 égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2019-01-01| -- territoire: Métropole }
+  définition veille égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2026-12-31| -- territoire: Métropole }
+  définition janvier égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2027-01-01| -- territoire: Métropole }
+  définition corse_veille égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2026-12-31| -- territoire: Corse }
+  définition corse_jour égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2027-01-01| -- territoire: Corse }
+  définition dom_veille égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2026-12-31| -- territoire: GuadeloupeMartiniqueRéunion }
+  définition dom_jour égal à résultat de NiveauxDeTaux avec
+    { -- date_appréciation: |2027-01-01| -- territoire: GuadeloupeMartiniqueRéunion }
+  assertion avant.code sous forme AucunCode
+  assertion m2019.code sous forme CodeGénéralDesImpôts
+  assertion m2019.normal = 20% et m2019.intermédiaire = Présent contenu 10%
+  assertion m2019.réduit = 5,5% et m2019.très_réduit = Présent contenu 2,1%
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.normal = 20% et veille.nul = Absent
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.normal = 20% et janvier.intermédiaire = Présent contenu 10%
+  assertion janvier.réduit = 5,5% et janvier.très_réduit = Présent contenu 2,1%
+  assertion janvier.nul = Présent contenu 0% et janvier.particuliers = []
+  assertion corse_veille.particuliers = [0,9%; 13%]
+  assertion corse_jour.particuliers = [0,9%; 13%; 0,9%]
+  assertion dom_veille.normal = 8,5% et dom_veille.réduit = 2,1%
+  assertion dom_veille.intermédiaire = Absent
+  assertion dom_veille.particuliers = [1,05%; 1,75%]
+  assertion dom_jour.normal = 8,5% et dom_jour.intermédiaire = Présent contenu 2,1%
+  assertion dom_jour.particuliers = [1,75%; 1,05%; 1,05%]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxPresse:
+  résultat veille contenu TauxPresse
+  résultat janvier contenu TauxPresse
+  résultat dom_jour contenu TauxPresse
+
+champ d'application TestTauxPresse:
+  définition veille égal à résultat de TauxPresse avec
+    { -- date_appréciation: |2026-12-31| -- territoire: Métropole
+      -- conditions_remplies: vrai }
+  définition janvier égal à résultat de TauxPresse avec
+    { -- date_appréciation: |2027-01-01| -- territoire: Métropole
+      -- conditions_remplies: vrai }
+  définition dom_jour égal à résultat de TauxPresse avec
+    { -- date_appréciation: |2027-01-01| -- territoire: GuadeloupeMartiniqueRéunion
+      -- conditions_remplies: vrai }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.éligible et veille.taux = 2,1%
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.éligible et janvier.taux = 2,1%
+  assertion dom_jour.taux = 1,05%
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxRestauration:
+  résultat veille contenu TauxRestauration
+  résultat janvier contenu TauxRestauration
+  résultat alcool contenu TauxRestauration
+
+champ d'application TestTauxRestauration:
+  définition veille égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |2026-12-31|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: faux }
+  définition janvier égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |2027-01-01|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: faux }
+  définition alcool égal à résultat de TauxRestauration avec
+    { -- date_appréciation: |2027-01-01|
+      -- vente: Cgi_279.VenteDeRestauration.ÀConsommerSurPlace
+      -- boisson_alcoolique: vrai }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.taux = 10% et non veille.taux_normal
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.taux = 10% et non janvier.taux_normal
+  assertion alcool.taux_normal et alcool.taux = 20%
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxAbonnementÉnergie:
+  résultat chaleur_veille contenu TauxAbonnementÉnergie
+  résultat chaleur_jour contenu TauxAbonnementÉnergie
+  résultat électricité_veille contenu TauxAbonnementÉnergie
+  résultat électricité_jour contenu TauxAbonnementÉnergie
+  résultat électricité_2024 contenu TauxAbonnementÉnergie
+
+champ d'application TestTauxAbonnementÉnergie:
+  définition chaleur_veille égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2026-12-31|
+      -- énergie: Cgi_278_0_bis.Énergie.ÉnergieCalorifique }
+  définition chaleur_jour égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2027-01-01|
+      -- énergie: Cgi_278_0_bis.Énergie.ÉnergieCalorifique }
+  définition électricité_veille égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2026-12-31|
+      -- énergie: Cgi_278_0_bis.Énergie.Électricité contenu 6,0 }
+  définition électricité_jour égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2027-01-01|
+      -- énergie: Cgi_278_0_bis.Énergie.Électricité contenu 6,0 }
+  définition électricité_2024 égal à résultat de TauxAbonnementÉnergie avec
+    { -- date_appréciation: |2024-06-30|
+      -- énergie: Cgi_278_0_bis.Énergie.Électricité contenu 6,0 }
+  assertion chaleur_veille.taux_réduit et chaleur_veille.taux = 5,5%
+  assertion chaleur_jour.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion chaleur_jour.taux_réduit et chaleur_jour.taux = 5,5%
+  assertion non électricité_veille.taux_réduit et électricité_veille.taux = 20%
+  assertion non électricité_jour.taux_réduit et électricité_jour.taux = 20%
+  assertion électricité_2024.taux_réduit et électricité_2024.taux = 5,5%
 ```
