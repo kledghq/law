@@ -3,11 +3,14 @@
 export {
   Texte,
   droitDeMutation,
+  droitsDeLaMutation,
   texteApplicable,
 } from '../generated/Cgi_719.js'
 export type {
   DroitDeMutation,
   DroitDeMutationIn,
+  DroitsDeLaMutation,
+  DroitsDeLaMutationIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgi_719.js'
