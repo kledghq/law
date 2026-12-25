@@ -17,32 +17,77 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as travailD1226_3 from "./Travail_d1226_3.js"
+import * as travailD1226_2 from "./Travail_d1226_2.js"
+import * as travailD1226_4 from "./Travail_d1226_4.js"
+import * as travailD1226_1 from "./Travail_d1226_1.js"
 
-const $P0 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 23, 12, 23, 17, ["Code du travail, article D1226-5"])
-const $P1 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 34, 12, 34, 22, ["Code du travail, article D1226-5"])
-const $P2 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 35, 12, 35, 36, ["Code du travail, article D1226-5"])
-const $P3 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 43, 27, 43, 37, ["Texte applicable", "Code du travail, article D1226-5"])
-const $P4 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 48, 22, 48, 46, ["Texte applicable", "Code du travail, article D1226-5"])
-const $P5 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 63, 5, 64, 57, ["Règles", "Code du travail, article D1226-5"])
-const $P6 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 65, 32, 65, 65, ["Règles", "Code du travail, article D1226-5"])
-const $P7 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 65, 37, 65, 42, ["Règles", "Code du travail, article D1226-5"])
-const $P8 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 72, 5, 74, 76, ["Règles", "Code du travail, article D1226-5"])
-const $P9 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 82, 12, 82, 17, ["Tests", "Code du travail, article D1226-5"])
-const $P10 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 86, 5, 87, 52, ["Tests", "Code du travail, article D1226-5"])
-const $P11 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 88, 3, 88, 40, ["Tests", "Code du travail, article D1226-5"])
-const $P12 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 94, 12, 94, 18, ["Tests", "Code du travail, article D1226-5"])
-const $P13 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 95, 12, 95, 19, ["Tests", "Code du travail, article D1226-5"])
-const $P14 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 96, 12, 96, 17, ["Tests", "Code du travail, article D1226-5"])
-const $P15 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 97, 12, 97, 17, ["Tests", "Code du travail, article D1226-5"])
-const $P16 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 100, 28, 102, 78, ["Tests", "Code du travail, article D1226-5"])
-const $P17 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 103, 3, 103, 54, ["Tests", "Code du travail, article D1226-5"])
-const $P18 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 104, 29, 106, 76, ["Tests", "Code du travail, article D1226-5"])
-const $P19 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 107, 3, 107, 51, ["Tests", "Code du travail, article D1226-5"])
-const $P20 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 108, 27, 110, 78, ["Tests", "Code du travail, article D1226-5"])
-const $P21 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 111, 3, 111, 33, ["Tests", "Code du travail, article D1226-5"])
-const $P22 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 112, 3, 112, 49, ["Tests", "Code du travail, article D1226-5"])
-const $P23 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 113, 27, 115, 80, ["Tests", "Code du travail, article D1226-5"])
-const $P24 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 116, 3, 116, 58, ["Tests", "Code du travail, article D1226-5"])
+const $P0 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 31, 12, 31, 17, ["Code du travail, article D1226-5"])
+const $P1 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 42, 12, 42, 22, ["Code du travail, article D1226-5"])
+const $P2 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 43, 12, 43, 36, ["Code du travail, article D1226-5"])
+const $P3 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 60, 12, 60, 22, ["Code du travail, article D1226-5"])
+const $P4 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 61, 12, 61, 25, ["Code du travail, article D1226-5"])
+const $P5 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 62, 12, 62, 22, ["Code du travail, article D1226-5"])
+const $P6 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 63, 12, 63, 32, ["Code du travail, article D1226-5"])
+const $P7 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 64, 12, 64, 20, ["Code du travail, article D1226-5"])
+const $P8 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 65, 12, 65, 36, ["Code du travail, article D1226-5"])
+const $P9 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 73, 27, 73, 37, ["Texte applicable", "Code du travail, article D1226-5"])
+const $P10 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 78, 22, 78, 46, ["Texte applicable", "Code du travail, article D1226-5"])
+const $P11 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 93, 5, 94, 57, ["Règles", "Code du travail, article D1226-5"])
+const $P12 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 95, 32, 95, 65, ["Règles", "Code du travail, article D1226-5"])
+const $P13 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 95, 37, 95, 42, ["Règles", "Code du travail, article D1226-5"])
+const $P14 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 102, 5, 104, 76, ["Règles", "Code du travail, article D1226-5"])
+const $P15 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 112, 5, 119, 62, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P16 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 121, 5, 125, 64, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P17 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 123, 20, 123, 29, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P18 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 126, 32, 126, 41, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P19 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 126, 32, 126, 77, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P20 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 126, 56, 126, 66, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P21 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 127, 35, 127, 44, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P22 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 127, 35, 127, 58, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P23 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 128, 32, 128, 41, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P24 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 128, 32, 128, 52, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P25 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 129, 42, 129, 51, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P26 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 129, 42, 129, 72, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P27 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 130, 30, 130, 39, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P28 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 130, 30, 130, 48, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P29 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 132, 5, 132, 15, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P30 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 132, 5, 132, 40, ["Maintien de salaire", "Code du travail, article D1226-5"])
+const $P31 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 140, 12, 140, 17, ["Tests", "Code du travail, article D1226-5"])
+const $P32 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 144, 5, 145, 52, ["Tests", "Code du travail, article D1226-5"])
+const $P33 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 146, 3, 146, 40, ["Tests", "Code du travail, article D1226-5"])
+const $P34 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 152, 12, 152, 18, ["Tests", "Code du travail, article D1226-5"])
+const $P35 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 153, 12, 153, 19, ["Tests", "Code du travail, article D1226-5"])
+const $P36 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 154, 12, 154, 17, ["Tests", "Code du travail, article D1226-5"])
+const $P37 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 155, 12, 155, 17, ["Tests", "Code du travail, article D1226-5"])
+const $P38 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 158, 28, 160, 78, ["Tests", "Code du travail, article D1226-5"])
+const $P39 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 161, 3, 161, 54, ["Tests", "Code du travail, article D1226-5"])
+const $P40 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 162, 29, 164, 76, ["Tests", "Code du travail, article D1226-5"])
+const $P41 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 165, 3, 165, 51, ["Tests", "Code du travail, article D1226-5"])
+const $P42 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 166, 27, 168, 78, ["Tests", "Code du travail, article D1226-5"])
+const $P43 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 169, 3, 169, 33, ["Tests", "Code du travail, article D1226-5"])
+const $P44 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 170, 3, 170, 49, ["Tests", "Code du travail, article D1226-5"])
+const $P45 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 171, 27, 173, 80, ["Tests", "Code du travail, article D1226-5"])
+const $P46 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 174, 3, 174, 58, ["Tests", "Code du travail, article D1226-5"])
+const $P47 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 180, 12, 180, 19, ["Tests", "Code du travail, article D1226-5"])
+const $P48 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 181, 12, 181, 20, ["Tests", "Code du travail, article D1226-5"])
+const $P49 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 182, 12, 182, 17, ["Tests", "Code du travail, article D1226-5"])
+const $P50 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 183, 12, 183, 17, ["Tests", "Code du travail, article D1226-5"])
+const $P51 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 188, 29, 194, 74, ["Tests", "Code du travail, article D1226-5"])
+const $P52 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 195, 30, 201, 74, ["Tests", "Code du travail, article D1226-5"])
+const $P53 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 203, 27, 209, 72, ["Tests", "Code du travail, article D1226-5"])
+const $P54 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 210, 27, 216, 74, ["Tests", "Code du travail, article D1226-5"])
+const $P55 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 217, 3, 217, 33, ["Tests", "Code du travail, article D1226-5"])
+const $P56 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 218, 3, 218, 49, ["Tests", "Code du travail, article D1226-5"])
+const $P57 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 219, 3, 219, 31, ["Tests", "Code du travail, article D1226-5"])
+const $P58 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 220, 3, 220, 38, ["Tests", "Code du travail, article D1226-5"])
+const $P59 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 221, 3, 221, 36, ["Tests", "Code du travail, article D1226-5"])
+const $P60 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 222, 3, 222, 39, ["Tests", "Code du travail, article D1226-5"])
+const $P61 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 223, 3, 223, 53, ["Tests", "Code du travail, article D1226-5"])
+const $P62 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 224, 3, 224, 39, ["Tests", "Code du travail, article D1226-5"])
+const $P63 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 225, 3, 225, 40, ["Tests", "Code du travail, article D1226-5"])
+const $P64 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 226, 3, 226, 56, ["Tests", "Code du travail, article D1226-5"])
+const $P65 = R.pos("codes/code_du_travail/partie_reglementaire/partie_1/livre_2/titre_2/chapitre_6/section_1/article_d1226_5.catala_fr", 227, 3, 227, 58, ["Tests", "Code du travail, article D1226-5"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -61,6 +106,15 @@ export interface Complement {
   readonly indemniteComplementaire: R.Money;
 }
 
+export interface MaintienDeSalaire {
+  readonly applicable: boolean;
+  readonly joursCarence: R.Integer;
+  readonly joursA90: R.Integer;
+  readonly joursAuxDeuxTiers: R.Integer;
+  readonly garantie: R.Money;
+  readonly indemniteComplementaire: R.Money;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -70,6 +124,13 @@ export interface TestComplement {
   readonly negatif: Complement;
   readonly avant: Complement;
   readonly grand: Complement;
+}
+
+export interface TestMaintienDeSalaire {
+  readonly maladie: MaintienDeSalaire;
+  readonly accident: MaintienDeSalaire;
+  readonly grand: MaintienDeSalaire;
+  readonly avant: MaintienDeSalaire;
 }
 
 export interface TexteApplicableIn {
@@ -83,13 +144,28 @@ export interface ComplementIn {
   readonly prevoyancePartEmployeurIn: R.Money;
 }
 
+export interface MaintienDeSalaireIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly origineIn: travailD1226_3.OrigineArret;
+  readonly joursAbsenceIn: R.Integer;
+  readonly anneesAncienneteIn: R.Integer;
+  readonly joursDejaA90In: R.Integer;
+  readonly joursDejaAuxDeuxTiersIn: R.Integer;
+  readonly remunerationJournaliereIn: R.Money;
+  readonly indemnitesJournalieresIn: R.Money;
+  readonly prevoyancePartEmployeurIn: R.Money;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestComplementIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24];
+export interface TestMaintienDeSalaireIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -100,12 +176,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2008, 5, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Travaild12265_2008_05_01", R.UNIT, 1), loc[4]] as const);
+    texte1 = R.present([R.inj("Travaild12265_2008_05_01", R.UNIT, 1), loc[10]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -143,9 +219,9 @@ export function complement(complementIn: ComplementIn): Complement {
   prevoyancePartEmployeur = complementIn.prevoyancePartEmployeurIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -157,7 +233,7 @@ export function complement(complementIn: ComplementIn): Complement {
   else if (applicable1.tag === "Travaild12265_2008_05_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[6]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -170,7 +246,7 @@ export function complement(complementIn: ComplementIn): Complement {
   } else {
      indemniteComplementaire__1 = moneyFr.max(((garantie - indemnitesJournalieres) - prevoyancePartEmployeur), BigInt(0));
   }
-  indemniteComplementaire__2 = R.present([indemniteComplementaire__1, loc[8]] as const);
+  indemniteComplementaire__2 = R.present([indemniteComplementaire__1, loc[14]] as const);
   if (indemniteComplementaire__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -179,6 +255,165 @@ export function complement(complementIn: ComplementIn): Complement {
     indemniteComplementaire = arg[0];
   }
   return { applicable: applicable, indemniteComplementaire: indemniteComplementaire };
+}
+
+export function maintienDeSalaire(maintienDeSalaireIn: MaintienDeSalaireIn): MaintienDeSalaire {
+  let dateAppreciation!: R.CDate;
+  let origine!: travailD1226_3.OrigineArret;
+  let joursAbsence!: R.Integer;
+  let anneesAnciennete!: R.Integer;
+  let joursDejaA90!: R.Integer;
+  let joursDejaAuxDeuxTiers!: R.Integer;
+  let remunerationJournaliere!: R.Money;
+  let indemnitesJournalieres!: R.Money;
+  let prevoyancePartEmployeur!: R.Money;
+  let indemnite!: R.Option<readonly [travailD1226_1.Indemnite, R.SourcePosition]>;
+  let result!: travailD1226_1.Indemnite;
+  let result1!: travailD1226_1.Indemnite;
+  let complement1!: R.Option<readonly [Complement, R.SourcePosition]>;
+  let result__1!: Complement;
+  let result1__1!: travailD1226_1.Indemnite;
+  let arg!: any;
+  let result1__2!: Complement;
+  let applicable!: boolean;
+  let applicable__1!: travailD1226_1.Indemnite;
+  let applicable__2!: Complement;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let joursCarence!: R.Integer;
+  let joursCarence__1!: travailD1226_1.Indemnite;
+  let joursCarence__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let joursA90!: R.Integer;
+  let joursA90__1!: travailD1226_1.Indemnite;
+  let joursA90__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let joursAuxDeuxTiers!: R.Integer;
+  let joursAuxDeuxTiers__1!: travailD1226_1.Indemnite;
+  let joursAuxDeuxTiers__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let garantie!: R.Money;
+  let garantie__1!: travailD1226_1.Indemnite;
+  let garantie__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let indemniteComplementaire!: R.Money;
+  let indemniteComplementaire__1!: Complement;
+  let indemniteComplementaire__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = maintienDeSalaireIn.dateAppreciationIn;
+  origine = maintienDeSalaireIn.origineIn;
+  joursAbsence = maintienDeSalaireIn.joursAbsenceIn;
+  anneesAnciennete = maintienDeSalaireIn.anneesAncienneteIn;
+  joursDejaA90 = maintienDeSalaireIn.joursDejaA90In;
+  joursDejaAuxDeuxTiers = maintienDeSalaireIn.joursDejaAuxDeuxTiersIn;
+  remunerationJournaliere = maintienDeSalaireIn.remunerationJournaliereIn;
+  indemnitesJournalieres = maintienDeSalaireIn.indemnitesJournalieresIn;
+  prevoyancePartEmployeur = maintienDeSalaireIn.prevoyancePartEmployeurIn;
+  result = travailD1226_1.indemnite({ dateAppreciationIn: dateAppreciation, origineIn: origine, joursAbsenceIn: joursAbsence, anneesAncienneteIn: anneesAnciennete, joursDejaA90In: joursDejaA90, joursDejaAuxDeuxTiersIn: joursDejaAuxDeuxTiers, remunerationJournaliereIn: remunerationJournaliere });
+  result1 = { applicable: result.applicable, joursCarence: result.joursCarence, joursA90: result.joursA90, joursAuxDeuxTiers: result.joursAuxDeuxTiers, garantie: result.garantie };
+  indemnite = R.present([result1, loc[15]] as const);
+  if (indemnite.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (indemnite.tag === "Present") {
+    arg = indemnite.value;
+    result1__1 = arg[0];
+  }
+  result__1 = complement({ dateAppreciationIn: dateAppreciation, garantieIn: result1__1.garantie, indemnitesJournalieresIn: indemnitesJournalieres, prevoyancePartEmployeurIn: prevoyancePartEmployeur });
+  result1__2 = { applicable: result__1.applicable, indemniteComplementaire: result__1.indemniteComplementaire };
+  complement1 = R.present([result1__2, loc[16]] as const);
+  if (indemnite.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (indemnite.tag === "Present") {
+    arg = indemnite.value;
+    applicable__1 = arg[0];
+  }
+  if (complement1.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (complement1.tag === "Present") {
+    arg = complement1.value;
+    applicable__2 = arg[0];
+  }
+  applicable__3 = R.present([(applicable__1.applicable && applicable__2.applicable), loc[19]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (indemnite.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (indemnite.tag === "Present") {
+    arg = indemnite.value;
+    joursCarence__1 = arg[0];
+  }
+  joursCarence__2 = R.present([joursCarence__1.joursCarence, loc[22]] as const);
+  if (joursCarence__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (joursCarence__2.tag === "Present") {
+    arg = joursCarence__2.value;
+    joursCarence = arg[0];
+  }
+  if (indemnite.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (indemnite.tag === "Present") {
+    arg = indemnite.value;
+    joursA90__1 = arg[0];
+  }
+  joursA90__2 = R.present([joursA90__1.joursA90, loc[24]] as const);
+  if (joursA90__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (joursA90__2.tag === "Present") {
+    arg = joursA90__2.value;
+    joursA90 = arg[0];
+  }
+  if (indemnite.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (indemnite.tag === "Present") {
+    arg = indemnite.value;
+    joursAuxDeuxTiers__1 = arg[0];
+  }
+  joursAuxDeuxTiers__2 = R.present([joursAuxDeuxTiers__1.joursAuxDeuxTiers, loc[26]] as const);
+  if (joursAuxDeuxTiers__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (joursAuxDeuxTiers__2.tag === "Present") {
+    arg = joursAuxDeuxTiers__2.value;
+    joursAuxDeuxTiers = arg[0];
+  }
+  if (indemnite.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (indemnite.tag === "Present") {
+    arg = indemnite.value;
+    garantie__1 = arg[0];
+  }
+  garantie__2 = R.present([garantie__1.garantie, loc[28]] as const);
+  if (garantie__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (garantie__2.tag === "Present") {
+    arg = garantie__2.value;
+    garantie = arg[0];
+  }
+  if (complement1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (complement1.tag === "Present") {
+    arg = complement1.value;
+    indemniteComplementaire__1 = arg[0];
+  }
+  indemniteComplementaire__2 = R.present([indemniteComplementaire__1.indemniteComplementaire, loc[30]] as const);
+  if (indemniteComplementaire__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (indemniteComplementaire__2.tag === "Present") {
+    arg = indemniteComplementaire__2.value;
+    indemniteComplementaire = arg[0];
+  }
+  return { applicable: applicable, joursCarence: joursCarence, joursA90: joursA90, joursAuxDeuxTiers: joursAuxDeuxTiers, garantie: garantie, indemniteComplementaire: indemniteComplementaire };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -190,9 +425,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2008, 4, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[10]] as const);
+  texte__1 = R.present([result1.texte, loc[32]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[31]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -206,7 +441,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[11]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { texte: texte };
 }
@@ -231,9 +466,9 @@ export function testComplement(testComplementIn: TestComplementIn): TestCompleme
   let grand__1!: R.Option<readonly [Complement, R.SourcePosition]>;
   result = complement({ dateAppreciationIn: R.date(2026, 2, 2), garantieIn: BigInt(270000), indemnitesJournalieresIn: BigInt(150000), prevoyancePartEmployeurIn: BigInt(20000) });
   result1 = { applicable: result.applicable, indemniteComplementaire: result.indemniteComplementaire };
-  simple__1 = R.present([result1, loc[16]] as const);
+  simple__1 = R.present([result1, loc[38]] as const);
   if (simple__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[34]);
   }
   else if (simple__1.tag === "Present") {
     arg = simple__1.value;
@@ -241,9 +476,9 @@ export function testComplement(testComplementIn: TestComplementIn): TestCompleme
   }
   result__1 = complement({ dateAppreciationIn: R.date(2026, 2, 2), garantieIn: BigInt(100000), indemnitesJournalieresIn: BigInt(150000), prevoyancePartEmployeurIn: BigInt(0) });
   result1__1 = { applicable: result__1.applicable, indemniteComplementaire: result__1.indemniteComplementaire };
-  negatif__1 = R.present([result1__1, loc[18]] as const);
+  negatif__1 = R.present([result1__1, loc[40]] as const);
   if (negatif__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[35]);
   }
   else if (negatif__1.tag === "Present") {
     arg = negatif__1.value;
@@ -251,9 +486,9 @@ export function testComplement(testComplementIn: TestComplementIn): TestCompleme
   }
   result__2 = complement({ dateAppreciationIn: R.date(2008, 4, 30), garantieIn: BigInt(270000), indemnitesJournalieresIn: BigInt(150000), prevoyancePartEmployeurIn: BigInt(20000) });
   result1__2 = { applicable: result__2.applicable, indemniteComplementaire: result__2.indemniteComplementaire };
-  avant__1 = R.present([result1__2, loc[20]] as const);
+  avant__1 = R.present([result1__2, loc[42]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[36]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -261,9 +496,9 @@ export function testComplement(testComplementIn: TestComplementIn): TestCompleme
   }
   result__3 = complement({ dateAppreciationIn: R.date(2026, 2, 2), garantieIn: BigInt(2700000000), indemnitesJournalieresIn: BigInt(100000000), prevoyancePartEmployeurIn: BigInt(0) });
   result1__3 = { applicable: result__3.applicable, indemniteComplementaire: result__3.indemniteComplementaire };
-  grand__1 = R.present([result1__3, loc[23]] as const);
+  grand__1 = R.present([result1__3, loc[45]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[37]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -271,25 +506,130 @@ export function testComplement(testComplementIn: TestComplementIn): TestCompleme
   }
   if ((!(simple.indemniteComplementaire === BigInt(100000)))) {
     simple;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(negatif.indemniteComplementaire === BigInt(0)))) {
     negatif;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(avant.indemniteComplementaire === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!(grand.indemniteComplementaire === BigInt(2600000000)))) {
     grand;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { simple: simple, negatif: negatif, avant: avant, grand: grand };
+}
+
+export function testMaintienDeSalaire(testMaintienDeSalaireIn: TestMaintienDeSalaireIn): TestMaintienDeSalaire {
+  let maladie!: MaintienDeSalaire;
+  let result!: MaintienDeSalaire;
+  let result1!: MaintienDeSalaire;
+  let maladie__1!: R.Option<readonly [MaintienDeSalaire, R.SourcePosition]>;
+  let arg!: readonly [MaintienDeSalaire, R.SourcePosition];
+  let accident!: MaintienDeSalaire;
+  let result__1!: MaintienDeSalaire;
+  let result1__1!: MaintienDeSalaire;
+  let accident__1!: R.Option<readonly [MaintienDeSalaire, R.SourcePosition]>;
+  let grand!: MaintienDeSalaire;
+  let result__2!: MaintienDeSalaire;
+  let result1__2!: MaintienDeSalaire;
+  let grand__1!: R.Option<readonly [MaintienDeSalaire, R.SourcePosition]>;
+  let avant!: MaintienDeSalaire;
+  let result__3!: MaintienDeSalaire;
+  let result1__3!: MaintienDeSalaire;
+  let avant__1!: R.Option<readonly [MaintienDeSalaire, R.SourcePosition]>;
+  result = maintienDeSalaire({ dateAppreciationIn: R.date(2026, 2, 2), origineIn: R.inj("AutreCause", R.UNIT, 2), joursAbsenceIn: BigInt(20), anneesAncienneteIn: BigInt(3), joursDejaA90In: BigInt(0), joursDejaAuxDeuxTiersIn: BigInt(0), remunerationJournaliereIn: BigInt(10000), indemnitesJournalieresIn: BigInt(39000), prevoyancePartEmployeurIn: BigInt(0) });
+  result1 = { applicable: result.applicable, joursCarence: result.joursCarence, joursA90: result.joursA90, joursAuxDeuxTiers: result.joursAuxDeuxTiers, garantie: result.garantie, indemniteComplementaire: result.indemniteComplementaire };
+  maladie__1 = R.present([result1, loc[51]] as const);
+  if (maladie__1.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (maladie__1.tag === "Present") {
+    arg = maladie__1.value;
+    maladie = arg[0];
+  }
+  result__1 = maintienDeSalaire({ dateAppreciationIn: R.date(2026, 2, 2), origineIn: R.inj("AccidentDuTravailOuMaladieProfessionnelle", R.UNIT, 0), joursAbsenceIn: BigInt(20), anneesAncienneteIn: BigInt(3), joursDejaA90In: BigInt(0), joursDejaAuxDeuxTiersIn: BigInt(0), remunerationJournaliereIn: BigInt(10000), indemnitesJournalieresIn: BigInt(39000), prevoyancePartEmployeurIn: BigInt(0) });
+  result1__1 = { applicable: result__1.applicable, joursCarence: result__1.joursCarence, joursA90: result__1.joursA90, joursAuxDeuxTiers: result__1.joursAuxDeuxTiers, garantie: result__1.garantie, indemniteComplementaire: result__1.indemniteComplementaire };
+  accident__1 = R.present([result1__1, loc[52]] as const);
+  if (accident__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (accident__1.tag === "Present") {
+    arg = accident__1.value;
+    accident = arg[0];
+  }
+  result__2 = maintienDeSalaire({ dateAppreciationIn: R.date(2026, 2, 2), origineIn: R.inj("AccidentDuTravailOuMaladieProfessionnelle", R.UNIT, 0), joursAbsenceIn: BigInt(30), anneesAncienneteIn: BigInt(3), joursDejaA90In: BigInt(0), joursDejaAuxDeuxTiersIn: BigInt(0), remunerationJournaliereIn: BigInt(100000000), indemnitesJournalieresIn: BigInt(0), prevoyancePartEmployeurIn: BigInt(0) });
+  result1__2 = { applicable: result__2.applicable, joursCarence: result__2.joursCarence, joursA90: result__2.joursA90, joursAuxDeuxTiers: result__2.joursAuxDeuxTiers, garantie: result__2.garantie, indemniteComplementaire: result__2.indemniteComplementaire };
+  grand__1 = R.present([result1__2, loc[53]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  result__3 = maintienDeSalaire({ dateAppreciationIn: R.date(2008, 4, 30), origineIn: R.inj("AutreCause", R.UNIT, 2), joursAbsenceIn: BigInt(20), anneesAncienneteIn: BigInt(3), joursDejaA90In: BigInt(0), joursDejaAuxDeuxTiersIn: BigInt(0), remunerationJournaliereIn: BigInt(10000), indemnitesJournalieresIn: BigInt(39000), prevoyancePartEmployeurIn: BigInt(0) });
+  result1__3 = { applicable: result__3.applicable, joursCarence: result__3.joursCarence, joursA90: result__3.joursA90, joursAuxDeuxTiers: result__3.joursAuxDeuxTiers, garantie: result__3.garantie, indemniteComplementaire: result__3.indemniteComplementaire };
+  avant__1 = R.present([result1__3, loc[54]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[50]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!(avant.indemniteComplementaire === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if ((!maladie.applicable)) {
+    maladie;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!(maladie.joursCarence === BigInt(7)))) {
+    maladie;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!(maladie.joursA90 === BigInt(13)))) {
+    maladie;
+    R.error("AssertionFailed", loc[59]);
+  }
+  if ((!(maladie.garantie === BigInt(117000)))) {
+    maladie;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!(maladie.indemniteComplementaire === BigInt(78000)))) {
+    maladie;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!(accident.joursCarence === BigInt(0)))) {
+    accident;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!(accident.garantie === BigInt(180000)))) {
+    accident;
+    R.error("AssertionFailed", loc[63]);
+  }
+  if ((!(accident.indemniteComplementaire === BigInt(141000)))) {
+    accident;
+    R.error("AssertionFailed", loc[64]);
+  }
+  if ((!(grand.indemniteComplementaire === BigInt(2700000000)))) {
+    grand;
+    R.error("AssertionFailed", loc[65]);
+  }
+  return { maladie: maladie, accident: accident, grand: grand, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -298,9 +638,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[9], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[31], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[9], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[31], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -343,6 +683,109 @@ export const __tests: Record<string, () => unknown> = {
     }
     testComplementTest = testComplement1;
     return testComplementTest;
+  },
+  "TestMaintienDeSalaire": () => {
+    let testMaintienDeSalaire1!: TestMaintienDeSalaire;
+    let testMaintienDeSalaireTest!: TestMaintienDeSalaire;
+    testMaintienDeSalaire1 = testMaintienDeSalaire({  });
+    if ((!(testMaintienDeSalaire1.maladie.applicable === true))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.maladie.joursCarence === BigInt(7)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[4], "Automatic test for jours_carence: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.maladie.joursA90 === BigInt(13)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[5], "Automatic test for jours_à_90: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.maladie.joursAuxDeuxTiers === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[6], "Automatic test for jours_aux_deux_tiers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.maladie.garantie === BigInt(117000)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[7], "Automatic test for garantie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.maladie.indemniteComplementaire === BigInt(78000)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[8], "Automatic test for indemnité_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.accident.applicable === true))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.accident.joursCarence === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[4], "Automatic test for jours_carence: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.accident.joursA90 === BigInt(20)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[5], "Automatic test for jours_à_90: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.accident.joursAuxDeuxTiers === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[6], "Automatic test for jours_aux_deux_tiers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.accident.garantie === BigInt(180000)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[7], "Automatic test for garantie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.accident.indemniteComplementaire === BigInt(141000)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[8], "Automatic test for indemnité_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.grand.applicable === true))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.grand.joursCarence === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[4], "Automatic test for jours_carence: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.grand.joursA90 === BigInt(30)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[5], "Automatic test for jours_à_90: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.grand.joursAuxDeuxTiers === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[6], "Automatic test for jours_aux_deux_tiers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.grand.garantie === BigInt(2700000000)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[7], "Automatic test for garantie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.grand.indemniteComplementaire === BigInt(2700000000)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[8], "Automatic test for indemnité_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.avant.applicable === false))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.avant.joursCarence === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[4], "Automatic test for jours_carence: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.avant.joursA90 === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[5], "Automatic test for jours_à_90: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.avant.joursAuxDeuxTiers === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[6], "Automatic test for jours_aux_deux_tiers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.avant.garantie === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[7], "Automatic test for garantie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMaintienDeSalaire1.avant.indemniteComplementaire === BigInt(0)))) {
+      testMaintienDeSalaire1;
+      R.error("AssertionFailed", loc[8], "Automatic test for indemnité_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    testMaintienDeSalaireTest = testMaintienDeSalaire1;
+    return testMaintienDeSalaireTest;
   },
 }
 
