@@ -1,0 +1,304 @@
+> Module F2050_2054_bis
+
+> Usage de F2050_2025_2054_bis
+
+> Usage de F2050_2026_2054_bis
+
+## Formulaire n° 2050-LIASSE, tableau n° 2054 bis-SD : Tableau des écarts de réévaluation sur immobilisations amortissables, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2054_bis, F2050_2026_2054_bis). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application ÉcartsDeRéévaluation:
+  entrée millésime contenu entier
+  entrée augmentations_du_brut contenu liste de argent
+  entrée augmentations_des_amortissements contenu liste de argent
+  entrée suppléments_d_amortissement contenu liste de argent
+  entrée fractions_résiduelles contenu liste de argent
+  entrée cumuls_précédents contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2054_bis.ÉcartsDeRéévaluation
+  interne champ_2026 contenu optionnel de F2050_2026_2054_bis.ÉcartsDeRéévaluation
+  résultat écarts contenu liste de argent
+  résultat cumuls_fin contenu liste de argent
+  résultat provisions_spéciales contenu liste de argent
+  résultat provision_négative contenu booléen
+  résultat total_colonne_1 contenu argent
+  résultat total_colonne_2 contenu argent
+  résultat total_colonne_3 contenu argent
+  résultat total_colonne_4 contenu argent
+  résultat total_colonne_5 contenu argent
+  résultat total_colonne_6 contenu argent
+```
+
+```catala
+champ d'application ÉcartsDeRéévaluation:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2054_bis.ÉcartsDeRéévaluation avec {
+      -- augmentations_du_brut: augmentations_du_brut
+      -- augmentations_des_amortissements: augmentations_des_amortissements
+      -- suppléments_d_amortissement: suppléments_d_amortissement
+      -- fractions_résiduelles: fractions_résiduelles
+      -- cumuls_précédents: cumuls_précédents
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2054_bis.ÉcartsDeRéévaluation avec {
+      -- augmentations_du_brut: augmentations_du_brut
+      -- augmentations_des_amortissements: augmentations_des_amortissements
+      -- suppléments_d_amortissement: suppléments_d_amortissement
+      -- fractions_résiduelles: fractions_résiduelles
+      -- cumuls_précédents: cumuls_précédents
+    }) sinon Absent
+  définition écarts égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.écarts
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.écarts
+      -- Absent: impossible
+  définition cumuls_fin égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.cumuls_fin
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.cumuls_fin
+      -- Absent: impossible
+  définition provisions_spéciales égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.provisions_spéciales
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.provisions_spéciales
+      -- Absent: impossible
+  définition provision_négative égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.provision_négative
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.provision_négative
+      -- Absent: impossible
+  définition total_colonne_1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_colonne_1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_colonne_1
+      -- Absent: impossible
+  définition total_colonne_2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_colonne_2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_colonne_2
+      -- Absent: impossible
+  définition total_colonne_3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_colonne_3
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_colonne_3
+      -- Absent: impossible
+  définition total_colonne_4 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_colonne_4
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_colonne_4
+      -- Absent: impossible
+  définition total_colonne_5 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_colonne_5
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_colonne_5
+      -- Absent: impossible
+  définition total_colonne_6 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.total_colonne_6
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.total_colonne_6
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application DéficitsImputésSurLaProvisionSpéciale:
+  entrée millésime contenu entier
+  entrée ligne_1 contenu argent
+  entrée total_colonne_3 contenu argent
+  entrée total_colonne_4 contenu argent
+  entrée déficit_imputé contenu argent
+  entrée provision_à_l_imputation contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2054_bis.DéficitsImputésSurLaProvisionSpéciale
+  interne champ_2026 contenu optionnel de F2050_2026_2054_bis.DéficitsImputésSurLaProvisionSpéciale
+  résultat ligne_2 contenu argent
+  résultat ligne_3 contenu argent
+```
+
+```catala
+champ d'application DéficitsImputésSurLaProvisionSpéciale:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2054_bis.DéficitsImputésSurLaProvisionSpéciale avec {
+      -- ligne_1: ligne_1
+      -- total_colonne_3: total_colonne_3
+      -- total_colonne_4: total_colonne_4
+      -- déficit_imputé: déficit_imputé
+      -- provision_à_l_imputation: provision_à_l_imputation
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2054_bis.DéficitsImputésSurLaProvisionSpéciale avec {
+      -- ligne_1: ligne_1
+      -- total_colonne_3: total_colonne_3
+      -- total_colonne_4: total_colonne_4
+      -- déficit_imputé: déficit_imputé
+      -- provision_à_l_imputation: provision_à_l_imputation
+    }) sinon Absent
+  définition ligne_2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_2
+      -- Absent: impossible
+  définition ligne_3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_3
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_3
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉcartsDeRéévaluation:
+  résultat d_2025 contenu ÉcartsDeRéévaluation
+  résultat m_2025 contenu F2050_2025_2054_bis.ÉcartsDeRéévaluation
+  résultat d_2026 contenu ÉcartsDeRéévaluation
+  résultat m_2026 contenu F2050_2026_2054_bis.ÉcartsDeRéévaluation
+
+champ d'application TestÉcartsDeRéévaluation:
+  définition d_2025 égal à résultat de ÉcartsDeRéévaluation avec {
+    -- millésime: 2025
+    -- augmentations_du_brut: [30 000 000 €]
+    -- augmentations_des_amortissements: [30 000 000 €]
+    -- suppléments_d_amortissement: [30 000 000 €]
+    -- fractions_résiduelles: [30 000 000 €]
+    -- cumuls_précédents: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2054_bis.ÉcartsDeRéévaluation avec {
+    -- augmentations_du_brut: [30 000 000 €]
+    -- augmentations_des_amortissements: [30 000 000 €]
+    -- suppléments_d_amortissement: [30 000 000 €]
+    -- fractions_résiduelles: [30 000 000 €]
+    -- cumuls_précédents: [30 000 000 €]
+  }
+  assertion d_2025.écarts = m_2025.écarts
+  assertion d_2025.cumuls_fin = m_2025.cumuls_fin
+  assertion d_2025.provisions_spéciales = m_2025.provisions_spéciales
+  assertion d_2025.provision_négative = m_2025.provision_négative
+  assertion d_2025.total_colonne_1 = m_2025.total_colonne_1
+  assertion d_2025.total_colonne_2 = m_2025.total_colonne_2
+  assertion d_2025.total_colonne_3 = m_2025.total_colonne_3
+  assertion d_2025.total_colonne_4 = m_2025.total_colonne_4
+  assertion d_2025.total_colonne_5 = m_2025.total_colonne_5
+  assertion d_2025.total_colonne_6 = m_2025.total_colonne_6
+  définition d_2026 égal à résultat de ÉcartsDeRéévaluation avec {
+    -- millésime: 2026
+    -- augmentations_du_brut: [30 000 000 €]
+    -- augmentations_des_amortissements: [30 000 000 €]
+    -- suppléments_d_amortissement: [30 000 000 €]
+    -- fractions_résiduelles: [30 000 000 €]
+    -- cumuls_précédents: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2054_bis.ÉcartsDeRéévaluation avec {
+    -- augmentations_du_brut: [30 000 000 €]
+    -- augmentations_des_amortissements: [30 000 000 €]
+    -- suppléments_d_amortissement: [30 000 000 €]
+    -- fractions_résiduelles: [30 000 000 €]
+    -- cumuls_précédents: [30 000 000 €]
+  }
+  assertion d_2026.écarts = m_2026.écarts
+  assertion d_2026.cumuls_fin = m_2026.cumuls_fin
+  assertion d_2026.provisions_spéciales = m_2026.provisions_spéciales
+  assertion d_2026.provision_négative = m_2026.provision_négative
+  assertion d_2026.total_colonne_1 = m_2026.total_colonne_1
+  assertion d_2026.total_colonne_2 = m_2026.total_colonne_2
+  assertion d_2026.total_colonne_3 = m_2026.total_colonne_3
+  assertion d_2026.total_colonne_4 = m_2026.total_colonne_4
+  assertion d_2026.total_colonne_5 = m_2026.total_colonne_5
+  assertion d_2026.total_colonne_6 = m_2026.total_colonne_6
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéficitsImputésSurLaProvisionSpéciale:
+  résultat d_2025 contenu DéficitsImputésSurLaProvisionSpéciale
+  résultat m_2025 contenu F2050_2025_2054_bis.DéficitsImputésSurLaProvisionSpéciale
+  résultat d_2026 contenu DéficitsImputésSurLaProvisionSpéciale
+  résultat m_2026 contenu F2050_2026_2054_bis.DéficitsImputésSurLaProvisionSpéciale
+
+champ d'application TestDéficitsImputésSurLaProvisionSpéciale:
+  définition d_2025 égal à résultat de DéficitsImputésSurLaProvisionSpéciale avec {
+    -- millésime: 2025
+    -- ligne_1: 30 000 000 €
+    -- total_colonne_3: 30 000 000 €
+    -- total_colonne_4: 30 000 000 €
+    -- déficit_imputé: 30 000 000 €
+    -- provision_à_l_imputation: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2054_bis.DéficitsImputésSurLaProvisionSpéciale avec {
+    -- ligne_1: 30 000 000 €
+    -- total_colonne_3: 30 000 000 €
+    -- total_colonne_4: 30 000 000 €
+    -- déficit_imputé: 30 000 000 €
+    -- provision_à_l_imputation: 30 000 000 €
+  }
+  assertion d_2025.ligne_2 = m_2025.ligne_2
+  assertion d_2025.ligne_3 = m_2025.ligne_3
+  définition d_2026 égal à résultat de DéficitsImputésSurLaProvisionSpéciale avec {
+    -- millésime: 2026
+    -- ligne_1: 30 000 000 €
+    -- total_colonne_3: 30 000 000 €
+    -- total_colonne_4: 30 000 000 €
+    -- déficit_imputé: 30 000 000 €
+    -- provision_à_l_imputation: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2054_bis.DéficitsImputésSurLaProvisionSpéciale avec {
+    -- ligne_1: 30 000 000 €
+    -- total_colonne_3: 30 000 000 €
+    -- total_colonne_4: 30 000 000 €
+    -- déficit_imputé: 30 000 000 €
+    -- provision_à_l_imputation: 30 000 000 €
+  }
+  assertion d_2026.ligne_2 = m_2026.ligne_2
+  assertion d_2026.ligne_3 = m_2026.ligne_3
+```
