@@ -1,5 +1,17 @@
 > Module Cgi_1635_0_quinquies
 
+> Usage de Cgi_1519_d
+
+> Usage de Cgi_1519_e
+
+> Usage de Cgi_1519_f
+
+> Usage de Cgi_1519_g
+
+> Usage de Cgi_1519_h
+
+> Usage de Cgi_1724
+
 ## Code général des impôts, article 1635-0 quinquies
 
 _Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre V : Dispositions communes aux Titres I à III bis ; Chapitre 00I : Imposition forfaitaire sur les entreprises de réseaux_
@@ -20,6 +32,17 @@ chaque article (une par an) ; les articles 1519 D à 1519 H les portent. La
 note de la rédaction du 1er janvier 2019 (la revalorisation ne s'applique
 pas à l'article 1599 quater B pour 2019) n'est pas suivie ici : l'article
 1599 quater B n'est pas écrit.
+
+Le champ ImpositionDeLEntreprise fait la somme des composantes d'une
+entreprise pour l'année, chaque installation lue dans l'article de sa
+nature (1519 D éoliennes, 1519 E centrales thermiques, 1519 F centrales
+photovoltaïques ou hydrauliques, 1519 G transformateurs, 1519 H stations
+radioélectriques), au 31 décembre de l'année (chaque rédaction publiée dans
+l'année porte le tarif de l'année), puis arrondit la somme à l'euro
+(article 1724). Le dernier jour de la déclaration n° 1447-M est le même dans
+chacun de ces articles : il est lu dans le premier qui a une installation.
+Sans rédaction ce jour-là du présent article ou de l'article d'une
+installation donnée, applicable est faux.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -53,6 +76,55 @@ déclaration champ d'application Composante:
   résultat composante contenu booléen
   # Ses montants et tarifs sont revalorisés chaque année (II).
   résultat revalorisée contenu booléen
+
+déclaration structure CentraleThermique:
+  donnée puissance_mw contenu décimal
+  donnée autoconsommation contenu booléen
+
+déclaration structure Centrale:
+  donnée origine contenu Cgi_1519_f.Origine
+  donnée puissance_kw contenu décimal
+  donnée date_mise_en_service contenu date
+  donnée autoconsommation contenu booléen
+  donnée concession_résiliée_année_précédente contenu booléen
+
+déclaration structure Transformateur:
+  donnée réseau_public contenu booléen
+  donnée tension_amont_kv contenu décimal
+
+déclaration structure StationRadioélectrique:
+  donnée catégorie contenu Cgi_1519_h.Catégorie
+  donnée nouvelle contenu booléen
+  donnée rang_année_imposition contenu entier
+  donnée zone_blanche contenu booléen
+  donnée zone_sans_haut_débit contenu booléen
+  donnée montagne_2017_2020 contenu booléen
+  donnée aménagement_numérique contenu booléen
+  donnée radio_locale contenu booléen
+  donnée nombre_utilisateurs contenu entier
+
+déclaration champ d'application ImpositionDeLEntreprise:
+  # 31 décembre de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Puissance de chaque éolienne, en kilowatts.
+  entrée éoliennes contenu liste de décimal
+  entrée centrales_thermiques contenu liste de CentraleThermique
+  entrée centrales contenu liste de Centrale
+  entrée transformateurs contenu liste de Transformateur
+  entrée stations contenu liste de StationRadioélectrique
+  résultat applicable contenu booléen
+  # Une ligne par installation, dans l'ordre des listes.
+  résultat lignes_éoliennes contenu liste de Cgi_1519_d.ImpositionÉolienne
+  résultat lignes_thermiques contenu liste de Cgi_1519_e.ImpositionThermique
+  résultat lignes_centrales contenu liste de Cgi_1519_f.ImpositionCentrale
+  résultat lignes_transformateurs contenu liste de Cgi_1519_g.ImpositionTransformateur
+  résultat lignes_stations contenu liste de Cgi_1519_h.ImpositionStation
+  résultat assujettie contenu booléen
+  # Somme des lignes, au centime.
+  résultat total contenu argent
+  # Somme arrondie à l'euro (article 1724).
+  résultat montant_dû contenu argent
+  résultat date_limite_déclaration contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -142,6 +214,99 @@ de réseaux sont revalorisés chaque année comme le taux prévisionnel, associ�
 au projet de loi de finances de l'année, d'évolution des prix à la
 consommation des ménages, hors tabac, pour la même année.
 
+### Imposition de l'entreprise pour l'année
+
+```catala
+champ d'application ImpositionDeLEntreprise:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et (nombre de éoliennes = 0 ou non ((résultat de Cgi_1519_d.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1519_d.Texte.AucunTexte))
+    et (nombre de centrales_thermiques = 0 ou non ((résultat de Cgi_1519_e.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1519_e.Texte.AucunTexte))
+    et (nombre de centrales = 0 ou non ((résultat de Cgi_1519_f.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1519_f.Texte.AucunTexte))
+    et (nombre de transformateurs = 0 ou non ((résultat de Cgi_1519_g.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1519_g.Texte.AucunTexte))
+    et (nombre de stations = 0 ou non ((résultat de Cgi_1519_h.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_1519_h.Texte.AucunTexte))
+
+  définition lignes_éoliennes égal à
+    si non applicable alors [] sinon
+    transforme chaque k parmi éoliennes en
+      résultat de Cgi_1519_d.ImpositionÉolienne avec {
+        -- date_appréciation: date_appréciation -- puissance_kw: k }
+  définition lignes_thermiques égal à
+    si non applicable alors [] sinon
+    transforme chaque c parmi centrales_thermiques en
+      résultat de Cgi_1519_e.ImpositionThermique avec {
+        -- date_appréciation: date_appréciation
+        -- puissance_mw: c.puissance_mw -- autoconsommation: c.autoconsommation }
+  définition lignes_centrales égal à
+    si non applicable alors [] sinon
+    transforme chaque c parmi centrales en
+      résultat de Cgi_1519_f.ImpositionCentrale avec {
+        -- date_appréciation: date_appréciation
+        -- origine: c.origine -- puissance_kw: c.puissance_kw
+        -- date_mise_en_service: c.date_mise_en_service
+        -- autoconsommation: c.autoconsommation
+        -- concession_résiliée_année_précédente:
+          c.concession_résiliée_année_précédente }
+  définition lignes_transformateurs égal à
+    si non applicable alors [] sinon
+    transforme chaque t parmi transformateurs en
+      résultat de Cgi_1519_g.ImpositionTransformateur avec {
+        -- date_appréciation: date_appréciation
+        -- réseau_public: t.réseau_public -- tension_amont_kv: t.tension_amont_kv }
+  définition lignes_stations égal à
+    si non applicable alors [] sinon
+    transforme chaque t parmi stations en
+      résultat de Cgi_1519_h.ImpositionStation avec {
+        -- date_appréciation: date_appréciation
+        -- catégorie: t.catégorie -- nouvelle: t.nouvelle
+        -- rang_année_imposition: t.rang_année_imposition
+        -- zone_blanche: t.zone_blanche
+        -- zone_sans_haut_débit: t.zone_sans_haut_débit
+        -- montagne_2017_2020: t.montagne_2017_2020
+        -- aménagement_numérique: t.aménagement_numérique
+        -- radio_locale: t.radio_locale
+        -- nombre_utilisateurs: t.nombre_utilisateurs }
+
+  définition assujettie égal à
+    (existe l parmi lignes_éoliennes tel que l.assujetti)
+    ou (existe l parmi lignes_thermiques tel que l.assujetti)
+    ou (existe l parmi lignes_centrales tel que l.assujetti)
+    ou (existe l parmi lignes_transformateurs tel que l.assujetti)
+    ou (existe l parmi lignes_stations tel que l.assujetti)
+
+  définition total égal à
+    (somme argent de transforme chaque l parmi lignes_éoliennes en l.montant)
+    + (somme argent de transforme chaque l parmi lignes_thermiques en l.montant)
+    + (somme argent de transforme chaque l parmi lignes_centrales en l.montant)
+    + (somme argent de transforme chaque l parmi lignes_transformateurs en l.montant)
+    + (somme argent de transforme chaque l parmi lignes_stations en l.montant)
+
+  définition montant_dû égal à
+    si non applicable alors 0 €
+    sinon (résultat de Cgi_1724.ArrondiEuro avec {
+      -- date_appréciation: date_appréciation
+      -- montant: total }).montant_arrondi
+
+  définition date_limite_déclaration égal à
+    Liste.premier_élément de
+      ((transforme chaque l parmi lignes_éoliennes en l.date_limite_déclaration)
+      ++ (transforme chaque l parmi lignes_thermiques en l.date_limite_déclaration)
+      ++ (transforme chaque l parmi lignes_centrales en l.date_limite_déclaration)
+      ++ (transforme chaque l parmi lignes_transformateurs en l.date_limite_déclaration)
+      ++ (transforme chaque l parmi lignes_stations en l.date_limite_déclaration))
+```
+
 ### Tests
 
 ```catala
@@ -182,4 +347,38 @@ champ d'application TestComposantes:
   définition b_2019 égal à résultat de Composante avec
     { -- date_appréciation: |2019-01-01| -- article: Article1599QuaterB }
   assertion b_2019.revalorisée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImpositionDeLEntreprise:
+  résultat r contenu ImpositionDeLEntreprise
+  résultat aucune contenu ImpositionDeLEntreprise
+
+champ d'application TestImpositionDeLEntreprise:
+  # Une centrale photovoltaïque de 500 kW mise en service en 2015 et une
+  # éolienne de 2 000 kW, année 2026.
+  définition r égal à résultat de ImpositionDeLEntreprise avec {
+    -- date_appréciation: |2026-12-31|
+    -- éoliennes: [2000,0]
+    -- centrales_thermiques: []
+    -- centrales: [Centrale {
+      -- origine: Cgi_1519_f.Origine.Photovoltaïque -- puissance_kw: 500,0
+      -- date_mise_en_service: |2015-06-01| -- autoconsommation: faux
+      -- concession_résiliée_année_précédente: faux }]
+    -- transformateurs: [] -- stations: [] }
+  définition aucune égal à résultat de ImpositionDeLEntreprise avec {
+    -- date_appréciation: |2026-12-31|
+    -- éoliennes: [] -- centrales_thermiques: [] -- centrales: []
+    -- transformateurs: [] -- stations: [] }
+  assertion r.applicable et r.assujettie
+  assertion r.total =
+    (somme argent de transforme chaque l parmi r.lignes_éoliennes en l.montant)
+    + (somme argent de transforme chaque l parmi r.lignes_centrales en l.montant)
+  # 2 000 kW et 500 kW au tarif de 2026, 8,62 € par kilowatt : 17 240 € et
+  # 4 310 €.
+  assertion r.total = 21 550 € et r.montant_dû = 21 550 €
+  assertion r.date_limite_déclaration sous forme Présent
+  assertion aucune.applicable et non aucune.assujettie
+  assertion aucune.total = 0 € et aucune.date_limite_déclaration = Absent
 ```

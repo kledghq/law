@@ -4,13 +4,20 @@ export {
   Article,
   Texte,
   composante,
+  impositionDeLEntreprise,
   texteApplicable,
 } from '../generated/Cgi_1635_0_quinquies.js'
 export type {
+  Centrale,
+  CentraleThermique,
   Composante,
   ComposanteIn,
+  ImpositionDeLEntreprise,
+  ImpositionDeLEntrepriseIn,
+  StationRadioelectrique,
   TexteApplicable,
   TexteApplicableIn,
+  Transformateur,
 } from '../generated/Cgi_1635_0_quinquies.js'
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
