@@ -1,5 +1,7 @@
 > Module Ca12_cadre_i
 
+> Usage de Ca12_cadre_i_types
+
 > Usage de Ca12_2025_cadre_i
 
 > Usage de Ca12_2026_cadre_i
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ca12_cadre_i_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -101,6 +105,96 @@ champ d'application TvaBrute:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application CodeDeCase:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca12_cadre_i_types.LigneDuCadreI
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_i.CodeDeCase
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_i.CodeDeCase
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CodeDeCase:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_i.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_i.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDesCessionsDImmobilisations:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_i.LigneDesCessionsDImmobilisations
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_i.LigneDesCessionsDImmobilisations
+  résultat ligne contenu Ca12_cadre_i_types.LigneDuCadreI
+```
+
+```catala
+champ d'application LigneDesCessionsDImmobilisations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_i.LigneDesCessionsDImmobilisations avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_i.LigneDesCessionsDImmobilisations avec {
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LigneDuTaux:
+  entrée millésime contenu entier
+  entrée lieu contenu Ca12_cadre_i_types.Lieu
+  entrée corse contenu booléen
+  entrée taux contenu décimal
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_i.LigneDuTaux
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_i.LigneDuTaux
+  résultat ligne contenu optionnel de Ca12_cadre_i_types.LigneDuCadreI
+```
+
+```catala
+champ d'application LigneDuTaux:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_i.LigneDuTaux avec {
+      -- lieu: lieu
+      -- corse: corse
+      -- taux: taux
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_i.LigneDuTaux avec {
+      -- lieu: lieu
+      -- corse: corse
+      -- taux: taux
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -160,4 +254,89 @@ champ d'application TestTvaBrute:
   assertion d_2026.ligne_18 = m_2026.ligne_18
   assertion d_2026.ligne_ad = m_2026.ligne_ad
   assertion d_2026.ligne_19 = m_2026.ligne_19
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodeDeCase:
+  résultat d_2025 contenu CodeDeCase
+  résultat m_2025 contenu Ca12_2025_cadre_i.CodeDeCase
+  résultat d_2026 contenu CodeDeCase
+  résultat m_2026 contenu Ca12_2026_cadre_i.CodeDeCase
+
+champ d'application TestCodeDeCase:
+  définition d_2025 égal à résultat de CodeDeCase avec {
+    -- millésime: 2025
+    -- ligne: Ca12_cadre_i_types.LigneDuCadreI.Ligne01
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_i.CodeDeCase avec {
+    -- ligne: Ca12_cadre_i_types.LigneDuCadreI.Ligne01
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CodeDeCase avec {
+    -- millésime: 2026
+    -- ligne: Ca12_cadre_i_types.LigneDuCadreI.Ligne01
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_i.CodeDeCase avec {
+    -- ligne: Ca12_cadre_i_types.LigneDuCadreI.Ligne01
+  }
+  assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDesCessionsDImmobilisations:
+  résultat d_2025 contenu LigneDesCessionsDImmobilisations
+  résultat m_2025 contenu Ca12_2025_cadre_i.LigneDesCessionsDImmobilisations
+  résultat d_2026 contenu LigneDesCessionsDImmobilisations
+  résultat m_2026 contenu Ca12_2026_cadre_i.LigneDesCessionsDImmobilisations
+
+champ d'application TestLigneDesCessionsDImmobilisations:
+  définition d_2025 égal à résultat de LigneDesCessionsDImmobilisations avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_i.LigneDesCessionsDImmobilisations avec {
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  définition d_2026 égal à résultat de LigneDesCessionsDImmobilisations avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_i.LigneDesCessionsDImmobilisations avec {
+  }
+  assertion d_2026.ligne = m_2026.ligne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDuTaux:
+  résultat d_2025 contenu LigneDuTaux
+  résultat m_2025 contenu Ca12_2025_cadre_i.LigneDuTaux
+  résultat d_2026 contenu LigneDuTaux
+  résultat m_2026 contenu Ca12_2026_cadre_i.LigneDuTaux
+
+champ d'application TestLigneDuTaux:
+  définition d_2025 égal à résultat de LigneDuTaux avec {
+    -- millésime: 2025
+    -- lieu: Ca12_cadre_i_types.Lieu.FranceMétropolitaine
+    -- corse: vrai
+    -- taux: 0,5
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_i.LigneDuTaux avec {
+    -- lieu: Ca12_cadre_i_types.Lieu.FranceMétropolitaine
+    -- corse: vrai
+    -- taux: 0,5
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  définition d_2026 égal à résultat de LigneDuTaux avec {
+    -- millésime: 2026
+    -- lieu: Ca12_cadre_i_types.Lieu.FranceMétropolitaine
+    -- corse: vrai
+    -- taux: 0,5
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_i.LigneDuTaux avec {
+    -- lieu: Ca12_cadre_i_types.Lieu.FranceMétropolitaine
+    -- corse: vrai
+    -- taux: 0,5
+  }
+  assertion d_2026.ligne = m_2026.ligne
 ```

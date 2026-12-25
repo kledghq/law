@@ -1,5 +1,7 @@
 > Module Ca12_2025_cadre_i
 
+> Usage de Ca12_cadre_i_types
+
 ## Formulaire n° 3517-S-SD 2025, cadre I : TVA brute
 
 _Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 2; 3517-s-sd_4980.pdf, pages 3 à 4._
@@ -44,56 +46,22 @@ déclaration champ d'application TvaBrute:
   résultat ligne_ad contenu argent
   résultat ligne_19 contenu argent
 
-déclaration énumération LigneDuCadreI:
-  -- Ligne01
-  -- Ligne02
-  -- Ligne03
-  -- Ligne3A
-  -- Ligne3B
-  -- Ligne04
-  -- Ligne4B
-  -- Ligne4D
-  -- Ligne5A
-  -- Ligne5B
-  -- Ligne06
-  -- Ligne6C
-  -- Ligne07
-  -- Ligne08
-  -- Ligne09
-  -- Ligne9A
-  -- Ligne10
-  -- LigneAA
-  -- LigneAB
-  -- LigneAC
-  -- Ligne11
-  -- Ligne12
-  -- Ligne13
-  -- Ligne17
-  -- Ligne18
-  -- LigneAD
-
 déclaration champ d'application CodeDeCase:
-  entrée ligne contenu LigneDuCadreI
+  entrée ligne contenu Ca12_cadre_i_types.LigneDuCadreI
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
 
 déclaration champ d'application LigneDesCessionsDImmobilisations:
   # La ligne de la taxe due sur les cessions d'immobilisations.
-  résultat ligne contenu LigneDuCadreI
-
-déclaration énumération Lieu:
-  -- FranceMétropolitaine
-  -- Dom
-  # Mises à la consommation de produits pétroliers.
-  -- ProduitsPétroliers
+  résultat ligne contenu Ca12_cadre_i_types.LigneDuCadreI
 
 déclaration champ d'application LigneDuTaux:
-  entrée lieu contenu Lieu
+  entrée lieu contenu Ca12_cadre_i_types.Lieu
   # Pour la France métropolitaine : opération réalisée en Corse.
   entrée corse contenu booléen
   # Le taux, en pour cent.
   entrée taux contenu décimal
-  résultat ligne contenu optionnel de LigneDuCadreI
+  résultat ligne contenu optionnel de Ca12_cadre_i_types.LigneDuCadreI
 ```
 
 ### Formulaire
