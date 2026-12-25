@@ -1,5 +1,21 @@
 > Module Cibs_l421_132
 
+> Usage de Cibs_l421_123
+
+> Usage de Cibs_l421_124
+
+> Usage de Cibs_l421_126
+
+> Usage de Cibs_l421_127
+
+> Usage de Cibs_l421_128
+
+> Usage de Cibs_l421_129
+
+> Usage de Cibs_l421_130
+
+> Usage de Cibs_l421_131
+
 ## Code des impositions sur les biens et services, article L421-132
 
 _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme ; Sous-Paragraphe 6 : Exonérations pour certaines activités économiques_
@@ -7,6 +23,13 @@ _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : M
 **Exonération des taxes sur l'affectation des véhicules de tourisme
 (taxe annuelle sur les émissions de dioxyde de carbone).** Le champ Exonération dit
 qu'est exonéré tout véhicule affecté à l'enseignement de la conduite ou du pilotage, ou aux compétitions sportives. Avant le 2022-01-01 : AucunTexte.
+
+Le champ ExonérationSelonLeMotif dit, pour un motif d'exonération de la
+taxe annuelle sur les émissions de dioxyde de carbone, l'article de la
+section qui le prévoit (L421-123, L421-124 et L421-126 à L421-132) et si le
+véhicule en est exonéré ce jour-là. L'article L421-125 (véhicules hybrides,
+du 1er janvier 2022 au 31 décembre 2024) n'est pas tenu : aucun motif ici
+ne le désigne.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -23,6 +46,40 @@ déclaration champ d'application Exonération:
   # Affecté à l'enseignement de la conduite ou du pilotage, ou aux compétitions sportives.
   entrée conduite_ou_compétition contenu booléen
   interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonéré contenu booléen
+
+# Motifs d'exonération des taxes sur l'affectation des véhicules de
+# tourisme ; ÉlectricitéHydrogène vaut pour la seule taxe sur le dioxyde de
+# carbone.
+déclaration énumération MotifDExonération:
+  -- AccessibleEnFauteuilRoulant
+  -- ÉlectricitéHydrogène
+  -- OpérationsExonéréesDeTVA
+  -- PersonnePhysiqueEnNomPropre
+  -- LocationOuRemplacement
+  -- LocationCourte
+  -- TransportPublic
+  -- AgricoleOuForestier
+  -- ConduiteOuCompétition
+
+déclaration énumération ArticleDExonération:
+  -- AucunArticle
+  -- ArticleL421_123
+  -- ArticleL421_124
+  -- ArticleL421_126
+  -- ArticleL421_127
+  -- ArticleL421_128
+  -- ArticleL421_129
+  -- ArticleL421_130
+  -- ArticleL421_131
+  -- ArticleL421_132
+
+déclaration champ d'application ExonérationSelonLeMotif:
+  entrée date_appréciation contenu date
+  entrée motif contenu MotifDExonération
+  résultat article contenu ArticleDExonération
+  # L'article du motif a une rédaction ce jour-là.
   résultat applicable contenu booléen
   résultat exonéré contenu booléen
 ```
@@ -60,6 +117,86 @@ champ d'application Exonération:
   conséquence égal à conduite_ou_compétition
 ```
 
+### Exonération selon le motif
+
+```catala
+champ d'application ExonérationSelonLeMotif:
+  définition article égal à
+    selon motif sous forme
+    -- AccessibleEnFauteuilRoulant: ArticleL421_123
+    -- ÉlectricitéHydrogène: ArticleL421_124
+    -- OpérationsExonéréesDeTVA: ArticleL421_126
+    -- PersonnePhysiqueEnNomPropre: ArticleL421_127
+    -- LocationOuRemplacement: ArticleL421_128
+    -- LocationCourte: ArticleL421_129
+    -- TransportPublic: ArticleL421_130
+    -- AgricoleOuForestier: ArticleL421_131
+    -- ConduiteOuCompétition: ArticleL421_132
+
+  définition applicable égal à
+    selon article sous forme
+    -- AucunArticle: faux
+    -- ArticleL421_123: (résultat de Cibs_l421_123.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- accessible_en_fauteuil_roulant: vrai }).applicable
+    -- ArticleL421_124: (résultat de Cibs_l421_124.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- électricité_hydrogène_exclusivement: vrai }).applicable
+    -- ArticleL421_126: (résultat de Cibs_l421_126.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- opérations_exonérées_de_tva: vrai }).applicable
+    -- ArticleL421_127: (résultat de Cibs_l421_127.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- personne_physique_en_nom_propre: vrai }).applicable
+    -- ArticleL421_128: (résultat de Cibs_l421_128.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- location_ou_remplacement: vrai }).applicable
+    -- ArticleL421_129: (résultat de Cibs_l421_129.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- location_courte: vrai }).applicable
+    -- ArticleL421_130: (résultat de Cibs_l421_130.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- transport_public: vrai }).applicable
+    -- ArticleL421_131: (résultat de Cibs_l421_131.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- agricole_ou_forestier: vrai }).applicable
+    -- ArticleL421_132: (résultat de Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- conduite_ou_compétition: vrai }).applicable
+
+  définition exonéré égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- AucunArticle: faux
+    -- ArticleL421_123: (résultat de Cibs_l421_123.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- accessible_en_fauteuil_roulant: vrai }).exonéré
+    -- ArticleL421_124: (résultat de Cibs_l421_124.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- électricité_hydrogène_exclusivement: vrai }).exonéré
+    -- ArticleL421_126: (résultat de Cibs_l421_126.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- opérations_exonérées_de_tva: vrai }).exonéré
+    -- ArticleL421_127: (résultat de Cibs_l421_127.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- personne_physique_en_nom_propre: vrai }).exonéré
+    -- ArticleL421_128: (résultat de Cibs_l421_128.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- location_ou_remplacement: vrai }).exonéré
+    -- ArticleL421_129: (résultat de Cibs_l421_129.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- location_courte: vrai }).exonéré
+    -- ArticleL421_130: (résultat de Cibs_l421_130.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- transport_public: vrai }).exonéré
+    -- ArticleL421_131: (résultat de Cibs_l421_131.Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- agricole_ou_forestier: vrai }).exonéré
+    -- ArticleL421_132: (résultat de Exonération avec {
+        -- date_appréciation: date_appréciation
+        -- conduite_ou_compétition: vrai }).exonéré
+```
+
 ### Tests
 
 ```catala
@@ -95,4 +232,25 @@ champ d'application TestExonération:
   assertion non veille.applicable et non veille.exonéré
   assertion aujourd_hui.exonéré
   assertion non non_visé.exonéré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonérationSelonLeMotif:
+  résultat location contenu ExonérationSelonLeMotif
+  résultat électrique contenu ExonérationSelonLeMotif
+  résultat veille contenu ExonérationSelonLeMotif
+
+champ d'application TestExonérationSelonLeMotif:
+  définition location égal à résultat de ExonérationSelonLeMotif avec {
+    -- date_appréciation: |2026-12-31| -- motif: LocationOuRemplacement }
+  définition électrique égal à résultat de ExonérationSelonLeMotif avec {
+    -- date_appréciation: |2027-01-01| -- motif: ÉlectricitéHydrogène }
+  définition veille égal à résultat de ExonérationSelonLeMotif avec {
+    -- date_appréciation: |2021-12-31| -- motif: TransportPublic }
+  assertion location.applicable et location.exonéré
+  assertion location.article sous forme ArticleL421_128
+  assertion électrique.article sous forme ArticleL421_124
+  assertion électrique.applicable et électrique.exonéré
+  assertion non veille.applicable et non veille.exonéré
 ```

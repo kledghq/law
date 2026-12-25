@@ -1,5 +1,15 @@
 > Module Ccom_l227_9
 
+> Usage de Ccom_l232_10
+
+> Usage de Ccom_l221_7
+
+> Usage de Ccom_l223_26
+
+> Usage de Ccom_l223_31
+
+> Usage de Ccom_l225_100
+
 ## Code de commerce, article L227-9
 
 _Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
@@ -33,6 +43,24 @@ Le champ ParamètresApprobation donne le délai de l'associé unique en mois
 Restent à l'appréciation : les formes et conditions des décisions collectives,
 que les statuts déterminent (premier et deuxième alinéas), la signature des
 documents, la tenue du registre.
+
+Le champ ApprobationSelonLaForme donne, pour une forme de société, l'article
+du code qui fixe le délai d'approbation des comptes et l'organe qui les
+approuve, puis lit ce délai dans son module : l'article L221-7 pour la
+société en nom collectif, et la société en commandite simple par l'article
+L222-2 ; l'article L223-26 pour la société à responsabilité limitée à
+plusieurs associés, l'article L223-31 pour l'associé unique ; l'article
+L225-100 pour la société anonyme, et la société en commandite par actions
+par l'article L226-1 ; le présent article pour la société par actions
+simplifiée. Lectures retenues : la société d'exercice libéral suit la forme
+dont elle emprunte les règles (loi n° 90-1258 du 31 décembre 1990,
+article 1er, jusqu'au 31 août 2024 ; ordonnance n° 2023-77 du 8 février
+2023 depuis) ; la société civile et l'entrepreneur individuel n'ont pas
+d'article ici (aucun_article). L'organe : « l'assemblée des associés » pour la
+société en nom collectif (article L221-7), l'assemblée des associés pour la
+société à responsabilité limitée (L223-26), l'associé unique (L223-31),
+l'assemblée générale ordinaire pour la société anonyme (L225-100), selon le
+champ RégimeApprobation pour la société par actions simplifiée.
 
 Lecture retenue. « Dans les six mois de la clôture » : le même jour du
 sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
@@ -105,6 +133,41 @@ déclaration champ d'application ParamètresApprobation:
   interne texte contenu Texte
   # « dans le délai de six mois à compter de la clôture »
   résultat délai_associé_unique_mois contenu entier
+
+# Article qui fixe le délai d'approbation des comptes d'une forme.
+déclaration énumération ArticleDApprobation:
+  -- AucunArticle
+  -- ArticleL221_7
+  -- ArticleL223_26
+  -- ArticleL223_31
+  -- ArticleL225_100
+  -- ArticleL227_9
+
+# Qui approuve les comptes.
+déclaration énumération OrganeDApprobation:
+  -- AucunOrgane
+  -- AssembléeDesAssociés
+  -- AssociéUniqueDeLaSociété
+  -- AssembléeGénéraleOrdinaire
+  -- CollectivitéDesAssociésSelonLesStatuts
+
+déclaration champ d'application ApprobationSelonLaForme:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée forme contenu Ccom_l232_10.FormeSociale
+  # Nombre d'associés : une société à responsabilité limitée ou par actions
+  # simplifiée à un seul associé suit les règles de l'associé unique.
+  entrée associé_unique contenu booléen
+  # L'article de la forme a une rédaction ce jour-là.
+  résultat applicable contenu booléen
+  résultat article contenu ArticleDApprobation
+  résultat organe contenu OrganeDApprobation
+  # L'article fixe un délai (faux pour une société par actions simplifiée
+  # à plusieurs associés : les statuts le fixent).
+  résultat délai_légal contenu booléen
+  résultat date_limite contenu date
+  résultat mois_après_la_clôture contenu entier
+  résultat prolongeable_par_justice contenu booléen
 ```
 
 ### Texte applicable
@@ -268,6 +331,115 @@ champ d'application ParamètresApprobation:
   définition délai_associé_unique_mois
   sous condition non (texte sous forme AucunTexte)
   conséquence égal à 6
+```
+
+### Approbation selon la forme de la société
+
+```catala
+champ d'application ApprobationSelonLaForme:
+  définition article égal à
+    selon forme sous forme
+    -- Ccom_l232_10.FormeSociale.SociétéEnNomCollectif: ArticleL221_7
+    -- Ccom_l232_10.FormeSociale.SociétéEnCommanditeSimple: ArticleL221_7
+    -- Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée:
+      si associé_unique alors ArticleL223_31 sinon ArticleL223_26
+    -- Ccom_l232_10.FormeSociale.SociétéDExerciceLibéralÀResponsabilitéLimitée:
+      si associé_unique alors ArticleL223_31 sinon ArticleL223_26
+    -- Ccom_l232_10.FormeSociale.EntrepriseUnipersonnelleÀResponsabilitéLimitée:
+      ArticleL223_31
+    -- Ccom_l232_10.FormeSociale.SociétéAnonyme: ArticleL225_100
+    -- Ccom_l232_10.FormeSociale.SociétéEnCommanditeParActions: ArticleL225_100
+    -- Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée: ArticleL227_9
+    -- Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiéeUnipersonnelle:
+      ArticleL227_9
+    -- Ccom_l232_10.FormeSociale.SociétéDExerciceLibéralParActionsSimplifiée:
+      ArticleL227_9
+    -- Ccom_l232_10.FormeSociale.SociétéCivile: AucunArticle
+    -- Ccom_l232_10.FormeSociale.EntrepreneurIndividuel: AucunArticle
+
+  définition applicable égal à
+    selon article sous forme
+    -- AucunArticle: faux
+    -- ArticleL221_7: non ((résultat de Ccom_l221_7.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l221_7.Texte.AucunTexte)
+    -- ArticleL223_26: non ((résultat de Ccom_l223_26.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l223_26.Texte.AucunTexte)
+    -- ArticleL223_31: non ((résultat de Ccom_l223_31.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l223_31.Texte.AucunTexte)
+    -- ArticleL225_100: non ((résultat de Ccom_l225_100.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Ccom_l225_100.Texte.AucunTexte)
+    -- ArticleL227_9: non ((résultat de TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+
+  définition organe égal à
+    si non applicable alors AucunOrgane
+    sinon selon article sous forme
+    -- AucunArticle: AucunOrgane
+    -- ArticleL221_7: AssembléeDesAssociés
+    -- ArticleL223_26: AssembléeDesAssociés
+    -- ArticleL223_31: AssociéUniqueDeLaSociété
+    -- ArticleL225_100: AssembléeGénéraleOrdinaire
+    -- ArticleL227_9:
+      (selon (résultat de RégimeApprobation avec {
+          -- date_appréciation: date_appréciation
+          -- associé_unique: associé_unique }).organe sous forme
+       -- AssociéUnique: AssociéUniqueDeLaSociété
+       -- CollectivitéDesAssociés: CollectivitéDesAssociésSelonLesStatuts)
+
+  définition délai_légal égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- ArticleL227_9: (résultat de DélaiApprobation avec {
+        -- date_appréciation: date_appréciation
+        -- associé_unique: associé_unique }).délai_légal
+    -- n'importe quel: vrai
+
+  définition date_limite égal à
+    si non applicable alors date_appréciation
+    sinon selon article sous forme
+    -- ArticleL221_7: (résultat de Ccom_l221_7.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).date_limite
+    -- ArticleL223_26: (résultat de Ccom_l223_26.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).date_limite
+    -- ArticleL223_31: (résultat de Ccom_l223_31.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).date_limite
+    -- ArticleL225_100: (résultat de Ccom_l225_100.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).date_limite
+    -- ArticleL227_9: (résultat de DélaiApprobation avec {
+        -- date_appréciation: date_appréciation
+        -- associé_unique: associé_unique }).date_limite
+    -- AucunArticle: date_appréciation
+
+  définition mois_après_la_clôture égal à
+    si non délai_légal alors 0
+    sinon selon article sous forme
+    -- ArticleL221_7: (résultat de Ccom_l221_7.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).mois_après_la_clôture
+    -- ArticleL223_26: (résultat de Ccom_l223_26.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).mois_après_la_clôture
+    -- ArticleL223_31: (résultat de Ccom_l223_31.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).mois_après_la_clôture
+    -- ArticleL225_100: (résultat de Ccom_l225_100.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).mois_après_la_clôture
+    -- ArticleL227_9: (résultat de DélaiApprobation avec {
+        -- date_appréciation: date_appréciation
+        -- associé_unique: associé_unique }).mois_après_la_clôture
+    -- AucunArticle: 0
+
+  # L'article L223-26 réserve la prolongation par décision de justice ; la
+  # société anonyme aussi (article L225-100 : « sous réserve de prolongation
+  # de ce délai par décision de justice »).
+  définition prolongeable_par_justice égal à
+    si non applicable alors faux
+    sinon selon article sous forme
+    -- ArticleL223_26: (résultat de Ccom_l223_26.DélaiApprobation avec {
+        -- date_appréciation: date_appréciation }).prolongeable_par_justice
+    -- ArticleL225_100: vrai
+    -- n'importe quel: faux
 ```
 
 ### Tests
@@ -520,4 +692,69 @@ champ d'application TestFormeDeDécision:
   assertion associé_unique.forme_permise
     et associé_unique.registre_de_l_associé_unique
   assertion non veille.forme_permise
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApprobationSelonLaForme:
+  résultat sasu contenu ApprobationSelonLaForme
+  résultat sas contenu ApprobationSelonLaForme
+  résultat sarl contenu ApprobationSelonLaForme
+  résultat eurl contenu ApprobationSelonLaForme
+  résultat sa contenu ApprobationSelonLaForme
+  résultat snc contenu ApprobationSelonLaForme
+  résultat civile contenu ApprobationSelonLaForme
+  résultat avant contenu ApprobationSelonLaForme
+
+champ d'application TestApprobationSelonLaForme:
+  définition sasu égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiéeUnipersonnelle
+    -- associé_unique: vrai }
+  définition sas égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2027-01-01|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- associé_unique: faux }
+  définition sarl égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- associé_unique: faux }
+  définition eurl égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- associé_unique: vrai }
+  définition sa égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéAnonyme
+    -- associé_unique: faux }
+  définition snc égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéEnNomCollectif
+    -- associé_unique: faux }
+  définition civile égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéCivile
+    -- associé_unique: faux }
+  définition avant égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2008-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- associé_unique: vrai }
+  assertion sasu.article sous forme ArticleL227_9
+  assertion sasu.organe sous forme AssociéUniqueDeLaSociété
+  assertion sasu.délai_légal et sasu.date_limite = |2027-06-30|
+  assertion sasu.mois_après_la_clôture = 6
+  assertion sas.organe sous forme CollectivitéDesAssociésSelonLesStatuts
+  assertion non sas.délai_légal et sas.mois_après_la_clôture = 0
+  assertion sarl.article sous forme ArticleL223_26
+  assertion sarl.organe sous forme AssembléeDesAssociés
+  assertion sarl.date_limite = |2027-06-30| et sarl.prolongeable_par_justice
+  assertion eurl.article sous forme ArticleL223_31
+  assertion eurl.organe sous forme AssociéUniqueDeLaSociété
+  assertion non eurl.prolongeable_par_justice
+  assertion sa.article sous forme ArticleL225_100
+  assertion sa.organe sous forme AssembléeGénéraleOrdinaire
+  assertion sa.prolongeable_par_justice
+  assertion snc.article sous forme ArticleL221_7
+  assertion civile.article sous forme AucunArticle et non civile.applicable
+  assertion non avant.applicable
 ```

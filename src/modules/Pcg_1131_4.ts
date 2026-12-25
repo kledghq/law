@@ -2,9 +2,12 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Signification,
+  terminaisonLue,
   terminaisonNeuf,
 } from '../generated/Pcg_1131_4.js'
 export type {
+  TerminaisonLue,
+  TerminaisonLueIn,
   TerminaisonNeuf,
   TerminaisonNeufIn,
 } from '../generated/Pcg_1131_4.js'

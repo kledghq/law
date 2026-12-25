@@ -25,32 +25,59 @@ const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie
 const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_aa.catala_fr", 57, 12, 57, 26, ["Livre des procédures fiscales, article L13 AA"])
 const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_aa.catala_fr", 58, 12, 58, 29, ["Livre des procédures fiscales, article L13 AA"])
 const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_aa.catala_fr", 59, 12, 59, 39, ["Livre des procédures fiscales, article L13 AA"])
-const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 33, 12, 33, 17, ["Livre des procédures fiscales, article L13 AB"])
-const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 43, 12, 43, 22, ["Livre des procédures fiscales, article L13 AB"])
-const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 44, 12, 44, 44, ["Livre des procédures fiscales, article L13 AB"])
-const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 52, 27, 52, 37, ["Texte applicable", "Livre des procédures fiscales, article L13 AB"])
-const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 58, 22, 58, 41, ["Texte applicable", "Livre des procédures fiscales, article L13 AB"])
-const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 78, 5, 79, 57, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
-const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 80, 32, 80, 37, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
-const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 80, 32, 80, 68, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
-const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 87, 5, 88, 48, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
-const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 96, 12, 96, 17, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 100, 5, 101, 52, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 102, 3, 102, 40, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 108, 12, 108, 21, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 109, 12, 109, 21, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 110, 12, 110, 18, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 111, 12, 111, 17, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 112, 12, 112, 17, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 115, 27, 121, 44, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 122, 31, 125, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 126, 31, 128, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 129, 28, 131, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 132, 27, 134, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 135, 3, 135, 55, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 136, 3, 136, 59, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 137, 3, 137, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
-const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 138, 3, 138, 79, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 38, 12, 38, 17, ["Livre des procédures fiscales, article L13 AB"])
+const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 48, 12, 48, 22, ["Livre des procédures fiscales, article L13 AB"])
+const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 49, 12, 49, 44, ["Livre des procédures fiscales, article L13 AB"])
+const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 59, 12, 59, 22, ["Livre des procédures fiscales, article L13 AB"])
+const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 60, 12, 60, 36, ["Livre des procédures fiscales, article L13 AB"])
+const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 61, 12, 61, 44, ["Livre des procédures fiscales, article L13 AB"])
+const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 69, 27, 69, 37, ["Texte applicable", "Livre des procédures fiscales, article L13 AB"])
+const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 75, 22, 75, 41, ["Texte applicable", "Livre des procédures fiscales, article L13 AB"])
+const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 95, 5, 96, 57, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 97, 32, 97, 37, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 97, 32, 97, 68, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 104, 5, 105, 48, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 110, 46, 110, 77, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 112, 5, 117, 6, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 118, 32, 118, 46, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 118, 32, 118, 57, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 120, 5, 120, 19, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 120, 5, 120, 52, ["Version à compter du 2010-05-01", "Livre des procédures fiscales, article L13 AB"])
+const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 128, 12, 128, 17, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 132, 5, 133, 52, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 134, 3, 134, 40, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 140, 12, 140, 21, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 141, 12, 141, 21, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 142, 12, 142, 18, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 143, 12, 143, 17, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 144, 12, 144, 17, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 147, 27, 153, 44, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P33 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 154, 31, 157, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P34 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 158, 31, 160, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P35 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 161, 28, 163, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P36 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 164, 27, 166, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P37 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 167, 3, 167, 55, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P38 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 168, 3, 168, 59, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P39 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 169, 3, 169, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P40 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 170, 3, 170, 79, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P41 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 176, 12, 176, 18, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P42 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 177, 12, 177, 19, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P43 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 178, 12, 178, 15, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P44 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 179, 12, 179, 21, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P45 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 180, 12, 180, 21, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P46 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 181, 12, 181, 17, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P47 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 187, 28, 193, 44, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P48 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 195, 29, 201, 44, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P49 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 202, 25, 204, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P50 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 205, 31, 207, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P51 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 208, 31, 210, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P52 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 211, 27, 213, 56, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P53 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 214, 3, 214, 81, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P54 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 215, 3, 215, 47, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P55 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 216, 3, 216, 59, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P56 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 217, 3, 217, 51, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P57 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 218, 3, 218, 59, ["Tests", "Livre des procédures fiscales, article L13 AB"])
+const $P58 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_1/2/article_l13_ab.catala_fr", 219, 3, 219, 79, ["Tests", "Livre des procédures fiscales, article L13 AB"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -69,6 +96,12 @@ export interface DocumentationComplementaire {
   readonly documentationComplementaireDue: boolean;
 }
 
+export interface DocumentationSelonL13AA {
+  readonly applicable: boolean;
+  readonly documentationL13AaDue: boolean;
+  readonly documentationComplementaireDue: boolean;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -81,6 +114,15 @@ export interface TestComplementaire {
   readonly l13aa: lpfL13Aa.Documentation;
 }
 
+export interface TestSelonL13AA {
+  readonly grande: lpfL13Aa.Documentation;
+  readonly moyenne: lpfL13Aa.Documentation;
+  readonly due: DocumentationSelonL13AA;
+  readonly sansEtnc: DocumentationSelonL13AA;
+  readonly nonTenue: DocumentationSelonL13AA;
+  readonly avant: DocumentationSelonL13AA;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -91,13 +133,22 @@ export interface DocumentationComplementaireIn {
   readonly transactionsAvecUnEtatNonCooperatifIn: boolean;
 }
 
+export interface DocumentationSelonL13AAIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly documentationIn: lpfL13Aa.Documentation;
+  readonly transactionsAvecUnEtatNonCooperatifIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestComplementaireIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31];
+export interface TestSelonL13AAIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -108,12 +159,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Lpfl13ab2010_05_01", R.UNIT, 1), loc[10]] as const);
+    texte1 = R.present([R.inj("Lpfl13ab2010_05_01", R.UNIT, 1), loc[13]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[12]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -148,9 +199,9 @@ export function documentationComplementaire(documentationComplementaireIn: Docum
   transactionsAvecUnEtatNonCooperatif = documentationComplementaireIn.transactionsAvecUnEtatNonCooperatifIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[14]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -162,7 +213,7 @@ export function documentationComplementaire(documentationComplementaireIn: Docum
   else if (applicable1.tag === "Lpfl13ab2010_05_01") {
     applicable__1 = true;
   }
-  applicable__2 = R.present([applicable__1, loc[13]] as const);
+  applicable__2 = R.present([applicable__1, loc[16]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -170,7 +221,7 @@ export function documentationComplementaire(documentationComplementaireIn: Docum
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  documentationComplementaireDue__1 = R.present([(applicable && (documentationL13AaDue && transactionsAvecUnEtatNonCooperatif)), loc[14]] as const);
+  documentationComplementaireDue__1 = R.present([(applicable && (documentationL13AaDue && transactionsAvecUnEtatNonCooperatif)), loc[17]] as const);
   if (documentationComplementaireDue__1.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -179,6 +230,69 @@ export function documentationComplementaire(documentationComplementaireIn: Docum
     documentationComplementaireDue = arg[0];
   }
   return { applicable: applicable, documentationComplementaireDue: documentationComplementaireDue };
+}
+
+export function documentationSelonL13AA(documentationSelonL13AAIn: DocumentationSelonL13AAIn): DocumentationSelonL13AA {
+  let dateAppreciation!: R.CDate;
+  let documentation!: lpfL13Aa.Documentation;
+  let transactionsAvecUnEtatNonCooperatif!: boolean;
+  let documentationL13AaDue!: boolean;
+  let documentationL13AaDue__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let complementaire!: R.Option<readonly [DocumentationComplementaire, R.SourcePosition]>;
+  let result!: DocumentationComplementaire;
+  let result1!: DocumentationComplementaire;
+  let applicable!: boolean;
+  let applicable__1!: DocumentationComplementaire;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let documentationComplementaireDue!: boolean;
+  let documentationComplementaireDue__1!: DocumentationComplementaire;
+  let documentationComplementaireDue__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = documentationSelonL13AAIn.dateAppreciationIn;
+  documentation = documentationSelonL13AAIn.documentationIn;
+  transactionsAvecUnEtatNonCooperatif = documentationSelonL13AAIn.transactionsAvecUnEtatNonCooperatifIn;
+  documentationL13AaDue__1 = R.present([documentation.documentationDue, loc[18]] as const);
+  if (documentationL13AaDue__1.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (documentationL13AaDue__1.tag === "Present") {
+    arg = documentationL13AaDue__1.value;
+    documentationL13AaDue = arg[0];
+  }
+  result = documentationComplementaire({ dateAppreciationIn: dateAppreciation, documentationL13AaDueIn: documentationL13AaDue, transactionsAvecUnEtatNonCooperatifIn: transactionsAvecUnEtatNonCooperatif });
+  result1 = { applicable: result.applicable, documentationComplementaireDue: result.documentationComplementaireDue };
+  complementaire = R.present([result1, loc[19]] as const);
+  if (complementaire.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (complementaire.tag === "Present") {
+    arg = complementaire.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[21]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (complementaire.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (complementaire.tag === "Present") {
+    arg = complementaire.value;
+    documentationComplementaireDue__1 = arg[0];
+  }
+  documentationComplementaireDue__2 = R.present([documentationComplementaireDue__1.documentationComplementaireDue, loc[23]] as const);
+  if (documentationComplementaireDue__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (documentationComplementaireDue__2.tag === "Present") {
+    arg = documentationComplementaireDue__2.value;
+    documentationComplementaireDue = arg[0];
+  }
+  return { applicable: applicable, documentationL13AaDue: documentationL13AaDue, documentationComplementaireDue: documentationComplementaireDue };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -190,9 +304,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2017, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[16]] as const);
+  texte__1 = R.present([result1.texte, loc[25]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -206,7 +320,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[26]);
   }
   return { texte: texte };
 }
@@ -235,9 +349,9 @@ export function testComplementaire(testComplementaireIn: TestComplementaireIn): 
   let avecEtnc__1!: R.Option<readonly [DocumentationComplementaire, R.SourcePosition]>;
   result = documentationComplementaire({ dateAppreciationIn: R.date(2024, 1, 1), documentationL13AaDueIn: true, transactionsAvecUnEtatNonCooperatifIn: false });
   result1 = { applicable: result.applicable, documentationComplementaireDue: result.documentationComplementaireDue };
-  sansEtnc__1 = R.present([result1, loc[25]] as const);
+  sansEtnc__1 = R.present([result1, loc[34]] as const);
   if (sansEtnc__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[28]);
   }
   else if (sansEtnc__1.tag === "Present") {
     arg = sansEtnc__1.value;
@@ -245,9 +359,9 @@ export function testComplementaire(testComplementaireIn: TestComplementaireIn): 
   }
   result__1 = documentationComplementaire({ dateAppreciationIn: R.date(2018, 1, 1), documentationL13AaDueIn: false, transactionsAvecUnEtatNonCooperatifIn: true });
   result1__1 = { applicable: result__1.applicable, documentationComplementaireDue: result__1.documentationComplementaireDue };
-  petite__1 = R.present([result1__1, loc[26]] as const);
+  petite__1 = R.present([result1__1, loc[35]] as const);
   if (petite__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[29]);
   }
   else if (petite__1.tag === "Present") {
     arg = petite__1.value;
@@ -255,9 +369,9 @@ export function testComplementaire(testComplementaireIn: TestComplementaireIn): 
   }
   result__2 = documentationComplementaire({ dateAppreciationIn: R.date(2017, 12, 31), documentationL13AaDueIn: true, transactionsAvecUnEtatNonCooperatifIn: true });
   result1__2 = { applicable: result__2.applicable, documentationComplementaireDue: result__2.documentationComplementaireDue };
-  avant__1 = R.present([result1__2, loc[27]] as const);
+  avant__1 = R.present([result1__2, loc[36]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[30]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -265,9 +379,9 @@ export function testComplementaire(testComplementaireIn: TestComplementaireIn): 
   }
   result__3 = lpfL13Aa.documentation({ dateAppreciationIn: R.date(2024, 1, 1), chiffreAffairesHtIn: BigInt(20000000000), actifBrutIn: BigInt(0), detientUneEntiteViseeIn: false, detenueParUneEntiteViseeIn: false, membreDUnGroupeFiscalIn: false, groupeAvecUneEntiteViseeIn: false, transactionsAvecDesEntreprisesAssocieesIn: true, dateMiseEnDemeureIn: R.date(2026, 1, 1) });
   result1__3 = { applicable: result__3.applicable, seuil: result__3.seuil, conditionDeTaille: result__3.conditionDeTaille, personneVisee: result__3.personneVisee, documentationDue: result__3.documentationDue, dateLimiteMiseEnDemeure: result__3.dateLimiteMiseEnDemeure };
-  l13aa__1 = R.present([result1__3, loc[23]] as const);
+  l13aa__1 = R.present([result1__3, loc[32]] as const);
   if (l13aa__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[31]);
   }
   else if (l13aa__1.tag === "Present") {
     arg = l13aa__1.value;
@@ -275,9 +389,9 @@ export function testComplementaire(testComplementaireIn: TestComplementaireIn): 
   }
   result__4 = documentationComplementaire({ dateAppreciationIn: R.date(2024, 1, 1), documentationL13AaDueIn: l13aa.documentationDue, transactionsAvecUnEtatNonCooperatifIn: true });
   result1__4 = { applicable: result__4.applicable, documentationComplementaireDue: result__4.documentationComplementaireDue };
-  avecEtnc__1 = R.present([result1__4, loc[24]] as const);
+  avecEtnc__1 = R.present([result1__4, loc[33]] as const);
   if (avecEtnc__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[27]);
   }
   else if (avecEtnc__1.tag === "Present") {
     arg = avecEtnc__1.value;
@@ -285,21 +399,134 @@ export function testComplementaire(testComplementaireIn: TestComplementaireIn): 
   }
   if ((!avecEtnc.documentationComplementaireDue)) {
     avecEtnc;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!(!sansEtnc.documentationComplementaireDue))) {
     sansEtnc;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(!petite.documentationComplementaireDue))) {
     petite;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!((!avant.applicable) && (!avant.documentationComplementaireDue)))) {
     avant;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[40]);
   }
   return { avecEtnc: avecEtnc, sansEtnc: sansEtnc, petite: petite, avant: avant, l13aa: l13aa };
+}
+
+export function testSelonL13AA(testSelonL13AAIn: TestSelonL13AAIn): TestSelonL13AA {
+  let grande!: lpfL13Aa.Documentation;
+  let result!: lpfL13Aa.Documentation;
+  let result1!: lpfL13Aa.Documentation;
+  let grande__1!: R.Option<readonly [lpfL13Aa.Documentation, R.SourcePosition]>;
+  let arg!: any;
+  let moyenne!: lpfL13Aa.Documentation;
+  let result__1!: lpfL13Aa.Documentation;
+  let result1__1!: lpfL13Aa.Documentation;
+  let moyenne__1!: R.Option<readonly [lpfL13Aa.Documentation, R.SourcePosition]>;
+  let due!: DocumentationSelonL13AA;
+  let result__2!: DocumentationSelonL13AA;
+  let result1__2!: DocumentationSelonL13AA;
+  let due__1!: R.Option<readonly [DocumentationSelonL13AA, R.SourcePosition]>;
+  let sansEtnc!: DocumentationSelonL13AA;
+  let result__3!: DocumentationSelonL13AA;
+  let result1__3!: DocumentationSelonL13AA;
+  let sansEtnc__1!: R.Option<readonly [DocumentationSelonL13AA, R.SourcePosition]>;
+  let nonTenue!: DocumentationSelonL13AA;
+  let result__4!: DocumentationSelonL13AA;
+  let result1__4!: DocumentationSelonL13AA;
+  let nonTenue__1!: R.Option<readonly [DocumentationSelonL13AA, R.SourcePosition]>;
+  let avant!: DocumentationSelonL13AA;
+  let result__5!: DocumentationSelonL13AA;
+  let result1__5!: DocumentationSelonL13AA;
+  let avant__1!: R.Option<readonly [DocumentationSelonL13AA, R.SourcePosition]>;
+  result = lpfL13Aa.documentation({ dateAppreciationIn: R.date(2026, 1, 1), chiffreAffairesHtIn: BigInt(20000000000), actifBrutIn: BigInt(0), detientUneEntiteViseeIn: false, detenueParUneEntiteViseeIn: false, membreDUnGroupeFiscalIn: false, groupeAvecUneEntiteViseeIn: false, transactionsAvecDesEntreprisesAssocieesIn: true, dateMiseEnDemeureIn: R.date(2026, 1, 1) });
+  result1 = { applicable: result.applicable, seuil: result.seuil, conditionDeTaille: result.conditionDeTaille, personneVisee: result.personneVisee, documentationDue: result.documentationDue, dateLimiteMiseEnDemeure: result.dateLimiteMiseEnDemeure };
+  grande__1 = R.present([result1, loc[47]] as const);
+  if (grande__1.tag === "Absent") {
+    R.error("NoValue", loc[41]);
+  }
+  else if (grande__1.tag === "Present") {
+    arg = grande__1.value;
+    grande = arg[0];
+  }
+  result__1 = lpfL13Aa.documentation({ dateAppreciationIn: R.date(2026, 1, 1), chiffreAffairesHtIn: BigInt(1000000000), actifBrutIn: BigInt(0), detientUneEntiteViseeIn: false, detenueParUneEntiteViseeIn: false, membreDUnGroupeFiscalIn: false, groupeAvecUneEntiteViseeIn: false, transactionsAvecDesEntreprisesAssocieesIn: true, dateMiseEnDemeureIn: R.date(2026, 1, 1) });
+  result1__1 = { applicable: result__1.applicable, seuil: result__1.seuil, conditionDeTaille: result__1.conditionDeTaille, personneVisee: result__1.personneVisee, documentationDue: result__1.documentationDue, dateLimiteMiseEnDemeure: result__1.dateLimiteMiseEnDemeure };
+  moyenne__1 = R.present([result1__1, loc[48]] as const);
+  if (moyenne__1.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (moyenne__1.tag === "Present") {
+    arg = moyenne__1.value;
+    moyenne = arg[0];
+  }
+  result__2 = documentationSelonL13AA({ dateAppreciationIn: R.date(2026, 1, 1), documentationIn: grande, transactionsAvecUnEtatNonCooperatifIn: true });
+  result1__2 = { applicable: result__2.applicable, documentationL13AaDue: result__2.documentationL13AaDue, documentationComplementaireDue: result__2.documentationComplementaireDue };
+  due__1 = R.present([result1__2, loc[49]] as const);
+  if (due__1.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (due__1.tag === "Present") {
+    arg = due__1.value;
+    due = arg[0];
+  }
+  result__3 = documentationSelonL13AA({ dateAppreciationIn: R.date(2026, 1, 1), documentationIn: grande, transactionsAvecUnEtatNonCooperatifIn: false });
+  result1__3 = { applicable: result__3.applicable, documentationL13AaDue: result__3.documentationL13AaDue, documentationComplementaireDue: result__3.documentationComplementaireDue };
+  sansEtnc__1 = R.present([result1__3, loc[50]] as const);
+  if (sansEtnc__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (sansEtnc__1.tag === "Present") {
+    arg = sansEtnc__1.value;
+    sansEtnc = arg[0];
+  }
+  result__4 = documentationSelonL13AA({ dateAppreciationIn: R.date(2026, 1, 1), documentationIn: moyenne, transactionsAvecUnEtatNonCooperatifIn: true });
+  result1__4 = { applicable: result__4.applicable, documentationL13AaDue: result__4.documentationL13AaDue, documentationComplementaireDue: result__4.documentationComplementaireDue };
+  nonTenue__1 = R.present([result1__4, loc[51]] as const);
+  if (nonTenue__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (nonTenue__1.tag === "Present") {
+    arg = nonTenue__1.value;
+    nonTenue = arg[0];
+  }
+  result__5 = documentationSelonL13AA({ dateAppreciationIn: R.date(2017, 12, 31), documentationIn: grande, transactionsAvecUnEtatNonCooperatifIn: true });
+  result1__5 = { applicable: result__5.applicable, documentationL13AaDue: result__5.documentationL13AaDue, documentationComplementaireDue: result__5.documentationComplementaireDue };
+  avant__1 = R.present([result1__5, loc[52]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(due.documentationL13AaDue && due.documentationComplementaireDue))) {
+    due;
+    R.error("AssertionFailed", loc[53]);
+  }
+  if ((!sansEtnc.documentationL13AaDue)) {
+    sansEtnc;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!(!sansEtnc.documentationComplementaireDue))) {
+    sansEtnc;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!(!nonTenue.documentationL13AaDue))) {
+    nonTenue;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if ((!(!nonTenue.documentationComplementaireDue))) {
+    nonTenue;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!((!avant.applicable) && (!avant.documentationComplementaireDue)))) {
+    avant;
+    R.error("AssertionFailed", loc[58]);
+  }
+  return { grande: grande, moyenne: moyenne, due: due, sansEtnc: sansEtnc, nonTenue: nonTenue, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -308,9 +535,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[15], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[24], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[15], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -377,6 +604,109 @@ export const __tests: Record<string, () => unknown> = {
     }
     testComplementaireTest = testComplementaire1;
     return testComplementaireTest;
+  },
+  "TestSelonL13AA": () => {
+    let testSelonL13AA1!: TestSelonL13AA;
+    let testSelonL13AATest!: TestSelonL13AA;
+    testSelonL13AA1 = testSelonL13AA({  });
+    if ((!(testSelonL13AA1.grande.applicable === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[0], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.grande.seuil === BigInt(15000000000)))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.grande.conditionDeTaille === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[2], "Automatic test for condition_de_taille: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.grande.personneVisee === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[3], "Automatic test for personne_visée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.grande.documentationDue === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[4], "Automatic test for documentation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSelonL13AA1.grande.dateLimiteMiseEnDemeure, R.date(2026, 1, 31)) === 0))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_mise_en_demeure: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.moyenne.applicable === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[0], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.moyenne.seuil === BigInt(15000000000)))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.moyenne.conditionDeTaille === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[2], "Automatic test for condition_de_taille: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.moyenne.personneVisee === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[3], "Automatic test for personne_visée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.moyenne.documentationDue === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[4], "Automatic test for documentation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSelonL13AA1.moyenne.dateLimiteMiseEnDemeure, R.date(2026, 1, 31)) === 0))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[5], "Automatic test for date_limite_mise_en_demeure: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.due.applicable === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.due.documentationL13AaDue === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[10], "Automatic test for documentation_l13_aa_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.due.documentationComplementaireDue === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[11], "Automatic test for documentation_complémentaire_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.sansEtnc.applicable === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.sansEtnc.documentationL13AaDue === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[10], "Automatic test for documentation_l13_aa_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.sansEtnc.documentationComplementaireDue === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[11], "Automatic test for documentation_complémentaire_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.nonTenue.applicable === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.nonTenue.documentationL13AaDue === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[10], "Automatic test for documentation_l13_aa_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.nonTenue.documentationComplementaireDue === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[11], "Automatic test for documentation_complémentaire_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.avant.applicable === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[9], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.avant.documentationL13AaDue === true))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[10], "Automatic test for documentation_l13_aa_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSelonL13AA1.avant.documentationComplementaireDue === false))) {
+      testSelonL13AA1;
+      R.error("AssertionFailed", loc[11], "Automatic test for documentation_complémentaire_due: inconsistency between interpreter and runtime detected");
+    }
+    testSelonL13AATest = testSelonL13AA1;
+    return testSelonL13AATest;
   },
 }
 

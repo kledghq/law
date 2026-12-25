@@ -17,30 +17,48 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as pcg1131_3 from "./Pcg_1131_3.js"
 
-const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 27, 12, 27, 25, ["PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 43, 5, 49, 20, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 57, 12, 57, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 60, 23, 64, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 65, 3, 65, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 69, 12, 69, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 72, 23, 76, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 77, 3, 77, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 81, 12, 81, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 85, 23, 89, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 90, 3, 90, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 94, 12, 94, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 97, 23, 101, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 102, 3, 102, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 106, 12, 106, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 109, 23, 113, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 114, 3, 114, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 118, 12, 118, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 121, 23, 125, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 126, 3, 126, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 130, 12, 130, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 133, 23, 137, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
-const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 138, 3, 138, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 35, 12, 35, 25, ["PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 42, 12, 42, 34, ["PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 43, 12, 43, 34, ["PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 45, 12, 45, 33, ["PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 47, 12, 47, 25, ["PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 63, 5, 69, 20, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 77, 5, 82, 45, ["Terminaison lue dans les deux articles", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 84, 5, 88, 20, ["Terminaison lue dans les deux articles", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 90, 5, 90, 77, ["Terminaison lue dans les deux articles", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 91, 35, 91, 82, ["Terminaison lue dans les deux articles", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 99, 12, 99, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 102, 23, 106, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 107, 3, 107, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 111, 12, 111, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 114, 23, 118, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 119, 3, 119, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 123, 12, 123, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 127, 23, 131, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 132, 3, 132, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 136, 12, 136, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 139, 23, 143, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 144, 3, 144, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 148, 12, 148, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 151, 23, 155, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 156, 3, 156, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 160, 12, 160, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 163, 23, 167, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 168, 3, 168, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 172, 12, 172, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P29 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 175, 23, 179, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P30 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 180, 3, 180, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P31 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 186, 12, 186, 22, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P32 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 187, 12, 187, 22, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P33 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 188, 12, 188, 23, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P34 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 191, 32, 192, 85, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P35 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 193, 32, 194, 85, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P36 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 195, 33, 196, 85, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P37 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 197, 3, 197, 77, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P38 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 198, 3, 198, 77, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
+const $P39 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_4.catala_fr", 199, 3, 199, 83, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-4"])
 
 export type Signification =
   | R.Enum<"Depreciations", R.Unit>
@@ -54,6 +72,13 @@ export const Signification = {
 
 export interface TerminaisonNeuf {
   readonly signification: Signification;
+}
+
+export interface TerminaisonLue {
+  readonly selonLArticle1131_3: pcg1131_3.Signification;
+  readonly selonLArticle1131_4: Signification;
+  readonly sensContraire1131_3: boolean;
+  readonly depreciations: boolean;
 }
 
 export interface TestCompte29 {
@@ -84,8 +109,21 @@ export interface TestCompte1209 {
   readonly r: TerminaisonNeuf;
 }
 
+export interface TestTerminaisonLue {
+  readonly vingtHuit: TerminaisonLue;
+  readonly vingtNeuf: TerminaisonLue;
+  readonly vingtEtUn: TerminaisonLue;
+}
+
 export interface TerminaisonNeufIn {
   readonly classeIn: R.Integer;
+  readonly nombreDeChiffresIn: R.Integer;
+  readonly terminaisonIn: R.Integer;
+}
+
+export interface TerminaisonLueIn {
+  readonly classeIn: R.Integer;
+  readonly deuxiemeChiffreIn: R.Integer;
   readonly nombreDeChiffresIn: R.Integer;
   readonly terminaisonIn: R.Integer;
 }
@@ -111,7 +149,10 @@ export interface TestCompte7097In {
 export interface TestCompte1209In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22];
+export interface TestTerminaisonLueIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39];
 
 export function terminaisonNeuf(terminaisonNeufIn: TerminaisonNeufIn): TerminaisonNeuf {
   let classe!: R.Integer;
@@ -141,7 +182,7 @@ export function terminaisonNeuf(terminaisonNeufIn: TerminaisonNeufIn): Terminais
         }
      }
   }
-  signification__2 = R.present([signification__1, loc[1]] as const);
+  signification__2 = R.present([signification__1, loc[5]] as const);
   if (signification__2.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -150,6 +191,103 @@ export function terminaisonNeuf(terminaisonNeufIn: TerminaisonNeufIn): Terminais
     signification = arg[0];
   }
   return { signification: signification };
+}
+
+export function terminaisonLue(terminaisonLueIn: TerminaisonLueIn): TerminaisonLue {
+  let classe!: R.Integer;
+  let deuxiemeChiffre!: R.Integer;
+  let nombreDeChiffres!: R.Integer;
+  let terminaison!: R.Integer;
+  let selonLArticle1131_3!: pcg1131_3.Signification;
+  let selonLArticle1131_3__1!: pcg1131_3.Signification;
+  let result!: any;
+  let result1!: any;
+  let selonLArticle1131_3__2!: R.Option<readonly [pcg1131_3.Signification, R.SourcePosition]>;
+  let arg!: any;
+  let selonLArticle1131_4!: Signification;
+  let selonLArticle1131_4__1!: Signification;
+  let selonLArticle1131_4__2!: R.Option<readonly [Signification, R.SourcePosition]>;
+  let sensContraire1131_3!: boolean;
+  let sensContraire1131_3__1!: boolean;
+  let sensContraire1131_3__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let depreciations!: boolean;
+  let depreciations__1!: boolean;
+  let depreciations__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  classe = terminaisonLueIn.classeIn;
+  deuxiemeChiffre = terminaisonLueIn.deuxiemeChiffreIn;
+  nombreDeChiffres = terminaisonLueIn.nombreDeChiffresIn;
+  terminaison = terminaisonLueIn.terminaisonIn;
+  if (((terminaison >= BigInt(1)) && (terminaison <= BigInt(8)))) {
+    result = pcg1131_3.terminaisonUnAHuit({ classeIn: classe, deuxiemeChiffreIn: deuxiemeChiffre, nombreDeChiffresIn: nombreDeChiffres, terminaisonIn: terminaison });
+    result1 = { signification: result.signification };
+    selonLArticle1131_3__1 = result1.signification;
+  } else {
+     selonLArticle1131_3__1 = R.inj("SansObjet", R.UNIT, 4);
+  }
+  selonLArticle1131_3__2 = R.present([selonLArticle1131_3__1, loc[6]] as const);
+  if (selonLArticle1131_3__2.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (selonLArticle1131_3__2.tag === "Present") {
+    arg = selonLArticle1131_3__2.value;
+    selonLArticle1131_3 = arg[0];
+  }
+  if ((terminaison === BigInt(9))) {
+    result = terminaisonNeuf({ classeIn: classe, nombreDeChiffresIn: nombreDeChiffres, terminaisonIn: terminaison });
+    result1 = { signification: result.signification };
+    selonLArticle1131_4__1 = result1.signification;
+  } else {
+     selonLArticle1131_4__1 = R.inj("SansObjet", R.UNIT, 2);
+  }
+  selonLArticle1131_4__2 = R.present([selonLArticle1131_4__1, loc[7]] as const);
+  if (selonLArticle1131_4__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (selonLArticle1131_4__2.tag === "Present") {
+    arg = selonLArticle1131_4__2.value;
+    selonLArticle1131_4 = arg[0];
+  }
+  if (selonLArticle1131_3.tag === "Regroupement") {
+    sensContraire1131_3__1 = false;
+  }
+  else if (selonLArticle1131_3.tag === "SensContraire") {
+    sensContraire1131_3__1 = true;
+  }
+  else if (selonLArticle1131_3.tag === "Detail") {
+    sensContraire1131_3__1 = false;
+  }
+  else if (selonLArticle1131_3.tag === "ChargesAPayerEtProduitsARecevoir") {
+    sensContraire1131_3__1 = false;
+  }
+  else if (selonLArticle1131_3.tag === "SansObjet") {
+    sensContraire1131_3__1 = false;
+  }
+  sensContraire1131_3__2 = R.present([sensContraire1131_3__1, loc[8]] as const);
+  if (sensContraire1131_3__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (sensContraire1131_3__2.tag === "Present") {
+    arg = sensContraire1131_3__2.value;
+    sensContraire1131_3 = arg[0];
+  }
+  if (selonLArticle1131_4.tag === "Depreciations") {
+    depreciations__1 = true;
+  }
+  else if (selonLArticle1131_4.tag === "SensContraire") {
+    depreciations__1 = false;
+  }
+  else if (selonLArticle1131_4.tag === "SansObjet") {
+    depreciations__1 = false;
+  }
+  depreciations__2 = R.present([depreciations__1, loc[9]] as const);
+  if (depreciations__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (depreciations__2.tag === "Present") {
+    arg = depreciations__2.value;
+    depreciations = arg[0];
+  }
+  return { selonLArticle1131_3: selonLArticle1131_3, selonLArticle1131_4: selonLArticle1131_4, sensContraire1131_3: sensContraire1131_3, depreciations: depreciations };
 }
 
 export function testCompte29(testCompte29In: TestCompte29In): TestCompte29 {
@@ -162,9 +300,9 @@ export function testCompte29(testCompte29In: TestCompte29In): TestCompte29 {
   let testCompte291!: Signification;
   result = terminaisonNeuf({ classeIn: BigInt(2), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(9) });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[3]] as const);
+  r__1 = R.present([result1, loc[11]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[10]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -182,7 +320,7 @@ export function testCompte29(testCompte29In: TestCompte29In): TestCompte29 {
   }
   if ((!testCompte29__1)) {
     r;
-    R.error("AssertionFailed", loc[4]);
+    R.error("AssertionFailed", loc[12]);
   }
   return { r: r };
 }
@@ -197,9 +335,9 @@ export function testCompte59(testCompte59In: TestCompte59In): TestCompte59 {
   let testCompte591!: Signification;
   result = terminaisonNeuf({ classeIn: BigInt(5), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(9) });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[6]] as const);
+  r__1 = R.present([result1, loc[14]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[13]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -217,7 +355,7 @@ export function testCompte59(testCompte59In: TestCompte59In): TestCompte59 {
   }
   if ((!testCompte59__1)) {
     r;
-    R.error("AssertionFailed", loc[7]);
+    R.error("AssertionFailed", loc[15]);
   }
   return { r: r };
 }
@@ -232,9 +370,9 @@ export function testCompte69(testCompte69In: TestCompte69In): TestCompte69 {
   let testCompte691!: Signification;
   result = terminaisonNeuf({ classeIn: BigInt(6), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(9) });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[9]] as const);
+  r__1 = R.present([result1, loc[17]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[16]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -252,7 +390,7 @@ export function testCompte69(testCompte69In: TestCompte69In): TestCompte69 {
   }
   if ((!testCompte69__1)) {
     r;
-    R.error("AssertionFailed", loc[10]);
+    R.error("AssertionFailed", loc[18]);
   }
   return { r: r };
 }
@@ -267,9 +405,9 @@ export function testCompte19(testCompte19In: TestCompte19In): TestCompte19 {
   let testCompte191!: Signification;
   result = terminaisonNeuf({ classeIn: BigInt(1), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(9) });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[12]] as const);
+  r__1 = R.present([result1, loc[20]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[19]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -287,7 +425,7 @@ export function testCompte19(testCompte19In: TestCompte19In): TestCompte19 {
   }
   if ((!testCompte19__1)) {
     r;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[21]);
   }
   return { r: r };
 }
@@ -302,9 +440,9 @@ export function testCompte409(testCompte409In: TestCompte409In): TestCompte409 {
   let testCompte4091!: Signification;
   result = terminaisonNeuf({ classeIn: BigInt(4), nombreDeChiffresIn: BigInt(3), terminaisonIn: BigInt(9) });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[15]] as const);
+  r__1 = R.present([result1, loc[23]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[22]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -322,7 +460,7 @@ export function testCompte409(testCompte409In: TestCompte409In): TestCompte409 {
   }
   if ((!testCompte409__1)) {
     r;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[24]);
   }
   return { r: r };
 }
@@ -337,9 +475,9 @@ export function testCompte7097(testCompte7097In: TestCompte7097In): TestCompte70
   let testCompte70971!: Signification;
   result = terminaisonNeuf({ classeIn: BigInt(7), nombreDeChiffresIn: BigInt(4), terminaisonIn: BigInt(7) });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[18]] as const);
+  r__1 = R.present([result1, loc[26]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[25]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -357,7 +495,7 @@ export function testCompte7097(testCompte7097In: TestCompte7097In): TestCompte70
   }
   if ((!testCompte7097__1)) {
     r;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[27]);
   }
   return { r: r };
 }
@@ -372,9 +510,9 @@ export function testCompte1209(testCompte1209In: TestCompte1209In): TestCompte12
   let testCompte12091!: Signification;
   result = terminaisonNeuf({ classeIn: BigInt(1), nombreDeChiffresIn: BigInt(4), terminaisonIn: BigInt(9) });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[21]] as const);
+  r__1 = R.present([result1, loc[29]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[28]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -392,9 +530,68 @@ export function testCompte1209(testCompte1209In: TestCompte1209In): TestCompte12
   }
   if ((!testCompte1209__1)) {
     r;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[30]);
   }
   return { r: r };
+}
+
+export function testTerminaisonLue(testTerminaisonLueIn: TestTerminaisonLueIn): TestTerminaisonLue {
+  let vingtHuit!: TerminaisonLue;
+  let result!: TerminaisonLue;
+  let result1!: TerminaisonLue;
+  let vingtHuit__1!: R.Option<readonly [TerminaisonLue, R.SourcePosition]>;
+  let arg!: readonly [TerminaisonLue, R.SourcePosition];
+  let vingtNeuf!: TerminaisonLue;
+  let result__1!: TerminaisonLue;
+  let result1__1!: TerminaisonLue;
+  let vingtNeuf__1!: R.Option<readonly [TerminaisonLue, R.SourcePosition]>;
+  let vingtEtUn!: TerminaisonLue;
+  let result__2!: TerminaisonLue;
+  let result1__2!: TerminaisonLue;
+  let vingtEtUn__1!: R.Option<readonly [TerminaisonLue, R.SourcePosition]>;
+  result = terminaisonLue({ classeIn: BigInt(2), deuxiemeChiffreIn: BigInt(8), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(8) });
+  result1 = { selonLArticle1131_3: result.selonLArticle1131_3, selonLArticle1131_4: result.selonLArticle1131_4, sensContraire1131_3: result.sensContraire1131_3, depreciations: result.depreciations };
+  vingtHuit__1 = R.present([result1, loc[34]] as const);
+  if (vingtHuit__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (vingtHuit__1.tag === "Present") {
+    arg = vingtHuit__1.value;
+    vingtHuit = arg[0];
+  }
+  result__1 = terminaisonLue({ classeIn: BigInt(2), deuxiemeChiffreIn: BigInt(9), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(9) });
+  result1__1 = { selonLArticle1131_3: result__1.selonLArticle1131_3, selonLArticle1131_4: result__1.selonLArticle1131_4, sensContraire1131_3: result__1.sensContraire1131_3, depreciations: result__1.depreciations };
+  vingtNeuf__1 = R.present([result1__1, loc[35]] as const);
+  if (vingtNeuf__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (vingtNeuf__1.tag === "Present") {
+    arg = vingtNeuf__1.value;
+    vingtNeuf = arg[0];
+  }
+  result__2 = terminaisonLue({ classeIn: BigInt(2), deuxiemeChiffreIn: BigInt(1), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(1) });
+  result1__2 = { selonLArticle1131_3: result__2.selonLArticle1131_3, selonLArticle1131_4: result__2.selonLArticle1131_4, sensContraire1131_3: result__2.sensContraire1131_3, depreciations: result__2.depreciations };
+  vingtEtUn__1 = R.present([result1__2, loc[36]] as const);
+  if (vingtEtUn__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (vingtEtUn__1.tag === "Present") {
+    arg = vingtEtUn__1.value;
+    vingtEtUn = arg[0];
+  }
+  if ((!(vingtHuit.sensContraire1131_3 && (!vingtHuit.depreciations)))) {
+    vingtHuit;
+    R.error("AssertionFailed", loc[37]);
+  }
+  if ((!(vingtNeuf.depreciations && (!vingtNeuf.sensContraire1131_3)))) {
+    vingtNeuf;
+    R.error("AssertionFailed", loc[38]);
+  }
+  if ((!((!vingtEtUn.sensContraire1131_3) && (!vingtEtUn.depreciations)))) {
+    vingtEtUn;
+    R.error("AssertionFailed", loc[39]);
+  }
+  return { vingtHuit: vingtHuit, vingtNeuf: vingtNeuf, vingtEtUn: vingtEtUn };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -475,6 +672,61 @@ export const __tests: Record<string, () => unknown> = {
     }
     testCompte1209Test = testCompte12091;
     return testCompte1209Test;
+  },
+  "TestTerminaisonLue": () => {
+    let testTerminaisonLue1!: TestTerminaisonLue;
+    let testTerminaisonLueTest!: TestTerminaisonLue;
+    testTerminaisonLue1 = testTerminaisonLue({  });
+    if ((!R.eq(loc[1], testTerminaisonLue1.vingtHuit.selonLArticle1131_3, R.inj("SensContraire", R.UNIT, 1)))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[1], "Automatic test for selon_l_article_1131_3: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTerminaisonLue1.vingtHuit.selonLArticle1131_4, R.inj("SansObjet", R.UNIT, 2)))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[2], "Automatic test for selon_l_article_1131_4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerminaisonLue1.vingtHuit.sensContraire1131_3 === true))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[3], "Automatic test for sens_contraire_1131_3: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerminaisonLue1.vingtHuit.depreciations === false))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTerminaisonLue1.vingtNeuf.selonLArticle1131_3, R.inj("SansObjet", R.UNIT, 4)))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[1], "Automatic test for selon_l_article_1131_3: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTerminaisonLue1.vingtNeuf.selonLArticle1131_4, R.inj("Depreciations", R.UNIT, 0)))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[2], "Automatic test for selon_l_article_1131_4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerminaisonLue1.vingtNeuf.sensContraire1131_3 === false))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[3], "Automatic test for sens_contraire_1131_3: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerminaisonLue1.vingtNeuf.depreciations === true))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTerminaisonLue1.vingtEtUn.selonLArticle1131_3, R.inj("Regroupement", R.UNIT, 0)))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[1], "Automatic test for selon_l_article_1131_3: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTerminaisonLue1.vingtEtUn.selonLArticle1131_4, R.inj("SansObjet", R.UNIT, 2)))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[2], "Automatic test for selon_l_article_1131_4: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerminaisonLue1.vingtEtUn.sensContraire1131_3 === false))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[3], "Automatic test for sens_contraire_1131_3: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerminaisonLue1.vingtEtUn.depreciations === false))) {
+      testTerminaisonLue1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dépréciations: inconsistency between interpreter and runtime detected");
+    }
+    testTerminaisonLueTest = testTerminaisonLue1;
+    return testTerminaisonLueTest;
   },
 }
 

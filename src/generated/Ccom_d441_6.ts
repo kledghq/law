@@ -19,54 +19,77 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as ccomL441_14 from "./Ccom_l441_14.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 29, 12, 29, 17, ["Code de commerce, article D441-6"])
-const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 51, 12, 51, 22, ["Code de commerce, article D441-6"])
-const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 52, 12, 52, 24, ["Code de commerce, article D441-6"])
-const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 53, 12, 53, 30, ["Code de commerce, article D441-6"])
-const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 54, 12, 54, 55, ["Code de commerce, article D441-6"])
-const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 55, 12, 55, 43, ["Code de commerce, article D441-6"])
-const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 56, 12, 56, 29, ["Code de commerce, article D441-6"])
-const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 57, 12, 57, 33, ["Code de commerce, article D441-6"])
-const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 65, 27, 65, 37, ["Texte applicable", "Code de commerce, article D441-6"])
-const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 70, 22, 70, 42, ["Texte applicable", "Code de commerce, article D441-6"])
-const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 81, 5, 82, 57, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 83, 32, 83, 65, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 83, 37, 83, 42, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 84, 29, 86, 46, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 88, 34, 88, 51, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 92, 19, 92, 26, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 93, 22, 93, 56, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 108, 40, 108, 87, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 110, 5, 110, 63, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 124, 19, 124, 26, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 125, 22, 125, 56, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 127, 5, 127, 63, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P22 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 135, 39, 135, 86, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P23 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 145, 5, 145, 83, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
-const $P24 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 161, 12, 161, 17, ["Tests", "Code de commerce, article D441-6"])
-const $P25 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 165, 5, 166, 52, ["Tests", "Code de commerce, article D441-6"])
-const $P26 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 167, 3, 167, 40, ["Tests", "Code de commerce, article D441-6"])
-const $P27 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 173, 12, 173, 24, ["Tests", "Code de commerce, article D441-6"])
-const $P28 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 174, 12, 174, 18, ["Tests", "Code de commerce, article D441-6"])
-const $P29 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 175, 12, 175, 23, ["Tests", "Code de commerce, article D441-6"])
-const $P30 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 176, 12, 176, 22, ["Tests", "Code de commerce, article D441-6"])
-const $P31 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 177, 12, 177, 28, ["Tests", "Code de commerce, article D441-6"])
-const $P32 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 180, 34, 182, 73, ["Tests", "Code de commerce, article D441-6"])
-const $P33 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 183, 28, 185, 73, ["Tests", "Code de commerce, article D441-6"])
-const $P34 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 186, 33, 188, 73, ["Tests", "Code de commerce, article D441-6"])
-const $P35 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 189, 32, 191, 73, ["Tests", "Code de commerce, article D441-6"])
-const $P36 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 192, 38, 194, 73, ["Tests", "Code de commerce, article D441-6"])
-const $P37 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 195, 3, 195, 84, ["Tests", "Code de commerce, article D441-6"])
-const $P38 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 196, 3, 196, 77, ["Tests", "Code de commerce, article D441-6"])
-const $P39 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 197, 3, 197, 61, ["Tests", "Code de commerce, article D441-6"])
-const $P40 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 198, 3, 198, 68, ["Tests", "Code de commerce, article D441-6"])
-const $P41 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 199, 3, 199, 76, ["Tests", "Code de commerce, article D441-6"])
-const $P42 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 200, 3, 200, 70, ["Tests", "Code de commerce, article D441-6"])
-const $P43 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 201, 3, 201, 82, ["Tests", "Code de commerce, article D441-6"])
-const $P44 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 202, 3, 202, 55, ["Tests", "Code de commerce, article D441-6"])
-const $P45 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 203, 3, 203, 71, ["Tests", "Code de commerce, article D441-6"])
-const $P46 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 204, 3, 204, 71, ["Tests", "Code de commerce, article D441-6"])
-const $P47 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 205, 3, 205, 51, ["Tests", "Code de commerce, article D441-6"])
+const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 34, 12, 34, 17, ["Code de commerce, article D441-6"])
+const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 56, 12, 56, 22, ["Code de commerce, article D441-6"])
+const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 60, 12, 60, 30, ["Code de commerce, article D441-6"])
+const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 61, 12, 61, 33, ["Code de commerce, article D441-6"])
+const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 62, 12, 62, 38, ["Code de commerce, article D441-6"])
+const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 63, 12, 63, 24, ["Code de commerce, article D441-6"])
+const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 64, 12, 64, 30, ["Code de commerce, article D441-6"])
+const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 65, 12, 65, 55, ["Code de commerce, article D441-6"])
+const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 66, 12, 66, 43, ["Code de commerce, article D441-6"])
+const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 67, 12, 67, 29, ["Code de commerce, article D441-6"])
+const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 68, 12, 68, 33, ["Code de commerce, article D441-6"])
+const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 76, 27, 76, 37, ["Texte applicable", "Code de commerce, article D441-6"])
+const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 81, 22, 81, 42, ["Texte applicable", "Code de commerce, article D441-6"])
+const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 92, 5, 93, 57, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 94, 32, 94, 65, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 94, 37, 94, 42, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 95, 29, 97, 46, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 98, 40, 98, 47, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 98, 40, 98, 58, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 99, 43, 99, 50, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 99, 43, 99, 72, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 100, 48, 100, 55, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P22 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 100, 48, 100, 82, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P23 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 102, 34, 102, 51, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P24 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 106, 19, 106, 26, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P25 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 107, 22, 107, 56, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P26 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 122, 40, 122, 87, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P27 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 124, 5, 124, 63, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P28 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 138, 19, 138, 26, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P29 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 139, 22, 139, 56, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P30 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 141, 5, 141, 63, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P31 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 149, 39, 149, 86, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P32 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 159, 5, 159, 83, ["Version à compter du 2021-02-27", "Code de commerce, article D441-6"])
+const $P33 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 175, 12, 175, 17, ["Tests", "Code de commerce, article D441-6"])
+const $P34 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 179, 5, 180, 52, ["Tests", "Code de commerce, article D441-6"])
+const $P35 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 181, 3, 181, 40, ["Tests", "Code de commerce, article D441-6"])
+const $P36 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 187, 12, 187, 24, ["Tests", "Code de commerce, article D441-6"])
+const $P37 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 188, 12, 188, 18, ["Tests", "Code de commerce, article D441-6"])
+const $P38 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 189, 12, 189, 23, ["Tests", "Code de commerce, article D441-6"])
+const $P39 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 190, 12, 190, 22, ["Tests", "Code de commerce, article D441-6"])
+const $P40 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 191, 12, 191, 28, ["Tests", "Code de commerce, article D441-6"])
+const $P41 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 194, 34, 196, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P42 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 197, 28, 199, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P43 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 200, 33, 202, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P44 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 203, 32, 205, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P45 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 206, 38, 208, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P46 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 209, 3, 209, 84, ["Tests", "Code de commerce, article D441-6"])
+const $P47 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 210, 3, 210, 77, ["Tests", "Code de commerce, article D441-6"])
+const $P48 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 211, 3, 211, 61, ["Tests", "Code de commerce, article D441-6"])
+const $P49 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 212, 3, 212, 68, ["Tests", "Code de commerce, article D441-6"])
+const $P50 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 213, 3, 213, 76, ["Tests", "Code de commerce, article D441-6"])
+const $P51 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 214, 3, 214, 70, ["Tests", "Code de commerce, article D441-6"])
+const $P52 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 215, 3, 215, 82, ["Tests", "Code de commerce, article D441-6"])
+const $P53 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 216, 3, 216, 55, ["Tests", "Code de commerce, article D441-6"])
+const $P54 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 217, 3, 217, 71, ["Tests", "Code de commerce, article D441-6"])
+const $P55 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 218, 3, 218, 71, ["Tests", "Code de commerce, article D441-6"])
+const $P56 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 219, 3, 219, 51, ["Tests", "Code de commerce, article D441-6"])
+const $P57 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 225, 12, 225, 26, ["Tests", "Code de commerce, article D441-6"])
+const $P58 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 226, 12, 226, 23, ["Tests", "Code de commerce, article D441-6"])
+const $P59 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 227, 12, 227, 17, ["Tests", "Code de commerce, article D441-6"])
+const $P60 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 232, 36, 234, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P61 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 235, 33, 237, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P62 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 238, 27, 240, 73, ["Tests", "Code de commerce, article D441-6"])
+const $P63 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 241, 3, 241, 46, ["Tests", "Code de commerce, article D441-6"])
+const $P64 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 242, 3, 242, 49, ["Tests", "Code de commerce, article D441-6"])
+const $P65 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 243, 3, 243, 54, ["Tests", "Code de commerce, article D441-6"])
+const $P66 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 244, 3, 244, 42, ["Tests", "Code de commerce, article D441-6"])
+const $P67 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 245, 3, 245, 69, ["Tests", "Code de commerce, article D441-6"])
+const $P68 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 246, 3, 246, 72, ["Tests", "Code de commerce, article D441-6"])
+const $P69 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 247, 3, 247, 83, ["Tests", "Code de commerce, article D441-6"])
+const $P70 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_4/titre_4/chapitre_1/section_3/article_d441_6.catala_fr", 248, 3, 248, 76, ["Tests", "Code de commerce, article D441-6"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -100,6 +123,9 @@ export interface TexteApplicable {
 
 export interface Rapport {
   readonly applicable: boolean;
+  readonly l441_14Applicable: boolean;
+  readonly informationsRequises: boolean;
+  readonly attestationDuCommissaire: boolean;
   readonly presentation: Presentation;
   readonly tranchesDeRetard: boolean;
   readonly rapportAuxAchatsEtAuChiffreDAffaires: boolean;
@@ -120,6 +146,12 @@ export interface TestRapport {
   readonly sansCommissaire: Rapport;
 }
 
+export interface TestArticleL44114 {
+  readonly entreLesDeux: Rapport;
+  readonly aujourdHui: Rapport;
+  readonly avant: Rapport;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -137,7 +169,10 @@ export interface TestAvantIn {
 export interface TestRapportIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47];
+export interface TestArticleL44114In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -148,12 +183,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2021, 2, 27)) >= 0)) {
-    texte1 = R.present([R.inj("Ccomd4416_2021_02_27", R.UNIT, 1), loc[9]] as const);
+    texte1 = R.present([R.inj("Ccomd4416_2021_02_27", R.UNIT, 1), loc[12]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -185,6 +220,15 @@ export function rapport(rapportIn: RapportIn): Rapport {
   let applicable1!: Texte;
   let arg!: any;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let l441_14Applicable!: boolean;
+  let l441_14Applicable__1!: ccomL441_14.Informations;
+  let l441_14Applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let informationsRequises!: boolean;
+  let informationsRequises__1!: ccomL441_14.Informations;
+  let informationsRequises__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let attestationDuCommissaire!: boolean;
+  let attestationDuCommissaire__1!: ccomL441_14.Informations;
+  let attestationDuCommissaire__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let presentation!: Presentation;
   let presentation__1!: R.Option<readonly [Presentation, R.SourcePosition]>;
   let presentation1!: R.Option<readonly [Presentation, R.SourcePosition]>;
@@ -213,12 +257,12 @@ export function rapport(rapportIn: RapportIn): Rapport {
   delaisContractuelsSpecifiques = rapportIn.delaisContractuelsSpecifiquesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   result__1 = ccomL441_14.informations({ dateAppreciationIn: dateAppreciation, comptesCertifiesIn: comptesCertifies });
   result1__1 = { applicable: result__1.applicable, informationsRequises: result__1.informationsRequises, attestationDuCommissaire: result__1.attestationDuCommissaire };
-  l441_14 = R.present([result1__1, loc[13]] as const);
+  l441_14 = R.present([result1__1, loc[16]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -230,7 +274,7 @@ export function rapport(rapportIn: RapportIn): Rapport {
   else if (applicable1.tag === "Ccomd4416_2021_02_27") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[11]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[14]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -239,27 +283,72 @@ export function rapport(rapportIn: RapportIn): Rapport {
     applicable = arg[0];
   }
   if (l441_14.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (l441_14.tag === "Present") {
+    arg = l441_14.value;
+    l441_14Applicable__1 = arg[0];
+  }
+  l441_14Applicable__2 = R.present([l441_14Applicable__1.applicable, loc[18]] as const);
+  if (l441_14Applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (l441_14Applicable__2.tag === "Present") {
+    arg = l441_14Applicable__2.value;
+    l441_14Applicable = arg[0];
+  }
+  if (l441_14.tag === "Absent") {
     R.error("NoValue", loc[19]);
+  }
+  else if (l441_14.tag === "Present") {
+    arg = l441_14.value;
+    informationsRequises__1 = arg[0];
+  }
+  informationsRequises__2 = R.present([informationsRequises__1.informationsRequises, loc[20]] as const);
+  if (informationsRequises__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (informationsRequises__2.tag === "Present") {
+    arg = informationsRequises__2.value;
+    informationsRequises = arg[0];
+  }
+  if (l441_14.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (l441_14.tag === "Present") {
+    arg = l441_14.value;
+    attestationDuCommissaire__1 = arg[0];
+  }
+  attestationDuCommissaire__2 = R.present([attestationDuCommissaire__1.attestationDuCommissaire, loc[22]] as const);
+  if (attestationDuCommissaire__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (attestationDuCommissaire__2.tag === "Present") {
+    arg = attestationDuCommissaire__2.value;
+    attestationDuCommissaire = arg[0];
+  }
+  if (l441_14.tag === "Absent") {
+    R.error("NoValue", loc[28]);
   }
   else if (l441_14.tag === "Present") {
     arg = l441_14.value;
     presentation11 = arg[0];
   }
   if ((applicable && (presentation11.informationsRequises && choixDerogation))) {
-    presentation1__1 = R.present([R.inj("FacturesEnRetardAuCoursDeLExercice", R.UNIT, 2), loc[20]] as const);
+    presentation1__1 = R.present([R.inj("FacturesEnRetardAuCoursDeLExercice", R.UNIT, 2), loc[29]] as const);
   } else {
      presentation1__1 = R.absent;
   }
   if (presentation1__1.tag === "Absent") {
     if (l441_14.tag === "Absent") {
-      R.error("NoValue", loc[15]);
+      R.error("NoValue", loc[24]);
     }
     else if (l441_14.tag === "Present") {
       arg = l441_14.value;
       presentation1__2 = arg[0];
     }
     if ((applicable && presentation1__2.informationsRequises)) {
-      presentation1 = R.present([R.inj("FacturesEchuesNonRegleesALaCloture", R.UNIT, 1), loc[16]] as const);
+      presentation1 = R.present([R.inj("FacturesEchuesNonRegleesALaCloture", R.UNIT, 1), loc[25]] as const);
     } else {
        presentation1 = R.absent;
     }
@@ -269,14 +358,14 @@ export function rapport(rapportIn: RapportIn): Rapport {
     presentation1 = R.present(x);
   }
   if (presentation1.tag === "Absent") {
-    presentation__1 = R.present([R.inj("AucuneInformation", R.UNIT, 0), loc[14]] as const);
+    presentation__1 = R.present([R.inj("AucuneInformation", R.UNIT, 0), loc[23]] as const);
   }
   else if (presentation1.tag === "Present") {
     x = presentation1.value;
     presentation__1 = R.present(x);
   }
   if (presentation__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[5]);
   }
   else if (presentation__1.tag === "Present") {
     arg = presentation__1.value;
@@ -291,9 +380,9 @@ export function rapport(rapportIn: RapportIn): Rapport {
   else if (presentation.tag === "FacturesEnRetardAuCoursDeLExercice") {
     tranchesDeRetard__1 = false;
   }
-  tranchesDeRetard__2 = R.present([(!tranchesDeRetard__1), loc[17]] as const);
+  tranchesDeRetard__2 = R.present([(!tranchesDeRetard__1), loc[26]] as const);
   if (tranchesDeRetard__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[6]);
   }
   else if (tranchesDeRetard__2.tag === "Present") {
     arg = tranchesDeRetard__2.value;
@@ -308,9 +397,9 @@ export function rapport(rapportIn: RapportIn): Rapport {
   else if (presentation.tag === "FacturesEnRetardAuCoursDeLExercice") {
     rapportAuxAchatsEtAuChiffreDAffaires__1 = false;
   }
-  rapportAuxAchatsEtAuChiffreDAffaires__2 = R.present([rapportAuxAchatsEtAuChiffreDAffaires__1, loc[18]] as const);
+  rapportAuxAchatsEtAuChiffreDAffaires__2 = R.present([rapportAuxAchatsEtAuChiffreDAffaires__1, loc[27]] as const);
   if (rapportAuxAchatsEtAuChiffreDAffaires__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[7]);
   }
   else if (rapportAuxAchatsEtAuChiffreDAffaires__2.tag === "Present") {
     arg = rapportAuxAchatsEtAuChiffreDAffaires__2.value;
@@ -325,9 +414,9 @@ export function rapport(rapportIn: RapportIn): Rapport {
   else if (presentation.tag === "FacturesEnRetardAuCoursDeLExercice") {
     rapportAuxFacturesDeLAnnee__1 = true;
   }
-  rapportAuxFacturesDeLAnnee__2 = R.present([rapportAuxFacturesDeLAnnee__1, loc[21]] as const);
+  rapportAuxFacturesDeLAnnee__2 = R.present([rapportAuxFacturesDeLAnnee__1, loc[30]] as const);
   if (rapportAuxFacturesDeLAnnee__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[8]);
   }
   else if (rapportAuxFacturesDeLAnnee__2.tag === "Present") {
     arg = rapportAuxFacturesDeLAnnee__2.value;
@@ -342,9 +431,9 @@ export function rapport(rapportIn: RapportIn): Rapport {
   else if (presentation.tag === "FacturesEnRetardAuCoursDeLExercice") {
     mentionHtOuTtc__1 = false;
   }
-  mentionHtOuTtc__2 = R.present([(!mentionHtOuTtc__1), loc[22]] as const);
+  mentionHtOuTtc__2 = R.present([(!mentionHtOuTtc__1), loc[31]] as const);
   if (mentionHtOuTtc__2.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[9]);
   }
   else if (mentionHtOuTtc__2.tag === "Present") {
     arg = mentionHtOuTtc__2.value;
@@ -355,15 +444,15 @@ export function rapport(rapportIn: RapportIn): Rapport {
   } else {
      referenceDesRetards__1 = R.inj("DelaisLegaux", R.UNIT, 1);
   }
-  referenceDesRetards__2 = R.present([referenceDesRetards__1, loc[23]] as const);
+  referenceDesRetards__2 = R.present([referenceDesRetards__1, loc[32]] as const);
   if (referenceDesRetards__2.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[10]);
   }
   else if (referenceDesRetards__2.tag === "Present") {
     arg = referenceDesRetards__2.value;
     referenceDesRetards = arg[0];
   }
-  return { applicable: applicable, presentation: presentation, tranchesDeRetard: tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: rapportAuxFacturesDeLAnnee, mentionHtOuTtc: mentionHtOuTtc, referenceDesRetards: referenceDesRetards };
+  return { applicable: applicable, l441_14Applicable: l441_14Applicable, informationsRequises: informationsRequises, attestationDuCommissaire: attestationDuCommissaire, presentation: presentation, tranchesDeRetard: tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: rapportAuxFacturesDeLAnnee, mentionHtOuTtc: mentionHtOuTtc, referenceDesRetards: referenceDesRetards };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -375,9 +464,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 2, 26) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[25]] as const);
+  texte__1 = R.present([result1.texte, loc[34]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -391,7 +480,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[35]);
   }
   return { texte: texte };
 }
@@ -431,50 +520,50 @@ export function testRapport(testRapportIn: TestRapportIn): TestRapport {
   let testRapport__6!: boolean;
   let testRapport6!: Presentation;
   result = rapport({ dateAppreciationIn: R.date(2021, 2, 27), comptesCertifiesIn: true, choixDerogationIn: false, delaisContractuelsSpecifiquesIn: true });
-  result1 = { applicable: result.applicable, presentation: result.presentation, tranchesDeRetard: result.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result.mentionHtOuTtc, referenceDesRetards: result.referenceDesRetards };
-  premierJour__1 = R.present([result1, loc[32]] as const);
+  result1 = { applicable: result.applicable, l441_14Applicable: result.l441_14Applicable, informationsRequises: result.informationsRequises, attestationDuCommissaire: result.attestationDuCommissaire, presentation: result.presentation, tranchesDeRetard: result.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result.mentionHtOuTtc, referenceDesRetards: result.referenceDesRetards };
+  premierJour__1 = R.present([result1, loc[41]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[36]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
     premierJour = arg[0];
   }
   result__1 = rapport({ dateAppreciationIn: R.date(2021, 2, 26), comptesCertifiesIn: true, choixDerogationIn: false, delaisContractuelsSpecifiquesIn: true });
-  result1__1 = { applicable: result__1.applicable, presentation: result__1.presentation, tranchesDeRetard: result__1.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__1.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__1.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__1.mentionHtOuTtc, referenceDesRetards: result__1.referenceDesRetards };
-  veille__1 = R.present([result1__1, loc[33]] as const);
+  result1__1 = { applicable: result__1.applicable, l441_14Applicable: result__1.l441_14Applicable, informationsRequises: result__1.informationsRequises, attestationDuCommissaire: result__1.attestationDuCommissaire, presentation: result__1.presentation, tranchesDeRetard: result__1.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__1.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__1.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__1.mentionHtOuTtc, referenceDesRetards: result__1.referenceDesRetards };
+  veille__1 = R.present([result1__1, loc[42]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[37]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
     veille = arg[0];
   }
   result__2 = rapport({ dateAppreciationIn: R.date(2026, 12, 13), comptesCertifiesIn: true, choixDerogationIn: false, delaisContractuelsSpecifiquesIn: false });
-  result1__2 = { applicable: result__2.applicable, presentation: result__2.presentation, tranchesDeRetard: result__2.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__2.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__2.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__2.mentionHtOuTtc, referenceDesRetards: result__2.referenceDesRetards };
-  aujourdHui__1 = R.present([result1__2, loc[34]] as const);
+  result1__2 = { applicable: result__2.applicable, l441_14Applicable: result__2.l441_14Applicable, informationsRequises: result__2.informationsRequises, attestationDuCommissaire: result__2.attestationDuCommissaire, presentation: result__2.presentation, tranchesDeRetard: result__2.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__2.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__2.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__2.mentionHtOuTtc, referenceDesRetards: result__2.referenceDesRetards };
+  aujourdHui__1 = R.present([result1__2, loc[43]] as const);
   if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[38]);
   }
   else if (aujourdHui__1.tag === "Present") {
     arg = aujourdHui__1.value;
     aujourdHui = arg[0];
   }
   result__3 = rapport({ dateAppreciationIn: R.date(2026, 12, 13), comptesCertifiesIn: true, choixDerogationIn: true, delaisContractuelsSpecifiquesIn: false });
-  result1__3 = { applicable: result__3.applicable, presentation: result__3.presentation, tranchesDeRetard: result__3.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__3.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__3.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__3.mentionHtOuTtc, referenceDesRetards: result__3.referenceDesRetards };
-  derogation__1 = R.present([result1__3, loc[35]] as const);
+  result1__3 = { applicable: result__3.applicable, l441_14Applicable: result__3.l441_14Applicable, informationsRequises: result__3.informationsRequises, attestationDuCommissaire: result__3.attestationDuCommissaire, presentation: result__3.presentation, tranchesDeRetard: result__3.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__3.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__3.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__3.mentionHtOuTtc, referenceDesRetards: result__3.referenceDesRetards };
+  derogation__1 = R.present([result1__3, loc[44]] as const);
   if (derogation__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[39]);
   }
   else if (derogation__1.tag === "Present") {
     arg = derogation__1.value;
     derogation = arg[0];
   }
   result__4 = rapport({ dateAppreciationIn: R.date(2026, 12, 13), comptesCertifiesIn: false, choixDerogationIn: false, delaisContractuelsSpecifiquesIn: false });
-  result1__4 = { applicable: result__4.applicable, presentation: result__4.presentation, tranchesDeRetard: result__4.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__4.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__4.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__4.mentionHtOuTtc, referenceDesRetards: result__4.referenceDesRetards };
-  sansCommissaire__1 = R.present([result1__4, loc[36]] as const);
+  result1__4 = { applicable: result__4.applicable, l441_14Applicable: result__4.l441_14Applicable, informationsRequises: result__4.informationsRequises, attestationDuCommissaire: result__4.attestationDuCommissaire, presentation: result__4.presentation, tranchesDeRetard: result__4.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__4.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__4.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__4.mentionHtOuTtc, referenceDesRetards: result__4.referenceDesRetards };
+  sansCommissaire__1 = R.present([result1__4, loc[45]] as const);
   if (sansCommissaire__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[40]);
   }
   else if (sansCommissaire__1.tag === "Present") {
     arg = sansCommissaire__1.value;
@@ -492,7 +581,7 @@ export function testRapport(testRapportIn: TestRapportIn): TestRapport {
   }
   if ((!testRapport__1)) {
     premierJour;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[46]);
   }
   testRapport2 = premierJour.referenceDesRetards;
   if (testRapport2.tag === "DelaisContractuels") {
@@ -503,7 +592,7 @@ export function testRapport(testRapportIn: TestRapportIn): TestRapport {
   }
   if ((!testRapport__2)) {
     premierJour;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[47]);
   }
   testRapport3 = veille.presentation;
   if (testRapport3.tag === "AucuneInformation") {
@@ -517,15 +606,15 @@ export function testRapport(testRapportIn: TestRapportIn): TestRapport {
   }
   if ((!testRapport__3)) {
     veille;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!aujourdHui.rapportAuxAchatsEtAuChiffreDAffaires)) {
     aujourdHui;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(aujourdHui.mentionHtOuTtc && aujourdHui.tranchesDeRetard))) {
     aujourdHui;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[50]);
   }
   testRapport4 = aujourdHui.referenceDesRetards;
   if (testRapport4.tag === "DelaisContractuels") {
@@ -536,7 +625,7 @@ export function testRapport(testRapportIn: TestRapportIn): TestRapport {
   }
   if ((!testRapport__4)) {
     aujourdHui;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[51]);
   }
   testRapport5 = derogation.presentation;
   if (testRapport5.tag === "AucuneInformation") {
@@ -550,15 +639,15 @@ export function testRapport(testRapportIn: TestRapportIn): TestRapport {
   }
   if ((!testRapport__5)) {
     derogation;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!derogation.rapportAuxFacturesDeLAnnee)) {
     derogation;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(!derogation.rapportAuxAchatsEtAuChiffreDAffaires))) {
     derogation;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[54]);
   }
   testRapport6 = sansCommissaire.presentation;
   if (testRapport6.tag === "AucuneInformation") {
@@ -572,13 +661,116 @@ export function testRapport(testRapportIn: TestRapportIn): TestRapport {
   }
   if ((!testRapport__6)) {
     sansCommissaire;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(!sansCommissaire.mentionHtOuTtc))) {
     sansCommissaire;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { premierJour: premierJour, veille: veille, aujourdHui: aujourdHui, derogation: derogation, sansCommissaire: sansCommissaire };
+}
+
+export function testArticleL44114(testArticleL44114In: TestArticleL44114In): TestArticleL44114 {
+  let entreLesDeux!: Rapport;
+  let result!: Rapport;
+  let result1!: Rapport;
+  let entreLesDeux__1!: R.Option<readonly [Rapport, R.SourcePosition]>;
+  let arg!: readonly [Rapport, R.SourcePosition];
+  let aujourdHui!: Rapport;
+  let result__1!: Rapport;
+  let result1__1!: Rapport;
+  let aujourdHui__1!: R.Option<readonly [Rapport, R.SourcePosition]>;
+  let avant!: Rapport;
+  let result__2!: Rapport;
+  let result1__2!: Rapport;
+  let avant__1!: R.Option<readonly [Rapport, R.SourcePosition]>;
+  let testArticleL44114__1!: boolean;
+  let testArticleL441141!: Presentation;
+  let testArticleL44114__2!: boolean;
+  let testArticleL441142!: Presentation;
+  result = rapport({ dateAppreciationIn: R.date(2020, 12, 31), comptesCertifiesIn: true, choixDerogationIn: false, delaisContractuelsSpecifiquesIn: false });
+  result1 = { applicable: result.applicable, l441_14Applicable: result.l441_14Applicable, informationsRequises: result.informationsRequises, attestationDuCommissaire: result.attestationDuCommissaire, presentation: result.presentation, tranchesDeRetard: result.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result.mentionHtOuTtc, referenceDesRetards: result.referenceDesRetards };
+  entreLesDeux__1 = R.present([result1, loc[60]] as const);
+  if (entreLesDeux__1.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (entreLesDeux__1.tag === "Present") {
+    arg = entreLesDeux__1.value;
+    entreLesDeux = arg[0];
+  }
+  result__1 = rapport({ dateAppreciationIn: R.date(2026, 12, 31), comptesCertifiesIn: true, choixDerogationIn: false, delaisContractuelsSpecifiquesIn: false });
+  result1__1 = { applicable: result__1.applicable, l441_14Applicable: result__1.l441_14Applicable, informationsRequises: result__1.informationsRequises, attestationDuCommissaire: result__1.attestationDuCommissaire, presentation: result__1.presentation, tranchesDeRetard: result__1.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__1.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__1.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__1.mentionHtOuTtc, referenceDesRetards: result__1.referenceDesRetards };
+  aujourdHui__1 = R.present([result1__1, loc[61]] as const);
+  if (aujourdHui__1.tag === "Absent") {
+    R.error("NoValue", loc[58]);
+  }
+  else if (aujourdHui__1.tag === "Present") {
+    arg = aujourdHui__1.value;
+    aujourdHui = arg[0];
+  }
+  result__2 = rapport({ dateAppreciationIn: R.date(2019, 4, 25), comptesCertifiesIn: true, choixDerogationIn: false, delaisContractuelsSpecifiquesIn: false });
+  result1__2 = { applicable: result__2.applicable, l441_14Applicable: result__2.l441_14Applicable, informationsRequises: result__2.informationsRequises, attestationDuCommissaire: result__2.attestationDuCommissaire, presentation: result__2.presentation, tranchesDeRetard: result__2.tranchesDeRetard, rapportAuxAchatsEtAuChiffreDAffaires: result__2.rapportAuxAchatsEtAuChiffreDAffaires, rapportAuxFacturesDeLAnnee: result__2.rapportAuxFacturesDeLAnnee, mentionHtOuTtc: result__2.mentionHtOuTtc, referenceDesRetards: result__2.referenceDesRetards };
+  avant__1 = R.present([result1__2, loc[62]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[59]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!entreLesDeux.l441_14Applicable)) {
+    entreLesDeux;
+    R.error("AssertionFailed", loc[63]);
+  }
+  if ((!entreLesDeux.informationsRequises)) {
+    entreLesDeux;
+    R.error("AssertionFailed", loc[64]);
+  }
+  if ((!entreLesDeux.attestationDuCommissaire)) {
+    entreLesDeux;
+    R.error("AssertionFailed", loc[65]);
+  }
+  if ((!(!entreLesDeux.applicable))) {
+    entreLesDeux;
+    R.error("AssertionFailed", loc[66]);
+  }
+  testArticleL441141 = entreLesDeux.presentation;
+  if (testArticleL441141.tag === "AucuneInformation") {
+    testArticleL44114__1 = true;
+  }
+  else if (testArticleL441141.tag === "FacturesEchuesNonRegleesALaCloture") {
+    testArticleL44114__1 = false;
+  }
+  else if (testArticleL441141.tag === "FacturesEnRetardAuCoursDeLExercice") {
+    testArticleL44114__1 = false;
+  }
+  if ((!testArticleL44114__1)) {
+    entreLesDeux;
+    R.error("AssertionFailed", loc[67]);
+  }
+  if ((!(aujourdHui.informationsRequises && aujourdHui.applicable))) {
+    aujourdHui;
+    R.error("AssertionFailed", loc[68]);
+  }
+  testArticleL441142 = aujourdHui.presentation;
+  if (testArticleL441142.tag === "AucuneInformation") {
+    testArticleL44114__2 = false;
+  }
+  else if (testArticleL441142.tag === "FacturesEchuesNonRegleesALaCloture") {
+    testArticleL44114__2 = true;
+  }
+  else if (testArticleL441142.tag === "FacturesEnRetardAuCoursDeLExercice") {
+    testArticleL44114__2 = false;
+  }
+  if ((!testArticleL44114__2)) {
+    aujourdHui;
+    R.error("AssertionFailed", loc[69]);
+  }
+  if ((!((!avant.l441_14Applicable) && (!avant.informationsRequises)))) {
+    avant;
+    R.error("AssertionFailed", loc[70]);
+  }
+  return { entreLesDeux: entreLesDeux, aujourdHui: aujourdHui, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -587,9 +779,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[24], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[33], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[24], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -602,144 +794,331 @@ export const __tests: Record<string, () => unknown> = {
       testRapport1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[2], testRapport1.premierJour.presentation, R.inj("FacturesEchuesNonRegleesALaCloture", R.UNIT, 1)))) {
+    if ((!(testRapport1.premierJour.l441_14Applicable === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[2], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.premierJour.informationsRequises === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.premierJour.attestationDuCommissaire === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testRapport1.premierJour.presentation, R.inj("FacturesEchuesNonRegleesALaCloture", R.UNIT, 1)))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.premierJour.tranchesDeRetard === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[3], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.premierJour.rapportAuxAchatsEtAuChiffreDAffaires === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[4], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.premierJour.rapportAuxFacturesDeLAnnee === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[5], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.premierJour.mentionHtOuTtc === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[6], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testRapport1.premierJour.referenceDesRetards, R.inj("DelaisContractuels", R.UNIT, 0)))) {
+    if ((!R.eq(loc[10], testRapport1.premierJour.referenceDesRetards, R.inj("DelaisContractuels", R.UNIT, 0)))) {
       testRapport1;
-      R.error("AssertionFailed", loc[7], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.veille.applicable === false))) {
       testRapport1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[2], testRapport1.veille.presentation, R.inj("AucuneInformation", R.UNIT, 0)))) {
+    if ((!(testRapport1.veille.l441_14Applicable === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[2], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.veille.informationsRequises === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.veille.attestationDuCommissaire === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testRapport1.veille.presentation, R.inj("AucuneInformation", R.UNIT, 0)))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.veille.tranchesDeRetard === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[3], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.veille.rapportAuxAchatsEtAuChiffreDAffaires === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[4], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.veille.rapportAuxFacturesDeLAnnee === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[5], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.veille.mentionHtOuTtc === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[6], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testRapport1.veille.referenceDesRetards, R.inj("DelaisContractuels", R.UNIT, 0)))) {
+    if ((!R.eq(loc[10], testRapport1.veille.referenceDesRetards, R.inj("DelaisContractuels", R.UNIT, 0)))) {
       testRapport1;
-      R.error("AssertionFailed", loc[7], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.aujourdHui.applicable === true))) {
       testRapport1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[2], testRapport1.aujourdHui.presentation, R.inj("FacturesEchuesNonRegleesALaCloture", R.UNIT, 1)))) {
+    if ((!(testRapport1.aujourdHui.l441_14Applicable === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[2], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.aujourdHui.informationsRequises === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.aujourdHui.attestationDuCommissaire === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testRapport1.aujourdHui.presentation, R.inj("FacturesEchuesNonRegleesALaCloture", R.UNIT, 1)))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.aujourdHui.tranchesDeRetard === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[3], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.aujourdHui.rapportAuxAchatsEtAuChiffreDAffaires === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[4], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.aujourdHui.rapportAuxFacturesDeLAnnee === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[5], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.aujourdHui.mentionHtOuTtc === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[6], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testRapport1.aujourdHui.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
+    if ((!R.eq(loc[10], testRapport1.aujourdHui.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
       testRapport1;
-      R.error("AssertionFailed", loc[7], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.derogation.applicable === true))) {
       testRapport1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[2], testRapport1.derogation.presentation, R.inj("FacturesEnRetardAuCoursDeLExercice", R.UNIT, 2)))) {
+    if ((!(testRapport1.derogation.l441_14Applicable === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[2], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.derogation.informationsRequises === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.derogation.attestationDuCommissaire === true))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testRapport1.derogation.presentation, R.inj("FacturesEnRetardAuCoursDeLExercice", R.UNIT, 2)))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.derogation.tranchesDeRetard === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[3], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.derogation.rapportAuxAchatsEtAuChiffreDAffaires === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[4], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.derogation.rapportAuxFacturesDeLAnnee === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[5], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.derogation.mentionHtOuTtc === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[6], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testRapport1.derogation.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
+    if ((!R.eq(loc[10], testRapport1.derogation.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
       testRapport1;
-      R.error("AssertionFailed", loc[7], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.sansCommissaire.applicable === true))) {
       testRapport1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[2], testRapport1.sansCommissaire.presentation, R.inj("AucuneInformation", R.UNIT, 0)))) {
+    if ((!(testRapport1.sansCommissaire.l441_14Applicable === true))) {
       testRapport1;
-      R.error("AssertionFailed", loc[2], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.sansCommissaire.informationsRequises === false))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRapport1.sansCommissaire.attestationDuCommissaire === false))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testRapport1.sansCommissaire.presentation, R.inj("AucuneInformation", R.UNIT, 0)))) {
+      testRapport1;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.sansCommissaire.tranchesDeRetard === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[3], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.sansCommissaire.rapportAuxAchatsEtAuChiffreDAffaires === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[4], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.sansCommissaire.rapportAuxFacturesDeLAnnee === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[5], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRapport1.sansCommissaire.mentionHtOuTtc === false))) {
       testRapport1;
-      R.error("AssertionFailed", loc[6], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[7], testRapport1.sansCommissaire.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
+    if ((!R.eq(loc[10], testRapport1.sansCommissaire.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
       testRapport1;
-      R.error("AssertionFailed", loc[7], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
     }
     testRapportTest = testRapport1;
     return testRapportTest;
+  },
+  "TestArticleL44114": () => {
+    let testArticleL441141!: TestArticleL44114;
+    let testArticleL44114Test!: TestArticleL44114;
+    testArticleL441141 = testArticleL44114({  });
+    if ((!(testArticleL441141.entreLesDeux.applicable === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.entreLesDeux.l441_14Applicable === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.entreLesDeux.informationsRequises === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.entreLesDeux.attestationDuCommissaire === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testArticleL441141.entreLesDeux.presentation, R.inj("AucuneInformation", R.UNIT, 0)))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.entreLesDeux.tranchesDeRetard === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.entreLesDeux.rapportAuxAchatsEtAuChiffreDAffaires === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.entreLesDeux.rapportAuxFacturesDeLAnnee === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.entreLesDeux.mentionHtOuTtc === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testArticleL441141.entreLesDeux.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.applicable === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.l441_14Applicable === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.informationsRequises === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.attestationDuCommissaire === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testArticleL441141.aujourdHui.presentation, R.inj("FacturesEchuesNonRegleesALaCloture", R.UNIT, 1)))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.tranchesDeRetard === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.rapportAuxAchatsEtAuChiffreDAffaires === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.rapportAuxFacturesDeLAnnee === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.aujourdHui.mentionHtOuTtc === true))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testArticleL441141.aujourdHui.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.applicable === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.l441_14Applicable === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[2], "Automatic test for l441_14_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.informationsRequises === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[3], "Automatic test for informations_requises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.attestationDuCommissaire === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[4], "Automatic test for attestation_du_commissaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testArticleL441141.avant.presentation, R.inj("AucuneInformation", R.UNIT, 0)))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[5], "Automatic test for présentation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.tranchesDeRetard === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[6], "Automatic test for tranches_de_retard: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.rapportAuxAchatsEtAuChiffreDAffaires === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[7], "Automatic test for rapport_aux_achats_et_au_chiffre_d_affaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.rapportAuxFacturesDeLAnnee === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[8], "Automatic test for rapport_aux_factures_de_l_année: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArticleL441141.avant.mentionHtOuTtc === false))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[9], "Automatic test for mention_ht_ou_ttc: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[10], testArticleL441141.avant.referenceDesRetards, R.inj("DelaisLegaux", R.UNIT, 1)))) {
+      testArticleL441141;
+      R.error("AssertionFailed", loc[10], "Automatic test for référence_des_retards: inconsistency between interpreter and runtime detected");
+    }
+    testArticleL44114Test = testArticleL441141;
+    return testArticleL44114Test;
   },
 }
 

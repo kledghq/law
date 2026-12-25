@@ -168,7 +168,7 @@ Articles in force on 2026-12-24 or later. Written by `python3 -I law-tools/sync/
 - [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 11 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
-- [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles, 4 in Catala
+- [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles, 5 in Catala
 - [Code pénal](code_penal/README.md): 1302 articles, 1 in Catala
 - [Code pénitentiaire](code_penitentiaire/README.md): 1894 articles
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles

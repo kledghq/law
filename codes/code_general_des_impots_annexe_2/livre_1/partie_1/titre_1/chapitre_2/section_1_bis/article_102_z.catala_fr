@@ -1,5 +1,7 @@
 > Module Cgian2_102_z
 
+> Usage de Cgi_209_b
+
 ## Code général des impôts, annexe II, article 102 Z
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section I bis : Bénéfices réalisés par l'intermédiaire de sociétés établies dans des pays à régime fiscal privilégié_
@@ -18,6 +20,15 @@ dans le texte, non calculé. Les deux rédactions ne diffèrent que par le
 renvoi à l'article 1727 (2, puis 1 du II). Avant le 1er janvier 2018, aucune
 règle.
 
+Le champ DéclarationSelonArticle209B enchaîne les deux articles : il lit ce
+que l'article 209 B décide de l'entreprise ou de l'entité (le résultat du
+champ BénéficesÉtrangers du module Cgi_209_b) et en déduit la déclaration.
+Lecture retenue : la personne morale relève du I de l'article 209 B quand ce
+champ la dit imposable (contrôle, régime privilégié, ni le II ni le III) ;
+elle « estime relever » du II ou du III quand, contrôle et régime privilégié
+établis, ce champ l'en exclut par le II ou par le III sur les faits qu'elle
+fait valoir.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -35,6 +46,20 @@ déclaration champ d'application DéclarationJointe:
   # Elle estime relever du II ou du III de l'article 209 B.
   entrée estime_relever_du_ii_ou_du_iii contenu booléen
   interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat déclaration_complète contenu booléen
+  résultat déclaration_réduite contenu booléen
+  résultat indication_expresse contenu booléen
+
+déclaration champ d'application DéclarationSelonArticle209B:
+  # Date de clôture de l'exercice de la personne morale.
+  entrée date_appréciation contenu date
+  # Ce que l'article 209 B décide de l'entreprise ou de l'entité (module
+  # Cgi_209_b, champ BénéficesÉtrangers).
+  entrée bénéfices_étrangers contenu Cgi_209_b.BénéficesÉtrangers
+  interne jointe contenu DéclarationJointe
+  résultat relève_du_i contenu booléen
+  résultat estime_relever_du_ii_ou_du_iii contenu booléen
   résultat applicable contenu booléen
   résultat déclaration_complète contenu booléen
   résultat déclaration_réduite contenu booléen
@@ -82,6 +107,26 @@ champ d'application DéclarationJointe:
   # « La production de cette déclaration vaut indication expresse au sens
   # du [2, puis 1] du II de l'article 1727 ».
   définition indication_expresse égal à déclaration_réduite
+
+champ d'application DéclarationSelonArticle209B:
+  # « Lorsqu'elle relève du I de l'article 209 B » : imposable par ce I.
+  définition relève_du_i égal à bénéfices_étrangers.imposable
+  # « estime relever des dispositions du II ou du III de l'article 209 B » :
+  # dans le champ du I (contrôle, régime privilégié), mais exclue par le II
+  # ou le III.
+  définition estime_relever_du_ii_ou_du_iii égal à
+    bénéfices_étrangers.contrôle et bénéfices_étrangers.régime_privilégié
+    et (bénéfices_étrangers.exclu_par_le_ii
+        ou bénéfices_étrangers.exclu_par_le_iii)
+  définition jointe égal à résultat de DéclarationJointe avec {
+    -- date_appréciation: date_appréciation
+    -- relève_du_i: relève_du_i
+    -- estime_relever_du_ii_ou_du_iii: estime_relever_du_ii_ou_du_iii
+  }
+  définition applicable égal à jointe.applicable
+  définition déclaration_complète égal à jointe.déclaration_complète
+  définition déclaration_réduite égal à jointe.déclaration_réduite
+  définition indication_expresse égal à jointe.indication_expresse
 ```
 
 ### Version du 2006-10-27 au 2019-06-08 | LEGIARTI000006295307
@@ -222,4 +267,65 @@ champ d'application TestDéclaration:
   assertion non aucune.déclaration_complète et non aucune.déclaration_réduite
   assertion non avant.applicable et non avant.déclaration_complète
   assertion nouvelle sous forme Cgian2102z_2019_06_08
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSelonArticle209B:
+  résultat filiale contenu Cgi_209_b.BénéficesÉtrangers
+  résultat union contenu Cgi_209_b.BénéficesÉtrangers
+  résultat imposable contenu DéclarationSelonArticle209B
+  résultat exclue contenu DéclarationSelonArticle209B
+  résultat avant contenu DéclarationSelonArticle209B
+
+champ d'application TestSelonArticle209B:
+  # Filiale détenue à 80 %, non imposable dans son État (régime privilégié),
+  # hors de l'Union : imposable par le I de l'article 209 B, déclaration
+  # complète ; bénéfice de 30 000 000 € (au-delà de 2^31 centimes).
+  définition filiale égal à résultat de Cgi_209_b.BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Cgi_209_b.Forme.EntitéJuridique
+    -- taux_de_détention: 80 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 80 %
+    -- non_imposable: vrai
+    -- impôt_local: 0 €
+    -- impôt_en_france: 7 500 000 €
+    -- établie_dans_l_union_européenne: faux
+    -- montage_artificiel: faux
+    -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 30 000 000 €
+    -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 0 € }
+  # La même, établie dans l'Union sans montage artificiel : exclue par le
+  # II, déclaration réduite.
+  définition union égal à résultat de Cgi_209_b.BénéficesÉtrangers avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: Cgi_209_b.Forme.EntitéJuridique
+    -- taux_de_détention: 80 %
+    -- détenue_par_des_entreprises_françaises_liées: faux
+    -- proportion_détenue: 80 %
+    -- non_imposable: vrai
+    -- impôt_local: 0 €
+    -- impôt_en_france: 7 500 000 €
+    -- établie_dans_l_union_européenne: vrai
+    -- montage_artificiel: faux
+    -- preuve_objet_principal: faux
+    -- activité_industrielle_ou_commerciale_effective: faux
+    -- bénéfice: 30 000 000 €
+    -- impôt_local_comparable: vrai
+    -- retenues_de_source_tierce: 0 € }
+  définition imposable égal à résultat de DéclarationSelonArticle209B avec {
+    -- date_appréciation: |2026-12-31| -- bénéfices_étrangers: filiale }
+  définition exclue égal à résultat de DéclarationSelonArticle209B avec {
+    -- date_appréciation: |2026-12-31| -- bénéfices_étrangers: union }
+  définition avant égal à résultat de DéclarationSelonArticle209B avec {
+    -- date_appréciation: |2017-12-31| -- bénéfices_étrangers: filiale }
+  assertion filiale.revenu_imposable = 24 000 000 €
+  assertion imposable.relève_du_i et imposable.déclaration_complète
+  assertion non imposable.déclaration_réduite
+  assertion non exclue.relève_du_i et exclue.estime_relever_du_ii_ou_du_iii
+  assertion exclue.déclaration_réduite et exclue.indication_expresse
+  assertion non avant.applicable et non avant.déclaration_complète
 ```

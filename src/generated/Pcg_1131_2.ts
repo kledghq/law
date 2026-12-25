@@ -17,21 +17,37 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as pcg1111_1 from "./Pcg_1111_1.js"
 
-const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 30, 12, 30, 25, ["PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 58, 5, 62, 17, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 70, 12, 70, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 73, 23, 77, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 78, 3, 78, 52, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 82, 12, 82, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 86, 23, 90, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 91, 3, 91, 46, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 95, 12, 95, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 99, 23, 103, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 104, 3, 104, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 108, 12, 108, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 111, 23, 115, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
-const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 116, 3, 116, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 36, 12, 36, 25, ["PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 44, 12, 44, 35, ["PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 45, 12, 45, 25, ["PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 46, 12, 46, 23, ["PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 74, 5, 78, 17, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 86, 5, 87, 31, ["Zéro terminal d'un numéro du cadre comptable", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 89, 5, 91, 73, ["Zéro terminal d'un numéro du cadre comptable", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 93, 5, 93, 82, ["Zéro terminal d'un numéro du cadre comptable", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 101, 12, 101, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 104, 23, 108, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 109, 3, 109, 52, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 113, 12, 113, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 117, 23, 121, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 122, 3, 122, 46, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 126, 12, 126, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 130, 23, 134, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 135, 3, 135, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 139, 12, 139, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 142, 23, 146, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 147, 3, 147, 49, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 153, 12, 153, 24, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 154, 12, 154, 21, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 155, 12, 155, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 158, 34, 160, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 161, 31, 163, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 164, 35, 166, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 167, 3, 167, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 168, 3, 168, 38, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_2.catala_fr", 169, 3, 169, 42, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-2"])
 
 export type Zero =
   | R.Enum<"Regroupement", R.Unit>
@@ -45,6 +61,12 @@ export const Zero = {
 
 export interface ZeroTerminal {
   readonly signification: Zero;
+}
+
+export interface ZeroDuCadreComptable {
+  readonly dansLeCadreComptable: boolean;
+  readonly signification: Zero;
+  readonly zeroGlobal: boolean;
 }
 
 export interface TestRegroupement {
@@ -63,7 +85,20 @@ export interface TestAutreTerminaison {
   readonly r: ZeroTerminal;
 }
 
+export interface TestZeroDuCadreComptable {
+  readonly sixCentDix: ZeroDuCadreComptable;
+  readonly neufCent: ZeroDuCadreComptable;
+  readonly deuxChiffres: ZeroDuCadreComptable;
+}
+
 export interface ZeroTerminalIn {
+  readonly nombreDeChiffresIn: R.Integer;
+  readonly terminaisonIn: R.Integer;
+  readonly comptesDeMemeNiveauIn: boolean;
+}
+
+export interface ZeroDuCadreComptableIn {
+  readonly classeIn: R.Integer;
   readonly nombreDeChiffresIn: R.Integer;
   readonly terminaisonIn: R.Integer;
   readonly comptesDeMemeNiveauIn: boolean;
@@ -81,7 +116,10 @@ export interface TestDeuxChiffresIn {
 export interface TestAutreTerminaisonIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13];
+export interface TestZeroDuCadreComptableIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28];
 
 export function zeroTerminal(zeroTerminalIn: ZeroTerminalIn): ZeroTerminal {
   let nombreDeChiffres!: R.Integer;
@@ -103,7 +141,7 @@ export function zeroTerminal(zeroTerminalIn: ZeroTerminalIn): ZeroTerminal {
         signification__1 = R.inj("Global", R.UNIT, 1);
      }
   }
-  signification__2 = R.present([signification__1, loc[1]] as const);
+  signification__2 = R.present([signification__1, loc[4]] as const);
   if (signification__2.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -112,6 +150,67 @@ export function zeroTerminal(zeroTerminalIn: ZeroTerminalIn): ZeroTerminal {
     signification = arg[0];
   }
   return { signification: signification };
+}
+
+export function zeroDuCadreComptable(zeroDuCadreComptableIn: ZeroDuCadreComptableIn): ZeroDuCadreComptable {
+  let classe!: R.Integer;
+  let nombreDeChiffres!: R.Integer;
+  let terminaison!: R.Integer;
+  let comptesDeMemeNiveau!: boolean;
+  let dansLeCadreComptable!: boolean;
+  let result!: pcg1111_1.ClasseDeCompte;
+  let result1!: pcg1111_1.ClasseDeCompte;
+  let dansLeCadreComptable__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let signification!: Zero;
+  let result__1!: ZeroTerminal;
+  let result1__1!: ZeroTerminal;
+  let signification__1!: R.Option<readonly [Zero, R.SourcePosition]>;
+  let zeroGlobal!: boolean;
+  let zeroGlobal__1!: boolean;
+  let zeroGlobal__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  classe = zeroDuCadreComptableIn.classeIn;
+  nombreDeChiffres = zeroDuCadreComptableIn.nombreDeChiffresIn;
+  terminaison = zeroDuCadreComptableIn.terminaisonIn;
+  comptesDeMemeNiveau = zeroDuCadreComptableIn.comptesDeMemeNiveauIn;
+  result = pcg1111_1.classeDeCompte({ classeIn: classe });
+  result1 = { dansLeCadreComptable: result.dansLeCadreComptable, comptes: result.comptes };
+  dansLeCadreComptable__1 = R.present([result1.dansLeCadreComptable, loc[5]] as const);
+  if (dansLeCadreComptable__1.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (dansLeCadreComptable__1.tag === "Present") {
+    arg = dansLeCadreComptable__1.value;
+    dansLeCadreComptable = arg[0];
+  }
+  result__1 = zeroTerminal({ nombreDeChiffresIn: nombreDeChiffres, terminaisonIn: terminaison, comptesDeMemeNiveauIn: comptesDeMemeNiveau });
+  result1__1 = { signification: result__1.signification };
+  signification__1 = R.present([result1__1.signification, loc[6]] as const);
+  if (signification__1.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (signification__1.tag === "Present") {
+    arg = signification__1.value;
+    signification = arg[0];
+  }
+  if (signification.tag === "Regroupement") {
+    zeroGlobal__1 = false;
+  }
+  else if (signification.tag === "Global") {
+    zeroGlobal__1 = true;
+  }
+  else if (signification.tag === "SansObjet") {
+    zeroGlobal__1 = false;
+  }
+  zeroGlobal__2 = R.present([(dansLeCadreComptable && ((terminaison === BigInt(0)) && zeroGlobal__1)), loc[7]] as const);
+  if (zeroGlobal__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (zeroGlobal__2.tag === "Present") {
+    arg = zeroGlobal__2.value;
+    zeroGlobal = arg[0];
+  }
+  return { dansLeCadreComptable: dansLeCadreComptable, signification: signification, zeroGlobal: zeroGlobal };
 }
 
 export function testRegroupement(testRegroupementIn: TestRegroupementIn): TestRegroupement {
@@ -124,9 +223,9 @@ export function testRegroupement(testRegroupementIn: TestRegroupementIn): TestRe
   let testRegroupement1!: Zero;
   result = zeroTerminal({ nombreDeChiffresIn: BigInt(3), terminaisonIn: BigInt(0), comptesDeMemeNiveauIn: true });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[3]] as const);
+  r__1 = R.present([result1, loc[9]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[8]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -144,7 +243,7 @@ export function testRegroupement(testRegroupementIn: TestRegroupementIn): TestRe
   }
   if ((!testRegroupement__1)) {
     r;
-    R.error("AssertionFailed", loc[4]);
+    R.error("AssertionFailed", loc[10]);
   }
   return { r: r };
 }
@@ -159,9 +258,9 @@ export function testGlobal(testGlobalIn: TestGlobalIn): TestGlobal {
   let testGlobal1!: Zero;
   result = zeroTerminal({ nombreDeChiffresIn: BigInt(6), terminaisonIn: BigInt(0), comptesDeMemeNiveauIn: false });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[6]] as const);
+  r__1 = R.present([result1, loc[12]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[11]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -179,7 +278,7 @@ export function testGlobal(testGlobalIn: TestGlobalIn): TestGlobal {
   }
   if ((!testGlobal__1)) {
     r;
-    R.error("AssertionFailed", loc[7]);
+    R.error("AssertionFailed", loc[13]);
   }
   return { r: r };
 }
@@ -194,9 +293,9 @@ export function testDeuxChiffres(testDeuxChiffresIn: TestDeuxChiffresIn): TestDe
   let testDeuxChiffres1!: Zero;
   result = zeroTerminal({ nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(0), comptesDeMemeNiveauIn: false });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[9]] as const);
+  r__1 = R.present([result1, loc[15]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[14]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -214,7 +313,7 @@ export function testDeuxChiffres(testDeuxChiffresIn: TestDeuxChiffresIn): TestDe
   }
   if ((!testDeuxChiffres__1)) {
     r;
-    R.error("AssertionFailed", loc[10]);
+    R.error("AssertionFailed", loc[16]);
   }
   return { r: r };
 }
@@ -229,9 +328,9 @@ export function testAutreTerminaison(testAutreTerminaisonIn: TestAutreTerminaiso
   let testAutreTerminaison1!: Zero;
   result = zeroTerminal({ nombreDeChiffresIn: BigInt(3), terminaisonIn: BigInt(1), comptesDeMemeNiveauIn: true });
   result1 = { signification: result.signification };
-  r__1 = R.present([result1, loc[12]] as const);
+  r__1 = R.present([result1, loc[18]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[17]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -249,9 +348,68 @@ export function testAutreTerminaison(testAutreTerminaisonIn: TestAutreTerminaiso
   }
   if ((!testAutreTerminaison__1)) {
     r;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[19]);
   }
   return { r: r };
+}
+
+export function testZeroDuCadreComptable(testZeroDuCadreComptableIn: TestZeroDuCadreComptableIn): TestZeroDuCadreComptable {
+  let sixCentDix!: ZeroDuCadreComptable;
+  let result!: ZeroDuCadreComptable;
+  let result1!: ZeroDuCadreComptable;
+  let sixCentDix__1!: R.Option<readonly [ZeroDuCadreComptable, R.SourcePosition]>;
+  let arg!: readonly [ZeroDuCadreComptable, R.SourcePosition];
+  let neufCent!: ZeroDuCadreComptable;
+  let result__1!: ZeroDuCadreComptable;
+  let result1__1!: ZeroDuCadreComptable;
+  let neufCent__1!: R.Option<readonly [ZeroDuCadreComptable, R.SourcePosition]>;
+  let deuxChiffres!: ZeroDuCadreComptable;
+  let result__2!: ZeroDuCadreComptable;
+  let result1__2!: ZeroDuCadreComptable;
+  let deuxChiffres__1!: R.Option<readonly [ZeroDuCadreComptable, R.SourcePosition]>;
+  result = zeroDuCadreComptable({ classeIn: BigInt(6), nombreDeChiffresIn: BigInt(4), terminaisonIn: BigInt(0), comptesDeMemeNiveauIn: false });
+  result1 = { dansLeCadreComptable: result.dansLeCadreComptable, signification: result.signification, zeroGlobal: result.zeroGlobal };
+  sixCentDix__1 = R.present([result1, loc[23]] as const);
+  if (sixCentDix__1.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (sixCentDix__1.tag === "Present") {
+    arg = sixCentDix__1.value;
+    sixCentDix = arg[0];
+  }
+  result__1 = zeroDuCadreComptable({ classeIn: BigInt(9), nombreDeChiffresIn: BigInt(3), terminaisonIn: BigInt(0), comptesDeMemeNiveauIn: false });
+  result1__1 = { dansLeCadreComptable: result__1.dansLeCadreComptable, signification: result__1.signification, zeroGlobal: result__1.zeroGlobal };
+  neufCent__1 = R.present([result1__1, loc[24]] as const);
+  if (neufCent__1.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (neufCent__1.tag === "Present") {
+    arg = neufCent__1.value;
+    neufCent = arg[0];
+  }
+  result__2 = zeroDuCadreComptable({ classeIn: BigInt(6), nombreDeChiffresIn: BigInt(2), terminaisonIn: BigInt(0), comptesDeMemeNiveauIn: false });
+  result1__2 = { dansLeCadreComptable: result__2.dansLeCadreComptable, signification: result__2.signification, zeroGlobal: result__2.zeroGlobal };
+  deuxChiffres__1 = R.present([result1__2, loc[25]] as const);
+  if (deuxChiffres__1.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (deuxChiffres__1.tag === "Present") {
+    arg = deuxChiffres__1.value;
+    deuxChiffres = arg[0];
+  }
+  if ((!sixCentDix.zeroGlobal)) {
+    sixCentDix;
+    R.error("AssertionFailed", loc[26]);
+  }
+  if ((!(!neufCent.zeroGlobal))) {
+    neufCent;
+    R.error("AssertionFailed", loc[27]);
+  }
+  if ((!(!deuxChiffres.zeroGlobal))) {
+    deuxChiffres;
+    R.error("AssertionFailed", loc[28]);
+  }
+  return { sixCentDix: sixCentDix, neufCent: neufCent, deuxChiffres: deuxChiffres };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -299,6 +457,49 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAutreTerminaisonTest = testAutreTerminaison1;
     return testAutreTerminaisonTest;
+  },
+  "TestZéroDuCadreComptable": () => {
+    let testZeroDuCadreComptable1!: TestZeroDuCadreComptable;
+    let testZeroDuCadreComptableTest!: TestZeroDuCadreComptable;
+    testZeroDuCadreComptable1 = testZeroDuCadreComptable({  });
+    if ((!(testZeroDuCadreComptable1.sixCentDix.dansLeCadreComptable === true))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[1], "Automatic test for dans_le_cadre_comptable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testZeroDuCadreComptable1.sixCentDix.signification, R.inj("Global", R.UNIT, 1)))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[2], "Automatic test for signification: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZeroDuCadreComptable1.sixCentDix.zeroGlobal === true))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[3], "Automatic test for zéro_global: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZeroDuCadreComptable1.neufCent.dansLeCadreComptable === false))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[1], "Automatic test for dans_le_cadre_comptable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testZeroDuCadreComptable1.neufCent.signification, R.inj("Global", R.UNIT, 1)))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[2], "Automatic test for signification: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZeroDuCadreComptable1.neufCent.zeroGlobal === false))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[3], "Automatic test for zéro_global: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZeroDuCadreComptable1.deuxChiffres.dansLeCadreComptable === true))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[1], "Automatic test for dans_le_cadre_comptable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testZeroDuCadreComptable1.deuxChiffres.signification, R.inj("SansObjet", R.UNIT, 2)))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[2], "Automatic test for signification: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZeroDuCadreComptable1.deuxChiffres.zeroGlobal === false))) {
+      testZeroDuCadreComptable1;
+      R.error("AssertionFailed", loc[3], "Automatic test for zéro_global: inconsistency between interpreter and runtime detected");
+    }
+    testZeroDuCadreComptableTest = testZeroDuCadreComptable1;
+    return testZeroDuCadreComptableTest;
   },
 }
 

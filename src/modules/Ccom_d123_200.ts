@@ -34,9 +34,8 @@ export const versions = {
     "to": "2024-03-01"
   },
   "Ccom2024": {
-    "source": "LEGIARTI000041553396",
-    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041553396",
-    "from": "2020-02-09",
-    "to": "2024-03-01"
+    "source": "LEGIARTI000049216681",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216681",
+    "from": "2024-03-01"
   }
 } as const

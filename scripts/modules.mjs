@@ -175,15 +175,20 @@ function versionsOf(module, tags) {
       }
       return best
     }
-    // The version that starts that day, else the one in force that day (a
-    // rule may apply from a later day than its text).
+    // The version that starts that day, else the one in force that day whose
+    // rules name the variant (a rule may apply from a later day than its
+    // text), else the section whose rules name it most (a rule may apply
+    // from an earlier day than its text: D123-200 of 2024-03-01 applies to
+    // the exercices opened from 2024-01-01, when the version of 2020 was
+    // still in force), else the one in force that day.
     const covers = (s) => s.from && s.from <= start && (!s.to || start < s.to) && inForce(s)
     let best = start ? pick(sections.filter((s) => s.from === start && inForce(s))) : null
-    if (!best && start) best = pick(sections.filter(covers))
+    if (!best && start) best = pick(sections.filter((s) => covers(s) && names(s) > 0))
     if (!best) {
       const named = sections.filter((s) => names(s) > 0)
       best = named.length ? pick(named) : null
     }
+    if (!best && start) best = pick(sections.filter(covers))
     if (best) {
       const v = { source: best.source, url: best.url }
       if (best.from) v.from = best.from

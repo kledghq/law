@@ -17,34 +17,67 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cibsL421_123 from "./Cibs_l421_123.js"
+import * as cibsL421_124 from "./Cibs_l421_124.js"
+import * as cibsL421_126 from "./Cibs_l421_126.js"
+import * as cibsL421_127 from "./Cibs_l421_127.js"
+import * as cibsL421_128 from "./Cibs_l421_128.js"
+import * as cibsL421_129 from "./Cibs_l421_129.js"
+import * as cibsL421_130 from "./Cibs_l421_130.js"
+import * as cibsL421_131 from "./Cibs_l421_131.js"
+import * as cibsL421_132 from "./Cibs_l421_132.js"
+import * as cibsL421_136 from "./Cibs_l421_136.js"
+import * as cibsL421_138 from "./Cibs_l421_138.js"
+import * as cibsL421_139 from "./Cibs_l421_139.js"
+import * as cibsL421_140 from "./Cibs_l421_140.js"
+import * as cibsL421_141 from "./Cibs_l421_141.js"
+import * as cibsL421_142 from "./Cibs_l421_142.js"
+import * as cibsL421_143 from "./Cibs_l421_143.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 18, 12, 18, 17, ["Code des impositions sur les biens et services, article L421-144"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 26, 12, 26, 22, ["Code des impositions sur les biens et services, article L421-144"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 27, 12, 27, 19, ["Code des impositions sur les biens et services, article L421-144"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 35, 27, 35, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L421-144"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 40, 22, 40, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L421-144"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 54, 5, 55, 57, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 56, 32, 56, 65, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 56, 37, 56, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 57, 37, 57, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 58, 22, 58, 26, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 59, 37, 59, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 60, 22, 60, 45, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 68, 12, 68, 17, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 72, 5, 73, 52, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 74, 3, 74, 40, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 80, 12, 80, 24, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 81, 12, 81, 18, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 82, 12, 82, 23, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 83, 12, 83, 20, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 86, 34, 87, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 88, 28, 89, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 90, 33, 91, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 92, 30, 93, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 94, 3, 94, 33, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 95, 3, 95, 56, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 96, 3, 96, 32, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 97, 3, 97, 33, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 42, 12, 42, 17, ["Code des impositions sur les biens et services, article L421-144"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 50, 12, 50, 22, ["Code des impositions sur les biens et services, article L421-144"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 51, 12, 51, 19, ["Code des impositions sur les biens et services, article L421-144"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 68, 12, 68, 19, ["Code des impositions sur les biens et services, article L421-144"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 70, 12, 70, 22, ["Code des impositions sur les biens et services, article L421-144"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 71, 12, 71, 19, ["Code des impositions sur les biens et services, article L421-144"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 79, 27, 79, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L421-144"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 84, 22, 84, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L421-144"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 98, 5, 99, 57, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 100, 32, 100, 65, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 100, 37, 100, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 101, 37, 101, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 102, 22, 102, 26, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 103, 37, 103, 42, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 104, 22, 104, 45, ["Version à compter du 2022-01-01", "Code des impositions sur les biens et services, article L421-144"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 112, 5, 121, 74, ["Exonération selon le motif", "Code des impositions sur les biens et services, article L421-144"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 124, 5, 149, 55, ["Exonération selon le motif", "Code des impositions sur les biens et services, article L421-144"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 152, 5, 178, 52, ["Exonération selon le motif", "Code des impositions sur les biens et services, article L421-144"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 186, 12, 186, 17, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 190, 5, 191, 52, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 192, 3, 192, 40, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 198, 12, 198, 24, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 199, 12, 199, 18, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 200, 12, 200, 23, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 201, 12, 201, 20, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 204, 34, 205, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 206, 28, 207, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 208, 33, 209, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 210, 30, 211, 76, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 212, 3, 212, 33, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 213, 3, 213, 56, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 214, 3, 214, 32, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 215, 3, 215, 33, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 221, 12, 221, 20, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 222, 12, 222, 22, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 223, 12, 223, 18, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 226, 30, 227, 106, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 228, 32, 229, 104, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 230, 28, 231, 99, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 232, 3, 232, 52, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 233, 3, 233, 56, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 234, 3, 234, 55, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 235, 3, 235, 64, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_4/sous_paragraphe_6/article_l421_144.catala_fr", 236, 3, 236, 56, ["Tests", "Code des impositions sur les biens et services, article L421-144"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -54,11 +87,39 @@ export const Texte = {
   Cibsl421144_2022_01_01: (v: R.Unit): Texte => R.inj("Cibsl421144_2022_01_01", v, 1),
 } as const
 
+export type ArticleDExoneration =
+  | R.Enum<"AucunArticle", R.Unit>
+  | R.Enum<"ArticleL421_136", R.Unit>
+  | R.Enum<"ArticleL421_138", R.Unit>
+  | R.Enum<"ArticleL421_139", R.Unit>
+  | R.Enum<"ArticleL421_140", R.Unit>
+  | R.Enum<"ArticleL421_141", R.Unit>
+  | R.Enum<"ArticleL421_142", R.Unit>
+  | R.Enum<"ArticleL421_143", R.Unit>
+  | R.Enum<"ArticleL421_144", R.Unit>;
+export const ArticleDExoneration = {
+  AucunArticle: (v: R.Unit): ArticleDExoneration => R.inj("AucunArticle", v, 0),
+  ArticleL421_136: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_136", v, 1),
+  ArticleL421_138: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_138", v, 2),
+  ArticleL421_139: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_139", v, 3),
+  ArticleL421_140: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_140", v, 4),
+  ArticleL421_141: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_141", v, 5),
+  ArticleL421_142: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_142", v, 6),
+  ArticleL421_143: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_143", v, 7),
+  ArticleL421_144: (v: R.Unit): ArticleDExoneration => R.inj("ArticleL421_144", v, 8),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface Exoneration {
+  readonly applicable: boolean;
+  readonly exonere: boolean;
+}
+
+export interface ExonerationSelonLeMotif {
+  readonly article: ArticleDExoneration;
   readonly applicable: boolean;
   readonly exonere: boolean;
 }
@@ -74,6 +135,12 @@ export interface TestExoneration {
   readonly nonVise: Exoneration;
 }
 
+export interface TestExonerationSelonLeMotif {
+  readonly location: ExonerationSelonLeMotif;
+  readonly electrique: ExonerationSelonLeMotif;
+  readonly veille: ExonerationSelonLeMotif;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -83,13 +150,21 @@ export interface ExonerationIn {
   readonly conduiteOuCompetitionIn: boolean;
 }
 
+export interface ExonerationSelonLeMotifIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly motifIn: cibsL421_132.MotifDExoneration;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestExonerationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26];
+export interface TestExonerationSelonLeMotifIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -100,12 +175,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsl421144_2022_01_01", R.UNIT, 1), loc[4]] as const);
+    texte1 = R.present([R.inj("Cibsl421144_2022_01_01", R.UNIT, 1), loc[7]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -144,9 +219,9 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
   conduiteOuCompetition = exonerationIn.conduiteOuCompetitionIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -158,7 +233,7 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
   else if (applicable1.tag === "Cibsl421144_2022_01_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[6]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -167,7 +242,7 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -180,12 +255,12 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
     exonere1 = false;
   }
   if (exonere1) {
-    exonere__1 = R.present([false, loc[9]] as const);
+    exonere__1 = R.present([false, loc[12]] as const);
   } else {
      exonere__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -198,7 +273,7 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
     exonere2 = true;
   }
   if (exonere2) {
-    exonere__2 = R.present([conduiteOuCompetition, loc[11]] as const);
+    exonere__2 = R.present([conduiteOuCompetition, loc[14]] as const);
   } else {
      exonere__2 = R.absent;
   }
@@ -213,6 +288,167 @@ export function exoneration(exonerationIn: ExonerationIn): Exoneration {
   return { applicable: applicable, exonere: exonere };
 }
 
+export function exonerationSelonLeMotif(exonerationSelonLeMotifIn: ExonerationSelonLeMotifIn): ExonerationSelonLeMotif {
+  let dateAppreciation!: R.CDate;
+  let motif!: cibsL421_132.MotifDExoneration;
+  let article!: ArticleDExoneration;
+  let article__1!: ArticleDExoneration;
+  let article__2!: R.Option<readonly [ArticleDExoneration, R.SourcePosition]>;
+  let arg!: any;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result!: any;
+  let result1!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let exonere!: boolean;
+  let exonere__1!: boolean;
+  let exonere__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = exonerationSelonLeMotifIn.dateAppreciationIn;
+  motif = exonerationSelonLeMotifIn.motifIn;
+  if (motif.tag === "AccessibleEnFauteuilRoulant") {
+    article__1 = R.inj("ArticleL421_136", R.UNIT, 1);
+  }
+  else if (motif.tag === "ElectriciteHydrogene") {
+    article__1 = R.inj("AucunArticle", R.UNIT, 0);
+  }
+  else if (motif.tag === "OperationsExonereesDeTVA") {
+    article__1 = R.inj("ArticleL421_138", R.UNIT, 2);
+  }
+  else if (motif.tag === "PersonnePhysiqueEnNomPropre") {
+    article__1 = R.inj("ArticleL421_139", R.UNIT, 3);
+  }
+  else if (motif.tag === "LocationOuRemplacement") {
+    article__1 = R.inj("ArticleL421_140", R.UNIT, 4);
+  }
+  else if (motif.tag === "LocationCourte") {
+    article__1 = R.inj("ArticleL421_141", R.UNIT, 5);
+  }
+  else if (motif.tag === "TransportPublic") {
+    article__1 = R.inj("ArticleL421_142", R.UNIT, 6);
+  }
+  else if (motif.tag === "AgricoleOuForestier") {
+    article__1 = R.inj("ArticleL421_143", R.UNIT, 7);
+  }
+  else if (motif.tag === "ConduiteOuCompetition") {
+    article__1 = R.inj("ArticleL421_144", R.UNIT, 8);
+  }
+  article__2 = R.present([article__1, loc[15]] as const);
+  if (article__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (article__2.tag === "Present") {
+    arg = article__2.value;
+    article = arg[0];
+  }
+  if (article.tag === "AucunArticle") {
+    applicable__1 = false;
+  }
+  else if (article.tag === "ArticleL421_136") {
+    result = cibsL421_136.exoneration({ dateAppreciationIn: dateAppreciation, accessibleEnFauteuilRoulantIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  else if (article.tag === "ArticleL421_138") {
+    result = cibsL421_138.exoneration({ dateAppreciationIn: dateAppreciation, operationsExonereesDeTvaIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  else if (article.tag === "ArticleL421_139") {
+    result = cibsL421_139.exoneration({ dateAppreciationIn: dateAppreciation, personnePhysiqueEnNomPropreIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  else if (article.tag === "ArticleL421_140") {
+    result = cibsL421_140.exoneration({ dateAppreciationIn: dateAppreciation, locationOuRemplacementIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  else if (article.tag === "ArticleL421_141") {
+    result = cibsL421_141.exoneration({ dateAppreciationIn: dateAppreciation, locationCourteIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  else if (article.tag === "ArticleL421_142") {
+    result = cibsL421_142.exoneration({ dateAppreciationIn: dateAppreciation, transportPublicIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  else if (article.tag === "ArticleL421_143") {
+    result = cibsL421_143.exoneration({ dateAppreciationIn: dateAppreciation, agricoleOuForestierIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  else if (article.tag === "ArticleL421_144") {
+    result = exoneration({ dateAppreciationIn: dateAppreciation, conduiteOuCompetitionIn: true });
+    result1 = { applicable: result.applicable, exonere: result.exonere };
+    applicable__1 = result1.applicable;
+  }
+  applicable__2 = R.present([applicable__1, loc[16]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if ((!applicable)) {
+    exonere__1 = false;
+  } else {
+     if (article.tag === "AucunArticle") {
+       exonere__1 = false;
+     }
+     else if (article.tag === "ArticleL421_136") {
+       result = cibsL421_136.exoneration({ dateAppreciationIn: dateAppreciation, accessibleEnFauteuilRoulantIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+     else if (article.tag === "ArticleL421_138") {
+       result = cibsL421_138.exoneration({ dateAppreciationIn: dateAppreciation, operationsExonereesDeTvaIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+     else if (article.tag === "ArticleL421_139") {
+       result = cibsL421_139.exoneration({ dateAppreciationIn: dateAppreciation, personnePhysiqueEnNomPropreIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+     else if (article.tag === "ArticleL421_140") {
+       result = cibsL421_140.exoneration({ dateAppreciationIn: dateAppreciation, locationOuRemplacementIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+     else if (article.tag === "ArticleL421_141") {
+       result = cibsL421_141.exoneration({ dateAppreciationIn: dateAppreciation, locationCourteIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+     else if (article.tag === "ArticleL421_142") {
+       result = cibsL421_142.exoneration({ dateAppreciationIn: dateAppreciation, transportPublicIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+     else if (article.tag === "ArticleL421_143") {
+       result = cibsL421_143.exoneration({ dateAppreciationIn: dateAppreciation, agricoleOuForestierIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+     else if (article.tag === "ArticleL421_144") {
+       result = exoneration({ dateAppreciationIn: dateAppreciation, conduiteOuCompetitionIn: true });
+       result1 = { applicable: result.applicable, exonere: result.exonere };
+       exonere__1 = result1.exonere;
+     }
+  }
+  exonere__2 = R.present([exonere__1, loc[17]] as const);
+  if (exonere__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (exonere__2.tag === "Present") {
+    arg = exonere__2.value;
+    exonere = arg[0];
+  }
+  return { article: article, applicable: applicable, exonere: exonere };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte!: Texte;
   let result!: TexteApplicable;
@@ -222,9 +458,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[13]] as const);
+  texte__1 = R.present([result1.texte, loc[19]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -238,7 +474,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[20]);
   }
   return { texte: texte };
 }
@@ -263,9 +499,9 @@ export function testExoneration(testExonerationIn: TestExonerationIn): TestExone
   let nonVise__1!: R.Option<readonly [Exoneration, R.SourcePosition]>;
   result = exoneration({ dateAppreciationIn: R.date(2022, 1, 1), conduiteOuCompetitionIn: true });
   result1 = { applicable: result.applicable, exonere: result.exonere };
-  premierJour__1 = R.present([result1, loc[19]] as const);
+  premierJour__1 = R.present([result1, loc[25]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[21]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
@@ -273,9 +509,9 @@ export function testExoneration(testExonerationIn: TestExonerationIn): TestExone
   }
   result__1 = exoneration({ dateAppreciationIn: R.date(2021, 12, 31), conduiteOuCompetitionIn: true });
   result1__1 = { applicable: result__1.applicable, exonere: result__1.exonere };
-  veille__1 = R.present([result1__1, loc[20]] as const);
+  veille__1 = R.present([result1__1, loc[26]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[22]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -283,9 +519,9 @@ export function testExoneration(testExonerationIn: TestExonerationIn): TestExone
   }
   result__2 = exoneration({ dateAppreciationIn: R.date(2026, 12, 13), conduiteOuCompetitionIn: true });
   result1__2 = { applicable: result__2.applicable, exonere: result__2.exonere };
-  aujourdHui__1 = R.present([result1__2, loc[21]] as const);
+  aujourdHui__1 = R.present([result1__2, loc[27]] as const);
   if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[23]);
   }
   else if (aujourdHui__1.tag === "Present") {
     arg = aujourdHui__1.value;
@@ -293,9 +529,9 @@ export function testExoneration(testExonerationIn: TestExonerationIn): TestExone
   }
   result__3 = exoneration({ dateAppreciationIn: R.date(2026, 12, 13), conduiteOuCompetitionIn: false });
   result1__3 = { applicable: result__3.applicable, exonere: result__3.exonere };
-  nonVise__1 = R.present([result1__3, loc[22]] as const);
+  nonVise__1 = R.present([result1__3, loc[28]] as const);
   if (nonVise__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[24]);
   }
   else if (nonVise__1.tag === "Present") {
     arg = nonVise__1.value;
@@ -303,21 +539,148 @@ export function testExoneration(testExonerationIn: TestExonerationIn): TestExone
   }
   if ((!premierJour.exonere)) {
     premierJour;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[29]);
   }
   if ((!((!veille.applicable) && (!veille.exonere)))) {
     veille;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!aujourdHui.exonere)) {
     aujourdHui;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(!nonVise.exonere))) {
     nonVise;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[32]);
   }
   return { premierJour: premierJour, veille: veille, aujourdHui: aujourdHui, nonVise: nonVise };
+}
+
+export function testExonerationSelonLeMotif(testExonerationSelonLeMotifIn: TestExonerationSelonLeMotifIn): TestExonerationSelonLeMotif {
+  let location!: ExonerationSelonLeMotif;
+  let result!: ExonerationSelonLeMotif;
+  let result1!: ExonerationSelonLeMotif;
+  let location__1!: R.Option<readonly [ExonerationSelonLeMotif, R.SourcePosition]>;
+  let arg!: readonly [ExonerationSelonLeMotif, R.SourcePosition];
+  let electrique!: ExonerationSelonLeMotif;
+  let result__1!: ExonerationSelonLeMotif;
+  let result1__1!: ExonerationSelonLeMotif;
+  let electrique__1!: R.Option<readonly [ExonerationSelonLeMotif, R.SourcePosition]>;
+  let veille!: ExonerationSelonLeMotif;
+  let result__2!: ExonerationSelonLeMotif;
+  let result1__2!: ExonerationSelonLeMotif;
+  let veille__1!: R.Option<readonly [ExonerationSelonLeMotif, R.SourcePosition]>;
+  let testExonerationSelonLeMotif__1!: boolean;
+  let testExonerationSelonLeMotif1!: ArticleDExoneration;
+  let testExonerationSelonLeMotif__2!: boolean;
+  let testExonerationSelonLeMotif2!: ArticleDExoneration;
+  result = exonerationSelonLeMotif({ dateAppreciationIn: R.date(2026, 12, 31), motifIn: R.inj("LocationOuRemplacement", R.UNIT, 4) });
+  result1 = { article: result.article, applicable: result.applicable, exonere: result.exonere };
+  location__1 = R.present([result1, loc[36]] as const);
+  if (location__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (location__1.tag === "Present") {
+    arg = location__1.value;
+    location = arg[0];
+  }
+  result__1 = exonerationSelonLeMotif({ dateAppreciationIn: R.date(2027, 1, 1), motifIn: R.inj("ElectriciteHydrogene", R.UNIT, 1) });
+  result1__1 = { article: result__1.article, applicable: result__1.applicable, exonere: result__1.exonere };
+  electrique__1 = R.present([result1__1, loc[37]] as const);
+  if (electrique__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (electrique__1.tag === "Present") {
+    arg = electrique__1.value;
+    electrique = arg[0];
+  }
+  result__2 = exonerationSelonLeMotif({ dateAppreciationIn: R.date(2021, 12, 31), motifIn: R.inj("TransportPublic", R.UNIT, 6) });
+  result1__2 = { article: result__2.article, applicable: result__2.applicable, exonere: result__2.exonere };
+  veille__1 = R.present([result1__2, loc[38]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  if ((!(location.applicable && location.exonere))) {
+    location;
+    R.error("AssertionFailed", loc[39]);
+  }
+  testExonerationSelonLeMotif1 = location.article;
+  if (testExonerationSelonLeMotif1.tag === "AucunArticle") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_136") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_138") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_139") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_140") {
+    testExonerationSelonLeMotif__1 = true;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_141") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_142") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_143") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  else if (testExonerationSelonLeMotif1.tag === "ArticleL421_144") {
+    testExonerationSelonLeMotif__1 = false;
+  }
+  if ((!testExonerationSelonLeMotif__1)) {
+    location;
+    R.error("AssertionFailed", loc[40]);
+  }
+  testExonerationSelonLeMotif2 = electrique.article;
+  if (testExonerationSelonLeMotif2.tag === "AucunArticle") {
+    testExonerationSelonLeMotif__2 = true;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_136") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_138") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_139") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_140") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_141") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_142") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_143") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  else if (testExonerationSelonLeMotif2.tag === "ArticleL421_144") {
+    testExonerationSelonLeMotif__2 = false;
+  }
+  if ((!testExonerationSelonLeMotif__2)) {
+    electrique;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!((!electrique.applicable) && (!electrique.exonere)))) {
+    electrique;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!((!veille.applicable) && (!veille.exonere)))) {
+    veille;
+    R.error("AssertionFailed", loc[43]);
+  }
+  return { location: location, electrique: electrique, veille: veille };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -326,9 +689,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[12], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[18], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[12], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -371,6 +734,49 @@ export const __tests: Record<string, () => unknown> = {
     }
     testExonerationTest = testExoneration1;
     return testExonerationTest;
+  },
+  "TestExonérationSelonLeMotif": () => {
+    let testExonerationSelonLeMotif1!: TestExonerationSelonLeMotif;
+    let testExonerationSelonLeMotifTest!: TestExonerationSelonLeMotif;
+    testExonerationSelonLeMotif1 = testExonerationSelonLeMotif({  });
+    if ((!R.eq(loc[3], testExonerationSelonLeMotif1.location.article, R.inj("ArticleL421_140", R.UNIT, 4)))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[3], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testExonerationSelonLeMotif1.location.applicable === true))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testExonerationSelonLeMotif1.location.exonere === true))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[5], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testExonerationSelonLeMotif1.electrique.article, R.inj("AucunArticle", R.UNIT, 0)))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[3], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testExonerationSelonLeMotif1.electrique.applicable === false))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testExonerationSelonLeMotif1.electrique.exonere === false))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[5], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testExonerationSelonLeMotif1.veille.article, R.inj("ArticleL421_142", R.UNIT, 6)))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[3], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testExonerationSelonLeMotif1.veille.applicable === false))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testExonerationSelonLeMotif1.veille.exonere === false))) {
+      testExonerationSelonLeMotif1;
+      R.error("AssertionFailed", loc[5], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    testExonerationSelonLeMotifTest = testExonerationSelonLeMotif1;
+    return testExonerationSelonLeMotifTest;
   },
 }
 

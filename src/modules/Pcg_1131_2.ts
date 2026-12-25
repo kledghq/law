@@ -2,9 +2,12 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Zero,
+  zeroDuCadreComptable,
   zeroTerminal,
 } from '../generated/Pcg_1131_2.js'
 export type {
+  ZeroDuCadreComptable,
+  ZeroDuCadreComptableIn,
   ZeroTerminal,
   ZeroTerminalIn,
 } from '../generated/Pcg_1131_2.js'

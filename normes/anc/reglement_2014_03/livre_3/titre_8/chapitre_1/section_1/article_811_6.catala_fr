@@ -1,0 +1,152 @@
+> Module Pcg_811_6
+
+> Usage de Pcg_811_7
+
+> Usage de Pcg_811_8
+
+> Usage de Pcg_811_9
+
+## PCG (règlement ANC n° 2014-03), article 811-6
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre I : Comptes annuels ; Section 1 : Etablissement et présentation des comptes annuels_
+
+**Annexe des comptes annuels : l'annexe complète et le choix de la
+liste.** PCG, article 811-6, dans la consolidation de l'ANC au 1er janvier
+2026, la seule version que ce dépôt tient : les informations de l'annexe
+sont celles du chapitre III du titre VIII. Le champ AnnexeSelonLEntité dit
+quelle annexe les comptes portent, en lisant les articles de la section
+dans cet ordre : la micro-entreprise dispensée d'annexe par l'article
+L123-16-1 du code de commerce qui choisit de ne pas en établir n'en porte
+pas et mentionne les informations de l'article 811-7 à la suite du bilan ;
+sinon la personne placée sous le régime réel simplifié d'imposition (code
+de commerce, article L123-25) donne la liste de l'article 811-8 ; sinon la
+petite entreprise (code de commerce, article L123-16) celle de l'article
+811-9 ; sinon l'annexe complète du chapitre III (présent article). Lecture
+retenue : les deux listes réduites dérogent à l'annexe complète, et celle
+du régime simplifié, plus courte, passe avant celle de la petite
+entreprise. Laissé à l'appréciation : l'importance significative des
+informations et leur ordre (alinéas 2 et 3), le tableau des flux de
+trésorerie (alinéa 4).
+
+```catala-metadata
+déclaration énumération Annexe:
+  -- SansAnnexe
+  -- ListeDuRégimeSimplifié
+  -- ListeDeLaPetiteEntreprise
+  -- AnnexeComplète
+
+déclaration champ d'application AnnexeSelonLEntité:
+  # Micro-entreprise dispensée d'annexe (code de commerce, article
+  # L123-16-1).
+  entrée dispensée_d_annexe contenu booléen
+  # Elle choisit de ne pas établir d'annexe.
+  entrée sans_annexe contenu booléen
+  # Régime réel simplifié d'imposition (code de commerce, article L123-25).
+  entrée régime_réel_simplifié contenu booléen
+  # Répond aux critères de la petite entreprise (code de commerce, article
+  # L123-16), la micro-entreprise qui établit une annexe comprise.
+  entrée petite_entreprise contenu booléen
+  résultat annexe contenu Annexe
+  résultat annexe_facultative contenu booléen
+  résultat mentions_à_la_suite_du_bilan contenu liste de Pcg_811_7.Mention
+  # Les articles de la liste réduite ; vide pour l'annexe complète (tout le
+  # chapitre III) et sans annexe.
+  résultat informations contenu liste de Pcg_811_8.ArticleAnnexe
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 92
+
+Les informations contenues dans l’annexe des comptes annuels sont précisées au
+chapitre III du présent titre.
+
+Ces informations ne sont pas limitatives. En revanche, les informations sans
+importance significative ne sont pas à fournir.
+
+Les informations sont présentées dans l’annexe dans l’ordre selon lequel les
+postes auxquels elles se rapportent sont présentés dans le bilan et le compte
+de résultat.
+
+L’entité peut présenter dans l’annexe un tableau des flux de trésorerie en
+l’accompagnant des informations relatives à son élaboration. Lors du premier
+exercice au titre duquel l’entité décide de présenter un tableau de trésorerie
+dans l’annexe, elle peut présenter le tableau des flux de trésorerie sans
+colonne comparative au titre de l’exercice précédent.
+
+```catala
+champ d'application AnnexeSelonLEntité:
+  définition annexe_facultative égal à
+    (résultat de Pcg_811_7.AnnexeMicroEntreprise avec {
+      -- dispensée_d_annexe: dispensée_d_annexe
+      -- sans_annexe: sans_annexe }).annexe_facultative
+  définition mentions_à_la_suite_du_bilan égal à
+    si annexe_facultative et sans_annexe alors
+      (résultat de Pcg_811_7.AnnexeMicroEntreprise avec {
+        -- dispensée_d_annexe: dispensée_d_annexe
+        -- sans_annexe: sans_annexe }).mentions_à_la_suite_du_bilan
+    sinon []
+  # « Les informations contenues dans l'annexe des comptes annuels sont
+  # précisées au chapitre III du présent titre » : à défaut d'une liste
+  # réduite, l'annexe complète.
+  définition annexe égal à
+    si annexe_facultative et sans_annexe alors SansAnnexe
+    sinon si (résultat de Pcg_811_8.AnnexeRégimeSimplifié avec {
+      -- régime_réel_simplifié: régime_réel_simplifié }).applicable
+    alors ListeDuRégimeSimplifié
+    sinon si (résultat de Pcg_811_9.AnnexePetiteEntreprise avec {
+      -- petite_entreprise: petite_entreprise }).applicable
+    alors ListeDeLaPetiteEntreprise
+    sinon AnnexeComplète
+  définition informations égal à
+    selon annexe sous forme
+    -- ListeDuRégimeSimplifié:
+      (résultat de Pcg_811_8.AnnexeRégimeSimplifié avec {
+        -- régime_réel_simplifié: régime_réel_simplifié }).informations
+    -- ListeDeLaPetiteEntreprise:
+      (résultat de Pcg_811_9.AnnexePetiteEntreprise avec {
+        -- petite_entreprise: petite_entreprise }).informations
+    -- n'importe quel: []
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+Modèles de tableaux des flux de trésorerie – se reporter à l’article 911-1.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAnnexeSelonLEntité:
+  résultat micro contenu AnnexeSelonLEntité
+  résultat micro_avec_annexe contenu AnnexeSelonLEntité
+  résultat simplifié contenu AnnexeSelonLEntité
+  résultat petite contenu AnnexeSelonLEntité
+  résultat moyenne contenu AnnexeSelonLEntité
+
+champ d'application TestAnnexeSelonLEntité:
+  définition micro égal à résultat de AnnexeSelonLEntité avec {
+    -- dispensée_d_annexe: vrai -- sans_annexe: vrai
+    -- régime_réel_simplifié: vrai -- petite_entreprise: vrai }
+  définition micro_avec_annexe égal à résultat de AnnexeSelonLEntité avec {
+    -- dispensée_d_annexe: vrai -- sans_annexe: faux
+    -- régime_réel_simplifié: faux -- petite_entreprise: vrai }
+  définition simplifié égal à résultat de AnnexeSelonLEntité avec {
+    -- dispensée_d_annexe: faux -- sans_annexe: vrai
+    -- régime_réel_simplifié: vrai -- petite_entreprise: vrai }
+  définition petite égal à résultat de AnnexeSelonLEntité avec {
+    -- dispensée_d_annexe: faux -- sans_annexe: vrai
+    -- régime_réel_simplifié: faux -- petite_entreprise: vrai }
+  définition moyenne égal à résultat de AnnexeSelonLEntité avec {
+    -- dispensée_d_annexe: faux -- sans_annexe: vrai
+    -- régime_réel_simplifié: faux -- petite_entreprise: faux }
+  assertion micro.annexe sous forme SansAnnexe et micro.annexe_facultative
+  assertion nombre de micro.mentions_à_la_suite_du_bilan = 6
+  assertion micro_avec_annexe.annexe sous forme ListeDeLaPetiteEntreprise
+  assertion nombre de micro_avec_annexe.mentions_à_la_suite_du_bilan = 0
+  assertion simplifié.annexe sous forme ListeDuRégimeSimplifié
+  assertion nombre de simplifié.informations > 0
+  assertion petite.annexe sous forme ListeDeLaPetiteEntreprise
+  assertion moyenne.annexe sous forme AnnexeComplète
+  assertion nombre de moyenne.informations = 0
+```

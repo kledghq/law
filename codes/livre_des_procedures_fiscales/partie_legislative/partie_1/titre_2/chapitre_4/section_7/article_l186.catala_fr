@@ -1,5 +1,17 @@
 > Module Lpf_l186
 
+> Usage de Lpf_l169
+
+> Usage de Lpf_l169_a
+
+> Usage de Lpf_l174
+
+> Usage de Lpf_l176
+
+> Usage de Lpf_l180
+
+> Usage de Cibs_l180_1
+
 ## Livre des procédures fiscales, article L186
 
 _Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre IV : Les délais de prescription ; Section VII : Dispositions applicables à l'ensemble des impôts_
@@ -9,6 +21,39 @@ du droit de reprise lorsqu'aucun délai plus court ou plus long n'est prévu :
 l'expiration de la sixième année suivant celle du fait générateur de
 l'impôt. Rédaction en vigueur depuis le 1er janvier 2009 ; avant, aucune
 règle.
+
+Le champ DélaiDeReprise dit, pour une imposition, quel article fixe son
+délai de reprise, « lorsqu'il n'est pas expressément prévu de délai de
+prescription plus court ou plus long », et donne son dernier jour :
+
+- impôt sur le revenu et impôt sur les sociétés : article L169 ;
+- taxe sur les salaires, prélèvements des articles 117 quater et 125 A et
+  retenue à la source de l'article 119 bis du code général des impôts :
+  article L169 A (qui renvoie à l'article L169) ;
+- retenues à la source des articles 182 A, 182 A bis et 182 B du code
+  général des impôts : article L169, premier alinéa, que la doctrine leur
+  applique « à défaut d'autres précisions » (BOI-CF-PGR-10-20, § 290 ;
+  lecture retenue, l'article L169 A ne les nommant pas) ;
+- cotisation foncière des entreprises et cotisation sur la valeur ajoutée
+  des entreprises : article L174, quand sa rédaction en vigueur les vise ;
+- taxes sur le chiffre d'affaires : article L176 ;
+- impositions régies par le code des impositions sur les biens et services
+  (les taxes sur l'affectation des véhicules à des fins économiques, par
+  exemple) : article L176, par l'article L180-1 de ce code, qui leur rend
+  applicables les dispositions des taxes sur le chiffre d'affaires, puis
+  des taxes sur les biens et services ; aucune règle avant le 1er janvier
+  2022 ;
+- droits d'enregistrement : article L180 quand l'exigibilité des droits est
+  suffisamment révélée par l'acte enregistré, sinon le présent article
+  (aucune règle avant la première rédaction tenue de l'article L180) ;
+- toute autre imposition : le présent article.
+
+Lectures retenues. La fin de la période d'imposition est le fait générateur
+du présent article, le jour d'exigibilité de l'article L176 et la date de
+l'enregistrement de l'article L180 ; son année est l'année d'imposition des
+articles L169, L169 A et L174. Quand l'article désigné ne vise pas
+l'imposition (L169 A, L174) ou n'est pas en vigueur, aucun article n'est
+donné (AucunArticle) : jamais le délai général à sa place.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -24,6 +69,59 @@ déclaration champ d'application DroitDeReprise:
   entrée date_appréciation contenu date
   entrée date_fait_générateur contenu date
   interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat dernier_jour contenu date
+
+déclaration énumération Imposition:
+  -- ImpôtSurLeRevenu
+  -- ImpôtSurLesSociétés
+  -- TaxeSurLesSalaires
+  -- Prélèvements117QuaterEt125A
+  -- RetenueÀLaSource119Bis
+  # Retenues à la source des articles 182 A, 182 A bis et 182 B du code
+  # général des impôts.
+  -- RetenuesÀLaSourceDesNonRésidents
+  -- CotisationFoncièreDesEntreprises
+  -- CotisationSurLaValeurAjoutéeDesEntreprises
+  -- TaxesSurLeChiffreDAffaires
+  # Imposition régie par le code des impositions sur les biens et services.
+  -- ImpositionDuCodeDesImpositionsSurLesBiensEtServices
+  -- DroitsDEnregistrement
+  -- AutreImposition
+
+déclaration énumération Article:
+  -- AucunArticle
+  -- ArticleL169
+  -- ArticleL169A
+  -- ArticleL174
+  -- ArticleL176
+  -- ArticleL180
+  -- ArticleL186
+
+déclaration champ d'application DélaiDeReprise:
+  entrée date_appréciation contenu date
+  entrée imposition contenu Imposition
+  # Fin de la période d'imposition : fait générateur, exigibilité ou
+  # enregistrement.
+  entrée fin_période contenu date
+  # Activité occulte (L169, L169 A, L174, L176) ou procès-verbal de
+  # flagrance fiscale (L174, L176).
+  entrée activité_occulte contenu booléen
+  # L176 : exercice qui ne correspond pas à l'année civile, et sa clôture.
+  entrée exercice_non_civil contenu booléen
+  entrée clôture_de_l_exercice contenu date
+  # L180 : l'exigibilité des droits est suffisamment révélée par l'acte.
+  entrée exigibilité_suffisamment_révélée contenu booléen
+  interne année contenu entier
+  interne général contenu DroitDeReprise
+  interne l169 contenu Lpf_l169.DroitDeReprise
+  interne l169_a contenu Lpf_l169_a.DroitDeReprise
+  interne l174 contenu Lpf_l174.DroitDeReprise
+  interne l176 contenu Lpf_l176.DroitDeReprise
+  interne l180 contenu Lpf_l180.DroitDeReprise
+  interne l180_texte contenu Lpf_l180.Texte
+  interne cibs contenu Cibs_l180_1.RèglesApplicables
+  résultat article contenu Article
   résultat concerné contenu booléen
   résultat dernier_jour contenu date
 ```
@@ -62,6 +160,91 @@ champ d'application DroitDeReprise:
   définition dernier_jour égal à
     Date.depuis_année_mois_jour de
       (Date.accès_année de date_fait_générateur + 6), 12, 31
+
+champ d'application DélaiDeReprise:
+  définition année égal à Date.accès_année de fin_période
+  définition général égal à résultat de DroitDeReprise avec {
+    -- date_appréciation: date_appréciation
+    -- date_fait_générateur: fin_période }
+  définition l169 égal à résultat de Lpf_l169.DroitDeReprise avec {
+    -- date_appréciation: date_appréciation
+    -- année_imposition: année
+    # BOI-CF-PGR-10-20, § 290 : le premier alinéa pour les retenues des
+    # non-résidents.
+    -- activité_occulte:
+         activité_occulte
+         et non (imposition sous forme RetenuesÀLaSourceDesNonRésidents) }
+  définition l169_a égal à résultat de Lpf_l169_a.DroitDeReprise avec {
+    -- date_appréciation: date_appréciation
+    -- imposition:
+         (selon imposition sous forme
+          -- TaxeSurLesSalaires: Lpf_l169_a.Imposition.TaxeSurLesSalaires
+          -- RetenueÀLaSource119Bis: Lpf_l169_a.Imposition.RetenueÀLaSource119Bis
+          -- n'importe quel: Lpf_l169_a.Imposition.Prélèvements117QuaterEt125A)
+    -- année_imposition: année
+    -- activité_occulte: activité_occulte }
+  définition l174 égal à résultat de Lpf_l174.DroitDeReprise avec {
+    -- date_appréciation: date_appréciation
+    -- imposition:
+         si imposition sous forme CotisationFoncièreDesEntreprises
+         alors Lpf_l174.Imposition.CotisationFoncièreDesEntreprises
+         sinon Lpf_l174.Imposition.CotisationSurLaValeurAjoutéeDesEntreprises
+    -- année_imposition: année
+    -- activité_occulte_ou_flagrance: activité_occulte }
+  définition l176 égal à résultat de Lpf_l176.DroitDeReprise avec {
+    -- date_appréciation: date_appréciation
+    -- date_exigibilité: fin_période
+    -- exercice_non_civil: exercice_non_civil
+    -- clôture_de_l_exercice: clôture_de_l_exercice
+    -- activité_occulte_ou_flagrance: activité_occulte }
+  définition l180 égal à résultat de Lpf_l180.DroitDeReprise avec {
+    -- date_appréciation: date_appréciation
+    -- date_enregistrement: fin_période
+    -- exigibilité_suffisamment_révélée: exigibilité_suffisamment_révélée }
+  définition l180_texte égal à
+    (résultat de Lpf_l180.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition cibs égal à résultat de Cibs_l180_1.RèglesApplicables avec {
+    -- date_appréciation: date_appréciation }
+
+  définition article égal à
+    selon imposition sous forme
+    -- ImpôtSurLeRevenu: si l169.concerné alors ArticleL169 sinon AucunArticle
+    -- ImpôtSurLesSociétés: si l169.concerné alors ArticleL169 sinon AucunArticle
+    -- RetenuesÀLaSourceDesNonRésidents:
+      si l169.concerné alors ArticleL169 sinon AucunArticle
+    -- TaxeSurLesSalaires: si l169_a.concerné alors ArticleL169A sinon AucunArticle
+    -- Prélèvements117QuaterEt125A:
+      si l169_a.concerné alors ArticleL169A sinon AucunArticle
+    -- RetenueÀLaSource119Bis:
+      si l169_a.concerné alors ArticleL169A sinon AucunArticle
+    -- CotisationFoncièreDesEntreprises:
+      si l174.concerné alors ArticleL174 sinon AucunArticle
+    -- CotisationSurLaValeurAjoutéeDesEntreprises:
+      si l174.concerné alors ArticleL174 sinon AucunArticle
+    -- TaxesSurLeChiffreDAffaires:
+      si l176.concerné alors ArticleL176 sinon AucunArticle
+    # CIBS, art. L180-1 : « celles qui sont applicables aux taxes sur le
+    # chiffre d'affaires », puis « aux taxes sur les biens et services ».
+    -- ImpositionDuCodeDesImpositionsSurLesBiensEtServices:
+      si cibs.applicable et l176.concerné alors ArticleL176 sinon AucunArticle
+    -- DroitsDEnregistrement:
+      si l180_texte sous forme Lpf_l180.Texte.AucunTexte alors AucunArticle
+      sinon si l180.délai_opposable alors ArticleL180
+      sinon si général.concerné alors ArticleL186 sinon AucunArticle
+    -- AutreImposition: si général.concerné alors ArticleL186 sinon AucunArticle
+
+  définition concerné égal à non (article sous forme AucunArticle)
+
+  définition dernier_jour égal à
+    selon article sous forme
+    -- ArticleL169: l169.dernier_jour
+    -- ArticleL169A: l169_a.dernier_jour
+    -- ArticleL174: l174.dernier_jour
+    -- ArticleL176: l176.dernier_jour
+    -- ArticleL180: l180.dernier_jour
+    -- ArticleL186: général.dernier_jour
+    -- AucunArticle: fin_période
 ```
 
 ### Tests
@@ -87,4 +270,108 @@ champ d'application TestReprise:
   définition six_ans égal à résultat de DroitDeReprise avec {
     -- date_appréciation: |2026-12-19| -- date_fait_générateur: |2024-02-10| }
   assertion six_ans.dernier_jour = |2030-12-31|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélaiDeReprise:
+  résultat is contenu DélaiDeReprise
+  résultat salaires contenu DélaiDeReprise
+  résultat non_résidents contenu DélaiDeReprise
+  résultat cfe contenu DélaiDeReprise
+  résultat tva contenu DélaiDeReprise
+  résultat véhicules_2026 contenu DélaiDeReprise
+  résultat véhicules_2027 contenu DélaiDeReprise
+  résultat véhicules_2021 contenu DélaiDeReprise
+  résultat enregistrement contenu DélaiDeReprise
+  résultat enregistrement_non_révélé contenu DélaiDeReprise
+  résultat autre contenu DélaiDeReprise
+  résultat avant contenu DélaiDeReprise
+
+champ d'application TestDélaiDeReprise:
+  # Impôt sur les sociétés de 2025 : fin de la troisième année, L169.
+  définition is égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: ImpôtSurLesSociétés
+    -- fin_période: |2025-12-31| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2025-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  # Taxe sur les salaires d'octobre 2026 : L169 A.
+  définition salaires égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: TaxeSurLesSalaires
+    -- fin_période: |2026-10-31| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2026-10-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  # Retenue des non-résidents, activité occulte sans effet (premier alinéa
+  # de L169 seulement, doctrine).
+  définition non_résidents égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: RetenuesÀLaSourceDesNonRésidents
+    -- fin_période: |2025-12-31| -- activité_occulte: vrai
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2025-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  définition cfe égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: CotisationFoncièreDesEntreprises
+    -- fin_période: |2025-12-31| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2025-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  définition tva égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: TaxesSurLeChiffreDAffaires
+    -- fin_période: |2025-11-30| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2025-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  # Taxes sur l'affectation des véhicules : L176 par CIBS L180-1, le 31
+  # décembre 2026 puis le 1er janvier 2027 ; aucune règle en 2021.
+  définition véhicules_2026 égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-31|
+    -- imposition: ImpositionDuCodeDesImpositionsSurLesBiensEtServices
+    -- fin_période: |2026-01-31| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2026-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  définition véhicules_2027 égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2027-01-01|
+    -- imposition: ImpositionDuCodeDesImpositionsSurLesBiensEtServices
+    -- fin_période: |2026-01-31| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2026-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  définition véhicules_2021 égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2021-12-31|
+    -- imposition: ImpositionDuCodeDesImpositionsSurLesBiensEtServices
+    -- fin_période: |2021-01-31| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2021-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  définition enregistrement égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: DroitsDEnregistrement
+    -- fin_période: |2025-03-10| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2025-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  définition enregistrement_non_révélé égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: DroitsDEnregistrement
+    -- fin_période: |2025-03-10| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2025-12-31|
+    -- exigibilité_suffisamment_révélée: faux }
+  définition autre égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2026-12-19| -- imposition: AutreImposition
+    -- fin_période: |2024-02-10| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2024-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  définition avant égal à résultat de DélaiDeReprise avec {
+    -- date_appréciation: |2008-12-31| -- imposition: AutreImposition
+    -- fin_période: |2008-02-10| -- activité_occulte: faux
+    -- exercice_non_civil: faux -- clôture_de_l_exercice: |2008-12-31|
+    -- exigibilité_suffisamment_révélée: vrai }
+  assertion is.article = ArticleL169 et is.dernier_jour = |2028-12-31|
+  assertion salaires.article = ArticleL169A
+  assertion salaires.dernier_jour = |2029-12-31|
+  assertion non_résidents.article = ArticleL169
+  assertion non_résidents.dernier_jour = |2028-12-31|
+  assertion cfe.article = ArticleL174
+  assertion tva.article = ArticleL176 et tva.dernier_jour = |2028-12-31|
+  assertion véhicules_2026.article = ArticleL176
+  assertion véhicules_2026.dernier_jour = |2029-12-31|
+  assertion véhicules_2027.article = ArticleL176
+  assertion non véhicules_2021.concerné
+  assertion enregistrement.article = ArticleL180
+  assertion enregistrement_non_révélé.article = ArticleL186
+  assertion enregistrement_non_révélé.dernier_jour = |2031-12-31|
+  assertion autre.article = ArticleL186 et autre.dernier_jour = |2030-12-31|
+  assertion non avant.concerné et avant.article = AucunArticle
 ```

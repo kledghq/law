@@ -3,11 +3,14 @@
 export {
   Texte,
   faitsAuPremierJanvier,
+  redevableDeLAnnee,
   texteApplicable,
 } from '../generated/Cgi_1415.js'
 export type {
   FaitsAuPremierJanvier,
   FaitsAuPremierJanvierIn,
+  RedevableDeLAnnee,
+  RedevableDeLAnneeIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgi_1415.js'

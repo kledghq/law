@@ -4,11 +4,14 @@ export {
   Categorie,
   Texte,
   reglesApplicables,
+  taxationDOffice,
   texteApplicable,
 } from '../generated/Cibs_l180_1.js'
 export type {
   ReglesApplicables,
   ReglesApplicablesIn,
+  TaxationDOffice,
+  TaxationDOfficeIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cibs_l180_1.js'

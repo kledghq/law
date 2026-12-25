@@ -1,5 +1,37 @@
 > Module Cgi_39
 
+> Usage de Avis_2019_03_27_273352_
+> Usage de Avis_2019_06_27_689989_
+> Usage de Avis_2019_09_25_127241_
+> Usage de Avis_2019_12_26_668565_
+> Usage de Avis_2999_01_01_756253_
+> Usage de Avis_2020_06_26_041729_
+> Usage de Avis_2020_09_25_365472_
+> Usage de Avis_2999_01_01_741224_
+> Usage de Avis_2021_03_26_291011_
+> Usage de Avis_2999_01_01_700038_
+> Usage de Avis_2021_09_27_106601_
+> Usage de Avis_2021_12_26_574006_
+> Usage de Avis_2022_03_28_423521_
+> Usage de Avis_2022_06_27_980902_
+> Usage de Avis_2999_01_01_338600_
+> Usage de Avis_2999_01_01_821890_
+> Usage de Avis_2023_03_24_351691_
+> Usage de Avis_2023_06_27_750146_
+> Usage de Avis_2023_09_28_119988_
+> Usage de Avis_2023_12_26_709275_
+> Usage de Avis_2024_03_27_332028_
+> Usage de Avis_2024_06_27_833497_
+> Usage de Avis_2999_01_01_270060_
+> Usage de Avis_2024_12_23_842814_
+> Usage de Avis_2025_03_26_384974_
+> Usage de Avis_2025_06_25_801483_
+> Usage de Avis_2025_09_26_304709_
+> Usage de Avis_2025_12_22_160376_
+> Usage de Avis_2026_03_26_724000_
+> Usage de Avis_2026_06_26_323743_
+> Usage de Avis_2026_09_25_903528_
+
 ## Code général des impôts, article 39
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 2 : Détermination des bénéfices imposables_
@@ -40,8 +72,24 @@ en vigueur depuis le 1er janvier 2014 :
 - RepriseDeProvision : la reprise d'une provision n'est pas imposée pour la
   part qui n'avait pas été admise en déduction.
 
-Lectures retenues. Le taux limite du 1, 3° est publié chaque trimestre : il
-est une entrée. Le texte ne dit pas comment arrondir la part non déductible de
+Le champ TauxLimiteComptesAssociés fait la « moyenne annuelle des taux
+effectifs moyens » du 1, 3° pour un exercice, des taux moyens pratiqués
+(TMP) que publient les avis relatifs à l'usure du Journal officiel, un
+module par trimestre, du premier trimestre 2019 au troisième trimestre 2026
+(Avis_2019_03_27_273352_ à Avis_2026_09_25_903528_). Le texte dit
+« moyenne annuelle » sans dire comment la faire ; lecture retenue, celle de
+la doctrine (BOI-BIC-CHG-50-50-30, § 60 à 110) : chaque mois de l'exercice
+compte pour le taux de son trimestre civil, le mois d'ouverture pour un mois
+entier, le mois de clôture seulement quand l'exercice est clos le dernier
+jour du mois ; les mois postérieurs au dernier trimestre dont le taux est
+publié le jour de la clôture prennent ce dernier taux ; la moyenne est
+arrondie au centième de point le plus proche (« 5,4777 % arrondis à
+5,48 % », § 80). Un exercice dont un mois précède le premier trimestre
+tenu, ou clos avant la publication du premier avis, n'a pas de taux ici
+(couvert est faux).
+
+Lectures retenues. Le taux limite du 1, 3° est une entrée du champ
+IntérêtsComptesAssociés (le champ TauxLimiteComptesAssociés le donne). Le texte ne dit pas comment arrondir la part non déductible de
 l'amortissement : elle est arrondie au centime le plus proche. Les seuils de
 9 900 € des véhicules autres que WLTP ne visent que ceux acquis à compter du
 1er janvier 2017 : avant, le plafond de ces véhicules reste 18 300 €.
@@ -160,6 +208,43 @@ déclaration champ d'application IntérêtsComptesAssociés:
   résultat intérêts_au_taux_limite contenu argent
   résultat intérêts_déductibles contenu argent
   résultat intérêts_non_déductibles contenu argent
+
+# Taux moyen pratiqué d'un trimestre, tel que le publie l'avis relatif à
+# l'usure de ce trimestre.
+déclaration structure TauxTrimestriel:
+  donnée publié contenu booléen
+  donnée début_période contenu date
+  donnée fin_période contenu date
+  donnée taux contenu décimal
+
+# Un trimestre dont le taux entre dans la moyenne, et le nombre de mois de
+# l'exercice qui comptent pour ce taux.
+déclaration structure TrimestreRetenu:
+  donnée début_période contenu date
+  donnée taux contenu décimal
+  donnée nombre_mois contenu entier
+
+déclaration champ d'application TauxLimiteComptesAssociés:
+  # Date de clôture de l'exercice : les taux publiés ce jour.
+  entrée date_appréciation contenu date
+  # Date d'ouverture de l'exercice.
+  entrée date_ouverture contenu date
+  interne texte contenu Texte
+  interne taux_trimestriels contenu liste de TauxTrimestriel
+  interne publiés contenu liste de TauxTrimestriel
+  # Rangs des mois (année × 12 + mois) : premier et dernier mois comptés,
+  # premier mois du premier et du dernier trimestre publiés.
+  interne premier_mois contenu entier
+  interne dernier_mois contenu entier
+  interne premier_publié contenu entier
+  interne dernier_publié contenu entier
+  résultat nombre_de_mois contenu entier
+  résultat trimestres contenu liste de TrimestreRetenu
+  # Les taux tenus couvrent tous les mois de l'exercice.
+  résultat couvert contenu booléen
+  # Moyenne arrondie au centième de point (0,0445 pour 4,45 %) ; 0 quand
+  # couvert est faux.
+  résultat taux_limite contenu décimal
 
 déclaration champ d'application PersonnesLesMieuxRémunérées:
   entrée date_appréciation contenu date
@@ -21771,6 +21856,199 @@ champ d'application IntérêtsComptesAssociés:
   définition intérêts_non_déductibles égal à
     intérêts_servis - intérêts_déductibles
 
+champ d'application TauxLimiteComptesAssociés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Les taux moyens pratiqués, du plus ancien au plus récent ; ceux publiés
+  # le jour de la clôture.
+  définition taux_trimestriels égal à [
+      (soit a égal à résultat de Avis_2019_03_27_273352_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2019_06_27_689989_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2019_09_25_127241_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2019_12_26_668565_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2999_01_01_756253_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2020_06_26_041729_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2020_09_25_365472_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2999_01_01_741224_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2021_03_26_291011_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2999_01_01_700038_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2021_09_27_106601_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2021_12_26_574006_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2022_03_28_423521_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2022_06_27_980902_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2999_01_01_338600_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2999_01_01_821890_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2023_03_24_351691_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2023_06_27_750146_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2023_09_28_119988_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2023_12_26_709275_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2024_03_27_332028_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2024_06_27_833497_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2999_01_01_270060_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2024_12_23_842814_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2025_03_26_384974_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2025_06_25_801483_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2025_09_26_304709_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2025_12_22_160376_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2026_03_26_724000_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2026_06_26_323743_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux });
+      (soit a égal à résultat de Avis_2026_09_25_903528_.TauxMoyenPratiqué avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxTrimestriel { -- publié: a.publié -- début_période: a.début_période
+         -- fin_période: a.fin_période -- taux: a.taux })
+    ]
+  définition publiés égal à liste de t parmi taux_trimestriels tel que t.publié
+
+  # BOI-BIC-CHG-50-50-30, § 70 : le mois d'ouverture compte pour un mois
+  # entier ; le mois de clôture n'est compté que si l'exercice est clos le
+  # dernier jour du mois.
+  définition premier_mois égal à
+    Date.accès_année de date_ouverture * 12 + Date.accès_mois de date_ouverture
+  définition dernier_mois égal à
+    Date.accès_année de date_appréciation * 12
+    + Date.accès_mois de date_appréciation
+    - (si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+       alors 0 sinon 1)
+  définition nombre_de_mois égal à
+    si dernier_mois >= premier_mois alors dernier_mois - premier_mois + 1
+    sinon 0
+  définition premier_publié égal à
+    selon (Liste.premier_élément de publiés) sous forme
+    -- Présent contenu t:
+      Date.accès_année de t.début_période * 12 + Date.accès_mois de t.début_période
+    -- Absent: 0
+  définition dernier_publié égal à
+    selon (Liste.dernier_élément de publiés) sous forme
+    -- Présent contenu t:
+      Date.accès_année de t.début_période * 12 + Date.accès_mois de t.début_période
+    -- Absent: 0
+  définition couvert égal à
+    non (texte sous forme AucunTexte)
+    et nombre_de_mois > 0
+    et premier_publié > 0
+    et premier_mois >= premier_publié
+
+  # Chaque trimestre publié compte les mois de l'exercice qui tombent dans
+  # ses trois mois ; le dernier, aussi les mois qui le suivent (§ 80 : « le
+  # début du dernier trimestre civil dont le taux est connu et la clôture »).
+  définition trimestres égal à
+    liste de r parmi (
+      transforme chaque t parmi publiés en
+        soit début égal à
+          Date.accès_année de t.début_période * 12
+          + Date.accès_mois de t.début_période dans
+        soit fin égal à
+          si début = dernier_publié alors dernier_mois
+          sinon Date.accès_année de t.fin_période * 12
+            + Date.accès_mois de t.fin_période dans
+        soit premier égal à si début > premier_mois alors début sinon premier_mois dans
+        soit dernier égal à si fin < dernier_mois alors fin sinon dernier_mois dans
+        TrimestreRetenu { -- début_période: t.début_période -- taux: t.taux
+          -- nombre_mois: si dernier >= premier alors dernier - premier + 1 sinon 0 })
+    tel que r.nombre_mois > 0
+
+  # § 80 : « 5,4777 % arrondis à 5,48 % ».
+  définition taux_limite égal à
+    si couvert alors
+      Décimal.arrondi_à_la_décimale de
+        (Décimal.somme de (transforme chaque r parmi trimestres en
+           r.taux * (décimal de r.nombre_mois))
+         / (décimal de nombre_de_mois)),
+        4
+    sinon 0,0
+
 champ d'application PersonnesLesMieuxRémunérées:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -22748,4 +23026,104 @@ champ d'application TestPlafondsVéhicule:
   assertion wltp.seuil_plafond_intermédiaire = 50
   assertion wltp.seuil_plafond_réduit = 160
   assertion wltp.plafond = 30 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxLimiteAnnéeCivile:
+  résultat r contenu TauxLimiteComptesAssociés
+
+champ d'application TestTauxLimiteAnnéeCivile:
+  # Exercice 2025 : (4,92 % + 4,60 % + 4,36 % + 4,30 %) / 4 = 4,545 %,
+  # arrondis à 4,55 %.
+  définition r égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2025-12-31| -- date_ouverture: |2025-01-01| }
+  assertion r.couvert
+  assertion r.nombre_de_mois = 12
+  assertion r.taux_limite = 0,0455
+  assertion r.trimestres = [
+    TrimestreRetenu { -- début_période: |2025-01-01| -- taux: 0,0492 -- nombre_mois: 3 };
+    TrimestreRetenu { -- début_période: |2025-04-01| -- taux: 0,0460 -- nombre_mois: 3 };
+    TrimestreRetenu { -- début_période: |2025-07-01| -- taux: 0,0436 -- nombre_mois: 3 };
+    TrimestreRetenu { -- début_période: |2025-10-01| -- taux: 0,0430 -- nombre_mois: 3 }]
+
+#[test]
+déclaration champ d'application TestTauxLimiteDernierTrimestreInconnu:
+  résultat r contenu TauxLimiteComptesAssociés
+
+champ d'application TestTauxLimiteDernierTrimestreInconnu:
+  # Exercice 2026 : le taux du quatrième trimestre n'est pas publié le 31
+  # décembre ; les six derniers mois prennent celui du troisième :
+  # (3 × 4,31 % + 3 × 4,35 % + 6 × 4,63 %) / 12 = 4,48 %.
+  définition r égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2026-12-31| -- date_ouverture: |2026-01-01| }
+  assertion r.couvert
+  assertion r.taux_limite = 0,0448
+  assertion r.trimestres = [
+    TrimestreRetenu { -- début_période: |2026-01-01| -- taux: 0,0431 -- nombre_mois: 3 };
+    TrimestreRetenu { -- début_période: |2026-04-01| -- taux: 0,0435 -- nombre_mois: 3 };
+    TrimestreRetenu { -- début_période: |2026-07-01| -- taux: 0,0463 -- nombre_mois: 6 }]
+
+#[test]
+déclaration champ d'application TestTauxLimiteDécalé:
+  résultat r contenu TauxLimiteComptesAssociés
+  résultat veille contenu TauxLimiteComptesAssociés
+
+champ d'application TestTauxLimiteDécalé:
+  # Exercice du 1er juillet 2025 au 30 juin 2026 : le taux du deuxième
+  # trimestre 2026 est publié le 28 juin 2026 ;
+  # 3 × (4,36 % + 4,30 % + 4,31 % + 4,35 %) / 12 = 4,33 %.
+  définition r égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2026-06-30| -- date_ouverture: |2025-07-01| }
+  # Clos le 27 juin 2026, la veille de la publication : juin n'est pas
+  # compté (clôture en cours de mois), avril et mai prennent le taux du
+  # premier trimestre ; (3 × 4,36 % + 3 × 4,30 % + 5 × 4,31 %) / 11.
+  définition veille égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2026-06-27| -- date_ouverture: |2025-07-01| }
+  assertion r.taux_limite = 0,0433
+  assertion r.nombre_de_mois = 12
+  assertion veille.nombre_de_mois = 11
+  assertion veille.taux_limite = 0,0432
+
+#[test]
+déclaration champ d'application TestTauxLimiteEnCoursDeMois:
+  résultat r contenu TauxLimiteComptesAssociés
+
+champ d'application TestTauxLimiteEnCoursDeMois:
+  # Ouvert le 15 mai 2025, clos le 20 janvier 2026 : mai compte pour un
+  # mois entier, janvier n'est pas compté ; huit mois :
+  # (2 × 4,60 % + 3 × 4,36 % + 3 × 4,30 %) / 8 = 4,3975 %, arrondis à 4,40 %.
+  définition r égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2026-01-20| -- date_ouverture: |2025-05-15| }
+  assertion r.nombre_de_mois = 8
+  assertion r.taux_limite = 0,0440
+
+#[test]
+déclaration champ d'application TestTauxLimiteNonCouvert:
+  résultat avant_2019 contenu TauxLimiteComptesAssociés
+  résultat avant_publication contenu TauxLimiteComptesAssociés
+  résultat premier contenu TauxLimiteComptesAssociés
+  résultat sans_texte contenu TauxLimiteComptesAssociés
+  résultat inversé contenu TauxLimiteComptesAssociés
+
+champ d'application TestTauxLimiteNonCouvert:
+  # Un mois de 2018 : aucun avis tenu pour lui.
+  définition avant_2019 égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2019-06-30| -- date_ouverture: |2018-07-01| }
+  # Clos le 26 mars 2019, avant la publication du premier avis tenu.
+  définition avant_publication égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2019-03-26| -- date_ouverture: |2019-01-01| }
+  # Clos le 31 mars 2019 : le taux du premier trimestre 2019, 1,34 %.
+  définition premier égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2019-03-31| -- date_ouverture: |2019-01-01| }
+  # Avant la première version tenue de l'article.
+  définition sans_texte égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2013-12-31| -- date_ouverture: |2013-01-01| }
+  définition inversé égal à résultat de TauxLimiteComptesAssociés avec {
+    -- date_appréciation: |2025-01-31| -- date_ouverture: |2025-03-01| }
+  assertion non avant_2019.couvert et avant_2019.taux_limite = 0,0
+  assertion non avant_publication.couvert
+  assertion premier.couvert et premier.taux_limite = 0,0134
+  assertion non sans_texte.couvert
+  assertion non inversé.couvert et inversé.nombre_de_mois = 0
 ```

@@ -31,6 +31,16 @@ entreprises, la catégorie est « grande ». Non exprimé : la règle de la note
 de 2014, qui écarte pour les comptes déposés en 2014 le troisième alinéa
 (deux exercices consécutifs).
 
+Le champ TailleDeLEntreprise compose les trois articles à partir des seuls
+chiffres des deux derniers exercices : les seuils de l'article D123-200 du
+jour, la catégorie de l'exercice précédent, puis celle du dernier exercice
+et son chiffre d'affaires ramené à douze mois (article L123-16-1). Lecture
+retenue, faute des exercices plus anciens : la catégorie de l'exercice
+précédent est celle que donnent ses seuls chiffres ; sans exercice
+précédent, la catégorie antérieure est « micro ». Avant les premières
+rédactions tenues de l'article D123-200 ou du présent article, applicable
+est faux.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -69,6 +79,20 @@ déclaration champ d'application CatégorieEntreprise:
   résultat catégorie contenu Catégorie
   # La catégorie que donneraient les chiffres du seul dernier exercice.
   résultat catégorie_de_l_exercice contenu Catégorie
+
+déclaration champ d'application TailleDeLEntreprise:
+  # Date d'ouverture de l'exercice dont on établit les comptes.
+  entrée date_appréciation contenu date
+  entrée exercice contenu Ccom_l123_16_1.Exercice
+  entrée exercice_précédent contenu optionnel de Ccom_l123_16_1.Exercice
+  résultat applicable contenu booléen
+  # Absent avant les rédactions tenues.
+  résultat seuils contenu optionnel de Ccom_d123_200.Seuils
+  résultat catégorie_antérieure contenu Catégorie
+  résultat catégorie contenu Catégorie
+  résultat catégorie_de_l_exercice contenu Catégorie
+  # Chiffre d'affaires du dernier exercice ramené à douze mois.
+  résultat chiffre_affaires_annuel contenu argent
 ```
 
 ### Texte applicable
@@ -226,6 +250,53 @@ champ d'application CatégorieEntreprise:
     sinon Grande
 ```
 
+### Taille de l'entreprise à partir des deux derniers exercices
+
+```catala
+champ d'application TailleDeLEntreprise:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et non ((résultat de Ccom_d123_200.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Ccom_d123_200.Texte.AucunTexte)
+  définition seuils égal à
+    si applicable alors Présent contenu (résultat de Ccom_d123_200.Seuils avec
+      { -- date_appréciation: date_appréciation })
+    sinon Absent
+  définition catégorie_antérieure égal à
+    si non applicable alors Micro
+    sinon selon exercice_précédent sous forme
+    -- Absent: Micro
+    -- Présent contenu e:
+      (résultat de CatégorieEntreprise avec {
+        -- date_appréciation: date_appréciation
+        -- exercice: e
+        -- exercice_précédent: Absent
+        -- catégorie_antérieure: Micro }).catégorie
+  définition catégorie égal à
+    si non applicable alors Micro
+    sinon (résultat de CatégorieEntreprise avec {
+      -- date_appréciation: date_appréciation
+      -- exercice: exercice
+      -- exercice_précédent: exercice_précédent
+      -- catégorie_antérieure: catégorie_antérieure }).catégorie
+  définition catégorie_de_l_exercice égal à
+    si non applicable alors Micro
+    sinon (résultat de CatégorieEntreprise avec {
+      -- date_appréciation: date_appréciation
+      -- exercice: exercice
+      -- exercice_précédent: exercice_précédent
+      -- catégorie_antérieure: catégorie_antérieure }).catégorie_de_l_exercice
+  définition chiffre_affaires_annuel égal à
+    selon seuils sous forme
+    -- Absent: 0 €
+    -- Présent contenu t:
+      (résultat de Ccom_l123_16_1.DansLesSeuils avec {
+        -- exercice: exercice
+        -- seuil: t.micro }).chiffre_affaires_annuel
+```
+
 ### Tests
 
 ```catala
@@ -354,4 +425,55 @@ champ d'application TestGrande:
     -- catégorie_antérieure: Moyenne
   }
   assertion r.catégorie sous forme Grande
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTailleDeLEntreprise:
+  résultat seule contenu TailleDeLEntreprise
+  résultat deux_ans contenu TailleDeLEntreprise
+  résultat grande contenu TailleDeLEntreprise
+  résultat avant contenu TailleDeLEntreprise
+
+champ d'application TestTailleDeLEntreprise:
+  # Premier exercice de six mois : 200 000 € de chiffre d'affaires, soit
+  # 400 000 € sur douze mois ; micro.
+  définition seule égal à résultat de TailleDeLEntreprise avec {
+    -- date_appréciation: |2026-07-01|
+    -- exercice: Ccom_l123_16_1.Exercice {
+      -- total_bilan: 100 000 € -- chiffre_affaires: 200 000 €
+      -- salariés: 2 -- durée_mois: 6 }
+    -- exercice_précédent: Absent }
+  # Deux exercices au-delà des seuils de la petite entreprise
+  # (8 000 000 € de bilan, 20 000 000 € de chiffre d'affaires, 60 salariés) :
+  # moyenne.
+  définition deux_ans égal à résultat de TailleDeLEntreprise avec {
+    -- date_appréciation: |2027-01-01|
+    -- exercice: Ccom_l123_16_1.Exercice {
+      -- total_bilan: 8 000 000 € -- chiffre_affaires: 20 000 000 €
+      -- salariés: 60 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice {
+      -- total_bilan: 8 000 000 € -- chiffre_affaires: 20 000 000 €
+      -- salariés: 60 -- durée_mois: 12 } }
+  # Au-delà de 2^31 centimes et des seuils des moyennes entreprises, un seul
+  # exercice (premier exercice : ses chiffres seuls décident) : grande.
+  définition grande égal à résultat de TailleDeLEntreprise avec {
+    -- date_appréciation: |2026-12-31|
+    -- exercice: Ccom_l123_16_1.Exercice {
+      -- total_bilan: 30 000 000 € -- chiffre_affaires: 60 000 000 €
+      -- salariés: 300 -- durée_mois: 12 }
+    -- exercice_précédent: Absent }
+  définition avant égal à résultat de TailleDeLEntreprise avec {
+    -- date_appréciation: |2014-02-01|
+    -- exercice: Ccom_l123_16_1.Exercice {
+      -- total_bilan: 0 € -- chiffre_affaires: 0 € -- salariés: 0 -- durée_mois: 12 }
+    -- exercice_précédent: Absent }
+  assertion seule.applicable et seule.catégorie sous forme Micro
+  assertion seule.chiffre_affaires_annuel = 400 000 €
+  assertion deux_ans.catégorie sous forme Moyenne
+  assertion deux_ans.catégorie_antérieure sous forme Moyenne
+  assertion grande.catégorie sous forme Grande
+  assertion grande.catégorie_de_l_exercice sous forme Grande
+  assertion grande.chiffre_affaires_annuel = 60 000 000 €
+  assertion non avant.applicable et avant.chiffre_affaires_annuel = 0 €
 ```

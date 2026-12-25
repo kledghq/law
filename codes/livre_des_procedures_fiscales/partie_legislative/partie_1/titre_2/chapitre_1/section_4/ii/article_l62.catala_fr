@@ -1,5 +1,7 @@
 > Module Lpf_l62
 
+> Usage de Cgi_1727
+
 ## Livre des procédures fiscales, article L62
 
 _Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section IV : Procédures de rectification ; II : Procédure de régularisation_
@@ -22,6 +24,16 @@ une « infraction exclusive de bonne foi » est un manquement délibéré ; les 
 % sont arrondis au centime. L'appelant donne l'intérêt de l'article 1727 et
 dit si la demande précède toute proposition. Rédactions en vigueur depuis le
 1er janvier 2017 ; avant, aucune règle.
+
+Le champ IntérêtDeRetardRégularisé enchaîne l'article 1727 du code général
+des impôts et le présent article : il lit l'intérêt de retard que calcule
+l'article 1727 (module Cgi_1727, champ IntérêtDeRetard) avant sa propre
+réduction et donne l'intérêt dû après la régularisation. Lecture retenue :
+sur une régularisation en cours de contrôle, la réduction de 30 % du
+présent article prend la place de celle du V de l'article 1727, qui ne vise
+que la déclaration rectificative spontanée ; l'intérêt est celui de
+l'article 1727 avant réduction, diminué de 30 % quand la régularisation est
+ouverte, entier sinon.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -70,6 +82,26 @@ déclaration champ d'application Régularisation:
   résultat date_limite_demande contenu date
   résultat date_limite_déclaration contenu date
   résultat applicable contenu booléen
+  résultat intérêt_dû contenu argent
+
+déclaration champ d'application IntérêtDeRetardRégularisé:
+  # Le jour de la demande de régularisation.
+  entrée date_appréciation contenu date
+  # L'intérêt de retard de l'article 1727 (module Cgi_1727).
+  entrée intérêt_article_1727 contenu Cgi_1727.IntérêtDeRetard
+  entrée cadre contenu Cadre
+  entrée date_réception contenu date
+  entrée avant_toute_proposition contenu booléen
+  entrée déclarations_souscrites_dans_les_délais contenu booléen
+  entrée manquement_délibéré contenu booléen
+  entrée date_déclaration_complémentaire contenu date
+  entrée paiement_intégral contenu booléen
+  entrée plan_de_règlement_accepté contenu booléen
+  interne régularisation contenu Régularisation
+  résultat applicable contenu booléen
+  résultat intérêt_avant_réduction contenu argent
+  # 30 % quand la régularisation est ouverte, 0 sinon.
+  résultat réduction contenu décimal
   résultat intérêt_dû contenu argent
 ```
 
@@ -200,6 +232,29 @@ champ d'application Régularisation:
   # à l'article 1727 » (2018).
   définition intérêt_dû égal à
     si applicable alors intérêt_de_retard * 70 % sinon intérêt_de_retard
+
+champ d'application IntérêtDeRetardRégularisé:
+  # « le montant de l'intérêt de retard prévu à l'article 1727 du code
+  # général des impôts est réduit de 30 % » : l'intérêt de cet article avant
+  # la réduction de son V.
+  définition intérêt_avant_réduction égal à
+    intérêt_article_1727.intérêt_avant_réduction
+  définition régularisation égal à résultat de Régularisation avec {
+    -- date_appréciation: date_appréciation
+    -- cadre: cadre
+    -- date_réception: date_réception
+    -- avant_toute_proposition: avant_toute_proposition
+    -- déclarations_souscrites_dans_les_délais:
+         déclarations_souscrites_dans_les_délais
+    -- manquement_délibéré: manquement_délibéré
+    -- date_déclaration_complémentaire: date_déclaration_complémentaire
+    -- paiement_intégral: paiement_intégral
+    -- plan_de_règlement_accepté: plan_de_règlement_accepté
+    -- intérêt_de_retard: intérêt_avant_réduction
+  }
+  définition applicable égal à régularisation.applicable
+  définition réduction égal à si applicable alors 30 % sinon 0 %
+  définition intérêt_dû égal à régularisation.intérêt_dû
 ```
 
 ### Tests
@@ -356,4 +411,49 @@ champ d'application TestVersions:
   définition v2 égal à (résultat de TexteApplicable avec
     { -- date_appréciation: |2018-08-12| }).texte
   assertion v2 sous forme Lpfl62_2018_08_12
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIntérêtRégularisé:
+  résultat intérêt contenu Cgi_1727.IntérêtDeRetard
+  résultat r contenu IntérêtDeRetardRégularisé
+  résultat hors_délai contenu IntérêtDeRetardRégularisé
+
+champ d'application TestIntérêtRégularisé:
+  # 30 000 000 € dus le 15 mai 2025, réglés le 1er mai 2026 : douze mois de
+  # juin 2025 à mai 2026, 0,20 % par mois, 720 000 € ; régularisés après
+  # une proposition reçue le 2 mars 2026 : 30 % de moins, 504 000 €.
+  définition intérêt égal à résultat de Cgi_1727.IntérêtDeRetard avec {
+    -- date_appréciation: |2026-05-01|
+    -- date_exigibilité: |2025-05-15| -- date_arrêt: |2026-05-01|
+    -- montant: 30 000 000 € -- indication_expresse: faux
+    -- impôt_sur_le_revenu_ou_les_sociétés: vrai
+    -- manquement_délibéré: faux -- insuffisance: 0 € -- base_imposition: 0 €
+    -- déclaration_rectificative_spontanée: faux
+    -- avant_expiration_du_droit_de_reprise: vrai
+    -- droits_payés_ou_plan_accepté: vrai }
+  définition r égal à résultat de IntérêtDeRetardRégularisé avec {
+    -- date_appréciation: |2026-04-01| -- intérêt_article_1727: intérêt
+    -- cadre: PropositionDeRectification
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-05-01|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux }
+  # Demande le 2 avril 2026, après le trentième jour : l'intérêt entier.
+  définition hors_délai égal à résultat de IntérêtDeRetardRégularisé avec {
+    -- date_appréciation: |2026-04-02| -- intérêt_article_1727: intérêt
+    -- cadre: PropositionDeRectification
+    -- date_réception: |2026-03-02| -- avant_toute_proposition: faux
+    -- déclarations_souscrites_dans_les_délais: vrai
+    -- manquement_délibéré: faux
+    -- date_déclaration_complémentaire: |2026-04-10|
+    -- paiement_intégral: vrai -- plan_de_règlement_accepté: faux }
+  assertion intérêt.intérêt_avant_réduction = 720 000 €
+  assertion r.applicable et r.réduction = 30 %
+  assertion r.intérêt_avant_réduction = 720 000 €
+  assertion r.intérêt_dû = 504 000 €
+  assertion non hors_délai.applicable et hors_délai.réduction = 0 %
+  assertion hors_délai.intérêt_dû = 720 000 €
 ```

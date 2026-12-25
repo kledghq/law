@@ -3,7 +3,7 @@ import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
-import { Cgi_219, Cgi_293_b, Pcg2019_932_1 } from '../../src/index.js'
+import { Ccom_d123_200, Cgi_219, Cgi_293_b, Pcg2019_932_1 } from '../../src/index.js'
 import * as Is from '../../src/modules/Cgi_219.js'
 import {
   CatalaError,
@@ -59,6 +59,18 @@ describe('src/modules (scripts/modules.mjs)', () => {
       to: '2026-02-21',
     })
     expect(Cgi_219.versions.Cgi219_2026.from).toBe('2026-02-21')
+  })
+
+  it('names the version a case stands for when it applies before its text is in force', () => {
+    // D123-200 of 2024-03-01 applies to the exercices opened from 2024-01-01,
+    // while the version of 2020 is still in force until 2024-03-01.
+    expect(Ccom_d123_200.versions.Ccom2024).toEqual({
+      source: 'LEGIARTI000049216681',
+      url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049216681',
+      from: '2024-03-01',
+    })
+    expect(Ccom_d123_200.versions.Ccom2020.source).toBe('LEGIARTI000041553396')
+    expect(textInForce(Ccom_d123_200, '2024-01-01')?.version).toBe('Ccom2024')
   })
 })
 

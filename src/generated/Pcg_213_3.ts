@@ -17,22 +17,56 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as pcg213_1 from "./Pcg_213_1.js"
+import * as pcg213_2 from "./Pcg_213_2.js"
 
-const $P0 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 30, 12, 30, 16, ["PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P1 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 31, 12, 31, 16, ["PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P2 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 55, 5, 56, 38, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P3 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 60, 5, 62, 69, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P4 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 123, 12, 123, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P5 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 126, 23, 131, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P6 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 132, 3, 132, 43, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P7 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 133, 3, 133, 36, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P8 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 137, 12, 137, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P9 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 140, 23, 145, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P10 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 146, 3, 146, 58, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P11 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 147, 3, 147, 36, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P12 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 151, 12, 151, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P13 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 154, 23, 159, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
-const $P14 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 160, 3, 160, 27, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P0 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 41, 12, 41, 16, ["PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P1 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 42, 12, 42, 16, ["PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P2 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 74, 12, 74, 19, ["PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P3 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 75, 12, 75, 16, ["PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P4 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 77, 12, 77, 16, ["PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P5 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 101, 5, 102, 38, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P6 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 106, 5, 108, 69, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P7 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 169, 5, 175, 28, ["Valeur d'entrée selon le mode d'entrée", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P8 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 177, 5, 180, 36, ["Valeur d'entrée selon le mode d'entrée", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P9 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 177, 8, 177, 31, ["Valeur d'entrée selon le mode d'entrée", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P10 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 182, 5, 203, 61, ["Valeur d'entrée selon le mode d'entrée", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P11 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 182, 8, 182, 31, ["Valeur d'entrée selon le mode d'entrée", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P12 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 205, 5, 212, 17, ["Valeur d'entrée selon le mode d'entrée", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P13 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 205, 8, 205, 31, ["Valeur d'entrée selon le mode d'entrée", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P14 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 220, 12, 220, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P15 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 223, 23, 228, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P16 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 229, 3, 229, 43, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P17 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 230, 3, 230, 36, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 234, 12, 234, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 237, 23, 242, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 243, 3, 243, 58, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 244, 3, 244, 36, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 248, 12, 248, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 251, 23, 256, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 257, 3, 257, 27, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 263, 12, 263, 17, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 264, 12, 264, 18, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 265, 12, 265, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 266, 12, 266, 19, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P29 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 267, 12, 267, 19, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P30 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 270, 27, 274, 47, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P31 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 275, 28, 279, 47, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P32 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 282, 35, 286, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P33 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 287, 29, 291, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P34 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 292, 29, 296, 47, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P35 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 297, 3, 297, 50, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P36 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 298, 3, 298, 74, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P37 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 298, 55, 298, 74, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P38 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 299, 3, 299, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P39 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 300, 3, 300, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P40 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 301, 3, 301, 58, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P41 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 302, 3, 302, 62, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P42 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 302, 13, 302, 62, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P43 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 303, 3, 303, 65, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P44 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 304, 3, 304, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P45 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 304, 13, 304, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
+const $P46 = R.pos("normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_3.catala_fr", 305, 3, 305, 57, ["Tests", "PCG (règlement ANC n° 2014-03), article 213-3"])
 
 export type Base =
   | R.Enum<"ValeurVenale", R.Unit>
@@ -42,9 +76,53 @@ export const Base = {
   ValeurComptableDeLActifCede: (v: R.Unit): Base => R.inj("ValeurComptableDeLActifCede", v, 1),
 } as const
 
+export type Mode =
+  | R.Enum<"AcquisATitreOnereux", R.Unit>
+  | R.Enum<"ProduitParLEntite", R.Unit>
+  | R.Enum<"AcquisATitreGratuit", R.Unit>
+  | R.Enum<"AcquisParEchange", R.Unit>
+  | R.Enum<"ApportEnNatureALaSociete", R.Unit>;
+export const Mode = {
+  AcquisATitreOnereux: (v: R.Unit): Mode => R.inj("AcquisATitreOnereux", v, 0),
+  ProduitParLEntite: (v: R.Unit): Mode => R.inj("ProduitParLEntite", v, 1),
+  AcquisATitreGratuit: (v: R.Unit): Mode => R.inj("AcquisATitreGratuit", v, 2),
+  AcquisParEchange: (v: R.Unit): Mode => R.inj("AcquisParEchange", v, 3),
+  ApportEnNatureALaSociete: (v: R.Unit): Mode => R.inj("ApportEnNatureALaSociete", v, 4),
+} as const
+
+export type Article =
+  | R.Enum<"Article213_1", R.Unit>
+  | R.Enum<"Article213_2", R.Unit>
+  | R.Enum<"Article213_3", R.Unit>;
+export const Article = {
+  Article213_1: (v: R.Unit): Article => R.inj("Article213_1", v, 0),
+  Article213_2: (v: R.Unit): Article => R.inj("Article213_2", v, 1),
+  Article213_3: (v: R.Unit): Article => R.inj("Article213_3", v, 2),
+} as const
+
+export type BaseDEntree =
+  | R.Enum<"CoutDAcquisition", R.Unit>
+  | R.Enum<"CoutDeProduction", R.Unit>
+  | R.Enum<"ValeurVenaleDeLActif", R.Unit>
+  | R.Enum<"ValeursDuTraite", R.Unit>
+  | R.Enum<"ValeurComptableDeLActifDonne", R.Unit>;
+export const BaseDEntree = {
+  CoutDAcquisition: (v: R.Unit): BaseDEntree => R.inj("CoutDAcquisition", v, 0),
+  CoutDeProduction: (v: R.Unit): BaseDEntree => R.inj("CoutDeProduction", v, 1),
+  ValeurVenaleDeLActif: (v: R.Unit): BaseDEntree => R.inj("ValeurVenaleDeLActif", v, 2),
+  ValeursDuTraite: (v: R.Unit): BaseDEntree => R.inj("ValeursDuTraite", v, 3),
+  ValeurComptableDeLActifDonne: (v: R.Unit): BaseDEntree => R.inj("ValeurComptableDeLActifDonne", v, 4),
+} as const
+
 export interface ActifEchange {
   readonly base: Base;
   readonly cout: R.Money;
+}
+
+export interface ValeurDEntreeSelonLeMode {
+  readonly article: Article;
+  readonly base: BaseDEntree;
+  readonly cout: R.Option<R.Money>;
 }
 
 export interface TestValeurVenale {
@@ -59,7 +137,25 @@ export interface TestNonFiable {
   readonly r: ActifEchange;
 }
 
+export interface TestValeurDEntreeSelonLeMode {
+  readonly achat: ValeurDEntreeSelonLeMode;
+  readonly apport: ValeurDEntreeSelonLeMode;
+  readonly actifsIsoles: ValeurDEntreeSelonLeMode;
+  readonly echange: ValeurDEntreeSelonLeMode;
+  readonly gratuit: ValeurDEntreeSelonLeMode;
+}
+
 export interface ActifEchangeIn {
+  readonly substanceCommercialeIn: boolean;
+  readonly valeurVenaleFiableIn: boolean;
+  readonly valeurVenaleIn: R.Money;
+  readonly valeurComptableDeLActifCedeIn: R.Money;
+}
+
+export interface ValeurDEntreeSelonLeModeIn {
+  readonly modeIn: Mode;
+  readonly actifsIsolesIn: boolean;
+  readonly constammentRenouveleeIn: boolean;
   readonly substanceCommercialeIn: boolean;
   readonly valeurVenaleFiableIn: boolean;
   readonly valeurVenaleIn: R.Money;
@@ -75,7 +171,10 @@ export interface TestSansSubstanceIn {
 export interface TestNonFiableIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14];
+export interface TestValeurDEntreeSelonLeModeIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46];
 
 export function actifEchange(actifEchangeIn: ActifEchangeIn): ActifEchange {
   let substanceCommerciale!: boolean;
@@ -98,7 +197,7 @@ export function actifEchange(actifEchangeIn: ActifEchangeIn): ActifEchange {
   } else {
      base__1 = R.inj("ValeurComptableDeLActifCede", R.UNIT, 1);
   }
-  base__2 = R.present([base__1, loc[2]] as const);
+  base__2 = R.present([base__1, loc[5]] as const);
   if (base__2.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -112,7 +211,7 @@ export function actifEchange(actifEchangeIn: ActifEchangeIn): ActifEchange {
   else if (base.tag === "ValeurComptableDeLActifCede") {
     cout__1 = valeurComptableDeLActifCede;
   }
-  cout__2 = R.present([cout__1, loc[3]] as const);
+  cout__2 = R.present([cout__1, loc[6]] as const);
   if (cout__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -121,6 +220,270 @@ export function actifEchange(actifEchangeIn: ActifEchangeIn): ActifEchange {
     cout = arg[0];
   }
   return { base: base, cout: cout };
+}
+
+export function valeurDEntreeSelonLeMode(valeurDEntreeSelonLeModeIn: ValeurDEntreeSelonLeModeIn): ValeurDEntreeSelonLeMode {
+  let mode!: Mode;
+  let actifsIsoles!: boolean;
+  let constammentRenouvelee!: boolean;
+  let substanceCommerciale!: boolean;
+  let valeurVenaleFiable!: boolean;
+  let valeurVenale!: R.Money;
+  let valeurComptableDeLActifCede!: R.Money;
+  let evalueCommeUnEchange!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let evalueCommeUnEchange__1!: boolean;
+  let result!: any;
+  let result1!: any;
+  let evalueCommeUnEchange1!: pcg213_2.Evaluation;
+  let article!: Article;
+  let article__1!: Article;
+  let article1!: boolean;
+  let arg!: any;
+  let article__2!: R.Option<readonly [Article, R.SourcePosition]>;
+  let base!: BaseDEntree;
+  let base__1!: BaseDEntree;
+  let base1!: boolean;
+  let base1__1!: any;
+  let result__1!: pcg213_1.ModeEntree;
+  let base__2!: R.Option<readonly [BaseDEntree, R.SourcePosition]>;
+  let cout!: R.Option<R.Money>;
+  let cout__1!: R.Option<R.Money>;
+  let cout1!: boolean;
+  let cout__2!: R.Option<readonly [R.Option<R.Money>, R.SourcePosition]>;
+  mode = valeurDEntreeSelonLeModeIn.modeIn;
+  actifsIsoles = valeurDEntreeSelonLeModeIn.actifsIsolesIn;
+  constammentRenouvelee = valeurDEntreeSelonLeModeIn.constammentRenouveleeIn;
+  substanceCommerciale = valeurDEntreeSelonLeModeIn.substanceCommercialeIn;
+  valeurVenaleFiable = valeurDEntreeSelonLeModeIn.valeurVenaleFiableIn;
+  valeurVenale = valeurDEntreeSelonLeModeIn.valeurVenaleIn;
+  valeurComptableDeLActifCede = valeurDEntreeSelonLeModeIn.valeurComptableDeLActifCedeIn;
+  if (mode.tag === "AcquisATitreOnereux") {
+    evalueCommeUnEchange__1 = false;
+  }
+  else if (mode.tag === "ProduitParLEntite") {
+    evalueCommeUnEchange__1 = false;
+  }
+  else if (mode.tag === "AcquisATitreGratuit") {
+    evalueCommeUnEchange__1 = false;
+  }
+  else if (mode.tag === "AcquisParEchange") {
+    evalueCommeUnEchange__1 = true;
+  }
+  else if (mode.tag === "ApportEnNatureALaSociete") {
+    result = pcg213_2.apportEnNature({ actifsIsolesIn: actifsIsoles });
+    result1 = { evaluation: result.evaluation };
+    evalueCommeUnEchange1 = result1.evaluation;
+    if (evalueCommeUnEchange1.tag === "ValeursDuTraiteDApport") {
+      evalueCommeUnEchange__1 = false;
+    }
+    else if (evalueCommeUnEchange1.tag === "CommeUnEchange") {
+      evalueCommeUnEchange__1 = true;
+    }
+  }
+  evalueCommeUnEchange = R.present([evalueCommeUnEchange__1, loc[7]] as const);
+  if (evalueCommeUnEchange.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (evalueCommeUnEchange.tag === "Present") {
+    arg = evalueCommeUnEchange.value;
+    article1 = arg[0];
+  }
+  if (article1) {
+    article__1 = R.inj("Article213_3", R.UNIT, 2);
+  } else {
+     if (mode.tag === "AcquisATitreOnereux") {
+       article__1 = R.inj("Article213_1", R.UNIT, 0);
+     }
+     else if (mode.tag === "ProduitParLEntite") {
+       article__1 = R.inj("Article213_1", R.UNIT, 0);
+     }
+     else if (mode.tag === "AcquisATitreGratuit") {
+       article__1 = R.inj("Article213_1", R.UNIT, 0);
+     }
+     else if (mode.tag === "AcquisParEchange") {
+       article__1 = R.inj("Article213_1", R.UNIT, 0);
+     }
+     else if (mode.tag === "ApportEnNatureALaSociete") {
+       article__1 = R.inj("Article213_2", R.UNIT, 1);
+     }
+  }
+  article__2 = R.present([article__1, loc[8]] as const);
+  if (article__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (article__2.tag === "Present") {
+    arg = article__2.value;
+    article = arg[0];
+  }
+  if (evalueCommeUnEchange.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (evalueCommeUnEchange.tag === "Present") {
+    arg = evalueCommeUnEchange.value;
+    base1 = arg[0];
+  }
+  if (base1) {
+    result = actifEchange({ substanceCommercialeIn: substanceCommerciale, valeurVenaleFiableIn: valeurVenaleFiable, valeurVenaleIn: valeurVenale, valeurComptableDeLActifCedeIn: valeurComptableDeLActifCede });
+    result1 = { base: result.base, cout: result.cout };
+    base1__1 = result1.base;
+    if (base1__1.tag === "ValeurVenale") {
+      base__1 = R.inj("ValeurVenaleDeLActif", R.UNIT, 2);
+    }
+    else if (base1__1.tag === "ValeurComptableDeLActifCede") {
+      base__1 = R.inj("ValeurComptableDeLActifDonne", R.UNIT, 4);
+    }
+  } else {
+     if (mode.tag === "AcquisATitreOnereux") {
+       if (mode.tag === "AcquisATitreOnereux") {
+         result__1 = R.inj("AcquisTitreOnereux", R.UNIT, 0);
+       }
+       else if (mode.tag === "ProduitParLEntite") {
+         result__1 = R.inj("ProduitParLEntite", R.UNIT, 1);
+       }
+       else if (mode.tag === "AcquisATitreGratuit") {
+         result__1 = R.inj("AcquisTitreGratuit", R.UNIT, 2);
+       }
+       else if (mode.tag === "AcquisParEchange") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       else if (mode.tag === "ApportEnNatureALaSociete") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       result = pcg213_1.valeurEntree({ modeIn: result__1, constammentRenouveleeIn: constammentRenouvelee });
+       result1 = { applicable: result.applicable, base: result.base };
+       base1__1 = result1.base;
+       if (base1__1.tag === "CoutAcquisition") {
+         base__1 = R.inj("CoutDAcquisition", R.UNIT, 0);
+       }
+       else if (base1__1.tag === "CoutProduction") {
+         base__1 = R.inj("CoutDeProduction", R.UNIT, 1);
+       }
+       else if (base1__1.tag === "ValeurVenale") {
+         base__1 = R.inj("ValeurVenaleDeLActif", R.UNIT, 2);
+       }
+     }
+     else if (mode.tag === "ProduitParLEntite") {
+       if (mode.tag === "AcquisATitreOnereux") {
+         result__1 = R.inj("AcquisTitreOnereux", R.UNIT, 0);
+       }
+       else if (mode.tag === "ProduitParLEntite") {
+         result__1 = R.inj("ProduitParLEntite", R.UNIT, 1);
+       }
+       else if (mode.tag === "AcquisATitreGratuit") {
+         result__1 = R.inj("AcquisTitreGratuit", R.UNIT, 2);
+       }
+       else if (mode.tag === "AcquisParEchange") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       else if (mode.tag === "ApportEnNatureALaSociete") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       result = pcg213_1.valeurEntree({ modeIn: result__1, constammentRenouveleeIn: constammentRenouvelee });
+       result1 = { applicable: result.applicable, base: result.base };
+       base1__1 = result1.base;
+       if (base1__1.tag === "CoutAcquisition") {
+         base__1 = R.inj("CoutDAcquisition", R.UNIT, 0);
+       }
+       else if (base1__1.tag === "CoutProduction") {
+         base__1 = R.inj("CoutDeProduction", R.UNIT, 1);
+       }
+       else if (base1__1.tag === "ValeurVenale") {
+         base__1 = R.inj("ValeurVenaleDeLActif", R.UNIT, 2);
+       }
+     }
+     else if (mode.tag === "AcquisATitreGratuit") {
+       if (mode.tag === "AcquisATitreOnereux") {
+         result__1 = R.inj("AcquisTitreOnereux", R.UNIT, 0);
+       }
+       else if (mode.tag === "ProduitParLEntite") {
+         result__1 = R.inj("ProduitParLEntite", R.UNIT, 1);
+       }
+       else if (mode.tag === "AcquisATitreGratuit") {
+         result__1 = R.inj("AcquisTitreGratuit", R.UNIT, 2);
+       }
+       else if (mode.tag === "AcquisParEchange") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       else if (mode.tag === "ApportEnNatureALaSociete") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       result = pcg213_1.valeurEntree({ modeIn: result__1, constammentRenouveleeIn: constammentRenouvelee });
+       result1 = { applicable: result.applicable, base: result.base };
+       base1__1 = result1.base;
+       if (base1__1.tag === "CoutAcquisition") {
+         base__1 = R.inj("CoutDAcquisition", R.UNIT, 0);
+       }
+       else if (base1__1.tag === "CoutProduction") {
+         base__1 = R.inj("CoutDeProduction", R.UNIT, 1);
+       }
+       else if (base1__1.tag === "ValeurVenale") {
+         base__1 = R.inj("ValeurVenaleDeLActif", R.UNIT, 2);
+       }
+     }
+     else if (mode.tag === "AcquisParEchange") {
+       if (mode.tag === "AcquisATitreOnereux") {
+         result__1 = R.inj("AcquisTitreOnereux", R.UNIT, 0);
+       }
+       else if (mode.tag === "ProduitParLEntite") {
+         result__1 = R.inj("ProduitParLEntite", R.UNIT, 1);
+       }
+       else if (mode.tag === "AcquisATitreGratuit") {
+         result__1 = R.inj("AcquisTitreGratuit", R.UNIT, 2);
+       }
+       else if (mode.tag === "AcquisParEchange") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       else if (mode.tag === "ApportEnNatureALaSociete") {
+         result__1 = R.inj("AcquisParVoieDEchange", R.UNIT, 3);
+       }
+       result = pcg213_1.valeurEntree({ modeIn: result__1, constammentRenouveleeIn: constammentRenouvelee });
+       result1 = { applicable: result.applicable, base: result.base };
+       base1__1 = result1.base;
+       if (base1__1.tag === "CoutAcquisition") {
+         base__1 = R.inj("CoutDAcquisition", R.UNIT, 0);
+       }
+       else if (base1__1.tag === "CoutProduction") {
+         base__1 = R.inj("CoutDeProduction", R.UNIT, 1);
+       }
+       else if (base1__1.tag === "ValeurVenale") {
+         base__1 = R.inj("ValeurVenaleDeLActif", R.UNIT, 2);
+       }
+     }
+     else if (mode.tag === "ApportEnNatureALaSociete") {
+       base__1 = R.inj("ValeursDuTraite", R.UNIT, 3);
+     }
+  }
+  base__2 = R.present([base__1, loc[10]] as const);
+  if (base__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (base__2.tag === "Present") {
+    arg = base__2.value;
+    base = arg[0];
+  }
+  if (evalueCommeUnEchange.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (evalueCommeUnEchange.tag === "Present") {
+    arg = evalueCommeUnEchange.value;
+    cout1 = arg[0];
+  }
+  if (cout1) {
+    result = actifEchange({ substanceCommercialeIn: substanceCommerciale, valeurVenaleFiableIn: valeurVenaleFiable, valeurVenaleIn: valeurVenale, valeurComptableDeLActifCedeIn: valeurComptableDeLActifCede });
+    result1 = { base: result.base, cout: result.cout };
+    cout__1 = R.present(result1.cout);
+  } else {
+     cout__1 = R.absent;
+  }
+  cout__2 = R.present([cout__1, loc[12]] as const);
+  if (cout__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (cout__2.tag === "Present") {
+    arg = cout__2.value;
+    cout = arg[0];
+  }
+  return { article: article, base: base, cout: cout };
 }
 
 export function testValeurVenale(testValeurVenaleIn: TestValeurVenaleIn): TestValeurVenale {
@@ -133,9 +496,9 @@ export function testValeurVenale(testValeurVenaleIn: TestValeurVenaleIn): TestVa
   let testValeurVenale1!: Base;
   result = actifEchange({ substanceCommercialeIn: true, valeurVenaleFiableIn: true, valeurVenaleIn: BigInt(2500000000), valeurComptableDeLActifCedeIn: BigInt(1800000000) });
   result1 = { base: result.base, cout: result.cout };
-  r__1 = R.present([result1, loc[5]] as const);
+  r__1 = R.present([result1, loc[15]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[14]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -150,11 +513,11 @@ export function testValeurVenale(testValeurVenaleIn: TestValeurVenaleIn): TestVa
   }
   if ((!testValeurVenale__1)) {
     r;
-    R.error("AssertionFailed", loc[6]);
+    R.error("AssertionFailed", loc[16]);
   }
   if ((!(r.cout === BigInt(2500000000)))) {
     r;
-    R.error("AssertionFailed", loc[7]);
+    R.error("AssertionFailed", loc[17]);
   }
   return { r: r };
 }
@@ -169,9 +532,9 @@ export function testSansSubstance(testSansSubstanceIn: TestSansSubstanceIn): Tes
   let testSansSubstance1!: Base;
   result = actifEchange({ substanceCommercialeIn: false, valeurVenaleFiableIn: true, valeurVenaleIn: BigInt(2500000000), valeurComptableDeLActifCedeIn: BigInt(1800000000) });
   result1 = { base: result.base, cout: result.cout };
-  r__1 = R.present([result1, loc[9]] as const);
+  r__1 = R.present([result1, loc[19]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[18]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -186,11 +549,11 @@ export function testSansSubstance(testSansSubstanceIn: TestSansSubstanceIn): Tes
   }
   if ((!testSansSubstance__1)) {
     r;
-    R.error("AssertionFailed", loc[10]);
+    R.error("AssertionFailed", loc[20]);
   }
   if ((!(r.cout === BigInt(1800000000)))) {
     r;
-    R.error("AssertionFailed", loc[11]);
+    R.error("AssertionFailed", loc[21]);
   }
   return { r: r };
 }
@@ -203,9 +566,9 @@ export function testNonFiable(testNonFiableIn: TestNonFiableIn): TestNonFiable {
   let arg!: readonly [ActifEchange, R.SourcePosition];
   result = actifEchange({ substanceCommercialeIn: true, valeurVenaleFiableIn: false, valeurVenaleIn: BigInt(1000), valeurComptableDeLActifCedeIn: BigInt(700) });
   result1 = { base: result.base, cout: result.cout };
-  r__1 = R.present([result1, loc[13]] as const);
+  r__1 = R.present([result1, loc[23]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[22]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -213,9 +576,228 @@ export function testNonFiable(testNonFiableIn: TestNonFiableIn): TestNonFiable {
   }
   if ((!(r.cout === BigInt(700)))) {
     r;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[24]);
   }
   return { r: r };
+}
+
+export function testValeurDEntreeSelonLeMode(testValeurDEntreeSelonLeModeIn: TestValeurDEntreeSelonLeModeIn): TestValeurDEntreeSelonLeMode {
+  let achat!: ValeurDEntreeSelonLeMode;
+  let result!: ValeurDEntreeSelonLeMode;
+  let result1!: ValeurDEntreeSelonLeMode;
+  let achat__1!: R.Option<readonly [ValeurDEntreeSelonLeMode, R.SourcePosition]>;
+  let arg!: readonly [ValeurDEntreeSelonLeMode, R.SourcePosition];
+  let apport!: ValeurDEntreeSelonLeMode;
+  let result__1!: ValeurDEntreeSelonLeMode;
+  let result1__1!: ValeurDEntreeSelonLeMode;
+  let apport__1!: R.Option<readonly [ValeurDEntreeSelonLeMode, R.SourcePosition]>;
+  let actifsIsoles!: ValeurDEntreeSelonLeMode;
+  let result__2!: ValeurDEntreeSelonLeMode;
+  let result1__2!: ValeurDEntreeSelonLeMode;
+  let actifsIsoles__1!: R.Option<readonly [ValeurDEntreeSelonLeMode, R.SourcePosition]>;
+  let echange!: ValeurDEntreeSelonLeMode;
+  let result__3!: ValeurDEntreeSelonLeMode;
+  let result1__3!: ValeurDEntreeSelonLeMode;
+  let echange__1!: R.Option<readonly [ValeurDEntreeSelonLeMode, R.SourcePosition]>;
+  let gratuit!: ValeurDEntreeSelonLeMode;
+  let result__4!: ValeurDEntreeSelonLeMode;
+  let result1__4!: ValeurDEntreeSelonLeMode;
+  let gratuit__1!: R.Option<readonly [ValeurDEntreeSelonLeMode, R.SourcePosition]>;
+  let testValeurDEntreeSelonLeMode__1!: boolean;
+  let testValeurDEntreeSelonLeMode1!: Article;
+  let testValeurDEntreeSelonLeMode__2!: boolean;
+  let testValeurDEntreeSelonLeMode2!: BaseDEntree;
+  let testValeurDEntreeSelonLeMode__3!: boolean;
+  let testValeurDEntreeSelonLeMode3!: Article;
+  let testValeurDEntreeSelonLeMode__4!: boolean;
+  let testValeurDEntreeSelonLeMode4!: BaseDEntree;
+  let testValeurDEntreeSelonLeMode__5!: boolean;
+  let testValeurDEntreeSelonLeMode5!: Article;
+  let testValeurDEntreeSelonLeMode__6!: boolean;
+  let testValeurDEntreeSelonLeMode6!: BaseDEntree;
+  let testValeurDEntreeSelonLeMode__7!: boolean;
+  let testValeurDEntreeSelonLeMode7!: BaseDEntree;
+  result = valeurDEntreeSelonLeMode({ modeIn: R.inj("AcquisATitreOnereux", R.UNIT, 0), actifsIsolesIn: false, constammentRenouveleeIn: false, substanceCommercialeIn: false, valeurVenaleFiableIn: false, valeurVenaleIn: BigInt(0), valeurComptableDeLActifCedeIn: BigInt(0) });
+  result1 = { article: result.article, base: result.base, cout: result.cout };
+  achat__1 = R.present([result1, loc[30]] as const);
+  if (achat__1.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (achat__1.tag === "Present") {
+    arg = achat__1.value;
+    achat = arg[0];
+  }
+  result__1 = valeurDEntreeSelonLeMode({ modeIn: R.inj("ApportEnNatureALaSociete", R.UNIT, 4), actifsIsolesIn: false, constammentRenouveleeIn: false, substanceCommercialeIn: false, valeurVenaleFiableIn: false, valeurVenaleIn: BigInt(0), valeurComptableDeLActifCedeIn: BigInt(0) });
+  result1__1 = { article: result__1.article, base: result__1.base, cout: result__1.cout };
+  apport__1 = R.present([result1__1, loc[31]] as const);
+  if (apport__1.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (apport__1.tag === "Present") {
+    arg = apport__1.value;
+    apport = arg[0];
+  }
+  result__2 = valeurDEntreeSelonLeMode({ modeIn: R.inj("ApportEnNatureALaSociete", R.UNIT, 4), actifsIsolesIn: true, constammentRenouveleeIn: false, substanceCommercialeIn: true, valeurVenaleFiableIn: true, valeurVenaleIn: BigInt(3000000000), valeurComptableDeLActifCedeIn: BigInt(100000) });
+  result1__2 = { article: result__2.article, base: result__2.base, cout: result__2.cout };
+  actifsIsoles__1 = R.present([result1__2, loc[32]] as const);
+  if (actifsIsoles__1.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (actifsIsoles__1.tag === "Present") {
+    arg = actifsIsoles__1.value;
+    actifsIsoles = arg[0];
+  }
+  result__3 = valeurDEntreeSelonLeMode({ modeIn: R.inj("AcquisParEchange", R.UNIT, 3), actifsIsolesIn: false, constammentRenouveleeIn: false, substanceCommercialeIn: false, valeurVenaleFiableIn: true, valeurVenaleIn: BigInt(500000), valeurComptableDeLActifCedeIn: BigInt(100000) });
+  result1__3 = { article: result__3.article, base: result__3.base, cout: result__3.cout };
+  echange__1 = R.present([result1__3, loc[33]] as const);
+  if (echange__1.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (echange__1.tag === "Present") {
+    arg = echange__1.value;
+    echange = arg[0];
+  }
+  result__4 = valeurDEntreeSelonLeMode({ modeIn: R.inj("AcquisATitreGratuit", R.UNIT, 2), actifsIsolesIn: false, constammentRenouveleeIn: false, substanceCommercialeIn: false, valeurVenaleFiableIn: false, valeurVenaleIn: BigInt(0), valeurComptableDeLActifCedeIn: BigInt(0) });
+  result1__4 = { article: result__4.article, base: result__4.base, cout: result__4.cout };
+  gratuit__1 = R.present([result1__4, loc[34]] as const);
+  if (gratuit__1.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (gratuit__1.tag === "Present") {
+    arg = gratuit__1.value;
+    gratuit = arg[0];
+  }
+  testValeurDEntreeSelonLeMode1 = achat.article;
+  if (testValeurDEntreeSelonLeMode1.tag === "Article213_1") {
+    testValeurDEntreeSelonLeMode__1 = true;
+  }
+  else if (testValeurDEntreeSelonLeMode1.tag === "Article213_2") {
+    testValeurDEntreeSelonLeMode__1 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode1.tag === "Article213_3") {
+    testValeurDEntreeSelonLeMode__1 = false;
+  }
+  if ((!testValeurDEntreeSelonLeMode__1)) {
+    achat;
+    R.error("AssertionFailed", loc[35]);
+  }
+  testValeurDEntreeSelonLeMode2 = achat.base;
+  if (testValeurDEntreeSelonLeMode2.tag === "CoutDAcquisition") {
+    testValeurDEntreeSelonLeMode__2 = R.eq(loc[37], achat.cout, R.absent);
+  }
+  else if (testValeurDEntreeSelonLeMode2.tag === "CoutDeProduction") {
+    testValeurDEntreeSelonLeMode__2 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode2.tag === "ValeurVenaleDeLActif") {
+    testValeurDEntreeSelonLeMode__2 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode2.tag === "ValeursDuTraite") {
+    testValeurDEntreeSelonLeMode__2 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode2.tag === "ValeurComptableDeLActifDonne") {
+    testValeurDEntreeSelonLeMode__2 = false;
+  }
+  if ((!testValeurDEntreeSelonLeMode__2)) {
+    achat;
+    R.error("AssertionFailed", loc[36]);
+  }
+  testValeurDEntreeSelonLeMode3 = apport.article;
+  if (testValeurDEntreeSelonLeMode3.tag === "Article213_1") {
+    testValeurDEntreeSelonLeMode__3 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode3.tag === "Article213_2") {
+    testValeurDEntreeSelonLeMode__3 = true;
+  }
+  else if (testValeurDEntreeSelonLeMode3.tag === "Article213_3") {
+    testValeurDEntreeSelonLeMode__3 = false;
+  }
+  if ((!testValeurDEntreeSelonLeMode__3)) {
+    apport;
+    R.error("AssertionFailed", loc[38]);
+  }
+  testValeurDEntreeSelonLeMode4 = apport.base;
+  if (testValeurDEntreeSelonLeMode4.tag === "CoutDAcquisition") {
+    testValeurDEntreeSelonLeMode__4 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode4.tag === "CoutDeProduction") {
+    testValeurDEntreeSelonLeMode__4 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode4.tag === "ValeurVenaleDeLActif") {
+    testValeurDEntreeSelonLeMode__4 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode4.tag === "ValeursDuTraite") {
+    testValeurDEntreeSelonLeMode__4 = true;
+  }
+  else if (testValeurDEntreeSelonLeMode4.tag === "ValeurComptableDeLActifDonne") {
+    testValeurDEntreeSelonLeMode__4 = false;
+  }
+  if ((!testValeurDEntreeSelonLeMode__4)) {
+    apport;
+    R.error("AssertionFailed", loc[39]);
+  }
+  testValeurDEntreeSelonLeMode5 = actifsIsoles.article;
+  if (testValeurDEntreeSelonLeMode5.tag === "Article213_1") {
+    testValeurDEntreeSelonLeMode__5 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode5.tag === "Article213_2") {
+    testValeurDEntreeSelonLeMode__5 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode5.tag === "Article213_3") {
+    testValeurDEntreeSelonLeMode__5 = true;
+  }
+  if ((!testValeurDEntreeSelonLeMode__5)) {
+    actifsIsoles;
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!R.eq(loc[42], actifsIsoles.cout, R.present(BigInt(3000000000))))) {
+    actifsIsoles;
+    R.error("AssertionFailed", loc[41]);
+  }
+  testValeurDEntreeSelonLeMode6 = echange.base;
+  if (testValeurDEntreeSelonLeMode6.tag === "CoutDAcquisition") {
+    testValeurDEntreeSelonLeMode__6 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode6.tag === "CoutDeProduction") {
+    testValeurDEntreeSelonLeMode__6 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode6.tag === "ValeurVenaleDeLActif") {
+    testValeurDEntreeSelonLeMode__6 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode6.tag === "ValeursDuTraite") {
+    testValeurDEntreeSelonLeMode__6 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode6.tag === "ValeurComptableDeLActifDonne") {
+    testValeurDEntreeSelonLeMode__6 = true;
+  }
+  if ((!testValeurDEntreeSelonLeMode__6)) {
+    echange;
+    R.error("AssertionFailed", loc[43]);
+  }
+  if ((!R.eq(loc[45], echange.cout, R.present(BigInt(100000))))) {
+    echange;
+    R.error("AssertionFailed", loc[44]);
+  }
+  testValeurDEntreeSelonLeMode7 = gratuit.base;
+  if (testValeurDEntreeSelonLeMode7.tag === "CoutDAcquisition") {
+    testValeurDEntreeSelonLeMode__7 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode7.tag === "CoutDeProduction") {
+    testValeurDEntreeSelonLeMode__7 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode7.tag === "ValeurVenaleDeLActif") {
+    testValeurDEntreeSelonLeMode__7 = true;
+  }
+  else if (testValeurDEntreeSelonLeMode7.tag === "ValeursDuTraite") {
+    testValeurDEntreeSelonLeMode__7 = false;
+  }
+  else if (testValeurDEntreeSelonLeMode7.tag === "ValeurComptableDeLActifDonne") {
+    testValeurDEntreeSelonLeMode__7 = false;
+  }
+  if ((!testValeurDEntreeSelonLeMode__7)) {
+    gratuit;
+    R.error("AssertionFailed", loc[46]);
+  }
+  return { achat: achat, apport: apport, actifsIsoles: actifsIsoles, echange: echange, gratuit: gratuit };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -264,6 +846,73 @@ export const __tests: Record<string, () => unknown> = {
     }
     testNonFiableTest = testNonFiable1;
     return testNonFiableTest;
+  },
+  "TestValeurDEntréeSelonLeMode": () => {
+    let testValeurDEntreeSelonLeMode1!: TestValeurDEntreeSelonLeMode;
+    let testValeurDEntreeSelonLeModeTest!: TestValeurDEntreeSelonLeMode;
+    testValeurDEntreeSelonLeMode1 = testValeurDEntreeSelonLeMode({  });
+    if ((!R.eq(loc[2], testValeurDEntreeSelonLeMode1.achat.article, R.inj("Article213_1", R.UNIT, 0)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[2], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testValeurDEntreeSelonLeMode1.achat.base, R.inj("CoutDAcquisition", R.UNIT, 0)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[3], "Automatic test for base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testValeurDEntreeSelonLeMode1.achat.cout, R.absent))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[4], "Automatic test for coût: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testValeurDEntreeSelonLeMode1.apport.article, R.inj("Article213_2", R.UNIT, 1)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[2], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testValeurDEntreeSelonLeMode1.apport.base, R.inj("ValeursDuTraite", R.UNIT, 3)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[3], "Automatic test for base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testValeurDEntreeSelonLeMode1.apport.cout, R.absent))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[4], "Automatic test for coût: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testValeurDEntreeSelonLeMode1.actifsIsoles.article, R.inj("Article213_3", R.UNIT, 2)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[2], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testValeurDEntreeSelonLeMode1.actifsIsoles.base, R.inj("ValeurVenaleDeLActif", R.UNIT, 2)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[3], "Automatic test for base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testValeurDEntreeSelonLeMode1.actifsIsoles.cout, R.present(BigInt(3000000000))))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[4], "Automatic test for coût: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testValeurDEntreeSelonLeMode1.echange.article, R.inj("Article213_3", R.UNIT, 2)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[2], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testValeurDEntreeSelonLeMode1.echange.base, R.inj("ValeurComptableDeLActifDonne", R.UNIT, 4)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[3], "Automatic test for base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testValeurDEntreeSelonLeMode1.echange.cout, R.present(BigInt(100000))))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[4], "Automatic test for coût: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testValeurDEntreeSelonLeMode1.gratuit.article, R.inj("Article213_1", R.UNIT, 0)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[2], "Automatic test for article: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testValeurDEntreeSelonLeMode1.gratuit.base, R.inj("ValeurVenaleDeLActif", R.UNIT, 2)))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[3], "Automatic test for base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testValeurDEntreeSelonLeMode1.gratuit.cout, R.absent))) {
+      testValeurDEntreeSelonLeMode1;
+      R.error("AssertionFailed", loc[4], "Automatic test for coût: inconsistency between interpreter and runtime detected");
+    }
+    testValeurDEntreeSelonLeModeTest = testValeurDEntreeSelonLeMode1;
+    return testValeurDEntreeSelonLeModeTest;
   },
 }
 

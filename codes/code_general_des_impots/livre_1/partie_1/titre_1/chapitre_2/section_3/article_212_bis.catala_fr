@@ -1,5 +1,7 @@
 > Module Cgi_212_bis
 
+> Usage de Cgi_212
+
 ## Code général des impôts, article 212 bis
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section III : Détermination du bénéfice imposable_
@@ -39,6 +41,13 @@ l'article :
 - capacité inemployée (VIII, 2) : l'écart positif entre le plafond et les
   charges admises, utilisable pendant cinq exercices contre les charges non
   admises après le I et le VI.
+
+Le champ ChargesAprèsArticle212 enchaîne l'article 212 et le présent
+article : des charges financières des comptes, il retranche les intérêts
+que le I de l'article 212 exclut (module Cgi_212, champ IntérêtsDesPrêts),
+pour donner les charges « déductibles après application du I de l'article
+212 » du III, 1, l'entrée charges_financières des champs
+ChargesFinancièresNettes et RésultatCorrigé (jamais négatives).
 
 Le champ RésultatCorrigé fait le seul résultat du II à partir de ses
 montants : les charges financières nettes du III, 1, les amortissements
@@ -236,6 +245,21 @@ déclaration champ d'application ComptesFinanciersDuCompte:
   entrée débuts_du_numéro contenu liste de entier
   interne tableau contenu ComptesFinanciers
   résultat comptes contenu liste de CompteFinancier
+
+déclaration champ d'application ChargesAprèsArticle212:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Charges financières des comptes de l'exercice (III, 2), intérêts des
+  # prêts de l'article 212 compris.
+  entrée charges_financières_des_comptes contenu argent
+  # Ce que le I de l'article 212 décide des prêts de l'exercice (module
+  # Cgi_212, champ IntérêtsDesPrêts).
+  entrée intérêts_article_212 contenu Cgi_212.IntérêtsDesPrêts
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # III, 1 : charges financières déductibles après application du I de
+  # l'article 212.
+  résultat charges_financières contenu argent
 ```
 
 ### Texte applicable
@@ -2110,6 +2134,26 @@ champ d'application ChargesFinancièresNettes:
   définition aucune_limitation égal à charges_non_déductibles = 0 €
 ```
 
+### Charges financières après l'article 212
+
+Le III, 1 retient les « charges financières déductibles après application
+du I de l'article 212 » : les charges des comptes, moins les intérêts que
+ce I exclut ; jamais moins de zéro.
+
+```catala
+champ d'application ChargesAprèsArticle212:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition charges_financières égal à
+    si charges_financières_des_comptes
+       > intérêts_article_212.intérêts_non_déductibles
+    alors charges_financières_des_comptes
+      - intérêts_article_212.intérêts_non_déductibles
+    sinon 0 €
+```
+
 ### Résultat corrigé et comptes des charges et produits financiers
 
 Le résultat corrigé du II, seul : le résultat fiscal, majoré des charges
@@ -2646,4 +2690,63 @@ champ d'application TestComptesFinanciers:
     c.sens = ProduitFinancier et non c.sous_condition
   assertion nombre de dividendes.comptes = 0
   assertion existe c parmi vmp.comptes tel que c.sous_condition
+```
+
+```catala
+#[test]
+déclaration champ d'application TestChargesAprèsArticle212:
+  résultat prêts contenu Cgi_212.IntérêtsDesPrêts
+  résultat r contenu ChargesAprèsArticle212
+  résultat grand contenu ChargesAprèsArticle212
+  résultat net contenu ChargesFinancièresNettes
+  résultat avant contenu ChargesAprèsArticle212
+
+champ d'application TestChargesAprèsArticle212:
+  # 100 000 € prêtés par la société mère à 6 %, taux de l'article 39 de
+  # 4,5 % : 1 500 € exclus par le I de l'article 212 ; 10 000 € de charges
+  # financières dans les comptes, 8 500 € restent au III, 1.
+  définition prêts égal à résultat de Cgi_212.IntérêtsDesPrêts avec {
+    -- date_appréciation: |2025-12-31|
+    -- prêts: [Cgi_212.Prêt { -- prêteur: Cgi_212.Prêteur.EntrepriseLiée
+      -- intérêts_servis: 6 000 €
+      -- sommes_mises_à_disposition: 100 000 € -- fraction_année: 1,0
+      -- taux_de_marché: 0,0 -- imposition_minimale_démontrée: vrai }]
+    -- taux_article_39: 4,5 %
+  }
+  définition r égal à résultat de ChargesAprèsArticle212 avec {
+    -- date_appréciation: |2025-12-31|
+    -- charges_financières_des_comptes: 10 000 €
+    -- intérêts_article_212: prêts }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de ChargesAprèsArticle212 avec {
+    -- date_appréciation: |2025-12-31|
+    -- charges_financières_des_comptes: 25 000 000 €
+    -- intérêts_article_212: prêts }
+  définition avant égal à résultat de ChargesAprèsArticle212 avec {
+    -- date_appréciation: |2018-12-31|
+    -- charges_financières_des_comptes: 10 000 €
+    -- intérêts_article_212: prêts }
+  # Les charges qui restent passent au plafond : 8 500 €, sous trois
+  # millions d'euros, aucune limitation.
+  définition net égal à résultat de ChargesFinancièresNettes avec {
+    -- date_appréciation: |2025-12-31| -- membre_groupe_fiscal: faux
+    -- charges_financières: r.charges_financières -- produits_financiers: 0 €
+    -- résultat_fiscal: 100 000 € -- amortissements_nets: 0 €
+    -- provisions_nettes: 0 € -- plus_values_taux_particuliers: 0 €
+    -- durée_exercice_mois: 12
+    -- sommes_entreprises_liées: 0 € -- sommes_totales: 0 €
+    -- fonds_propres_ouverture: 0 € -- fonds_propres_clôture: 0 €
+    -- ratio_endettement_groupe_démontré: faux
+    -- membre_groupe_consolidé: faux
+    -- ratio_fonds_propres_entreprise: 0,0 -- ratio_fonds_propres_groupe: 0,0
+    -- établissement_hors_de_france: faux -- entreprise_associée: faux
+    -- charges_en_report: 0 € -- capacité_inemployée_disponible: 0 €
+  }
+  assertion prêts.intérêts_non_déductibles = 1 500 €
+  assertion r.applicable
+  assertion r.charges_financières = 8 500 €
+  assertion grand.charges_financières = 24 998 500 €
+  assertion net.charges_financières_nettes = 8 500 €
+  assertion net.aucune_limitation
+  assertion non avant.applicable
 ```

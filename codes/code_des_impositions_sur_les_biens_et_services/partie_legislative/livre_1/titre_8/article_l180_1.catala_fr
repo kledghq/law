@@ -1,5 +1,7 @@
 > Module Cibs_l180_1
 
+> Usage de Lpf_l66
+
 ## Code des impositions sur les biens et services, article L180-1
 
 _PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VIII : CONTRÔLE, RECOUVREMENT ET CONTENTIEUX_
@@ -17,6 +19,14 @@ article L. 66, 3°) et du délai de reprise (article L. 176) de ces taxes.
 Lecture retenue : aucune disposition propre ne les en écarte, ce que
 l'appelant dit quand il le sait. Rédactions en vigueur depuis le 1er
 janvier 2022 ; avant, aucune règle.
+
+Le champ TaxationDOffice enchaîne le présent article et l'article L66 du
+livre des procédures fiscales : une imposition du code dont la déclaration
+n'a pas été déposée dans le délai légal est taxée d'office comme les taxes
+du 3° de cet article (taxes sur le chiffre d'affaires, puis taxes sur les
+biens et services à compter du 1er janvier 2027, la catégorie que le
+présent article désigne le même jour), sous réserve de la régularisation
+que l'article L66 prévoit pour elles (module Lpf_l66).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -40,6 +50,15 @@ déclaration champ d'application RèglesApplicables:
   résultat applicable contenu booléen
   # Catégorie d'impositions dont les dispositions s'appliquent aussi.
   résultat catégorie contenu Catégorie
+
+déclaration champ d'application TaxationDOffice:
+  entrée date_appréciation contenu date
+  entrée déposée_dans_le_délai_légal contenu booléen
+  interne règles contenu RèglesApplicables
+  interne l66 contenu Lpf_l66.TaxationDOffice
+  résultat applicable contenu booléen
+  résultat taxé_d_office contenu booléen
+  résultat sous_réserve_de contenu Lpf_l66.Régularisation
 ```
 
 ### Texte applicable
@@ -100,6 +119,25 @@ champ d'application RèglesApplicables:
     -- AucunTexte: AucuneCatégorie
     -- Cibsl1801_2022_01_01: TaxesSurLeChiffreDAffaires
     -- Cibsl1801_2027_01_01: TaxesSurLesBiensEtServices
+
+champ d'application TaxationDOffice:
+  définition règles égal à résultat de RèglesApplicables avec {
+    -- date_appréciation: date_appréciation }
+  # LPF, art. L66, 3° : les taxes sur le chiffre d'affaires, puis les taxes
+  # sur les biens et services (un même cas du module Lpf_l66).
+  définition l66 égal à résultat de Lpf_l66.TaxationDOffice avec {
+    -- date_appréciation: date_appréciation
+    -- nature: Lpf_l66.Déclaration.TaxesSurLeChiffreDAffaires
+    -- déposée_dans_le_délai_légal: déposée_dans_le_délai_légal }
+  définition applicable égal à
+    règles.applicable
+    et non ((résultat de Lpf_l66.TexteApplicable avec
+              { -- date_appréciation: date_appréciation }).texte
+            sous forme Lpf_l66.Texte.AucunTexte)
+  définition taxé_d_office égal à applicable et l66.taxé_d_office
+  définition sous_réserve_de égal à
+    si applicable alors l66.sous_réserve_de
+    sinon Lpf_l66.Régularisation.AucuneRégularisation
 ```
 
 ### Tests
@@ -137,4 +175,32 @@ champ d'application TestRègles:
   définition r_2027 égal à résultat de RèglesApplicables avec {
     -- date_appréciation: |2027-01-01| }
   assertion r_2027.applicable et r_2027.catégorie = TaxesSurLesBiensEtServices
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxationDOffice:
+  résultat non_déposée contenu TaxationDOffice
+  résultat déposée contenu TaxationDOffice
+  résultat tbs contenu TaxationDOffice
+  résultat avant contenu TaxationDOffice
+
+champ d'application TestTaxationDOffice:
+  # Taxes sur l'affectation des véhicules non déclarées : taxées d'office
+  # comme les taxes sur le chiffre d'affaires, sans mise en demeure (L66,
+  # 3°), le 31 décembre 2026 ; comme les taxes sur les biens et services le
+  # 1er janvier 2027.
+  définition non_déposée égal à résultat de TaxationDOffice avec {
+    -- date_appréciation: |2026-12-31| -- déposée_dans_le_délai_légal: faux }
+  définition déposée égal à résultat de TaxationDOffice avec {
+    -- date_appréciation: |2026-12-31| -- déposée_dans_le_délai_légal: vrai }
+  définition tbs égal à résultat de TaxationDOffice avec {
+    -- date_appréciation: |2027-01-01| -- déposée_dans_le_délai_légal: faux }
+  définition avant égal à résultat de TaxationDOffice avec {
+    -- date_appréciation: |2021-12-31| -- déposée_dans_le_délai_légal: faux }
+  assertion non_déposée.applicable et non_déposée.taxé_d_office
+  assertion non_déposée.sous_réserve_de = Lpf_l66.Régularisation.AucuneRégularisation
+  assertion non déposée.taxé_d_office
+  assertion tbs.applicable et tbs.taxé_d_office
+  assertion non avant.applicable et non avant.taxé_d_office
 ```

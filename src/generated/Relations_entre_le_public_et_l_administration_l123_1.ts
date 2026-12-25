@@ -17,32 +17,54 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi1727 from "./Cgi_1727.js"
 
-const $P0 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 29, 12, 29, 17, ["Code des relations entre le public et l'administration, article L123-1"])
-const $P1 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 43, 12, 43, 28, ["Code des relations entre le public et l'administration, article L123-1"])
-const $P2 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 51, 27, 51, 37, ["Texte applicable", "Code des relations entre le public et l'administration, article L123-1"])
-const $P3 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 56, 22, 56, 77, ["Texte applicable", "Code des relations entre le public et l'administration, article L123-1"])
-const $P4 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 91, 5, 92, 57, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
-const $P5 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 101, 5, 105, 47, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
-const $P6 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 101, 10, 101, 15, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
-const $P7 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 113, 12, 113, 17, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P8 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 117, 5, 118, 52, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P9 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 119, 3, 119, 40, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P10 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 125, 12, 125, 19, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P11 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 126, 12, 126, 24, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P12 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 127, 12, 127, 27, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P13 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 128, 12, 128, 18, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P14 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 129, 12, 129, 20, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P15 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 132, 29, 135, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P16 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 136, 3, 136, 37, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P17 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 137, 34, 140, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P18 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 141, 3, 141, 46, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P19 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 142, 37, 145, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P20 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 146, 3, 146, 49, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P21 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 147, 28, 150, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P22 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 151, 3, 151, 40, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P23 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 152, 30, 155, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
-const $P24 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 156, 3, 156, 42, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P0 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 41, 12, 41, 17, ["Code des relations entre le public et l'administration, article L123-1"])
+const $P1 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 55, 12, 55, 28, ["Code des relations entre le public et l'administration, article L123-1"])
+const $P2 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 71, 12, 71, 28, ["Code des relations entre le public et l'administration, article L123-1"])
+const $P3 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 74, 12, 74, 34, ["Code des relations entre le public et l'administration, article L123-1"])
+const $P4 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 82, 27, 82, 37, ["Texte applicable", "Code des relations entre le public et l'administration, article L123-1"])
+const $P5 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 87, 22, 87, 77, ["Texte applicable", "Code des relations entre le public et l'administration, article L123-1"])
+const $P6 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 122, 5, 123, 57, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P7 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 132, 5, 136, 47, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P8 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 132, 10, 132, 15, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P9 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 139, 30, 144, 82, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P10 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 145, 38, 145, 46, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P11 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 145, 38, 145, 63, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P12 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 148, 29, 160, 68, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P13 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 161, 44, 161, 51, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P14 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 161, 44, 161, 61, ["Règles", "Code des relations entre le public et l'administration, article L123-1"])
+const $P15 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 169, 12, 169, 17, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P16 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 173, 5, 174, 52, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P17 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 175, 3, 175, 40, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P18 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 181, 12, 181, 19, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P19 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 182, 12, 182, 24, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P20 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 183, 12, 183, 27, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P21 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 184, 12, 184, 18, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P22 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 185, 12, 185, 20, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P23 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 188, 29, 191, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P24 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 192, 3, 192, 37, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P25 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 193, 34, 196, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P26 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 197, 3, 197, 46, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P27 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 198, 37, 201, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P28 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 202, 3, 202, 49, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P29 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 203, 28, 206, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P30 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 207, 3, 207, 40, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P31 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 208, 30, 211, 51, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P32 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 212, 3, 212, 42, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P33 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 218, 12, 218, 21, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P34 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 219, 12, 219, 24, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P35 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 220, 12, 220, 21, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P36 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 221, 12, 221, 17, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P37 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 226, 31, 231, 44, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P38 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 232, 34, 237, 44, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P39 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 239, 31, 244, 44, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P40 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 245, 27, 250, 44, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P41 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 251, 3, 251, 82, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P42 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 252, 3, 252, 46, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P43 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 253, 3, 253, 54, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P44 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 254, 3, 254, 81, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
+const $P45 = R.pos("codes/code_des_relations_entre_le_public_et_l_administration/livre_1/titre_2/chapitre_3/article_l123_1.catala_fr", 255, 3, 255, 77, ["Tests", "Code des relations entre le public et l'administration, article L123-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -60,6 +82,11 @@ export interface Sanction {
   readonly sanctionEcartee: boolean;
 }
 
+export interface DroitALErreurFiscal {
+  readonly sanctionEcartee: boolean;
+  readonly reductionDeLInteret: R.Decimal;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -70,6 +97,13 @@ export interface TestSanction {
   readonly nonRegularisee: Sanction;
   readonly exclue: Sanction;
   readonly recidive: Sanction;
+}
+
+export interface TestDroitALErreurFiscal {
+  readonly bonneFoi: DroitALErreurFiscal;
+  readonly mauvaiseFoi: DroitALErreurFiscal;
+  readonly nonPayes: DroitALErreurFiscal;
+  readonly avant: DroitALErreurFiscal;
 }
 
 export interface TexteApplicableIn {
@@ -84,13 +118,26 @@ export interface SanctionIn {
   readonly sanctionExclueDuDroitALErreurIn: boolean;
 }
 
+export interface DroitALErreurFiscalIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly premiereFoisOuErreurMaterielleIn: boolean;
+  readonly regulariseeIn: boolean;
+  readonly mauvaiseFoiOuFraudeIn: boolean;
+  readonly sanctionExclueDuDroitALErreurIn: boolean;
+  readonly avantExpirationDuDroitDeRepriseIn: boolean;
+  readonly droitsPayesOuPlanAccepteIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestSanctionIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24];
+export interface TestDroitALErreurFiscalIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -101,12 +148,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2018, 8, 12)) >= 0)) {
-    texte1 = R.present([R.inj("Relationsentrelepublicetladministrationl1231_2018_08_12", R.UNIT, 1), loc[3]] as const);
+    texte1 = R.present([R.inj("Relationsentrelepublicetladministrationl1231_2018_08_12", R.UNIT, 1), loc[5]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[2]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -143,9 +190,9 @@ export function sanction(sanctionIn: SanctionIn): Sanction {
   sanctionExclueDuDroitALErreur = sanctionIn.sanctionExclueDuDroitALErreurIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[4]] as const);
+  texte = R.present([result1.texte, loc[6]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[8]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -157,7 +204,7 @@ export function sanction(sanctionIn: SanctionIn): Sanction {
   else if (sanctionEcartee1.tag === "Relationsentrelepublicetladministrationl1231_2018_08_12") {
     sanctionEcartee__1 = false;
   }
-  sanctionEcartee__2 = R.present([((!sanctionEcartee__1) && (premiereFoisOuErreurMaterielle && (regularisee && ((!mauvaiseFoiOuFraude) && (!sanctionExclueDuDroitALErreur))))), loc[5]] as const);
+  sanctionEcartee__2 = R.present([((!sanctionEcartee__1) && (premiereFoisOuErreurMaterielle && (regularisee && ((!mauvaiseFoiOuFraude) && (!sanctionExclueDuDroitALErreur))))), loc[7]] as const);
   if (sanctionEcartee__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -166,6 +213,73 @@ export function sanction(sanctionIn: SanctionIn): Sanction {
     sanctionEcartee = arg[0];
   }
   return { sanctionEcartee: sanctionEcartee };
+}
+
+export function droitALErreurFiscal(droitALErreurFiscalIn: DroitALErreurFiscalIn): DroitALErreurFiscal {
+  let dateAppreciation!: R.CDate;
+  let premiereFoisOuErreurMaterielle!: boolean;
+  let regularisee!: boolean;
+  let mauvaiseFoiOuFraude!: boolean;
+  let sanctionExclueDuDroitALErreur!: boolean;
+  let avantExpirationDuDroitDeReprise!: boolean;
+  let droitsPayesOuPlanAccepte!: boolean;
+  let sanction1!: R.Option<readonly [Sanction, R.SourcePosition]>;
+  let result!: Sanction;
+  let result1!: Sanction;
+  let interet!: R.Option<readonly [cgi1727.InteretDeRetard, R.SourcePosition]>;
+  let result__1!: cgi1727.InteretDeRetard;
+  let result1__1!: cgi1727.InteretDeRetard;
+  let sanctionEcartee!: boolean;
+  let sanctionEcartee__1!: Sanction;
+  let arg!: any;
+  let sanctionEcartee__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let reductionDeLInteret!: R.Decimal;
+  let reductionDeLInteret__1!: cgi1727.InteretDeRetard;
+  let reductionDeLInteret__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  dateAppreciation = droitALErreurFiscalIn.dateAppreciationIn;
+  premiereFoisOuErreurMaterielle = droitALErreurFiscalIn.premiereFoisOuErreurMaterielleIn;
+  regularisee = droitALErreurFiscalIn.regulariseeIn;
+  mauvaiseFoiOuFraude = droitALErreurFiscalIn.mauvaiseFoiOuFraudeIn;
+  sanctionExclueDuDroitALErreur = droitALErreurFiscalIn.sanctionExclueDuDroitALErreurIn;
+  avantExpirationDuDroitDeReprise = droitALErreurFiscalIn.avantExpirationDuDroitDeRepriseIn;
+  droitsPayesOuPlanAccepte = droitALErreurFiscalIn.droitsPayesOuPlanAccepteIn;
+  result = sanction({ dateAppreciationIn: dateAppreciation, premiereFoisOuErreurMaterielleIn: premiereFoisOuErreurMaterielle, regulariseeIn: regularisee, mauvaiseFoiOuFraudeIn: mauvaiseFoiOuFraude, sanctionExclueDuDroitALErreurIn: sanctionExclueDuDroitALErreur });
+  result1 = { sanctionEcartee: result.sanctionEcartee };
+  sanction1 = R.present([result1, loc[9]] as const);
+  result__1 = cgi1727.interetDeRetard({ dateAppreciationIn: dateAppreciation, dateExigibiliteIn: dateAppreciation, dateArretIn: dateAppreciation, montantIn: BigInt(0), indicationExpresseIn: false, impotSurLeRevenuOuLesSocietesIn: true, manquementDelibereIn: mauvaiseFoiOuFraude, insuffisanceIn: BigInt(0), baseImpositionIn: BigInt(0), declarationRectificativeSpontaneeIn: regularisee, avantExpirationDuDroitDeRepriseIn: avantExpirationDuDroitDeReprise, droitsPayesOuPlanAccepteIn: droitsPayesOuPlanAccepte });
+  result1__1 = { horsVersions: result__1.horsVersions, exonere: result__1.exonere, debutDuDecompte: result__1.debutDuDecompte, nombreDeMois: result__1.nombreDeMois, tauxMensuel: result__1.tauxMensuel, interetAvantReduction: result__1.interetAvantReduction, reduction: result__1.reduction, interet: result__1.interet };
+  interet = R.present([result1__1, loc[12]] as const);
+  if (sanction1.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (sanction1.tag === "Present") {
+    arg = sanction1.value;
+    sanctionEcartee__1 = arg[0];
+  }
+  sanctionEcartee__2 = R.present([sanctionEcartee__1.sanctionEcartee, loc[11]] as const);
+  if (sanctionEcartee__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (sanctionEcartee__2.tag === "Present") {
+    arg = sanctionEcartee__2.value;
+    sanctionEcartee = arg[0];
+  }
+  if (interet.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (interet.tag === "Present") {
+    arg = interet.value;
+    reductionDeLInteret__1 = arg[0];
+  }
+  reductionDeLInteret__2 = R.present([reductionDeLInteret__1.reduction, loc[14]] as const);
+  if (reductionDeLInteret__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (reductionDeLInteret__2.tag === "Present") {
+    arg = reductionDeLInteret__2.value;
+    reductionDeLInteret = arg[0];
+  }
+  return { sanctionEcartee: sanctionEcartee, reductionDeLInteret: reductionDeLInteret };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -177,9 +291,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 8, 11) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[8]] as const);
+  texte__1 = R.present([result1.texte, loc[16]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -193,7 +307,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[17]);
   }
   return { texte: texte };
 }
@@ -222,9 +336,9 @@ export function testSanction(testSanctionIn: TestSanctionIn): TestSanction {
   let recidive__1!: R.Option<readonly [Sanction, R.SourcePosition]>;
   result = sanction({ dateAppreciationIn: R.date(2018, 8, 12), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: true, mauvaiseFoiOuFraudeIn: false, sanctionExclueDuDroitALErreurIn: false });
   result1 = { sanctionEcartee: result.sanctionEcartee };
-  ecartee__1 = R.present([result1, loc[15]] as const);
+  ecartee__1 = R.present([result1, loc[23]] as const);
   if (ecartee__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[18]);
   }
   else if (ecartee__1.tag === "Present") {
     arg = ecartee__1.value;
@@ -232,9 +346,9 @@ export function testSanction(testSanctionIn: TestSanctionIn): TestSanction {
   }
   result__1 = sanction({ dateAppreciationIn: R.date(2026, 12, 19), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: true, mauvaiseFoiOuFraudeIn: true, sanctionExclueDuDroitALErreurIn: false });
   result1__1 = { sanctionEcartee: result__1.sanctionEcartee };
-  mauvaiseFoi__1 = R.present([result1__1, loc[17]] as const);
+  mauvaiseFoi__1 = R.present([result1__1, loc[25]] as const);
   if (mauvaiseFoi__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[19]);
   }
   else if (mauvaiseFoi__1.tag === "Present") {
     arg = mauvaiseFoi__1.value;
@@ -242,9 +356,9 @@ export function testSanction(testSanctionIn: TestSanctionIn): TestSanction {
   }
   result__2 = sanction({ dateAppreciationIn: R.date(2026, 12, 19), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: false, mauvaiseFoiOuFraudeIn: false, sanctionExclueDuDroitALErreurIn: false });
   result1__2 = { sanctionEcartee: result__2.sanctionEcartee };
-  nonRegularisee__1 = R.present([result1__2, loc[19]] as const);
+  nonRegularisee__1 = R.present([result1__2, loc[27]] as const);
   if (nonRegularisee__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[20]);
   }
   else if (nonRegularisee__1.tag === "Present") {
     arg = nonRegularisee__1.value;
@@ -252,9 +366,9 @@ export function testSanction(testSanctionIn: TestSanctionIn): TestSanction {
   }
   result__3 = sanction({ dateAppreciationIn: R.date(2026, 12, 19), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: true, mauvaiseFoiOuFraudeIn: false, sanctionExclueDuDroitALErreurIn: true });
   result1__3 = { sanctionEcartee: result__3.sanctionEcartee };
-  exclue__1 = R.present([result1__3, loc[21]] as const);
+  exclue__1 = R.present([result1__3, loc[29]] as const);
   if (exclue__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[21]);
   }
   else if (exclue__1.tag === "Present") {
     arg = exclue__1.value;
@@ -262,9 +376,9 @@ export function testSanction(testSanctionIn: TestSanctionIn): TestSanction {
   }
   result__4 = sanction({ dateAppreciationIn: R.date(2026, 12, 19), premiereFoisOuErreurMaterielleIn: false, regulariseeIn: true, mauvaiseFoiOuFraudeIn: false, sanctionExclueDuDroitALErreurIn: false });
   result1__4 = { sanctionEcartee: result__4.sanctionEcartee };
-  recidive__1 = R.present([result1__4, loc[23]] as const);
+  recidive__1 = R.present([result1__4, loc[31]] as const);
   if (recidive__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[22]);
   }
   else if (recidive__1.tag === "Present") {
     arg = recidive__1.value;
@@ -272,25 +386,106 @@ export function testSanction(testSanctionIn: TestSanctionIn): TestSanction {
   }
   if ((!ecartee.sanctionEcartee)) {
     ecartee;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[24]);
   }
   if ((!(!mauvaiseFoi.sanctionEcartee))) {
     mauvaiseFoi;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(!nonRegularisee.sanctionEcartee))) {
     nonRegularisee;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[28]);
   }
   if ((!(!exclue.sanctionEcartee))) {
     exclue;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!(!recidive.sanctionEcartee))) {
     recidive;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[32]);
   }
   return { ecartee: ecartee, mauvaiseFoi: mauvaiseFoi, nonRegularisee: nonRegularisee, exclue: exclue, recidive: recidive };
+}
+
+export function testDroitALErreurFiscal(testDroitALErreurFiscalIn: TestDroitALErreurFiscalIn): TestDroitALErreurFiscal {
+  let bonneFoi!: DroitALErreurFiscal;
+  let result!: DroitALErreurFiscal;
+  let result1!: DroitALErreurFiscal;
+  let bonneFoi__1!: R.Option<readonly [DroitALErreurFiscal, R.SourcePosition]>;
+  let arg!: readonly [DroitALErreurFiscal, R.SourcePosition];
+  let mauvaiseFoi!: DroitALErreurFiscal;
+  let result__1!: DroitALErreurFiscal;
+  let result1__1!: DroitALErreurFiscal;
+  let mauvaiseFoi__1!: R.Option<readonly [DroitALErreurFiscal, R.SourcePosition]>;
+  let nonPayes!: DroitALErreurFiscal;
+  let result__2!: DroitALErreurFiscal;
+  let result1__2!: DroitALErreurFiscal;
+  let nonPayes__1!: R.Option<readonly [DroitALErreurFiscal, R.SourcePosition]>;
+  let avant!: DroitALErreurFiscal;
+  let result__3!: DroitALErreurFiscal;
+  let result1__3!: DroitALErreurFiscal;
+  let avant__1!: R.Option<readonly [DroitALErreurFiscal, R.SourcePosition]>;
+  result = droitALErreurFiscal({ dateAppreciationIn: R.date(2026, 12, 19), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: true, mauvaiseFoiOuFraudeIn: false, sanctionExclueDuDroitALErreurIn: false, avantExpirationDuDroitDeRepriseIn: true, droitsPayesOuPlanAccepteIn: true });
+  result1 = { sanctionEcartee: result.sanctionEcartee, reductionDeLInteret: result.reductionDeLInteret };
+  bonneFoi__1 = R.present([result1, loc[37]] as const);
+  if (bonneFoi__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (bonneFoi__1.tag === "Present") {
+    arg = bonneFoi__1.value;
+    bonneFoi = arg[0];
+  }
+  result__1 = droitALErreurFiscal({ dateAppreciationIn: R.date(2026, 12, 19), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: true, mauvaiseFoiOuFraudeIn: true, sanctionExclueDuDroitALErreurIn: false, avantExpirationDuDroitDeRepriseIn: true, droitsPayesOuPlanAccepteIn: true });
+  result1__1 = { sanctionEcartee: result__1.sanctionEcartee, reductionDeLInteret: result__1.reductionDeLInteret };
+  mauvaiseFoi__1 = R.present([result1__1, loc[38]] as const);
+  if (mauvaiseFoi__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (mauvaiseFoi__1.tag === "Present") {
+    arg = mauvaiseFoi__1.value;
+    mauvaiseFoi = arg[0];
+  }
+  result__2 = droitALErreurFiscal({ dateAppreciationIn: R.date(2026, 12, 19), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: true, mauvaiseFoiOuFraudeIn: false, sanctionExclueDuDroitALErreurIn: false, avantExpirationDuDroitDeRepriseIn: true, droitsPayesOuPlanAccepteIn: false });
+  result1__2 = { sanctionEcartee: result__2.sanctionEcartee, reductionDeLInteret: result__2.reductionDeLInteret };
+  nonPayes__1 = R.present([result1__2, loc[39]] as const);
+  if (nonPayes__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (nonPayes__1.tag === "Present") {
+    arg = nonPayes__1.value;
+    nonPayes = arg[0];
+  }
+  result__3 = droitALErreurFiscal({ dateAppreciationIn: R.date(2018, 8, 11), premiereFoisOuErreurMaterielleIn: true, regulariseeIn: true, mauvaiseFoiOuFraudeIn: false, sanctionExclueDuDroitALErreurIn: false, avantExpirationDuDroitDeRepriseIn: true, droitsPayesOuPlanAccepteIn: true });
+  result1__3 = { sanctionEcartee: result__3.sanctionEcartee, reductionDeLInteret: result__3.reductionDeLInteret };
+  avant__1 = R.present([result1__3, loc[40]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(bonneFoi.sanctionEcartee && (R.compareRat(bonneFoi.reductionDeLInteret, R.Decimal.of("1/2")) === 0)))) {
+    bonneFoi;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!(!mauvaiseFoi.sanctionEcartee))) {
+    mauvaiseFoi;
+    R.error("AssertionFailed", loc[42]);
+  }
+  if ((!(R.compareRat(mauvaiseFoi.reductionDeLInteret, R.Decimal.of("0")) === 0))) {
+    mauvaiseFoi;
+    R.error("AssertionFailed", loc[43]);
+  }
+  if ((!(nonPayes.sanctionEcartee && (R.compareRat(nonPayes.reductionDeLInteret, R.Decimal.of("0")) === 0)))) {
+    nonPayes;
+    R.error("AssertionFailed", loc[44]);
+  }
+  if ((!((!avant.sanctionEcartee) && (R.compareRat(avant.reductionDeLInteret, R.Decimal.of("0")) === 0)))) {
+    avant;
+    R.error("AssertionFailed", loc[45]);
+  }
+  return { bonneFoi: bonneFoi, mauvaiseFoi: mauvaiseFoi, nonPayes: nonPayes, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -299,9 +494,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[7], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[15], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -332,6 +527,45 @@ export const __tests: Record<string, () => unknown> = {
     }
     testSanctionTest = testSanction1;
     return testSanctionTest;
+  },
+  "TestDroitÀLErreurFiscal": () => {
+    let testDroitALErreurFiscal1!: TestDroitALErreurFiscal;
+    let testDroitALErreurFiscalTest!: TestDroitALErreurFiscal;
+    testDroitALErreurFiscal1 = testDroitALErreurFiscal({  });
+    if ((!(testDroitALErreurFiscal1.bonneFoi.sanctionEcartee === true))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for sanction_écartée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDroitALErreurFiscal1.bonneFoi.reductionDeLInteret, R.Decimal.of("1/2")) === 0))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for réduction_de_l_intérêt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDroitALErreurFiscal1.mauvaiseFoi.sanctionEcartee === false))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for sanction_écartée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDroitALErreurFiscal1.mauvaiseFoi.reductionDeLInteret, R.Decimal.of("0")) === 0))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for réduction_de_l_intérêt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDroitALErreurFiscal1.nonPayes.sanctionEcartee === true))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for sanction_écartée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDroitALErreurFiscal1.nonPayes.reductionDeLInteret, R.Decimal.of("0")) === 0))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for réduction_de_l_intérêt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDroitALErreurFiscal1.avant.sanctionEcartee === false))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for sanction_écartée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDroitALErreurFiscal1.avant.reductionDeLInteret, R.Decimal.of("0")) === 0))) {
+      testDroitALErreurFiscal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for réduction_de_l_intérêt: inconsistency between interpreter and runtime detected");
+    }
+    testDroitALErreurFiscalTest = testDroitALErreurFiscal1;
+    return testDroitALErreurFiscalTest;
   },
 }
 

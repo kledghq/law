@@ -1,0 +1,353 @@
+> Module Monetaire_et_financier_l313_2
+
+> Usage de Arrete_2014_12_23_964913_1
+> Usage de Arrete_2015_06_24_785042_1
+> Usage de Arrete_2015_12_23_691930_1
+> Usage de Arrete_2016_06_24_770232_1
+> Usage de Arrete_2016_12_29_735433_1
+> Usage de Arrete_2017_06_26_058592_1
+> Usage de Arrete_2017_12_28_336005_1
+> Usage de Arrete_2018_06_27_111972_1
+> Usage de Arrete_2018_12_21_883620_1
+> Usage de Arrete_2019_06_26_689341_1
+> Usage de Arrete_2019_12_23_667408_1
+> Usage de Arrete_2020_06_15_007291_1
+> Usage de Arrete_2020_12_21_738880_1
+> Usage de Arrete_2021_06_16_699419_1
+> Usage de Arrete_2021_12_26_571483_1
+> Usage de Arrete_2022_06_27_003556_1
+> Usage de Arrete_2022_12_26_829005_1
+> Usage de Arrete_2023_06_27_752803_1
+> Usage de Arrete_2023_12_21_659680_1
+> Usage de Arrete_2024_06_26_797659_
+> Usage de Arrete_2024_12_17_793726_1
+> Usage de Arrete_2025_06_19_783186_1
+> Usage de Arrete_2025_12_15_165408_1
+> Usage de Arrete_2026_06_26_341315_1
+
+## Code monétaire et financier, article L313-2
+
+_Partie législative ; Livre III : Les services ; Titre Ier : Les opérations de banque ; Chapitre III : Crédits ; Section 1 : Dispositions générales ; Sous-section 2 : Taux d'intérêt ; Paragraphe 1 : Taux de l'intérêt légal_
+
+**Taux de l'intérêt légal d'un jour.** Le champ TauxDeLIntérêtLégal donne
+les deux taux en vigueur un jour : celui des créances des personnes
+physiques n'agissant pas pour des besoins professionnels et celui de tous
+les autres cas, que fixe pour chaque semestre l'arrêté du ministre chargé
+de l'économie. Les arrêtés tenus vont du premier semestre 2015 au second
+semestre 2026, un module chacun (champ TauxIntérêtLégal, de
+Arrete_2014_12_23_964913_1 à Arrete_2026_06_26_341315_1) ; le champ prend
+celui dont le semestre contient le jour. Lecture retenue : l'arrêté vaut
+pour tout son semestre, les jours qui précèdent sa publication compris.
+Un jour d'un semestre dont l'arrêté n'est pas tenu n'a pas de taux
+(en_vigueur est faux). Rédaction en vigueur depuis le 1er janvier 2015 ;
+avant, aucune règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Monetaireetfinancierl3132_2015_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Les deux taux qu'un arrêté fixe pour un semestre.
+déclaration structure TauxDuSemestre:
+  donnée en_vigueur contenu booléen
+  donnée début_semestre contenu date
+  donnée fin_semestre contenu date
+  donnée taux_particuliers contenu décimal
+  donnée taux_autres_cas contenu décimal
+
+déclaration champ d'application TauxDeLIntérêtLégal:
+  # Jour dont on cherche le taux.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne semestres contenu liste de TauxDuSemestre
+  interne semestre contenu optionnel de TauxDuSemestre
+  # Un arrêté tenu fixe le taux du semestre du jour.
+  résultat en_vigueur contenu booléen
+  résultat début_semestre contenu date
+  résultat fin_semestre contenu date
+  # Créancier personne physique n'agissant pas pour des besoins
+  # professionnels (fraction : 0,0684 pour 6,84 %).
+  résultat taux_particuliers contenu décimal
+  # Tous les autres cas.
+  résultat taux_autres_cas contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Monetaireetfinancierl3132_2015_01_01
+```
+
+### Version à compter du 2015-01-01 | LEGIARTI000029401471
+
+Le taux de l'intérêt légal est, en toute matière, fixé par arrêté du ministre
+chargé de l'économie.
+
+Il comprend un taux applicable lorsque le créancier est une personne physique
+n'agissant pas pour des besoins professionnels et un taux applicable dans tous
+les autres cas.
+
+Il est calculé semestriellement, en fonction du taux directeur de la Banque
+centrale européenne sur les opérations principales de refinancement et des
+taux pratiqués par les établissements de crédit et les sociétés de
+financement.
+
+Les taux pratiqués par les établissements de crédit et les sociétés de
+financement pris en compte pour le calcul du taux applicable lorsque le
+créancier est une personne physique n'agissant pas pour des besoins
+professionnels sont les taux effectifs moyens de crédits consentis aux
+particuliers.
+
+Les modalités de calcul et de publicité de ces taux sont fixées par décret.
+
+```catala
+champ d'application TauxDeLIntérêtLégal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « fixé par arrêté du ministre chargé de l'économie » ; « calculé
+  # semestriellement » : les arrêtés tenus, un par semestre.
+  définition semestres égal à [
+      (soit a égal à résultat de Arrete_2014_12_23_964913_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2015_06_24_785042_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2015_12_23_691930_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2016_06_24_770232_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2016_12_29_735433_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2017_06_26_058592_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2017_12_28_336005_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2018_06_27_111972_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2018_12_21_883620_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2019_06_26_689341_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2019_12_23_667408_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2020_06_15_007291_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2020_12_21_738880_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2021_06_16_699419_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2021_12_26_571483_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2022_06_27_003556_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2022_12_26_829005_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2023_06_27_752803_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2023_12_21_659680_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2024_06_26_797659_.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2024_12_17_793726_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2025_06_19_783186_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2025_12_15_165408_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas });
+      (soit a égal à résultat de Arrete_2026_06_26_341315_1.TauxIntérêtLégal avec {
+        -- date_appréciation: date_appréciation } dans
+       TauxDuSemestre { -- en_vigueur: a.en_vigueur
+         -- début_semestre: a.début_semestre -- fin_semestre: a.fin_semestre
+         -- taux_particuliers: a.taux_particuliers
+         -- taux_autres_cas: a.taux_autres_cas })
+    ]
+  définition semestre égal à
+    si texte sous forme AucunTexte alors Absent
+    sinon Liste.premier_élément de
+      (liste de t parmi semestres tel que t.en_vigueur)
+  définition en_vigueur égal à
+    selon semestre sous forme
+    -- Présent contenu t: vrai
+    -- Absent: faux
+  définition début_semestre égal à
+    selon semestre sous forme
+    -- Présent contenu t: t.début_semestre
+    -- Absent: date_appréciation
+  définition fin_semestre égal à
+    selon semestre sous forme
+    -- Présent contenu t: t.fin_semestre
+    -- Absent: date_appréciation
+  # « un taux applicable lorsque le créancier est une personne physique
+  # n'agissant pas pour des besoins professionnels et un taux applicable
+  # dans tous les autres cas ».
+  définition taux_particuliers égal à
+    selon semestre sous forme
+    -- Présent contenu t: t.taux_particuliers
+    -- Absent: 0,0
+  définition taux_autres_cas égal à
+    selon semestre sous forme
+    -- Présent contenu t: t.taux_autres_cas
+    -- Absent: 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxDeLIntérêtLégal:
+  résultat premier contenu TauxDeLIntérêtLégal
+  résultat s2_2026 contenu TauxDeLIntérêtLégal
+  résultat fin_2026 contenu TauxDeLIntérêtLégal
+  résultat s1_2026 contenu TauxDeLIntérêtLégal
+  résultat veille contenu TauxDeLIntérêtLégal
+  résultat non_tenu contenu TauxDeLIntérêtLégal
+  résultat avant contenu TauxDeLIntérêtLégal
+
+champ d'application TestTauxDeLIntérêtLégal:
+  # Premier jour tenu : 4,06 % et 0,93 % (arrêté du 23 décembre 2014).
+  définition premier égal à résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2015-01-01| }
+  # Second semestre 2026 : 6,84 % et 2,75 %, du 1er juillet au 31 décembre.
+  définition s2_2026 égal à résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2026-07-01| }
+  définition fin_2026 égal à résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2026-12-31| }
+  # Premier semestre 2026 : 6,67 % et 2,62 %.
+  définition s1_2026 égal à résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2026-06-30| }
+  # 31 décembre 2018 et 1er janvier 2019 : deux arrêtés.
+  définition veille égal à résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2018-12-31| }
+  # Premier semestre 2027 : arrêté non tenu.
+  définition non_tenu égal à résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2027-01-01| }
+  définition avant égal à résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2014-12-31| }
+  assertion premier.en_vigueur
+  assertion premier.taux_particuliers = 0,0406 et premier.taux_autres_cas = 0,0093
+  assertion s2_2026.taux_particuliers = 0,0684 et s2_2026.taux_autres_cas = 0,0275
+  assertion s2_2026.début_semestre = |2026-07-01|
+  assertion s2_2026.fin_semestre = |2026-12-31|
+  assertion fin_2026.taux_autres_cas = 0,0275
+  assertion s1_2026.taux_particuliers = 0,0667 et s1_2026.taux_autres_cas = 0,0262
+  assertion veille.taux_particuliers = 0,0360 et veille.taux_autres_cas = 0,0088
+  assertion (résultat de TauxDeLIntérêtLégal avec {
+    -- date_appréciation: |2019-01-01| }).taux_autres_cas = 0,0086
+  assertion non non_tenu.en_vigueur et non_tenu.taux_autres_cas = 0,0
+  assertion non avant.en_vigueur
+```

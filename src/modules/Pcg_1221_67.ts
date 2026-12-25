@@ -3,10 +3,13 @@
 export {
   chargeExceptionnelle,
   chargeSurExerciceAnterieur,
+  compteDeLaPerte,
 } from '../generated/Pcg_1221_67.js'
 export type {
   ChargeExceptionnelle,
   ChargeExceptionnelleIn,
   ChargeSurExerciceAnterieur,
   ChargeSurExerciceAnterieurIn,
+  CompteDeLaPerte,
+  CompteDeLaPerteIn,
 } from '../generated/Pcg_1221_67.js'
