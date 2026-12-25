@@ -1,0 +1,527 @@
+> Module F2033_2033_b
+
+> Usage de F2033_2025_2033_b
+
+> Usage de F2033_2026_2033_b
+
+## Formulaire n° 2033-SD, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste), par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2033_2025_2033_b, F2033_2026_2033_b). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application RésultatComptable:
+  entrée millésime contenu entier
+  entrée produits_d_exploitation contenu liste de argent
+  entrée charges_d_exploitation contenu liste de argent
+  entrée ligne_280 contenu argent
+  entrée ligne_290 contenu argent
+  entrée ligne_294 contenu argent
+  entrée ligne_300 contenu argent
+  entrée ligne_306 contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.RésultatComptable
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.RésultatComptable
+  résultat ligne_232 contenu argent
+  résultat ligne_264 contenu argent
+  résultat ligne_270 contenu argent
+  résultat ligne_310 contenu argent
+```
+
+```catala
+champ d'application RésultatComptable:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.RésultatComptable avec {
+      -- produits_d_exploitation: produits_d_exploitation
+      -- charges_d_exploitation: charges_d_exploitation
+      -- ligne_280: ligne_280
+      -- ligne_290: ligne_290
+      -- ligne_294: ligne_294
+      -- ligne_300: ligne_300
+      -- ligne_306: ligne_306
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.RésultatComptable avec {
+      -- produits_d_exploitation: produits_d_exploitation
+      -- charges_d_exploitation: charges_d_exploitation
+      -- ligne_280: ligne_280
+      -- ligne_290: ligne_290
+      -- ligne_294: ligne_294
+      -- ligne_300: ligne_300
+      -- ligne_306: ligne_306
+    }) sinon Absent
+  définition ligne_232 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_232
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_232
+      -- Absent: impossible
+  définition ligne_264 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_264
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_264
+      -- Absent: impossible
+  définition ligne_270 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_270
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_270
+      -- Absent: impossible
+  définition ligne_310 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_310
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_310
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application RésultatFiscal:
+  entrée millésime contenu entier
+  entrée ligne_310 contenu argent
+  entrée réintégrations contenu liste de argent
+  entrée déductions contenu liste de argent
+  entrée report_en_arrière_demandé contenu argent
+  entrée bénéfice_exercice_précédent contenu argent
+  entrée déficits_antérieurs contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.RésultatFiscal
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.RésultatFiscal
+  résultat ligne_312 contenu argent
+  résultat ligne_314 contenu argent
+  résultat ligne_352 contenu argent
+  résultat ligne_354 contenu argent
+  résultat plafond_report_en_arrière contenu argent
+  résultat ligne_356 contenu argent
+  résultat plafond_imputation contenu argent
+  résultat ligne_360 contenu argent
+  résultat ligne_370 contenu argent
+  résultat ligne_372 contenu argent
+```
+
+```catala
+champ d'application RésultatFiscal:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.RésultatFiscal avec {
+      -- ligne_310: ligne_310
+      -- réintégrations: réintégrations
+      -- déductions: déductions
+      -- report_en_arrière_demandé: report_en_arrière_demandé
+      -- bénéfice_exercice_précédent: bénéfice_exercice_précédent
+      -- déficits_antérieurs: déficits_antérieurs
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.RésultatFiscal avec {
+      -- ligne_310: ligne_310
+      -- réintégrations: réintégrations
+      -- déductions: déductions
+      -- report_en_arrière_demandé: report_en_arrière_demandé
+      -- bénéfice_exercice_précédent: bénéfice_exercice_précédent
+      -- déficits_antérieurs: déficits_antérieurs
+    }) sinon Absent
+  définition ligne_312 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_312
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_312
+      -- Absent: impossible
+  définition ligne_314 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_314
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_314
+      -- Absent: impossible
+  définition ligne_352 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_352
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_352
+      -- Absent: impossible
+  définition ligne_354 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_354
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_354
+      -- Absent: impossible
+  définition plafond_report_en_arrière égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.plafond_report_en_arrière
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.plafond_report_en_arrière
+      -- Absent: impossible
+  définition ligne_356 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_356
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_356
+      -- Absent: impossible
+  définition plafond_imputation égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.plafond_imputation
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.plafond_imputation
+      -- Absent: impossible
+  définition ligne_360 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_360
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_360
+      -- Absent: impossible
+  définition ligne_370 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_370
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_370
+      -- Absent: impossible
+  définition ligne_372 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_372
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_372
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application FormulaireDéposéAuTitreDeLIR:
+  entrée millésime contenu entier
+  entrée impôt_sur_le_revenu contenu booléen
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.FormulaireDéposéAuTitreDeLIR
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.FormulaireDéposéAuTitreDeLIR
+  résultat ligne_018 contenu booléen
+```
+
+```catala
+champ d'application FormulaireDéposéAuTitreDeLIR:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.FormulaireDéposéAuTitreDeLIR avec {
+      -- impôt_sur_le_revenu: impôt_sur_le_revenu
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.FormulaireDéposéAuTitreDeLIR avec {
+      -- impôt_sur_le_revenu: impôt_sur_le_revenu
+    }) sinon Absent
+  définition ligne_018 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_018
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_018
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ExonérationsEtAbattements:
+  entrée millésime contenu entier
+  entrée ligne_987 contenu argent
+  entrée ligne_986 contenu argent
+  entrée ligne_989 contenu argent
+  entrée ligne_127 contenu argent
+  entrée ligne_138 contenu argent
+  entrée ligne_991 contenu argent
+  entrée ligne_181 contenu argent
+  entrée ligne_345 contenu argent
+  entrée ligne_344 contenu argent
+  entrée ligne_992 contenu argent
+  entrée ligne_993 contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.ExonérationsEtAbattements
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.ExonérationsEtAbattements
+  résultat ligne_342 contenu argent
+```
+
+```catala
+champ d'application ExonérationsEtAbattements:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.ExonérationsEtAbattements avec {
+      -- ligne_987: ligne_987
+      -- ligne_986: ligne_986
+      -- ligne_989: ligne_989
+      -- ligne_127: ligne_127
+      -- ligne_138: ligne_138
+      -- ligne_991: ligne_991
+      -- ligne_181: ligne_181
+      -- ligne_345: ligne_345
+      -- ligne_344: ligne_344
+      -- ligne_992: ligne_992
+      -- ligne_993: ligne_993
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.ExonérationsEtAbattements avec {
+      -- ligne_987: ligne_987
+      -- ligne_986: ligne_986
+      -- ligne_989: ligne_989
+      -- ligne_127: ligne_127
+      -- ligne_138: ligne_138
+      -- ligne_991: ligne_991
+      -- ligne_181: ligne_181
+      -- ligne_345: ligne_345
+      -- ligne_344: ligne_344
+      -- ligne_992: ligne_992
+      -- ligne_993: ligne_993
+    }) sinon Absent
+  définition ligne_342 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_342
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_342
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRésultatComptable:
+  résultat d_2025 contenu RésultatComptable
+  résultat m_2025 contenu F2033_2025_2033_b.RésultatComptable
+  résultat d_2026 contenu RésultatComptable
+  résultat m_2026 contenu F2033_2026_2033_b.RésultatComptable
+
+champ d'application TestRésultatComptable:
+  définition d_2025 égal à résultat de RésultatComptable avec {
+    -- millésime: 2025
+    -- produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_280: 30 000 000 €
+    -- ligne_290: 30 000 000 €
+    -- ligne_294: 30 000 000 €
+    -- ligne_300: 30 000 000 €
+    -- ligne_306: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.RésultatComptable avec {
+    -- produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_280: 30 000 000 €
+    -- ligne_290: 30 000 000 €
+    -- ligne_294: 30 000 000 €
+    -- ligne_300: 30 000 000 €
+    -- ligne_306: 30 000 000 €
+  }
+  assertion d_2025.ligne_232 = m_2025.ligne_232
+  assertion d_2025.ligne_264 = m_2025.ligne_264
+  assertion d_2025.ligne_270 = m_2025.ligne_270
+  assertion d_2025.ligne_310 = m_2025.ligne_310
+  définition d_2026 égal à résultat de RésultatComptable avec {
+    -- millésime: 2026
+    -- produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_280: 30 000 000 €
+    -- ligne_290: 30 000 000 €
+    -- ligne_294: 30 000 000 €
+    -- ligne_300: 30 000 000 €
+    -- ligne_306: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.RésultatComptable avec {
+    -- produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_280: 30 000 000 €
+    -- ligne_290: 30 000 000 €
+    -- ligne_294: 30 000 000 €
+    -- ligne_300: 30 000 000 €
+    -- ligne_306: 30 000 000 €
+  }
+  assertion d_2026.ligne_232 = m_2026.ligne_232
+  assertion d_2026.ligne_264 = m_2026.ligne_264
+  assertion d_2026.ligne_270 = m_2026.ligne_270
+  assertion d_2026.ligne_310 = m_2026.ligne_310
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRésultatFiscal:
+  résultat d_2025 contenu RésultatFiscal
+  résultat m_2025 contenu F2033_2025_2033_b.RésultatFiscal
+  résultat d_2026 contenu RésultatFiscal
+  résultat m_2026 contenu F2033_2026_2033_b.RésultatFiscal
+
+champ d'application TestRésultatFiscal:
+  définition d_2025 égal à résultat de RésultatFiscal avec {
+    -- millésime: 2025
+    -- ligne_310: 30 000 000 €
+    -- réintégrations: [30 000 000 €]
+    -- déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.RésultatFiscal avec {
+    -- ligne_310: 30 000 000 €
+    -- réintégrations: [30 000 000 €]
+    -- déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  assertion d_2025.ligne_312 = m_2025.ligne_312
+  assertion d_2025.ligne_314 = m_2025.ligne_314
+  assertion d_2025.ligne_352 = m_2025.ligne_352
+  assertion d_2025.ligne_354 = m_2025.ligne_354
+  assertion d_2025.plafond_report_en_arrière = m_2025.plafond_report_en_arrière
+  assertion d_2025.ligne_356 = m_2025.ligne_356
+  assertion d_2025.plafond_imputation = m_2025.plafond_imputation
+  assertion d_2025.ligne_360 = m_2025.ligne_360
+  assertion d_2025.ligne_370 = m_2025.ligne_370
+  assertion d_2025.ligne_372 = m_2025.ligne_372
+  définition d_2026 égal à résultat de RésultatFiscal avec {
+    -- millésime: 2026
+    -- ligne_310: 30 000 000 €
+    -- réintégrations: [30 000 000 €]
+    -- déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.RésultatFiscal avec {
+    -- ligne_310: 30 000 000 €
+    -- réintégrations: [30 000 000 €]
+    -- déductions: [30 000 000 €]
+    -- report_en_arrière_demandé: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- déficits_antérieurs: 30 000 000 €
+  }
+  assertion d_2026.ligne_312 = m_2026.ligne_312
+  assertion d_2026.ligne_314 = m_2026.ligne_314
+  assertion d_2026.ligne_352 = m_2026.ligne_352
+  assertion d_2026.ligne_354 = m_2026.ligne_354
+  assertion d_2026.plafond_report_en_arrière = m_2026.plafond_report_en_arrière
+  assertion d_2026.ligne_356 = m_2026.ligne_356
+  assertion d_2026.plafond_imputation = m_2026.plafond_imputation
+  assertion d_2026.ligne_360 = m_2026.ligne_360
+  assertion d_2026.ligne_370 = m_2026.ligne_370
+  assertion d_2026.ligne_372 = m_2026.ligne_372
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFormulaireDéposéAuTitreDeLIR:
+  résultat d_2025 contenu FormulaireDéposéAuTitreDeLIR
+  résultat m_2025 contenu F2033_2025_2033_b.FormulaireDéposéAuTitreDeLIR
+  résultat d_2026 contenu FormulaireDéposéAuTitreDeLIR
+  résultat m_2026 contenu F2033_2026_2033_b.FormulaireDéposéAuTitreDeLIR
+
+champ d'application TestFormulaireDéposéAuTitreDeLIR:
+  définition d_2025 égal à résultat de FormulaireDéposéAuTitreDeLIR avec {
+    -- millésime: 2025
+    -- impôt_sur_le_revenu: vrai
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.FormulaireDéposéAuTitreDeLIR avec {
+    -- impôt_sur_le_revenu: vrai
+  }
+  assertion d_2025.ligne_018 = m_2025.ligne_018
+  définition d_2026 égal à résultat de FormulaireDéposéAuTitreDeLIR avec {
+    -- millésime: 2026
+    -- impôt_sur_le_revenu: vrai
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.FormulaireDéposéAuTitreDeLIR avec {
+    -- impôt_sur_le_revenu: vrai
+  }
+  assertion d_2026.ligne_018 = m_2026.ligne_018
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonérationsEtAbattements:
+  résultat d_2025 contenu ExonérationsEtAbattements
+  résultat m_2025 contenu F2033_2025_2033_b.ExonérationsEtAbattements
+  résultat d_2026 contenu ExonérationsEtAbattements
+  résultat m_2026 contenu F2033_2026_2033_b.ExonérationsEtAbattements
+
+champ d'application TestExonérationsEtAbattements:
+  définition d_2025 égal à résultat de ExonérationsEtAbattements avec {
+    -- millésime: 2025
+    -- ligne_987: 30 000 000 €
+    -- ligne_986: 30 000 000 €
+    -- ligne_989: 30 000 000 €
+    -- ligne_127: 30 000 000 €
+    -- ligne_138: 30 000 000 €
+    -- ligne_991: 30 000 000 €
+    -- ligne_181: 30 000 000 €
+    -- ligne_345: 30 000 000 €
+    -- ligne_344: 30 000 000 €
+    -- ligne_992: 30 000 000 €
+    -- ligne_993: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.ExonérationsEtAbattements avec {
+    -- ligne_987: 30 000 000 €
+    -- ligne_986: 30 000 000 €
+    -- ligne_989: 30 000 000 €
+    -- ligne_127: 30 000 000 €
+    -- ligne_138: 30 000 000 €
+    -- ligne_991: 30 000 000 €
+    -- ligne_181: 30 000 000 €
+    -- ligne_345: 30 000 000 €
+    -- ligne_344: 30 000 000 €
+    -- ligne_992: 30 000 000 €
+    -- ligne_993: 30 000 000 €
+  }
+  assertion d_2025.ligne_342 = m_2025.ligne_342
+  définition d_2026 égal à résultat de ExonérationsEtAbattements avec {
+    -- millésime: 2026
+    -- ligne_987: 30 000 000 €
+    -- ligne_986: 30 000 000 €
+    -- ligne_989: 30 000 000 €
+    -- ligne_127: 30 000 000 €
+    -- ligne_138: 30 000 000 €
+    -- ligne_991: 30 000 000 €
+    -- ligne_181: 30 000 000 €
+    -- ligne_345: 30 000 000 €
+    -- ligne_344: 30 000 000 €
+    -- ligne_992: 30 000 000 €
+    -- ligne_993: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.ExonérationsEtAbattements avec {
+    -- ligne_987: 30 000 000 €
+    -- ligne_986: 30 000 000 €
+    -- ligne_989: 30 000 000 €
+    -- ligne_127: 30 000 000 €
+    -- ligne_138: 30 000 000 €
+    -- ligne_991: 30 000 000 €
+    -- ligne_181: 30 000 000 €
+    -- ligne_345: 30 000 000 €
+    -- ligne_344: 30 000 000 €
+    -- ligne_992: 30 000 000 €
+    -- ligne_993: 30 000 000 €
+  }
+  assertion d_2026.ligne_342 = m_2026.ligne_342
+```
