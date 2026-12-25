@@ -1,5 +1,8 @@
 > Module Cgi_117_quater
 
+> Usage de Cgi_242_quater
+> Usage de Cgi_1671_c
+
 ## Code général des impôts, article 117 quater
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VII : Revenus des capitaux mobiliers ; 1 quater : Prélèvement sur les dividendes_
@@ -19,6 +22,15 @@ hors de France, seuls les foyers au-dessus des seuils y sont assujettis et
 le contribuable ou son mandataire l'acquitte (III, 1). Le prélèvement est
 au centime le plus proche (la déclaration n° 2777 arrondit à l'euro). Une
 version depuis le 2018-01-01 ; avant, pas de règle (le taux était de 21 %).
+
+Le champ PrélèvementDuPaiement chaîne les trois articles d'un paiement de
+dividendes à une personne physique domiciliée en France par un payeur établi
+en France : le délai de la demande de dispense (article 242 quater, module
+Cgi_242_quater), le prélèvement du présent article, et le jour de son
+versement au Trésor (article 1671 C, module Cgi_1671_c). Sans rédaction de
+l'un d'eux au jour du paiement, applicable est faux et les autres résultats
+valent zéro ou faux. Lecture retenue : sans demande (date_demande_dispense
+absente), la dispense n'est pas demandée.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -59,6 +71,36 @@ déclaration champ d'application PrélèvementRevenusDistribués:
   résultat opéré_par_le_payeur contenu booléen
   résultat taux contenu décimal
   résultat prélèvement contenu argent
+
+déclaration champ d'application PrélèvementDuPaiement:
+  # Date du paiement des revenus.
+  entrée date_appréciation contenu date
+  entrée domicilié_en_france contenu booléen
+  entrée payeur_établi_en_france contenu booléen
+  entrée compris_dans_un_bénéfice_professionnel contenu booléen
+  entrée titres_d_un_pea contenu booléen
+  entrée exonéré_163_quinquies contenu booléen
+  entrée revenu_fiscal_de_référence contenu argent
+  entrée imposition_commune contenu booléen
+  # Jour où le bénéficiaire a produit sa demande de dispense ; Absent sans
+  # demande.
+  entrée date_demande_dispense contenu optionnel de date
+  entrée montant_brut contenu argent
+  interne demande contenu Cgi_242_quater.DemandeDeDispense
+  interne versement contenu Cgi_1671_c.Versement
+  interne prélèvement_brut contenu PrélèvementRevenusDistribués
+  résultat applicable contenu booléen
+  # Dernier jour de la demande de dispense (242 quater).
+  résultat date_limite_demande contenu date
+  résultat demande_dans_le_délai contenu booléen
+  résultat seuil_dispense contenu argent
+  résultat dispense_possible contenu booléen
+  résultat dispensé contenu booléen
+  résultat opéré_par_le_payeur contenu booléen
+  résultat taux contenu décimal
+  résultat prélèvement contenu argent
+  # Dernier jour du versement au Trésor (1671 C).
+  résultat date_limite_versement contenu date
 ```
 
 ### Texte applicable
@@ -162,6 +204,48 @@ champ d'application PrélèvementRevenusDistribués:
   définition taux égal à si applicable alors 0,128 sinon 0,0
   définition prélèvement égal à
     si assujetti alors montant_brut * taux sinon 0 €
+```
+
+### Prélèvement d'un paiement, avec sa dispense et son versement
+
+```catala
+champ d'application PrélèvementDuPaiement:
+  définition demande égal à résultat de Cgi_242_quater.DemandeDeDispense avec {
+    -- date_appréciation: date_appréciation
+    -- date_demande:
+      (selon date_demande_dispense sous forme
+       -- Présent contenu d: d
+       -- Absent: date_appréciation) }
+  définition versement égal à résultat de Cgi_1671_c.Versement avec {
+    -- date_appréciation: date_appréciation }
+  définition demande_dans_le_délai égal à
+    demande.applicable et (date_demande_dispense sous forme Présent)
+    et demande.dans_le_délai
+  définition prélèvement_brut égal à résultat de PrélèvementRevenusDistribués avec {
+    -- date_appréciation: date_appréciation
+    -- domicilié_en_france: domicilié_en_france
+    -- payeur_établi_en_france: payeur_établi_en_france
+    -- compris_dans_un_bénéfice_professionnel: compris_dans_un_bénéfice_professionnel
+    -- titres_d_un_pea: titres_d_un_pea
+    -- exonéré_163_quinquies: exonéré_163_quinquies
+    -- revenu_fiscal_de_référence: revenu_fiscal_de_référence
+    -- imposition_commune: imposition_commune
+    -- dispense_demandée: demande_dans_le_délai
+    -- montant_brut: montant_brut }
+  définition applicable égal à
+    prélèvement_brut.applicable et demande.applicable et versement.applicable
+  définition date_limite_demande égal à demande.date_limite
+  définition seuil_dispense égal à
+    si applicable alors prélèvement_brut.seuil_dispense sinon 0 €
+  définition dispense_possible égal à
+    applicable et prélèvement_brut.dispense_possible
+  définition dispensé égal à applicable et prélèvement_brut.dispensé
+  définition opéré_par_le_payeur égal à
+    applicable et prélèvement_brut.opéré_par_le_payeur
+  définition taux égal à si applicable alors prélèvement_brut.taux sinon 0,0
+  définition prélèvement égal à
+    si applicable alors prélèvement_brut.prélèvement sinon 0 €
+  définition date_limite_versement égal à versement.date_limite
 ```
 
 ### Tests
@@ -295,4 +379,64 @@ champ d'application TestRevenusDistribués:
   assertion payeur_étranger.assujetti et non payeur_étranger.opéré_par_le_payeur
   assertion non non_résident.assujetti
   assertion gros.prélèvement = 3 840 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPrélèvementDuPaiement:
+  résultat juin_2026 contenu PrélèvementDuPaiement
+  résultat dispensé_2026 contenu PrélèvementDuPaiement
+  résultat tardive contenu PrélèvementDuPaiement
+  résultat gros contenu PrélèvementDuPaiement
+  résultat avant contenu PrélèvementDuPaiement
+
+champ d'application TestPrélèvementDuPaiement:
+  # 10 000 € versés le 15 juin 2026 : 12,8 %, 1 280 €.
+  définition juin_2026 égal à résultat de PrélèvementDuPaiement avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 80 000 €
+    -- imposition_commune: faux -- date_demande_dispense: Absent
+    -- montant_brut: 10 000 € }
+  définition dispensé_2026 égal à résultat de PrélèvementDuPaiement avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 30 000 €
+    -- imposition_commune: faux
+    -- date_demande_dispense: Présent contenu |2025-11-20|
+    -- montant_brut: 10 000 € }
+  définition tardive égal à résultat de PrélèvementDuPaiement avec {
+    -- date_appréciation: |2026-06-15| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 30 000 €
+    -- imposition_commune: faux
+    -- date_demande_dispense: Présent contenu |2025-12-01|
+    -- montant_brut: 10 000 € }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de PrélèvementDuPaiement avec {
+    -- date_appréciation: |2026-12-31| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 80 000 €
+    -- imposition_commune: faux -- date_demande_dispense: Absent
+    -- montant_brut: 50 000 000 € }
+  définition avant égal à résultat de PrélèvementDuPaiement avec {
+    -- date_appréciation: |2017-12-31| -- domicilié_en_france: vrai
+    -- payeur_établi_en_france: vrai
+    -- compris_dans_un_bénéfice_professionnel: faux -- titres_d_un_pea: faux
+    -- exonéré_163_quinquies: faux -- revenu_fiscal_de_référence: 80 000 €
+    -- imposition_commune: faux -- date_demande_dispense: Absent
+    -- montant_brut: 10 000 € }
+  assertion juin_2026.applicable et juin_2026.opéré_par_le_payeur
+  assertion juin_2026.prélèvement = 1 280 € et juin_2026.taux = 0,128
+  assertion juin_2026.date_limite_demande = |2025-11-30|
+  assertion non juin_2026.demande_dans_le_délai
+  assertion dispensé_2026.demande_dans_le_délai et dispensé_2026.dispensé
+  assertion dispensé_2026.prélèvement = 0 €
+  assertion non tardive.demande_dans_le_délai et tardive.prélèvement = 1 280 €
+  assertion gros.prélèvement = 6 400 000 €
+  assertion non avant.applicable et avant.prélèvement = 0 €
 ```
