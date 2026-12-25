@@ -1,5 +1,7 @@
 > Module Ca3_cadre_a
 
+> Usage de Ca3_cadre_a_types
+
 > Usage de Ca3_2025_cadre_a
 
 > Usage de Ca3_2026_cadre_a
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ca3_cadre_a_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -131,6 +135,64 @@ champ d'application AmendeTaxeAutoliquidéeNonDéclarée:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application LigneDeLOpération:
+  entrée millésime contenu entier
+  entrée opération contenu Ca3_cadre_a_types.OpérationParticulière
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_a.LigneDeLOpération
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_a.LigneDeLOpération
+  résultat ligne contenu Ca3_cadre_a_types.LigneDuCadreA
+```
+
+```catala
+champ d'application LigneDeLOpération:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_a.LigneDeLOpération avec {
+      -- opération: opération
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_a.LigneDeLOpération avec {
+      -- opération: opération
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application CodeDeCase:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca3_cadre_a_types.LigneDuCadreA
+  interne champ_2025 contenu optionnel de Ca3_2025_cadre_a.CodeDeCase
+  interne champ_2026 contenu optionnel de Ca3_2026_cadre_a.CodeDeCase
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CodeDeCase:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca3_2025_cadre_a.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca3_2026_cadre_a.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -227,4 +289,58 @@ champ d'application TestAmendeTaxeAutoliquidéeNonDéclarée:
     -- base_d_imposition: 30 000 000 €
   }
   assertion d_2026.amende = m_2026.amende
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeLOpération:
+  résultat d_2025 contenu LigneDeLOpération
+  résultat m_2025 contenu Ca3_2025_cadre_a.LigneDeLOpération
+  résultat d_2026 contenu LigneDeLOpération
+  résultat m_2026 contenu Ca3_2026_cadre_a.LigneDeLOpération
+
+champ d'application TestLigneDeLOpération:
+  définition d_2025 égal à résultat de LigneDeLOpération avec {
+    -- millésime: 2025
+    -- opération: Ca3_cadre_a_types.OpérationParticulière.CessionDImmobilisation
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_a.LigneDeLOpération avec {
+    -- opération: Ca3_cadre_a_types.OpérationParticulière.CessionDImmobilisation
+  }
+  assertion d_2025.ligne = m_2025.ligne
+  définition d_2026 égal à résultat de LigneDeLOpération avec {
+    -- millésime: 2026
+    -- opération: Ca3_cadre_a_types.OpérationParticulière.CessionDImmobilisation
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_a.LigneDeLOpération avec {
+    -- opération: Ca3_cadre_a_types.OpérationParticulière.CessionDImmobilisation
+  }
+  assertion d_2026.ligne = m_2026.ligne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodeDeCase:
+  résultat d_2025 contenu CodeDeCase
+  résultat m_2025 contenu Ca3_2025_cadre_a.CodeDeCase
+  résultat d_2026 contenu CodeDeCase
+  résultat m_2026 contenu Ca3_2026_cadre_a.CodeDeCase
+
+champ d'application TestCodeDeCase:
+  définition d_2025 égal à résultat de CodeDeCase avec {
+    -- millésime: 2025
+    -- ligne: Ca3_cadre_a_types.LigneDuCadreA.LigneA1
+  }
+  définition m_2025 égal à résultat de Ca3_2025_cadre_a.CodeDeCase avec {
+    -- ligne: Ca3_cadre_a_types.LigneDuCadreA.LigneA1
+  }
+  assertion d_2025.code = m_2025.code
+  définition d_2026 égal à résultat de CodeDeCase avec {
+    -- millésime: 2026
+    -- ligne: Ca3_cadre_a_types.LigneDuCadreA.LigneA1
+  }
+  définition m_2026 égal à résultat de Ca3_2026_cadre_a.CodeDeCase avec {
+    -- ligne: Ca3_cadre_a_types.LigneDuCadreA.LigneA1
+  }
+  assertion d_2026.code = m_2026.code
 ```

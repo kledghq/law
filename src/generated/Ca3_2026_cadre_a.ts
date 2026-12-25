@@ -17,163 +17,90 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ca3CadreATypes from "./Ca3_cadre_a_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 43, 12, 43, 39, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P1 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 44, 12, 44, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P2 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 45, 12, 45, 43, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P3 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 46, 12, 46, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P4 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 47, 12, 47, 35, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P5 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 57, 12, 57, 18, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P6 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 108, 12, 108, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P7 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 113, 12, 113, 16, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P8 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 313, 22, 313, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P9 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 345, 22, 345, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P10 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 348, 22, 348, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P11 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 393, 22, 393, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P12 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 416, 22, 416, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P13 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 518, 22, 518, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P14 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 543, 22, 543, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 592, 22, 592, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 675, 5, 675, 66, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 676, 39, 676, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 678, 5, 678, 70, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 679, 39, 679, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 683, 45, 683, 77, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 691, 5, 693, 48, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 692, 47, 692, 85, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 700, 5, 727, 19, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 735, 12, 735, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 738, 23, 743, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 744, 3, 744, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 744, 13, 744, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 745, 3, 745, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 746, 3, 746, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 746, 13, 746, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 747, 3, 747, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 751, 12, 751, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 754, 23, 759, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 760, 3, 760, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 764, 12, 764, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 765, 12, 765, 16, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 768, 23, 773, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 774, 3, 774, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 776, 26, 781, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 782, 3, 782, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 786, 12, 786, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 787, 12, 787, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 788, 12, 788, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 791, 24, 791, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 792, 24, 792, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 793, 24, 793, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 794, 3, 794, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 795, 3, 795, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 796, 3, 796, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 800, 12, 800, 19, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P51 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 801, 12, 801, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P52 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 802, 12, 802, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P53 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 803, 12, 803, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P54 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 804, 12, 804, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P55 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 805, 12, 805, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P56 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 806, 12, 806, 28, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P57 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 807, 12, 807, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P58 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 810, 29, 811, 43, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P59 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 812, 3, 812, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P60 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 812, 13, 812, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P61 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 813, 33, 814, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P62 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 815, 3, 815, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P63 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 815, 13, 815, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P64 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 816, 41, 817, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P65 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 818, 33, 819, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P66 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 820, 33, 821, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P67 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 822, 41, 823, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P68 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 824, 38, 825, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P69 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 826, 50, 827, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P70 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 828, 3, 828, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P71 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 828, 13, 828, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P72 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 829, 3, 829, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P73 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 829, 13, 829, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P74 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 830, 3, 830, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P75 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 830, 13, 830, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P76 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 831, 3, 831, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P77 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 831, 13, 831, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P78 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 832, 3, 832, 45, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P79 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 832, 13, 832, 45, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P80 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 833, 3, 833, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P81 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 833, 13, 833, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-
-export type LigneDuCadreA =
-  | R.Enum<"LigneA1", R.Unit>
-  | R.Enum<"LigneA2", R.Unit>
-  | R.Enum<"LigneA3", R.Unit>
-  | R.Enum<"LigneA4", R.Unit>
-  | R.Enum<"LigneA5", R.Unit>
-  | R.Enum<"LigneB1", R.Unit>
-  | R.Enum<"LigneB2", R.Unit>
-  | R.Enum<"LigneB3", R.Unit>
-  | R.Enum<"LigneB4", R.Unit>
-  | R.Enum<"LigneB5", R.Unit>
-  | R.Enum<"LigneE1", R.Unit>
-  | R.Enum<"LigneE2", R.Unit>
-  | R.Enum<"LigneE3", R.Unit>
-  | R.Enum<"LigneE4", R.Unit>
-  | R.Enum<"LigneE5", R.Unit>
-  | R.Enum<"LigneE6", R.Unit>
-  | R.Enum<"LigneF1", R.Unit>
-  | R.Enum<"LigneF2", R.Unit>
-  | R.Enum<"LigneF3", R.Unit>
-  | R.Enum<"LigneF4", R.Unit>
-  | R.Enum<"LigneF5", R.Unit>
-  | R.Enum<"LigneF6", R.Unit>
-  | R.Enum<"LigneF7", R.Unit>
-  | R.Enum<"LigneF8", R.Unit>
-  | R.Enum<"LigneF9", R.Unit>;
-export const LigneDuCadreA = {
-  LigneA1: (v: R.Unit): LigneDuCadreA => R.inj("LigneA1", v, 0),
-  LigneA2: (v: R.Unit): LigneDuCadreA => R.inj("LigneA2", v, 1),
-  LigneA3: (v: R.Unit): LigneDuCadreA => R.inj("LigneA3", v, 2),
-  LigneA4: (v: R.Unit): LigneDuCadreA => R.inj("LigneA4", v, 3),
-  LigneA5: (v: R.Unit): LigneDuCadreA => R.inj("LigneA5", v, 4),
-  LigneB1: (v: R.Unit): LigneDuCadreA => R.inj("LigneB1", v, 5),
-  LigneB2: (v: R.Unit): LigneDuCadreA => R.inj("LigneB2", v, 6),
-  LigneB3: (v: R.Unit): LigneDuCadreA => R.inj("LigneB3", v, 7),
-  LigneB4: (v: R.Unit): LigneDuCadreA => R.inj("LigneB4", v, 8),
-  LigneB5: (v: R.Unit): LigneDuCadreA => R.inj("LigneB5", v, 9),
-  LigneE1: (v: R.Unit): LigneDuCadreA => R.inj("LigneE1", v, 10),
-  LigneE2: (v: R.Unit): LigneDuCadreA => R.inj("LigneE2", v, 11),
-  LigneE3: (v: R.Unit): LigneDuCadreA => R.inj("LigneE3", v, 12),
-  LigneE4: (v: R.Unit): LigneDuCadreA => R.inj("LigneE4", v, 13),
-  LigneE5: (v: R.Unit): LigneDuCadreA => R.inj("LigneE5", v, 14),
-  LigneE6: (v: R.Unit): LigneDuCadreA => R.inj("LigneE6", v, 15),
-  LigneF1: (v: R.Unit): LigneDuCadreA => R.inj("LigneF1", v, 16),
-  LigneF2: (v: R.Unit): LigneDuCadreA => R.inj("LigneF2", v, 17),
-  LigneF3: (v: R.Unit): LigneDuCadreA => R.inj("LigneF3", v, 18),
-  LigneF4: (v: R.Unit): LigneDuCadreA => R.inj("LigneF4", v, 19),
-  LigneF5: (v: R.Unit): LigneDuCadreA => R.inj("LigneF5", v, 20),
-  LigneF6: (v: R.Unit): LigneDuCadreA => R.inj("LigneF6", v, 21),
-  LigneF7: (v: R.Unit): LigneDuCadreA => R.inj("LigneF7", v, 22),
-  LigneF8: (v: R.Unit): LigneDuCadreA => R.inj("LigneF8", v, 23),
-  LigneF9: (v: R.Unit): LigneDuCadreA => R.inj("LigneF9", v, 24),
-} as const
-
-export type OperationParticuliere =
-  | R.Enum<"CessionDImmobilisation", R.Unit>
-  | R.Enum<"Importation", R.Unit>
-  | R.Enum<"AchatDePrestationsAUnNonEtabli", R.Unit>
-  | R.Enum<"AcquisitionIntracommunautaire", R.Unit>
-  | R.Enum<"AchatAUnNonEtabliArticle283_1", R.Unit>
-  | R.Enum<"PrestationAUnPreneurEtabliALEtranger", R.Unit>
-  | R.Enum<"VenteADistanceTaxableDansUnAutreEtat", R.Unit>
-  | R.Enum<"LivraisonIntracommunautaire", R.Unit>;
-export const OperationParticuliere = {
-  CessionDImmobilisation: (v: R.Unit): OperationParticuliere => R.inj("CessionDImmobilisation", v, 0),
-  Importation: (v: R.Unit): OperationParticuliere => R.inj("Importation", v, 1),
-  AchatDePrestationsAUnNonEtabli: (v: R.Unit): OperationParticuliere => R.inj("AchatDePrestationsAUnNonEtabli", v, 2),
-  AcquisitionIntracommunautaire: (v: R.Unit): OperationParticuliere => R.inj("AcquisitionIntracommunautaire", v, 3),
-  AchatAUnNonEtabliArticle283_1: (v: R.Unit): OperationParticuliere => R.inj("AchatAUnNonEtabliArticle283_1", v, 4),
-  PrestationAUnPreneurEtabliALEtranger: (v: R.Unit): OperationParticuliere => R.inj("PrestationAUnPreneurEtabliALEtranger", v, 5),
-  VenteADistanceTaxableDansUnAutreEtat: (v: R.Unit): OperationParticuliere => R.inj("VenteADistanceTaxableDansUnAutreEtat", v, 6),
-  LivraisonIntracommunautaire: (v: R.Unit): OperationParticuliere => R.inj("LivraisonIntracommunautaire", v, 7),
-} as const
+const $P0 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 45, 12, 45, 39, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P1 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 46, 12, 46, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P2 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 47, 12, 47, 43, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P3 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 48, 12, 48, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P4 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 49, 12, 49, 35, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P5 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 59, 12, 59, 18, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P6 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 63, 12, 63, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P7 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 68, 12, 68, 16, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P8 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 268, 22, 268, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P9 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 300, 22, 300, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P10 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 303, 22, 303, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P11 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 348, 22, 348, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P12 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 371, 22, 371, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P13 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 473, 22, 473, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P14 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 498, 22, 498, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 547, 22, 547, 29, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 630, 5, 630, 66, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 631, 39, 631, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 633, 5, 633, 70, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 634, 39, 634, 60, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 638, 45, 638, 77, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 646, 5, 648, 48, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 647, 47, 647, 85, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 655, 5, 682, 19, ["Notice", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 690, 12, 690, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 693, 23, 698, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 699, 3, 699, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 699, 13, 699, 78, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 700, 3, 700, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 701, 3, 701, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 701, 13, 701, 56, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 702, 3, 702, 42, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 706, 12, 706, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 709, 23, 714, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 715, 3, 715, 38, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 719, 12, 719, 13, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 720, 12, 720, 16, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 723, 23, 728, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 729, 3, 729, 35, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 731, 26, 736, 4, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 737, 3, 737, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 741, 12, 741, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 742, 12, 742, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 743, 12, 743, 14, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 746, 24, 746, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 747, 24, 747, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 748, 24, 748, 73, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 749, 3, 749, 26, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 750, 3, 750, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 751, 3, 751, 25, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 755, 12, 755, 19, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P51 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 756, 12, 756, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P52 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 757, 12, 757, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P53 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 758, 12, 758, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P54 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 759, 12, 759, 23, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P55 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 760, 12, 760, 31, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P56 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 761, 12, 761, 28, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P57 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 762, 12, 762, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P58 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 765, 29, 766, 43, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P59 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 767, 3, 767, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P60 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 767, 13, 767, 36, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P61 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 768, 33, 769, 32, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P62 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 770, 3, 770, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P63 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 770, 13, 770, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P64 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 771, 41, 772, 51, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P65 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 773, 33, 774, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P66 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 775, 33, 776, 50, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P67 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 777, 41, 778, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P68 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 779, 38, 780, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P69 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 781, 50, 782, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P70 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 783, 3, 783, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P71 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 783, 13, 783, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P72 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 784, 3, 784, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P73 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 784, 13, 784, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P74 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 785, 3, 785, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P75 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 785, 13, 785, 40, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P76 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 786, 3, 786, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P77 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 786, 13, 786, 48, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P78 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 787, 3, 787, 45, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P79 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 787, 13, 787, 45, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P80 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 788, 3, 788, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P81 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 788, 13, 788, 57, ["Tests", "Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
 
 export interface OperationsRealisees {
   readonly operationsTaxeesArrondies: readonly (R.Money)[];
@@ -188,7 +115,7 @@ export interface AmendeTaxeAutoliquideeNonDeclaree {
 }
 
 export interface LigneDeLOperation {
-  readonly ligne: LigneDuCadreA;
+  readonly ligne: ca3CadreATypes.LigneDuCadreA;
 }
 
 export interface CodeDeCase {
@@ -240,11 +167,11 @@ export interface AmendeTaxeAutoliquideeNonDeclareeIn {
 }
 
 export interface LigneDeLOperationIn {
-  readonly operationIn: OperationParticuliere;
+  readonly operationIn: ca3CadreATypes.OperationParticuliere;
 }
 
 export interface CodeDeCaseIn {
-  readonly ligneIn: LigneDuCadreA;
+  readonly ligneIn: ca3CadreATypes.LigneDuCadreA;
 }
 
 export interface TestArrondisIn {
@@ -365,26 +292,26 @@ export function amendeTaxeAutoliquideeNonDeclaree(amendeTaxeAutoliquideeNonDecla
 }
 
 export function ligneDeLOperation(ligneDeLOperationIn: LigneDeLOperationIn): LigneDeLOperation {
-  let operation!: OperationParticuliere;
-  let ligne!: LigneDuCadreA;
-  let ligne__1!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let operation!: ca3CadreATypes.OperationParticuliere;
+  let ligne!: ca3CadreATypes.LigneDuCadreA;
+  let ligne__1!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne1!: boolean;
-  let ligne__2!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne__2!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne2!: boolean;
-  let ligne__3!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne__3!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne3!: boolean;
-  let ligne__4!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne__4!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne4!: boolean;
-  let ligne__5!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne__5!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne5!: boolean;
-  let ligne__6!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne__6!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne6!: boolean;
-  let ligne__7!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne__7!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne7!: boolean;
-  let ligne__8!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
+  let ligne__8!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
   let ligne8!: boolean;
-  let ligne__9!: R.Option<readonly [LigneDuCadreA, R.SourcePosition]>;
-  let arg!: readonly [LigneDuCadreA, R.SourcePosition];
+  let ligne__9!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
+  let arg!: readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition];
   operation = ligneDeLOperationIn.operationIn;
   if (operation.tag === "CessionDImmobilisation") {
     ligne1 = false;
@@ -630,7 +557,7 @@ export function ligneDeLOperation(ligneDeLOperationIn: LigneDeLOperationIn): Lig
 }
 
 export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
-  let ligne!: LigneDuCadreA;
+  let ligne!: ca3CadreATypes.LigneDuCadreA;
   let code!: R.Integer;
   let code__1!: R.Integer;
   let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
@@ -1160,3 +1087,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Ca3_cadre_a_types.js'

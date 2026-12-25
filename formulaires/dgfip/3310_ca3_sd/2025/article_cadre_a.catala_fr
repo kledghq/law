@@ -1,5 +1,7 @@
 > Module Ca3_2025_cadre_a
 
+> Usage de Ca3_cadre_a_types
+
 ## Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées
 
 _Cerfa n° 10963*30, notice n° 50449#28, impots.gouv.fr, retrieved 2026-12-13: 3310-ca3-sd_4931.pdf, page 2; 3310-ca3-sd_5047.pdf, pages 4 à 7._
@@ -59,59 +61,12 @@ déclaration champ d'application AmendeTaxeAutoliquidéeNonDéclarée:
   entrée base_d_imposition contenu argent
   résultat amende contenu argent
 
-déclaration énumération LigneDuCadreA:
-  -- LigneA1
-  -- LigneA2
-  -- LigneA3
-  -- LigneA4
-  -- LigneA5
-  -- LigneB1
-  -- LigneB2
-  -- LigneB3
-  -- LigneB4
-  -- LigneB5
-  -- LigneE1
-  -- LigneE2
-  -- LigneE3
-  -- LigneE4
-  -- LigneE5
-  -- LigneE6
-  -- LigneF1
-  -- LigneF2
-  -- LigneF3
-  -- LigneF4
-  -- LigneF5
-  -- LigneF6
-  -- LigneF7
-  -- LigneF8
-  -- LigneF9
-
-déclaration énumération OpérationParticulière:
-  # Cession d'immobilisation.
-  -- CessionDImmobilisation
-  # Importation autre que de produits pétroliers.
-  -- Importation
-  # Achat de prestations de services à un prestataire non établi en France,
-  # imposables en France (articles 259-1° et 283-2 du CGI).
-  -- AchatDePrestationsÀUnNonÉtabli
-  # Acquisition intracommunautaire taxable.
-  -- AcquisitionIntracommunautaire
-  # Achat de biens ou de prestations de l'article 259 A du CGI à un
-  # assujetti non établi en France (article 283-1, second alinéa).
-  -- AchatÀUnNonÉtabliArticle283_1
-  # Prestation de services rendue à un preneur établi à l'étranger.
-  -- PrestationÀUnPreneurÉtabliÀLÉtranger
-  # Vente à distance taxable dans l'État membre d'arrivée.
-  -- VenteÀDistanceTaxableDansUnAutreÉtat
-  # Livraison intracommunautaire exonérée à une personne assujettie.
-  -- LivraisonIntracommunautaire
-
 déclaration champ d'application LigneDeLOpération:
-  entrée opération contenu OpérationParticulière
-  résultat ligne contenu LigneDuCadreA
+  entrée opération contenu Ca3_cadre_a_types.OpérationParticulière
+  résultat ligne contenu Ca3_cadre_a_types.LigneDuCadreA
 
 déclaration champ d'application CodeDeCase:
-  entrée ligne contenu LigneDuCadreA
+  entrée ligne contenu Ca3_cadre_a_types.LigneDuCadreA
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
 ```

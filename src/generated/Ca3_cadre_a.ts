@@ -17,95 +17,138 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ca3CadreATypes from "./Ca3_cadre_a_types.js"
 import * as ca3_2025CadreA from "./Ca3_2025_cadre_a.js"
 import * as ca3_2026CadreA from "./Ca3_2026_cadre_a.js"
 
-const $P0 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 18, 12, 18, 22, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P1 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 23, 32, 23, 44, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P2 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 35, 12, 35, 39, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P3 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 36, 12, 36, 29, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P4 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 37, 12, 37, 43, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P5 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 38, 12, 38, 29, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P6 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 39, 12, 39, 35, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P7 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 44, 3, 44, 49, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P8 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 46, 5, 51, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P9 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 53, 5, 58, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P10 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 60, 5, 65, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P11 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 60, 11, 60, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P12 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 63, 13, 63, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P13 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 65, 18, 65, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P14 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 67, 5, 72, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 67, 11, 67, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 70, 13, 70, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 72, 18, 72, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 74, 5, 79, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 74, 11, 74, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 77, 13, 77, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 79, 18, 79, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 81, 5, 86, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 81, 11, 81, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 84, 13, 84, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 86, 18, 86, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 88, 5, 93, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 88, 11, 88, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 91, 13, 91, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 93, 18, 93, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 105, 12, 105, 18, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 110, 3, 110, 49, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 112, 5, 117, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 119, 5, 124, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 126, 5, 131, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 126, 11, 126, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 129, 13, 129, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 131, 18, 131, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 139, 12, 139, 13, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 142, 23, 142, 56, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 143, 3, 143, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 143, 13, 143, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 149, 12, 149, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 150, 12, 150, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 151, 12, 151, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 152, 12, 152, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 155, 28, 161, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 162, 28, 167, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 168, 3, 168, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 168, 13, 168, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 169, 3, 169, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P51 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 170, 3, 170, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P52 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 170, 13, 170, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P53 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 171, 3, 171, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P54 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 172, 3, 172, 76, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P55 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 173, 28, 179, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P56 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 180, 28, 185, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P57 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 186, 3, 186, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P58 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 186, 13, 186, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P59 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 187, 3, 187, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P60 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 188, 3, 188, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P61 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 188, 13, 188, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P62 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 189, 3, 189, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P63 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 190, 3, 190, 76, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P64 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 196, 12, 196, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P65 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 197, 12, 197, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P66 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 198, 12, 198, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P67 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 199, 12, 199, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P68 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 202, 28, 208, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P69 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 209, 28, 214, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P70 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 215, 3, 215, 42, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P71 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 216, 28, 222, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P72 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 223, 28, 228, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P73 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 229, 3, 229, 42, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
-const $P74 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 46, 12, 46, 39, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
-const $P75 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 47, 12, 47, 29, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
-const $P76 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 48, 12, 48, 43, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
-const $P77 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 49, 12, 49, 29, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
-const $P78 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 50, 12, 50, 35, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
-const $P79 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 60, 12, 60, 18, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
-const $P80 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 43, 12, 43, 39, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P81 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 44, 12, 44, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P82 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 45, 12, 45, 43, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P83 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 46, 12, 46, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P84 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 47, 12, 47, 35, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
-const $P85 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 57, 12, 57, 18, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P0 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 22, 12, 22, 22, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P1 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 27, 32, 27, 44, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P2 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 39, 12, 39, 39, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P3 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 40, 12, 40, 29, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P4 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 41, 12, 41, 43, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P5 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 42, 12, 42, 29, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P6 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 43, 12, 43, 35, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P7 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 48, 3, 48, 49, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P8 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 50, 5, 55, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P9 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 57, 5, 62, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P10 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 64, 5, 69, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P11 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 64, 11, 64, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P12 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 67, 13, 67, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P13 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 69, 18, 69, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P14 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 71, 5, 76, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P15 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 71, 11, 71, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P16 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 74, 13, 74, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P17 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 76, 18, 76, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P18 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 78, 5, 83, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P19 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 78, 11, 78, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P20 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 81, 13, 81, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P21 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 83, 18, 83, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P22 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 85, 5, 90, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P23 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 85, 11, 85, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P24 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 88, 13, 88, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P25 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 90, 18, 90, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P26 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 92, 5, 97, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P27 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 92, 11, 92, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P28 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 95, 13, 95, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P29 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 97, 18, 97, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P30 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 109, 12, 109, 18, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P31 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 114, 3, 114, 49, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P32 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 116, 5, 121, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P33 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 123, 5, 128, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P34 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 130, 5, 135, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P35 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 130, 11, 130, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P36 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 133, 13, 133, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P37 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 135, 18, 135, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P38 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 144, 12, 144, 17, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P39 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 149, 3, 149, 49, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P40 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 151, 5, 153, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P41 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 155, 5, 157, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P42 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 159, 5, 164, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P43 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 159, 11, 159, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P44 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 162, 13, 162, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P45 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 164, 18, 164, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P46 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 173, 12, 173, 16, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P47 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 178, 3, 178, 49, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P48 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 180, 5, 182, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P49 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 184, 5, 186, 20, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P50 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 188, 5, 193, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P51 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 188, 11, 188, 21, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P52 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 191, 13, 191, 23, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P53 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 193, 18, 193, 28, ["Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P54 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 201, 12, 201, 13, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P55 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 204, 23, 204, 56, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P56 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 205, 3, 205, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P57 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 205, 13, 205, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P58 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 211, 12, 211, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P59 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 212, 12, 212, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P60 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 213, 12, 213, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P61 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 214, 12, 214, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P62 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 217, 28, 223, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P63 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 224, 28, 229, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P64 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 230, 3, 230, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P65 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 230, 13, 230, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P66 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 231, 3, 231, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P67 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 232, 3, 232, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P68 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 232, 13, 232, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P69 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 233, 3, 233, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P70 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 234, 3, 234, 76, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P71 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 235, 28, 241, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P72 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 242, 28, 247, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P73 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 248, 3, 248, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P74 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 248, 13, 248, 84, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P75 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 249, 3, 249, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P76 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 250, 3, 250, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P77 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 250, 13, 250, 92, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P78 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 251, 3, 251, 64, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P79 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 252, 3, 252, 76, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P80 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 258, 12, 258, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P81 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 259, 12, 259, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P82 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 260, 12, 260, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P83 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 261, 12, 261, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P84 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 264, 28, 270, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P85 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 271, 28, 276, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P86 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 277, 3, 277, 42, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P87 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 278, 28, 284, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P88 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 285, 28, 290, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P89 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 291, 3, 291, 42, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P90 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 297, 12, 297, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P91 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 298, 12, 298, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P92 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 299, 12, 299, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P93 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 300, 12, 300, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P94 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 303, 28, 306, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P95 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 307, 28, 309, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P96 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 310, 3, 310, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P97 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 310, 13, 310, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P98 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 311, 28, 314, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P99 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 315, 28, 317, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P100 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 318, 3, 318, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P101 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 318, 13, 318, 40, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P102 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 324, 12, 324, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P103 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 325, 12, 325, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P104 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 326, 12, 326, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P105 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 327, 12, 327, 18, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P106 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 330, 28, 333, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P107 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 334, 28, 336, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P108 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 337, 3, 337, 38, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P109 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 338, 28, 341, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P110 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 342, 28, 344, 4, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P111 = R.pos("formulaires/dgfip/3310_ca3_sd/article_cadre_a.catala_fr", 345, 3, 345, 38, ["Tests", "Formulaire n° 3310-CA3-SD, cadre A : Montant des opérations réalisées, par millésime"])
+const $P112 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 48, 12, 48, 39, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P113 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 49, 12, 49, 29, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P114 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 50, 12, 50, 43, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P115 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 51, 12, 51, 29, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P116 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 52, 12, 52, 35, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P117 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 62, 12, 62, 18, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P118 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 66, 12, 66, 17, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P119 = R.pos("formulaires/dgfip/3310_ca3_sd/2025/article_cadre_a.catala_fr", 71, 12, 71, 16, ["Formulaire n° 3310-CA3-SD 2025, cadre A : Montant des opérations réalisées"])
+const $P120 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 45, 12, 45, 39, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P121 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 46, 12, 46, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P122 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 47, 12, 47, 43, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P123 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 48, 12, 48, 29, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P124 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 49, 12, 49, 35, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P125 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 59, 12, 59, 18, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P126 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 63, 12, 63, 17, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
+const $P127 = R.pos("formulaires/dgfip/3310_ca3_sd/2026/article_cadre_a.catala_fr", 68, 12, 68, 16, ["Formulaire n° 3310-CA3-SD 2026, cadre A : Montant des opérations réalisées"])
 
 export interface MillesimesDisponibles {
   readonly millesimes: readonly (R.Integer)[];
@@ -121,6 +164,14 @@ export interface OperationsRealisees {
 
 export interface AmendeTaxeAutoliquideeNonDeclaree {
   readonly amende: R.Money;
+}
+
+export interface LigneDeLOperation {
+  readonly ligne: ca3CadreATypes.LigneDuCadreA;
+}
+
+export interface CodeDeCase {
+  readonly code: R.Integer;
 }
 
 export interface TestMillesimesDisponibles {
@@ -139,6 +190,20 @@ export interface TestAmendeTaxeAutoliquideeNonDeclaree {
   readonly m2025: ca3_2025CadreA.AmendeTaxeAutoliquideeNonDeclaree;
   readonly d2026: AmendeTaxeAutoliquideeNonDeclaree;
   readonly m2026: ca3_2026CadreA.AmendeTaxeAutoliquideeNonDeclaree;
+}
+
+export interface TestLigneDeLOperation {
+  readonly d2025: LigneDeLOperation;
+  readonly m2025: ca3_2025CadreA.LigneDeLOperation;
+  readonly d2026: LigneDeLOperation;
+  readonly m2026: ca3_2026CadreA.LigneDeLOperation;
+}
+
+export interface TestCodeDeCase {
+  readonly d2025: CodeDeCase;
+  readonly m2025: ca3_2025CadreA.CodeDeCase;
+  readonly d2026: CodeDeCase;
+  readonly m2026: ca3_2026CadreA.CodeDeCase;
 }
 
 export interface MillesimesDisponiblesIn {
@@ -160,6 +225,16 @@ export interface AmendeTaxeAutoliquideeNonDeclareeIn {
   readonly baseDImpositionIn: R.Money;
 }
 
+export interface LigneDeLOperationIn {
+  readonly millesimeIn: R.Integer;
+  readonly operationIn: ca3CadreATypes.OperationParticuliere;
+}
+
+export interface CodeDeCaseIn {
+  readonly millesimeIn: R.Integer;
+  readonly ligneIn: ca3CadreATypes.LigneDuCadreA;
+}
+
 export interface TestMillesimesDisponiblesIn {
 }
 
@@ -169,7 +244,13 @@ export interface TestOperationsRealiseesIn {
 export interface TestAmendeTaxeAutoliquideeNonDeclareeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85];
+export interface TestLigneDeLOperationIn {
+}
+
+export interface TestCodeDeCaseIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127];
 
 export function millesimesDisponibles(millesimesDisponiblesIn: MillesimesDisponiblesIn): MillesimesDisponibles {
   let millesimes!: readonly (R.Integer)[];
@@ -510,6 +591,158 @@ export function amendeTaxeAutoliquideeNonDeclaree(amendeTaxeAutoliquideeNonDecla
   return { amende: amende };
 }
 
+export function ligneDeLOperation(ligneDeLOperationIn: LigneDeLOperationIn): LigneDeLOperation {
+  let millesime!: R.Integer;
+  let operation!: ca3CadreATypes.OperationParticuliere;
+  let champ2025!: R.Option<readonly [R.Option<ca3_2025CadreA.LigneDeLOperation>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<ca3_2025CadreA.LigneDeLOperation>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<ca3_2026CadreA.LigneDeLOperation>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<ca3_2026CadreA.LigneDeLOperation>;
+  let ligne!: ca3CadreATypes.LigneDuCadreA;
+  let ligne__1!: ca3CadreATypes.LigneDuCadreA;
+  let ligne1!: R.Option<ca3_2025CadreA.LigneDeLOperation>;
+  let arg!: any;
+  let ligne1__1!: R.Option<ca3_2026CadreA.LigneDeLOperation>;
+  let r!: any;
+  let ligne__2!: R.Option<readonly [ca3CadreATypes.LigneDuCadreA, R.SourcePosition]>;
+  millesime = ligneDeLOperationIn.millesimeIn;
+  operation = ligneDeLOperationIn.operationIn;
+  if ((millesime === BigInt(2025))) {
+    result = ca3_2025CadreA.ligneDeLOperation({ operationIn: operation });
+    result1 = { ligne: result.ligne };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[40]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = ca3_2026CadreA.ligneDeLOperation({ operationIn: operation });
+    result1 = { ligne: result.ligne };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[41]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    ligne1 = arg[0];
+  }
+  if (ligne1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[44]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      ligne1__1 = arg[0];
+    }
+    if (ligne1__1.tag === "Absent") {
+      R.error("Impossible", loc[45]);
+    }
+    else if (ligne1__1.tag === "Present") {
+      r = ligne1__1.value;
+      ligne__1 = r.ligne;
+    }
+  }
+  else if (ligne1.tag === "Present") {
+    r = ligne1.value;
+    ligne__1 = r.ligne;
+  }
+  ligne__2 = R.present([ligne__1, loc[42]] as const);
+  if (ligne__2.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (ligne__2.tag === "Present") {
+    arg = ligne__2.value;
+    ligne = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[39]);
+  }
+  return { ligne: ligne };
+}
+
+export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
+  let millesime!: R.Integer;
+  let ligne!: ca3CadreATypes.LigneDuCadreA;
+  let champ2025!: R.Option<readonly [R.Option<ca3_2025CadreA.CodeDeCase>, R.SourcePosition]>;
+  let champ2025__1!: R.Option<ca3_2025CadreA.CodeDeCase>;
+  let result!: any;
+  let result1!: any;
+  let champ2026!: R.Option<readonly [R.Option<ca3_2026CadreA.CodeDeCase>, R.SourcePosition]>;
+  let champ2026__1!: R.Option<ca3_2026CadreA.CodeDeCase>;
+  let code!: R.Integer;
+  let code__1!: R.Integer;
+  let code1!: R.Option<ca3_2025CadreA.CodeDeCase>;
+  let arg!: any;
+  let code1__1!: R.Option<ca3_2026CadreA.CodeDeCase>;
+  let r!: any;
+  let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  millesime = codeDeCaseIn.millesimeIn;
+  ligne = codeDeCaseIn.ligneIn;
+  if ((millesime === BigInt(2025))) {
+    result = ca3_2025CadreA.codeDeCase({ ligneIn: ligne });
+    result1 = { code: result.code };
+    champ2025__1 = R.present(result1);
+  } else {
+     champ2025__1 = R.absent;
+  }
+  champ2025 = R.present([champ2025__1, loc[48]] as const);
+  if ((millesime === BigInt(2026))) {
+    result = ca3_2026CadreA.codeDeCase({ ligneIn: ligne });
+    result1 = { code: result.code };
+    champ2026__1 = R.present(result1);
+  } else {
+     champ2026__1 = R.absent;
+  }
+  champ2026 = R.present([champ2026__1, loc[49]] as const);
+  if (champ2025.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (champ2025.tag === "Present") {
+    arg = champ2025.value;
+    code1 = arg[0];
+  }
+  if (code1.tag === "Absent") {
+    if (champ2026.tag === "Absent") {
+      R.error("NoValue", loc[52]);
+    }
+    else if (champ2026.tag === "Present") {
+      arg = champ2026.value;
+      code1__1 = arg[0];
+    }
+    if (code1__1.tag === "Absent") {
+      R.error("Impossible", loc[53]);
+    }
+    else if (code1__1.tag === "Present") {
+      r = code1__1.value;
+      code__1 = r.code;
+    }
+  }
+  else if (code1.tag === "Present") {
+    r = code1.value;
+    code__1 = r.code;
+  }
+  code__2 = R.present([code__1, loc[50]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  if ((!((millesime === BigInt(2025)) || (millesime === BigInt(2026))))) {
+    millesime;
+    R.error("AssertionFailed", loc[47]);
+  }
+  return { code: code };
+}
+
 export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMillesimesDisponiblesIn): TestMillesimesDisponibles {
   let r!: MillesimesDisponibles;
   let result!: MillesimesDisponibles;
@@ -518,17 +751,17 @@ export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMille
   let arg!: readonly [MillesimesDisponibles, R.SourcePosition];
   result = millesimesDisponibles({  });
   result1 = { millesimes: result.millesimes };
-  r__1 = R.present([result1, loc[39]] as const);
+  r__1 = R.present([result1, loc[55]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[54]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[41], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
+  if ((!R.eq(loc[57], r.millesimes, [BigInt(2025), BigInt(2026)]))) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { r: r };
 }
@@ -553,9 +786,9 @@ export function testOperationsRealisees(testOperationsRealiseesIn: TestOperation
   let m2026__1!: R.Option<readonly [ca3_2026CadreA.OperationsRealisees, R.SourcePosition]>;
   result = operationsRealisees({ millesimeIn: BigInt(2025), operationsTaxeesIn: [BigInt(3000000000)], ligneB5In: BigInt(3000000000), operationsNonTaxeesIn: [BigInt(3000000000)], ligneF8In: BigInt(3000000000) });
   result1 = { operationsTaxeesArrondies: result.operationsTaxeesArrondies, ligneB5Arrondie: result.ligneB5Arrondie, operationsNonTaxeesArrondies: result.operationsNonTaxeesArrondies, ligneF8Arrondie: result.ligneF8Arrondie, regularisationNegative: result.regularisationNegative };
-  d2025__1 = R.present([result1, loc[46]] as const);
+  d2025__1 = R.present([result1, loc[62]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[58]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -563,9 +796,9 @@ export function testOperationsRealisees(testOperationsRealiseesIn: TestOperation
   }
   result__1 = ca3_2025CadreA.operationsRealisees({ operationsTaxeesIn: [BigInt(3000000000)], ligneB5In: BigInt(3000000000), operationsNonTaxeesIn: [BigInt(3000000000)], ligneF8In: BigInt(3000000000) });
   result1__1 = { operationsTaxeesArrondies: result__1.operationsTaxeesArrondies, ligneB5Arrondie: result__1.ligneB5Arrondie, operationsNonTaxeesArrondies: result__1.operationsNonTaxeesArrondies, ligneF8Arrondie: result__1.ligneF8Arrondie, regularisationNegative: result__1.regularisationNegative };
-  m2025__1 = R.present([result1__1, loc[47]] as const);
+  m2025__1 = R.present([result1__1, loc[63]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[59]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -573,9 +806,9 @@ export function testOperationsRealisees(testOperationsRealiseesIn: TestOperation
   }
   result__2 = operationsRealisees({ millesimeIn: BigInt(2026), operationsTaxeesIn: [BigInt(3000000000)], ligneB5In: BigInt(3000000000), operationsNonTaxeesIn: [BigInt(3000000000)], ligneF8In: BigInt(3000000000) });
   result1__2 = { operationsTaxeesArrondies: result__2.operationsTaxeesArrondies, ligneB5Arrondie: result__2.ligneB5Arrondie, operationsNonTaxeesArrondies: result__2.operationsNonTaxeesArrondies, ligneF8Arrondie: result__2.ligneF8Arrondie, regularisationNegative: result__2.regularisationNegative };
-  d2026__1 = R.present([result1__2, loc[55]] as const);
+  d2026__1 = R.present([result1__2, loc[71]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[60]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -583,63 +816,63 @@ export function testOperationsRealisees(testOperationsRealiseesIn: TestOperation
   }
   result__3 = ca3_2026CadreA.operationsRealisees({ operationsTaxeesIn: [BigInt(3000000000)], ligneB5In: BigInt(3000000000), operationsNonTaxeesIn: [BigInt(3000000000)], ligneF8In: BigInt(3000000000) });
   result1__3 = { operationsTaxeesArrondies: result__3.operationsTaxeesArrondies, ligneB5Arrondie: result__3.ligneB5Arrondie, operationsNonTaxeesArrondies: result__3.operationsNonTaxeesArrondies, ligneF8Arrondie: result__3.ligneF8Arrondie, regularisationNegative: result__3.regularisationNegative };
-  m2026__1 = R.present([result1__3, loc[56]] as const);
+  m2026__1 = R.present([result1__3, loc[72]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[45]);
+    R.error("NoValue", loc[61]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
     m2026 = arg[0];
   }
-  if ((!R.eq(loc[49], d2025.operationsTaxeesArrondies, m2025.operationsTaxeesArrondies))) {
+  if ((!R.eq(loc[65], d2025.operationsTaxeesArrondies, m2025.operationsTaxeesArrondies))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(d2025.ligneB5Arrondie === m2025.ligneB5Arrondie))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[66]);
   }
-  if ((!R.eq(loc[52], d2025.operationsNonTaxeesArrondies, m2025.operationsNonTaxeesArrondies))) {
+  if ((!R.eq(loc[68], d2025.operationsNonTaxeesArrondies, m2025.operationsNonTaxeesArrondies))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(d2025.ligneF8Arrondie === m2025.ligneF8Arrondie))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(d2025.regularisationNegative === m2025.regularisationNegative))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[70]);
   }
-  if ((!R.eq(loc[58], d2026.operationsTaxeesArrondies, m2026.operationsTaxeesArrondies))) {
+  if ((!R.eq(loc[74], d2026.operationsTaxeesArrondies, m2026.operationsTaxeesArrondies))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(d2026.ligneB5Arrondie === m2026.ligneB5Arrondie))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[75]);
   }
-  if ((!R.eq(loc[61], d2026.operationsNonTaxeesArrondies, m2026.operationsNonTaxeesArrondies))) {
+  if ((!R.eq(loc[77], d2026.operationsNonTaxeesArrondies, m2026.operationsNonTaxeesArrondies))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(d2026.ligneF8Arrondie === m2026.ligneF8Arrondie))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(d2026.regularisationNegative === m2026.regularisationNegative))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[79]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -664,9 +897,9 @@ export function testAmendeTaxeAutoliquideeNonDeclaree(testAmendeTaxeAutoliquidee
   let m2026__1!: R.Option<readonly [ca3_2026CadreA.AmendeTaxeAutoliquideeNonDeclaree, R.SourcePosition]>;
   result = amendeTaxeAutoliquideeNonDeclaree({ millesimeIn: BigInt(2025), droitsADeductionNonDeclaresIn: BigInt(3000000000), livraisonASoiMemeIn: true, coutsNonGrevesIn: BigInt(3000000000), baseDImpositionIn: BigInt(3000000000) });
   result1 = { amende: result.amende };
-  d2025__1 = R.present([result1, loc[68]] as const);
+  d2025__1 = R.present([result1, loc[84]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[80]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -674,9 +907,9 @@ export function testAmendeTaxeAutoliquideeNonDeclaree(testAmendeTaxeAutoliquidee
   }
   result__1 = ca3_2025CadreA.amendeTaxeAutoliquideeNonDeclaree({ droitsADeductionNonDeclaresIn: BigInt(3000000000), livraisonASoiMemeIn: true, coutsNonGrevesIn: BigInt(3000000000), baseDImpositionIn: BigInt(3000000000) });
   result1__1 = { amende: result__1.amende };
-  m2025__1 = R.present([result1__1, loc[69]] as const);
+  m2025__1 = R.present([result1__1, loc[85]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[81]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -684,9 +917,9 @@ export function testAmendeTaxeAutoliquideeNonDeclaree(testAmendeTaxeAutoliquidee
   }
   result__2 = amendeTaxeAutoliquideeNonDeclaree({ millesimeIn: BigInt(2026), droitsADeductionNonDeclaresIn: BigInt(3000000000), livraisonASoiMemeIn: true, coutsNonGrevesIn: BigInt(3000000000), baseDImpositionIn: BigInt(3000000000) });
   result1__2 = { amende: result__2.amende };
-  d2026__1 = R.present([result1__2, loc[71]] as const);
+  d2026__1 = R.present([result1__2, loc[87]] as const);
   if (d2026__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[82]);
   }
   else if (d2026__1.tag === "Present") {
     arg = d2026__1.value;
@@ -694,9 +927,9 @@ export function testAmendeTaxeAutoliquideeNonDeclaree(testAmendeTaxeAutoliquidee
   }
   result__3 = ca3_2026CadreA.amendeTaxeAutoliquideeNonDeclaree({ droitsADeductionNonDeclaresIn: BigInt(3000000000), livraisonASoiMemeIn: true, coutsNonGrevesIn: BigInt(3000000000), baseDImpositionIn: BigInt(3000000000) });
   result1__3 = { amende: result__3.amende };
-  m2026__1 = R.present([result1__3, loc[72]] as const);
+  m2026__1 = R.present([result1__3, loc[88]] as const);
   if (m2026__1.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[83]);
   }
   else if (m2026__1.tag === "Present") {
     arg = m2026__1.value;
@@ -705,12 +938,154 @@ export function testAmendeTaxeAutoliquideeNonDeclaree(testAmendeTaxeAutoliquidee
   if ((!(d2025.amende === m2025.amende))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!(d2026.amende === m2026.amende))) {
     m2026;
     d2026;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[89]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testLigneDeLOperation(testLigneDeLOperationIn: TestLigneDeLOperationIn): TestLigneDeLOperation {
+  let d2025!: LigneDeLOperation;
+  let result!: LigneDeLOperation;
+  let result1!: LigneDeLOperation;
+  let d2025__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: ca3_2025CadreA.LigneDeLOperation;
+  let result__1!: ca3_2025CadreA.LigneDeLOperation;
+  let result1__1!: ca3_2025CadreA.LigneDeLOperation;
+  let m2025__1!: R.Option<readonly [ca3_2025CadreA.LigneDeLOperation, R.SourcePosition]>;
+  let d2026!: LigneDeLOperation;
+  let result__2!: LigneDeLOperation;
+  let result1__2!: LigneDeLOperation;
+  let d2026__1!: R.Option<readonly [LigneDeLOperation, R.SourcePosition]>;
+  let m2026!: ca3_2026CadreA.LigneDeLOperation;
+  let result__3!: ca3_2026CadreA.LigneDeLOperation;
+  let result1__3!: ca3_2026CadreA.LigneDeLOperation;
+  let m2026__1!: R.Option<readonly [ca3_2026CadreA.LigneDeLOperation, R.SourcePosition]>;
+  result = ligneDeLOperation({ millesimeIn: BigInt(2025), operationIn: R.inj("CessionDImmobilisation", R.UNIT, 0) });
+  result1 = { ligne: result.ligne };
+  d2025__1 = R.present([result1, loc[94]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[90]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = ca3_2025CadreA.ligneDeLOperation({ operationIn: R.inj("CessionDImmobilisation", R.UNIT, 0) });
+  result1__1 = { ligne: result__1.ligne };
+  m2025__1 = R.present([result1__1, loc[95]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[91]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = ligneDeLOperation({ millesimeIn: BigInt(2026), operationIn: R.inj("CessionDImmobilisation", R.UNIT, 0) });
+  result1__2 = { ligne: result__2.ligne };
+  d2026__1 = R.present([result1__2, loc[98]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[92]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = ca3_2026CadreA.ligneDeLOperation({ operationIn: R.inj("CessionDImmobilisation", R.UNIT, 0) });
+  result1__3 = { ligne: result__3.ligne };
+  m2026__1 = R.present([result1__3, loc[99]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[93]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!R.eq(loc[97], d2025.ligne, m2025.ligne))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[96]);
+  }
+  if ((!R.eq(loc[101], d2026.ligne, m2026.ligne))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[100]);
+  }
+  return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
+}
+
+export function testCodeDeCase(testCodeDeCaseIn: TestCodeDeCaseIn): TestCodeDeCase {
+  let d2025!: CodeDeCase;
+  let result!: CodeDeCase;
+  let result1!: CodeDeCase;
+  let d2025__1!: R.Option<readonly [CodeDeCase, R.SourcePosition]>;
+  let arg!: any;
+  let m2025!: ca3_2025CadreA.CodeDeCase;
+  let result__1!: ca3_2025CadreA.CodeDeCase;
+  let result1__1!: ca3_2025CadreA.CodeDeCase;
+  let m2025__1!: R.Option<readonly [ca3_2025CadreA.CodeDeCase, R.SourcePosition]>;
+  let d2026!: CodeDeCase;
+  let result__2!: CodeDeCase;
+  let result1__2!: CodeDeCase;
+  let d2026__1!: R.Option<readonly [CodeDeCase, R.SourcePosition]>;
+  let m2026!: ca3_2026CadreA.CodeDeCase;
+  let result__3!: ca3_2026CadreA.CodeDeCase;
+  let result1__3!: ca3_2026CadreA.CodeDeCase;
+  let m2026__1!: R.Option<readonly [ca3_2026CadreA.CodeDeCase, R.SourcePosition]>;
+  result = codeDeCase({ millesimeIn: BigInt(2025), ligneIn: R.inj("LigneA1", R.UNIT, 0) });
+  result1 = { code: result.code };
+  d2025__1 = R.present([result1, loc[106]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[102]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__1 = ca3_2025CadreA.codeDeCase({ ligneIn: R.inj("LigneA1", R.UNIT, 0) });
+  result1__1 = { code: result__1.code };
+  m2025__1 = R.present([result1__1, loc[107]] as const);
+  if (m2025__1.tag === "Absent") {
+    R.error("NoValue", loc[103]);
+  }
+  else if (m2025__1.tag === "Present") {
+    arg = m2025__1.value;
+    m2025 = arg[0];
+  }
+  result__2 = codeDeCase({ millesimeIn: BigInt(2026), ligneIn: R.inj("LigneA1", R.UNIT, 0) });
+  result1__2 = { code: result__2.code };
+  d2026__1 = R.present([result1__2, loc[109]] as const);
+  if (d2026__1.tag === "Absent") {
+    R.error("NoValue", loc[104]);
+  }
+  else if (d2026__1.tag === "Present") {
+    arg = d2026__1.value;
+    d2026 = arg[0];
+  }
+  result__3 = ca3_2026CadreA.codeDeCase({ ligneIn: R.inj("LigneA1", R.UNIT, 0) });
+  result1__3 = { code: result__3.code };
+  m2026__1 = R.present([result1__3, loc[110]] as const);
+  if (m2026__1.tag === "Absent") {
+    R.error("NoValue", loc[105]);
+  }
+  else if (m2026__1.tag === "Present") {
+    arg = m2026__1.value;
+    m2026 = arg[0];
+  }
+  if ((!(d2025.code === m2025.code))) {
+    m2025;
+    d2025;
+    R.error("AssertionFailed", loc[108]);
+  }
+  if ((!(d2026.code === m2026.code))) {
+    m2026;
+    d2026;
+    R.error("AssertionFailed", loc[111]);
   }
   return { d2025: d2025, m2025: m2025, d2026: d2026, m2026: m2026 };
 }
@@ -752,25 +1127,25 @@ export const __tests: Record<string, () => unknown> = {
       testOperationsRealisees1;
       R.error("AssertionFailed", loc[6], "Automatic test for régularisation_négative: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[74], testOperationsRealisees1.m2025.operationsTaxeesArrondies, [BigInt(3000000000)]))) {
+    if ((!R.eq(loc[112], testOperationsRealisees1.m2025.operationsTaxeesArrondies, [BigInt(3000000000)]))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[74], "Automatic test for opérations_taxées_arrondies: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[112], "Automatic test for opérations_taxées_arrondies: inconsistency between interpreter and runtime detected");
     }
     if ((!(testOperationsRealisees1.m2025.ligneB5Arrondie === BigInt(3000000000)))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[75], "Automatic test for ligne_b5_arrondie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[113], "Automatic test for ligne_b5_arrondie: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[76], testOperationsRealisees1.m2025.operationsNonTaxeesArrondies, [BigInt(3000000000)]))) {
+    if ((!R.eq(loc[114], testOperationsRealisees1.m2025.operationsNonTaxeesArrondies, [BigInt(3000000000)]))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[76], "Automatic test for opérations_non_taxées_arrondies: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[114], "Automatic test for opérations_non_taxées_arrondies: inconsistency between interpreter and runtime detected");
     }
     if ((!(testOperationsRealisees1.m2025.ligneF8Arrondie === BigInt(3000000000)))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[77], "Automatic test for ligne_f8_arrondie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[115], "Automatic test for ligne_f8_arrondie: inconsistency between interpreter and runtime detected");
     }
     if ((!(testOperationsRealisees1.m2025.regularisationNegative === false))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[78], "Automatic test for régularisation_négative: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[116], "Automatic test for régularisation_négative: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[2], testOperationsRealisees1.d2026.operationsTaxeesArrondies, [BigInt(3000000000)]))) {
       testOperationsRealisees1;
@@ -792,25 +1167,25 @@ export const __tests: Record<string, () => unknown> = {
       testOperationsRealisees1;
       R.error("AssertionFailed", loc[6], "Automatic test for régularisation_négative: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[80], testOperationsRealisees1.m2026.operationsTaxeesArrondies, [BigInt(3000000000)]))) {
+    if ((!R.eq(loc[120], testOperationsRealisees1.m2026.operationsTaxeesArrondies, [BigInt(3000000000)]))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[80], "Automatic test for opérations_taxées_arrondies: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[120], "Automatic test for opérations_taxées_arrondies: inconsistency between interpreter and runtime detected");
     }
     if ((!(testOperationsRealisees1.m2026.ligneB5Arrondie === BigInt(3000000000)))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[81], "Automatic test for ligne_b5_arrondie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[121], "Automatic test for ligne_b5_arrondie: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[82], testOperationsRealisees1.m2026.operationsNonTaxeesArrondies, [BigInt(3000000000)]))) {
+    if ((!R.eq(loc[122], testOperationsRealisees1.m2026.operationsNonTaxeesArrondies, [BigInt(3000000000)]))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[82], "Automatic test for opérations_non_taxées_arrondies: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[122], "Automatic test for opérations_non_taxées_arrondies: inconsistency between interpreter and runtime detected");
     }
     if ((!(testOperationsRealisees1.m2026.ligneF8Arrondie === BigInt(3000000000)))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[83], "Automatic test for ligne_f8_arrondie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[123], "Automatic test for ligne_f8_arrondie: inconsistency between interpreter and runtime detected");
     }
     if ((!(testOperationsRealisees1.m2026.regularisationNegative === false))) {
       testOperationsRealisees1;
-      R.error("AssertionFailed", loc[84], "Automatic test for régularisation_négative: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[124], "Automatic test for régularisation_négative: inconsistency between interpreter and runtime detected");
     }
     testOperationsRealiseesTest = testOperationsRealisees1;
     return testOperationsRealiseesTest;
@@ -825,7 +1200,7 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testAmendeTaxeAutoliquideeNonDeclaree1.m2025.amende === BigInt(150000000)))) {
       testAmendeTaxeAutoliquideeNonDeclaree1;
-      R.error("AssertionFailed", loc[79], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[117], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAmendeTaxeAutoliquideeNonDeclaree1.d2026.amende === BigInt(150000000)))) {
       testAmendeTaxeAutoliquideeNonDeclaree1;
@@ -833,10 +1208,56 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testAmendeTaxeAutoliquideeNonDeclaree1.m2026.amende === BigInt(150000000)))) {
       testAmendeTaxeAutoliquideeNonDeclaree1;
-      R.error("AssertionFailed", loc[85], "Automatic test for amende: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[125], "Automatic test for amende: inconsistency between interpreter and runtime detected");
     }
     testAmendeTaxeAutoliquideeNonDeclareeTest = testAmendeTaxeAutoliquideeNonDeclaree1;
     return testAmendeTaxeAutoliquideeNonDeclareeTest;
+  },
+  "TestLigneDeLOpération": () => {
+    let testLigneDeLOperation1!: TestLigneDeLOperation;
+    let testLigneDeLOperationTest!: TestLigneDeLOperation;
+    testLigneDeLOperation1 = testLigneDeLOperation({  });
+    if ((!R.eq(loc[38], testLigneDeLOperation1.d2025.ligne, R.inj("LigneA2", R.UNIT, 1)))) {
+      testLigneDeLOperation1;
+      R.error("AssertionFailed", loc[38], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[118], testLigneDeLOperation1.m2025.ligne, R.inj("LigneA2", R.UNIT, 1)))) {
+      testLigneDeLOperation1;
+      R.error("AssertionFailed", loc[118], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[38], testLigneDeLOperation1.d2026.ligne, R.inj("LigneA2", R.UNIT, 1)))) {
+      testLigneDeLOperation1;
+      R.error("AssertionFailed", loc[38], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[126], testLigneDeLOperation1.m2026.ligne, R.inj("LigneA2", R.UNIT, 1)))) {
+      testLigneDeLOperation1;
+      R.error("AssertionFailed", loc[126], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    testLigneDeLOperationTest = testLigneDeLOperation1;
+    return testLigneDeLOperationTest;
+  },
+  "TestCodeDeCase": () => {
+    let testCodeDeCase1!: TestCodeDeCase;
+    let testCodeDeCaseTest!: TestCodeDeCase;
+    testCodeDeCase1 = testCodeDeCase({  });
+    if ((!(testCodeDeCase1.d2025.code === BigInt(979)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[46], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodeDeCase1.m2025.code === BigInt(979)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[119], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodeDeCase1.d2026.code === BigInt(979)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[46], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodeDeCase1.m2026.code === BigInt(979)))) {
+      testCodeDeCase1;
+      R.error("AssertionFailed", loc[127], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    testCodeDeCaseTest = testCodeDeCase1;
+    return testCodeDeCaseTest;
   },
 }
 
