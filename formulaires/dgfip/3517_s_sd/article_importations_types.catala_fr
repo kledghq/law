@@ -1,0 +1,15 @@
+> Module Ca12_importations_types
+
+## Formulaire n° 3517-S-SD, importations : Entreprises réalisant des importations, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca12_2025_importations, Ca12_2026_importations) les prend ici, de sorte qu'un
+champ d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération Formulaire:
+  # Déclaration n° 3310-CA3-SD, régime réel normal.
+  -- DéclarationDuRégimeRéelNormal
+```

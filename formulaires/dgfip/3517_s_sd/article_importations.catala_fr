@@ -1,0 +1,99 @@
+> Module Ca12_importations
+
+> Usage de Ca12_importations_types
+
+> Usage de Ca12_2025_importations
+
+> Usage de Ca12_2026_importations
+
+## Formulaire n° 3517-S-SD, importations : Entreprises réalisant des importations, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(Ca12_2025_importations, Ca12_2026_importations). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ca12_importations_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application DéclarationDesImportations:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de Ca12_2025_importations.DéclarationDesImportations
+  interne champ_2026 contenu optionnel de Ca12_2026_importations.DéclarationDesImportations
+  résultat ligne_de_la_ca12 contenu booléen
+  résultat formulaire contenu Ca12_importations_types.Formulaire
+```
+
+```catala
+champ d'application DéclarationDesImportations:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_importations.DéclarationDesImportations avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_importations.DéclarationDesImportations avec {
+    }) sinon Absent
+  définition ligne_de_la_ca12 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_de_la_ca12
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_de_la_ca12
+      -- Absent: impossible
+  définition formulaire égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.formulaire
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.formulaire
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDesImportations:
+  résultat d_2025 contenu DéclarationDesImportations
+  résultat m_2025 contenu Ca12_2025_importations.DéclarationDesImportations
+  résultat d_2026 contenu DéclarationDesImportations
+  résultat m_2026 contenu Ca12_2026_importations.DéclarationDesImportations
+
+champ d'application TestDéclarationDesImportations:
+  définition d_2025 égal à résultat de DéclarationDesImportations avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de Ca12_2025_importations.DéclarationDesImportations avec {
+  }
+  assertion d_2025.ligne_de_la_ca12 = m_2025.ligne_de_la_ca12
+  assertion d_2025.formulaire = m_2025.formulaire
+  définition d_2026 égal à résultat de DéclarationDesImportations avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de Ca12_2026_importations.DéclarationDesImportations avec {
+  }
+  assertion d_2026.ligne_de_la_ca12 = m_2026.ligne_de_la_ca12
+  assertion d_2026.formulaire = m_2026.formulaire
+```
