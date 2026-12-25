@@ -17,155 +17,108 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as f2033_2033ETypes from "./F2033_2033_e_types.js"
 import * as f2033_2026Arrondis from "./F2033_2026_arrondis.js"
 import * as cgi1586Quinquies from "./Cgi_1586_quinquies.js"
 
-const $P0 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 39, 11, 39, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P1 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 40, 12, 40, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P2 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 41, 12, 41, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P3 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 42, 12, 42, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P4 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 43, 12, 43, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P5 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 44, 12, 44, 26, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P6 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 45, 12, 45, 27, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P7 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 94, 12, 94, 17, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P8 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 100, 5, 100, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P9 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 103, 5, 103, 101, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P10 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 105, 5, 105, 98, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P11 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 107, 5, 107, 90, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P12 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 110, 31, 110, 64, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P13 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 115, 5, 115, 77, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P14 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 120, 37, 120, 58, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P15 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 128, 35, 167, 4, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P16 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 170, 5, 177, 98, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P17 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 171, 25, 171, 38, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P18 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 871, 12, 871, 30, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P19 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 873, 12, 873, 27, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P20 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 875, 12, 875, 19, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P21 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 880, 40, 880, 67, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P22 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 881, 37, 881, 82, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P23 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 882, 29, 882, 110, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 942, 11, 942, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 943, 12, 943, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 944, 12, 944, 29, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 945, 12, 945, 33, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 946, 12, 946, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 947, 12, 947, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 948, 12, 948, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 950, 12, 950, 28, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P32 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 956, 5, 956, 97, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P33 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 961, 5, 965, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 963, 7, 965, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P35 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 968, 5, 968, 79, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 973, 5, 982, 40, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P37 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 987, 5, 992, 39, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P38 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 994, 31, 994, 71, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 995, 31, 995, 61, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P40 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 997, 5, 997, 71, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1005, 12, 1005, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P42 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1008, 23, 1013, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1014, 3, 1014, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P44 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1015, 3, 1015, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P45 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1016, 3, 1016, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P46 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1017, 3, 1017, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P47 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1018, 3, 1018, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P48 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1019, 3, 1019, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P49 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1023, 12, 1023, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P50 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1027, 23, 1032, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P51 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1033, 3, 1033, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P52 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1037, 12, 1037, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P53 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1041, 23, 1046, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P54 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1047, 3, 1047, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P55 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1048, 3, 1048, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P56 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1049, 3, 1049, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P57 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1053, 12, 1053, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P58 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1056, 23, 1059, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P59 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1060, 3, 1062, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P60 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1060, 13, 1062, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P61 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1066, 12, 1066, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P62 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1069, 23, 1072, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P63 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1073, 3, 1076, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P64 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1073, 13, 1076, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P65 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1080, 12, 1080, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P66 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1083, 23, 1086, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P67 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1087, 3, 1089, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P68 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1087, 13, 1089, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P69 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1093, 12, 1093, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P70 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1096, 23, 1099, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P71 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1100, 3, 1102, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P72 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1100, 13, 1102, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P73 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1106, 12, 1106, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P74 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1109, 23, 1112, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P75 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1113, 3, 1115, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P76 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1113, 13, 1115, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P77 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1119, 12, 1119, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P78 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1122, 23, 1125, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P79 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1126, 3, 1126, 25, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P80 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1126, 13, 1126, 25, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P81 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1132, 12, 1132, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P82 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1135, 23, 1152, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P83 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1153, 3, 1153, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P84 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1154, 3, 1154, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P85 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1155, 3, 1155, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P86 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1156, 3, 1156, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P87 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1157, 3, 1157, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P88 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1158, 3, 1158, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P89 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1159, 3, 1159, 31, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P90 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1165, 12, 1165, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P91 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1168, 23, 1168, 49, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P92 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1169, 3, 1169, 63, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P93 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1169, 13, 1169, 63, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P94 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1170, 3, 1170, 44, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P95 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1171, 3, 1171, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P96 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1172, 3, 1172, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-const $P97 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1172, 13, 1172, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
-
-export type CaseDeLaValeurAjoutee =
-  | R.Enum<"Case108", R.Unit>
-  | R.Enum<"Case118", R.Unit>
-  | R.Enum<"Case119", R.Unit>
-  | R.Enum<"Case115", R.Unit>
-  | R.Enum<"Case143", R.Unit>
-  | R.Enum<"Case113", R.Unit>
-  | R.Enum<"Case111", R.Unit>
-  | R.Enum<"Case153", R.Unit>
-  | R.Enum<"Case121", R.Unit>
-  | R.Enum<"Case145", R.Unit>
-  | R.Enum<"Case125", R.Unit>
-  | R.Enum<"Case310", R.Unit>
-  | R.Enum<"Case133", R.Unit>
-  | R.Enum<"Case148", R.Unit>
-  | R.Enum<"Case128", R.Unit>
-  | R.Enum<"Case135", R.Unit>
-  | R.Enum<"Case150", R.Unit>;
-export const CaseDeLaValeurAjoutee = {
-  Case108: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case108", v, 0),
-  Case118: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case118", v, 1),
-  Case119: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case119", v, 2),
-  Case115: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case115", v, 3),
-  Case143: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case143", v, 4),
-  Case113: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case113", v, 5),
-  Case111: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case111", v, 6),
-  Case153: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case153", v, 7),
-  Case121: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case121", v, 8),
-  Case145: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case145", v, 9),
-  Case125: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case125", v, 10),
-  Case310: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case310", v, 11),
-  Case133: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case133", v, 12),
-  Case148: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case148", v, 13),
-  Case128: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case128", v, 14),
-  Case135: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case135", v, 15),
-  Case150: (v: R.Unit): CaseDeLaValeurAjoutee => R.inj("Case150", v, 16),
-} as const
-
-export type SoldeRetenu =
-  | R.Enum<"TousSoldes", R.Unit>
-  | R.Enum<"SoldeDebiteur", R.Unit>
-  | R.Enum<"SoldeCrediteur", R.Unit>;
-export const SoldeRetenu = {
-  TousSoldes: (v: R.Unit): SoldeRetenu => R.inj("TousSoldes", v, 0),
-  SoldeDebiteur: (v: R.Unit): SoldeRetenu => R.inj("SoldeDebiteur", v, 1),
-  SoldeCrediteur: (v: R.Unit): SoldeRetenu => R.inj("SoldeCrediteur", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 41, 11, 41, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P1 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 42, 12, 42, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P2 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 43, 12, 43, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P3 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 44, 12, 44, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P4 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 45, 12, 45, 21, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P5 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 46, 12, 46, 26, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P6 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 47, 12, 47, 27, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P7 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 57, 12, 57, 17, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P8 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 63, 5, 63, 97, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P9 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 66, 5, 66, 101, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P10 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 68, 5, 68, 98, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P11 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 70, 5, 70, 90, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P12 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 73, 31, 73, 64, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P13 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 78, 5, 78, 77, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P14 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 83, 37, 83, 58, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P15 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 91, 35, 130, 4, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P16 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 133, 5, 140, 117, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P17 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 134, 25, 134, 38, ["Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P18 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 834, 12, 834, 30, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P19 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 836, 12, 836, 27, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P20 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 838, 12, 838, 19, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P21 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 843, 40, 843, 67, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P22 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 844, 37, 844, 82, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P23 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 845, 29, 845, 110, ["Cases des totaux", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P24 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 905, 11, 905, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P25 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 906, 12, 906, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P26 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 907, 12, 907, 29, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P27 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 908, 12, 908, 33, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P28 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 909, 12, 909, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P29 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 910, 12, 910, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P30 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 911, 12, 911, 21, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P31 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 913, 12, 913, 28, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P32 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 919, 5, 919, 97, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P33 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 924, 5, 928, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P34 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 926, 7, 928, 65, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P35 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 931, 5, 931, 79, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P36 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 936, 5, 945, 40, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P37 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 950, 5, 955, 39, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P38 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 957, 31, 957, 71, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P39 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 958, 31, 958, 61, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P40 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 960, 5, 960, 71, ["Effectifs et cadre du mono-établissement", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P41 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 968, 12, 968, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P42 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 971, 23, 976, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P43 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 977, 3, 977, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P44 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 978, 3, 978, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P45 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 979, 3, 979, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P46 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 980, 3, 980, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P47 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 981, 3, 981, 40, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P48 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 982, 3, 982, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P49 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 986, 12, 986, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P50 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 990, 23, 995, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P51 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 996, 3, 996, 34, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P52 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1000, 12, 1000, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P53 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1004, 23, 1009, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P54 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1010, 3, 1010, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P55 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1011, 3, 1011, 35, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P56 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1012, 3, 1012, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P57 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1016, 12, 1016, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P58 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1019, 23, 1022, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P59 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1023, 3, 1025, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P60 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1023, 13, 1025, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P61 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1029, 12, 1029, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P62 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1032, 23, 1035, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P63 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1036, 3, 1039, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P64 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1036, 13, 1039, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P65 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1043, 12, 1043, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P66 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1046, 23, 1049, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P67 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1050, 3, 1052, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P68 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1050, 13, 1052, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P69 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1056, 12, 1056, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P70 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1059, 23, 1062, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P71 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1063, 3, 1065, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P72 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1063, 13, 1065, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P73 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1069, 12, 1069, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P74 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1072, 23, 1075, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P75 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1076, 3, 1078, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P76 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1076, 13, 1078, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P77 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1082, 12, 1082, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P78 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1085, 23, 1088, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P79 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1089, 3, 1089, 25, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P80 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1089, 13, 1089, 25, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P81 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1095, 12, 1095, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P82 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1098, 23, 1115, 4, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P83 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1116, 3, 1116, 30, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P84 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1117, 3, 1117, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P85 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1118, 3, 1118, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P86 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1119, 3, 1119, 38, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P87 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1120, 3, 1120, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P88 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1121, 3, 1121, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P89 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1122, 3, 1122, 31, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P90 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1128, 12, 1128, 13, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P91 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1131, 23, 1131, 49, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P92 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1132, 3, 1132, 63, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P93 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1132, 13, 1132, 63, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P94 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1133, 3, 1133, 44, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P95 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1134, 3, 1134, 36, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P96 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1135, 3, 1135, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
+const $P97 = R.pos("formulaires/dgfip/2033_sd/2026/article_2033_e.catala_fr", 1135, 13, 1135, 39, ["Tests", "Formulaire n° 2033-SD 2026, tableau n° 2033-E-SD : Détermination des effectifs et de la valeur ajoutée"])
 
 export interface ValeurAjoutee {
   readonly ligne106: R.Money;
@@ -176,26 +129,14 @@ export interface ValeurAjoutee {
   readonly depot1330Cvae: boolean;
 }
 
-export interface Rattachement {
-  readonly caseDuTableau: CaseDeLaValeurAjoutee;
-  readonly comptes: readonly (R.Integer)[];
-  readonly solde: SoldeRetenu;
-  readonly sousCondition: boolean;
-}
-
-export interface CaseDuCompte {
-  readonly caseDuTableau: CaseDeLaValeurAjoutee;
-  readonly sousCondition: boolean;
-}
-
 export interface CasesDuCompte {
-  readonly cases: readonly (CaseDuCompte)[];
+  readonly cases: readonly (f2033_2033ETypes.CaseDuCompte)[];
 }
 
 export interface CasesDesTotaux {
-  readonly chiffreDAffaires: readonly (CaseDeLaValeurAjoutee)[];
-  readonly autresProduits: readonly (CaseDeLaValeurAjoutee)[];
-  readonly charges: readonly (CaseDeLaValeurAjoutee)[];
+  readonly chiffreDAffaires: readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[];
+  readonly autresProduits: readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[];
+  readonly charges: readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[];
 }
 
 export interface EffectifsEtMonoEtablissement {
@@ -437,23 +378,23 @@ export function valeurAjoutee(valeurAjouteeIn: ValeurAjouteeIn): ValeurAjoutee {
 export function casesDuCompte(casesDuCompteIn: CasesDuCompteIn): CasesDuCompte {
   let debutsDuNumero!: readonly (R.Integer)[];
   let soldeDebiteur!: boolean;
-  let rattachements!: R.Option<readonly [readonly (Rattachement)[], R.SourcePosition]>;
-  let cases!: readonly (CaseDuCompte)[];
-  let cases__1!: ((a0: Rattachement) => CaseDuCompte);
-  let cases__2!: ((a0: Rattachement) => boolean);
-  let cases__3!: readonly (Rattachement)[];
+  let rattachements!: R.Option<readonly [readonly (f2033_2033ETypes.Rattachement)[], R.SourcePosition]>;
+  let cases!: readonly (f2033_2033ETypes.CaseDuCompte)[];
+  let cases__1!: ((a0: f2033_2033ETypes.Rattachement) => f2033_2033ETypes.CaseDuCompte);
+  let cases__2!: ((a0: f2033_2033ETypes.Rattachement) => boolean);
+  let cases__3!: readonly (f2033_2033ETypes.Rattachement)[];
   let arg!: any;
-  let cases__4!: R.Option<readonly [readonly (CaseDuCompte)[], R.SourcePosition]>;
+  let cases__4!: R.Option<readonly [readonly (f2033_2033ETypes.CaseDuCompte)[], R.SourcePosition]>;
   debutsDuNumero = casesDuCompteIn.debutsDuNumeroIn;
   soldeDebiteur = casesDuCompteIn.soldeDebiteurIn;
-  rattachements = R.present([[{ caseDuTableau: R.inj("Case108", R.UNIT, 0), comptes: [BigInt(701), BigInt(702), BigInt(703), BigInt(704), BigInt(705), BigInt(706), BigInt(707), BigInt(708), BigInt(709)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case118", R.UNIT, 1), comptes: [BigInt(751)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case119", R.UNIT, 2), comptes: [BigInt(775), BigInt(757)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case115", R.UNIT, 3), comptes: [BigInt(752), BigInt(753), BigInt(754), BigInt(756), BigInt(758)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case115", R.UNIT, 3), comptes: [BigInt(757)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case143", R.UNIT, 4), comptes: [BigInt(721), BigInt(722)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case113", R.UNIT, 5), comptes: [BigInt(74)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case113", R.UNIT, 5), comptes: [BigInt(7715)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case111", R.UNIT, 6), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { caseDuTableau: R.inj("Case153", R.UNIT, 7), comptes: [BigInt(7714)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case121", R.UNIT, 8), comptes: [BigInt(601), BigInt(602), BigInt(604), BigInt(605), BigInt(606), BigInt(607), BigInt(608), BigInt(609)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case145", R.UNIT, 9), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { caseDuTableau: R.inj("Case125", R.UNIT, 10), comptes: [BigInt(611), BigInt(614), BigInt(615), BigInt(616), BigInt(617), BigInt(618), BigInt(619), BigInt(621), BigInt(622), BigInt(623), BigInt(624), BigInt(625), BigInt(626), BigInt(627), BigInt(628), BigInt(629)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case125", R.UNIT, 10), comptes: [BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case310", R.UNIT, 11), comptes: [BigInt(612), BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case133", R.UNIT, 12), comptes: [BigInt(631), BigInt(632), BigInt(633), BigInt(634), BigInt(635), BigInt(636), BigInt(637), BigInt(638)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case148", R.UNIT, 13), comptes: [BigInt(651), BigInt(652), BigInt(653), BigInt(654), BigInt(656), BigInt(657), BigInt(658)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case135", R.UNIT, 15), comptes: [BigInt(681)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case150", R.UNIT, 16), comptes: [BigInt(675)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }], loc[15]] as const);
-  cases__1 = (r: Rattachement): CaseDuCompte => {
+  rattachements = R.present([[{ caseDuTableau: R.inj("Case108", R.UNIT, 0), comptes: [BigInt(701), BigInt(702), BigInt(703), BigInt(704), BigInt(705), BigInt(706), BigInt(707), BigInt(708), BigInt(709)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case118", R.UNIT, 1), comptes: [BigInt(751)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case119", R.UNIT, 2), comptes: [BigInt(775), BigInt(757)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case115", R.UNIT, 4), comptes: [BigInt(752), BigInt(753), BigInt(754), BigInt(756), BigInt(758)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case115", R.UNIT, 4), comptes: [BigInt(757)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case143", R.UNIT, 5), comptes: [BigInt(721), BigInt(722)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case113", R.UNIT, 6), comptes: [BigInt(74)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case113", R.UNIT, 6), comptes: [BigInt(7715)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case111", R.UNIT, 7), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeCrediteur", R.UNIT, 2), sousCondition: false }, { caseDuTableau: R.inj("Case153", R.UNIT, 9), comptes: [BigInt(7714)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case121", R.UNIT, 10), comptes: [BigInt(601), BigInt(602), BigInt(604), BigInt(605), BigInt(606), BigInt(607), BigInt(608), BigInt(609)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case145", R.UNIT, 11), comptes: [BigInt(603), BigInt(713)], solde: R.inj("SoldeDebiteur", R.UNIT, 1), sousCondition: false }, { caseDuTableau: R.inj("Case125", R.UNIT, 12), comptes: [BigInt(611), BigInt(614), BigInt(615), BigInt(616), BigInt(617), BigInt(618), BigInt(619), BigInt(621), BigInt(622), BigInt(623), BigInt(624), BigInt(625), BigInt(626), BigInt(627), BigInt(628), BigInt(629)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case125", R.UNIT, 12), comptes: [BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case310", R.UNIT, 13), comptes: [BigInt(612), BigInt(613)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case133", R.UNIT, 14), comptes: [BigInt(631), BigInt(632), BigInt(633), BigInt(634), BigInt(635), BigInt(636), BigInt(637), BigInt(638)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case148", R.UNIT, 15), comptes: [BigInt(651), BigInt(652), BigInt(653), BigInt(654), BigInt(656), BigInt(657), BigInt(658)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: false }, { caseDuTableau: R.inj("Case135", R.UNIT, 17), comptes: [BigInt(681)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }, { caseDuTableau: R.inj("Case150", R.UNIT, 18), comptes: [BigInt(675)], solde: R.inj("TousSoldes", R.UNIT, 0), sousCondition: true }], loc[15]] as const);
+  cases__1 = (r: f2033_2033ETypes.Rattachement): f2033_2033ETypes.CaseDuCompte => {
                return { caseDuTableau: r.caseDuTableau, sousCondition: r.sousCondition };
   };
-  cases__2 = (r__1: Rattachement): boolean => {
+  cases__2 = (r__1: f2033_2033ETypes.Rattachement): boolean => {
                let cases2!: ((a0: R.Integer) => boolean);
                let cases2__2!: boolean;
-               let cases22!: SoldeRetenu;
+               let cases22!: f2033_2033ETypes.SoldeRetenu;
                cases2 = (n: R.Integer): boolean => {
                           let cases2__1!: ((a0: R.Integer) => boolean);
                           cases2__1 = (x: R.Integer): boolean => {
@@ -492,13 +433,13 @@ export function casesDuCompte(casesDuCompteIn: CasesDuCompteIn): CasesDuCompte {
 }
 
 export function casesDesTotaux(casesDesTotauxIn: CasesDesTotauxIn): CasesDesTotaux {
-  let chiffreDAffaires!: readonly (CaseDeLaValeurAjoutee)[];
-  let chiffreDAffaires__1!: R.Option<readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
-  let arg!: readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition];
-  let autresProduits!: readonly (CaseDeLaValeurAjoutee)[];
-  let autresProduits__1!: R.Option<readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
-  let charges!: readonly (CaseDeLaValeurAjoutee)[];
-  let charges__1!: R.Option<readonly [readonly (CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
+  let chiffreDAffaires!: readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[];
+  let chiffreDAffaires__1!: R.Option<readonly [readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[], R.SourcePosition];
+  let autresProduits!: readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[];
+  let autresProduits__1!: R.Option<readonly [readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
+  let charges!: readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[];
+  let charges__1!: R.Option<readonly [readonly (f2033_2033ETypes.CaseDeLaValeurAjoutee)[], R.SourcePosition]>;
   chiffreDAffaires__1 = R.present([[R.inj("Case108", R.UNIT, 0), R.inj("Case118", R.UNIT, 1), R.inj("Case119", R.UNIT, 2)], loc[21]] as const);
   if (chiffreDAffaires__1.tag === "Absent") {
     R.error("NoValue", loc[18]);
@@ -507,7 +448,7 @@ export function casesDesTotaux(casesDesTotauxIn: CasesDesTotauxIn): CasesDesTota
     arg = chiffreDAffaires__1.value;
     chiffreDAffaires = arg[0];
   }
-  autresProduits__1 = R.present([[R.inj("Case115", R.UNIT, 3), R.inj("Case143", R.UNIT, 4), R.inj("Case113", R.UNIT, 5), R.inj("Case111", R.UNIT, 6), R.inj("Case153", R.UNIT, 7)], loc[22]] as const);
+  autresProduits__1 = R.present([[R.inj("Case115", R.UNIT, 4), R.inj("Case143", R.UNIT, 5), R.inj("Case113", R.UNIT, 6), R.inj("Case111", R.UNIT, 7), R.inj("Case153", R.UNIT, 9)], loc[22]] as const);
   if (autresProduits__1.tag === "Absent") {
     R.error("NoValue", loc[19]);
   }
@@ -515,7 +456,7 @@ export function casesDesTotaux(casesDesTotauxIn: CasesDesTotauxIn): CasesDesTota
     arg = autresProduits__1.value;
     autresProduits = arg[0];
   }
-  charges__1 = R.present([[R.inj("Case121", R.UNIT, 8), R.inj("Case145", R.UNIT, 9), R.inj("Case125", R.UNIT, 10), R.inj("Case310", R.UNIT, 11), R.inj("Case133", R.UNIT, 12), R.inj("Case148", R.UNIT, 13), R.inj("Case128", R.UNIT, 14), R.inj("Case135", R.UNIT, 15), R.inj("Case150", R.UNIT, 16)], loc[23]] as const);
+  charges__1 = R.present([[R.inj("Case121", R.UNIT, 10), R.inj("Case145", R.UNIT, 11), R.inj("Case125", R.UNIT, 12), R.inj("Case310", R.UNIT, 13), R.inj("Case133", R.UNIT, 14), R.inj("Case148", R.UNIT, 15), R.inj("Case128", R.UNIT, 16), R.inj("Case135", R.UNIT, 17), R.inj("Case150", R.UNIT, 18)], loc[23]] as const);
   if (charges__1.tag === "Absent") {
     R.error("NoValue", loc[20]);
   }
@@ -810,7 +751,7 @@ export function casesDuCompteTestPlusValueDeCession(casesDuCompteTestPlusValueDe
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[64], r.cases, [{ caseDuTableau: R.inj("Case119", R.UNIT, 2), sousCondition: true }, { caseDuTableau: R.inj("Case115", R.UNIT, 3), sousCondition: true }]))) {
+  if ((!R.eq(loc[64], r.cases, [{ caseDuTableau: R.inj("Case119", R.UNIT, 2), sousCondition: true }, { caseDuTableau: R.inj("Case115", R.UNIT, 4), sousCondition: true }]))) {
     r;
     R.error("AssertionFailed", loc[63]);
   }
@@ -833,7 +774,7 @@ export function casesDuCompteTestCreditBail(casesDuCompteTestCreditBailIn: Cases
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[68], r.cases, [{ caseDuTableau: R.inj("Case310", R.UNIT, 11), sousCondition: true }]))) {
+  if ((!R.eq(loc[68], r.cases, [{ caseDuTableau: R.inj("Case310", R.UNIT, 13), sousCondition: true }]))) {
     r;
     R.error("AssertionFailed", loc[67]);
   }
@@ -856,7 +797,7 @@ export function casesDuCompteTestAchats(casesDuCompteTestAchatsIn: CasesDuCompte
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[72], r.cases, [{ caseDuTableau: R.inj("Case121", R.UNIT, 8), sousCondition: false }]))) {
+  if ((!R.eq(loc[72], r.cases, [{ caseDuTableau: R.inj("Case121", R.UNIT, 10), sousCondition: false }]))) {
     r;
     R.error("AssertionFailed", loc[71]);
   }
@@ -879,7 +820,7 @@ export function casesDuCompteTestImpots(casesDuCompteTestImpotsIn: CasesDuCompte
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[76], r.cases, [{ caseDuTableau: R.inj("Case133", R.UNIT, 12), sousCondition: true }]))) {
+  if ((!R.eq(loc[76], r.cases, [{ caseDuTableau: R.inj("Case133", R.UNIT, 14), sousCondition: true }]))) {
     r;
     R.error("AssertionFailed", loc[75]);
   }
@@ -962,7 +903,7 @@ export function testCasesDesTotaux(testCasesDesTotauxIn: TestCasesDesTotauxIn): 
   let result1!: CasesDesTotaux;
   let r__1!: R.Option<readonly [CasesDesTotaux, R.SourcePosition]>;
   let arg!: readonly [CasesDesTotaux, R.SourcePosition];
-  let testCasesDesTotaux__1!: ((a0: CaseDeLaValeurAjoutee) => boolean);
+  let testCasesDesTotaux__1!: ((a0: f2033_2033ETypes.CaseDeLaValeurAjoutee) => boolean);
   result = casesDesTotaux({  });
   result1 = { chiffreDAffaires: result.chiffreDAffaires, autresProduits: result.autresProduits, charges: result.charges };
   r__1 = R.present([result1, loc[91]] as const);
@@ -985,8 +926,8 @@ export function testCasesDesTotaux(testCasesDesTotauxIn: TestCasesDesTotauxIn): 
     r;
     R.error("AssertionFailed", loc[95]);
   }
-  testCasesDesTotaux__1 = (x: CaseDeLaValeurAjoutee): boolean => {
-                            return R.eq(loc[97], R.inj("Case128", R.UNIT, 14), x);
+  testCasesDesTotaux__1 = (x: f2033_2033ETypes.CaseDeLaValeurAjoutee): boolean => {
+                            return R.eq(loc[97], R.inj("Case128", R.UNIT, 16), x);
   };
   if ((!(R.find(testCasesDesTotaux__1, r.charges).tag === "Present"))) {
     r;
@@ -1105,7 +1046,7 @@ export const __tests: Record<string, () => unknown> = {
     let casesDuCompteTestPlusValueDeCession1!: CasesDuCompteTestPlusValueDeCession;
     let casesDuCompteTestPlusValueDeCessionTest!: CasesDuCompteTestPlusValueDeCession;
     casesDuCompteTestPlusValueDeCession1 = casesDuCompteTestPlusValueDeCession({  });
-    if ((!R.eq(loc[7], casesDuCompteTestPlusValueDeCession1.r.cases, [{ caseDuTableau: R.inj("Case119", R.UNIT, 2), sousCondition: true }, { caseDuTableau: R.inj("Case115", R.UNIT, 3), sousCondition: true }]))) {
+    if ((!R.eq(loc[7], casesDuCompteTestPlusValueDeCession1.r.cases, [{ caseDuTableau: R.inj("Case119", R.UNIT, 2), sousCondition: true }, { caseDuTableau: R.inj("Case115", R.UNIT, 4), sousCondition: true }]))) {
       casesDuCompteTestPlusValueDeCession1;
       R.error("AssertionFailed", loc[7], "Automatic test for cases: inconsistency between interpreter and runtime detected");
     }
@@ -1116,7 +1057,7 @@ export const __tests: Record<string, () => unknown> = {
     let casesDuCompteTestCreditBail1!: CasesDuCompteTestCreditBail;
     let casesDuCompteTestCreditBailTest!: CasesDuCompteTestCreditBail;
     casesDuCompteTestCreditBail1 = casesDuCompteTestCreditBail({  });
-    if ((!R.eq(loc[7], casesDuCompteTestCreditBail1.r.cases, [{ caseDuTableau: R.inj("Case310", R.UNIT, 11), sousCondition: true }]))) {
+    if ((!R.eq(loc[7], casesDuCompteTestCreditBail1.r.cases, [{ caseDuTableau: R.inj("Case310", R.UNIT, 13), sousCondition: true }]))) {
       casesDuCompteTestCreditBail1;
       R.error("AssertionFailed", loc[7], "Automatic test for cases: inconsistency between interpreter and runtime detected");
     }
@@ -1127,7 +1068,7 @@ export const __tests: Record<string, () => unknown> = {
     let casesDuCompteTestAchats1!: CasesDuCompteTestAchats;
     let casesDuCompteTestAchatsTest!: CasesDuCompteTestAchats;
     casesDuCompteTestAchats1 = casesDuCompteTestAchats({  });
-    if ((!R.eq(loc[7], casesDuCompteTestAchats1.r.cases, [{ caseDuTableau: R.inj("Case121", R.UNIT, 8), sousCondition: false }]))) {
+    if ((!R.eq(loc[7], casesDuCompteTestAchats1.r.cases, [{ caseDuTableau: R.inj("Case121", R.UNIT, 10), sousCondition: false }]))) {
       casesDuCompteTestAchats1;
       R.error("AssertionFailed", loc[7], "Automatic test for cases: inconsistency between interpreter and runtime detected");
     }
@@ -1138,7 +1079,7 @@ export const __tests: Record<string, () => unknown> = {
     let casesDuCompteTestImpots1!: CasesDuCompteTestImpots;
     let casesDuCompteTestImpotsTest!: CasesDuCompteTestImpots;
     casesDuCompteTestImpots1 = casesDuCompteTestImpots({  });
-    if ((!R.eq(loc[7], casesDuCompteTestImpots1.r.cases, [{ caseDuTableau: R.inj("Case133", R.UNIT, 12), sousCondition: true }]))) {
+    if ((!R.eq(loc[7], casesDuCompteTestImpots1.r.cases, [{ caseDuTableau: R.inj("Case133", R.UNIT, 14), sousCondition: true }]))) {
       casesDuCompteTestImpots1;
       R.error("AssertionFailed", loc[7], "Automatic test for cases: inconsistency between interpreter and runtime detected");
     }
@@ -1199,11 +1140,11 @@ export const __tests: Record<string, () => unknown> = {
       testCasesDesTotaux1;
       R.error("AssertionFailed", loc[18], "Automatic test for chiffre_d_affaires: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[19], testCasesDesTotaux1.r.autresProduits, [R.inj("Case115", R.UNIT, 3), R.inj("Case143", R.UNIT, 4), R.inj("Case113", R.UNIT, 5), R.inj("Case111", R.UNIT, 6), R.inj("Case153", R.UNIT, 7)]))) {
+    if ((!R.eq(loc[19], testCasesDesTotaux1.r.autresProduits, [R.inj("Case115", R.UNIT, 4), R.inj("Case143", R.UNIT, 5), R.inj("Case113", R.UNIT, 6), R.inj("Case111", R.UNIT, 7), R.inj("Case153", R.UNIT, 9)]))) {
       testCasesDesTotaux1;
       R.error("AssertionFailed", loc[19], "Automatic test for autres_produits: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[20], testCasesDesTotaux1.r.charges, [R.inj("Case121", R.UNIT, 8), R.inj("Case145", R.UNIT, 9), R.inj("Case125", R.UNIT, 10), R.inj("Case310", R.UNIT, 11), R.inj("Case133", R.UNIT, 12), R.inj("Case148", R.UNIT, 13), R.inj("Case128", R.UNIT, 14), R.inj("Case135", R.UNIT, 15), R.inj("Case150", R.UNIT, 16)]))) {
+    if ((!R.eq(loc[20], testCasesDesTotaux1.r.charges, [R.inj("Case121", R.UNIT, 10), R.inj("Case145", R.UNIT, 11), R.inj("Case125", R.UNIT, 12), R.inj("Case310", R.UNIT, 13), R.inj("Case133", R.UNIT, 14), R.inj("Case148", R.UNIT, 15), R.inj("Case128", R.UNIT, 16), R.inj("Case135", R.UNIT, 17), R.inj("Case150", R.UNIT, 18)]))) {
       testCasesDesTotaux1;
       R.error("AssertionFailed", loc[20], "Automatic test for charges: inconsistency between interpreter and runtime detected");
     }
@@ -1212,3 +1153,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './F2033_2033_e_types.js'
