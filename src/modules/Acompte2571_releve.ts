@@ -3,6 +3,7 @@
 export {
   casesDuReleve,
   ligneB09,
+  ligneDImputation,
   millesimesDisponibles,
   releveDAcompte,
 } from '../generated/Acompte2571_releve.js'
@@ -11,6 +12,8 @@ export type {
   CasesDuReleveIn,
   LigneB09,
   LigneB09In,
+  LigneDImputation,
+  LigneDImputationIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   ReleveDAcompte,

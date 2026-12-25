@@ -17,212 +17,165 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as acompte2571ReleveTypes from "./Acompte2571_releve_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 61, 11, 61, 18, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P1 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 64, 12, 64, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P2 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 65, 12, 65, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P3 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 66, 12, 66, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P4 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 67, 12, 67, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P5 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 68, 12, 68, 24, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P6 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 69, 12, 69, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P7 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 70, 12, 70, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P8 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 71, 12, 71, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P9 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 72, 12, 72, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P10 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 73, 12, 73, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P11 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 74, 12, 74, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P12 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 75, 12, 75, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P13 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 76, 12, 76, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P14 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 77, 12, 77, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P15 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 78, 12, 78, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P16 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 79, 12, 79, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P17 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 80, 12, 80, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P18 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 81, 12, 81, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P19 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 82, 12, 82, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P20 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 83, 12, 83, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P21 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 84, 12, 84, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P22 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 85, 12, 85, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P23 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 86, 12, 86, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P24 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 87, 12, 87, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P25 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 115, 12, 115, 17, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P26 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 116, 12, 116, 16, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P27 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 118, 12, 118, 37, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P28 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 822, 40, 822, 80, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P29 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 827, 30, 827, 36, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P30 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 828, 30, 828, 36, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P31 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 829, 30, 829, 35, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P32 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 830, 25, 830, 82, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P33 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 831, 25, 831, 82, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P34 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 832, 25, 832, 78, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P35 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 834, 25, 834, 40, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P36 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 836, 25, 836, 87, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P37 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 840, 5, 841, 32, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P38 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 844, 25, 844, 47, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P39 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 849, 30, 849, 35, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P40 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 850, 34, 850, 39, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P41 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 852, 5, 852, 67, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P42 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 853, 25, 853, 67, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P43 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 856, 30, 856, 37, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P44 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 858, 5, 858, 81, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P45 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 860, 25, 860, 92, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P46 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 864, 30, 864, 34, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P47 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 866, 5, 866, 77, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P48 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 871, 30, 871, 34, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P49 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 872, 25, 872, 89, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P50 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 873, 25, 873, 52, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P51 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 877, 25, 877, 52, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P52 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 879, 25, 879, 59, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P53 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 886, 5, 896, 45, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P54 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 898, 5, 908, 39, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P55 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 910, 5, 910, 54, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P56 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 929, 12, 929, 15, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P57 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 931, 12, 931, 21, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P58 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 932, 12, 932, 29, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P59 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 937, 25, 937, 54, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P60 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 939, 31, 939, 46, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P61 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 940, 39, 940, 54, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P62 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 976, 12, 976, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P63 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 978, 12, 978, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P64 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 980, 12, 980, 19, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P65 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 982, 12, 982, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P66 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 984, 12, 984, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P67 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 986, 12, 986, 19, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P68 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 989, 12, 989, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P69 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 992, 12, 992, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P70 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 997, 28, 1008, 42, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P71 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1009, 30, 1009, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P72 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1009, 30, 1009, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P73 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1010, 30, 1010, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P74 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1010, 30, 1010, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P75 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1011, 30, 1011, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P76 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1011, 30, 1011, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P77 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1012, 30, 1012, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P78 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1012, 30, 1012, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P79 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1013, 30, 1013, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P80 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1013, 30, 1013, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P81 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1014, 30, 1014, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P82 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1014, 30, 1014, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P83 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1016, 5, 1019, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P84 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1021, 5, 1024, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P85 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1032, 12, 1032, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P86 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1036, 23, 1048, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P87 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1050, 3, 1050, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P88 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1051, 3, 1051, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P89 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1052, 3, 1052, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P90 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1053, 3, 1053, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P91 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1054, 3, 1054, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P92 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1056, 3, 1056, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P93 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1057, 3, 1057, 24, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P94 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1058, 3, 1058, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P95 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1062, 12, 1062, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P96 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1067, 23, 1079, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P97 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1080, 3, 1080, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P98 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1081, 3, 1081, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P99 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1082, 3, 1082, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P100 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1083, 3, 1083, 24, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P101 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1084, 3, 1084, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P102 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1085, 3, 1085, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P103 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1086, 3, 1086, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P104 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1090, 12, 1090, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P105 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1093, 23, 1105, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P106 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1106, 3, 1106, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P107 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1108, 3, 1108, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P108 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1109, 3, 1109, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P109 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1110, 3, 1110, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P110 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1111, 3, 1111, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P111 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1112, 3, 1112, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P112 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1113, 3, 1113, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P113 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1117, 12, 1117, 15, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P114 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1118, 12, 1118, 20, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P115 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1121, 25, 1122, 43, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P116 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1123, 30, 1124, 49, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P117 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1125, 3, 1125, 42, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P118 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1126, 3, 1126, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P119 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1127, 3, 1127, 46, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P120 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1128, 3, 1128, 47, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P121 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1129, 3, 1129, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P122 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1130, 3, 1130, 47, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P123 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1136, 12, 1136, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P124 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1139, 23, 1151, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P125 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1152, 3, 1152, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P126 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1153, 3, 1153, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P127 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1154, 3, 1154, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P128 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1155, 3, 1155, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P129 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1156, 3, 1156, 35, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P130 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1157, 3, 1157, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P131 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1158, 3, 1158, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P132 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1159, 3, 1159, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P133 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1165, 12, 1165, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P134 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1166, 12, 1166, 27, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P135 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1170, 23, 1184, 59, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P136 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1185, 3, 1185, 37, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P137 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1186, 3, 1186, 38, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P138 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1187, 3, 1187, 22, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P139 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1188, 3, 1188, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P140 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1189, 3, 1189, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P141 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1190, 3, 1190, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P142 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1191, 3, 1191, 35, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P143 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1192, 3, 1192, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P144 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1194, 37, 1208, 59, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P145 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1209, 3, 1209, 52, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P146 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1210, 3, 1210, 40, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P147 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1211, 3, 1211, 49, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P148 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1217, 12, 1217, 20, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P149 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1218, 12, 1218, 21, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P150 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1222, 30, 1223, 48, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P151 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1224, 3, 1224, 43, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P152 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1225, 3, 1225, 43, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P153 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1226, 31, 1227, 48, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P154 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1228, 3, 1228, 44, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P155 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1229, 3, 1229, 40, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-const $P156 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1230, 3, 1230, 50, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
-
-export type Imputation =
-  | R.Enum<"CreditDImpotCompetitiviteEmploi", R.Unit>
-  | R.Enum<"ReportEnArriereDeDeficit", R.Unit>
-  | R.Enum<"CreditDImpotInvestissementCorse", R.Unit>
-  | R.Enum<"CreditDImpotRecherche", R.Unit>
-  | R.Enum<"ReductionDImpotMecenat", R.Unit>
-  | R.Enum<"ReductionDImpotOutreMer", R.Unit>
-  | R.Enum<"CreditDImpotRechercheCollaborative", R.Unit>
-  | R.Enum<"CreanceLogementLocatifIntermediaire", R.Unit>
-  | R.Enum<"ReductionDImpotPretATauxZeroMobilite", R.Unit>
-  | R.Enum<"ExcedentDuPrecedentExercice", R.Unit>;
-export const Imputation = {
-  CreditDImpotCompetitiviteEmploi: (v: R.Unit): Imputation => R.inj("CreditDImpotCompetitiviteEmploi", v, 0),
-  ReportEnArriereDeDeficit: (v: R.Unit): Imputation => R.inj("ReportEnArriereDeDeficit", v, 1),
-  CreditDImpotInvestissementCorse: (v: R.Unit): Imputation => R.inj("CreditDImpotInvestissementCorse", v, 2),
-  CreditDImpotRecherche: (v: R.Unit): Imputation => R.inj("CreditDImpotRecherche", v, 3),
-  ReductionDImpotMecenat: (v: R.Unit): Imputation => R.inj("ReductionDImpotMecenat", v, 4),
-  ReductionDImpotOutreMer: (v: R.Unit): Imputation => R.inj("ReductionDImpotOutreMer", v, 5),
-  CreditDImpotRechercheCollaborative: (v: R.Unit): Imputation => R.inj("CreditDImpotRechercheCollaborative", v, 6),
-  CreanceLogementLocatifIntermediaire: (v: R.Unit): Imputation => R.inj("CreanceLogementLocatifIntermediaire", v, 7),
-  ReductionDImpotPretATauxZeroMobilite: (v: R.Unit): Imputation => R.inj("ReductionDImpotPretATauxZeroMobilite", v, 8),
-  ExcedentDuPrecedentExercice: (v: R.Unit): Imputation => R.inj("ExcedentDuPrecedentExercice", v, 9),
-} as const
-
-export type LigneDuReleve =
-  | R.Enum<"LigneA07", R.Unit>
-  | R.Enum<"LigneA08", R.Unit>
-  | R.Enum<"LigneA09", R.Unit>
-  | R.Enum<"LigneA10", R.Unit>
-  | R.Enum<"LigneA11", R.Unit>
-  | R.Enum<"LigneA12", R.Unit>
-  | R.Enum<"LigneA13", R.Unit>
-  | R.Enum<"LigneA14", R.Unit>
-  | R.Enum<"LigneA15", R.Unit>
-  | R.Enum<"LigneA16", R.Unit>;
-export const LigneDuReleve = {
-  LigneA07: (v: R.Unit): LigneDuReleve => R.inj("LigneA07", v, 0),
-  LigneA08: (v: R.Unit): LigneDuReleve => R.inj("LigneA08", v, 1),
-  LigneA09: (v: R.Unit): LigneDuReleve => R.inj("LigneA09", v, 2),
-  LigneA10: (v: R.Unit): LigneDuReleve => R.inj("LigneA10", v, 3),
-  LigneA11: (v: R.Unit): LigneDuReleve => R.inj("LigneA11", v, 4),
-  LigneA12: (v: R.Unit): LigneDuReleve => R.inj("LigneA12", v, 5),
-  LigneA13: (v: R.Unit): LigneDuReleve => R.inj("LigneA13", v, 6),
-  LigneA14: (v: R.Unit): LigneDuReleve => R.inj("LigneA14", v, 7),
-  LigneA15: (v: R.Unit): LigneDuReleve => R.inj("LigneA15", v, 8),
-  LigneA16: (v: R.Unit): LigneDuReleve => R.inj("LigneA16", v, 9),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 63, 11, 63, 18, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P1 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 66, 12, 66, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P2 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 67, 12, 67, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P3 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 68, 12, 68, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P4 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 69, 12, 69, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P5 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 70, 12, 70, 24, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P6 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 71, 12, 71, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P7 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 72, 12, 72, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P8 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 73, 12, 73, 20, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P9 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 74, 12, 74, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P10 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 75, 12, 75, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P11 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 76, 12, 76, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P12 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 77, 12, 77, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P13 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 78, 12, 78, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P14 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 79, 12, 79, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P15 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 80, 12, 80, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P16 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 81, 12, 81, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P17 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 82, 12, 82, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P18 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 83, 12, 83, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P19 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 84, 12, 84, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P20 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 85, 12, 85, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P21 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 86, 12, 86, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P22 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 87, 12, 87, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P23 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 88, 12, 88, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P24 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 89, 12, 89, 15, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P25 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 93, 12, 93, 17, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P26 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 94, 12, 94, 16, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P27 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 96, 12, 96, 37, ["Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P28 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 800, 40, 800, 80, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P29 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 805, 30, 805, 36, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P30 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 806, 30, 806, 36, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P31 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 807, 30, 807, 35, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P32 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 808, 25, 808, 82, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P33 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 809, 25, 809, 82, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P34 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 810, 25, 810, 78, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P35 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 812, 25, 812, 40, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P36 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 814, 25, 814, 87, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P37 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 818, 5, 819, 32, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P38 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 822, 25, 822, 47, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P39 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 827, 30, 827, 35, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P40 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 828, 34, 828, 39, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P41 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 830, 5, 830, 67, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P42 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 831, 25, 831, 67, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P43 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 834, 30, 834, 37, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P44 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 836, 5, 836, 81, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P45 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 838, 25, 838, 92, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P46 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 842, 30, 842, 34, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P47 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 844, 5, 844, 77, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P48 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 849, 30, 849, 34, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P49 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 850, 25, 850, 89, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P50 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 851, 25, 851, 52, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P51 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 855, 25, 855, 52, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P52 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 857, 25, 857, 59, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P53 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 864, 5, 874, 45, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P54 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 876, 5, 886, 39, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P55 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 888, 5, 888, 54, ["Notice", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P56 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 907, 12, 907, 15, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P57 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 909, 12, 909, 21, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P58 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 910, 12, 910, 29, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P59 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 915, 25, 915, 54, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P60 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 917, 31, 917, 46, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P61 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 918, 39, 918, 54, ["Ligne B09", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P62 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 954, 12, 954, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P63 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 956, 12, 956, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P64 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 958, 12, 958, 19, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P65 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 960, 12, 960, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P66 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 962, 12, 962, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P67 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 964, 12, 964, 19, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P68 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 967, 12, 967, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P69 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 970, 12, 970, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P70 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 975, 28, 986, 42, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P71 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 987, 30, 987, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P72 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 987, 30, 987, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P73 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 988, 30, 988, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P74 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 988, 30, 988, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P75 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 989, 30, 989, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P76 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 989, 30, 989, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P77 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 990, 30, 990, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P78 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 990, 30, 990, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P79 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 991, 30, 991, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P80 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 991, 30, 991, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P81 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 992, 30, 992, 36, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P82 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 992, 30, 992, 40, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P83 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 994, 5, 997, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P84 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 999, 5, 1002, 20, ["Cases du relevé", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P85 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1010, 12, 1010, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P86 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1014, 23, 1026, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P87 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1028, 3, 1028, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P88 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1029, 3, 1029, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P89 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1030, 3, 1030, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P90 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1031, 3, 1031, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P91 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1032, 3, 1032, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P92 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1034, 3, 1034, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P93 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1035, 3, 1035, 24, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P94 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1036, 3, 1036, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P95 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1040, 12, 1040, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P96 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1045, 23, 1057, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P97 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1058, 3, 1058, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P98 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1059, 3, 1059, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P99 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1060, 3, 1060, 28, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P100 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1061, 3, 1061, 24, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P101 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1062, 3, 1062, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P102 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1063, 3, 1063, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P103 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1064, 3, 1064, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P104 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1068, 12, 1068, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P105 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1071, 23, 1083, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P106 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1084, 3, 1084, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P107 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1086, 3, 1086, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P108 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1087, 3, 1087, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P109 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1088, 3, 1088, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P110 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1089, 3, 1089, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P111 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1090, 3, 1090, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P112 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1091, 3, 1091, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P113 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1095, 12, 1095, 15, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P114 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1096, 12, 1096, 20, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P115 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1099, 25, 1100, 43, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P116 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1101, 30, 1102, 49, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P117 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1103, 3, 1103, 42, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P118 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1104, 3, 1104, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P119 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1105, 3, 1105, 46, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P120 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1106, 3, 1106, 47, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P121 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1107, 3, 1107, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P122 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1108, 3, 1108, 47, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P123 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1114, 12, 1114, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P124 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1117, 23, 1129, 4, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P125 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1130, 3, 1130, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P126 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1131, 3, 1131, 32, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P127 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1132, 3, 1132, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P128 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1133, 3, 1133, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P129 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1134, 3, 1134, 35, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P130 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1135, 3, 1135, 33, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P131 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1136, 3, 1136, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P132 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1137, 3, 1137, 30, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P133 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1143, 12, 1143, 13, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P134 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1144, 12, 1144, 27, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P135 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1148, 23, 1162, 59, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P136 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1163, 3, 1163, 37, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P137 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1164, 3, 1164, 38, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P138 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1165, 3, 1165, 22, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P139 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1166, 3, 1166, 31, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P140 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1167, 3, 1167, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P141 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1168, 3, 1168, 26, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P142 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1169, 3, 1169, 35, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P143 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1170, 3, 1170, 29, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P144 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1172, 37, 1186, 59, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P145 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1187, 3, 1187, 52, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P146 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1188, 3, 1188, 40, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P147 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1189, 3, 1189, 49, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P148 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1195, 12, 1195, 20, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P149 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1196, 12, 1196, 21, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P150 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1200, 30, 1201, 48, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P151 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1202, 3, 1202, 43, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P152 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1203, 3, 1203, 43, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P153 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1204, 31, 1205, 48, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P154 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1206, 3, 1206, 44, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P155 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1207, 3, 1207, 40, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
+const $P156 = R.pos("formulaires/dgfip/2571_sd/2026/article_releve.catala_fr", 1208, 3, 1208, 50, ["Tests", "Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte"])
 
 export interface ReleveDAcompte {
   readonly tauxA01: R.Decimal;
@@ -252,7 +205,7 @@ export interface ReleveDAcompte {
 }
 
 export interface LigneDImputation {
-  readonly ligne: LigneDuReleve;
+  readonly ligne: acompte2571ReleveTypes.LigneDuReleve;
   readonly code: R.Integer;
   readonly premierAcompteSeulement: boolean;
 }
@@ -320,7 +273,7 @@ export interface ReleveDAcompteIn {
 }
 
 export interface LigneDImputationIn {
-  readonly imputationIn: Imputation;
+  readonly imputationIn: acompte2571ReleveTypes.Imputation;
 }
 
 export interface LigneB09In {
@@ -665,10 +618,10 @@ export function releveDAcompte(releveDAcompteIn: ReleveDAcompteIn): ReleveDAcomp
 }
 
 export function ligneDImputation(ligneDImputationIn: LigneDImputationIn): LigneDImputation {
-  let imputation!: Imputation;
-  let ligne!: LigneDuReleve;
-  let ligne__1!: LigneDuReleve;
-  let ligne__2!: R.Option<readonly [LigneDuReleve, R.SourcePosition]>;
+  let imputation!: acompte2571ReleveTypes.Imputation;
+  let ligne!: acompte2571ReleveTypes.LigneDuReleve;
+  let ligne__1!: acompte2571ReleveTypes.LigneDuReleve;
+  let ligne__2!: R.Option<readonly [acompte2571ReleveTypes.LigneDuReleve, R.SourcePosition]>;
   let arg!: any;
   let code!: R.Integer;
   let code__1!: R.Integer;
@@ -1174,9 +1127,9 @@ export function testLignesDImputation(testLignesDImputationIn: TestLignesDImputa
   let result1__1!: LigneDImputation;
   let excedent__1!: R.Option<readonly [LigneDImputation, R.SourcePosition]>;
   let testLignesDImputation__1!: boolean;
-  let testLignesDImputation1!: LigneDuReleve;
+  let testLignesDImputation1!: acompte2571ReleveTypes.LigneDuReleve;
   let testLignesDImputation__2!: boolean;
-  let testLignesDImputation2!: LigneDuReleve;
+  let testLignesDImputation2!: acompte2571ReleveTypes.LigneDuReleve;
   result = ligneDImputation({ imputationIn: R.inj("CreditDImpotRecherche", R.UNIT, 3) });
   result1 = { ligne: result.ligne, code: result.code, premierAcompteSeulement: result.premierAcompteSeulement };
   cir__1 = R.present([result1, loc[115]] as const);
@@ -2016,3 +1969,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Acompte2571_releve_types.js'
