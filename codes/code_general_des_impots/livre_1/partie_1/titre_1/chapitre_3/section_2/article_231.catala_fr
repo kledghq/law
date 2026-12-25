@@ -1,5 +1,12 @@
 > Module Cgi_231
 
+> Usage de Cgi_231_bis_d
+> Usage de Cgi_231_bis_n
+> Usage de Cgi_231_bis_r
+> Usage de Cgi_231_bis_s
+> Usage de Cgi_231_bis_u
+> Usage de Cgi_231_bis_v
+
 ## Code général des impôts, article 231
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
@@ -36,6 +43,13 @@ la loi et n'est pas écrit ici. L'exonération du deuxième alinéa du 1
 entrée : les plafonds sont dans Cgi_293_b puis, en 2027, Cibs_l233_9 et
 Cibs_l233_10. Les exonérations de personnes (collectivités, etc.) ne sont pas
 écrites.
+
+ExonérationsParNature donne la part exonérée de la rémunération annuelle
+d'un salarié : chaque somme exonérée par sa nature suit l'article qui
+l'exonère (articles 231 bis D, N, R, S, U et V), la somme des parts ne
+dépassant pas la rémunération. La nature de chaque somme est une
+qualification laissée à l'appelant ; applicable est faux quand un de ces
+articles n'a pas de rédaction le jour pour une somme non nulle.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -151,6 +165,36 @@ déclaration champ d'application AssietteParSecteurs:
   résultat par_secteur contenu liste de AssietteDuSecteur
   résultat assiette_commune contenu argent
   résultat assiette contenu argent
+
+déclaration énumération NatureExonérée:
+  # Article 231 bis D : activité partielle, allocations du Fonds national de
+  # l'emploi, chômage.
+  -- ActivitéPartielleOuChômage
+  # Article 231 bis N : contrats d'accompagnement dans l'emploi ou d'avenir.
+  -- ContratAidé
+  # Article 231 bis R : enseignants des centres de formation d'apprentis.
+  -- EnseignantCfa
+  # Article 231 bis S : augmentation de capital réservée aux adhérents d'un
+  # plan d'épargne d'entreprise.
+  -- AugmentationDeCapitalRéservée
+  # Article 231 bis U : centres techniques industriels.
+  -- CentreTechniqueIndustriel
+  # Article 231 bis V : personnels d'un établissement d'enseignement
+  # supérieur consulaire.
+  -- PersonnelÉtablissementConsulaire
+
+déclaration structure SommeExonérée:
+  donnée nature contenu NatureExonérée
+  donnée montant contenu argent
+
+déclaration champ d'application ExonérationsParNature:
+  entrée date_appréciation contenu date
+  # Rémunération annuelle du salarié.
+  entrée rémunération contenu argent
+  entrée sommes contenu liste de SommeExonérée
+  résultat applicable contenu booléen
+  résultat parts contenu liste de argent
+  résultat part_exonérée contenu argent
 ```
 
 ### Texte applicable
@@ -2047,6 +2091,96 @@ champ d'application AssietteParSecteurs:
     + somme argent de (transforme chaque a parmi par_secteur en a.assiette)
 ```
 
+### Exonérations par nature
+
+```catala
+champ d'application ExonérationsParNature:
+  définition applicable égal à
+    pour tout e parmi sommes on a
+      e.montant <= 0 € ou
+      (selon e.nature sous forme
+      -- ActivitéPartielleOuChômage:
+        non ((résultat de Cgi_231_bis_d.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_d.Texte.AucunTexte)
+      -- ContratAidé:
+        non ((résultat de Cgi_231_bis_n.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_n.Texte.AucunTexte)
+      -- EnseignantCfa:
+        non ((résultat de Cgi_231_bis_r.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_r.Texte.AucunTexte)
+      -- AugmentationDeCapitalRéservée:
+        non ((résultat de Cgi_231_bis_s.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_s.Texte.AucunTexte)
+      -- CentreTechniqueIndustriel:
+        non ((résultat de Cgi_231_bis_u.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_u.Texte.AucunTexte)
+      -- PersonnelÉtablissementConsulaire:
+        non ((résultat de Cgi_231_bis_v.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_v.Texte.AucunTexte)
+      )
+  définition parts égal à
+    transforme chaque e parmi sommes en
+      si e.montant <= 0 € alors 0 €
+      sinon selon e.nature sous forme
+      -- ActivitéPartielleOuChômage:
+        si non ((résultat de Cgi_231_bis_d.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_d.Texte.AucunTexte)
+        alors (résultat de Cgi_231_bis_d.Exonération avec {
+          -- date_appréciation: date_appréciation
+          -- rémunération: e.montant }).part_exonérée
+        sinon 0 €
+      -- ContratAidé:
+        si non ((résultat de Cgi_231_bis_n.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_n.Texte.AucunTexte)
+        alors (résultat de Cgi_231_bis_n.Exonération avec {
+          -- date_appréciation: date_appréciation
+          -- rémunération: e.montant }).part_exonérée
+        sinon 0 €
+      -- EnseignantCfa:
+        si non ((résultat de Cgi_231_bis_r.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_r.Texte.AucunTexte)
+        alors (résultat de Cgi_231_bis_r.Exonération avec {
+          -- date_appréciation: date_appréciation
+          -- rémunération: e.montant }).part_exonérée
+        sinon 0 €
+      -- AugmentationDeCapitalRéservée:
+        si non ((résultat de Cgi_231_bis_s.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_s.Texte.AucunTexte)
+        alors (résultat de Cgi_231_bis_s.Exonération avec {
+          -- date_appréciation: date_appréciation
+          -- rémunération: e.montant }).part_exonérée
+        sinon 0 €
+      -- CentreTechniqueIndustriel:
+        si non ((résultat de Cgi_231_bis_u.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_u.Texte.AucunTexte)
+        alors (résultat de Cgi_231_bis_u.Exonération avec {
+          -- date_appréciation: date_appréciation
+          -- rémunération: e.montant }).part_exonérée
+        sinon 0 €
+      -- PersonnelÉtablissementConsulaire:
+        si non ((résultat de Cgi_231_bis_v.TexteApplicable avec
+          { -- date_appréciation: date_appréciation }).texte
+          sous forme Cgi_231_bis_v.Texte.AucunTexte)
+        alors (résultat de Cgi_231_bis_v.Exonération avec {
+          -- date_appréciation: date_appréciation
+          -- rémunération: e.montant }).part_exonérée
+        sinon 0 €
+  # La part exonérée ne dépasse pas la rémunération.
+  définition part_exonérée égal à
+    Argent.min de (somme argent de parts), (Argent.max de rémunération, 0 €)
+```
+
 ### Tests
 
 ```catala
@@ -2302,4 +2436,45 @@ champ d'application TestSecteursDistincts:
   assertion r.rapport_général = 0,1
   assertion r.assiette_commune = 4 000 000 €
   assertion r.assiette = 29 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonérationsParNature:
+  résultat aucune contenu ExonérationsParNature
+  résultat plafonnée contenu ExonérationsParNature
+  résultat avant_n contenu ExonérationsParNature
+  résultat depuis_n contenu ExonérationsParNature
+  résultat grande contenu ExonérationsParNature
+
+champ d'application TestExonérationsParNature:
+  définition aucune égal à résultat de ExonérationsParNature avec {
+    -- date_appréciation: |2026-12-31| -- rémunération: 30 000 € -- sommes: [] }
+  # Activité partielle et enseignant de CFA, plus que la rémunération.
+  définition plafonnée égal à résultat de ExonérationsParNature avec {
+    -- date_appréciation: |2026-12-31| -- rémunération: 2 500 €
+    -- sommes: [
+      SommeExonérée { -- nature: ActivitéPartielleOuChômage -- montant: 1 000 € };
+      SommeExonérée { -- nature: EnseignantCfa -- montant: 2 000 € } ] }
+  définition avant_n égal à résultat de ExonérationsParNature avec {
+    -- date_appréciation: |2016-06-12| -- rémunération: 20 000 €
+    -- sommes: [ SommeExonérée { -- nature: ContratAidé -- montant: 20 000 € } ] }
+  définition depuis_n égal à résultat de ExonérationsParNature avec {
+    -- date_appréciation: |2016-06-13| -- rémunération: 20 000 €
+    -- sommes: [ SommeExonérée { -- nature: ContratAidé -- montant: 20 000 € } ] }
+  # Plus de 2^31 centimes.
+  définition grande égal à résultat de ExonérationsParNature avec {
+    -- date_appréciation: |2026-12-31| -- rémunération: 30 000 000 €
+    -- sommes: [
+      SommeExonérée { -- nature: CentreTechniqueIndustriel -- montant: 25 000 000 € } ] }
+  assertion aucune.applicable
+  assertion aucune.part_exonérée = 0 €
+  assertion plafonnée.applicable
+  assertion plafonnée.parts = [1 000 €; 2 000 €]
+  assertion plafonnée.part_exonérée = 2 500 €
+  assertion non avant_n.applicable
+  assertion avant_n.part_exonérée = 0 €
+  assertion depuis_n.applicable
+  assertion depuis_n.part_exonérée = 20 000 €
+  assertion grande.part_exonérée = 25 000 000 €
 ```
