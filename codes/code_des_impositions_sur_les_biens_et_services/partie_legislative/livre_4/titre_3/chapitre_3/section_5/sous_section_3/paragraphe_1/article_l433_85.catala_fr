@@ -1,0 +1,212 @@
+> Module Cibs_l433_85
+
+> Usage de Cibs_l433_74
+> Usage de Cibs_l433_86
+> Usage de Cibs_l433_88
+> Usage de Cibs_l433_89
+> Usage de Cibs_l433_90
+
+## Code des impositions sur les biens et services, article L433-85
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : ENVIRONNEMENT ; Chapitre III : Sûreté et déchets ; Section 5 : Taxe sur les déchets incinérés ; Sous-section 3 : Montant ; Paragraphe 1 : Dispositions générales_
+
+**Taxe sur les déchets incinérés : montant d'une opération.** Le champ
+TaxeDUneOpération donne la taxe d'une réception ou d'un transfert
+transfrontalier : la masse des déchets multipliée par le tarif de l'article
+L433-86 (déchets dangereux ou non, selon la performance de l'installation),
+ou de l'article L433-90 pour un résidu de tri performant (article L433-89),
+majoré de celui de l'article L433-88 quand l'opération est irrégulière ;
+nulle quand l'opération n'est pas taxée (article L433-74, avec l'exemption
+de l'article L433-75). Une rédaction, en
+vigueur depuis le 1er mars 2026 ; avant, pas de règle (applicable faux).
+
+Lectures retenues : l'exemption de l'article L433-75 (installation ou
+déchets exemptés, non tenus ici) est donnée en entrée et ne joue pas pour
+une opération irrégulière (dernier alinéa de cet article) ; la performance,
+en pourcentage, est réputée nulle pour une opération irrégulière (article
+L433-87) ; la masse est en
+tonnes ; le montant est arrondi au centime. Quand le tarif ou la majoration
+de l'année n'est pas donné par le texte (indexation du chapitre II du titre
+III du livre Ier, non tenue), montant_donné est faux et le montant est
+calculé sur la quotité de base.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl43385_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeDUneOpération:
+  entrée date_appréciation contenu date
+  entrée transfert_transfrontalier contenu booléen
+  entrée dangereux contenu booléen
+  entrée irrégulière contenu booléen
+  # Installation ou déchets exemptés (article L433-75, 1° à 3°).
+  entrée exemptée contenu booléen
+  # Performance de l'installation, en pourcentage (article L433-87).
+  entrée performance contenu décimal
+  # Installation autorisée au titre du traitement thermique de déchets non
+  # dangereux, déchet résidu d'un tri performant (article L433-89).
+  entrée installation_de_déchets_non_dangereux contenu booléen
+  entrée résidu_de_tri_performant contenu booléen
+  # Masse des déchets, en tonnes.
+  entrée masse contenu décimal
+  interne texte contenu Texte
+  interne performance_retenue contenu décimal
+  interne résidu contenu booléen
+  interne tarif_donné contenu booléen
+  interne quotité contenu décimal
+  interne r_majoration contenu Cibs_l433_88.Majoration
+  résultat applicable contenu booléen
+  résultat taxée contenu booléen
+  résultat tarif contenu décimal
+  résultat majoration contenu décimal
+  résultat montant_donné contenu booléen
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cibsl43385_2026_03_01
+```
+
+### Version à compter du 2026-03-01 | LEGIARTI000053562682
+
+Le montant de la taxe est égal, pour chaque réception ou transfert
+transfrontalier constitutif d'un fait générateur, au produit des facteurs
+suivants :
+
+1° La masse des déchets ;
+
+2° Le tarif mentionné à l'article L. 433-86, majoré dans les conditions
+prévues à l'article L. 433-88 lorsque l'opération est irrégulière.
+
+Ce tarif et cette majoration sont indexés sur l'inflation dans les conditions
+définies au chapitre II du titre III du livre Ier. Le montant révisé est
+arrondi au centième d'euro par tonne. La révision ultérieure est réalisée à
+partir du montant non arrondi.
+
+```catala
+champ d'application TaxeDUneOpération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition taxée égal à
+    applicable et
+    (résultat de Cibs_l433_74.OpérationTaxée avec {
+      -- date_appréciation: date_appréciation
+      -- opération:
+        (si transfert_transfrontalier
+         alors Cibs_l433_74.Opération.TransfertTransfrontalier
+         sinon Cibs_l433_74.Opération.Réception)
+      -- exemptée: exemptée et non irrégulière }).taxée
+  définition performance_retenue égal à si irrégulière alors 0,0 sinon performance
+  définition résidu égal à
+    (résultat de Cibs_l433_89.RésiduDeTriPerformant avec {
+      -- date_appréciation: date_appréciation
+      -- installation_de_déchets_non_dangereux: installation_de_déchets_non_dangereux
+      -- déchet_non_dangereux: non dangereux
+      -- performance: performance_retenue -- irrégulière: irrégulière
+      -- résidu_de_tri_performant: résidu_de_tri_performant }).tarif_de_l_article_l433_90
+  définition tarif_donné égal à
+    si résidu alors
+      (résultat de Cibs_l433_90.TarifRésidusDeTri avec
+        { -- date_appréciation: date_appréciation }).tarif_donné
+    sinon
+      (résultat de Cibs_l433_86.TarifTraitementThermique avec {
+        -- date_appréciation: date_appréciation -- dangereux: dangereux
+        -- performance: performance_retenue }).tarif_donné
+  définition quotité égal à
+    si résidu alors
+      (résultat de Cibs_l433_90.TarifRésidusDeTri avec
+        { -- date_appréciation: date_appréciation }).quotité
+    sinon
+      (résultat de Cibs_l433_86.TarifTraitementThermique avec {
+        -- date_appréciation: date_appréciation -- dangereux: dangereux
+        -- performance: performance_retenue }).quotité
+  définition r_majoration égal à résultat de Cibs_l433_88.Majoration avec {
+    -- date_appréciation: date_appréciation -- irrégulière: irrégulière }
+  définition tarif égal à si taxée alors quotité sinon 0,0
+  définition majoration égal à si taxée alors r_majoration.majoration sinon 0,0
+  définition montant_donné égal à
+    non taxée ou (tarif_donné et r_majoration.majoration_donnée)
+  définition montant égal à 1 € * (masse * (tarif + majoration))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeDUneOpération:
+  résultat régulière contenu TaxeDUneOpération
+  résultat irrégulière_exemptée contenu TaxeDUneOpération
+  résultat exemptée contenu TaxeDUneOpération
+  résultat gros contenu TaxeDUneOpération
+  résultat avant contenu TaxeDUneOpération
+  résultat tri contenu TaxeDUneOpération
+
+champ d'application TestTaxeDUneOpération:
+  définition régulière égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-06-15| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: faux -- masse: 100,0
+    -- performance: 80,0 -- installation_de_déchets_non_dangereux: vrai
+    -- résidu_de_tri_performant: faux }
+  définition irrégulière_exemptée égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-06-15| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: vrai -- exemptée: vrai -- masse: 100,0
+    -- performance: 80,0 -- installation_de_déchets_non_dangereux: vrai
+    -- résidu_de_tri_performant: vrai }
+  définition exemptée égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-06-15| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: vrai -- masse: 100,0
+    -- performance: 80,0 -- installation_de_déchets_non_dangereux: vrai
+    -- résidu_de_tri_performant: faux }
+  # Plus de 2^31 centimes.
+  définition gros égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-12-31| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: faux
+    -- masse: 10000000,0 -- performance: 80,0
+    -- installation_de_déchets_non_dangereux: vrai -- résidu_de_tri_performant: faux }
+  définition tri égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-06-15| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: faux -- masse: 100,0
+    -- performance: 70,0 -- installation_de_déchets_non_dangereux: vrai
+    -- résidu_de_tri_performant: vrai }
+  définition avant égal à résultat de TaxeDUneOpération avec {
+    -- date_appréciation: |2026-02-28| -- transfert_transfrontalier: faux
+    -- dangereux: faux -- irrégulière: faux -- exemptée: faux -- masse: 100,0
+    -- performance: 80,0 -- installation_de_déchets_non_dangereux: vrai
+    -- résidu_de_tri_performant: faux }
+  assertion régulière.taxée et régulière.montant_donné
+  assertion régulière.montant = 1 € * (100,0 * régulière.tarif)
+  assertion irrégulière_exemptée.taxée
+  assertion irrégulière_exemptée.majoration = 200,0
+  assertion non exemptée.taxée et exemptée.montant = 0 €
+  assertion gros.montant > 21 474 836,47 € et gros.montant = 160 000 000 €
+  assertion tri.tarif = 8,0 et tri.montant = 800 €
+  assertion non avant.applicable et avant.montant = 0 €
+```

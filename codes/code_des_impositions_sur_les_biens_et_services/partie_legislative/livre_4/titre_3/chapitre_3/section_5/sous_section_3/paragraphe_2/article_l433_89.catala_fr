@@ -1,0 +1,132 @@
+> Module Cibs_l433_89
+
+## Code des impositions sur les biens et services, article L433-89
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : ENVIRONNEMENT ; Chapitre III : Sûreté et déchets ; Section 5 : Taxe sur les déchets incinérés ; Sous-section 3 : Montant ; Paragraphe 2 : Dispositions particulières_
+
+**Taxe sur les déchets incinérés : résidus de tri performant.** Le champ
+RésiduDeTriPerformant dit si le tarif d'un déchet réceptionné dans une
+installation de traitement thermique de déchets non dangereux est celui de
+l'article L433-90 : déchet non dangereux, installation d'une performance
+d'au moins 70 % sans que l'opération soit irrégulière (1°), résidu d'un tri
+de déchets collectés séparément répondant aux critères de performance de
+l'arrêté (2°). Une rédaction, en vigueur depuis le 1er mars 2026 ; avant, pas
+de règle (applicable faux).
+
+Lectures retenues : la performance est donnée en pourcentage ; « au moins
+égale à 70 % » : à 70 %, la condition est remplie ; le respect des critères
+de l'arrêté conjoint (non tenu ici) est donné en entrée avec le 2°.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl43389_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RésiduDeTriPerformant:
+  entrée date_appréciation contenu date
+  # Installation classée autorisée au titre du traitement thermique de
+  # déchets non dangereux.
+  entrée installation_de_déchets_non_dangereux contenu booléen
+  entrée déchet_non_dangereux contenu booléen
+  # Performance de l'installation, en pourcentage.
+  entrée performance contenu décimal
+  entrée irrégulière contenu booléen
+  # 2° : résidu d'un tri de déchets collectés séparément, répondant aux
+  # critères de performance de l'arrêté.
+  entrée résidu_de_tri_performant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat tarif_de_l_article_l433_90 contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cibsl43389_2026_03_01
+```
+
+### Version à compter du 2026-03-01 | LEGIARTI000053562671
+
+Pour les déchets réceptionnés dans une installation classée autorisée au titre
+du traitement thermique de déchets non dangereux, le tarif mentionné au 2° de
+l'article L. 433-85 est déterminé dans les conditions prévues à l'article L.
+433-90 pour le déchet non dangereux qui remplit les conditions suivantes :
+
+1° Il est réceptionné par une installation dont la performance est au moins
+égale à 70 %, sans que cette opération soit irrégulière ;
+
+2° Il s'agit du résidu d'une opération de tri de déchets ayant fait l'objet
+d'une collecte séparée, au sens du vingtième alinéa de l'article L. 541-1-1 du
+code de l'environnement, ayant pour objet de séparer les déchets susceptibles
+de faire l'objet d'une valorisation matière et répondant aux critères de
+performance déterminés par arrêté conjoint des ministres chargés du budget et
+de l'environnement.
+
+```catala
+champ d'application RésiduDeTriPerformant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition tarif_de_l_article_l433_90 égal à
+    applicable et installation_de_déchets_non_dangereux
+    et déchet_non_dangereux
+    et performance >= 70,0 et non irrégulière
+    et résidu_de_tri_performant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-28| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRésiduDeTriPerformant:
+  résultat seuil contenu RésiduDeTriPerformant
+  résultat sous_le_seuil contenu RésiduDeTriPerformant
+  résultat irrégulière contenu RésiduDeTriPerformant
+  résultat avant contenu RésiduDeTriPerformant
+
+champ d'application TestRésiduDeTriPerformant:
+  définition seuil égal à résultat de RésiduDeTriPerformant avec {
+    -- date_appréciation: |2027-01-01|
+    -- installation_de_déchets_non_dangereux: vrai -- déchet_non_dangereux: vrai
+    -- performance: 70,0 -- irrégulière: faux -- résidu_de_tri_performant: vrai }
+  définition sous_le_seuil égal à résultat de RésiduDeTriPerformant avec {
+    -- date_appréciation: |2026-12-31|
+    -- installation_de_déchets_non_dangereux: vrai -- déchet_non_dangereux: vrai
+    -- performance: 69,9 -- irrégulière: faux -- résidu_de_tri_performant: vrai }
+  définition irrégulière égal à résultat de RésiduDeTriPerformant avec {
+    -- date_appréciation: |2026-12-31|
+    -- installation_de_déchets_non_dangereux: vrai -- déchet_non_dangereux: vrai
+    -- performance: 80,0 -- irrégulière: vrai -- résidu_de_tri_performant: vrai }
+  définition avant égal à résultat de RésiduDeTriPerformant avec {
+    -- date_appréciation: |2026-02-28|
+    -- installation_de_déchets_non_dangereux: vrai -- déchet_non_dangereux: vrai
+    -- performance: 80,0 -- irrégulière: faux -- résidu_de_tri_performant: vrai }
+  assertion seuil.tarif_de_l_article_l433_90
+  assertion non sous_le_seuil.tarif_de_l_article_l433_90
+  assertion non irrégulière.tarif_de_l_article_l433_90
+  assertion non avant.applicable et non avant.tarif_de_l_article_l433_90
+```
