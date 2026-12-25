@@ -1,0 +1,241 @@
+> Module F2050_2052
+
+> Usage de F2050_2025_2052
+
+> Usage de F2050_2026_2052
+
+## Formulaire n° 2050-LIASSE, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste), par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2052, F2050_2026_2052). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application CompteDeRésultat:
+  entrée millésime contenu entier
+  entrée ventes_france contenu liste de argent
+  entrée ventes_export contenu liste de argent
+  entrée autres_produits_d_exploitation contenu liste de argent
+  entrée charges_d_exploitation contenu liste de argent
+  entrée ligne_gh contenu argent
+  entrée ligne_gi contenu argent
+  entrée produits_financiers contenu liste de argent
+  entrée charges_financières contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2052.CompteDeRésultat
+  interne champ_2026 contenu optionnel de F2050_2026_2052.CompteDeRésultat
+  résultat totaux_des_ventes contenu liste de argent
+  résultat ligne_fj contenu argent
+  résultat ligne_fk contenu argent
+  résultat ligne_fl contenu argent
+  résultat ligne_fr contenu argent
+  résultat ligne_gf contenu argent
+  résultat ligne_gg contenu argent
+  résultat ligne_gp contenu argent
+  résultat ligne_gu contenu argent
+  résultat ligne_gv contenu argent
+  résultat ligne_gw contenu argent
+```
+
+```catala
+champ d'application CompteDeRésultat:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2052.CompteDeRésultat avec {
+      -- ventes_france: ventes_france
+      -- ventes_export: ventes_export
+      -- autres_produits_d_exploitation: autres_produits_d_exploitation
+      -- charges_d_exploitation: charges_d_exploitation
+      -- ligne_gh: ligne_gh
+      -- ligne_gi: ligne_gi
+      -- produits_financiers: produits_financiers
+      -- charges_financières: charges_financières
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2052.CompteDeRésultat avec {
+      -- ventes_france: ventes_france
+      -- ventes_export: ventes_export
+      -- autres_produits_d_exploitation: autres_produits_d_exploitation
+      -- charges_d_exploitation: charges_d_exploitation
+      -- ligne_gh: ligne_gh
+      -- ligne_gi: ligne_gi
+      -- produits_financiers: produits_financiers
+      -- charges_financières: charges_financières
+    }) sinon Absent
+  définition totaux_des_ventes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.totaux_des_ventes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.totaux_des_ventes
+      -- Absent: impossible
+  définition ligne_fj égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_fj
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_fj
+      -- Absent: impossible
+  définition ligne_fk égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_fk
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_fk
+      -- Absent: impossible
+  définition ligne_fl égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_fl
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_fl
+      -- Absent: impossible
+  définition ligne_fr égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_fr
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_fr
+      -- Absent: impossible
+  définition ligne_gf égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_gf
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_gf
+      -- Absent: impossible
+  définition ligne_gg égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_gg
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_gg
+      -- Absent: impossible
+  définition ligne_gp égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_gp
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_gp
+      -- Absent: impossible
+  définition ligne_gu égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_gu
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_gu
+      -- Absent: impossible
+  définition ligne_gv égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_gv
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_gv
+      -- Absent: impossible
+  définition ligne_gw égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_gw
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_gw
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCompteDeRésultat:
+  résultat d_2025 contenu CompteDeRésultat
+  résultat m_2025 contenu F2050_2025_2052.CompteDeRésultat
+  résultat d_2026 contenu CompteDeRésultat
+  résultat m_2026 contenu F2050_2026_2052.CompteDeRésultat
+
+champ d'application TestCompteDeRésultat:
+  définition d_2025 égal à résultat de CompteDeRésultat avec {
+    -- millésime: 2025
+    -- ventes_france: [30 000 000 €]
+    -- ventes_export: [30 000 000 €]
+    -- autres_produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_gh: 30 000 000 €
+    -- ligne_gi: 30 000 000 €
+    -- produits_financiers: [30 000 000 €]
+    -- charges_financières: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2052.CompteDeRésultat avec {
+    -- ventes_france: [30 000 000 €]
+    -- ventes_export: [30 000 000 €]
+    -- autres_produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_gh: 30 000 000 €
+    -- ligne_gi: 30 000 000 €
+    -- produits_financiers: [30 000 000 €]
+    -- charges_financières: [30 000 000 €]
+  }
+  assertion d_2025.totaux_des_ventes = m_2025.totaux_des_ventes
+  assertion d_2025.ligne_fj = m_2025.ligne_fj
+  assertion d_2025.ligne_fk = m_2025.ligne_fk
+  assertion d_2025.ligne_fl = m_2025.ligne_fl
+  assertion d_2025.ligne_fr = m_2025.ligne_fr
+  assertion d_2025.ligne_gf = m_2025.ligne_gf
+  assertion d_2025.ligne_gg = m_2025.ligne_gg
+  assertion d_2025.ligne_gp = m_2025.ligne_gp
+  assertion d_2025.ligne_gu = m_2025.ligne_gu
+  assertion d_2025.ligne_gv = m_2025.ligne_gv
+  assertion d_2025.ligne_gw = m_2025.ligne_gw
+  définition d_2026 égal à résultat de CompteDeRésultat avec {
+    -- millésime: 2026
+    -- ventes_france: [30 000 000 €]
+    -- ventes_export: [30 000 000 €]
+    -- autres_produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_gh: 30 000 000 €
+    -- ligne_gi: 30 000 000 €
+    -- produits_financiers: [30 000 000 €]
+    -- charges_financières: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2052.CompteDeRésultat avec {
+    -- ventes_france: [30 000 000 €]
+    -- ventes_export: [30 000 000 €]
+    -- autres_produits_d_exploitation: [30 000 000 €]
+    -- charges_d_exploitation: [30 000 000 €]
+    -- ligne_gh: 30 000 000 €
+    -- ligne_gi: 30 000 000 €
+    -- produits_financiers: [30 000 000 €]
+    -- charges_financières: [30 000 000 €]
+  }
+  assertion d_2026.totaux_des_ventes = m_2026.totaux_des_ventes
+  assertion d_2026.ligne_fj = m_2026.ligne_fj
+  assertion d_2026.ligne_fk = m_2026.ligne_fk
+  assertion d_2026.ligne_fl = m_2026.ligne_fl
+  assertion d_2026.ligne_fr = m_2026.ligne_fr
+  assertion d_2026.ligne_gf = m_2026.ligne_gf
+  assertion d_2026.ligne_gg = m_2026.ligne_gg
+  assertion d_2026.ligne_gp = m_2026.ligne_gp
+  assertion d_2026.ligne_gu = m_2026.ligne_gu
+  assertion d_2026.ligne_gv = m_2026.ligne_gv
+  assertion d_2026.ligne_gw = m_2026.ligne_gw
+```
