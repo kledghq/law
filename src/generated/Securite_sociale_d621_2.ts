@@ -17,117 +17,160 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as securiteSocialeD621_1 from "./Securite_sociale_d621_1.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 41, 12, 41, 17, ["Code de la sécurité sociale, article D621-2"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 55, 12, 55, 32, ["Code de la sécurité sociale, article D621-2"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 56, 12, 56, 16, ["Code de la sécurité sociale, article D621-2"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 64, 27, 64, 37, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 69, 22, 69, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 74, 22, 74, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 79, 22, 79, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 84, 22, 84, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 327, 5, 328, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 330, 5, 330, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 330, 5, 331, 56, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 331, 8, 331, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 335, 5, 335, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 335, 5, 335, 53, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 338, 5, 338, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 338, 5, 340, 27, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 339, 9, 339, 14, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 340, 16, 340, 26, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 343, 5, 344, 48, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 343, 7, 343, 17, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 343, 21, 343, 31, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 344, 9, 344, 19, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 346, 26, 346, 35, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 351, 5, 351, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 353, 5, 355, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 353, 27, 353, 55, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 354, 26, 354, 54, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 360, 5, 360, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 362, 5, 362, 63, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 362, 27, 362, 55, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 367, 5, 367, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 368, 22, 368, 27, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 373, 5, 373, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 375, 5, 375, 77, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 375, 23, 375, 69, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 380, 5, 380, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 382, 5, 383, 12, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 382, 27, 382, 73, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 388, 5, 388, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 389, 22, 389, 25, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 394, 5, 394, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 396, 5, 396, 59, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 396, 13, 396, 59, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 401, 5, 401, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 403, 5, 403, 76, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 403, 22, 403, 68, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 408, 5, 408, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 410, 5, 410, 75, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 410, 22, 410, 68, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 415, 5, 415, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 417, 5, 417, 77, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 417, 23, 417, 69, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 422, 5, 422, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 424, 5, 424, 69, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 424, 23, 424, 61, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
-const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 432, 12, 432, 17, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 436, 5, 437, 52, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 438, 3, 438, 40, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 444, 12, 444, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 447, 23, 452, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 453, 3, 453, 35, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 454, 3, 454, 25, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 458, 12, 458, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 462, 23, 467, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 468, 3, 468, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 472, 12, 472, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 476, 23, 481, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 482, 3, 482, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 486, 12, 486, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 487, 12, 487, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 488, 12, 488, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 489, 12, 489, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 490, 12, 490, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 494, 23, 499, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 500, 23, 505, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 506, 23, 511, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 512, 23, 517, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 518, 23, 523, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 524, 3, 524, 26, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 525, 3, 525, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 526, 3, 526, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 527, 3, 527, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 528, 3, 528, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 529, 3, 529, 39, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 533, 12, 533, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 537, 23, 542, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 543, 3, 543, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 547, 12, 547, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 548, 12, 548, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 549, 12, 549, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 553, 23, 558, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 559, 23, 564, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 565, 23, 570, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 571, 3, 571, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 572, 3, 572, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 573, 3, 573, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 577, 12, 577, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 578, 12, 578, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 579, 12, 579, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 584, 23, 589, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 590, 23, 595, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 596, 23, 601, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 602, 3, 602, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 603, 3, 603, 49, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 603, 37, 603, 49, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P105 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 604, 3, 604, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P106 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 608, 12, 608, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P107 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 611, 23, 616, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P108 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 617, 3, 617, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
-const $P109 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 618, 3, 618, 39, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 47, 12, 47, 17, ["Code de la sécurité sociale, article D621-2"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 61, 12, 61, 32, ["Code de la sécurité sociale, article D621-2"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 62, 12, 62, 16, ["Code de la sécurité sociale, article D621-2"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 72, 12, 72, 22, ["Code de la sécurité sociale, article D621-2"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 73, 12, 73, 21, ["Code de la sécurité sociale, article D621-2"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 74, 12, 74, 32, ["Code de la sécurité sociale, article D621-2"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 75, 12, 75, 30, ["Code de la sécurité sociale, article D621-2"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 76, 12, 76, 17, ["Code de la sécurité sociale, article D621-2"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 77, 12, 77, 28, ["Code de la sécurité sociale, article D621-2"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 78, 12, 78, 22, ["Code de la sécurité sociale, article D621-2"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 86, 27, 86, 37, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 91, 22, 91, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 96, 22, 96, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 101, 22, 101, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 106, 22, 106, 53, ["Texte applicable", "Code de la sécurité sociale, article D621-2"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 349, 5, 350, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 352, 5, 352, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 352, 5, 353, 56, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 353, 8, 353, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 357, 5, 357, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 357, 5, 357, 53, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 360, 5, 360, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 360, 5, 362, 27, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 361, 9, 361, 14, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 362, 16, 362, 26, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 365, 5, 366, 48, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 365, 7, 365, 17, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 365, 21, 365, 31, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 366, 9, 366, 19, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 368, 26, 368, 35, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 373, 5, 373, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 375, 5, 377, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 375, 27, 375, 55, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 376, 26, 376, 54, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 382, 5, 382, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 384, 5, 384, 63, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 384, 27, 384, 55, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 389, 5, 389, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 390, 22, 390, 27, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 395, 5, 395, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 397, 5, 397, 77, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 397, 23, 397, 69, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 402, 5, 402, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 404, 5, 405, 12, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 404, 27, 404, 73, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 410, 5, 410, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 411, 22, 411, 25, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 416, 5, 416, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 418, 5, 418, 59, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 418, 13, 418, 59, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 423, 5, 423, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 425, 5, 425, 76, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 425, 22, 425, 68, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 430, 5, 430, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 432, 5, 432, 75, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 432, 22, 432, 68, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 437, 5, 437, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 439, 5, 439, 77, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 439, 23, 439, 69, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 444, 5, 444, 15, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 446, 5, 446, 69, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 446, 23, 446, 61, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D621-2"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 454, 5, 458, 59, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 461, 5, 465, 35, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 467, 5, 471, 48, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 471, 21, 471, 36, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 473, 5, 477, 43, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 477, 30, 477, 36, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 478, 31, 478, 86, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 478, 51, 478, 66, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 479, 42, 479, 83, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 479, 56, 479, 62, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 480, 40, 480, 81, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 480, 60, 480, 66, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 481, 27, 481, 80, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 481, 47, 481, 64, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 483, 5, 483, 69, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 483, 25, 483, 42, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 485, 5, 485, 63, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P79 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 485, 25, 485, 42, ["Cotisation maladie du non-salarié", "Code de la sécurité sociale, article D621-2"])
+const $P80 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 493, 12, 493, 17, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P81 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 497, 5, 498, 52, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P82 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 499, 3, 499, 40, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P83 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 505, 12, 505, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P84 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 508, 23, 513, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P85 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 514, 3, 514, 35, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P86 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 515, 3, 515, 25, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P87 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 519, 12, 519, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P88 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 523, 23, 528, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P89 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 529, 3, 529, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P90 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 533, 12, 533, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P91 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 537, 23, 542, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P92 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 543, 3, 543, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P93 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 547, 12, 547, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P94 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 548, 12, 548, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P95 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 549, 12, 549, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P96 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 550, 12, 550, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P97 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 551, 12, 551, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P98 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 555, 23, 560, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P99 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 561, 23, 566, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P100 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 567, 23, 572, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P101 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 573, 23, 578, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P102 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 579, 23, 584, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P103 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 585, 3, 585, 26, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P104 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 586, 3, 586, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P105 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 587, 3, 587, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P106 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 588, 3, 588, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P107 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 589, 3, 589, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P108 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 590, 3, 590, 39, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P109 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 594, 12, 594, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P110 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 598, 23, 603, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P111 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 604, 3, 604, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P112 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 608, 12, 608, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P113 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 609, 12, 609, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P114 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 610, 12, 610, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P115 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 614, 23, 619, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P116 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 620, 23, 625, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P117 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 626, 23, 631, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P118 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 632, 3, 632, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P119 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 633, 3, 633, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P120 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 634, 3, 634, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P121 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 638, 12, 638, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P122 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 639, 12, 639, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P123 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 640, 12, 640, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P124 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 645, 23, 650, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P125 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 651, 23, 656, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P126 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 657, 23, 662, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P127 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 663, 3, 663, 28, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P128 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 664, 3, 664, 49, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P129 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 664, 37, 664, 49, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P130 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 665, 3, 665, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P131 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 669, 12, 669, 13, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P132 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 672, 23, 677, 4, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P133 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 678, 3, 678, 27, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P134 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 679, 3, 679, 39, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P135 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 685, 12, 685, 17, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P136 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 686, 12, 686, 17, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P137 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 687, 12, 687, 17, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P138 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 688, 12, 688, 17, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P139 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 691, 27, 692, 84, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P140 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 694, 27, 695, 84, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P141 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 696, 27, 697, 85, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P142 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 699, 27, 700, 88, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P143 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 701, 3, 701, 33, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P144 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 702, 3, 702, 35, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P145 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 703, 3, 703, 29, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P146 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 704, 3, 704, 36, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P147 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 705, 3, 705, 46, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P148 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 706, 3, 706, 49, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P149 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 708, 3, 708, 39, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P150 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 709, 3, 709, 42, ["Tests", "Code de la sécurité sociale, article D621-2"])
+const $P151 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr", 711, 3, 711, 46, ["Tests", "Code de la sécurité sociale, article D621-2"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -150,6 +193,16 @@ export interface TexteApplicable {
 export interface TauxReduitMaladie {
   readonly reductionApplicable: boolean;
   readonly taux: R.Decimal;
+}
+
+export interface CotisationMaladieDuNonSalarie {
+  readonly applicable: boolean;
+  readonly tauxBase: R.Decimal;
+  readonly reductionApplicable: boolean;
+  readonly tauxSousLeSeuil: R.Decimal;
+  readonly seuil: R.Money;
+  readonly assietteRetenue: R.Money;
+  readonly cotisation: R.Money;
 }
 
 export interface TestAvant {
@@ -196,6 +249,13 @@ export interface TestAuDelaDe2Puissance31 {
   readonly r: TauxReduitMaladie;
 }
 
+export interface TestCotisationMaladieDuNonSalarie {
+  readonly avant: CotisationMaladieDuNonSalarie;
+  readonly moyen: CotisationMaladieDuNonSalarie;
+  readonly eleve: CotisationMaladieDuNonSalarie;
+  readonly grand: CotisationMaladieDuNonSalarie;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -205,6 +265,12 @@ export interface TauxReduitMaladieIn {
   readonly assietteIn: R.Money;
   readonly plafondIn: R.Money;
   readonly tauxBaseIn: R.Decimal;
+}
+
+export interface CotisationMaladieDuNonSalarieIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly assietteIn: R.Money;
+  readonly plafondIn: R.Money;
 }
 
 export interface TestAvantIn {
@@ -234,7 +300,10 @@ export interface Test2019In {
 export interface TestAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109];
+export interface TestCotisationMaladieDuNonSalarieIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -248,13 +317,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2024, 7, 7)) >= 0)) {
-    texte11__1 = R.present([R.inj("Securitesocialed6212_2024_07_07", R.UNIT, 4), loc[7]] as const);
+    texte11__1 = R.present([R.inj("Securitesocialed6212_2024_07_07", R.UNIT, 4), loc[14]] as const);
   } else {
      texte11__1 = R.absent;
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 12, 10)) >= 0)) {
-      texte11 = R.present([R.inj("Securitesocialed6212_2022_12_10", R.UNIT, 3), loc[6]] as const);
+      texte11 = R.present([R.inj("Securitesocialed6212_2022_12_10", R.UNIT, 3), loc[13]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -265,7 +334,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 5, 25)) >= 0)) {
-      texte1__1 = R.present([R.inj("Securitesocialed6212_2020_05_25", R.UNIT, 2), loc[5]] as const);
+      texte1__1 = R.present([R.inj("Securitesocialed6212_2020_05_25", R.UNIT, 2), loc[12]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -276,7 +345,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialed6212_2018_01_01", R.UNIT, 1), loc[4]] as const);
+      texte1 = R.present([R.inj("Securitesocialed6212_2018_01_01", R.UNIT, 1), loc[11]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -286,7 +355,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -362,9 +431,9 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
   tauxBase = tauxReduitMaladieIn.tauxBaseIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[15]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[16]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -386,7 +455,7 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
     regle2018__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -407,9 +476,9 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
   else if (regle20182.tag === "Securitesocialed6212_2024_07_07") {
     regle2018__2 = false;
   }
-  regle2018 = R.present([(regle2018__1 || regle2018__2), loc[10]] as const);
+  regle2018 = R.present([(regle2018__1 || regle2018__2), loc[17]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[19]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -430,9 +499,9 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
   else if (regle20241.tag === "Securitesocialed6212_2024_07_07") {
     regle2024__1 = (R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0);
   }
-  regle2024 = R.present([regle2024__1, loc[13]] as const);
+  regle2024 = R.present([regle2024__1, loc[20]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -454,7 +523,7 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
     regle2022__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -474,7 +543,7 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
   }
   else if (regle20222.tag === "Securitesocialed6212_2024_07_07") {
     if (regle2024.tag === "Absent") {
-      R.error("NoValue", loc[17]);
+      R.error("NoValue", loc[24]);
     }
     else if (regle2024.tag === "Present") {
       arg = regle2024.value;
@@ -482,29 +551,29 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
     }
     regle2022__2 = (!regle20222__1);
   }
-  regle2022 = R.present([(regle2022__1 || regle2022__2), loc[15]] as const);
+  regle2022 = R.present([(regle2022__1 || regle2022__2), loc[22]] as const);
   if (regle2018.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[26]);
   }
   else if (regle2018.tag === "Present") {
     arg = regle2018.value;
     reductionApplicable__1 = arg[0];
   }
   if (regle2022.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[27]);
   }
   else if (regle2022.tag === "Present") {
     arg = regle2022.value;
     reductionApplicable__2 = arg[0];
   }
   if (regle2024.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[28]);
   }
   else if (regle2024.tag === "Present") {
     arg = regle2024.value;
     reductionApplicable__3 = arg[0];
   }
-  reductionApplicable__4 = R.present([(((reductionApplicable__1 || reductionApplicable__2) && (assiette < R.multMonRat(plafond, R.Decimal.of("11/10")))) || (reductionApplicable__3 && (assiette < R.multMonRat(plafond, R.Decimal.of("3"))))), loc[18]] as const);
+  reductionApplicable__4 = R.present([(((reductionApplicable__1 || reductionApplicable__2) && (assiette < R.multMonRat(plafond, R.Decimal.of("11/10")))) || (reductionApplicable__3 && (assiette < R.multMonRat(plafond, R.Decimal.of("3"))))), loc[25]] as const);
   if (reductionApplicable__4.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -513,140 +582,140 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
     reductionApplicable = arg[0];
   }
   if (regle2018.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[30]);
   }
   else if (regle2018.tag === "Present") {
     arg = regle2018.value;
     taux1__1 = arg[0];
   }
   if ((taux1__1 && (assiette < R.multMonRat(plafond, R.Decimal.of("2/5"))))) {
-    taux1 = R.present([R.addRat(R.addRat(R.mulRat(R.subRat(tauxBase, R.Decimal.of("11/500")), R.divMonMon(loc[25], assiette, R.multMonRat(plafond, R.Decimal.of("11/10")))), R.mulRat(R.subRat(R.Decimal.of("11/500"), R.Decimal.of("17/2000")), R.divMonMon(loc[26], assiette, R.multMonRat(plafond, R.Decimal.of("2/5"))))), R.Decimal.of("17/2000")), loc[24]] as const);
+    taux1 = R.present([R.addRat(R.addRat(R.mulRat(R.subRat(tauxBase, R.Decimal.of("11/500")), R.divMonMon(loc[32], assiette, R.multMonRat(plafond, R.Decimal.of("11/10")))), R.mulRat(R.subRat(R.Decimal.of("11/500"), R.Decimal.of("17/2000")), R.divMonMon(loc[33], assiette, R.multMonRat(plafond, R.Decimal.of("2/5"))))), R.Decimal.of("17/2000")), loc[31]] as const);
   } else {
      taux1 = R.absent;
   }
   if (regle2018.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[34]);
   }
   else if (regle2018.tag === "Present") {
     arg = regle2018.value;
     taux12 = arg[0];
   }
   if ((taux12 && ((assiette >= R.multMonRat(plafond, R.Decimal.of("2/5"))) && (assiette < R.multMonRat(plafond, R.Decimal.of("11/10")))))) {
-    taux1__2 = R.present([R.addRat(R.mulRat(R.subRat(tauxBase, R.Decimal.of("11/500")), R.divMonMon(loc[29], assiette, R.multMonRat(plafond, R.Decimal.of("11/10")))), R.Decimal.of("11/500")), loc[28]] as const);
+    taux1__2 = R.present([R.addRat(R.mulRat(R.subRat(tauxBase, R.Decimal.of("11/500")), R.divMonMon(loc[36], assiette, R.multMonRat(plafond, R.Decimal.of("11/10")))), R.Decimal.of("11/500")), loc[35]] as const);
   } else {
      taux1__2 = R.absent;
   }
   if (regle2022.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[37]);
   }
   else if (regle2022.tag === "Present") {
     arg = regle2022.value;
     taux13 = arg[0];
   }
   if ((taux13 && (assiette < R.multMonRat(plafond, R.Decimal.of("2/5"))))) {
-    taux1__3 = R.present([R.Decimal.of("1/200"), loc[31]] as const);
+    taux1__3 = R.present([R.Decimal.of("1/200"), loc[38]] as const);
   } else {
      taux1__3 = R.absent;
   }
   if (regle2022.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[39]);
   }
   else if (regle2022.tag === "Present") {
     arg = regle2022.value;
     taux14 = arg[0];
   }
   if ((taux14 && ((assiette >= R.multMonRat(plafond, R.Decimal.of("2/5"))) && (assiette <= R.multMonRat(plafond, R.Decimal.of("3/5")))))) {
-    taux1__4 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("9/200"), R.Decimal.of("1/200")), R.divMonMon(loc[34], (assiette - R.multMonRat(plafond, R.Decimal.of("2/5"))), R.multMonRat(plafond, R.Decimal.of("1/5")))), R.Decimal.of("1/200")), loc[33]] as const);
+    taux1__4 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("9/200"), R.Decimal.of("1/200")), R.divMonMon(loc[41], (assiette - R.multMonRat(plafond, R.Decimal.of("2/5"))), R.multMonRat(plafond, R.Decimal.of("1/5")))), R.Decimal.of("1/200")), loc[40]] as const);
   } else {
      taux1__4 = R.absent;
   }
   if (regle2022.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[42]);
   }
   else if (regle2022.tag === "Present") {
     arg = regle2022.value;
     taux15 = arg[0];
   }
   if ((taux15 && ((assiette > R.multMonRat(plafond, R.Decimal.of("3/5"))) && (assiette < R.multMonRat(plafond, R.Decimal.of("11/10")))))) {
-    taux1__5 = R.present([R.addRat(R.mulRat(R.subRat(tauxBase, R.Decimal.of("9/200")), R.divMonMon(loc[37], (assiette - R.multMonRat(plafond, R.Decimal.of("3/5"))), R.multMonRat(plafond, R.Decimal.of("1/2")))), R.Decimal.of("9/200")), loc[36]] as const);
+    taux1__5 = R.present([R.addRat(R.mulRat(R.subRat(tauxBase, R.Decimal.of("9/200")), R.divMonMon(loc[44], (assiette - R.multMonRat(plafond, R.Decimal.of("3/5"))), R.multMonRat(plafond, R.Decimal.of("1/2")))), R.Decimal.of("9/200")), loc[43]] as const);
   } else {
      taux1__5 = R.absent;
   }
   if (regle2024.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[45]);
   }
   else if (regle2024.tag === "Present") {
     arg = regle2024.value;
     taux16 = arg[0];
   }
   if ((taux16 && (assiette < R.multMonRat(plafond, R.Decimal.of("1/5"))))) {
-    taux1__6 = R.present([R.Decimal.of("0"), loc[39]] as const);
+    taux1__6 = R.present([R.Decimal.of("0"), loc[46]] as const);
   } else {
      taux1__6 = R.absent;
   }
   if (regle2024.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[47]);
   }
   else if (regle2024.tag === "Present") {
     arg = regle2024.value;
     taux17 = arg[0];
   }
   if ((taux17 && ((assiette >= R.multMonRat(plafond, R.Decimal.of("1/5"))) && (assiette < R.multMonRat(plafond, R.Decimal.of("2/5")))))) {
-    taux1__7 = R.present([R.mulRat(R.Decimal.of("3/200"), R.divMonMon(loc[42], (assiette - R.multMonRat(plafond, R.Decimal.of("1/5"))), R.multMonRat(plafond, R.Decimal.of("1/5")))), loc[41]] as const);
+    taux1__7 = R.present([R.mulRat(R.Decimal.of("3/200"), R.divMonMon(loc[49], (assiette - R.multMonRat(plafond, R.Decimal.of("1/5"))), R.multMonRat(plafond, R.Decimal.of("1/5")))), loc[48]] as const);
   } else {
      taux1__7 = R.absent;
   }
   if (regle2024.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[50]);
   }
   else if (regle2024.tag === "Present") {
     arg = regle2024.value;
     taux18 = arg[0];
   }
   if ((taux18 && ((assiette >= R.multMonRat(plafond, R.Decimal.of("2/5"))) && (assiette < R.multMonRat(plafond, R.Decimal.of("3/5")))))) {
-    taux1__8 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("1/25"), R.Decimal.of("3/200")), R.divMonMon(loc[45], (assiette - R.multMonRat(plafond, R.Decimal.of("2/5"))), R.multMonRat(plafond, R.Decimal.of("1/5")))), R.Decimal.of("3/200")), loc[44]] as const);
+    taux1__8 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("1/25"), R.Decimal.of("3/200")), R.divMonMon(loc[52], (assiette - R.multMonRat(plafond, R.Decimal.of("2/5"))), R.multMonRat(plafond, R.Decimal.of("1/5")))), R.Decimal.of("3/200")), loc[51]] as const);
   } else {
      taux1__8 = R.absent;
   }
   if (regle2024.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[53]);
   }
   else if (regle2024.tag === "Present") {
     arg = regle2024.value;
     taux19 = arg[0];
   }
   if ((taux19 && ((assiette >= R.multMonRat(plafond, R.Decimal.of("3/5"))) && (assiette < R.multMonRat(plafond, R.Decimal.of("11/10")))))) {
-    taux1__9 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("13/200"), R.Decimal.of("1/25")), R.divMonMon(loc[48], (assiette - R.multMonRat(plafond, R.Decimal.of("3/5"))), R.multMonRat(plafond, R.Decimal.of("1/2")))), R.Decimal.of("1/25")), loc[47]] as const);
+    taux1__9 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("13/200"), R.Decimal.of("1/25")), R.divMonMon(loc[55], (assiette - R.multMonRat(plafond, R.Decimal.of("3/5"))), R.multMonRat(plafond, R.Decimal.of("1/2")))), R.Decimal.of("1/25")), loc[54]] as const);
   } else {
      taux1__9 = R.absent;
   }
   if (regle2024.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[56]);
   }
   else if (regle2024.tag === "Present") {
     arg = regle2024.value;
     taux110 = arg[0];
   }
   if ((taux110 && ((assiette >= R.multMonRat(plafond, R.Decimal.of("11/10"))) && (assiette <= R.multMonRat(plafond, R.Decimal.of("2")))))) {
-    taux1__10 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("77/1000"), R.Decimal.of("13/200")), R.divMonMon(loc[51], (assiette - R.multMonRat(plafond, R.Decimal.of("11/10"))), R.multMonRat(plafond, R.Decimal.of("9/10")))), R.Decimal.of("13/200")), loc[50]] as const);
+    taux1__10 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("77/1000"), R.Decimal.of("13/200")), R.divMonMon(loc[58], (assiette - R.multMonRat(plafond, R.Decimal.of("11/10"))), R.multMonRat(plafond, R.Decimal.of("9/10")))), R.Decimal.of("13/200")), loc[57]] as const);
   } else {
      taux1__10 = R.absent;
   }
   if (regle2024.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[59]);
   }
   else if (regle2024.tag === "Present") {
     arg = regle2024.value;
     taux111 = arg[0];
   }
   if ((taux111 && ((assiette > R.multMonRat(plafond, R.Decimal.of("2"))) && (assiette < R.multMonRat(plafond, R.Decimal.of("3")))))) {
-    taux1__11 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("17/200"), R.Decimal.of("77/1000")), R.divMonMon(loc[54], (assiette - R.multMonRat(plafond, R.Decimal.of("2"))), plafond)), R.Decimal.of("77/1000")), loc[53]] as const);
+    taux1__11 = R.present([R.addRat(R.mulRat(R.subRat(R.Decimal.of("17/200"), R.Decimal.of("77/1000")), R.divMonMon(loc[61], (assiette - R.multMonRat(plafond, R.Decimal.of("2"))), plafond)), R.Decimal.of("77/1000")), loc[60]] as const);
   } else {
      taux1__11 = R.absent;
   }
   taux1__12 = R.handleExceptions([taux1, taux1__2, taux1__3, taux1__4, taux1__5, taux1__6, taux1__7, taux1__8, taux1__9, taux1__10, taux1__11]);
   if (taux1__12.tag === "Absent") {
-    taux__1 = R.present([tauxBase, loc[22]] as const);
+    taux__1 = R.present([tauxBase, loc[29]] as const);
   }
   else if (taux1__12.tag === "Present") {
     x = taux1__12.value;
@@ -662,6 +731,243 @@ export function tauxReduitMaladie(tauxReduitMaladieIn: TauxReduitMaladieIn): Tau
   return { reductionApplicable: reductionApplicable, taux: taux };
 }
 
+export function cotisationMaladieDuNonSalarie(cotisationMaladieDuNonSalarieIn: CotisationMaladieDuNonSalarieIn): CotisationMaladieDuNonSalarie {
+  let dateAppreciation!: R.CDate;
+  let assiette!: R.Money;
+  let plafond!: R.Money;
+  let auTauxDeBase!: R.Option<readonly [securiteSocialeD621_1.CotisationMaladie, R.SourcePosition]>;
+  let result!: securiteSocialeD621_1.CotisationMaladie;
+  let result1!: securiteSocialeD621_1.CotisationMaladie;
+  let reduit!: R.Option<readonly [TauxReduitMaladie, R.SourcePosition]>;
+  let result__1!: TauxReduitMaladie;
+  let result1__1!: securiteSocialeD621_1.CotisationMaladie;
+  let arg!: any;
+  let result1__2!: TauxReduitMaladie;
+  let cotisationD621_1!: R.Option<readonly [securiteSocialeD621_1.CotisationMaladie, R.SourcePosition]>;
+  let result__2!: securiteSocialeD621_1.CotisationMaladie;
+  let result2!: TauxReduitMaladie;
+  let result1__3!: securiteSocialeD621_1.CotisationMaladie;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result__3!: TexteApplicable;
+  let result1__4!: TexteApplicable;
+  let applicable1!: Texte;
+  let applicable__2!: boolean;
+  let result__4!: securiteSocialeD621_1.TexteApplicable;
+  let result1__5!: securiteSocialeD621_1.TexteApplicable;
+  let applicable2!: securiteSocialeD621_1.Texte;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let tauxBase!: R.Decimal;
+  let tauxBase__1!: R.Decimal;
+  let tauxBase1!: securiteSocialeD621_1.CotisationMaladie;
+  let tauxBase__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let reductionApplicable!: boolean;
+  let reductionApplicable__1!: TauxReduitMaladie;
+  let reductionApplicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let tauxSousLeSeuil!: R.Decimal;
+  let tauxSousLeSeuil__1!: R.Decimal;
+  let tauxSousLeSeuil1!: TauxReduitMaladie;
+  let tauxSousLeSeuil__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuil!: R.Money;
+  let seuil__1!: R.Money;
+  let seuil1!: securiteSocialeD621_1.CotisationMaladie;
+  let seuil__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let assietteRetenue!: R.Money;
+  let assietteRetenue__1!: R.Money;
+  let assietteRetenue1!: securiteSocialeD621_1.CotisationMaladie;
+  let assietteRetenue__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let cotisation!: R.Money;
+  let cotisation__1!: R.Money;
+  let cotisation1!: securiteSocialeD621_1.CotisationMaladie;
+  let cotisation__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = cotisationMaladieDuNonSalarieIn.dateAppreciationIn;
+  assiette = cotisationMaladieDuNonSalarieIn.assietteIn;
+  plafond = cotisationMaladieDuNonSalarieIn.plafondIn;
+  result = securiteSocialeD621_1.cotisationMaladie({ dateAppreciationIn: dateAppreciation, assietteIn: assiette, plafondIn: plafond, tauxSousLeSeuilIn: R.Decimal.of("0") });
+  result1 = { tauxBase: result.tauxBase, tauxAuDela: result.tauxAuDela, fractionAssietteMinimale: result.fractionAssietteMinimale, seuil: result.seuil, nombreDePlafonds: result.nombreDePlafonds, assietteMinimale: result.assietteMinimale, assietteRetenue: result.assietteRetenue, cotisation: result.cotisation };
+  auTauxDeBase = R.present([result1, loc[63]] as const);
+  if (auTauxDeBase.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (auTauxDeBase.tag === "Present") {
+    arg = auTauxDeBase.value;
+    result1__1 = arg[0];
+  }
+  result__1 = tauxReduitMaladie({ dateAppreciationIn: dateAppreciation, assietteIn: assiette, plafondIn: plafond, tauxBaseIn: result1__1.tauxBase });
+  result1__2 = { reductionApplicable: result__1.reductionApplicable, taux: result__1.taux };
+  reduit = R.present([result1__2, loc[64]] as const);
+  if (reduit.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (reduit.tag === "Present") {
+    arg = reduit.value;
+    result2 = arg[0];
+  }
+  result__2 = securiteSocialeD621_1.cotisationMaladie({ dateAppreciationIn: dateAppreciation, assietteIn: assiette, plafondIn: plafond, tauxSousLeSeuilIn: result2.taux });
+  result1__3 = { tauxBase: result__2.tauxBase, tauxAuDela: result__2.tauxAuDela, fractionAssietteMinimale: result__2.fractionAssietteMinimale, seuil: result__2.seuil, nombreDePlafonds: result__2.nombreDePlafonds, assietteMinimale: result__2.assietteMinimale, assietteRetenue: result__2.assietteRetenue, cotisation: result__2.cotisation };
+  cotisationD621_1 = R.present([result1__3, loc[66]] as const);
+  result__3 = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__4 = { texte: result__3.texte };
+  applicable1 = result1__4.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Securitesocialed6212_2018_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed6212_2020_05_25") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed6212_2022_12_10") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed6212_2024_07_07") {
+    applicable__1 = false;
+  }
+  result__4 = securiteSocialeD621_1.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__5 = { texte: result__4.texte };
+  applicable2 = result1__5.texte;
+  if (applicable2.tag === "AucunTexte") {
+    applicable__2 = true;
+  }
+  else if (applicable2.tag === "Securitesocialed6211_2018_01_01") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Securitesocialed6211_2020_05_25") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Securitesocialed6211_2022_12_10") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Securitesocialed6211_2024_07_07") {
+    applicable__2 = false;
+  }
+  applicable__3 = R.present([((!applicable__1) && (!applicable__2)), loc[62]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    if (auTauxDeBase.tag === "Absent") {
+      R.error("NoValue", loc[69]);
+    }
+    else if (auTauxDeBase.tag === "Present") {
+      arg = auTauxDeBase.value;
+      tauxBase1 = arg[0];
+    }
+    tauxBase__1 = tauxBase1.tauxBase;
+  } else {
+     tauxBase__1 = R.Decimal.of("0");
+  }
+  tauxBase__2 = R.present([tauxBase__1, loc[68]] as const);
+  if (tauxBase__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (tauxBase__2.tag === "Present") {
+    arg = tauxBase__2.value;
+    tauxBase = arg[0];
+  }
+  if (reduit.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (reduit.tag === "Present") {
+    arg = reduit.value;
+    reductionApplicable__1 = arg[0];
+  }
+  reductionApplicable__2 = R.present([(applicable && reductionApplicable__1.reductionApplicable), loc[70]] as const);
+  if (reductionApplicable__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (reductionApplicable__2.tag === "Present") {
+    arg = reductionApplicable__2.value;
+    reductionApplicable = arg[0];
+  }
+  if (applicable) {
+    if (reduit.tag === "Absent") {
+      R.error("NoValue", loc[73]);
+    }
+    else if (reduit.tag === "Present") {
+      arg = reduit.value;
+      tauxSousLeSeuil1 = arg[0];
+    }
+    tauxSousLeSeuil__1 = tauxSousLeSeuil1.taux;
+  } else {
+     tauxSousLeSeuil__1 = R.Decimal.of("0");
+  }
+  tauxSousLeSeuil__2 = R.present([tauxSousLeSeuil__1, loc[72]] as const);
+  if (tauxSousLeSeuil__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (tauxSousLeSeuil__2.tag === "Present") {
+    arg = tauxSousLeSeuil__2.value;
+    tauxSousLeSeuil = arg[0];
+  }
+  if (applicable) {
+    if (cotisationD621_1.tag === "Absent") {
+      R.error("NoValue", loc[75]);
+    }
+    else if (cotisationD621_1.tag === "Present") {
+      arg = cotisationD621_1.value;
+      seuil1 = arg[0];
+    }
+    seuil__1 = seuil1.seuil;
+  } else {
+     seuil__1 = BigInt(0);
+  }
+  seuil__2 = R.present([seuil__1, loc[74]] as const);
+  if (seuil__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (seuil__2.tag === "Present") {
+    arg = seuil__2.value;
+    seuil = arg[0];
+  }
+  if (applicable) {
+    if (cotisationD621_1.tag === "Absent") {
+      R.error("NoValue", loc[77]);
+    }
+    else if (cotisationD621_1.tag === "Present") {
+      arg = cotisationD621_1.value;
+      assietteRetenue1 = arg[0];
+    }
+    assietteRetenue__1 = assietteRetenue1.assietteRetenue;
+  } else {
+     assietteRetenue__1 = BigInt(0);
+  }
+  assietteRetenue__2 = R.present([assietteRetenue__1, loc[76]] as const);
+  if (assietteRetenue__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (assietteRetenue__2.tag === "Present") {
+    arg = assietteRetenue__2.value;
+    assietteRetenue = arg[0];
+  }
+  if (applicable) {
+    if (cotisationD621_1.tag === "Absent") {
+      R.error("NoValue", loc[79]);
+    }
+    else if (cotisationD621_1.tag === "Present") {
+      arg = cotisationD621_1.value;
+      cotisation1 = arg[0];
+    }
+    cotisation__1 = cotisation1.cotisation;
+  } else {
+     cotisation__1 = BigInt(0);
+  }
+  cotisation__2 = R.present([cotisation__1, loc[78]] as const);
+  if (cotisation__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (cotisation__2.tag === "Present") {
+    arg = cotisation__2.value;
+    cotisation = arg[0];
+  }
+  return { applicable: applicable, tauxBase: tauxBase, reductionApplicable: reductionApplicable, tauxSousLeSeuil: tauxSousLeSeuil, seuil: seuil, assietteRetenue: assietteRetenue, cotisation: cotisation };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte!: Texte;
   let result!: TexteApplicable;
@@ -671,9 +977,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2017, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[56]] as const);
+  texte__1 = R.present([result1.texte, loc[81]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[80]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -696,7 +1002,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { texte: texte };
 }
@@ -709,9 +1015,9 @@ export function test2026Nul(test2026NulIn: Test2026NulIn): Test2026Nul {
   let arg!: readonly [TauxReduitMaladie, R.SourcePosition];
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(900000), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  r__1 = R.present([result1, loc[59]] as const);
+  r__1 = R.present([result1, loc[84]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[83]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -719,11 +1025,11 @@ export function test2026Nul(test2026NulIn: Test2026NulIn): Test2026Nul {
   }
   if ((!r.reductionApplicable)) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("0")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[86]);
   }
   return { r: r };
 }
@@ -736,9 +1042,9 @@ export function test2026Trente(test2026TrenteIn: Test2026TrenteIn): Test2026Tren
   let arg!: readonly [TauxReduitMaladie, R.SourcePosition];
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(1441800), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  r__1 = R.present([result1, loc[63]] as const);
+  r__1 = R.present([result1, loc[88]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[87]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -746,7 +1052,7 @@ export function test2026Trente(test2026TrenteIn: Test2026TrenteIn): Test2026Tren
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("3/400")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[89]);
   }
   return { r: r };
 }
@@ -759,9 +1065,9 @@ export function test2026Cinquante(test2026CinquanteIn: Test2026CinquanteIn): Tes
   let arg!: readonly [TauxReduitMaladie, R.SourcePosition];
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(2403000), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  r__1 = R.present([result1, loc[66]] as const);
+  r__1 = R.present([result1, loc[91]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[90]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -769,7 +1075,7 @@ export function test2026Cinquante(test2026CinquanteIn: Test2026CinquanteIn): Tes
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("11/400")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[92]);
   }
   return { r: r };
 }
@@ -798,9 +1104,9 @@ export function test2026Bornes(test2026BornesIn: Test2026BornesIn): Test2026Born
   let e__1!: R.Option<readonly [TauxReduitMaladie, R.SourcePosition]>;
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(2883600), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  a__1 = R.present([result1, loc[73]] as const);
+  a__1 = R.present([result1, loc[98]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[93]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -808,9 +1114,9 @@ export function test2026Bornes(test2026BornesIn: Test2026BornesIn): Test2026Born
   }
   result__1 = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(5286600), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1__1 = { reductionApplicable: result__1.reductionApplicable, taux: result__1.taux };
-  b__1 = R.present([result1__1, loc[74]] as const);
+  b__1 = R.present([result1__1, loc[99]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[94]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -818,9 +1124,9 @@ export function test2026Bornes(test2026BornesIn: Test2026BornesIn): Test2026Born
   }
   result__2 = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(9612000), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1__2 = { reductionApplicable: result__2.reductionApplicable, taux: result__2.taux };
-  c__1 = R.present([result1__2, loc[75]] as const);
+  c__1 = R.present([result1__2, loc[100]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[95]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -828,9 +1134,9 @@ export function test2026Bornes(test2026BornesIn: Test2026BornesIn): Test2026Born
   }
   result__3 = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(12015000), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1__3 = { reductionApplicable: result__3.reductionApplicable, taux: result__3.taux };
-  d__1 = R.present([result1__3, loc[76]] as const);
+  d__1 = R.present([result1__3, loc[101]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[96]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
@@ -838,9 +1144,9 @@ export function test2026Bornes(test2026BornesIn: Test2026BornesIn): Test2026Born
   }
   result__4 = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(14418000), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1__4 = { reductionApplicable: result__4.reductionApplicable, taux: result__4.taux };
-  e__1 = R.present([result1__4, loc[77]] as const);
+  e__1 = R.present([result1__4, loc[102]] as const);
   if (e__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[97]);
   }
   else if (e__1.tag === "Present") {
     arg = e__1.value;
@@ -848,27 +1154,27 @@ export function test2026Bornes(test2026BornesIn: Test2026BornesIn): Test2026Born
   }
   if ((!(R.compareRat(a.taux, R.Decimal.of("1/25")) === 0))) {
     a;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[103]);
   }
   if ((!(R.compareRat(b.taux, R.Decimal.of("13/200")) === 0))) {
     b;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[104]);
   }
   if ((!(R.compareRat(c.taux, R.Decimal.of("77/1000")) === 0))) {
     c;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[105]);
   }
   if ((!(R.compareRat(d.taux, R.Decimal.of("81/1000")) === 0))) {
     d;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[106]);
   }
   if ((!(R.compareRat(e.taux, R.Decimal.of("17/200")) === 0))) {
     e;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[107]);
   }
   if ((!(!e.reductionApplicable))) {
     e;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[108]);
   }
   return { a: a, b: b, c: c, d: d, e: e };
 }
@@ -881,9 +1187,9 @@ export function test2024(test2024In: Test2024In): Test2024 {
   let arg!: readonly [TauxReduitMaladie, R.SourcePosition];
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2024, 9, 30), assietteIn: BigInt(2318400), plafondIn: BigInt(4636800), tauxBaseIn: R.Decimal.of("9/125") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  r__1 = R.present([result1, loc[85]] as const);
+  r__1 = R.present([result1, loc[110]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[84]);
+    R.error("NoValue", loc[109]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -891,7 +1197,7 @@ export function test2024(test2024In: Test2024In): Test2024 {
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("1/40")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[111]);
   }
   return { r: r };
 }
@@ -912,9 +1218,9 @@ export function test2023(test2023In: Test2023In): Test2023 {
   let c__1!: R.Option<readonly [TauxReduitMaladie, R.SourcePosition]>;
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2023, 6, 30), assietteIn: BigInt(1000000), plafondIn: BigInt(4399200), tauxBaseIn: R.Decimal.of("9/125") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  a__1 = R.present([result1, loc[90]] as const);
+  a__1 = R.present([result1, loc[115]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[87]);
+    R.error("NoValue", loc[112]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -922,9 +1228,9 @@ export function test2023(test2023In: Test2023In): Test2023 {
   }
   result__1 = tauxReduitMaladie({ dateAppreciationIn: R.date(2023, 6, 30), assietteIn: BigInt(3739320), plafondIn: BigInt(4399200), tauxBaseIn: R.Decimal.of("9/125") });
   result1__1 = { reductionApplicable: result__1.reductionApplicable, taux: result__1.taux };
-  b__1 = R.present([result1__1, loc[91]] as const);
+  b__1 = R.present([result1__1, loc[116]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[88]);
+    R.error("NoValue", loc[113]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -932,9 +1238,9 @@ export function test2023(test2023In: Test2023In): Test2023 {
   }
   result__2 = tauxReduitMaladie({ dateAppreciationIn: R.date(2023, 6, 30), assietteIn: BigInt(4839120), plafondIn: BigInt(4399200), tauxBaseIn: R.Decimal.of("9/125") });
   result1__2 = { reductionApplicable: result__2.reductionApplicable, taux: result__2.taux };
-  c__1 = R.present([result1__2, loc[92]] as const);
+  c__1 = R.present([result1__2, loc[117]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[114]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -942,15 +1248,15 @@ export function test2023(test2023In: Test2023In): Test2023 {
   }
   if ((!(R.compareRat(a.taux, R.Decimal.of("1/200")) === 0))) {
     a;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[118]);
   }
   if ((!(R.compareRat(b.taux, R.Decimal.of("117/2000")) === 0))) {
     b;
-    R.error("AssertionFailed", loc[94]);
+    R.error("AssertionFailed", loc[119]);
   }
   if ((!(R.compareRat(c.taux, R.Decimal.of("9/125")) === 0))) {
     c;
-    R.error("AssertionFailed", loc[95]);
+    R.error("AssertionFailed", loc[120]);
   }
   return { a: a, b: b, c: c };
 }
@@ -971,9 +1277,9 @@ export function test2019(test2019In: Test2019In): Test2019 {
   let c__1!: R.Option<readonly [TauxReduitMaladie, R.SourcePosition]>;
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2019, 6, 30), assietteIn: BigInt(0), plafondIn: BigInt(4052400), tauxBaseIn: R.Decimal.of("9/125") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  a__1 = R.present([result1, loc[99]] as const);
+  a__1 = R.present([result1, loc[124]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[121]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -981,9 +1287,9 @@ export function test2019(test2019In: Test2019In): Test2019 {
   }
   result__1 = tauxReduitMaladie({ dateAppreciationIn: R.date(2019, 6, 30), assietteIn: BigInt(1620960), plafondIn: BigInt(4052400), tauxBaseIn: R.Decimal.of("9/125") });
   result1__1 = { reductionApplicable: result__1.reductionApplicable, taux: result__1.taux };
-  b__1 = R.present([result1__1, loc[100]] as const);
+  b__1 = R.present([result1__1, loc[125]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[97]);
+    R.error("NoValue", loc[122]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -991,9 +1297,9 @@ export function test2019(test2019In: Test2019In): Test2019 {
   }
   result__2 = tauxReduitMaladie({ dateAppreciationIn: R.date(2021, 6, 30), assietteIn: BigInt(2262480), plafondIn: BigInt(4113600), tauxBaseIn: R.Decimal.of("9/125") });
   result1__2 = { reductionApplicable: result__2.reductionApplicable, taux: result__2.taux };
-  c__1 = R.present([result1__2, loc[101]] as const);
+  c__1 = R.present([result1__2, loc[126]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[98]);
+    R.error("NoValue", loc[123]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -1001,15 +1307,15 @@ export function test2019(test2019In: Test2019In): Test2019 {
   }
   if ((!(R.compareRat(a.taux, R.Decimal.of("17/2000")) === 0))) {
     a;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[127]);
   }
-  if ((!(R.compareRat(b.taux, R.addRat(R.Decimal.of("11/500"), R.mulRat(R.Decimal.of("1/20"), R.divRatRat(loc[104], R.Decimal.of("4"), R.Decimal.of("11"))))) === 0))) {
+  if ((!(R.compareRat(b.taux, R.addRat(R.Decimal.of("11/500"), R.mulRat(R.Decimal.of("1/20"), R.divRatRat(loc[129], R.Decimal.of("4"), R.Decimal.of("11"))))) === 0))) {
     b;
-    R.error("AssertionFailed", loc[103]);
+    R.error("AssertionFailed", loc[128]);
   }
   if ((!(R.compareRat(c.taux, R.Decimal.of("47/1000")) === 0))) {
     c;
-    R.error("AssertionFailed", loc[105]);
+    R.error("AssertionFailed", loc[130]);
   }
   return { a: a, b: b, c: c };
 }
@@ -1022,9 +1328,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [TauxReduitMaladie, R.SourcePosition];
   result = tauxReduitMaladie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(3000000000), plafondIn: BigInt(4806000), tauxBaseIn: R.Decimal.of("17/200") });
   result1 = { reductionApplicable: result.reductionApplicable, taux: result.taux };
-  r__1 = R.present([result1, loc[107]] as const);
+  r__1 = R.present([result1, loc[132]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[106]);
+    R.error("NoValue", loc[131]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1032,13 +1338,110 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(R.compareRat(r.taux, R.Decimal.of("17/200")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[108]);
+    R.error("AssertionFailed", loc[133]);
   }
   if ((!(!r.reductionApplicable))) {
     r;
-    R.error("AssertionFailed", loc[109]);
+    R.error("AssertionFailed", loc[134]);
   }
   return { r: r };
+}
+
+export function testCotisationMaladieDuNonSalarie(testCotisationMaladieDuNonSalarieIn: TestCotisationMaladieDuNonSalarieIn): TestCotisationMaladieDuNonSalarie {
+  let avant!: CotisationMaladieDuNonSalarie;
+  let result!: CotisationMaladieDuNonSalarie;
+  let result1!: CotisationMaladieDuNonSalarie;
+  let avant__1!: R.Option<readonly [CotisationMaladieDuNonSalarie, R.SourcePosition]>;
+  let arg!: readonly [CotisationMaladieDuNonSalarie, R.SourcePosition];
+  let moyen!: CotisationMaladieDuNonSalarie;
+  let result__1!: CotisationMaladieDuNonSalarie;
+  let result1__1!: CotisationMaladieDuNonSalarie;
+  let moyen__1!: R.Option<readonly [CotisationMaladieDuNonSalarie, R.SourcePosition]>;
+  let eleve!: CotisationMaladieDuNonSalarie;
+  let result__2!: CotisationMaladieDuNonSalarie;
+  let result1__2!: CotisationMaladieDuNonSalarie;
+  let eleve__1!: R.Option<readonly [CotisationMaladieDuNonSalarie, R.SourcePosition]>;
+  let grand!: CotisationMaladieDuNonSalarie;
+  let result__3!: CotisationMaladieDuNonSalarie;
+  let result1__3!: CotisationMaladieDuNonSalarie;
+  let grand__1!: R.Option<readonly [CotisationMaladieDuNonSalarie, R.SourcePosition]>;
+  result = cotisationMaladieDuNonSalarie({ dateAppreciationIn: R.date(2017, 12, 31), assietteIn: BigInt(2403000), plafondIn: BigInt(3922800) });
+  result1 = { applicable: result.applicable, tauxBase: result.tauxBase, reductionApplicable: result.reductionApplicable, tauxSousLeSeuil: result.tauxSousLeSeuil, seuil: result.seuil, assietteRetenue: result.assietteRetenue, cotisation: result.cotisation };
+  avant__1 = R.present([result1, loc[139]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[135]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = cotisationMaladieDuNonSalarie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(2403000), plafondIn: BigInt(4806000) });
+  result1__1 = { applicable: result__1.applicable, tauxBase: result__1.tauxBase, reductionApplicable: result__1.reductionApplicable, tauxSousLeSeuil: result__1.tauxSousLeSeuil, seuil: result__1.seuil, assietteRetenue: result__1.assietteRetenue, cotisation: result__1.cotisation };
+  moyen__1 = R.present([result1__1, loc[140]] as const);
+  if (moyen__1.tag === "Absent") {
+    R.error("NoValue", loc[136]);
+  }
+  else if (moyen__1.tag === "Present") {
+    arg = moyen__1.value;
+    moyen = arg[0];
+  }
+  result__2 = cotisationMaladieDuNonSalarie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(10000000), plafondIn: BigInt(4806000) });
+  result1__2 = { applicable: result__2.applicable, tauxBase: result__2.tauxBase, reductionApplicable: result__2.reductionApplicable, tauxSousLeSeuil: result__2.tauxSousLeSeuil, seuil: result__2.seuil, assietteRetenue: result__2.assietteRetenue, cotisation: result__2.cotisation };
+  eleve__1 = R.present([result1__2, loc[141]] as const);
+  if (eleve__1.tag === "Absent") {
+    R.error("NoValue", loc[137]);
+  }
+  else if (eleve__1.tag === "Present") {
+    arg = eleve__1.value;
+    eleve = arg[0];
+  }
+  result__3 = cotisationMaladieDuNonSalarie({ dateAppreciationIn: R.date(2026, 6, 30), assietteIn: BigInt(3000000000), plafondIn: BigInt(4806000) });
+  result1__3 = { applicable: result__3.applicable, tauxBase: result__3.tauxBase, reductionApplicable: result__3.reductionApplicable, tauxSousLeSeuil: result__3.tauxSousLeSeuil, seuil: result__3.seuil, assietteRetenue: result__3.assietteRetenue, cotisation: result__3.cotisation };
+  grand__1 = R.present([result1__3, loc[142]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[138]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[143]);
+  }
+  if ((!(avant.cotisation === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[144]);
+  }
+  if ((!moyen.applicable)) {
+    moyen;
+    R.error("AssertionFailed", loc[145]);
+  }
+  if ((!(R.compareRat(moyen.tauxBase, R.Decimal.of("17/200")) === 0))) {
+    moyen;
+    R.error("AssertionFailed", loc[146]);
+  }
+  if ((!(R.compareRat(moyen.tauxSousLeSeuil, R.Decimal.of("11/400")) === 0))) {
+    moyen;
+    R.error("AssertionFailed", loc[147]);
+  }
+  if ((!(moyen.cotisation === R.multMonRat(BigInt(2403000), R.Decimal.of("11/400"))))) {
+    moyen;
+    R.error("AssertionFailed", loc[148]);
+  }
+  if ((!eleve.reductionApplicable)) {
+    eleve;
+    R.error("AssertionFailed", loc[149]);
+  }
+  if ((!(eleve.cotisation === BigInt(776459)))) {
+    eleve;
+    R.error("AssertionFailed", loc[150]);
+  }
+  if ((!(grand.cotisation === BigInt(195288360)))) {
+    grand;
+    R.error("AssertionFailed", loc[151]);
+  }
+  return { avant: avant, moyen: moyen, eleve: eleve, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -1047,9 +1450,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[55], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[80], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[55], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[80], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1237,6 +1640,125 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAuDelaDe2Puissance31Test = testAuDelaDe2Puissance311;
     return testAuDelaDe2Puissance31Test;
+  },
+  "TestCotisationMaladieDuNonSalarié": () => {
+    let testCotisationMaladieDuNonSalarie1!: TestCotisationMaladieDuNonSalarie;
+    let testCotisationMaladieDuNonSalarieTest!: TestCotisationMaladieDuNonSalarie;
+    testCotisationMaladieDuNonSalarie1 = testCotisationMaladieDuNonSalarie({  });
+    if ((!(testCotisationMaladieDuNonSalarie1.avant.applicable === false))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.avant.tauxBase, R.Decimal.of("0")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.avant.reductionApplicable === false))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[5], "Automatic test for réduction_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.avant.tauxSousLeSeuil, R.Decimal.of("0")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_sous_le_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.avant.seuil === BigInt(0)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.avant.assietteRetenue === BigInt(0)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.avant.cotisation === BigInt(0)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.moyen.applicable === true))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.moyen.tauxBase, R.Decimal.of("17/200")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.moyen.reductionApplicable === true))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[5], "Automatic test for réduction_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.moyen.tauxSousLeSeuil, R.Decimal.of("11/400")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_sous_le_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.moyen.seuil === BigInt(14418000)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.moyen.assietteRetenue === BigInt(2403000)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.moyen.cotisation === BigInt(66083)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.eleve.applicable === true))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.eleve.tauxBase, R.Decimal.of("17/200")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.eleve.reductionApplicable === true))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[5], "Automatic test for réduction_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.eleve.tauxSousLeSeuil, R.Decimal.of("186583/2403000")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_sous_le_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.eleve.seuil === BigInt(14418000)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.eleve.assietteRetenue === BigInt(10000000)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.eleve.cotisation === BigInt(776459)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.grand.applicable === true))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.grand.tauxBase, R.Decimal.of("17/200")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux_base: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.grand.reductionApplicable === false))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[5], "Automatic test for réduction_applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCotisationMaladieDuNonSalarie1.grand.tauxSousLeSeuil, R.Decimal.of("17/200")) === 0))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_sous_le_seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.grand.seuil === BigInt(14418000)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.grand.assietteRetenue === BigInt(3000000000)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationMaladieDuNonSalarie1.grand.cotisation === BigInt(195288360)))) {
+      testCotisationMaladieDuNonSalarie1;
+      R.error("AssertionFailed", loc[9], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    testCotisationMaladieDuNonSalarieTest = testCotisationMaladieDuNonSalarie1;
+    return testCotisationMaladieDuNonSalarieTest;
   },
 }
 

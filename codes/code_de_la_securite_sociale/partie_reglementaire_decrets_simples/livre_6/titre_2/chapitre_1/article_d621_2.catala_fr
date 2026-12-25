@@ -1,5 +1,7 @@
 > Module Securite_sociale_d621_2
 
+> Usage de Securite_sociale_d621_1
+
 ## Code de la sécurité sociale, article D621-2
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 2 : Généralités relatives aux organisations autonomes d'assurance vieillesse ; Chapitre 1 : Dispositions institutionnelles_
@@ -21,6 +23,10 @@ de l'article D. 621-1) :
   2022 continue.
 Au-delà de la dernière borne, le champ rend le taux de base reçu en entrée
 (article D. 621-1).
+
+CotisationMaladieDuNonSalarié enchaîne l'article D. 621-1 et celui-ci : le
+taux de base de D. 621-1, le taux réduit qui en découle sous le seuil (cet
+article), puis la cotisation de D. 621-1 à ce taux.
 
 Lecture retenue : la date d'appréciation est un jour de la période au titre de
 laquelle la cotisation est due. Aux bornes communes à deux formules, les deux
@@ -54,6 +60,22 @@ déclaration champ d'application TauxRéduitMaladie:
   interne règle_2024 contenu booléen
   résultat réduction_applicable contenu booléen
   résultat taux contenu décimal
+
+déclaration champ d'application CotisationMaladieDuNonSalarié:
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond contenu argent
+  interne au_taux_de_base contenu Securite_sociale_d621_1.CotisationMaladie
+  interne réduit contenu TauxRéduitMaladie
+  interne cotisation_d621_1 contenu Securite_sociale_d621_1.CotisationMaladie
+  # Une rédaction de chacun des deux articles s'applique.
+  résultat applicable contenu booléen
+  résultat taux_base contenu décimal
+  résultat réduction_applicable contenu booléen
+  résultat taux_sous_le_seuil contenu décimal
+  résultat seuil contenu argent
+  résultat assiette_retenue contenu argent
+  résultat cotisation contenu argent
 ```
 
 ### Texte applicable
@@ -424,6 +446,45 @@ champ d'application TauxRéduitMaladie:
     (0,085 - 0,077) * ((assiette - plafond * 2,0) / plafond) + 0,077
 ```
 
+### Cotisation maladie du non-salarié
+
+```catala
+champ d'application CotisationMaladieDuNonSalarié:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et non ((résultat de Securite_sociale_d621_1.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_d621_1.Texte.AucunTexte)
+  # Le taux de base ne dépend pas du taux sous le seuil.
+  définition au_taux_de_base égal à
+    résultat de Securite_sociale_d621_1.CotisationMaladie avec {
+      -- date_appréciation: date_appréciation
+      -- assiette: assiette
+      -- plafond: plafond
+      -- taux_sous_le_seuil: 0,0 }
+  définition réduit égal à
+    résultat de TauxRéduitMaladie avec {
+      -- date_appréciation: date_appréciation
+      -- assiette: assiette
+      -- plafond: plafond
+      -- taux_base: au_taux_de_base.taux_base }
+  définition cotisation_d621_1 égal à
+    résultat de Securite_sociale_d621_1.CotisationMaladie avec {
+      -- date_appréciation: date_appréciation
+      -- assiette: assiette
+      -- plafond: plafond
+      -- taux_sous_le_seuil: réduit.taux }
+  définition taux_base égal à si applicable alors au_taux_de_base.taux_base sinon 0,0
+  définition réduction_applicable égal à applicable et réduit.réduction_applicable
+  définition taux_sous_le_seuil égal à si applicable alors réduit.taux sinon 0,0
+  définition seuil égal à si applicable alors cotisation_d621_1.seuil sinon 0 €
+  définition assiette_retenue égal à
+    si applicable alors cotisation_d621_1.assiette_retenue sinon 0 €
+  définition cotisation égal à
+    si applicable alors cotisation_d621_1.cotisation sinon 0 €
+```
+
 ### Tests
 
 ```catala
@@ -616,4 +677,36 @@ champ d'application TestAuDelàDe2Puissance31:
   }
   assertion r.taux = 0,085
   assertion non r.réduction_applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisationMaladieDuNonSalarié:
+  résultat avant contenu CotisationMaladieDuNonSalarié
+  résultat moyen contenu CotisationMaladieDuNonSalarié
+  résultat élevé contenu CotisationMaladieDuNonSalarié
+  résultat grand contenu CotisationMaladieDuNonSalarié
+
+champ d'application TestCotisationMaladieDuNonSalarié:
+  définition avant égal à résultat de CotisationMaladieDuNonSalarié avec {
+    -- date_appréciation: |2017-12-31| -- assiette: 24 030 € -- plafond: 39 228 € }
+  # 50 % du plafond de 2026 : taux réduit de 2,75 %.
+  définition moyen égal à résultat de CotisationMaladieDuNonSalarié avec {
+    -- date_appréciation: |2026-06-30| -- assiette: 24 030 € -- plafond: 48 060 € }
+  définition élevé égal à résultat de CotisationMaladieDuNonSalarié avec {
+    -- date_appréciation: |2026-06-30| -- assiette: 100 000 € -- plafond: 48 060 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de CotisationMaladieDuNonSalarié avec {
+    -- date_appréciation: |2026-06-30| -- assiette: 30 000 000 € -- plafond: 48 060 € }
+  assertion non avant.applicable
+  assertion avant.cotisation = 0 €
+  assertion moyen.applicable
+  assertion moyen.taux_base = 8,5 %
+  assertion moyen.taux_sous_le_seuil = 2,75 %
+  assertion moyen.cotisation = 24 030 € * 2,75 %
+  # Sous trois plafonds, le taux réduit de cet article.
+  assertion élevé.réduction_applicable
+  assertion élevé.cotisation = 7 764,59 €
+  # 8,5 % jusqu'à trois plafonds (144 180 €), 6,5 % au-delà.
+  assertion grand.cotisation = 1 952 883,60 €
 ```
