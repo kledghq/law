@@ -1,0 +1,46 @@
+> Module Ca12_cadre_vi_types
+
+## Formulaire n° 3517-S-SD, cadre VI : Récapitulation, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca12_2025_cadre_vi, Ca12_2026_cadre_vi) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+déclaration énumération LigneDuCadreVI:
+  -- LigneX5
+  -- Ligne50
+  -- Ligne54
+  -- Ligne51
+  -- Ligne52
+  -- LigneZ5
+  -- LigneY5
+  -- Ligne56
+
+déclaration énumération Ligne:
+  # La ligne, son numéro précédé de L (L50 : ligne 50).
+  -- L24
+  -- L33
+  -- L35
+  -- L49
+  -- L50
+  -- L51
+  -- L54
+  -- L55
+  -- L56
+  -- L57
+  -- LX4
+  -- LX5
+  -- LY4
+  -- LY5
+  -- LZ4
+  -- LZ5
+
+déclaration énumération Cadre:
+  -- CadreVII
+
+déclaration énumération Unité:
+  -- Euro
+```
