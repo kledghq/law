@@ -1,5 +1,7 @@
 > Module F2050_2056
 
+> Usage de F2050_2056_types
+
 > Usage de F2050_2025_2056
 
 > Usage de F2050_2026_2056
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+F2050_2056_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -99,6 +103,224 @@ champ d'application PostesDeProvisions:
 ```
 
 ```catala-metadata
+déclaration champ d'application ProvisionsInscritesAuBilan:
+  entrée millésime contenu entier
+  entrée réglementées_début contenu liste de argent
+  entrée réglementées_dotations contenu liste de argent
+  entrée réglementées_reprises contenu liste de argent
+  entrée ligne_d3 contenu argent
+  entrée ligne_d4 contenu argent
+  entrée ligne_d5 contenu argent
+  entrée risques_début contenu liste de argent
+  entrée risques_dotations contenu liste de argent
+  entrée risques_reprises contenu liste de argent
+  entrée dépréciations_début contenu liste de argent
+  entrée dépréciations_dotations contenu liste de argent
+  entrée dépréciations_reprises contenu liste de argent
+  entrée ligne_ue contenu argent
+  entrée ligne_ug contenu argent
+  entrée ligne_uj contenu argent
+  entrée ligne_uf contenu argent
+  entrée ligne_uh contenu argent
+  entrée ligne_uk contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2056.ProvisionsInscritesAuBilan
+  interne champ_2026 contenu optionnel de F2050_2026_2056.ProvisionsInscritesAuBilan
+  résultat réglementées contenu PostesDeProvisions
+  résultat ligne_d6 contenu argent
+  résultat risques contenu PostesDeProvisions
+  résultat dépréciations contenu PostesDeProvisions
+  résultat montant_négatif contenu booléen
+  résultat ligne_7c contenu argent
+  résultat ligne_ub contenu argent
+  résultat ligne_uc contenu argent
+  résultat ligne_ud contenu argent
+  résultat dotations_ventilées contenu booléen
+  résultat reprises_ventilées contenu booléen
+```
+
+```catala
+champ d'application ProvisionsInscritesAuBilan:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2056.ProvisionsInscritesAuBilan avec {
+      -- réglementées_début: réglementées_début
+      -- réglementées_dotations: réglementées_dotations
+      -- réglementées_reprises: réglementées_reprises
+      -- ligne_d3: ligne_d3
+      -- ligne_d4: ligne_d4
+      -- ligne_d5: ligne_d5
+      -- risques_début: risques_début
+      -- risques_dotations: risques_dotations
+      -- risques_reprises: risques_reprises
+      -- dépréciations_début: dépréciations_début
+      -- dépréciations_dotations: dépréciations_dotations
+      -- dépréciations_reprises: dépréciations_reprises
+      -- ligne_ue: ligne_ue
+      -- ligne_ug: ligne_ug
+      -- ligne_uj: ligne_uj
+      -- ligne_uf: ligne_uf
+      -- ligne_uh: ligne_uh
+      -- ligne_uk: ligne_uk
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2056.ProvisionsInscritesAuBilan avec {
+      -- réglementées_début: réglementées_début
+      -- réglementées_dotations: réglementées_dotations
+      -- réglementées_reprises: réglementées_reprises
+      -- ligne_d3: ligne_d3
+      -- ligne_d4: ligne_d4
+      -- ligne_d5: ligne_d5
+      -- risques_début: risques_début
+      -- risques_dotations: risques_dotations
+      -- risques_reprises: risques_reprises
+      -- dépréciations_début: dépréciations_début
+      -- dépréciations_dotations: dépréciations_dotations
+      -- dépréciations_reprises: dépréciations_reprises
+      -- ligne_ue: ligne_ue
+      -- ligne_ug: ligne_ug
+      -- ligne_uj: ligne_uj
+      -- ligne_uf: ligne_uf
+      -- ligne_uh: ligne_uh
+      -- ligne_uk: ligne_uk
+    }) sinon Absent
+  définition réglementées égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDeProvisions { -- fin: r.réglementées.fin -- montant_négatif: r.réglementées.montant_négatif -- total_début: r.réglementées.total_début -- total_dotations: r.réglementées.total_dotations -- total_reprises: r.réglementées.total_reprises -- total_fin: r.réglementées.total_fin }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDeProvisions { -- fin: r.réglementées.fin -- montant_négatif: r.réglementées.montant_négatif -- total_début: r.réglementées.total_début -- total_dotations: r.réglementées.total_dotations -- total_reprises: r.réglementées.total_reprises -- total_fin: r.réglementées.total_fin }
+      -- Absent: impossible
+  définition ligne_d6 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_d6
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_d6
+      -- Absent: impossible
+  définition risques égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDeProvisions { -- fin: r.risques.fin -- montant_négatif: r.risques.montant_négatif -- total_début: r.risques.total_début -- total_dotations: r.risques.total_dotations -- total_reprises: r.risques.total_reprises -- total_fin: r.risques.total_fin }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDeProvisions { -- fin: r.risques.fin -- montant_négatif: r.risques.montant_négatif -- total_début: r.risques.total_début -- total_dotations: r.risques.total_dotations -- total_reprises: r.risques.total_reprises -- total_fin: r.risques.total_fin }
+      -- Absent: impossible
+  définition dépréciations égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: PostesDeProvisions { -- fin: r.dépréciations.fin -- montant_négatif: r.dépréciations.montant_négatif -- total_début: r.dépréciations.total_début -- total_dotations: r.dépréciations.total_dotations -- total_reprises: r.dépréciations.total_reprises -- total_fin: r.dépréciations.total_fin }
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: PostesDeProvisions { -- fin: r.dépréciations.fin -- montant_négatif: r.dépréciations.montant_négatif -- total_début: r.dépréciations.total_début -- total_dotations: r.dépréciations.total_dotations -- total_reprises: r.dépréciations.total_reprises -- total_fin: r.dépréciations.total_fin }
+      -- Absent: impossible
+  définition montant_négatif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.montant_négatif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.montant_négatif
+      -- Absent: impossible
+  définition ligne_7c égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_7c
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_7c
+      -- Absent: impossible
+  définition ligne_ub égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ub
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ub
+      -- Absent: impossible
+  définition ligne_uc égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_uc
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_uc
+      -- Absent: impossible
+  définition ligne_ud égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_ud
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_ud
+      -- Absent: impossible
+  définition dotations_ventilées égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dotations_ventilées
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.dotations_ventilées
+      -- Absent: impossible
+  définition reprises_ventilées égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.reprises_ventilées
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.reprises_ventilées
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LignesDuTableau:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2056.LignesDuTableau
+  interne champ_2026 contenu optionnel de F2050_2026_2056.LignesDuTableau
+  résultat lignes contenu liste de F2050_2056_types.Ligne
+```
+
+```catala
+champ d'application LignesDuTableau:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2056.LignesDuTableau avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2056.LignesDuTableau avec {
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application LignesDuCompte:
+  entrée millésime contenu entier
+  entrée débuts_du_numéro contenu liste de entier
+  entrée solde_débiteur contenu booléen
+  interne champ_2025 contenu optionnel de F2050_2025_2056.LignesDuCompte
+  interne champ_2026 contenu optionnel de F2050_2026_2056.LignesDuCompte
+  résultat lignes contenu liste de F2050_2056_types.Ligne
+```
+
+```catala
+champ d'application LignesDuCompte:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2056.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2056.LignesDuCompte avec {
+      -- débuts_du_numéro: débuts_du_numéro
+      -- solde_débiteur: solde_débiteur
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes
+      -- Absent: impossible
+```
+
+```catala-metadata
 déclaration champ d'application TitresMisEnÉquivalence:
   entrée millésime contenu entier
   entrée montant_de_la_dépréciation contenu argent
@@ -182,6 +404,205 @@ champ d'application TestPostesDeProvisions:
   assertion d_2026.total_dotations = m_2026.total_dotations
   assertion d_2026.total_reprises = m_2026.total_reprises
   assertion d_2026.total_fin = m_2026.total_fin
+```
+
+```catala
+#[test]
+déclaration champ d'application TestProvisionsInscritesAuBilan:
+  résultat d_2025 contenu ProvisionsInscritesAuBilan
+  résultat m_2025 contenu F2050_2025_2056.ProvisionsInscritesAuBilan
+  résultat d_2026 contenu ProvisionsInscritesAuBilan
+  résultat m_2026 contenu F2050_2026_2056.ProvisionsInscritesAuBilan
+
+champ d'application TestProvisionsInscritesAuBilan:
+  définition d_2025 égal à résultat de ProvisionsInscritesAuBilan avec {
+    -- millésime: 2025
+    -- réglementées_début: [30 000 000 €]
+    -- réglementées_dotations: [30 000 000 €]
+    -- réglementées_reprises: [30 000 000 €]
+    -- ligne_d3: 30 000 000 €
+    -- ligne_d4: 30 000 000 €
+    -- ligne_d5: 30 000 000 €
+    -- risques_début: [30 000 000 €]
+    -- risques_dotations: [30 000 000 €]
+    -- risques_reprises: [30 000 000 €]
+    -- dépréciations_début: [30 000 000 €]
+    -- dépréciations_dotations: [30 000 000 €]
+    -- dépréciations_reprises: [30 000 000 €]
+    -- ligne_ue: 30 000 000 €
+    -- ligne_ug: 30 000 000 €
+    -- ligne_uj: 30 000 000 €
+    -- ligne_uf: 30 000 000 €
+    -- ligne_uh: 30 000 000 €
+    -- ligne_uk: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2056.ProvisionsInscritesAuBilan avec {
+    -- réglementées_début: [30 000 000 €]
+    -- réglementées_dotations: [30 000 000 €]
+    -- réglementées_reprises: [30 000 000 €]
+    -- ligne_d3: 30 000 000 €
+    -- ligne_d4: 30 000 000 €
+    -- ligne_d5: 30 000 000 €
+    -- risques_début: [30 000 000 €]
+    -- risques_dotations: [30 000 000 €]
+    -- risques_reprises: [30 000 000 €]
+    -- dépréciations_début: [30 000 000 €]
+    -- dépréciations_dotations: [30 000 000 €]
+    -- dépréciations_reprises: [30 000 000 €]
+    -- ligne_ue: 30 000 000 €
+    -- ligne_ug: 30 000 000 €
+    -- ligne_uj: 30 000 000 €
+    -- ligne_uf: 30 000 000 €
+    -- ligne_uh: 30 000 000 €
+    -- ligne_uk: 30 000 000 €
+  }
+  assertion d_2025.réglementées.fin = m_2025.réglementées.fin
+  assertion d_2025.réglementées.montant_négatif = m_2025.réglementées.montant_négatif
+  assertion d_2025.réglementées.total_début = m_2025.réglementées.total_début
+  assertion d_2025.réglementées.total_dotations = m_2025.réglementées.total_dotations
+  assertion d_2025.réglementées.total_reprises = m_2025.réglementées.total_reprises
+  assertion d_2025.réglementées.total_fin = m_2025.réglementées.total_fin
+  assertion d_2025.ligne_d6 = m_2025.ligne_d6
+  assertion d_2025.risques.fin = m_2025.risques.fin
+  assertion d_2025.risques.montant_négatif = m_2025.risques.montant_négatif
+  assertion d_2025.risques.total_début = m_2025.risques.total_début
+  assertion d_2025.risques.total_dotations = m_2025.risques.total_dotations
+  assertion d_2025.risques.total_reprises = m_2025.risques.total_reprises
+  assertion d_2025.risques.total_fin = m_2025.risques.total_fin
+  assertion d_2025.dépréciations.fin = m_2025.dépréciations.fin
+  assertion d_2025.dépréciations.montant_négatif = m_2025.dépréciations.montant_négatif
+  assertion d_2025.dépréciations.total_début = m_2025.dépréciations.total_début
+  assertion d_2025.dépréciations.total_dotations = m_2025.dépréciations.total_dotations
+  assertion d_2025.dépréciations.total_reprises = m_2025.dépréciations.total_reprises
+  assertion d_2025.dépréciations.total_fin = m_2025.dépréciations.total_fin
+  assertion d_2025.montant_négatif = m_2025.montant_négatif
+  assertion d_2025.ligne_7c = m_2025.ligne_7c
+  assertion d_2025.ligne_ub = m_2025.ligne_ub
+  assertion d_2025.ligne_uc = m_2025.ligne_uc
+  assertion d_2025.ligne_ud = m_2025.ligne_ud
+  assertion d_2025.dotations_ventilées = m_2025.dotations_ventilées
+  assertion d_2025.reprises_ventilées = m_2025.reprises_ventilées
+  définition d_2026 égal à résultat de ProvisionsInscritesAuBilan avec {
+    -- millésime: 2026
+    -- réglementées_début: [30 000 000 €]
+    -- réglementées_dotations: [30 000 000 €]
+    -- réglementées_reprises: [30 000 000 €]
+    -- ligne_d3: 30 000 000 €
+    -- ligne_d4: 30 000 000 €
+    -- ligne_d5: 30 000 000 €
+    -- risques_début: [30 000 000 €]
+    -- risques_dotations: [30 000 000 €]
+    -- risques_reprises: [30 000 000 €]
+    -- dépréciations_début: [30 000 000 €]
+    -- dépréciations_dotations: [30 000 000 €]
+    -- dépréciations_reprises: [30 000 000 €]
+    -- ligne_ue: 30 000 000 €
+    -- ligne_ug: 30 000 000 €
+    -- ligne_uj: 30 000 000 €
+    -- ligne_uf: 30 000 000 €
+    -- ligne_uh: 30 000 000 €
+    -- ligne_uk: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2056.ProvisionsInscritesAuBilan avec {
+    -- réglementées_début: [30 000 000 €]
+    -- réglementées_dotations: [30 000 000 €]
+    -- réglementées_reprises: [30 000 000 €]
+    -- ligne_d3: 30 000 000 €
+    -- ligne_d4: 30 000 000 €
+    -- ligne_d5: 30 000 000 €
+    -- risques_début: [30 000 000 €]
+    -- risques_dotations: [30 000 000 €]
+    -- risques_reprises: [30 000 000 €]
+    -- dépréciations_début: [30 000 000 €]
+    -- dépréciations_dotations: [30 000 000 €]
+    -- dépréciations_reprises: [30 000 000 €]
+    -- ligne_ue: 30 000 000 €
+    -- ligne_ug: 30 000 000 €
+    -- ligne_uj: 30 000 000 €
+    -- ligne_uf: 30 000 000 €
+    -- ligne_uh: 30 000 000 €
+    -- ligne_uk: 30 000 000 €
+  }
+  assertion d_2026.réglementées.fin = m_2026.réglementées.fin
+  assertion d_2026.réglementées.montant_négatif = m_2026.réglementées.montant_négatif
+  assertion d_2026.réglementées.total_début = m_2026.réglementées.total_début
+  assertion d_2026.réglementées.total_dotations = m_2026.réglementées.total_dotations
+  assertion d_2026.réglementées.total_reprises = m_2026.réglementées.total_reprises
+  assertion d_2026.réglementées.total_fin = m_2026.réglementées.total_fin
+  assertion d_2026.ligne_d6 = m_2026.ligne_d6
+  assertion d_2026.risques.fin = m_2026.risques.fin
+  assertion d_2026.risques.montant_négatif = m_2026.risques.montant_négatif
+  assertion d_2026.risques.total_début = m_2026.risques.total_début
+  assertion d_2026.risques.total_dotations = m_2026.risques.total_dotations
+  assertion d_2026.risques.total_reprises = m_2026.risques.total_reprises
+  assertion d_2026.risques.total_fin = m_2026.risques.total_fin
+  assertion d_2026.dépréciations.fin = m_2026.dépréciations.fin
+  assertion d_2026.dépréciations.montant_négatif = m_2026.dépréciations.montant_négatif
+  assertion d_2026.dépréciations.total_début = m_2026.dépréciations.total_début
+  assertion d_2026.dépréciations.total_dotations = m_2026.dépréciations.total_dotations
+  assertion d_2026.dépréciations.total_reprises = m_2026.dépréciations.total_reprises
+  assertion d_2026.dépréciations.total_fin = m_2026.dépréciations.total_fin
+  assertion d_2026.montant_négatif = m_2026.montant_négatif
+  assertion d_2026.ligne_7c = m_2026.ligne_7c
+  assertion d_2026.ligne_ub = m_2026.ligne_ub
+  assertion d_2026.ligne_uc = m_2026.ligne_uc
+  assertion d_2026.ligne_ud = m_2026.ligne_ud
+  assertion d_2026.dotations_ventilées = m_2026.dotations_ventilées
+  assertion d_2026.reprises_ventilées = m_2026.reprises_ventilées
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuTableau:
+  résultat d_2025 contenu LignesDuTableau
+  résultat m_2025 contenu F2050_2025_2056.LignesDuTableau
+  résultat d_2026 contenu LignesDuTableau
+  résultat m_2026 contenu F2050_2026_2056.LignesDuTableau
+
+champ d'application TestLignesDuTableau:
+  définition d_2025 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2056.LignesDuTableau avec {
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuTableau avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2056.LignesDuTableau avec {
+  }
+  assertion d_2026.lignes = m_2026.lignes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLignesDuCompte:
+  résultat d_2025 contenu LignesDuCompte
+  résultat m_2025 contenu F2050_2025_2056.LignesDuCompte
+  résultat d_2026 contenu LignesDuCompte
+  résultat m_2026 contenu F2050_2026_2056.LignesDuCompte
+
+champ d'application TestLignesDuCompte:
+  définition d_2025 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2025
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2025 égal à résultat de F2050_2025_2056.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2025.lignes = m_2025.lignes
+  définition d_2026 égal à résultat de LignesDuCompte avec {
+    -- millésime: 2026
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  définition m_2026 égal à résultat de F2050_2026_2056.LignesDuCompte avec {
+    -- débuts_du_numéro: [2]
+    -- solde_débiteur: vrai
+  }
+  assertion d_2026.lignes = m_2026.lignes
 ```
 
 ```catala

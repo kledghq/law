@@ -1,0 +1,246 @@
+> Module F2050_2056_types
+
+## Formulaire n° 2050-LIASSE, tableau n° 2056-SD : Provisions inscrites au bilan, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(F2050_2025_2056, F2050_2026_2056) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun. Une énumération dont les
+millésimes n'ont pas les mêmes cases les a toutes ; le module d'un millésime
+ne donne que les cases que son formulaire imprime :
+
+- CaseDuFormulaire : Case4J, Case4K, Case4L, Case4M, millésime 2025 seulement
+  ;
+- LigneDuTableau : PertesSurMarchésÀTerme, millésime 2025 seulement.
+
+```catala-metadata
+déclaration énumération CaseDuFormulaire:
+  -- Case3T
+  -- TA
+  -- TB
+  -- TC
+  -- Case3U
+  -- TD
+  -- TE
+  -- TF
+  -- Case3V
+  -- TG
+  -- TH
+  -- TI
+  -- Case3X
+  -- TM
+  -- TN
+  -- TO
+  -- D3
+  -- D4
+  -- D5
+  -- D6
+  -- IJ
+  -- IK
+  -- IL
+  -- IM
+  -- Case3Y
+  -- TP
+  -- TQ
+  -- TR
+  -- Case3Z
+  -- TS
+  -- TT
+  -- TU
+  -- Case4A
+  -- Case4B
+  -- Case4C
+  -- Case4D
+  -- Case4E
+  -- Case4F
+  -- Case4G
+  -- Case4H
+  # Millésime 2025 seulement.
+  -- Case4J
+  # Millésime 2025 seulement.
+  -- Case4K
+  # Millésime 2025 seulement.
+  -- Case4L
+  # Millésime 2025 seulement.
+  -- Case4M
+  -- Case4N
+  -- Case4P
+  -- Case4R
+  -- Case4S
+  -- Case4T
+  -- Case4U
+  -- Case4V
+  -- Case4W
+  -- Case4X
+  -- Case4Y
+  -- Case4Z
+  -- Case5A
+  -- Case5B
+  -- Case5C
+  -- Case5D
+  -- Case5E
+  -- Case5F
+  -- Case5H
+  -- Case5J
+  -- Case5K
+  -- EO
+  -- EP
+  -- EQ
+  -- ER
+  -- Case5R
+  -- Case5S
+  -- Case5T
+  -- Case5U
+  -- Case5V
+  -- Case5W
+  -- Case5X
+  -- Case5Y
+  -- Case5Z
+  -- TV
+  -- TW
+  -- TX
+  -- Case6A
+  -- Case6B
+  -- Case6C
+  -- Case6D
+  -- Case6E
+  -- Case6F
+  -- Case6G
+  -- Case6H
+  -- Case02
+  -- Case03
+  -- Case04
+  -- Case05
+  -- Case9U
+  -- Case9V
+  -- Case9W
+  -- Case9X
+  -- Case06
+  -- Case07
+  -- Case08
+  -- Case09
+  -- Case6N
+  -- Case6P
+  -- Case6R
+  -- Case6S
+  -- Case6T
+  -- Case6U
+  -- Case6V
+  -- Case6W
+  -- Case6X
+  -- Case6Y
+  -- Case6Z
+  -- Case7A
+  -- Case7B
+  -- TY
+  -- TZ
+  -- UA
+  -- Case7C
+  -- UB
+  -- UC
+  -- UD
+  -- UE
+  -- UF
+  -- UG
+  -- UH
+  -- UJ
+  -- UK
+
+déclaration énumération LigneDuTableau:
+  # « Provisions pour reconstitution des gisements miniers et pétroliers »
+  -- ReconstitutionDesGisements
+  # « Provisions pour investissement (art. 237 bis A-II du CGI) »
+  -- ProvisionsPourInvestissement
+  # « Provisions pour hausse des prix »
+  -- HausseDesPrix
+  # « Amortissements dérogatoires »
+  -- AmortissementsDérogatoires
+  # « Dont majorations exceptionnelles de 30 % »
+  -- MajorationsExceptionnelles
+  # « Provisions pour prêts d'installation (art. 39 quinquies H du CGI) »
+  -- PrêtsDInstallation
+  # « Autres provisions réglementées »
+  -- AutresProvisionsRéglementées
+  # « TOTAL I »
+  -- TotalI
+  # « Provisions pour litiges »
+  -- Litiges
+  # « Provisions pour garanties données aux clients »
+  -- GarantiesDonnéesAuxClients
+  # « Provisions pour pertes sur marchés à terme »
+  # Millésime 2025 seulement.
+  -- PertesSurMarchésÀTerme
+  # « Provisions pour amendes et pénalités »
+  -- AmendesEtPénalités
+  # « Provisions pour pertes de change »
+  -- PertesDeChange
+  # « Provisions pour pensions et obligations similaires »
+  -- Pensions
+  # « Provisions pour impôts »
+  -- Impôts
+  # « Provisions pour renouvellement des immobilisations »
+  -- RenouvellementDesImmobilisations
+  # « Provisions pour gros entretien et grandes révisions »
+  -- GrosEntretien
+  # « Provisions pour charges sociales et fiscales sur congés à payer »
+  -- CongésÀPayer
+  # « Autres provisions pour risques et charges »
+  -- AutresRisquesEtCharges
+  # « TOTAL II »
+  -- TotalII
+  # « Dépréciation sur immobilisations incorporelles »
+  -- DépréciationIncorporelles
+  # « Dépréciation sur immobilisations corporelles »
+  -- DépréciationCorporelles
+  # « Dépréciation des titres mis en équivalence »
+  -- TitresMisEnÉquivalence
+  # « Dépréciation des titres de participations »
+  -- TitresDeParticipation
+  # « Dépréciation des autres immobilisations financières »
+  -- AutresImmobilisationsFinancières
+  # « Dépréciation sur stocks et en cours »
+  -- DépréciationSurStocks
+  # « Dépréciation sur comptes clients »
+  -- DépréciationSurComptesClients
+  # « Autres provisions pour dépréciation »
+  -- AutresProvisionsPourDépréciation
+  # « TOTAL III »
+  -- TotalIII
+  # « TOTAL GÉNÉRAL (I + II + III) »
+  -- TotalGénéral
+  # « Dont dotations et reprises - d'exploitation »
+  -- DontDExploitation
+  # « Dont dotations et reprises - financières »
+  -- DontFinancières
+  # « Dont dotations et reprises - exceptionnelles »
+  -- DontExceptionnelles
+
+déclaration énumération RôleDeLaLigne:
+  -- Montant
+  -- Total
+  # Une part du montant d'une autre ligne.
+  -- Dont contenu LigneDuTableau
+
+déclaration énumération CadreDuTableau:
+  -- CadreA
+
+déclaration énumération SoldeRetenu:
+  -- TousSoldes
+  -- SoldeDébiteur
+  -- SoldeCréditeur
+
+déclaration structure Ligne:
+  donnée ligne contenu LigneDuTableau
+  donnée cadre contenu CadreDuTableau
+  # Les cases de la ligne, dans l'ordre des colonnes.
+  donnée cases contenu liste de CaseDuFormulaire
+  donnée rôle contenu RôleDeLaLigne
+  # Les comptes du plan de comptes (PCG, art. 1121-1) dont le solde va à la
+  # ligne, ceux qui en sont exclus, et le sens du solde retenu.
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  donnée solde contenu SoldeRetenu
+  # Le classement dépend d'un fait que le numéro du compte ne dit pas.
+  donnée sous_condition contenu booléen
+```
