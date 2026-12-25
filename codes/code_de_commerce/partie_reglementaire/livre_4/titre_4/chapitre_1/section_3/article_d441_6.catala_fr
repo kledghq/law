@@ -17,7 +17,12 @@ montant des factures de l'année (II) ; la mention hors taxe ou toutes taxes
 comprises (III) ; les retards comptés depuis les délais contractuels, à
 défaut légaux (IV). Les tranches et le modèle des tableaux sont fixés par
 arrêté (non tenu). Avant le 2021-02-27 (ancien article D441-4, non tenu) :
-AucunTexte.
+AucunTexte. Le champ Rapport donne aussi ce que l'article L441-14 dit le
+même jour (l441_14_applicable, informations_requises,
+attestation_du_commissaire), y compris avant le 2021-02-27 : de son
+entrée en vigueur, le 26 avril 2019, à cette date, le rapport donne les
+délais sans que le présent article dise comment (présentation
+AucuneInformation).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -49,6 +54,12 @@ déclaration champ d'application Rapport:
   interne texte contenu Texte
   interne l441_14 contenu Ccom_l441_14.Informations
   résultat applicable contenu booléen
+  # Ce que l'article L441-14 dit le même jour, le présent article en vigueur
+  # ou non : l'article est applicable, le rapport de gestion donne les
+  # délais de paiement, le commissaire aux comptes en atteste la sincérité.
+  résultat l441_14_applicable contenu booléen
+  résultat informations_requises contenu booléen
+  résultat attestation_du_commissaire contenu booléen
   résultat présentation contenu Présentation
   résultat tranches_de_retard contenu booléen
   résultat rapport_aux_achats_et_au_chiffre_d_affaires contenu booléen
@@ -84,6 +95,9 @@ champ d'application Rapport:
   définition l441_14 égal à résultat de Ccom_l441_14.Informations avec {
     -- date_appréciation: date_appréciation
     -- comptes_certifiés: comptes_certifiés }
+  définition l441_14_applicable égal à l441_14.applicable
+  définition informations_requises égal à l441_14.informations_requises
+  définition attestation_du_commissaire égal à l441_14.attestation_du_commissaire
   étiquette sans_information
   définition présentation égal à AucuneInformation
   étiquette requise
@@ -203,4 +217,33 @@ champ d'application TestRapport:
   assertion non dérogation.rapport_aux_achats_et_au_chiffre_d_affaires
   assertion sans_commissaire.présentation sous forme AucuneInformation
   assertion non sans_commissaire.mention_ht_ou_ttc
+```
+
+```catala
+#[test]
+déclaration champ d'application TestArticleL44114:
+  résultat entre_les_deux contenu Rapport
+  résultat aujourd_hui contenu Rapport
+  résultat avant contenu Rapport
+
+champ d'application TestArticleL44114:
+  # Clôture du 31 décembre 2020 : l'article L441-14 demande les délais, le
+  # présent article n'est pas en vigueur.
+  définition entre_les_deux égal à résultat de Rapport avec {
+    -- date_appréciation: |2020-12-31| -- comptes_certifiés: vrai
+    -- choix_dérogation: faux -- délais_contractuels_spécifiques: faux }
+  définition aujourd_hui égal à résultat de Rapport avec {
+    -- date_appréciation: |2026-12-31| -- comptes_certifiés: vrai
+    -- choix_dérogation: faux -- délais_contractuels_spécifiques: faux }
+  définition avant égal à résultat de Rapport avec {
+    -- date_appréciation: |2019-04-25| -- comptes_certifiés: vrai
+    -- choix_dérogation: faux -- délais_contractuels_spécifiques: faux }
+  assertion entre_les_deux.l441_14_applicable
+  assertion entre_les_deux.informations_requises
+  assertion entre_les_deux.attestation_du_commissaire
+  assertion non entre_les_deux.applicable
+  assertion entre_les_deux.présentation sous forme AucuneInformation
+  assertion aujourd_hui.informations_requises et aujourd_hui.applicable
+  assertion aujourd_hui.présentation sous forme FacturesÉchuesNonRégléesÀLaClôture
+  assertion non avant.l441_14_applicable et non avant.informations_requises
 ```
