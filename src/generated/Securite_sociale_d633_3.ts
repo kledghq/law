@@ -17,46 +17,87 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as securiteSocialeD633_2 from "./Securite_sociale_d633_2.js"
 
-const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 30, 12, 30, 17, ["Code de la sécurité sociale, article D633-3"])
-const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 39, 12, 39, 25, ["Code de la sécurité sociale, article D633-3"])
-const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 40, 12, 40, 22, ["Code de la sécurité sociale, article D633-3"])
-const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 41, 12, 41, 32, ["Code de la sécurité sociale, article D633-3"])
-const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 42, 12, 42, 29, ["Code de la sécurité sociale, article D633-3"])
-const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 43, 12, 43, 22, ["Code de la sécurité sociale, article D633-3"])
-const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 51, 27, 51, 37, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
-const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 56, 22, 56, 53, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
-const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 61, 22, 61, 53, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
-const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 66, 22, 66, 53, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
-const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 96, 5, 97, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 100, 5, 100, 58, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 100, 8, 100, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 103, 5, 103, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 103, 8, 103, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 108, 5, 108, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 110, 22, 110, 28, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 112, 42, 112, 76, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 113, 39, 113, 67, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 114, 32, 114, 72, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
-const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 122, 12, 122, 17, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 126, 5, 127, 52, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 128, 3, 128, 40, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 134, 12, 134, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 137, 23, 141, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 142, 3, 142, 34, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 143, 3, 143, 48, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 144, 3, 144, 40, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 145, 3, 145, 38, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 149, 12, 149, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 152, 23, 156, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 157, 3, 157, 33, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 158, 3, 158, 35, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 162, 12, 162, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 165, 23, 169, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 170, 3, 170, 35, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 174, 12, 174, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 177, 23, 181, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
-const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 182, 3, 182, 40, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 36, 12, 36, 17, ["Code de la sécurité sociale, article D633-3"])
+const $P1 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 45, 12, 45, 25, ["Code de la sécurité sociale, article D633-3"])
+const $P2 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 46, 12, 46, 22, ["Code de la sécurité sociale, article D633-3"])
+const $P3 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 47, 12, 47, 32, ["Code de la sécurité sociale, article D633-3"])
+const $P4 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 48, 12, 48, 29, ["Code de la sécurité sociale, article D633-3"])
+const $P5 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 49, 12, 49, 22, ["Code de la sécurité sociale, article D633-3"])
+const $P6 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 61, 12, 61, 22, ["Code de la sécurité sociale, article D633-3"])
+const $P7 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 62, 12, 62, 29, ["Code de la sécurité sociale, article D633-3"])
+const $P8 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 63, 12, 63, 30, ["Code de la sécurité sociale, article D633-3"])
+const $P9 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 64, 12, 64, 27, ["Code de la sécurité sociale, article D633-3"])
+const $P10 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 65, 12, 65, 32, ["Code de la sécurité sociale, article D633-3"])
+const $P11 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 66, 12, 66, 29, ["Code de la sécurité sociale, article D633-3"])
+const $P12 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 67, 12, 67, 22, ["Code de la sécurité sociale, article D633-3"])
+const $P13 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 75, 27, 75, 37, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
+const $P14 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 80, 22, 80, 53, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
+const $P15 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 85, 22, 85, 53, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
+const $P16 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 90, 22, 90, 53, ["Texte applicable", "Code de la sécurité sociale, article D633-3"])
+const $P17 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 120, 5, 121, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P18 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 124, 5, 124, 58, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P19 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 124, 8, 124, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P20 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 127, 5, 127, 57, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P21 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 127, 8, 127, 13, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P22 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 132, 5, 132, 10, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P23 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 134, 22, 134, 28, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P24 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 136, 42, 136, 76, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P25 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 137, 39, 137, 67, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P26 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 138, 32, 138, 72, ["Version à compter du 2024-07-07", "Code de la sécurité sociale, article D633-3"])
+const $P27 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 146, 5, 150, 59, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P28 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 152, 5, 157, 48, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P29 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 159, 5, 162, 54, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P30 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 161, 30, 161, 39, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P31 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 162, 27, 162, 36, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P32 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 164, 5, 164, 62, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P33 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 164, 25, 164, 34, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P34 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 166, 5, 166, 63, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P35 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 166, 25, 166, 34, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P36 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 168, 5, 168, 60, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P37 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 168, 25, 168, 34, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P38 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 170, 5, 170, 67, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P39 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 170, 25, 170, 36, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P40 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 172, 5, 172, 64, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P41 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 172, 25, 172, 36, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P42 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 174, 5, 174, 57, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P43 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 174, 25, 174, 36, ["Cotisation de retraite de base", "Code de la sécurité sociale, article D633-3"])
+const $P44 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 182, 12, 182, 17, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P45 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 186, 5, 187, 52, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P46 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 188, 3, 188, 40, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P47 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 194, 12, 194, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P48 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 197, 23, 201, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P49 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 202, 3, 202, 34, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P50 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 203, 3, 203, 48, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P51 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 204, 3, 204, 40, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P52 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 205, 3, 205, 38, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P53 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 209, 12, 209, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P54 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 212, 23, 216, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P55 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 217, 3, 217, 33, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P56 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 218, 3, 218, 35, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P57 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 222, 12, 222, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P58 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 225, 23, 229, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P59 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 230, 3, 230, 35, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P60 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 234, 12, 234, 13, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P61 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 237, 23, 241, 4, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P62 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 242, 3, 242, 40, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P63 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 248, 12, 248, 17, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P64 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 249, 12, 249, 18, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P65 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 250, 12, 250, 17, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P66 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 251, 12, 251, 17, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P67 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 254, 27, 256, 56, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P68 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 258, 28, 260, 57, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P69 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 261, 27, 263, 57, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P70 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 265, 27, 267, 57, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P71 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 268, 3, 268, 33, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P72 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 269, 3, 269, 35, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P73 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 270, 3, 270, 47, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P74 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 271, 3, 271, 45, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P75 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 272, 3, 272, 48, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P76 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 273, 3, 273, 84, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P77 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 274, 3, 274, 48, ["Tests", "Code de la sécurité sociale, article D633-3"])
+const $P78 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr", 275, 3, 275, 49, ["Tests", "Code de la sécurité sociale, article D633-3"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -82,6 +123,16 @@ export interface CotisationRetraiteBase {
   readonly cotisation: R.Money;
 }
 
+export interface CotisationRetraiteDeBase {
+  readonly applicable: boolean;
+  readonly assietteMinimale: R.Money;
+  readonly assiettePlafonnee: R.Money;
+  readonly assietteTotale: R.Money;
+  readonly cotisationPlafonnee: R.Money;
+  readonly cotisationTotale: R.Money;
+  readonly cotisation: R.Money;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -102,6 +153,13 @@ export interface TestAuDelaDe2Puissance31 {
   readonly r: CotisationRetraiteBase;
 }
 
+export interface TestCotisationRetraiteDeBase {
+  readonly avant: CotisationRetraiteDeBase;
+  readonly faible: CotisationRetraiteDeBase;
+  readonly moyen: CotisationRetraiteDeBase;
+  readonly grand: CotisationRetraiteDeBase;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -110,6 +168,14 @@ export interface CotisationRetraiteBaseIn {
   readonly dateAppreciationIn: R.CDate;
   readonly assiettePlafonneeIn: R.Money;
   readonly assietteTotaleIn: R.Money;
+}
+
+export interface CotisationRetraiteDeBaseIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly revenuIn: R.Money;
+  readonly plafondIn: R.Money;
+  readonly smicHoraireIn: R.Money;
+  readonly joursAffiliationIn: R.Integer;
 }
 
 export interface TestAvantIn {
@@ -127,7 +193,10 @@ export interface Test2019In {
 export interface TestAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38];
+export interface TestCotisationRetraiteDeBaseIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -140,13 +209,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2024, 7, 7)) >= 0)) {
-    texte11 = R.present([R.inj("Securitesocialed6333_2024_07_07", R.UNIT, 3), loc[9]] as const);
+    texte11 = R.present([R.inj("Securitesocialed6333_2024_07_07", R.UNIT, 3), loc[16]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 5, 25)) >= 0)) {
-      texte1__1 = R.present([R.inj("Securitesocialed6333_2020_05_25", R.UNIT, 2), loc[8]] as const);
+      texte1__1 = R.present([R.inj("Securitesocialed6333_2020_05_25", R.UNIT, 2), loc[15]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -157,7 +226,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2016, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Securitesocialed6333_2016_01_01", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Securitesocialed6333_2016_01_01", R.UNIT, 1), loc[14]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -167,7 +236,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[13]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -216,9 +285,9 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
   assietteTotale = cotisationRetraiteBaseIn.assietteTotaleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[17]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[19]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -241,7 +310,7 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
   } else {
      tauxPlafonne__1 = R.Decimal.of("343/2000");
   }
-  tauxPlafonne__2 = R.present([tauxPlafonne__1, loc[11]] as const);
+  tauxPlafonne__2 = R.present([tauxPlafonne__1, loc[18]] as const);
   if (tauxPlafonne__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -250,7 +319,7 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
     tauxPlafonne = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -269,13 +338,13 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
     tauxTotal1__1 = (R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0);
   }
   if (tauxTotal1__1) {
-    tauxTotal1 = R.present([R.Decimal.of("9/1250"), loc[16]] as const);
+    tauxTotal1 = R.present([R.Decimal.of("9/1250"), loc[23]] as const);
   } else {
      tauxTotal1 = R.absent;
   }
   if (tauxTotal1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[14]);
+      R.error("NoValue", loc[21]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -298,7 +367,7 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
     } else {
        tauxTotal1__2 = R.Decimal.of("3/500");
     }
-    tauxTotal__1 = R.present([tauxTotal1__2, loc[13]] as const);
+    tauxTotal__1 = R.present([tauxTotal1__2, loc[20]] as const);
   }
   else if (tauxTotal1.tag === "Present") {
     x = tauxTotal1.value;
@@ -311,7 +380,7 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
     arg = tauxTotal__1.value;
     tauxTotal = arg[0];
   }
-  cotisationPlafonnee__1 = R.present([R.multMonRat(assiettePlafonnee, tauxPlafonne), loc[17]] as const);
+  cotisationPlafonnee__1 = R.present([R.multMonRat(assiettePlafonnee, tauxPlafonne), loc[24]] as const);
   if (cotisationPlafonnee__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -319,7 +388,7 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
     arg = cotisationPlafonnee__1.value;
     cotisationPlafonnee = arg[0];
   }
-  cotisationTotale__1 = R.present([R.multMonRat(assietteTotale, tauxTotal), loc[18]] as const);
+  cotisationTotale__1 = R.present([R.multMonRat(assietteTotale, tauxTotal), loc[25]] as const);
   if (cotisationTotale__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -327,7 +396,7 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
     arg = cotisationTotale__1.value;
     cotisationTotale = arg[0];
   }
-  cotisation__1 = R.present([(cotisationPlafonnee + cotisationTotale), loc[19]] as const);
+  cotisation__1 = R.present([(cotisationPlafonnee + cotisationTotale), loc[26]] as const);
   if (cotisation__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -336,6 +405,241 @@ export function cotisationRetraiteBase(cotisationRetraiteBaseIn: CotisationRetra
     cotisation = arg[0];
   }
   return { tauxPlafonne: tauxPlafonne, tauxTotal: tauxTotal, cotisationPlafonnee: cotisationPlafonnee, cotisationTotale: cotisationTotale, cotisation: cotisation };
+}
+
+export function cotisationRetraiteDeBase(cotisationRetraiteDeBaseIn: CotisationRetraiteDeBaseIn): CotisationRetraiteDeBase {
+  let dateAppreciation!: R.CDate;
+  let revenu!: R.Money;
+  let plafond!: R.Money;
+  let smicHoraire!: R.Money;
+  let joursAffiliation!: R.Integer;
+  let assiettes!: R.Option<readonly [securiteSocialeD633_2.AssietteRetraiteBase, R.SourcePosition]>;
+  let result!: securiteSocialeD633_2.AssietteRetraiteBase;
+  let result1!: securiteSocialeD633_2.AssietteRetraiteBase;
+  let cotisations!: R.Option<readonly [CotisationRetraiteBase, R.SourcePosition]>;
+  let result__1!: CotisationRetraiteBase;
+  let result1__1!: securiteSocialeD633_2.AssietteRetraiteBase;
+  let arg!: any;
+  let result1__2!: securiteSocialeD633_2.AssietteRetraiteBase;
+  let result1__3!: CotisationRetraiteBase;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result__2!: TexteApplicable;
+  let result1__4!: TexteApplicable;
+  let applicable1!: Texte;
+  let applicable__2!: boolean;
+  let result__3!: securiteSocialeD633_2.TexteApplicable;
+  let result1__5!: securiteSocialeD633_2.TexteApplicable;
+  let applicable2!: securiteSocialeD633_2.Texte;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let assietteMinimale!: R.Money;
+  let assietteMinimale__1!: R.Money;
+  let assietteMinimale1!: securiteSocialeD633_2.AssietteRetraiteBase;
+  let assietteMinimale__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let assiettePlafonnee!: R.Money;
+  let assiettePlafonnee__1!: R.Money;
+  let assiettePlafonnee1!: securiteSocialeD633_2.AssietteRetraiteBase;
+  let assiettePlafonnee__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let assietteTotale!: R.Money;
+  let assietteTotale__1!: R.Money;
+  let assietteTotale1!: securiteSocialeD633_2.AssietteRetraiteBase;
+  let assietteTotale__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let cotisationPlafonnee!: R.Money;
+  let cotisationPlafonnee__1!: R.Money;
+  let cotisationPlafonnee1!: CotisationRetraiteBase;
+  let cotisationPlafonnee__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let cotisationTotale!: R.Money;
+  let cotisationTotale__1!: R.Money;
+  let cotisationTotale1!: CotisationRetraiteBase;
+  let cotisationTotale__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let cotisation!: R.Money;
+  let cotisation__1!: R.Money;
+  let cotisation1!: CotisationRetraiteBase;
+  let cotisation__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = cotisationRetraiteDeBaseIn.dateAppreciationIn;
+  revenu = cotisationRetraiteDeBaseIn.revenuIn;
+  plafond = cotisationRetraiteDeBaseIn.plafondIn;
+  smicHoraire = cotisationRetraiteDeBaseIn.smicHoraireIn;
+  joursAffiliation = cotisationRetraiteDeBaseIn.joursAffiliationIn;
+  result = securiteSocialeD633_2.assietteRetraiteBase({ dateAppreciationIn: dateAppreciation, revenuIn: revenu, plafondIn: plafond, smicHoraireIn: smicHoraire, joursAffiliationIn: joursAffiliation });
+  result1 = { assietteMinimale: result.assietteMinimale, assietteTotale: result.assietteTotale, assiettePlafonnee: result.assiettePlafonnee };
+  assiettes = R.present([result1, loc[28]] as const);
+  if (assiettes.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (assiettes.tag === "Present") {
+    arg = assiettes.value;
+    result1__1 = arg[0];
+  }
+  if (assiettes.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (assiettes.tag === "Present") {
+    arg = assiettes.value;
+    result1__2 = arg[0];
+  }
+  result__1 = cotisationRetraiteBase({ dateAppreciationIn: dateAppreciation, assiettePlafonneeIn: result1__1.assiettePlafonnee, assietteTotaleIn: result1__2.assietteTotale });
+  result1__3 = { tauxPlafonne: result__1.tauxPlafonne, tauxTotal: result__1.tauxTotal, cotisationPlafonnee: result__1.cotisationPlafonnee, cotisationTotale: result__1.cotisationTotale, cotisation: result__1.cotisation };
+  cotisations = R.present([result1__3, loc[29]] as const);
+  result__2 = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__4 = { texte: result__2.texte };
+  applicable1 = result1__4.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Securitesocialed6333_2016_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed6333_2020_05_25") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Securitesocialed6333_2024_07_07") {
+    applicable__1 = false;
+  }
+  result__3 = securiteSocialeD633_2.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__5 = { texte: result__3.texte };
+  applicable2 = result1__5.texte;
+  if (applicable2.tag === "AucunTexte") {
+    applicable__2 = true;
+  }
+  else if (applicable2.tag === "Securitesocialed6332_2016_01_01") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Securitesocialed6332_2020_05_25") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Securitesocialed6332_2023_12_31") {
+    applicable__2 = false;
+  }
+  applicable__3 = R.present([((!applicable__1) && (!applicable__2)), loc[27]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    if (assiettes.tag === "Absent") {
+      R.error("NoValue", loc[33]);
+    }
+    else if (assiettes.tag === "Present") {
+      arg = assiettes.value;
+      assietteMinimale1 = arg[0];
+    }
+    assietteMinimale__1 = assietteMinimale1.assietteMinimale;
+  } else {
+     assietteMinimale__1 = BigInt(0);
+  }
+  assietteMinimale__2 = R.present([assietteMinimale__1, loc[32]] as const);
+  if (assietteMinimale__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (assietteMinimale__2.tag === "Present") {
+    arg = assietteMinimale__2.value;
+    assietteMinimale = arg[0];
+  }
+  if (applicable) {
+    if (assiettes.tag === "Absent") {
+      R.error("NoValue", loc[35]);
+    }
+    else if (assiettes.tag === "Present") {
+      arg = assiettes.value;
+      assiettePlafonnee1 = arg[0];
+    }
+    assiettePlafonnee__1 = assiettePlafonnee1.assiettePlafonnee;
+  } else {
+     assiettePlafonnee__1 = BigInt(0);
+  }
+  assiettePlafonnee__2 = R.present([assiettePlafonnee__1, loc[34]] as const);
+  if (assiettePlafonnee__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (assiettePlafonnee__2.tag === "Present") {
+    arg = assiettePlafonnee__2.value;
+    assiettePlafonnee = arg[0];
+  }
+  if (applicable) {
+    if (assiettes.tag === "Absent") {
+      R.error("NoValue", loc[37]);
+    }
+    else if (assiettes.tag === "Present") {
+      arg = assiettes.value;
+      assietteTotale1 = arg[0];
+    }
+    assietteTotale__1 = assietteTotale1.assietteTotale;
+  } else {
+     assietteTotale__1 = BigInt(0);
+  }
+  assietteTotale__2 = R.present([assietteTotale__1, loc[36]] as const);
+  if (assietteTotale__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (assietteTotale__2.tag === "Present") {
+    arg = assietteTotale__2.value;
+    assietteTotale = arg[0];
+  }
+  if (applicable) {
+    if (cotisations.tag === "Absent") {
+      R.error("NoValue", loc[39]);
+    }
+    else if (cotisations.tag === "Present") {
+      arg = cotisations.value;
+      cotisationPlafonnee1 = arg[0];
+    }
+    cotisationPlafonnee__1 = cotisationPlafonnee1.cotisationPlafonnee;
+  } else {
+     cotisationPlafonnee__1 = BigInt(0);
+  }
+  cotisationPlafonnee__2 = R.present([cotisationPlafonnee__1, loc[38]] as const);
+  if (cotisationPlafonnee__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (cotisationPlafonnee__2.tag === "Present") {
+    arg = cotisationPlafonnee__2.value;
+    cotisationPlafonnee = arg[0];
+  }
+  if (applicable) {
+    if (cotisations.tag === "Absent") {
+      R.error("NoValue", loc[41]);
+    }
+    else if (cotisations.tag === "Present") {
+      arg = cotisations.value;
+      cotisationTotale1 = arg[0];
+    }
+    cotisationTotale__1 = cotisationTotale1.cotisationTotale;
+  } else {
+     cotisationTotale__1 = BigInt(0);
+  }
+  cotisationTotale__2 = R.present([cotisationTotale__1, loc[40]] as const);
+  if (cotisationTotale__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (cotisationTotale__2.tag === "Present") {
+    arg = cotisationTotale__2.value;
+    cotisationTotale = arg[0];
+  }
+  if (applicable) {
+    if (cotisations.tag === "Absent") {
+      R.error("NoValue", loc[43]);
+    }
+    else if (cotisations.tag === "Present") {
+      arg = cotisations.value;
+      cotisation1 = arg[0];
+    }
+    cotisation__1 = cotisation1.cotisation;
+  } else {
+     cotisation__1 = BigInt(0);
+  }
+  cotisation__2 = R.present([cotisation__1, loc[42]] as const);
+  if (cotisation__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (cotisation__2.tag === "Present") {
+    arg = cotisation__2.value;
+    cotisation = arg[0];
+  }
+  return { applicable: applicable, assietteMinimale: assietteMinimale, assiettePlafonnee: assiettePlafonnee, assietteTotale: assietteTotale, cotisationPlafonnee: cotisationPlafonnee, cotisationTotale: cotisationTotale, cotisation: cotisation };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -347,9 +651,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2015, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[21]] as const);
+  texte__1 = R.present([result1.texte, loc[45]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[44]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -369,7 +673,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { texte: texte };
 }
@@ -382,9 +686,9 @@ export function test2026(test2026In: Test2026In): Test2026 {
   let arg!: readonly [CotisationRetraiteBase, R.SourcePosition];
   result = cotisationRetraiteBase({ dateAppreciationIn: R.date(2026, 6, 30), assiettePlafonneeIn: BigInt(4806000), assietteTotaleIn: BigInt(6000000) });
   result1 = { tauxPlafonne: result.tauxPlafonne, tauxTotal: result.tauxTotal, cotisationPlafonnee: result.cotisationPlafonnee, cotisationTotale: result.cotisationTotale, cotisation: result.cotisation };
-  r__1 = R.present([result1, loc[24]] as const);
+  r__1 = R.present([result1, loc[48]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[47]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -392,19 +696,19 @@ export function test2026(test2026In: Test2026In): Test2026 {
   }
   if ((!(R.compareRat(r.tauxTotal, R.Decimal.of("9/1250")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(r.cotisationPlafonnee === BigInt(824229)))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(r.cotisationTotale === BigInt(43200)))) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(r.cotisation === BigInt(867429)))) {
     r;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { r: r };
 }
@@ -417,9 +721,9 @@ export function test2024(test2024In: Test2024In): Test2024 {
   let arg!: readonly [CotisationRetraiteBase, R.SourcePosition];
   result = cotisationRetraiteBase({ dateAppreciationIn: R.date(2024, 12, 31), assiettePlafonneeIn: BigInt(4000000), assietteTotaleIn: BigInt(4000000) });
   result1 = { tauxPlafonne: result.tauxPlafonne, tauxTotal: result.tauxTotal, cotisationPlafonnee: result.cotisationPlafonnee, cotisationTotale: result.cotisationTotale, cotisation: result.cotisation };
-  r__1 = R.present([result1, loc[30]] as const);
+  r__1 = R.present([result1, loc[54]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[53]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -427,11 +731,11 @@ export function test2024(test2024In: Test2024In): Test2024 {
   }
   if ((!(R.compareRat(r.tauxTotal, R.Decimal.of("3/500")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(r.cotisation === BigInt(710000)))) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { r: r };
 }
@@ -444,9 +748,9 @@ export function test2019(test2019In: Test2019In): Test2019 {
   let arg!: readonly [CotisationRetraiteBase, R.SourcePosition];
   result = cotisationRetraiteBase({ dateAppreciationIn: R.date(2019, 6, 30), assiettePlafonneeIn: BigInt(1000000), assietteTotaleIn: BigInt(1000000) });
   result1 = { tauxPlafonne: result.tauxPlafonne, tauxTotal: result.tauxTotal, cotisationPlafonnee: result.cotisationPlafonnee, cotisationTotale: result.cotisationTotale, cotisation: result.cotisation };
-  r__1 = R.present([result1, loc[34]] as const);
+  r__1 = R.present([result1, loc[58]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[57]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -454,7 +758,7 @@ export function test2019(test2019In: Test2019In): Test2019 {
   }
   if ((!(r.cotisation === BigInt(177500)))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { r: r };
 }
@@ -467,9 +771,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [CotisationRetraiteBase, R.SourcePosition];
   result = cotisationRetraiteBase({ dateAppreciationIn: R.date(2026, 6, 30), assiettePlafonneeIn: BigInt(4806000), assietteTotaleIn: BigInt(3000000000) });
   result1 = { tauxPlafonne: result.tauxPlafonne, tauxTotal: result.tauxTotal, cotisationPlafonnee: result.cotisationPlafonnee, cotisationTotale: result.cotisationTotale, cotisation: result.cotisation };
-  r__1 = R.present([result1, loc[37]] as const);
+  r__1 = R.present([result1, loc[61]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[60]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -477,9 +781,102 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.cotisation === BigInt(22424229)))) {
     r;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[62]);
   }
   return { r: r };
+}
+
+export function testCotisationRetraiteDeBase(testCotisationRetraiteDeBaseIn: TestCotisationRetraiteDeBaseIn): TestCotisationRetraiteDeBase {
+  let avant!: CotisationRetraiteDeBase;
+  let result!: CotisationRetraiteDeBase;
+  let result1!: CotisationRetraiteDeBase;
+  let avant__1!: R.Option<readonly [CotisationRetraiteDeBase, R.SourcePosition]>;
+  let arg!: readonly [CotisationRetraiteDeBase, R.SourcePosition];
+  let faible!: CotisationRetraiteDeBase;
+  let result__1!: CotisationRetraiteDeBase;
+  let result1__1!: CotisationRetraiteDeBase;
+  let faible__1!: R.Option<readonly [CotisationRetraiteDeBase, R.SourcePosition]>;
+  let moyen!: CotisationRetraiteDeBase;
+  let result__2!: CotisationRetraiteDeBase;
+  let result1__2!: CotisationRetraiteDeBase;
+  let moyen__1!: R.Option<readonly [CotisationRetraiteDeBase, R.SourcePosition]>;
+  let grand!: CotisationRetraiteDeBase;
+  let result__3!: CotisationRetraiteDeBase;
+  let result1__3!: CotisationRetraiteDeBase;
+  let grand__1!: R.Option<readonly [CotisationRetraiteDeBase, R.SourcePosition]>;
+  result = cotisationRetraiteDeBase({ dateAppreciationIn: R.date(2015, 12, 31), revenuIn: BigInt(3000000), plafondIn: BigInt(3804000), smicHoraireIn: BigInt(961), joursAffiliationIn: BigInt(365) });
+  result1 = { applicable: result.applicable, assietteMinimale: result.assietteMinimale, assiettePlafonnee: result.assiettePlafonnee, assietteTotale: result.assietteTotale, cotisationPlafonnee: result.cotisationPlafonnee, cotisationTotale: result.cotisationTotale, cotisation: result.cotisation };
+  avant__1 = R.present([result1, loc[67]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = cotisationRetraiteDeBase({ dateAppreciationIn: R.date(2026, 1, 1), revenuIn: BigInt(0), plafondIn: BigInt(4806000), smicHoraireIn: BigInt(1202), joursAffiliationIn: BigInt(365) });
+  result1__1 = { applicable: result__1.applicable, assietteMinimale: result__1.assietteMinimale, assiettePlafonnee: result__1.assiettePlafonnee, assietteTotale: result__1.assietteTotale, cotisationPlafonnee: result__1.cotisationPlafonnee, cotisationTotale: result__1.cotisationTotale, cotisation: result__1.cotisation };
+  faible__1 = R.present([result1__1, loc[68]] as const);
+  if (faible__1.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (faible__1.tag === "Present") {
+    arg = faible__1.value;
+    faible = arg[0];
+  }
+  result__2 = cotisationRetraiteDeBase({ dateAppreciationIn: R.date(2026, 1, 1), revenuIn: BigInt(3000000), plafondIn: BigInt(4806000), smicHoraireIn: BigInt(1202), joursAffiliationIn: BigInt(365) });
+  result1__2 = { applicable: result__2.applicable, assietteMinimale: result__2.assietteMinimale, assiettePlafonnee: result__2.assiettePlafonnee, assietteTotale: result__2.assietteTotale, cotisationPlafonnee: result__2.cotisationPlafonnee, cotisationTotale: result__2.cotisationTotale, cotisation: result__2.cotisation };
+  moyen__1 = R.present([result1__2, loc[69]] as const);
+  if (moyen__1.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (moyen__1.tag === "Present") {
+    arg = moyen__1.value;
+    moyen = arg[0];
+  }
+  result__3 = cotisationRetraiteDeBase({ dateAppreciationIn: R.date(2026, 1, 1), revenuIn: BigInt(3000000000), plafondIn: BigInt(4806000), smicHoraireIn: BigInt(1202), joursAffiliationIn: BigInt(365) });
+  result1__3 = { applicable: result__3.applicable, assietteMinimale: result__3.assietteMinimale, assiettePlafonnee: result__3.assiettePlafonnee, assietteTotale: result__3.assietteTotale, cotisationPlafonnee: result__3.cotisationPlafonnee, cotisationTotale: result__3.cotisationTotale, cotisation: result__3.cotisation };
+  grand__1 = R.present([result1__3, loc[70]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[71]);
+  }
+  if ((!(avant.cotisation === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(faible.assietteMinimale === BigInt(540900)))) {
+    faible;
+    R.error("AssertionFailed", loc[73]);
+  }
+  if ((!(faible.assietteTotale === BigInt(540900)))) {
+    faible;
+    R.error("AssertionFailed", loc[74]);
+  }
+  if ((!(moyen.assiettePlafonnee === BigInt(3000000)))) {
+    moyen;
+    R.error("AssertionFailed", loc[75]);
+  }
+  if ((!(moyen.cotisation === (moyen.cotisationPlafonnee + moyen.cotisationTotale)))) {
+    moyen;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!(grand.assiettePlafonnee === BigInt(4806000)))) {
+    grand;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!(grand.assietteTotale === BigInt(3000000000)))) {
+    grand;
+    R.error("AssertionFailed", loc[78]);
+  }
+  return { avant: avant, faible: faible, moyen: moyen, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -488,9 +885,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[20], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[44], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[20], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -602,6 +999,125 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAuDelaDe2Puissance31Test = testAuDelaDe2Puissance311;
     return testAuDelaDe2Puissance31Test;
+  },
+  "TestCotisationRetraiteDeBase": () => {
+    let testCotisationRetraiteDeBase1!: TestCotisationRetraiteDeBase;
+    let testCotisationRetraiteDeBaseTest!: TestCotisationRetraiteDeBase;
+    testCotisationRetraiteDeBase1 = testCotisationRetraiteDeBase({  });
+    if ((!(testCotisationRetraiteDeBase1.avant.applicable === false))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.avant.assietteMinimale === BigInt(0)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[7], "Automatic test for assiette_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.avant.assiettePlafonnee === BigInt(0)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.avant.assietteTotale === BigInt(0)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.avant.cotisationPlafonnee === BigInt(0)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[10], "Automatic test for cotisation_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.avant.cotisationTotale === BigInt(0)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[11], "Automatic test for cotisation_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.avant.cotisation === BigInt(0)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[12], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.faible.applicable === true))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.faible.assietteMinimale === BigInt(540900)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[7], "Automatic test for assiette_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.faible.assiettePlafonnee === BigInt(540900)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.faible.assietteTotale === BigInt(540900)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.faible.cotisationPlafonnee === BigInt(92764)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[10], "Automatic test for cotisation_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.faible.cotisationTotale === BigInt(3894)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[11], "Automatic test for cotisation_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.faible.cotisation === BigInt(96658)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[12], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.moyen.applicable === true))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.moyen.assietteMinimale === BigInt(540900)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[7], "Automatic test for assiette_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.moyen.assiettePlafonnee === BigInt(3000000)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.moyen.assietteTotale === BigInt(3000000)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.moyen.cotisationPlafonnee === BigInt(514500)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[10], "Automatic test for cotisation_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.moyen.cotisationTotale === BigInt(21600)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[11], "Automatic test for cotisation_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.moyen.cotisation === BigInt(536100)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[12], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.grand.applicable === true))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[6], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.grand.assietteMinimale === BigInt(540900)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[7], "Automatic test for assiette_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.grand.assiettePlafonnee === BigInt(4806000)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[8], "Automatic test for assiette_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.grand.assietteTotale === BigInt(3000000000)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[9], "Automatic test for assiette_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.grand.cotisationPlafonnee === BigInt(824229)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[10], "Automatic test for cotisation_plafonnée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.grand.cotisationTotale === BigInt(21600000)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[11], "Automatic test for cotisation_totale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCotisationRetraiteDeBase1.grand.cotisation === BigInt(22424229)))) {
+      testCotisationRetraiteDeBase1;
+      R.error("AssertionFailed", loc[12], "Automatic test for cotisation: inconsistency between interpreter and runtime detected");
+    }
+    testCotisationRetraiteDeBaseTest = testCotisationRetraiteDeBase1;
+    return testCotisationRetraiteDeBaseTest;
   },
 }
 

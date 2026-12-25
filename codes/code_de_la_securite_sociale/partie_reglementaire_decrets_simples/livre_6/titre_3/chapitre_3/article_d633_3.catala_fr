@@ -1,5 +1,7 @@
 > Module Securite_sociale_d633_3
 
+> Usage de Securite_sociale_d633_2
+
 ## Code de la sécurité sociale, article D633-3
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 3 : Dispositions communes en matière d'organisation administrative et financière_
@@ -12,6 +14,10 @@ rédactions de 2016 et 2020, 0,72 % dans celle du 7 juillet 2024. Le décret
 n° 2024-688 (article 6) n'applique cette dernière qu'aux périodes courant à
 compter du 1er janvier 2025 : en 2024 le taux reste 0,60 %. Les deux
 assiettes viennent de l'article D. 633-2.
+
+CotisationRetraiteDeBase enchaîne l'article D. 633-2 et celui-ci : les
+assiettes plafonnée et totale d'un revenu, relevées à l'assiette minimale de
+D. 633-2, aux taux de cet article.
 
 Lecture retenue : la date d'appréciation est un jour de la période au titre de
 laquelle la cotisation est due. Chaque part est arrondie au centime le plus
@@ -38,6 +44,24 @@ déclaration champ d'application CotisationRetraiteBase:
   interne texte contenu Texte
   résultat taux_plafonné contenu décimal
   résultat taux_total contenu décimal
+  résultat cotisation_plafonnée contenu argent
+  résultat cotisation_totale contenu argent
+  résultat cotisation contenu argent
+
+déclaration champ d'application CotisationRetraiteDeBase:
+  entrée date_appréciation contenu date
+  entrée revenu contenu argent
+  entrée plafond contenu argent
+  entrée smic_horaire contenu argent
+  # Jours d'affiliation dans l'année (365 pour une année entière).
+  entrée jours_affiliation contenu entier
+  interne assiettes contenu Securite_sociale_d633_2.AssietteRetraiteBase
+  interne cotisations contenu CotisationRetraiteBase
+  # Une rédaction de chacun des deux articles s'applique.
+  résultat applicable contenu booléen
+  résultat assiette_minimale contenu argent
+  résultat assiette_plafonnée contenu argent
+  résultat assiette_totale contenu argent
   résultat cotisation_plafonnée contenu argent
   résultat cotisation_totale contenu argent
   résultat cotisation contenu argent
@@ -114,6 +138,42 @@ champ d'application CotisationRetraiteBase:
   définition cotisation égal à cotisation_plafonnée + cotisation_totale
 ```
 
+### Cotisation de retraite de base
+
+```catala
+champ d'application CotisationRetraiteDeBase:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et non ((résultat de Securite_sociale_d633_2.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Securite_sociale_d633_2.Texte.AucunTexte)
+  définition assiettes égal à
+    résultat de Securite_sociale_d633_2.AssietteRetraiteBase avec {
+      -- date_appréciation: date_appréciation
+      -- revenu: revenu
+      -- plafond: plafond
+      -- smic_horaire: smic_horaire
+      -- jours_affiliation: jours_affiliation }
+  définition cotisations égal à
+    résultat de CotisationRetraiteBase avec {
+      -- date_appréciation: date_appréciation
+      -- assiette_plafonnée: assiettes.assiette_plafonnée
+      -- assiette_totale: assiettes.assiette_totale }
+  définition assiette_minimale égal à
+    si applicable alors assiettes.assiette_minimale sinon 0 €
+  définition assiette_plafonnée égal à
+    si applicable alors assiettes.assiette_plafonnée sinon 0 €
+  définition assiette_totale égal à
+    si applicable alors assiettes.assiette_totale sinon 0 €
+  définition cotisation_plafonnée égal à
+    si applicable alors cotisations.cotisation_plafonnée sinon 0 €
+  définition cotisation_totale égal à
+    si applicable alors cotisations.cotisation_totale sinon 0 €
+  définition cotisation égal à
+    si applicable alors cotisations.cotisation sinon 0 €
+```
+
 ### Tests
 
 ```catala
@@ -180,4 +240,37 @@ champ d'application TestAuDelàDe2Puissance31:
     -- assiette_totale: 30 000 000 €
   }
   assertion r.cotisation = 224 242,29 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisationRetraiteDeBase:
+  résultat avant contenu CotisationRetraiteDeBase
+  résultat faible contenu CotisationRetraiteDeBase
+  résultat moyen contenu CotisationRetraiteDeBase
+  résultat grand contenu CotisationRetraiteDeBase
+
+champ d'application TestCotisationRetraiteDeBase:
+  définition avant égal à résultat de CotisationRetraiteDeBase avec {
+    -- date_appréciation: |2015-12-31| -- revenu: 30 000 € -- plafond: 38 040 €
+    -- smic_horaire: 9,61 € -- jours_affiliation: 365 }
+  # Revenu nul en 2026 : l'assiette minimale de 450 SMIC horaires.
+  définition faible égal à résultat de CotisationRetraiteDeBase avec {
+    -- date_appréciation: |2026-01-01| -- revenu: 0 € -- plafond: 48 060 €
+    -- smic_horaire: 12,02 € -- jours_affiliation: 365 }
+  définition moyen égal à résultat de CotisationRetraiteDeBase avec {
+    -- date_appréciation: |2026-01-01| -- revenu: 30 000 € -- plafond: 48 060 €
+    -- smic_horaire: 12,02 € -- jours_affiliation: 365 }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de CotisationRetraiteDeBase avec {
+    -- date_appréciation: |2026-01-01| -- revenu: 30 000 000 € -- plafond: 48 060 €
+    -- smic_horaire: 12,02 € -- jours_affiliation: 365 }
+  assertion non avant.applicable
+  assertion avant.cotisation = 0 €
+  assertion faible.assiette_minimale = 5 409 €
+  assertion faible.assiette_totale = 5 409 €
+  assertion moyen.assiette_plafonnée = 30 000 €
+  assertion moyen.cotisation = moyen.cotisation_plafonnée + moyen.cotisation_totale
+  assertion grand.assiette_plafonnée = 48 060 €
+  assertion grand.assiette_totale = 30 000 000 €
 ```
