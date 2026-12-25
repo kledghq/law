@@ -3,6 +3,7 @@
 export {
   activiteSaisonniere,
   amendeOmissions,
+  casesDeLaDeclaration,
   millesimesDisponibles,
   recettesDeReference,
   salariesDeLAnnee,
@@ -12,6 +13,8 @@ export type {
   ActiviteSaisonniereIn,
   AmendeOmissions,
   AmendeOmissionsIn,
+  CasesDeLaDeclaration,
+  CasesDeLaDeclarationIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   RecettesDeReference,
