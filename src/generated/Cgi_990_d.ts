@@ -17,34 +17,75 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi990E from "./Cgi_990_e.js"
+import * as cgi990F from "./Cgi_990_f.js"
+import * as cgi990G from "./Cgi_990_g.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 28, 12, 28, 17, ["Code général des impôts, article 990 D"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 39, 12, 39, 25, ["Code général des impôts, article 990 D"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 40, 12, 40, 16, ["Code général des impôts, article 990 D"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 41, 12, 41, 19, ["Code général des impôts, article 990 D"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 49, 27, 49, 37, ["Texte applicable", "Code général des impôts, article 990 D"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 54, 22, 54, 40, ["Texte applicable", "Code général des impôts, article 990 D"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 81, 5, 82, 57, ["Règles calculées", "Code général des impôts, article 990 D"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 85, 5, 85, 73, ["Règles calculées", "Code général des impôts, article 990 D"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 85, 10, 85, 15, ["Règles calculées", "Code général des impôts, article 990 D"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 89, 26, 89, 62, ["Règles calculées", "Code général des impôts, article 990 D"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 90, 29, 90, 49, ["Règles calculées", "Code général des impôts, article 990 D"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 98, 12, 98, 17, ["Tests", "Code général des impôts, article 990 D"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 102, 5, 103, 52, ["Tests", "Code général des impôts, article 990 D"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 104, 3, 104, 40, ["Tests", "Code général des impôts, article 990 D"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 110, 12, 110, 18, ["Tests", "Code général des impôts, article 990 D"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 111, 12, 111, 16, ["Tests", "Code général des impôts, article 990 D"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 112, 12, 112, 18, ["Tests", "Code général des impôts, article 990 D"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 113, 12, 113, 17, ["Tests", "Code général des impôts, article 990 D"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 116, 28, 119, 36, ["Tests", "Code général des impôts, article 990 D"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 120, 3, 120, 30, ["Tests", "Code général des impôts, article 990 D"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 121, 3, 121, 38, ["Tests", "Code général des impôts, article 990 D"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 122, 26, 125, 36, ["Tests", "Code général des impôts, article 990 D"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 126, 3, 126, 31, ["Tests", "Code général des impôts, article 990 D"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 128, 28, 131, 45, ["Tests", "Code général des impôts, article 990 D"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 132, 3, 132, 45, ["Tests", "Code général des impôts, article 990 D"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 133, 27, 136, 36, ["Tests", "Code général des impôts, article 990 D"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 137, 3, 137, 32, ["Tests", "Code général des impôts, article 990 D"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 41, 12, 41, 17, ["Code général des impôts, article 990 D"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 52, 12, 52, 25, ["Code général des impôts, article 990 D"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 53, 12, 53, 16, ["Code général des impôts, article 990 D"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 54, 12, 54, 19, ["Code général des impôts, article 990 D"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 78, 12, 78, 22, ["Code général des impôts, article 990 D"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 79, 12, 79, 17, ["Code général des impôts, article 990 D"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 80, 12, 80, 20, ["Code général des impôts, article 990 D"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 81, 12, 81, 21, ["Code général des impôts, article 990 D"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 82, 12, 82, 16, ["Code général des impôts, article 990 D"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 83, 12, 83, 26, ["Code général des impôts, article 990 D"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 84, 12, 84, 19, ["Code général des impôts, article 990 D"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 85, 12, 85, 27, ["Code général des impôts, article 990 D"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 86, 12, 86, 23, ["Code général des impôts, article 990 D"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 87, 12, 87, 22, ["Code général des impôts, article 990 D"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 95, 27, 95, 37, ["Texte applicable", "Code général des impôts, article 990 D"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 100, 22, 100, 40, ["Texte applicable", "Code général des impôts, article 990 D"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 127, 5, 128, 57, ["Règles calculées", "Code général des impôts, article 990 D"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 131, 5, 131, 73, ["Règles calculées", "Code général des impôts, article 990 D"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 131, 10, 131, 15, ["Règles calculées", "Code général des impôts, article 990 D"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 135, 26, 135, 62, ["Règles calculées", "Code général des impôts, article 990 D"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 136, 29, 136, 49, ["Règles calculées", "Code général des impôts, article 990 D"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 144, 5, 154, 45, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 156, 5, 170, 62, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 172, 5, 177, 64, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 176, 20, 176, 31, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 177, 31, 177, 42, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 178, 27, 178, 38, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 178, 27, 178, 44, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 179, 30, 179, 41, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 179, 30, 179, 50, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 180, 31, 180, 72, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 180, 45, 180, 62, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 182, 5, 185, 46, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 187, 5, 187, 60, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 187, 24, 187, 35, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 189, 5, 193, 66, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 194, 37, 194, 84, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 194, 51, 194, 68, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 195, 33, 195, 50, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 195, 33, 195, 62, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 197, 5, 198, 60, ["Taxe de 3 % de l'année", "Code général des impôts, article 990 D"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 206, 12, 206, 17, ["Tests", "Code général des impôts, article 990 D"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 210, 5, 211, 52, ["Tests", "Code général des impôts, article 990 D"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 212, 3, 212, 40, ["Tests", "Code général des impôts, article 990 D"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 218, 12, 218, 18, ["Tests", "Code général des impôts, article 990 D"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 219, 12, 219, 16, ["Tests", "Code général des impôts, article 990 D"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 220, 12, 220, 18, ["Tests", "Code général des impôts, article 990 D"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 221, 12, 221, 17, ["Tests", "Code général des impôts, article 990 D"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 224, 28, 227, 36, ["Tests", "Code général des impôts, article 990 D"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 228, 3, 228, 30, ["Tests", "Code général des impôts, article 990 D"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 229, 3, 229, 38, ["Tests", "Code général des impôts, article 990 D"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 230, 26, 233, 36, ["Tests", "Code général des impôts, article 990 D"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 234, 3, 234, 31, ["Tests", "Code général des impôts, article 990 D"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 236, 28, 239, 45, ["Tests", "Code général des impôts, article 990 D"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 240, 3, 240, 45, ["Tests", "Code général des impôts, article 990 D"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 241, 27, 244, 36, ["Tests", "Code général des impôts, article 990 D"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 245, 3, 245, 32, ["Tests", "Code général des impôts, article 990 D"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 251, 12, 251, 28, ["Tests", "Code général des impôts, article 990 D"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 252, 12, 252, 28, ["Tests", "Code général des impôts, article 990 D"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 257, 38, 267, 67, ["Tests", "Code général des impôts, article 990 D"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 268, 38, 278, 67, ["Tests", "Code général des impôts, article 990 D"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 279, 3, 279, 70, ["Tests", "Code général des impôts, article 990 D"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 280, 3, 280, 49, ["Tests", "Code général des impôts, article 990 D"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 281, 3, 281, 72, ["Tests", "Code général des impôts, article 990 D"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_4/chapitre_3/section_0i_bis/article_990_d.catala_fr", 282, 3, 282, 43, ["Tests", "Code général des impôts, article 990 D"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -64,6 +105,19 @@ export interface Taxe {
   readonly montant: R.Money;
 }
 
+export interface TaxeDeTroisPourCent {
+  readonly applicable: boolean;
+  readonly motif: cgi990E.Motif;
+  readonly exoneree: boolean;
+  readonly redevable: boolean;
+  readonly taux: R.Decimal;
+  readonly partImposable: R.Decimal;
+  readonly montant: R.Money;
+  readonly declarationDue: boolean;
+  readonly dateLimite: R.CDate;
+  readonly deductible: boolean;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -73,6 +127,11 @@ export interface TestTaxe {
   readonly sans: Taxe;
   readonly grosse: Taxe;
   readonly avant: Taxe;
+}
+
+export interface TestTaxeDeTroisPourCent {
+  readonly sansDeclaration: TaxeDeTroisPourCent;
+  readonly avecDeclaration: TaxeDeTroisPourCent;
 }
 
 export interface TexteApplicableIn {
@@ -85,13 +144,36 @@ export interface TaxeIn {
   readonly valeurVenaleIn: R.Money;
 }
 
+export interface TaxeDeTroisPourCentIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly valeurVenaleIn: R.Money;
+  readonly possedeAuPremierJanvierIn: boolean;
+  readonly stockDeMarchandDeBiensIn: boolean;
+  readonly etatOuOrganisationInternationaleIn: boolean;
+  readonly actifsImmobiliersEnFranceIn: R.Money;
+  readonly actifsFrancaisIn: R.Money;
+  readonly coteeIn: boolean;
+  readonly siegeQualifieIn: boolean;
+  readonly quotePartDesImmeublesIn: R.Money;
+  readonly valeurVenaleDesImmeublesIn: R.Money;
+  readonly retraiteOuInteretGeneralIn: boolean;
+  readonly placementImmobilierIn: boolean;
+  readonly declareChaqueAnneeIn: boolean;
+  readonly engagementPrisEtRespecteIn: boolean;
+  readonly declareAuProrataIn: boolean;
+  readonly partDesDroitsDeclaresIn: R.Decimal;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestTaxeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26];
+export interface TestTaxeDeTroisPourCentIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -102,12 +184,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2008, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi990d2008_01_01", R.UNIT, 1), loc[5]] as const);
+    texte1 = R.present([R.inj("Cgi990d2008_01_01", R.UNIT, 1), loc[15]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[14]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -145,9 +227,9 @@ export function taxe(taxeIn: TaxeIn): Taxe {
   valeurVenale = taxeIn.valeurVenaleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[16]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -159,7 +241,7 @@ export function taxe(taxeIn: TaxeIn): Taxe {
   else if (dansLeChamp1.tag === "Cgi990d2008_01_01") {
     dansLeChamp__1 = false;
   }
-  dansLeChamp__2 = R.present([((!dansLeChamp__1) && possedeDesImmeublesEnFrance), loc[7]] as const);
+  dansLeChamp__2 = R.present([((!dansLeChamp__1) && possedeDesImmeublesEnFrance), loc[17]] as const);
   if (dansLeChamp__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -172,7 +254,7 @@ export function taxe(taxeIn: TaxeIn): Taxe {
   } else {
      taux__1 = R.Decimal.of("0");
   }
-  taux__2 = R.present([taux__1, loc[9]] as const);
+  taux__2 = R.present([taux__1, loc[19]] as const);
   if (taux__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -180,7 +262,7 @@ export function taxe(taxeIn: TaxeIn): Taxe {
     arg = taux__2.value;
     taux = arg[0];
   }
-  montant__1 = R.present([R.multMonRat(valeurVenale, taux), loc[10]] as const);
+  montant__1 = R.present([R.multMonRat(valeurVenale, taux), loc[20]] as const);
   if (montant__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -189,6 +271,301 @@ export function taxe(taxeIn: TaxeIn): Taxe {
     montant = arg[0];
   }
   return { dansLeChamp: dansLeChamp, taux: taux, montant: montant };
+}
+
+export function taxeDeTroisPourCent(taxeDeTroisPourCentIn: TaxeDeTroisPourCentIn): TaxeDeTroisPourCent {
+  let dateAppreciation!: R.CDate;
+  let valeurVenale!: R.Money;
+  let possedeAuPremierJanvier!: boolean;
+  let stockDeMarchandDeBiens!: boolean;
+  let etatOuOrganisationInternationale!: boolean;
+  let actifsImmobiliersEnFrance!: R.Money;
+  let actifsFrancais!: R.Money;
+  let cotee!: boolean;
+  let siegeQualifie!: boolean;
+  let quotePartDesImmeubles!: R.Money;
+  let valeurVenaleDesImmeubles!: R.Money;
+  let retraiteOuInteretGeneral!: boolean;
+  let placementImmobilier!: boolean;
+  let declareChaqueAnnee!: boolean;
+  let engagementPrisEtRespecte!: boolean;
+  let declareAuProrata!: boolean;
+  let partDesDroitsDeclares!: R.Decimal;
+  let exoneration!: R.Option<readonly [cgi990E.Exoneration, R.SourcePosition]>;
+  let result!: cgi990E.Exoneration;
+  let result1!: cgi990E.Exoneration;
+  let declaration990F!: R.Option<readonly [cgi990F.Declaration, R.SourcePosition]>;
+  let result__1!: cgi990F.Declaration;
+  let result1__1!: cgi990E.Exoneration;
+  let arg!: any;
+  let result1__2!: cgi990E.Exoneration;
+  let result1__3!: cgi990F.Declaration;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result__2!: TexteApplicable;
+  let result1__4!: TexteApplicable;
+  let applicable1!: Texte;
+  let applicable__2!: boolean;
+  let result__3!: cgi990E.TexteApplicable;
+  let result1__5!: cgi990E.TexteApplicable;
+  let applicable2!: cgi990E.Texte;
+  let applicable__3!: boolean;
+  let result__4!: cgi990F.TexteApplicable;
+  let result1__6!: cgi990F.TexteApplicable;
+  let applicable3!: cgi990F.Texte;
+  let applicable__4!: boolean;
+  let result__5!: cgi990G.TexteApplicable;
+  let result1__7!: cgi990G.TexteApplicable;
+  let applicable4!: cgi990G.Texte;
+  let applicable__5!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let motif!: cgi990E.Motif;
+  let motif__1!: cgi990E.Exoneration;
+  let motif__2!: R.Option<readonly [cgi990E.Motif, R.SourcePosition]>;
+  let exoneree!: boolean;
+  let exoneree__1!: cgi990E.Exoneration;
+  let exoneree__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let redevable!: boolean;
+  let redevable__1!: cgi990F.Declaration;
+  let redevable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let taux!: R.Decimal;
+  let result__6!: Taxe;
+  let result1__8!: Taxe;
+  let taux__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let partImposable!: R.Decimal;
+  let partImposable__1!: R.Decimal;
+  let partImposable1!: cgi990E.Exoneration;
+  let partImposable__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let montant!: R.Money;
+  let montant__1!: R.Money;
+  let result__7!: any;
+  let result1__9!: any;
+  let montant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let declarationDue!: boolean;
+  let declarationDue__1!: cgi990F.Declaration;
+  let declarationDue__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dateLimite!: R.CDate;
+  let dateLimite__1!: cgi990F.Declaration;
+  let dateLimite__2!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let deductible!: boolean;
+  let deductible__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = taxeDeTroisPourCentIn.dateAppreciationIn;
+  valeurVenale = taxeDeTroisPourCentIn.valeurVenaleIn;
+  possedeAuPremierJanvier = taxeDeTroisPourCentIn.possedeAuPremierJanvierIn;
+  stockDeMarchandDeBiens = taxeDeTroisPourCentIn.stockDeMarchandDeBiensIn;
+  etatOuOrganisationInternationale = taxeDeTroisPourCentIn.etatOuOrganisationInternationaleIn;
+  actifsImmobiliersEnFrance = taxeDeTroisPourCentIn.actifsImmobiliersEnFranceIn;
+  actifsFrancais = taxeDeTroisPourCentIn.actifsFrancaisIn;
+  cotee = taxeDeTroisPourCentIn.coteeIn;
+  siegeQualifie = taxeDeTroisPourCentIn.siegeQualifieIn;
+  quotePartDesImmeubles = taxeDeTroisPourCentIn.quotePartDesImmeublesIn;
+  valeurVenaleDesImmeubles = taxeDeTroisPourCentIn.valeurVenaleDesImmeublesIn;
+  retraiteOuInteretGeneral = taxeDeTroisPourCentIn.retraiteOuInteretGeneralIn;
+  placementImmobilier = taxeDeTroisPourCentIn.placementImmobilierIn;
+  declareChaqueAnnee = taxeDeTroisPourCentIn.declareChaqueAnneeIn;
+  engagementPrisEtRespecte = taxeDeTroisPourCentIn.engagementPrisEtRespecteIn;
+  declareAuProrata = taxeDeTroisPourCentIn.declareAuProrataIn;
+  partDesDroitsDeclares = taxeDeTroisPourCentIn.partDesDroitsDeclaresIn;
+  result = cgi990E.exoneration({ dateAppreciationIn: dateAppreciation, etatOuOrganisationInternationaleIn: etatOuOrganisationInternationale, actifsImmobiliersEnFranceIn: actifsImmobiliersEnFrance, actifsFrancaisIn: actifsFrancais, coteeIn: cotee, siegeQualifieIn: siegeQualifie, quotePartDesImmeublesIn: quotePartDesImmeubles, valeurVenaleDesImmeublesIn: valeurVenaleDesImmeubles, retraiteOuInteretGeneralIn: retraiteOuInteretGeneral, placementImmobilierIn: placementImmobilier, declareChaqueAnneeIn: declareChaqueAnnee, engagementPrisEtRespecteIn: engagementPrisEtRespecte, declareAuProrataIn: declareAuProrata, partDesDroitsDeclaresIn: partDesDroitsDeclares });
+  result1 = { motif: result.motif, exoneree: result.exoneree, exonereeParDOuE: result.exonereeParDOuE, partImposable: result.partImposable };
+  exoneration = R.present([result1, loc[22]] as const);
+  if (exoneration.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (exoneration.tag === "Present") {
+    arg = exoneration.value;
+    result1__1 = arg[0];
+  }
+  if (exoneration.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (exoneration.tag === "Present") {
+    arg = exoneration.value;
+    result1__2 = arg[0];
+  }
+  result__1 = cgi990F.declaration({ dateAppreciationIn: dateAppreciation, possedeAuPremierJanvierIn: possedeAuPremierJanvier, stockDeMarchandDeBiensIn: stockDeMarchandDeBiens, exonereeIn: result1__1.exoneree, exonereeParDOuEIn: result1__2.exonereeParDOuE });
+  result1__3 = { imposable: result__1.imposable, redevable: result__1.redevable, declarationDue: result__1.declarationDue, dateLimite: result__1.dateLimite, regularisationParNouvelEngagement: result__1.regularisationParNouvelEngagement };
+  declaration990F = R.present([result1__3, loc[23]] as const);
+  result__2 = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__4 = { texte: result__2.texte };
+  applicable1 = result1__4.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi990d2008_01_01") {
+    applicable__1 = false;
+  }
+  result__3 = cgi990E.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__5 = { texte: result__3.texte };
+  applicable2 = result1__5.texte;
+  if (applicable2.tag === "AucunTexte") {
+    applicable__2 = true;
+  }
+  else if (applicable2.tag === "Cgi990e2014_01_04") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Cgi990e2026_06_27") {
+    applicable__2 = false;
+  }
+  result__4 = cgi990F.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__6 = { texte: result__4.texte };
+  applicable3 = result1__6.texte;
+  if (applicable3.tag === "AucunTexte") {
+    applicable__3 = true;
+  }
+  else if (applicable3.tag === "Cgi990f2015_01_01") {
+    applicable__3 = false;
+  }
+  else if (applicable3.tag === "Cgi990f2026_06_27") {
+    applicable__3 = false;
+  }
+  result__5 = cgi990G.texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1__7 = { texte: result__5.texte };
+  applicable4 = result1__7.texte;
+  if (applicable4.tag === "AucunTexte") {
+    applicable__4 = true;
+  }
+  else if (applicable4.tag === "Cgi990g1999_03_31") {
+    applicable__4 = false;
+  }
+  applicable__5 = R.present([((!applicable__1) && ((!applicable__2) && ((!applicable__3) && (!applicable__4)))), loc[21]] as const);
+  if (applicable__5.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (applicable__5.tag === "Present") {
+    arg = applicable__5.value;
+    applicable = arg[0];
+  }
+  if (exoneration.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (exoneration.tag === "Present") {
+    arg = exoneration.value;
+    motif__1 = arg[0];
+  }
+  motif__2 = R.present([motif__1.motif, loc[27]] as const);
+  if (motif__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (motif__2.tag === "Present") {
+    arg = motif__2.value;
+    motif = arg[0];
+  }
+  if (exoneration.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (exoneration.tag === "Present") {
+    arg = exoneration.value;
+    exoneree__1 = arg[0];
+  }
+  exoneree__2 = R.present([exoneree__1.exoneree, loc[29]] as const);
+  if (exoneree__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (exoneree__2.tag === "Present") {
+    arg = exoneree__2.value;
+    exoneree = arg[0];
+  }
+  if (declaration990F.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (declaration990F.tag === "Present") {
+    arg = declaration990F.value;
+    redevable__1 = arg[0];
+  }
+  redevable__2 = R.present([(applicable && redevable__1.redevable), loc[30]] as const);
+  if (redevable__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (redevable__2.tag === "Present") {
+    arg = redevable__2.value;
+    redevable = arg[0];
+  }
+  result__6 = taxe({ dateAppreciationIn: dateAppreciation, possedeDesImmeublesEnFranceIn: redevable, valeurVenaleIn: valeurVenale });
+  result1__8 = { dansLeChamp: result__6.dansLeChamp, taux: result__6.taux, montant: result__6.montant };
+  taux__1 = R.present([result1__8.taux, loc[32]] as const);
+  if (taux__1.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (taux__1.tag === "Present") {
+    arg = taux__1.value;
+    taux = arg[0];
+  }
+  if (redevable) {
+    if (exoneration.tag === "Absent") {
+      R.error("NoValue", loc[34]);
+    }
+    else if (exoneration.tag === "Present") {
+      arg = exoneration.value;
+      partImposable1 = arg[0];
+    }
+    partImposable__1 = partImposable1.partImposable;
+  } else {
+     partImposable__1 = R.Decimal.of("0");
+  }
+  partImposable__2 = R.present([partImposable__1, loc[33]] as const);
+  if (partImposable__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (partImposable__2.tag === "Present") {
+    arg = partImposable__2.value;
+    partImposable = arg[0];
+  }
+  if ((!redevable)) {
+    montant__1 = BigInt(0);
+  } else {
+     result__7 = taxe({ dateAppreciationIn: dateAppreciation, possedeDesImmeublesEnFranceIn: redevable, valeurVenaleIn: valeurVenale });
+     result1__9 = { dansLeChamp: result__7.dansLeChamp, taux: result__7.taux, montant: result__7.montant };
+     montant__1 = R.multMonRat(result1__9.montant, partImposable);
+  }
+  montant__2 = R.present([montant__1, loc[35]] as const);
+  if (montant__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (montant__2.tag === "Present") {
+    arg = montant__2.value;
+    montant = arg[0];
+  }
+  if (declaration990F.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (declaration990F.tag === "Present") {
+    arg = declaration990F.value;
+    declarationDue__1 = arg[0];
+  }
+  declarationDue__2 = R.present([(applicable && declarationDue__1.declarationDue), loc[36]] as const);
+  if (declarationDue__2.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (declarationDue__2.tag === "Present") {
+    arg = declarationDue__2.value;
+    declarationDue = arg[0];
+  }
+  if (declaration990F.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (declaration990F.tag === "Present") {
+    arg = declaration990F.value;
+    dateLimite__1 = arg[0];
+  }
+  dateLimite__2 = R.present([dateLimite__1.dateLimite, loc[39]] as const);
+  if (dateLimite__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (dateLimite__2.tag === "Present") {
+    arg = dateLimite__2.value;
+    dateLimite = arg[0];
+  }
+  result__7 = cgi990G.deductibilite({ dateAppreciationIn: dateAppreciation });
+  result1__9 = { regleApplicable: result__7.regleApplicable, deductible: result__7.deductible };
+  deductible__1 = R.present([(applicable && result1__9.deductible), loc[40]] as const);
+  if (deductible__1.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (deductible__1.tag === "Present") {
+    arg = deductible__1.value;
+    deductible = arg[0];
+  }
+  return { applicable: applicable, motif: motif, exoneree: exoneree, redevable: redevable, taux: taux, partImposable: partImposable, montant: montant, declarationDue: declarationDue, dateLimite: dateLimite, deductible: deductible };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -200,9 +577,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2007, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[12]] as const);
+  texte__1 = R.present([result1.texte, loc[42]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -216,7 +593,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { texte: texte };
 }
@@ -241,9 +618,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   let avant__1!: R.Option<readonly [Taxe, R.SourcePosition]>;
   result = taxe({ dateAppreciationIn: R.date(2008, 1, 1), possedeDesImmeublesEnFranceIn: true, valeurVenaleIn: BigInt(50000000) });
   result1 = { dansLeChamp: result.dansLeChamp, taux: result.taux, montant: result.montant };
-  simple__1 = R.present([result1, loc[18]] as const);
+  simple__1 = R.present([result1, loc[48]] as const);
   if (simple__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[44]);
   }
   else if (simple__1.tag === "Present") {
     arg = simple__1.value;
@@ -251,9 +628,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   result__1 = taxe({ dateAppreciationIn: R.date(2026, 1, 1), possedeDesImmeublesEnFranceIn: false, valeurVenaleIn: BigInt(50000000) });
   result1__1 = { dansLeChamp: result__1.dansLeChamp, taux: result__1.taux, montant: result__1.montant };
-  sans__1 = R.present([result1__1, loc[21]] as const);
+  sans__1 = R.present([result1__1, loc[51]] as const);
   if (sans__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[45]);
   }
   else if (sans__1.tag === "Present") {
     arg = sans__1.value;
@@ -261,9 +638,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   result__2 = taxe({ dateAppreciationIn: R.date(2026, 1, 1), possedeDesImmeublesEnFranceIn: true, valeurVenaleIn: BigInt(123456789010) });
   result1__2 = { dansLeChamp: result__2.dansLeChamp, taux: result__2.taux, montant: result__2.montant };
-  grosse__1 = R.present([result1__2, loc[23]] as const);
+  grosse__1 = R.present([result1__2, loc[53]] as const);
   if (grosse__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[46]);
   }
   else if (grosse__1.tag === "Present") {
     arg = grosse__1.value;
@@ -271,9 +648,9 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   result__3 = taxe({ dateAppreciationIn: R.date(2007, 12, 31), possedeDesImmeublesEnFranceIn: true, valeurVenaleIn: BigInt(50000000) });
   result1__3 = { dansLeChamp: result__3.dansLeChamp, taux: result__3.taux, montant: result__3.montant };
-  avant__1 = R.present([result1__3, loc[25]] as const);
+  avant__1 = R.present([result1__3, loc[55]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[47]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -281,25 +658,74 @@ export function testTaxe(testTaxeIn: TestTaxeIn): TestTaxe {
   }
   if ((!(R.compareRat(simple.taux, R.Decimal.of("3/100")) === 0))) {
     simple;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(simple.montant === BigInt(1500000)))) {
     simple;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!(sans.montant === BigInt(0)))) {
     sans;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(grosse.montant === BigInt(3703703670)))) {
     grosse;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(avant.montant === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { simple: simple, sans: sans, grosse: grosse, avant: avant };
+}
+
+export function testTaxeDeTroisPourCent(testTaxeDeTroisPourCentIn: TestTaxeDeTroisPourCentIn): TestTaxeDeTroisPourCent {
+  let sansDeclaration!: TaxeDeTroisPourCent;
+  let result!: TaxeDeTroisPourCent;
+  let result1!: TaxeDeTroisPourCent;
+  let sansDeclaration__1!: R.Option<readonly [TaxeDeTroisPourCent, R.SourcePosition]>;
+  let arg!: readonly [TaxeDeTroisPourCent, R.SourcePosition];
+  let avecDeclaration!: TaxeDeTroisPourCent;
+  let result__1!: TaxeDeTroisPourCent;
+  let result1__1!: TaxeDeTroisPourCent;
+  let avecDeclaration__1!: R.Option<readonly [TaxeDeTroisPourCent, R.SourcePosition]>;
+  result = taxeDeTroisPourCent({ dateAppreciationIn: R.date(2027, 1, 1), valeurVenaleIn: BigInt(3000000000), possedeAuPremierJanvierIn: true, stockDeMarchandDeBiensIn: false, etatOuOrganisationInternationaleIn: false, actifsImmobiliersEnFranceIn: BigInt(3000000000), actifsFrancaisIn: BigInt(3000000000), coteeIn: false, siegeQualifieIn: true, quotePartDesImmeublesIn: BigInt(3000000000), valeurVenaleDesImmeublesIn: BigInt(3000000000), retraiteOuInteretGeneralIn: false, placementImmobilierIn: false, declareChaqueAnneeIn: false, engagementPrisEtRespecteIn: false, declareAuProrataIn: false, partDesDroitsDeclaresIn: R.Decimal.of("0") });
+  result1 = { applicable: result.applicable, motif: result.motif, exoneree: result.exoneree, redevable: result.redevable, taux: result.taux, partImposable: result.partImposable, montant: result.montant, declarationDue: result.declarationDue, dateLimite: result.dateLimite, deductible: result.deductible };
+  sansDeclaration__1 = R.present([result1, loc[59]] as const);
+  if (sansDeclaration__1.tag === "Absent") {
+    R.error("NoValue", loc[57]);
+  }
+  else if (sansDeclaration__1.tag === "Present") {
+    arg = sansDeclaration__1.value;
+    sansDeclaration = arg[0];
+  }
+  result__1 = taxeDeTroisPourCent({ dateAppreciationIn: R.date(2026, 1, 1), valeurVenaleIn: BigInt(3000000000), possedeAuPremierJanvierIn: true, stockDeMarchandDeBiensIn: false, etatOuOrganisationInternationaleIn: false, actifsImmobiliersEnFranceIn: BigInt(3000000000), actifsFrancaisIn: BigInt(3000000000), coteeIn: false, siegeQualifieIn: true, quotePartDesImmeublesIn: BigInt(3000000000), valeurVenaleDesImmeublesIn: BigInt(3000000000), retraiteOuInteretGeneralIn: false, placementImmobilierIn: false, declareChaqueAnneeIn: true, engagementPrisEtRespecteIn: false, declareAuProrataIn: false, partDesDroitsDeclaresIn: R.Decimal.of("0") });
+  result1__1 = { applicable: result__1.applicable, motif: result__1.motif, exoneree: result__1.exoneree, redevable: result__1.redevable, taux: result__1.taux, partImposable: result__1.partImposable, montant: result__1.montant, declarationDue: result__1.declarationDue, dateLimite: result__1.dateLimite, deductible: result__1.deductible };
+  avecDeclaration__1 = R.present([result1__1, loc[60]] as const);
+  if (avecDeclaration__1.tag === "Absent") {
+    R.error("NoValue", loc[58]);
+  }
+  else if (avecDeclaration__1.tag === "Present") {
+    arg = avecDeclaration__1.value;
+    avecDeclaration = arg[0];
+  }
+  if ((!(sansDeclaration.applicable && sansDeclaration.redevable))) {
+    sansDeclaration;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!(sansDeclaration.montant === BigInt(90000000)))) {
+    sansDeclaration;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!(avecDeclaration.exoneree && (!avecDeclaration.redevable)))) {
+    avecDeclaration;
+    R.error("AssertionFailed", loc[63]);
+  }
+  if ((!(avecDeclaration.montant === BigInt(0)))) {
+    avecDeclaration;
+    R.error("AssertionFailed", loc[64]);
+  }
+  return { sansDeclaration: sansDeclaration, avecDeclaration: avecDeclaration };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -308,9 +734,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[41], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -369,6 +795,93 @@ export const __tests: Record<string, () => unknown> = {
     }
     testTaxeTest = testTaxe1;
     return testTaxeTest;
+  },
+  "TestTaxeDeTroisPourCent": () => {
+    let testTaxeDeTroisPourCent1!: TestTaxeDeTroisPourCent;
+    let testTaxeDeTroisPourCentTest!: TestTaxeDeTroisPourCent;
+    testTaxeDeTroisPourCent1 = testTaxeDeTroisPourCent({  });
+    if ((!(testTaxeDeTroisPourCent1.sansDeclaration.applicable === true))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testTaxeDeTroisPourCent1.sansDeclaration.motif, R.inj("AucuneExoneration", R.UNIT, 0)))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[5], "Automatic test for motif: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.sansDeclaration.exoneree === false))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[6], "Automatic test for exonérée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.sansDeclaration.redevable === true))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[7], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaxeDeTroisPourCent1.sansDeclaration.taux, R.Decimal.of("3/100")) === 0))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[8], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaxeDeTroisPourCent1.sansDeclaration.partImposable, R.Decimal.of("1")) === 0))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[9], "Automatic test for part_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.sansDeclaration.montant === BigInt(90000000)))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[10], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.sansDeclaration.declarationDue === true))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[11], "Automatic test for déclaration_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaxeDeTroisPourCent1.sansDeclaration.dateLimite, R.date(2027, 5, 15)) === 0))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[12], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.sansDeclaration.deductible === false))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.avecDeclaration.applicable === true))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testTaxeDeTroisPourCent1.avecDeclaration.motif, R.inj("DeclarationAnnuelle", R.UNIT, 7)))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[5], "Automatic test for motif: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.avecDeclaration.exoneree === true))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[6], "Automatic test for exonérée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.avecDeclaration.redevable === false))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[7], "Automatic test for redevable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaxeDeTroisPourCent1.avecDeclaration.taux, R.Decimal.of("0")) === 0))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[8], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaxeDeTroisPourCent1.avecDeclaration.partImposable, R.Decimal.of("0")) === 0))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[9], "Automatic test for part_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.avecDeclaration.montant === BigInt(0)))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[10], "Automatic test for montant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.avecDeclaration.declarationDue === false))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[11], "Automatic test for déclaration_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testTaxeDeTroisPourCent1.avecDeclaration.dateLimite, R.date(2026, 5, 15)) === 0))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[12], "Automatic test for date_limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDeTroisPourCent1.avecDeclaration.deductible === false))) {
+      testTaxeDeTroisPourCent1;
+      R.error("AssertionFailed", loc[13], "Automatic test for déductible: inconsistency between interpreter and runtime detected");
+    }
+    testTaxeDeTroisPourCentTest = testTaxeDeTroisPourCent1;
+    return testTaxeDeTroisPourCentTest;
   },
 }
 

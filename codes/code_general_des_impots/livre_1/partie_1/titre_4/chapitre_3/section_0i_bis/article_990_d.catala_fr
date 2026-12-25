@@ -1,5 +1,11 @@
 > Module Cgi_990_d
 
+> Usage de Cgi_990_e
+
+> Usage de Cgi_990_f
+
+> Usage de Cgi_990_g
+
 ## Code général des impôts, article 990 D
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre III : Autres droits et taxes ; Section 0I bis : Taxe sur la valeur vénale des immeubles possédés en France par des entités juridiques_
@@ -17,6 +23,13 @@ janvier de l'année d'imposition (art. 990 F), donnée par l'appelant ; les
 exonérations sont celles de l'article 990 E (module Cgi_990_e), que
 l'appelant applique avant ce champ. Le montant est au centime. Rédaction en
 vigueur depuis le 1er janvier 2008 ; avant, aucune règle.
+
+Le champ TaxeDeTroisPourCent lit ensemble les articles 990 D à 990 G au
+1er janvier de l'année : les exonérations et la part imposable de l'article
+990 E, le redevable et la déclaration de l'article 990 F, le montant du
+présent article multiplié par la part imposable, la déductibilité de
+l'article 990 G. Avant les rédactions tenues de l'un des quatre articles,
+applicable est faux.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -39,6 +52,39 @@ déclaration champ d'application Taxe:
   résultat dans_le_champ contenu booléen
   résultat taux contenu décimal
   résultat montant contenu argent
+
+déclaration champ d'application TaxeDeTroisPourCent:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Valeur vénale des immeubles possédés en France au 1er janvier.
+  entrée valeur_vénale contenu argent
+  entrée possède_au_premier_janvier contenu booléen
+  entrée stock_de_marchand_de_biens contenu booléen
+  entrée état_ou_organisation_internationale contenu booléen
+  entrée actifs_immobiliers_en_france contenu argent
+  entrée actifs_français contenu argent
+  entrée cotée contenu booléen
+  entrée siège_qualifié contenu booléen
+  entrée quote_part_des_immeubles contenu argent
+  entrée valeur_vénale_des_immeubles contenu argent
+  entrée retraite_ou_intérêt_général contenu booléen
+  entrée placement_immobilier contenu booléen
+  entrée déclare_chaque_année contenu booléen
+  entrée engagement_pris_et_respecté contenu booléen
+  entrée déclare_au_prorata contenu booléen
+  entrée part_des_droits_déclarés contenu décimal
+  interne exonération contenu Cgi_990_e.Exonération
+  interne déclaration_990_f contenu Cgi_990_f.Déclaration
+  résultat applicable contenu booléen
+  résultat motif contenu Cgi_990_e.Motif
+  résultat exonérée contenu booléen
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat part_imposable contenu décimal
+  résultat montant contenu argent
+  résultat déclaration_due contenu booléen
+  résultat date_limite contenu date
+  résultat déductible contenu booléen
 ```
 
 ### Texte applicable
@@ -90,6 +136,68 @@ champ d'application Taxe:
   définition montant égal à valeur_vénale * taux
 ```
 
+### Taxe de 3 % de l'année
+
+```catala
+champ d'application TaxeDeTroisPourCent:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+    et non ((résultat de Cgi_990_e.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_990_e.Texte.AucunTexte)
+    et non ((résultat de Cgi_990_f.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_990_f.Texte.AucunTexte)
+    et non ((résultat de Cgi_990_g.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_990_g.Texte.AucunTexte)
+  définition exonération égal à
+    résultat de Cgi_990_e.Exonération avec {
+      -- date_appréciation: date_appréciation
+      -- état_ou_organisation_internationale: état_ou_organisation_internationale
+      -- actifs_immobiliers_en_france: actifs_immobiliers_en_france
+      -- actifs_français: actifs_français
+      -- cotée: cotée
+      -- siège_qualifié: siège_qualifié
+      -- quote_part_des_immeubles: quote_part_des_immeubles
+      -- valeur_vénale_des_immeubles: valeur_vénale_des_immeubles
+      -- retraite_ou_intérêt_général: retraite_ou_intérêt_général
+      -- placement_immobilier: placement_immobilier
+      -- déclare_chaque_année: déclare_chaque_année
+      -- engagement_pris_et_respecté: engagement_pris_et_respecté
+      -- déclare_au_prorata: déclare_au_prorata
+      -- part_des_droits_déclarés: part_des_droits_déclarés }
+  définition déclaration_990_f égal à
+    résultat de Cgi_990_f.Déclaration avec {
+      -- date_appréciation: date_appréciation
+      -- possède_au_premier_janvier: possède_au_premier_janvier
+      -- stock_de_marchand_de_biens: stock_de_marchand_de_biens
+      -- exonérée: exonération.exonérée
+      -- exonérée_par_d_ou_e: exonération.exonérée_par_d_ou_e }
+  définition motif égal à exonération.motif
+  définition exonérée égal à exonération.exonérée
+  définition redevable égal à applicable et déclaration_990_f.redevable
+  définition taux égal à
+    (résultat de Taxe avec {
+      -- date_appréciation: date_appréciation
+      -- possède_des_immeubles_en_france: redevable
+      -- valeur_vénale: valeur_vénale }).taux
+  définition part_imposable égal à
+    si redevable alors exonération.part_imposable sinon 0,0
+  définition montant égal à
+    si non redevable alors 0 €
+    sinon (résultat de Taxe avec {
+      -- date_appréciation: date_appréciation
+      -- possède_des_immeubles_en_france: redevable
+      -- valeur_vénale: valeur_vénale }).montant * part_imposable
+  définition déclaration_due égal à applicable et déclaration_990_f.déclaration_due
+  définition date_limite égal à déclaration_990_f.date_limite
+  définition déductible égal à
+    applicable et (résultat de Cgi_990_g.Déductibilité avec {
+      -- date_appréciation: date_appréciation }).déductible
+```
+
 ### Tests
 
 ```catala
@@ -135,4 +243,41 @@ champ d'application TestTaxe:
       -- possède_des_immeubles_en_france: vrai
       -- valeur_vénale: 500 000 € }
   assertion avant.montant = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeDeTroisPourCent:
+  résultat sans_déclaration contenu TaxeDeTroisPourCent
+  résultat avec_déclaration contenu TaxeDeTroisPourCent
+
+champ d'application TestTaxeDeTroisPourCent:
+  # Immeuble de 30 000 000 € (au-delà de 2^31 centimes), seul actif, siège
+  # en France, sans déclaration annuelle : 900 000 €.
+  définition sans_déclaration égal à résultat de TaxeDeTroisPourCent avec {
+    -- date_appréciation: |2027-01-01| -- valeur_vénale: 30 000 000 €
+    -- possède_au_premier_janvier: vrai -- stock_de_marchand_de_biens: faux
+    -- état_ou_organisation_internationale: faux
+    -- actifs_immobiliers_en_france: 30 000 000 € -- actifs_français: 30 000 000 €
+    -- cotée: faux -- siège_qualifié: vrai
+    -- quote_part_des_immeubles: 30 000 000 €
+    -- valeur_vénale_des_immeubles: 30 000 000 €
+    -- retraite_ou_intérêt_général: faux -- placement_immobilier: faux
+    -- déclare_chaque_année: faux -- engagement_pris_et_respecté: faux
+    -- déclare_au_prorata: faux -- part_des_droits_déclarés: 0,0 }
+  définition avec_déclaration égal à résultat de TaxeDeTroisPourCent avec {
+    -- date_appréciation: |2026-01-01| -- valeur_vénale: 30 000 000 €
+    -- possède_au_premier_janvier: vrai -- stock_de_marchand_de_biens: faux
+    -- état_ou_organisation_internationale: faux
+    -- actifs_immobiliers_en_france: 30 000 000 € -- actifs_français: 30 000 000 €
+    -- cotée: faux -- siège_qualifié: vrai
+    -- quote_part_des_immeubles: 30 000 000 €
+    -- valeur_vénale_des_immeubles: 30 000 000 €
+    -- retraite_ou_intérêt_général: faux -- placement_immobilier: faux
+    -- déclare_chaque_année: vrai -- engagement_pris_et_respecté: faux
+    -- déclare_au_prorata: faux -- part_des_droits_déclarés: 0,0 }
+  assertion sans_déclaration.applicable et sans_déclaration.redevable
+  assertion sans_déclaration.montant = 900 000 €
+  assertion avec_déclaration.exonérée et non avec_déclaration.redevable
+  assertion avec_déclaration.montant = 0 €
 ```

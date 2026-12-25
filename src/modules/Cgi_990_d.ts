@@ -3,10 +3,13 @@
 export {
   Texte,
   taxe,
+  taxeDeTroisPourCent,
   texteApplicable,
 } from '../generated/Cgi_990_d.js'
 export type {
   Taxe,
+  TaxeDeTroisPourCent,
+  TaxeDeTroisPourCentIn,
   TaxeIn,
   TexteApplicable,
   TexteApplicableIn,
