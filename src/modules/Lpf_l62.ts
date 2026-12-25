@@ -3,10 +3,13 @@
 export {
   Cadre,
   Texte,
+  interetDeRetardRegularise,
   regularisation,
   texteApplicable,
 } from '../generated/Lpf_l62.js'
 export type {
+  InteretDeRetardRegularise,
+  InteretDeRetardRegulariseIn,
   Regularisation,
   RegularisationIn,
   TexteApplicable,

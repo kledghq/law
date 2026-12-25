@@ -17,72 +17,104 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi1727 from "./Cgi_1727.js"
 
-const $P0 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 34, 12, 34, 17, ["Livre des procédures fiscales, article L62"])
-const $P1 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 69, 12, 69, 24, ["Livre des procédures fiscales, article L62"])
-const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 70, 12, 70, 31, ["Livre des procédures fiscales, article L62"])
-const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 71, 12, 71, 35, ["Livre des procédures fiscales, article L62"])
-const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 72, 12, 72, 22, ["Livre des procédures fiscales, article L62"])
-const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 73, 12, 73, 22, ["Livre des procédures fiscales, article L62"])
-const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 81, 27, 81, 37, ["Texte applicable", "Livre des procédures fiscales, article L62"])
-const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 86, 22, 86, 39, ["Texte applicable", "Livre des procédures fiscales, article L62"])
-const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 91, 22, 91, 39, ["Texte applicable", "Livre des procédures fiscales, article L62"])
-const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 152, 5, 153, 57, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 156, 5, 181, 77, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 156, 11, 156, 16, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 183, 41, 183, 65, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 187, 45, 187, 72, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 190, 5, 196, 52, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 196, 16, 196, 21, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 202, 5, 202, 73, ["Règles", "Livre des procédures fiscales, article L62"])
-const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 210, 12, 210, 17, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 214, 5, 215, 52, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 216, 3, 216, 40, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 222, 12, 222, 23, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 223, 12, 223, 28, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 224, 12, 224, 28, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 225, 12, 225, 23, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 226, 12, 226, 24, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 227, 12, 227, 30, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 228, 12, 228, 20, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 229, 12, 229, 16, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 230, 12, 230, 21, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 231, 12, 231, 28, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 232, 12, 232, 17, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 236, 33, 243, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 244, 3, 244, 59, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P33 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 245, 3, 245, 63, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P34 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 246, 3, 246, 35, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P35 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 247, 3, 247, 43, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P36 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 248, 38, 255, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P37 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 256, 3, 256, 44, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P38 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 257, 3, 257, 50, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P39 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 260, 38, 267, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P40 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 268, 3, 268, 44, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P41 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 269, 33, 276, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P42 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 277, 3, 277, 35, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P43 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 278, 3, 278, 43, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P44 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 279, 34, 286, 37, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P45 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 287, 3, 287, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P46 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 288, 3, 288, 47, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P47 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 289, 40, 296, 37, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P48 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 297, 3, 297, 46, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P49 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 298, 30, 305, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P50 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 306, 3, 306, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P51 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 307, 26, 314, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P52 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 315, 3, 315, 28, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P53 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 316, 31, 323, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P54 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 324, 3, 324, 37, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P55 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 325, 38, 332, 36, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P56 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 333, 3, 333, 44, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P57 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 335, 27, 342, 41, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P58 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 343, 3, 343, 44, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P59 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 349, 12, 349, 14, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P60 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 350, 12, 350, 14, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P61 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 353, 24, 354, 50, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P62 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 355, 3, 355, 44, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P63 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 356, 24, 357, 50, ["Tests", "Livre des procédures fiscales, article L62"])
-const $P64 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 358, 3, 358, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 72, 12, 72, 25, ["Code général des impôts, article 1727"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 73, 12, 73, 19, ["Code général des impôts, article 1727"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 74, 12, 74, 29, ["Code général des impôts, article 1727"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 75, 12, 75, 26, ["Code général des impôts, article 1727"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 76, 12, 76, 24, ["Code général des impôts, article 1727"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 77, 12, 77, 35, ["Code général des impôts, article 1727"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 78, 12, 78, 21, ["Code général des impôts, article 1727"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_2/section_1/a/article_1727.catala_fr", 79, 12, 79, 19, ["Code général des impôts, article 1727"])
+const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 46, 12, 46, 17, ["Livre des procédures fiscales, article L62"])
+const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 81, 12, 81, 24, ["Livre des procédures fiscales, article L62"])
+const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 82, 12, 82, 31, ["Livre des procédures fiscales, article L62"])
+const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 83, 12, 83, 35, ["Livre des procédures fiscales, article L62"])
+const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 84, 12, 84, 22, ["Livre des procédures fiscales, article L62"])
+const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 85, 12, 85, 22, ["Livre des procédures fiscales, article L62"])
+const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 101, 12, 101, 22, ["Livre des procédures fiscales, article L62"])
+const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 102, 12, 102, 35, ["Livre des procédures fiscales, article L62"])
+const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 104, 12, 104, 21, ["Livre des procédures fiscales, article L62"])
+const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 105, 12, 105, 22, ["Livre des procédures fiscales, article L62"])
+const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 113, 27, 113, 37, ["Texte applicable", "Livre des procédures fiscales, article L62"])
+const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 118, 22, 118, 39, ["Texte applicable", "Livre des procédures fiscales, article L62"])
+const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 123, 22, 123, 39, ["Texte applicable", "Livre des procédures fiscales, article L62"])
+const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 184, 5, 185, 57, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 188, 5, 213, 77, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 188, 11, 188, 16, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 215, 41, 215, 65, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 219, 45, 219, 72, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 222, 5, 228, 52, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 228, 16, 228, 21, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 234, 5, 234, 73, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 241, 5, 241, 49, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 242, 36, 254, 4, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 255, 32, 255, 46, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 255, 32, 255, 57, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P33 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 256, 31, 256, 65, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P34 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 257, 32, 257, 46, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P35 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 257, 32, 257, 57, ["Règles", "Livre des procédures fiscales, article L62"])
+const $P36 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 265, 12, 265, 17, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P37 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 269, 5, 270, 52, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P38 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 271, 3, 271, 40, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P39 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 277, 12, 277, 23, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P40 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 278, 12, 278, 28, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P41 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 279, 12, 279, 28, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P42 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 280, 12, 280, 23, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P43 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 281, 12, 281, 24, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P44 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 282, 12, 282, 30, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P45 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 283, 12, 283, 20, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P46 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 284, 12, 284, 16, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P47 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 285, 12, 285, 21, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P48 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 286, 12, 286, 28, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P49 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 287, 12, 287, 17, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P50 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 291, 33, 298, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P51 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 299, 3, 299, 59, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P52 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 300, 3, 300, 63, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P53 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 301, 3, 301, 35, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P54 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 302, 3, 302, 43, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P55 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 303, 38, 310, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P56 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 311, 3, 311, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P57 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 312, 3, 312, 50, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P58 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 315, 38, 322, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P59 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 323, 3, 323, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P60 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 324, 33, 331, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P61 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 332, 3, 332, 35, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P62 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 333, 3, 333, 43, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P63 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 334, 34, 341, 37, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P64 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 342, 3, 342, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P65 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 343, 3, 343, 47, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P66 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 344, 40, 351, 37, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P67 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 352, 3, 352, 46, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P68 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 353, 30, 360, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P69 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 361, 3, 361, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P70 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 362, 26, 369, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P71 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 370, 3, 370, 28, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P72 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 371, 31, 378, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P73 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 379, 3, 379, 37, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P74 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 380, 38, 387, 36, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P75 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 388, 3, 388, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P76 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 390, 27, 397, 41, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P77 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 398, 3, 398, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P78 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 404, 12, 404, 14, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P79 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 405, 12, 405, 14, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P80 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 408, 24, 409, 50, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P81 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 410, 3, 410, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P82 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 411, 24, 412, 50, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P83 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 413, 3, 413, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P84 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 419, 12, 419, 19, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P85 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 420, 12, 420, 13, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P86 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 421, 12, 421, 22, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P87 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 427, 29, 435, 44, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P88 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 436, 23, 443, 68, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P89 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 445, 32, 452, 68, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P90 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 453, 3, 453, 56, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P91 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 454, 3, 454, 47, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P92 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 455, 3, 455, 50, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P93 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 456, 3, 456, 37, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P94 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 457, 3, 457, 68, ["Tests", "Livre des procédures fiscales, article L62"])
+const $P95 = R.pos("codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_4/ii/article_l62.catala_fr", 458, 3, 458, 46, ["Tests", "Livre des procédures fiscales, article L62"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -120,6 +152,13 @@ export interface Regularisation {
   readonly interetDu: R.Money;
 }
 
+export interface InteretDeRetardRegularise {
+  readonly applicable: boolean;
+  readonly interetAvantReduction: R.Money;
+  readonly reduction: R.Decimal;
+  readonly interetDu: R.Money;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -143,6 +182,12 @@ export interface TestVersions {
   readonly v2: Texte;
 }
 
+export interface TestInteretRegularise {
+  readonly interet: cgi1727.InteretDeRetard;
+  readonly r: InteretDeRetardRegularise;
+  readonly horsDelai: InteretDeRetardRegularise;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -160,6 +205,19 @@ export interface RegularisationIn {
   readonly interetDeRetardIn: R.Money;
 }
 
+export interface InteretDeRetardRegulariseIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly interetArticle1727In: cgi1727.InteretDeRetard;
+  readonly cadreIn: Cadre;
+  readonly dateReceptionIn: R.CDate;
+  readonly avantToutePropositionIn: boolean;
+  readonly declarationsSouscritesDansLesDelaisIn: boolean;
+  readonly manquementDelibereIn: boolean;
+  readonly dateDeclarationComplementaireIn: R.CDate;
+  readonly paiementIntegralIn: boolean;
+  readonly planDeReglementAccepteIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
@@ -169,7 +227,10 @@ export interface TestRegularisationIn {
 export interface TestVersionsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64];
+export interface TestInteretRegulariseIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -181,13 +242,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2018, 8, 12)) >= 0)) {
-    texte1__1 = R.present([R.inj("Lpfl62_2018_08_12", R.UNIT, 2), loc[8]] as const);
+    texte1__1 = R.present([R.inj("Lpfl62_2018_08_12", R.UNIT, 2), loc[20]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2017, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Lpfl62_2017_01_01", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Lpfl62_2017_01_01", R.UNIT, 1), loc[19]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -197,14 +258,14 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[18]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
     texte__1 = R.present(x);
   }
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[0]);
+    R.error("NoValue", loc[8]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -255,17 +316,17 @@ export function regularisation(regularisationIn: RegularisationIn): Regularisati
   interetDeRetard = regularisationIn.interetDeRetardIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
-  dateLimiteDemande__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[12], dateReception, R.duration(0, 0, 30)), loc[12]] as const);
+  texte = R.present([result1.texte, loc[21]] as const);
+  dateLimiteDemande__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[24], dateReception, R.duration(0, 0, 30)), loc[24]] as const);
   if (dateLimiteDemande__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[10]);
   }
   else if (dateLimiteDemande__1.tag === "Present") {
     arg = dateLimiteDemande__1.value;
     dateLimiteDemande = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -308,24 +369,24 @@ export function regularisation(regularisationIn: RegularisationIn): Regularisati
       cadreOuvert__1 = (R.compareDate(dateAppreciation, dateLimiteDemande) <= 0);
     }
   }
-  cadreOuvert__2 = R.present([cadreOuvert__1, loc[10]] as const);
+  cadreOuvert__2 = R.present([cadreOuvert__1, loc[22]] as const);
   if (cadreOuvert__2.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[9]);
   }
   else if (cadreOuvert__2.tag === "Present") {
     arg = cadreOuvert__2.value;
     cadreOuvert = arg[0];
   }
-  dateLimiteDeclaration__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[13], dateAppreciation, R.duration(0, 0, 30)), loc[13]] as const);
+  dateLimiteDeclaration__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[25], dateAppreciation, R.duration(0, 0, 30)), loc[25]] as const);
   if (dateLimiteDeclaration__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[11]);
   }
   else if (dateLimiteDeclaration__1.tag === "Present") {
     arg = dateLimiteDeclaration__1.value;
     dateLimiteDeclaration = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -340,9 +401,9 @@ export function regularisation(regularisationIn: RegularisationIn): Regularisati
   else if (applicable1.tag === "Lpfl62_2018_08_12") {
     applicable__1 = true;
   }
-  applicable__2 = R.present([(cadreOuvert && (declarationsSouscritesDansLesDelais && ((!manquementDelibere) && ((R.compareDate(dateDeclarationComplementaire, dateLimiteDeclaration) <= 0) && (paiementIntegral || (planDeReglementAccepte && applicable__1)))))), loc[14]] as const);
+  applicable__2 = R.present([(cadreOuvert && (declarationsSouscritesDansLesDelais && ((!manquementDelibere) && ((R.compareDate(dateDeclarationComplementaire, dateLimiteDeclaration) <= 0) && (paiementIntegral || (planDeReglementAccepte && applicable__1)))))), loc[26]] as const);
   if (applicable__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[12]);
   }
   else if (applicable__2.tag === "Present") {
     arg = applicable__2.value;
@@ -353,15 +414,108 @@ export function regularisation(regularisationIn: RegularisationIn): Regularisati
   } else {
      interetDu__1 = interetDeRetard;
   }
-  interetDu__2 = R.present([interetDu__1, loc[16]] as const);
+  interetDu__2 = R.present([interetDu__1, loc[28]] as const);
   if (interetDu__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[13]);
   }
   else if (interetDu__2.tag === "Present") {
     arg = interetDu__2.value;
     interetDu = arg[0];
   }
   return { cadreOuvert: cadreOuvert, dateLimiteDemande: dateLimiteDemande, dateLimiteDeclaration: dateLimiteDeclaration, applicable: applicable, interetDu: interetDu };
+}
+
+export function interetDeRetardRegularise(interetDeRetardRegulariseIn: InteretDeRetardRegulariseIn): InteretDeRetardRegularise {
+  let dateAppreciation!: R.CDate;
+  let interetArticle1727!: cgi1727.InteretDeRetard;
+  let cadre!: Cadre;
+  let dateReception!: R.CDate;
+  let avantTouteProposition!: boolean;
+  let declarationsSouscritesDansLesDelais!: boolean;
+  let manquementDelibere!: boolean;
+  let dateDeclarationComplementaire!: R.CDate;
+  let paiementIntegral!: boolean;
+  let planDeReglementAccepte!: boolean;
+  let interetAvantReduction!: R.Money;
+  let interetAvantReduction__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let arg!: any;
+  let regularisation1!: R.Option<readonly [Regularisation, R.SourcePosition]>;
+  let result!: Regularisation;
+  let result1!: Regularisation;
+  let applicable!: boolean;
+  let applicable__1!: Regularisation;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let reduction!: R.Decimal;
+  let reduction__1!: R.Decimal;
+  let reduction__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let interetDu!: R.Money;
+  let interetDu__1!: Regularisation;
+  let interetDu__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = interetDeRetardRegulariseIn.dateAppreciationIn;
+  interetArticle1727 = interetDeRetardRegulariseIn.interetArticle1727In;
+  cadre = interetDeRetardRegulariseIn.cadreIn;
+  dateReception = interetDeRetardRegulariseIn.dateReceptionIn;
+  avantTouteProposition = interetDeRetardRegulariseIn.avantToutePropositionIn;
+  declarationsSouscritesDansLesDelais = interetDeRetardRegulariseIn.declarationsSouscritesDansLesDelaisIn;
+  manquementDelibere = interetDeRetardRegulariseIn.manquementDelibereIn;
+  dateDeclarationComplementaire = interetDeRetardRegulariseIn.dateDeclarationComplementaireIn;
+  paiementIntegral = interetDeRetardRegulariseIn.paiementIntegralIn;
+  planDeReglementAccepte = interetDeRetardRegulariseIn.planDeReglementAccepteIn;
+  interetAvantReduction__1 = R.present([interetArticle1727.interetAvantReduction, loc[29]] as const);
+  if (interetAvantReduction__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (interetAvantReduction__1.tag === "Present") {
+    arg = interetAvantReduction__1.value;
+    interetAvantReduction = arg[0];
+  }
+  result = regularisation({ dateAppreciationIn: dateAppreciation, cadreIn: cadre, dateReceptionIn: dateReception, avantToutePropositionIn: avantTouteProposition, declarationsSouscritesDansLesDelaisIn: declarationsSouscritesDansLesDelais, manquementDelibereIn: manquementDelibere, dateDeclarationComplementaireIn: dateDeclarationComplementaire, paiementIntegralIn: paiementIntegral, planDeReglementAccepteIn: planDeReglementAccepte, interetDeRetardIn: interetAvantReduction });
+  result1 = { cadreOuvert: result.cadreOuvert, dateLimiteDemande: result.dateLimiteDemande, dateLimiteDeclaration: result.dateLimiteDeclaration, applicable: result.applicable, interetDu: result.interetDu };
+  regularisation1 = R.present([result1, loc[30]] as const);
+  if (regularisation1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (regularisation1.tag === "Present") {
+    arg = regularisation1.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[32]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    reduction__1 = R.Decimal.of("3/10");
+  } else {
+     reduction__1 = R.Decimal.of("0");
+  }
+  reduction__2 = R.present([reduction__1, loc[33]] as const);
+  if (reduction__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (reduction__2.tag === "Present") {
+    arg = reduction__2.value;
+    reduction = arg[0];
+  }
+  if (regularisation1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (regularisation1.tag === "Present") {
+    arg = regularisation1.value;
+    interetDu__1 = arg[0];
+  }
+  interetDu__2 = R.present([interetDu__1.interetDu, loc[35]] as const);
+  if (interetDu__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (interetDu__2.tag === "Present") {
+    arg = interetDu__2.value;
+    interetDu = arg[0];
+  }
+  return { applicable: applicable, interetAvantReduction: interetAvantReduction, reduction: reduction, interetDu: interetDu };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -373,9 +527,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2016, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[18]] as const);
+  texte__1 = R.present([result1.texte, loc[37]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[36]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -392,7 +546,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[38]);
   }
   return { texte: texte };
 }
@@ -445,9 +599,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   let grand__1!: R.Option<readonly [Regularisation, R.SourcePosition]>;
   result = regularisation({ dateAppreciationIn: R.date(2026, 4, 1), cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 5, 1), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(100000) });
   result1 = { cadreOuvert: result.cadreOuvert, dateLimiteDemande: result.dateLimiteDemande, dateLimiteDeclaration: result.dateLimiteDeclaration, applicable: result.applicable, interetDu: result.interetDu };
-  proposition__1 = R.present([result1, loc[31]] as const);
+  proposition__1 = R.present([result1, loc[50]] as const);
   if (proposition__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[39]);
   }
   else if (proposition__1.tag === "Present") {
     arg = proposition__1.value;
@@ -455,9 +609,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__1 = regularisation({ dateAppreciationIn: R.date(2026, 4, 2), cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 4, 10), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(100000) });
   result1__1 = { cadreOuvert: result__1.cadreOuvert, dateLimiteDemande: result__1.dateLimiteDemande, dateLimiteDeclaration: result__1.dateLimiteDeclaration, applicable: result__1.applicable, interetDu: result__1.interetDu };
-  propositionTard__1 = R.present([result1__1, loc[36]] as const);
+  propositionTard__1 = R.present([result1__1, loc[55]] as const);
   if (propositionTard__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[40]);
   }
   else if (propositionTard__1.tag === "Present") {
     arg = propositionTard__1.value;
@@ -465,9 +619,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__2 = regularisation({ dateAppreciationIn: R.date(2018, 8, 11), cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2018, 8, 1), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2018, 8, 20), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(100000) });
   result1__2 = { cadreOuvert: result__2.cadreOuvert, dateLimiteDemande: result__2.dateLimiteDemande, dateLimiteDeclaration: result__2.dateLimiteDeclaration, applicable: result__2.applicable, interetDu: result__2.interetDu };
-  proposition2017__1 = R.present([result1__2, loc[39]] as const);
+  proposition2017__1 = R.present([result1__2, loc[58]] as const);
   if (proposition2017__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[41]);
   }
   else if (proposition2017__1.tag === "Present") {
     arg = proposition2017__1.value;
@@ -475,9 +629,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__3 = regularisation({ dateAppreciationIn: R.date(2018, 8, 11), cadreIn: R.inj("ExamenDeComptabilite", R.UNIT, 2), dateReceptionIn: R.date(2018, 8, 1), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2018, 8, 20), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(100000) });
   result1__3 = { cadreOuvert: result__3.cadreOuvert, dateLimiteDemande: result__3.dateLimiteDemande, dateLimiteDeclaration: result__3.dateLimiteDeclaration, applicable: result__3.applicable, interetDu: result__3.interetDu };
-  examen2017__1 = R.present([result1__3, loc[41]] as const);
+  examen2017__1 = R.present([result1__3, loc[60]] as const);
   if (examen2017__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[42]);
   }
   else if (examen2017__1.tag === "Present") {
     arg = examen2017__1.value;
@@ -485,9 +639,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__4 = regularisation({ dateAppreciationIn: R.date(2026, 6, 10), cadreIn: R.inj("VerificationDeComptabilite", R.UNIT, 0), dateReceptionIn: R.date(2026, 6, 10), avantToutePropositionIn: true, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 6, 30), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(33333) });
   result1__4 = { cadreOuvert: result__4.cadreOuvert, dateLimiteDemande: result__4.dateLimiteDemande, dateLimiteDeclaration: result__4.dateLimiteDeclaration, applicable: result__4.applicable, interetDu: result__4.interetDu };
-  verification__1 = R.present([result1__4, loc[44]] as const);
+  verification__1 = R.present([result1__4, loc[63]] as const);
   if (verification__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[43]);
   }
   else if (verification__1.tag === "Present") {
     arg = verification__1.value;
@@ -495,9 +649,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__5 = regularisation({ dateAppreciationIn: R.date(2026, 6, 10), cadreIn: R.inj("VerificationDeComptabilite", R.UNIT, 0), dateReceptionIn: R.date(2026, 6, 10), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 6, 30), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(33333) });
   result1__5 = { cadreOuvert: result__5.cadreOuvert, dateLimiteDemande: result__5.dateLimiteDemande, dateLimiteDeclaration: result__5.dateLimiteDeclaration, applicable: result__5.applicable, interetDu: result__5.interetDu };
-  verificationApres__1 = R.present([result1__5, loc[47]] as const);
+  verificationApres__1 = R.present([result1__5, loc[66]] as const);
   if (verificationApres__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[44]);
   }
   else if (verificationApres__1.tag === "Present") {
     arg = verificationApres__1.value;
@@ -505,9 +659,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__6 = regularisation({ dateAppreciationIn: R.date(2026, 4, 1), cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: true, dateDeclarationComplementaireIn: R.date(2026, 4, 10), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(100000) });
   result1__6 = { cadreOuvert: result__6.cadreOuvert, dateLimiteDemande: result__6.dateLimiteDemande, dateLimiteDeclaration: result__6.dateLimiteDeclaration, applicable: result__6.applicable, interetDu: result__6.interetDu };
-  delibere__1 = R.present([result1__6, loc[49]] as const);
+  delibere__1 = R.present([result1__6, loc[68]] as const);
   if (delibere__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[45]);
   }
   else if (delibere__1.tag === "Present") {
     arg = delibere__1.value;
@@ -515,9 +669,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__7 = regularisation({ dateAppreciationIn: R.date(2026, 4, 1), cadreIn: R.inj("DemandeDeLAdministration", R.UNIT, 4), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 4, 10), paiementIntegralIn: false, planDeReglementAccepteIn: true, interetDeRetardIn: BigInt(100000) });
   result1__7 = { cadreOuvert: result__7.cadreOuvert, dateLimiteDemande: result__7.dateLimiteDemande, dateLimiteDeclaration: result__7.dateLimiteDeclaration, applicable: result__7.applicable, interetDu: result__7.interetDu };
-  plan__1 = R.present([result1__7, loc[51]] as const);
+  plan__1 = R.present([result1__7, loc[70]] as const);
   if (plan__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[46]);
   }
   else if (plan__1.tag === "Present") {
     arg = plan__1.value;
@@ -525,9 +679,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__8 = regularisation({ dateAppreciationIn: R.date(2018, 8, 11), cadreIn: R.inj("ExamenDeComptabilite", R.UNIT, 2), dateReceptionIn: R.date(2018, 8, 1), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2018, 8, 20), paiementIntegralIn: false, planDeReglementAccepteIn: true, interetDeRetardIn: BigInt(100000) });
   result1__8 = { cadreOuvert: result__8.cadreOuvert, dateLimiteDemande: result__8.dateLimiteDemande, dateLimiteDeclaration: result__8.dateLimiteDeclaration, applicable: result__8.applicable, interetDu: result__8.interetDu };
-  plan2017__1 = R.present([result1__8, loc[53]] as const);
+  plan2017__1 = R.present([result1__8, loc[72]] as const);
   if (plan2017__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[47]);
   }
   else if (plan2017__1.tag === "Present") {
     arg = plan2017__1.value;
@@ -535,9 +689,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__9 = regularisation({ dateAppreciationIn: R.date(2026, 4, 1), cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 5, 2), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(100000) });
   result1__9 = { cadreOuvert: result__9.cadreOuvert, dateLimiteDemande: result__9.dateLimiteDemande, dateLimiteDeclaration: result__9.dateLimiteDeclaration, applicable: result__9.applicable, interetDu: result__9.interetDu };
-  declarationTard__1 = R.present([result1__9, loc[55]] as const);
+  declarationTard__1 = R.present([result1__9, loc[74]] as const);
   if (declarationTard__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[48]);
   }
   else if (declarationTard__1.tag === "Present") {
     arg = declarationTard__1.value;
@@ -545,9 +699,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__10 = regularisation({ dateAppreciationIn: R.date(2026, 4, 1), cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 4, 10), paiementIntegralIn: true, planDeReglementAccepteIn: false, interetDeRetardIn: BigInt(4000000000) });
   result1__10 = { cadreOuvert: result__10.cadreOuvert, dateLimiteDemande: result__10.dateLimiteDemande, dateLimiteDeclaration: result__10.dateLimiteDeclaration, applicable: result__10.applicable, interetDu: result__10.interetDu };
-  grand__1 = R.present([result1__10, loc[57]] as const);
+  grand__1 = R.present([result1__10, loc[76]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[49]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -555,71 +709,71 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   if ((!(R.compareDate(proposition.dateLimiteDemande, R.date(2026, 4, 1)) === 0))) {
     proposition;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(R.compareDate(proposition.dateLimiteDeclaration, R.date(2026, 5, 1)) === 0))) {
     proposition;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!proposition.applicable)) {
     proposition;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(proposition.interetDu === BigInt(70000)))) {
     proposition;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(!propositionTard.applicable))) {
     propositionTard;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(propositionTard.interetDu === BigInt(100000)))) {
     propositionTard;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(!proposition2017.applicable))) {
     proposition2017;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!examen2017.applicable)) {
     examen2017;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!(examen2017.interetDu === BigInt(70000)))) {
     examen2017;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!verification.applicable)) {
     verification;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(verification.interetDu === BigInt(23333)))) {
     verification;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(!verificationApres.applicable))) {
     verificationApres;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(!delibere.applicable))) {
     delibere;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!plan.applicable)) {
     plan;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(!plan2017.applicable))) {
     plan2017;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(!declarationTard.applicable))) {
     declarationTard;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(grand.interetDu === BigInt(2800000000)))) {
     grand;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[77]);
   }
   return { proposition: proposition, propositionTard: propositionTard, proposition2017: proposition2017, examen2017: examen2017, verification: verification, verificationApres: verificationApres, delibere: delibere, plan: plan, plan2017: plan2017, declarationTard: declarationTard, grand: grand };
 }
@@ -638,9 +792,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   let testVersions__2!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2018, 8, 11) });
   result1 = { texte: result.texte };
-  v1__1 = R.present([result1.texte, loc[61]] as const);
+  v1__1 = R.present([result1.texte, loc[80]] as const);
   if (v1__1.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[78]);
   }
   else if (v1__1.tag === "Present") {
     arg = v1__1.value;
@@ -648,9 +802,9 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   result__1 = texteApplicable({ dateAppreciationIn: R.date(2018, 8, 12) });
   result1__1 = { texte: result__1.texte };
-  v2__1 = R.present([result1__1.texte, loc[63]] as const);
+  v2__1 = R.present([result1__1.texte, loc[82]] as const);
   if (v2__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[79]);
   }
   else if (v2__1.tag === "Present") {
     arg = v2__1.value;
@@ -667,7 +821,7 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__1)) {
     v1;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[81]);
   }
   if (v2.tag === "AucunTexte") {
     testVersions__2 = false;
@@ -680,9 +834,80 @@ export function testVersions(testVersionsIn: TestVersionsIn): TestVersions {
   }
   if ((!testVersions__2)) {
     v2;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[83]);
   }
   return { v1: v1, v2: v2 };
+}
+
+export function testInteretRegularise(testInteretRegulariseIn: TestInteretRegulariseIn): TestInteretRegularise {
+  let interet!: cgi1727.InteretDeRetard;
+  let result!: cgi1727.InteretDeRetard;
+  let result1!: cgi1727.InteretDeRetard;
+  let interet__1!: R.Option<readonly [cgi1727.InteretDeRetard, R.SourcePosition]>;
+  let arg!: any;
+  let r!: InteretDeRetardRegularise;
+  let result__1!: InteretDeRetardRegularise;
+  let result1__1!: InteretDeRetardRegularise;
+  let r__1!: R.Option<readonly [InteretDeRetardRegularise, R.SourcePosition]>;
+  let horsDelai!: InteretDeRetardRegularise;
+  let result__2!: InteretDeRetardRegularise;
+  let result1__2!: InteretDeRetardRegularise;
+  let horsDelai__1!: R.Option<readonly [InteretDeRetardRegularise, R.SourcePosition]>;
+  result = cgi1727.interetDeRetard({ dateAppreciationIn: R.date(2026, 5, 1), dateExigibiliteIn: R.date(2025, 5, 15), dateArretIn: R.date(2026, 5, 1), montantIn: BigInt(3000000000), indicationExpresseIn: false, impotSurLeRevenuOuLesSocietesIn: true, manquementDelibereIn: false, insuffisanceIn: BigInt(0), baseImpositionIn: BigInt(0), declarationRectificativeSpontaneeIn: false, avantExpirationDuDroitDeRepriseIn: true, droitsPayesOuPlanAccepteIn: true });
+  result1 = { horsVersions: result.horsVersions, exonere: result.exonere, debutDuDecompte: result.debutDuDecompte, nombreDeMois: result.nombreDeMois, tauxMensuel: result.tauxMensuel, interetAvantReduction: result.interetAvantReduction, reduction: result.reduction, interet: result.interet };
+  interet__1 = R.present([result1, loc[87]] as const);
+  if (interet__1.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (interet__1.tag === "Present") {
+    arg = interet__1.value;
+    interet = arg[0];
+  }
+  result__1 = interetDeRetardRegularise({ dateAppreciationIn: R.date(2026, 4, 1), interetArticle1727In: interet, cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 5, 1), paiementIntegralIn: true, planDeReglementAccepteIn: false });
+  result1__1 = { applicable: result__1.applicable, interetAvantReduction: result__1.interetAvantReduction, reduction: result__1.reduction, interetDu: result__1.interetDu };
+  r__1 = R.present([result1__1, loc[88]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[85]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__2 = interetDeRetardRegularise({ dateAppreciationIn: R.date(2026, 4, 2), interetArticle1727In: interet, cadreIn: R.inj("PropositionDeRectification", R.UNIT, 3), dateReceptionIn: R.date(2026, 3, 2), avantToutePropositionIn: false, declarationsSouscritesDansLesDelaisIn: true, manquementDelibereIn: false, dateDeclarationComplementaireIn: R.date(2026, 4, 10), paiementIntegralIn: true, planDeReglementAccepteIn: false });
+  result1__2 = { applicable: result__2.applicable, interetAvantReduction: result__2.interetAvantReduction, reduction: result__2.reduction, interetDu: result__2.interetDu };
+  horsDelai__1 = R.present([result1__2, loc[89]] as const);
+  if (horsDelai__1.tag === "Absent") {
+    R.error("NoValue", loc[86]);
+  }
+  else if (horsDelai__1.tag === "Present") {
+    arg = horsDelai__1.value;
+    horsDelai = arg[0];
+  }
+  if ((!(interet.interetAvantReduction === BigInt(72000000)))) {
+    interet;
+    R.error("AssertionFailed", loc[90]);
+  }
+  if ((!(r.applicable && (R.compareRat(r.reduction, R.Decimal.of("3/10")) === 0)))) {
+    r;
+    R.error("AssertionFailed", loc[91]);
+  }
+  if ((!(r.interetAvantReduction === BigInt(72000000)))) {
+    r;
+    R.error("AssertionFailed", loc[92]);
+  }
+  if ((!(r.interetDu === BigInt(50400000)))) {
+    r;
+    R.error("AssertionFailed", loc[93]);
+  }
+  if ((!((!horsDelai.applicable) && (R.compareRat(horsDelai.reduction, R.Decimal.of("0")) === 0)))) {
+    horsDelai;
+    R.error("AssertionFailed", loc[94]);
+  }
+  if ((!(horsDelai.interetDu === BigInt(72000000)))) {
+    horsDelai;
+    R.error("AssertionFailed", loc[95]);
+  }
+  return { interet: interet, r: r, horsDelai: horsDelai };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -691,9 +916,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[17], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[36], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[17], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -704,223 +929,223 @@ export const __tests: Record<string, () => unknown> = {
     testRegularisation1 = testRegularisation({  });
     if ((!(testRegularisation1.proposition.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.proposition.dateLimiteDemande, R.date(2026, 4, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.proposition.dateLimiteDeclaration, R.date(2026, 5, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.proposition.applicable === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.proposition.interetDu === BigInt(70000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.propositionTard.cadreOuvert === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.propositionTard.dateLimiteDemande, R.date(2026, 4, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.propositionTard.dateLimiteDeclaration, R.date(2026, 5, 2)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.propositionTard.applicable === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.propositionTard.interetDu === BigInt(100000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.proposition2017.cadreOuvert === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.proposition2017.dateLimiteDemande, R.date(2018, 8, 31)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.proposition2017.dateLimiteDeclaration, R.date(2018, 9, 10)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.proposition2017.applicable === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.proposition2017.interetDu === BigInt(100000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.examen2017.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.examen2017.dateLimiteDemande, R.date(2018, 8, 31)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.examen2017.dateLimiteDeclaration, R.date(2018, 9, 10)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.examen2017.applicable === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.examen2017.interetDu === BigInt(70000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.verification.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.verification.dateLimiteDemande, R.date(2026, 7, 10)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.verification.dateLimiteDeclaration, R.date(2026, 7, 10)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.verification.applicable === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.verification.interetDu === BigInt(23333)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.verificationApres.cadreOuvert === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.verificationApres.dateLimiteDemande, R.date(2026, 7, 10)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.verificationApres.dateLimiteDeclaration, R.date(2026, 7, 10)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.verificationApres.applicable === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.verificationApres.interetDu === BigInt(33333)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.delibere.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.delibere.dateLimiteDemande, R.date(2026, 4, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.delibere.dateLimiteDeclaration, R.date(2026, 5, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.delibere.applicable === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.delibere.interetDu === BigInt(100000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.plan.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.plan.dateLimiteDemande, R.date(2026, 4, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.plan.dateLimiteDeclaration, R.date(2026, 5, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.plan.applicable === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.plan.interetDu === BigInt(70000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.plan2017.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.plan2017.dateLimiteDemande, R.date(2018, 8, 31)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.plan2017.dateLimiteDeclaration, R.date(2018, 9, 10)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.plan2017.applicable === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.plan2017.interetDu === BigInt(100000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.declarationTard.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.declarationTard.dateLimiteDemande, R.date(2026, 4, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.declarationTard.dateLimiteDeclaration, R.date(2026, 5, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.declarationTard.applicable === false))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.declarationTard.interetDu === BigInt(100000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.grand.cadreOuvert === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for cadre_ouvert: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.grand.dateLimiteDemande, R.date(2026, 4, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_demande: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testRegularisation1.grand.dateLimiteDeclaration, R.date(2026, 5, 1)) === 0))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[3], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for date_limite_déclaration: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.grand.applicable === true))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[4], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRegularisation1.grand.interetDu === BigInt(2800000000)))) {
       testRegularisation1;
-      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
     }
     testRegularisationTest = testRegularisation1;
     return testRegularisationTest;
@@ -929,16 +1154,87 @@ export const __tests: Record<string, () => unknown> = {
     let testVersions1!: TestVersions;
     let testVersionsTest!: TestVersions;
     testVersions1 = testVersions({  });
-    if ((!R.eq(loc[59], testVersions1.v1, R.inj("Lpfl62_2017_01_01", R.UNIT, 1)))) {
+    if ((!R.eq(loc[78], testVersions1.v1, R.inj("Lpfl62_2017_01_01", R.UNIT, 1)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[59], "Automatic test for v1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[78], "Automatic test for v1: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[60], testVersions1.v2, R.inj("Lpfl62_2018_08_12", R.UNIT, 2)))) {
+    if ((!R.eq(loc[79], testVersions1.v2, R.inj("Lpfl62_2018_08_12", R.UNIT, 2)))) {
       testVersions1;
-      R.error("AssertionFailed", loc[60], "Automatic test for v2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[79], "Automatic test for v2: inconsistency between interpreter and runtime detected");
     }
     testVersionsTest = testVersions1;
     return testVersionsTest;
+  },
+  "TestIntérêtRégularisé": () => {
+    let testInteretRegularise1!: TestInteretRegularise;
+    let testInteretRegulariseTest!: TestInteretRegularise;
+    testInteretRegularise1 = testInteretRegularise({  });
+    if ((!(testInteretRegularise1.interet.horsVersions === false))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[0], "Automatic test for hors_versions: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.interet.exonere === false))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[1], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testInteretRegularise1.interet.debutDuDecompte, R.date(2025, 6, 1)) === 0))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[2], "Automatic test for début_du_décompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.interet.nombreDeMois === BigInt(12)))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[3], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testInteretRegularise1.interet.tauxMensuel, R.Decimal.of("1/500")) === 0))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taux_mensuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.interet.interetAvantReduction === BigInt(72000000)))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[5], "Automatic test for intérêt_avant_réduction: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testInteretRegularise1.interet.reduction, R.Decimal.of("0")) === 0))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[6], "Automatic test for réduction: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.interet.interet === BigInt(72000000)))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[7], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.r.applicable === true))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[14], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.r.interetAvantReduction === BigInt(72000000)))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[15], "Automatic test for intérêt_avant_réduction: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testInteretRegularise1.r.reduction, R.Decimal.of("3/10")) === 0))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[16], "Automatic test for réduction: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.r.interetDu === BigInt(50400000)))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[17], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.horsDelai.applicable === false))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[14], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.horsDelai.interetAvantReduction === BigInt(72000000)))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[15], "Automatic test for intérêt_avant_réduction: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testInteretRegularise1.horsDelai.reduction, R.Decimal.of("0")) === 0))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[16], "Automatic test for réduction: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testInteretRegularise1.horsDelai.interetDu === BigInt(72000000)))) {
+      testInteretRegularise1;
+      R.error("AssertionFailed", loc[17], "Automatic test for intérêt_dû: inconsistency between interpreter and runtime detected");
+    }
+    testInteretRegulariseTest = testInteretRegularise1;
+    return testInteretRegulariseTest;
   },
 }
 
