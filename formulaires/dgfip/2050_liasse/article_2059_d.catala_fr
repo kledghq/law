@@ -1,0 +1,279 @@
+> Module F2050_2059_d
+
+> Usage de F2050_2025_2059_d
+
+> Usage de F2050_2026_2059_d
+
+## Formulaire n° 2050-LIASSE, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2025 ou 2026, chacun pris au module de son millésime
+(F2050_2025_2059_d, F2050_2026_2059_d). Ces millésimes ont les mêmes
+entrées et les mêmes résultats. Seul le champ du millésime donné est
+calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
+les millésimes tenus.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2025; 2026]
+```
+
+```catala-metadata
+déclaration champ d'application RéserveSpécialeDesPlusValues:
+  entrée millésime contenu entier
+  entrée ligne_1 contenu liste de argent
+  entrée ligne_2 contenu liste de argent
+  entrée ligne_4 contenu liste de argent
+  entrée ligne_5 contenu liste de argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_d.RéserveSpécialeDesPlusValues
+  interne champ_2026 contenu optionnel de F2050_2026_2059_d.RéserveSpécialeDesPlusValues
+  résultat ligne_3 contenu liste de argent
+  résultat ligne_6 contenu liste de argent
+  résultat ligne_7 contenu liste de argent
+  résultat prélèvement_excessif contenu booléen
+```
+
+```catala
+champ d'application RéserveSpécialeDesPlusValues:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_d.RéserveSpécialeDesPlusValues avec {
+      -- ligne_1: ligne_1
+      -- ligne_2: ligne_2
+      -- ligne_4: ligne_4
+      -- ligne_5: ligne_5
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_d.RéserveSpécialeDesPlusValues avec {
+      -- ligne_1: ligne_1
+      -- ligne_2: ligne_2
+      -- ligne_4: ligne_4
+      -- ligne_5: ligne_5
+    }) sinon Absent
+  définition ligne_3 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_3
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_3
+      -- Absent: impossible
+  définition ligne_6 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_6
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_6
+      -- Absent: impossible
+  définition ligne_7 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_7
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_7
+      -- Absent: impossible
+  définition prélèvement_excessif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.prélèvement_excessif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.prélèvement_excessif
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application RéserveSpécialeFluctuationDesCours:
+  entrée millésime contenu entier
+  entrée ouverture contenu argent
+  entrée sociétés_absorbées contenu argent
+  entrée prélevés_avec_complément contenu argent
+  entrée prélevés_sans_complément contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2059_d.RéserveSpécialeFluctuationDesCours
+  interne champ_2026 contenu optionnel de F2050_2026_2059_d.RéserveSpécialeFluctuationDesCours
+  résultat clôture contenu argent
+  résultat prélèvement_excessif contenu booléen
+```
+
+```catala
+champ d'application RéserveSpécialeFluctuationDesCours:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_d.RéserveSpécialeFluctuationDesCours avec {
+      -- ouverture: ouverture
+      -- sociétés_absorbées: sociétés_absorbées
+      -- prélevés_avec_complément: prélevés_avec_complément
+      -- prélevés_sans_complément: prélevés_sans_complément
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_d.RéserveSpécialeFluctuationDesCours avec {
+      -- ouverture: ouverture
+      -- sociétés_absorbées: sociétés_absorbées
+      -- prélevés_avec_complément: prélevés_avec_complément
+      -- prélevés_sans_complément: prélevés_sans_complément
+    }) sinon Absent
+  définition clôture égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.clôture
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.clôture
+      -- Absent: impossible
+  définition prélèvement_excessif égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.prélèvement_excessif
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.prélèvement_excessif
+      -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application SousComptesDeLaRéserve:
+  entrée millésime contenu entier
+  interne champ_2025 contenu optionnel de F2050_2025_2059_d.SousComptesDeLaRéserve
+  interne champ_2026 contenu optionnel de F2050_2026_2059_d.SousComptesDeLaRéserve
+  résultat taux contenu liste de décimal
+```
+
+```catala
+champ d'application SousComptesDeLaRéserve:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2059_d.SousComptesDeLaRéserve avec {
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2059_d.SousComptesDeLaRéserve avec {
+    }) sinon Absent
+  définition taux égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.taux
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.taux
+      -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2025; 2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéserveSpécialeDesPlusValues:
+  résultat d_2025 contenu RéserveSpécialeDesPlusValues
+  résultat m_2025 contenu F2050_2025_2059_d.RéserveSpécialeDesPlusValues
+  résultat d_2026 contenu RéserveSpécialeDesPlusValues
+  résultat m_2026 contenu F2050_2026_2059_d.RéserveSpécialeDesPlusValues
+
+champ d'application TestRéserveSpécialeDesPlusValues:
+  définition d_2025 égal à résultat de RéserveSpécialeDesPlusValues avec {
+    -- millésime: 2025
+    -- ligne_1: [30 000 000 €]
+    -- ligne_2: [30 000 000 €]
+    -- ligne_4: [30 000 000 €]
+    -- ligne_5: [30 000 000 €]
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_d.RéserveSpécialeDesPlusValues avec {
+    -- ligne_1: [30 000 000 €]
+    -- ligne_2: [30 000 000 €]
+    -- ligne_4: [30 000 000 €]
+    -- ligne_5: [30 000 000 €]
+  }
+  assertion d_2025.ligne_3 = m_2025.ligne_3
+  assertion d_2025.ligne_6 = m_2025.ligne_6
+  assertion d_2025.ligne_7 = m_2025.ligne_7
+  assertion d_2025.prélèvement_excessif = m_2025.prélèvement_excessif
+  définition d_2026 égal à résultat de RéserveSpécialeDesPlusValues avec {
+    -- millésime: 2026
+    -- ligne_1: [30 000 000 €]
+    -- ligne_2: [30 000 000 €]
+    -- ligne_4: [30 000 000 €]
+    -- ligne_5: [30 000 000 €]
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_d.RéserveSpécialeDesPlusValues avec {
+    -- ligne_1: [30 000 000 €]
+    -- ligne_2: [30 000 000 €]
+    -- ligne_4: [30 000 000 €]
+    -- ligne_5: [30 000 000 €]
+  }
+  assertion d_2026.ligne_3 = m_2026.ligne_3
+  assertion d_2026.ligne_6 = m_2026.ligne_6
+  assertion d_2026.ligne_7 = m_2026.ligne_7
+  assertion d_2026.prélèvement_excessif = m_2026.prélèvement_excessif
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéserveSpécialeFluctuationDesCours:
+  résultat d_2025 contenu RéserveSpécialeFluctuationDesCours
+  résultat m_2025 contenu F2050_2025_2059_d.RéserveSpécialeFluctuationDesCours
+  résultat d_2026 contenu RéserveSpécialeFluctuationDesCours
+  résultat m_2026 contenu F2050_2026_2059_d.RéserveSpécialeFluctuationDesCours
+
+champ d'application TestRéserveSpécialeFluctuationDesCours:
+  définition d_2025 égal à résultat de RéserveSpécialeFluctuationDesCours avec {
+    -- millésime: 2025
+    -- ouverture: 30 000 000 €
+    -- sociétés_absorbées: 30 000 000 €
+    -- prélevés_avec_complément: 30 000 000 €
+    -- prélevés_sans_complément: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_d.RéserveSpécialeFluctuationDesCours avec {
+    -- ouverture: 30 000 000 €
+    -- sociétés_absorbées: 30 000 000 €
+    -- prélevés_avec_complément: 30 000 000 €
+    -- prélevés_sans_complément: 30 000 000 €
+  }
+  assertion d_2025.clôture = m_2025.clôture
+  assertion d_2025.prélèvement_excessif = m_2025.prélèvement_excessif
+  définition d_2026 égal à résultat de RéserveSpécialeFluctuationDesCours avec {
+    -- millésime: 2026
+    -- ouverture: 30 000 000 €
+    -- sociétés_absorbées: 30 000 000 €
+    -- prélevés_avec_complément: 30 000 000 €
+    -- prélevés_sans_complément: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_d.RéserveSpécialeFluctuationDesCours avec {
+    -- ouverture: 30 000 000 €
+    -- sociétés_absorbées: 30 000 000 €
+    -- prélevés_avec_complément: 30 000 000 €
+    -- prélevés_sans_complément: 30 000 000 €
+  }
+  assertion d_2026.clôture = m_2026.clôture
+  assertion d_2026.prélèvement_excessif = m_2026.prélèvement_excessif
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSousComptesDeLaRéserve:
+  résultat d_2025 contenu SousComptesDeLaRéserve
+  résultat m_2025 contenu F2050_2025_2059_d.SousComptesDeLaRéserve
+  résultat d_2026 contenu SousComptesDeLaRéserve
+  résultat m_2026 contenu F2050_2026_2059_d.SousComptesDeLaRéserve
+
+champ d'application TestSousComptesDeLaRéserve:
+  définition d_2025 égal à résultat de SousComptesDeLaRéserve avec {
+    -- millésime: 2025
+  }
+  définition m_2025 égal à résultat de F2050_2025_2059_d.SousComptesDeLaRéserve avec {
+  }
+  assertion d_2025.taux = m_2025.taux
+  définition d_2026 égal à résultat de SousComptesDeLaRéserve avec {
+    -- millésime: 2026
+  }
+  définition m_2026 égal à résultat de F2050_2026_2059_d.SousComptesDeLaRéserve avec {
+  }
+  assertion d_2026.taux = m_2026.taux
+```
