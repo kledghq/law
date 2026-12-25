@@ -2,8 +2,10 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  TexteDeLEcheance,
   acomptesDetermines,
   declarationExercice,
+  echeanceDeLaDeclarationAnnuelle,
   texteApplicable,
 } from '../generated/Cgian2_242_septies_a.js'
 export type {
@@ -12,6 +14,8 @@ export type {
   AcomptesDeterminesIn,
   DeclarationExercice,
   DeclarationExerciceIn,
+  EcheanceDeLaDeclarationAnnuelle,
+  EcheanceDeLaDeclarationAnnuelleIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgian2_242_septies_a.js'

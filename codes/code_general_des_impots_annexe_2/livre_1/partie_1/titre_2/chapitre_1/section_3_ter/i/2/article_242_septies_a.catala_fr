@@ -1,6 +1,7 @@
 > Module Cgian2_242_septies_a
 
 > Usage de Cibs_a161_28
+> Usage de Cgian2_242_sexies
 
 ## Code général des impôts, annexe II, article 242 septies A
 
@@ -23,6 +24,20 @@ la liste est alors vide. Le mois de la date limite est celui du texte, avant
 tout report à un jour ouvrable. Le montant des acomptes est au 3 de l'article
 287 du code général des impôts, leur jour aux articles A. 161-29 du code des
 impositions sur les biens et services et D. 172-2 du même code.
+
+Le champ ÉchéanceDeLaDéclarationAnnuelle donne le dernier jour de dépôt de
+la déclaration annuelle du régime simplifié de l'exercice clos au jour
+donné, quel que soit le mois de clôture : à compter de 2025, l'échéance de
+l'article A. 161-28 du code des impositions sur les biens et services (régime
+simplifié, période de l'année civile ou autre), à laquelle renvoient
+l'article 242 sexies et le 1 du présent article ; avant, le deuxième jour
+ouvré suivant le 1er mai de l'article 242 sexies (module Cgian2_242_sexies)
+pour un exercice clos le 31 décembre, les trois mois du 1 du présent article
+pour un exercice clos au terme d'un autre mois. Le résultat texte_appliqué
+dit lequel. Lecture retenue : avant 2025, l'article 242 sexies vaut pour
+toute entreprise du régime simplifié que le présent article n'en excepte
+pas, donc pour un exercice clos le 31 décembre même s'il ne couvre pas
+l'année civile.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -62,6 +77,21 @@ déclaration champ d'application AcomptesDéterminés:
     dépend de mois_dû contenu entier, décalage contenu entier
   # Liste vide quand le tableau ne prévoit pas le mois (mars).
   résultat acomptes contenu liste de Acompte
+
+déclaration énumération TexteDeLÉchéance:
+  -- AucunTexteDeLÉchéance
+  -- Article242Sexies
+  -- Article242SeptiesA
+  -- ArticleA161_28
+
+déclaration champ d'application ÉchéanceDeLaDéclarationAnnuelle:
+  entrée clôture_exercice contenu date
+  # L'exercice couvre l'année civile.
+  entrée année_civile contenu booléen
+  interne texte_sexies contenu Cgian2_242_sexies.Texte
+  interne décembre contenu booléen
+  résultat texte_appliqué contenu TexteDeLÉchéance
+  résultat date_limite contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -314,6 +344,52 @@ champ d'application AcomptesDéterminés:
     sinon []))))
 ```
 
+### Échéance de la déclaration annuelle, quel que soit le mois de clôture
+
+```catala
+champ d'application ÉchéanceDeLaDéclarationAnnuelle:
+  définition texte_sexies égal à
+    (résultat de Cgian2_242_sexies.TexteApplicable avec {
+      -- date_appréciation: clôture_exercice }).texte
+  définition décembre égal à
+    Date.accès_mois de clôture_exercice = 12
+    et Date.accès_jour de clôture_exercice = 31
+  définition texte_appliqué égal à
+    si texte_sexies sous forme Cgian2_242_sexies.Texte.Cgian2242sexies_2025_01_01
+    alors ArticleA161_28
+    sinon si décembre alors
+      (si texte_sexies sous forme Cgian2_242_sexies.Texte.AucunTexte
+       alors AucunTexteDeLÉchéance sinon Article242Sexies)
+    sinon si (résultat de TexteApplicable avec
+          { -- date_appréciation: clôture_exercice }).texte sous forme AucunTexte
+    alors AucunTexteDeLÉchéance
+    sinon
+      (si (résultat de DéclarationExercice avec {
+            -- date_appréciation: clôture_exercice
+            -- clôture_exercice: clôture_exercice }).concernée
+       alors Article242SeptiesA sinon AucunTexteDeLÉchéance)
+  définition date_limite égal à
+    selon texte_appliqué sous forme
+    -- AucunTexteDeLÉchéance: Absent
+    -- Article242Sexies:
+      (résultat de Cgian2_242_sexies.DéclarationAnnuelle avec {
+        -- date_appréciation: clôture_exercice }).date_limite
+    -- Article242SeptiesA:
+      (résultat de DéclarationExercice avec {
+        -- date_appréciation: clôture_exercice
+        -- clôture_exercice: clôture_exercice }).date_limite
+    -- ArticleA161_28:
+      (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+        -- date_appréciation: clôture_exercice
+        -- régime: Cibs_a161_28.Régime.Simplifié
+        -- période:
+          (si année_civile alors Cibs_a161_28.Période.AnnéeCivile
+           sinon Cibs_a161_28.Période.AutrePériode)
+        -- fin_période: clôture_exercice
+        -- clôture_exercice: clôture_exercice
+        -- jour_a161_29: 15 }).échéance
+```
+
 ### Tests
 
 ```catala
@@ -464,4 +540,45 @@ champ d'application TestAcomptes2011:
     Acompte { -- mois_acompte: 10 -- année_acompte: 2015 };
     Acompte { -- mois_acompte: 12 -- année_acompte: 2015 }]
   assertion mars.acomptes = []
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉchéanceDeLaDéclarationAnnuelle:
+  résultat juin_2024 contenu ÉchéanceDeLaDéclarationAnnuelle
+  résultat juin_2025 contenu ÉchéanceDeLaDéclarationAnnuelle
+  résultat décembre_2024 contenu ÉchéanceDeLaDéclarationAnnuelle
+  résultat décembre_2025 contenu ÉchéanceDeLaDéclarationAnnuelle
+  résultat décembre_long_2024 contenu ÉchéanceDeLaDéclarationAnnuelle
+  résultat septembre_2026 contenu ÉchéanceDeLaDéclarationAnnuelle
+  résultat avant contenu ÉchéanceDeLaDéclarationAnnuelle
+
+champ d'application TestÉchéanceDeLaDéclarationAnnuelle:
+  définition juin_2024 égal à résultat de ÉchéanceDeLaDéclarationAnnuelle avec {
+    -- clôture_exercice: |2024-06-30| -- année_civile: faux }
+  définition juin_2025 égal à résultat de ÉchéanceDeLaDéclarationAnnuelle avec {
+    -- clôture_exercice: |2025-06-30| -- année_civile: faux }
+  définition décembre_2024 égal à résultat de ÉchéanceDeLaDéclarationAnnuelle avec {
+    -- clôture_exercice: |2024-12-31| -- année_civile: vrai }
+  définition décembre_2025 égal à résultat de ÉchéanceDeLaDéclarationAnnuelle avec {
+    -- clôture_exercice: |2025-12-31| -- année_civile: vrai }
+  définition décembre_long_2024 égal à résultat de ÉchéanceDeLaDéclarationAnnuelle avec {
+    -- clôture_exercice: |2024-12-31| -- année_civile: faux }
+  définition septembre_2026 égal à résultat de ÉchéanceDeLaDéclarationAnnuelle avec {
+    -- clôture_exercice: |2026-09-30| -- année_civile: faux }
+  définition avant égal à résultat de ÉchéanceDeLaDéclarationAnnuelle avec {
+    -- clôture_exercice: |1979-06-30| -- année_civile: faux }
+  assertion juin_2024.texte_appliqué sous forme Article242SeptiesA
+  assertion juin_2024.date_limite = Présent contenu |2024-09-30|
+  assertion juin_2025.texte_appliqué sous forme ArticleA161_28
+  assertion juin_2025.date_limite = Présent contenu |2025-09-30|
+  assertion décembre_2024.date_limite = Présent contenu |2025-05-05|
+  assertion décembre_2025.date_limite = Présent contenu |2026-05-05|
+  assertion décembre_2024.texte_appliqué sous forme Article242Sexies
+  assertion décembre_2025.texte_appliqué sous forme ArticleA161_28
+  assertion décembre_long_2024.texte_appliqué sous forme Article242Sexies
+  assertion décembre_long_2024.date_limite = décembre_2024.date_limite
+  assertion septembre_2026.texte_appliqué sous forme ArticleA161_28
+  assertion avant.texte_appliqué sous forme AucunTexteDeLÉchéance
+  assertion avant.date_limite = Absent
 ```
