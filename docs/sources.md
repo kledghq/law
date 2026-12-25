@@ -65,6 +65,19 @@ and live in `~/legal-data/impots/pdf` (`IMPOTS_DIR`);
 not quote its text; `formulaires.py implement` turns a part into Catala
 (module `Ca3_2026_cadre_b`).
 
+A part held in several millésimes whose scopes take and give the same
+values (amounts, numbers, dates, booleans) also has a file at the level of
+the form, next to the millésime folders
+(`formulaires/dgfip/2050_liasse/article_2059_b.catala_fr`, module
+`F2050_2059_b`): each scope of the part with a `millésime` input, which
+computes the scope of that millésime only, and `MillésimesDisponibles`, the
+millésimes held. A millésime not held is an error: which millésime a period
+files on is not in the forms or their notices. A scope whose values are
+types of its own module (an enumeration of its cases, a structure) has no
+such file, since each millésime declares those types anew. Each part in
+`src/modules` exports `formulaire`: the form, the millésime, the cerfa and
+notice numbers, and the files and pages it quotes.
+
 `formulaires.py coverage` writes [formulaires/COVERAGE.md](../formulaires/COVERAGE.md): for every
 form, millésime and part, the boxes printed on the form (their codes) and
 whether the Catala computes or describes them, with totals per form; the
