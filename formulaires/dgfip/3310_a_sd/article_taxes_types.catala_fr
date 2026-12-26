@@ -21,4 +21,9 @@ déclaration énumération LigneDuVéhicule:
 
 déclaration énumération LigneDeLaPublicitéImprimée:
   -- Ligne47
+
+# Le dépôt de l'annexe : avec la déclaration n° 3310-CA3, ou isolément.
+déclaration énumération ModeDeDépôt:
+  -- AvecLaDéclaration3310Ca3
+  -- Isolément
 ```

@@ -41,6 +41,14 @@ export const LigneDeLaPubliciteImprimee = {
   Ligne47: (v: R.Unit): LigneDeLaPubliciteImprimee => R.inj("Ligne47", v, 0),
 } as const
 
+export type ModeDeDepot =
+  | R.Enum<"AvecLaDeclaration3310Ca3", R.Unit>
+  | R.Enum<"Isolement", R.Unit>;
+export const ModeDeDepot = {
+  AvecLaDeclaration3310Ca3: (v: R.Unit): ModeDeDepot => R.inj("AvecLaDeclaration3310Ca3", v, 0),
+  Isolement: (v: R.Unit): ModeDeDepot => R.inj("Isolement", v, 1),
+} as const
+
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
 }
