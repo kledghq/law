@@ -1,6 +1,6 @@
 {
   "name": "@kledg/law",
-  "version": "0.54.0",
+  "version": "0.55.0",
   "description": "French law as code: Catala rules next to the text of the law, compiled to TypeScript",
   "license": "AGPL-3.0-only",
   "repository": {
@@ -29,6 +29,10 @@
     "./valeurs": {
       "types": "./dist/valeurs.d.ts",
       "default": "./dist/valeurs.js"
+    },
+    "./plan-comptable": {
+      "types": "./dist/plan-comptable.d.ts",
+      "default": "./dist/plan-comptable.js"
     },
     "./commun": {
       "types": "./dist/api/commun/index.d.ts",

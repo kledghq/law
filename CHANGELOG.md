@@ -8,6 +8,19 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.55.0 - 2026-12-26
+
+### Added
+
+- `@kledg/law/plan-comptable`: the PCG list of accounts as data
+  (`PCG_CLASSES`, `PCG_ACCOUNT_LIST`, `PCG_OPTIONAL_ACCOUNTS`,
+  `PCG_2019_ACCOUNT_LIST`), read from the text of articles 1121-1 and 932-1.
+
+### Deprecated
+
+- The same lists in `@kledg/law/comptabilite`, with the rest of the
+  hand-written API: import them from `@kledg/law/plan-comptable`.
+
 ## 0.54.0 - 2026-12-26
 
 ### Added

@@ -19,7 +19,7 @@ import {
   vatSettlementAccounts,
   type VatAccountKind,
 } from '../../src/api/comptabilite/pcg-comptes.js'
-import { PCG_ACCOUNT_LIST, PCG_CLASSES } from '../../src/api/comptabilite/pcg-plan-de-comptes.js'
+import { PCG_ACCOUNT_LIST, PCG_CLASSES } from '../../src/plan-comptable.js'
 
 const TWO_POW_31 = 2 ** 31
 

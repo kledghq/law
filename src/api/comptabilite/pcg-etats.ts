@@ -18,7 +18,7 @@
  */
 
 import { cents, day, money, type Dated, type LawSource } from '../commun/common.js'
-import { PCG_ACCOUNT_LIST } from './pcg-plan-de-comptes.js'
+import { PCG_ACCOUNT_LIST } from '../../plan-comptable.js'
 import * as Pcg8211 from '../../generated/Pcg_821_1.js'
 import * as Pcg8212 from '../../generated/Pcg_821_2.js'
 import * as Pcg8221 from '../../generated/Pcg_822_1.js'

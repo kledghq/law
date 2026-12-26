@@ -6,7 +6,7 @@
  *   L123-16-1, D123-200), the annex the accounts carry (PCG 811-7 to 811-9),
  *   depreciation (PCG 214-3, 214-4, 214-13);
  * - pcg.ts: valuation of assets, impairment, components, provisions;
- * - pcg-plan-de-comptes.ts: the list of accounts (PCG 1121-1), as the text
+ * - ../../plan-comptable.ts: the list of accounts (PCG 1121-1), as the text
  *   gives it;
  * - pcg-comptes.ts: accounts and their subdivisions, posting schemes;
  * - pcg-etats.ts: the models of the annual accounts, where the balance of an
@@ -22,7 +22,7 @@
 
 export * from './comptabilite.js'
 export * from './pcg.js'
-export * from './pcg-plan-de-comptes.js'
+export * from '../../plan-comptable.js'
 export * from './pcg-comptes.js'
 export * from './pcg-etats.js'
 export * from './tenue-comptable.js'
