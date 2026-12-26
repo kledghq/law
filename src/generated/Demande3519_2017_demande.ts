@@ -17,56 +17,47 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as demande3519DemandeTypes from "./Demande3519_demande_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 38, 12, 38, 18, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P1 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 39, 12, 39, 17, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P2 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 40, 12, 40, 21, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P3 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 42, 12, 42, 34, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P4 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 44, 12, 44, 39, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P5 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 219, 28, 219, 62, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P6 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 227, 5, 230, 30, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P7 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 234, 31, 234, 66, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P8 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 239, 49, 239, 56, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P9 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 240, 44, 240, 80, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P10 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 248, 12, 248, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P11 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 249, 12, 249, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P12 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 250, 12, 250, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P13 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 251, 12, 251, 21, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P14 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 254, 26, 258, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P15 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 259, 3, 259, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P16 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 260, 30, 264, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P17 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 265, 3, 265, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P18 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 266, 3, 266, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P19 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 267, 3, 267, 48, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P20 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 268, 3, 268, 59, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P21 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 269, 30, 273, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P22 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 274, 3, 274, 35, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P23 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 275, 3, 275, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P24 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 276, 31, 280, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P25 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 281, 3, 281, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P26 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 285, 12, 285, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P27 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 286, 12, 286, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P28 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 287, 12, 287, 34, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P29 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 288, 12, 288, 27, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P30 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 292, 44, 296, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P31 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 297, 37, 301, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P32 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 302, 3, 302, 62, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P33 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 303, 3, 303, 51, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P34 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 305, 26, 309, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P35 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 310, 3, 310, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P36 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 311, 26, 315, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P37 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 316, 3, 316, 27, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-const $P38 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 317, 3, 317, 40, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
-
-export type Depot =
-  | R.Enum<"EnCoursDAnnee", R.Unit>
-  | R.Enum<"FinDAnnee", R.Unit>
-  | R.Enum<"RegimeSimplifie", R.Unit>;
-export const Depot = {
-  EnCoursDAnnee: (v: R.Unit): Depot => R.inj("EnCoursDAnnee", v, 0),
-  FinDAnnee: (v: R.Unit): Depot => R.inj("FinDAnnee", v, 1),
-  RegimeSimplifie: (v: R.Unit): Depot => R.inj("RegimeSimplifie", v, 2),
-} as const
+const $P0 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 32, 12, 32, 18, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P1 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 33, 12, 33, 17, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P2 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 34, 12, 34, 21, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P3 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 36, 12, 36, 34, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P4 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 38, 12, 38, 39, ["Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P5 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 213, 28, 213, 62, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P6 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 221, 5, 224, 30, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P7 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 228, 31, 228, 66, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P8 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 233, 49, 233, 56, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P9 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 234, 44, 234, 80, ["Formulaire", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P10 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 242, 12, 242, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P11 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 243, 12, 243, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P12 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 244, 12, 244, 20, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P13 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 245, 12, 245, 21, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P14 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 248, 26, 252, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P15 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 253, 3, 253, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P16 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 254, 30, 258, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P17 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 259, 3, 259, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P18 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 260, 3, 260, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P19 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 261, 3, 261, 48, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P20 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 262, 3, 262, 59, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P21 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 263, 30, 267, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P22 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 268, 3, 268, 35, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P23 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 269, 3, 269, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P24 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 270, 31, 274, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P25 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 275, 3, 275, 36, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P26 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 279, 12, 279, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P27 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 280, 12, 280, 16, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P28 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 281, 12, 281, 34, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P29 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 282, 12, 282, 27, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P30 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 286, 44, 290, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P31 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 291, 37, 295, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P32 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 296, 3, 296, 62, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P33 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 297, 3, 297, 51, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P34 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 299, 26, 303, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P35 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 304, 3, 304, 31, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P36 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 305, 26, 309, 4, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P37 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 310, 3, 310, 27, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
+const $P38 = R.pos("formulaires/dgfip/3519_sd/2017/article_demande.catala_fr", 311, 3, 311, 40, ["Tests", "Formulaire n° 3519-SD 2017, demande : Demande de remboursement"])
 
 export interface DemandeDeRemboursement {
   readonly caseR: R.Money;
@@ -91,7 +82,7 @@ export interface TestPlafondEtMandat {
 }
 
 export interface DemandeDeRemboursementIn {
-  readonly depotIn: Depot;
+  readonly depotIn: demande3519DemandeTypes.Depot;
   readonly remboursementDemandeIn: R.Money;
   readonly creditIn: R.Money;
 }
@@ -105,7 +96,7 @@ export interface TestPlafondEtMandatIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38];
 
 export function demandeDeRemboursement(demandeDeRemboursementIn: DemandeDeRemboursementIn): DemandeDeRemboursement {
-  let depot!: Depot;
+  let depot!: demande3519DemandeTypes.Depot;
   let remboursementDemande!: R.Money;
   let credit!: R.Money;
   let caseR!: R.Money;
@@ -527,3 +518,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Demande3519_demande_types.js'

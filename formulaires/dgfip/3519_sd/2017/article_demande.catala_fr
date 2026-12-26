@@ -1,5 +1,7 @@
 > Module Demande3519_2017_demande
 
+> Usage de Demande3519_demande_types
+
 ## Formulaire n° 3519-SD 2017, demande : Demande de remboursement
 
 _Cerfa n° 11255*16, impots.gouv.fr, retrieved 2026-12-12: 3519-sd_1854.pdf, pages 1 à 2._
@@ -22,16 +24,8 @@ Le montant demandé est arrondi à l'euro le plus proche, comme la ligne 26 de
 la CA3. L'existence du crédit et les pièces à joindre restent au demandeur.
 
 ```catala-metadata
-déclaration énumération Dépôt:
-  # Onze premiers mois ou trois premiers trimestres civils.
-  -- EnCoursDAnnée
-  # Mois de décembre ou quatrième trimestre civil.
-  -- FinDAnnée
-  # Régime simplifié : remboursement provisionnel sur immobilisations.
-  -- RégimeSimplifié
-
 déclaration champ d'application DemandeDeRemboursement:
-  entrée dépôt contenu Dépôt
+  entrée dépôt contenu Demande3519_demande_types.Dépôt
   entrée remboursement_demandé contenu argent
   # Ligne 25 de la CA3 (pour le régime simplifié, ligne 07 de l'avis n° 3514).
   entrée crédit contenu argent

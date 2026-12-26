@@ -1,0 +1,107 @@
+> Module Demande3519_demande
+
+> Usage de Demande3519_demande_types
+
+> Usage de Demande3519_2017_demande
+
+## Formulaire n° 3519-SD, demande : Demande de remboursement, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2017, le seul tenu, pris au module de son millésime
+(Demande3519_2017_demande). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Demande3519_demande_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2017]
+```
+
+```catala-metadata
+déclaration champ d'application DemandeDeRemboursement:
+  entrée millésime contenu entier
+  entrée dépôt contenu Demande3519_demande_types.Dépôt
+  entrée remboursement_demandé contenu argent
+  entrée crédit contenu argent
+  interne champ_2017 contenu optionnel de Demande3519_2017_demande.DemandeDeRemboursement
+  résultat case_r contenu argent
+  résultat seuil contenu argent
+  résultat recevable contenu booléen
+  résultat acte_authentique_exigé contenu booléen
+  résultat seuil_de_l_acte_authentique contenu argent
+```
+
+```catala
+champ d'application DemandeDeRemboursement:
+  assertion millésime = 2017
+  définition champ_2017 égal à
+    si millésime = 2017 alors Présent contenu (résultat de Demande3519_2017_demande.DemandeDeRemboursement avec {
+      -- dépôt: dépôt
+      -- remboursement_demandé: remboursement_demandé
+      -- crédit: crédit
+    }) sinon Absent
+  définition case_r égal à
+    selon champ_2017 sous forme
+    -- Présent contenu r: r.case_r
+    -- Absent: impossible
+  définition seuil égal à
+    selon champ_2017 sous forme
+    -- Présent contenu r: r.seuil
+    -- Absent: impossible
+  définition recevable égal à
+    selon champ_2017 sous forme
+    -- Présent contenu r: r.recevable
+    -- Absent: impossible
+  définition acte_authentique_exigé égal à
+    selon champ_2017 sous forme
+    -- Présent contenu r: r.acte_authentique_exigé
+    -- Absent: impossible
+  définition seuil_de_l_acte_authentique égal à
+    selon champ_2017 sous forme
+    -- Présent contenu r: r.seuil_de_l_acte_authentique
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2017]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDemandeDeRemboursement:
+  résultat d_2017 contenu DemandeDeRemboursement
+  résultat m_2017 contenu Demande3519_2017_demande.DemandeDeRemboursement
+
+champ d'application TestDemandeDeRemboursement:
+  définition d_2017 égal à résultat de DemandeDeRemboursement avec {
+    -- millésime: 2017
+    -- dépôt: Demande3519_demande_types.Dépôt.EnCoursDAnnée
+    -- remboursement_demandé: 30 000 000 €
+    -- crédit: 30 000 000 €
+  }
+  définition m_2017 égal à résultat de Demande3519_2017_demande.DemandeDeRemboursement avec {
+    -- dépôt: Demande3519_demande_types.Dépôt.EnCoursDAnnée
+    -- remboursement_demandé: 30 000 000 €
+    -- crédit: 30 000 000 €
+  }
+  assertion d_2017.case_r = m_2017.case_r
+  assertion d_2017.seuil = m_2017.seuil
+  assertion d_2017.recevable = m_2017.recevable
+  assertion d_2017.acte_authentique_exigé = m_2017.acte_authentique_exigé
+  assertion d_2017.seuil_de_l_acte_authentique = m_2017.seuil_de_l_acte_authentique
+```
