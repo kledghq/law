@@ -32,7 +32,8 @@ import { date, money } from '@kledg/law/valeurs'
 text gives it (règlement ANC n° 2014-03, article 1121-1, and article 932-1
 as it read before règlement ANC n° 2022-06): `PCG_CLASSES`, `PCG_ACCOUNT_LIST`,
 `PCG_OPTIONAL_ACCOUNTS` and `PCG_2019_ACCOUNT_LIST`, each number with its
-label. `law-tools/sync/pcg_comptes.py` writes it from the text, next to the
+label, and class 8, which the list does not hold (`PCG_CLASS_8_NAME` and
+`PCG_CLASS_8_ACCOUNTS`, from articles 1111-1, 1231-80, 1231-88 and 1231-89). `law-tools/sync/pcg_comptes.py` writes it from the text, next to the
 Catala module `Pcg_1121_1` that holds the same numbers.
 
 Nothing else is exported: the hand-written API of the earlier releases
