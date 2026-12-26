@@ -3698,7 +3698,7 @@ champ d'application TestRegistreDesBiensCirculant:
     -- situation: Cgi_286_quater.Situation.Façonnier }
   assertion avant.code sous forme AucunCode
   assertion non avant.dû
-  # Kledg : des biens expédiés sous contrat d'appel de stocks le 31 décembre
+  # Cas courant : des biens expédiés sous contrat d'appel de stocks le 31 décembre
   # 2026 (article 286 quater, I, 2) puis le 1er janvier 2027 (L216-42).
   définition stock_2026 égal à résultat de RegistreDesBiensCirculant avec {
     -- date_appréciation: |2026-12-31|

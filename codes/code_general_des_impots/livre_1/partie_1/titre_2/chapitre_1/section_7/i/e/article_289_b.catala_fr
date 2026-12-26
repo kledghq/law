@@ -723,7 +723,7 @@ champ d'application TestDélaiDeDépôt:
   }
   assertion avant.texte_du_délai sous forme AucunDélai
   assertion avant.date_limite sous forme Absent
-  # Kledg : une livraison intracommunautaire exonérée du 20 avril 2024,
+  # Cas courant : une livraison intracommunautaire exonérée du 20 avril 2024,
   # la taxe exigible le 15 mai dans l'autre État : mois de mai, dixième jour
   # ouvrable de juin (dimanches 2, 9 ; pas de férié) : le 12 juin.
   définition biens égal à résultat de DélaiDeDépôt avec {

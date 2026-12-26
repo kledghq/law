@@ -712,7 +712,7 @@ déclaration champ d'application TestBénéficeOuPerte:
   résultat m_2026 contenu F2050_2026_2053.BénéficeOuPerte
 
 champ d'application TestBénéficeOuPerte:
-  # Kledg : 30 000 000 € de produits d'exploitation (FR), 20 000 000 € de
+  # Cas courant : 30 000 000 € de produits d'exploitation (FR), 20 000 000 € de
   # charges (GF), 1 000 € de produits financiers (GP), 500 € de charges
   # financières (GU), 2 000,40 € de produits exceptionnels sur opérations de
   # gestion et 300 € de charges, 3 000 000 € d'impôt sur les bénéfices.

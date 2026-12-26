@@ -162,7 +162,7 @@ champ d'application TestCalendrier:
     -- jour_a161_29: 19 }
   assertion avant.période sous forme Absent
   assertion avant.échéance sous forme Absent
-  # Kledg : régime mensuel, jour 19, décembre 2026 : le 19 janvier 2027.
+  # Cas courant : régime mensuel, jour 19, décembre 2026 : le 19 janvier 2027.
   définition mensuel égal à résultat de Calendrier avec {
     -- date_appréciation: |2026-12-31| -- régime: Cibs_d161_27.Régime.Mensuel
     -- fin_période: |2026-12-31| -- clôture_exercice: |2026-12-31|
