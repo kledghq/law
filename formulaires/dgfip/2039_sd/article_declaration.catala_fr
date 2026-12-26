@@ -1,0 +1,307 @@
+> Module Rad2039_declaration
+
+> Usage de Rad2039_2027_declaration
+
+## Formulaire n° 2039-SD, déclaration : Report en arrière des déficits, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2027, le seul tenu, pris au module de son millésime
+(Rad2039_2027_declaration). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2027]
+```
+
+```catala-metadata
+déclaration champ d'application Colonne:
+  entrée millésime contenu entier
+  entrée taux contenu décimal
+  entrée ligne_2 contenu argent
+  entrée ligne_3 contenu argent
+  entrée ligne_4 contenu argent
+  entrée ligne_5 contenu argent
+  entrée ligne_8 contenu argent
+  interne champ_2027 contenu optionnel de Rad2039_2027_declaration.Colonne
+  résultat bénéfice contenu argent
+  résultat distributions contenu argent
+  résultat ligne_6 contenu argent
+  résultat ligne_7 contenu argent
+  résultat ligne_9 contenu argent
+  résultat ligne_10 contenu argent
+  résultat ligne_11 contenu argent
+  résultat ligne_12 contenu argent
+```
+
+```catala
+champ d'application Colonne:
+  assertion millésime = 2027
+  définition champ_2027 égal à
+    si millésime = 2027 alors Présent contenu (résultat de Rad2039_2027_declaration.Colonne avec {
+      -- taux: taux
+      -- ligne_2: ligne_2
+      -- ligne_3: ligne_3
+      -- ligne_4: ligne_4
+      -- ligne_5: ligne_5
+      -- ligne_8: ligne_8
+    }) sinon Absent
+  définition bénéfice égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.bénéfice
+    -- Absent: impossible
+  définition distributions égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.distributions
+    -- Absent: impossible
+  définition ligne_6 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_6
+    -- Absent: impossible
+  définition ligne_7 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_7
+    -- Absent: impossible
+  définition ligne_9 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_9
+    -- Absent: impossible
+  définition ligne_10 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_10
+    -- Absent: impossible
+  définition ligne_11 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_11
+    -- Absent: impossible
+  définition ligne_12 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_12
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Déclaration:
+  entrée millésime contenu entier
+  entrée date_clôture contenu date
+  entrée bénéfice_normal contenu argent
+  entrée distributions_normal contenu argent
+  entrée crédits_revenus_mobiliers_normal contenu argent
+  entrée autres_crédits_normal contenu argent
+  entrée crédit_res_normal contenu argent
+  entrée bénéfice_réduit contenu argent
+  entrée distributions_réduit contenu argent
+  entrée crédits_revenus_mobiliers_réduit contenu argent
+  entrée autres_crédits_réduit contenu argent
+  entrée crédit_res_réduit contenu argent
+  entrée déficit contenu argent
+  entrée montant_option contenu argent
+  entrée option_exclue contenu booléen
+  entrée crédit_res_exercice_n contenu argent
+  interne champ_2027 contenu optionnel de Rad2039_2027_declaration.Déclaration
+  résultat normal contenu Colonne
+  résultat réduit contenu Colonne
+  résultat ligne_13_normal contenu argent
+  résultat ligne_13_réduit contenu argent
+  résultat ligne_14_normal contenu argent
+  résultat ligne_14_réduit contenu argent
+  résultat ligne_15 contenu argent
+  résultat ligne_16 contenu argent
+  résultat ligne_17 contenu argent
+  résultat ligne_18 contenu argent
+  résultat ligne_19 contenu argent
+  résultat ligne_20 contenu argent
+```
+
+```catala
+champ d'application Déclaration:
+  assertion millésime = 2027
+  définition champ_2027 égal à
+    si millésime = 2027 alors Présent contenu (résultat de Rad2039_2027_declaration.Déclaration avec {
+      -- date_clôture: date_clôture
+      -- bénéfice_normal: bénéfice_normal
+      -- distributions_normal: distributions_normal
+      -- crédits_revenus_mobiliers_normal: crédits_revenus_mobiliers_normal
+      -- autres_crédits_normal: autres_crédits_normal
+      -- crédit_res_normal: crédit_res_normal
+      -- bénéfice_réduit: bénéfice_réduit
+      -- distributions_réduit: distributions_réduit
+      -- crédits_revenus_mobiliers_réduit: crédits_revenus_mobiliers_réduit
+      -- autres_crédits_réduit: autres_crédits_réduit
+      -- crédit_res_réduit: crédit_res_réduit
+      -- déficit: déficit
+      -- montant_option: montant_option
+      -- option_exclue: option_exclue
+      -- crédit_res_exercice_n: crédit_res_exercice_n
+    }) sinon Absent
+  définition normal égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: Colonne { -- bénéfice: r.normal.bénéfice -- distributions: r.normal.distributions -- ligne_6: r.normal.ligne_6 -- ligne_7: r.normal.ligne_7 -- ligne_9: r.normal.ligne_9 -- ligne_10: r.normal.ligne_10 -- ligne_11: r.normal.ligne_11 -- ligne_12: r.normal.ligne_12 }
+    -- Absent: impossible
+  définition réduit égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: Colonne { -- bénéfice: r.réduit.bénéfice -- distributions: r.réduit.distributions -- ligne_6: r.réduit.ligne_6 -- ligne_7: r.réduit.ligne_7 -- ligne_9: r.réduit.ligne_9 -- ligne_10: r.réduit.ligne_10 -- ligne_11: r.réduit.ligne_11 -- ligne_12: r.réduit.ligne_12 }
+    -- Absent: impossible
+  définition ligne_13_normal égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_13_normal
+    -- Absent: impossible
+  définition ligne_13_réduit égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_13_réduit
+    -- Absent: impossible
+  définition ligne_14_normal égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_14_normal
+    -- Absent: impossible
+  définition ligne_14_réduit égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_14_réduit
+    -- Absent: impossible
+  définition ligne_15 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_15
+    -- Absent: impossible
+  définition ligne_16 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_16
+    -- Absent: impossible
+  définition ligne_17 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_17
+    -- Absent: impossible
+  définition ligne_18 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_18
+    -- Absent: impossible
+  définition ligne_19 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_19
+    -- Absent: impossible
+  définition ligne_20 égal à
+    selon champ_2027 sous forme
+    -- Présent contenu r: r.ligne_20
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2027]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestColonne:
+  résultat d_2027 contenu Colonne
+  résultat m_2027 contenu Rad2039_2027_declaration.Colonne
+
+champ d'application TestColonne:
+  définition d_2027 égal à résultat de Colonne avec {
+    -- millésime: 2027
+    -- taux: 0,5
+    -- ligne_2: 30 000 000 €
+    -- ligne_3: 30 000 000 €
+    -- ligne_4: 30 000 000 €
+    -- ligne_5: 30 000 000 €
+    -- ligne_8: 30 000 000 €
+  }
+  définition m_2027 égal à résultat de Rad2039_2027_declaration.Colonne avec {
+    -- taux: 0,5
+    -- ligne_2: 30 000 000 €
+    -- ligne_3: 30 000 000 €
+    -- ligne_4: 30 000 000 €
+    -- ligne_5: 30 000 000 €
+    -- ligne_8: 30 000 000 €
+  }
+  assertion d_2027.bénéfice = m_2027.bénéfice
+  assertion d_2027.distributions = m_2027.distributions
+  assertion d_2027.ligne_6 = m_2027.ligne_6
+  assertion d_2027.ligne_7 = m_2027.ligne_7
+  assertion d_2027.ligne_9 = m_2027.ligne_9
+  assertion d_2027.ligne_10 = m_2027.ligne_10
+  assertion d_2027.ligne_11 = m_2027.ligne_11
+  assertion d_2027.ligne_12 = m_2027.ligne_12
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat d_2027 contenu Déclaration
+  résultat m_2027 contenu Rad2039_2027_declaration.Déclaration
+
+champ d'application TestDéclaration:
+  définition d_2027 égal à résultat de Déclaration avec {
+    -- millésime: 2027
+    -- date_clôture: |2026-06-30|
+    -- bénéfice_normal: 30 000 000 €
+    -- distributions_normal: 30 000 000 €
+    -- crédits_revenus_mobiliers_normal: 30 000 000 €
+    -- autres_crédits_normal: 30 000 000 €
+    -- crédit_res_normal: 30 000 000 €
+    -- bénéfice_réduit: 30 000 000 €
+    -- distributions_réduit: 30 000 000 €
+    -- crédits_revenus_mobiliers_réduit: 30 000 000 €
+    -- autres_crédits_réduit: 30 000 000 €
+    -- crédit_res_réduit: 30 000 000 €
+    -- déficit: 30 000 000 €
+    -- montant_option: 30 000 000 €
+    -- option_exclue: vrai
+    -- crédit_res_exercice_n: 30 000 000 €
+  }
+  définition m_2027 égal à résultat de Rad2039_2027_declaration.Déclaration avec {
+    -- date_clôture: |2026-06-30|
+    -- bénéfice_normal: 30 000 000 €
+    -- distributions_normal: 30 000 000 €
+    -- crédits_revenus_mobiliers_normal: 30 000 000 €
+    -- autres_crédits_normal: 30 000 000 €
+    -- crédit_res_normal: 30 000 000 €
+    -- bénéfice_réduit: 30 000 000 €
+    -- distributions_réduit: 30 000 000 €
+    -- crédits_revenus_mobiliers_réduit: 30 000 000 €
+    -- autres_crédits_réduit: 30 000 000 €
+    -- crédit_res_réduit: 30 000 000 €
+    -- déficit: 30 000 000 €
+    -- montant_option: 30 000 000 €
+    -- option_exclue: vrai
+    -- crédit_res_exercice_n: 30 000 000 €
+  }
+  assertion d_2027.normal.bénéfice = m_2027.normal.bénéfice
+  assertion d_2027.normal.distributions = m_2027.normal.distributions
+  assertion d_2027.normal.ligne_6 = m_2027.normal.ligne_6
+  assertion d_2027.normal.ligne_7 = m_2027.normal.ligne_7
+  assertion d_2027.normal.ligne_9 = m_2027.normal.ligne_9
+  assertion d_2027.normal.ligne_10 = m_2027.normal.ligne_10
+  assertion d_2027.normal.ligne_11 = m_2027.normal.ligne_11
+  assertion d_2027.normal.ligne_12 = m_2027.normal.ligne_12
+  assertion d_2027.réduit.bénéfice = m_2027.réduit.bénéfice
+  assertion d_2027.réduit.distributions = m_2027.réduit.distributions
+  assertion d_2027.réduit.ligne_6 = m_2027.réduit.ligne_6
+  assertion d_2027.réduit.ligne_7 = m_2027.réduit.ligne_7
+  assertion d_2027.réduit.ligne_9 = m_2027.réduit.ligne_9
+  assertion d_2027.réduit.ligne_10 = m_2027.réduit.ligne_10
+  assertion d_2027.réduit.ligne_11 = m_2027.réduit.ligne_11
+  assertion d_2027.réduit.ligne_12 = m_2027.réduit.ligne_12
+  assertion d_2027.ligne_13_normal = m_2027.ligne_13_normal
+  assertion d_2027.ligne_13_réduit = m_2027.ligne_13_réduit
+  assertion d_2027.ligne_14_normal = m_2027.ligne_14_normal
+  assertion d_2027.ligne_14_réduit = m_2027.ligne_14_réduit
+  assertion d_2027.ligne_15 = m_2027.ligne_15
+  assertion d_2027.ligne_16 = m_2027.ligne_16
+  assertion d_2027.ligne_17 = m_2027.ligne_17
+  assertion d_2027.ligne_18 = m_2027.ligne_18
+  assertion d_2027.ligne_19 = m_2027.ligne_19
+  assertion d_2027.ligne_20 = m_2027.ligne_20
+```
