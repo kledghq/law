@@ -1,0 +1,223 @@
+> Module Avis3514_avis
+
+> Usage de Avis3514_2015_avis
+
+## Formulaire n° 3514-SD, avis d'acompte : Déclaration d'avis d'acompte de TVA, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2015, le seul tenu, pris au module de son millésime
+(Avis3514_2015_avis). Un autre millésime est une erreur. MillésimesDisponibles
+donne les millésimes tenus ; un millésime suivant s'ajoute ici, son module
+prenant les mêmes types.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2015]
+```
+
+```catala-metadata
+déclaration champ d'application AvisDAcompte:
+  entrée millésime contenu entier
+  entrée tva_de_l_exercice_précédent contenu argent
+  entrée acompte_attendu_ou_modulé contenu argent
+  entrée crédit_à_déduire contenu argent
+  entrée tva_collectée_du_semestre contenu argent
+  entrée tva_déductible_du_semestre contenu argent
+  entrée remboursement_demandé contenu argent
+  interne champ_2015 contenu optionnel de Avis3514_2015_avis.AvisDAcompte
+  résultat dispense_de_paiement contenu booléen
+  résultat ligne_01 contenu argent
+  résultat ligne_02 contenu argent
+  résultat ligne_03 contenu argent
+  résultat reliquat_de_crédit contenu argent
+  résultat ligne_07 contenu argent
+  résultat ligne_08 contenu argent
+  résultat remboursement_recevable contenu booléen
+```
+
+```catala
+champ d'application AvisDAcompte:
+  assertion millésime = 2015
+  définition champ_2015 égal à
+    si millésime = 2015 alors Présent contenu (résultat de Avis3514_2015_avis.AvisDAcompte avec {
+      -- tva_de_l_exercice_précédent: tva_de_l_exercice_précédent
+      -- acompte_attendu_ou_modulé: acompte_attendu_ou_modulé
+      -- crédit_à_déduire: crédit_à_déduire
+      -- tva_collectée_du_semestre: tva_collectée_du_semestre
+      -- tva_déductible_du_semestre: tva_déductible_du_semestre
+      -- remboursement_demandé: remboursement_demandé
+    }) sinon Absent
+  définition dispense_de_paiement égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.dispense_de_paiement
+    -- Absent: impossible
+  définition ligne_01 égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.ligne_01
+    -- Absent: impossible
+  définition ligne_02 égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.ligne_02
+    -- Absent: impossible
+  définition ligne_03 égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.ligne_03
+    -- Absent: impossible
+  définition reliquat_de_crédit égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.reliquat_de_crédit
+    -- Absent: impossible
+  définition ligne_07 égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.ligne_07
+    -- Absent: impossible
+  définition ligne_08 égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.ligne_08
+    -- Absent: impossible
+  définition remboursement_recevable égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.remboursement_recevable
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application MajorationDeRetard:
+  entrée millésime contenu entier
+  entrée acompte contenu argent
+  interne champ_2015 contenu optionnel de Avis3514_2015_avis.MajorationDeRetard
+  résultat majoration contenu argent
+```
+
+```catala
+champ d'application MajorationDeRetard:
+  assertion millésime = 2015
+  définition champ_2015 égal à
+    si millésime = 2015 alors Présent contenu (résultat de Avis3514_2015_avis.MajorationDeRetard avec {
+      -- acompte: acompte
+    }) sinon Absent
+  définition majoration égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.majoration
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application SuspensionDeLAcompte:
+  entrée millésime contenu entier
+  entrée tva_estimée_de_l_exercice contenu argent
+  entrée acomptes_déjà_versés contenu argent
+  entrée acompte_minoré contenu argent
+  interne champ_2015 contenu optionnel de Avis3514_2015_avis.SuspensionDeLAcompte
+  résultat acompte_suffisant contenu argent
+  résultat ligne_04 contenu booléen
+```
+
+```catala
+champ d'application SuspensionDeLAcompte:
+  assertion millésime = 2015
+  définition champ_2015 égal à
+    si millésime = 2015 alors Présent contenu (résultat de Avis3514_2015_avis.SuspensionDeLAcompte avec {
+      -- tva_estimée_de_l_exercice: tva_estimée_de_l_exercice
+      -- acomptes_déjà_versés: acomptes_déjà_versés
+      -- acompte_minoré: acompte_minoré
+    }) sinon Absent
+  définition acompte_suffisant égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.acompte_suffisant
+    -- Absent: impossible
+  définition ligne_04 égal à
+    selon champ_2015 sous forme
+    -- Présent contenu r: r.ligne_04
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2015]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvisDAcompte:
+  résultat d_2015 contenu AvisDAcompte
+  résultat m_2015 contenu Avis3514_2015_avis.AvisDAcompte
+
+champ d'application TestAvisDAcompte:
+  définition d_2015 égal à résultat de AvisDAcompte avec {
+    -- millésime: 2015
+    -- tva_de_l_exercice_précédent: 30 000 000 €
+    -- acompte_attendu_ou_modulé: 30 000 000 €
+    -- crédit_à_déduire: 30 000 000 €
+    -- tva_collectée_du_semestre: 30 000 000 €
+    -- tva_déductible_du_semestre: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+  }
+  définition m_2015 égal à résultat de Avis3514_2015_avis.AvisDAcompte avec {
+    -- tva_de_l_exercice_précédent: 30 000 000 €
+    -- acompte_attendu_ou_modulé: 30 000 000 €
+    -- crédit_à_déduire: 30 000 000 €
+    -- tva_collectée_du_semestre: 30 000 000 €
+    -- tva_déductible_du_semestre: 30 000 000 €
+    -- remboursement_demandé: 30 000 000 €
+  }
+  assertion d_2015.dispense_de_paiement = m_2015.dispense_de_paiement
+  assertion d_2015.ligne_01 = m_2015.ligne_01
+  assertion d_2015.ligne_02 = m_2015.ligne_02
+  assertion d_2015.ligne_03 = m_2015.ligne_03
+  assertion d_2015.reliquat_de_crédit = m_2015.reliquat_de_crédit
+  assertion d_2015.ligne_07 = m_2015.ligne_07
+  assertion d_2015.ligne_08 = m_2015.ligne_08
+  assertion d_2015.remboursement_recevable = m_2015.remboursement_recevable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajorationDeRetard:
+  résultat d_2015 contenu MajorationDeRetard
+  résultat m_2015 contenu Avis3514_2015_avis.MajorationDeRetard
+
+champ d'application TestMajorationDeRetard:
+  définition d_2015 égal à résultat de MajorationDeRetard avec {
+    -- millésime: 2015
+    -- acompte: 30 000 000 €
+  }
+  définition m_2015 égal à résultat de Avis3514_2015_avis.MajorationDeRetard avec {
+    -- acompte: 30 000 000 €
+  }
+  assertion d_2015.majoration = m_2015.majoration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSuspensionDeLAcompte:
+  résultat d_2015 contenu SuspensionDeLAcompte
+  résultat m_2015 contenu Avis3514_2015_avis.SuspensionDeLAcompte
+
+champ d'application TestSuspensionDeLAcompte:
+  définition d_2015 égal à résultat de SuspensionDeLAcompte avec {
+    -- millésime: 2015
+    -- tva_estimée_de_l_exercice: 30 000 000 €
+    -- acomptes_déjà_versés: 30 000 000 €
+    -- acompte_minoré: 30 000 000 €
+  }
+  définition m_2015 égal à résultat de Avis3514_2015_avis.SuspensionDeLAcompte avec {
+    -- tva_estimée_de_l_exercice: 30 000 000 €
+    -- acomptes_déjà_versés: 30 000 000 €
+    -- acompte_minoré: 30 000 000 €
+  }
+  assertion d_2015.acompte_suffisant = m_2015.acompte_suffisant
+  assertion d_2015.ligne_04 = m_2015.ligne_04
+```
