@@ -27,7 +27,10 @@ et au B). La condition du c du 6° du I de l'article D. 251-1 du code de
 l'énergie (D) est vérifiée par l'appelant : électrique_éligible. Avec le
 carburant payé, au forfait, l'appelant choisit les frais réels de carburant
 (ajoutés) ou le forfait global. Au réel, un véhicule acheté s'amortit sur
-cinq ans (20 % par an), 10 % au-delà de cinq ans.
+cinq ans (20 % par an), 10 % au-delà de cinq ans. Le montant du mois
+(mensuel) est le douzième de l'évaluation annuelle, arrondi au centime :
+l'arrêté évalue l'avantage à l'année et ne dit pas comment le répartir sur
+les mois d'une mise à disposition permanente.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -76,6 +79,8 @@ déclaration champ d'application AvantageVéhicule:
   résultat abattement contenu argent
   # Évaluation annuelle de l'avantage.
   résultat annuel contenu argent
+  # Douzième de l'évaluation annuelle, pour le mois.
+  résultat mensuel contenu argent
 ```
 
 ### Texte applicable
@@ -242,6 +247,9 @@ champ d'application AvantageVéhicule:
         -- forfait: forfait_brut - abattement
       }).forfait_arrondi
     sinon réel
+
+  # Lecture retenue : le douzième du montant annuel, au centime.
+  définition mensuel égal à annuel * (1,0 / 12,0)
 ```
 
 ### Tests
@@ -405,10 +413,15 @@ champ d'application TestVéhicule:
   }
   assertion non avant.applicable
   assertion avant.annuel = 0€
+  assertion avant.mensuel = 0€
   assertion acheté.annuel = 4 500€
+  assertion acheté.mensuel = 375€
   assertion acheté_global.annuel = 6 000€
   assertion ancien_régime.annuel = 3 800€
+  # 3 800 € / 12 = 316,666... : 316,67 €.
+  assertion ancien_régime.mensuel = 316,67€
   assertion loué_global.annuel = 7 370€
+  assertion loué_global.mensuel = 614,17€
   assertion électrique.abattement = 2 100€
   assertion électrique.annuel = 900€
   assertion électrique_plafond.abattement = 4 582€

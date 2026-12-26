@@ -19,29 +19,38 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as arrete2025_02_25_254024_8 from "./Arrete_2025_02_25_254024_8.js"
 
-const $P0 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 24, 12, 24, 17, ["Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P1 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 36, 12, 36, 22, ["Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P2 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 37, 12, 37, 18, ["Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P3 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 45, 27, 45, 37, ["Texte applicable", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P4 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 52, 22, 52, 54, ["Texte applicable", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P5 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 71, 5, 72, 57, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P6 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 73, 32, 73, 65, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P7 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 73, 37, 73, 42, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P8 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 76, 28, 76, 30, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P9 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 82, 5, 87, 27, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P10 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 95, 12, 95, 17, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P11 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 99, 5, 100, 52, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P12 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 101, 3, 101, 40, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P13 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 107, 12, 107, 17, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P14 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 108, 12, 108, 21, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P15 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 109, 12, 109, 16, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P16 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 112, 27, 117, 4, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P17 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 119, 31, 124, 4, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P18 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 125, 26, 130, 4, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P19 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 131, 3, 131, 33, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P20 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 132, 3, 132, 30, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P21 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 133, 3, 133, 38, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
-const $P22 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 134, 3, 134, 33, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P0 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 25, 12, 25, 17, ["Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P1 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 37, 12, 37, 22, ["Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P2 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 38, 12, 38, 18, ["Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P3 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 40, 12, 40, 19, ["Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P4 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 48, 27, 48, 37, ["Texte applicable", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P5 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 55, 22, 55, 54, ["Texte applicable", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P6 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 74, 5, 75, 57, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P7 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 76, 32, 76, 65, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P8 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 76, 37, 76, 42, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P9 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 79, 28, 79, 30, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P10 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 85, 5, 90, 27, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P11 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 93, 29, 93, 50, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P12 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 93, 38, 93, 50, ["Règles", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P13 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 101, 12, 101, 17, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P14 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 105, 5, 106, 52, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P15 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 107, 3, 107, 40, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P16 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 113, 12, 113, 17, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P17 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 114, 12, 114, 21, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P18 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 115, 12, 115, 16, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P19 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 116, 12, 116, 17, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P20 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 119, 27, 124, 4, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P21 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 126, 31, 131, 4, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P22 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 132, 26, 137, 4, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P23 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 138, 3, 138, 33, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P24 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 140, 27, 145, 4, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P25 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 146, 3, 146, 30, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P26 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 147, 3, 147, 31, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P27 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 148, 3, 148, 38, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P28 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 150, 3, 150, 38, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P29 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 151, 3, 151, 33, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P30 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 152, 3, 152, 33, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
+const $P31 = R.pos("codes/textes_non_codifies/arretes/arrete_2025_02_25_254024/article_5.catala_fr", 153, 3, 153, 39, ["Tests", "Arrêté du 25 février 2025 relatif à l'évaluation des avantages en nature pour le calcul des cotisations de sécurité sociale des salariés affiliés au régime général et des salariés affiliés au régime agricole, article 5"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -58,6 +67,7 @@ export interface TexteApplicable {
 export interface AvantageOutilsNtic {
   readonly applicable: boolean;
   readonly annuel: R.Money;
+  readonly mensuel: R.Money;
 }
 
 export interface TestAvant {
@@ -68,6 +78,7 @@ export interface TestOutils {
   readonly avant: AvantageOutilsNtic;
   readonly telephone: AvantageOutilsNtic;
   readonly reel: AvantageOutilsNtic;
+  readonly grand: AvantageOutilsNtic;
 }
 
 export interface TexteApplicableIn {
@@ -87,7 +98,7 @@ export interface TestAvantIn {
 export interface TestOutilsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -98,12 +109,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 2, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Arrete202502252540245_2025_02_28", R.UNIT, 1), loc[4]] as const);
+    texte1 = R.present([R.inj("Arrete202502252540245_2025_02_28", R.UNIT, 1), loc[5]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -139,15 +150,17 @@ export function avantageOutilsNtic(avantageOutilsNticIn: AvantageOutilsNticIn): 
   let result__1!: arrete2025_02_25_254024_8.ArrondiForfait;
   let result1__1!: arrete2025_02_25_254024_8.ArrondiForfait;
   let x!: readonly [R.Money, R.SourcePosition];
+  let mensuel!: R.Money;
+  let mensuel__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   dateAppreciation = avantageOutilsNticIn.dateAppreciationIn;
   forfait = avantageOutilsNticIn.forfaitIn;
   cout = avantageOutilsNticIn.coutIn;
   depensesReelles = avantageOutilsNticIn.depensesReellesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[6]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[8]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -159,7 +172,7 @@ export function avantageOutilsNtic(avantageOutilsNticIn: AvantageOutilsNticIn): 
   else if (applicable1.tag === "Arrete202502252540245_2025_02_28") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[6]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[7]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -175,12 +188,12 @@ export function avantageOutilsNtic(avantageOutilsNticIn: AvantageOutilsNticIn): 
     } else {
        annuel1__1 = depensesReelles;
     }
-    annuel1 = R.present([annuel1__1, loc[9]] as const);
+    annuel1 = R.present([annuel1__1, loc[10]] as const);
   } else {
      annuel1 = R.absent;
   }
   if (annuel1.tag === "Absent") {
-    annuel__1 = R.present([BigInt(0), loc[8]] as const);
+    annuel__1 = R.present([BigInt(0), loc[9]] as const);
   }
   else if (annuel1.tag === "Present") {
     x = annuel1.value;
@@ -193,7 +206,15 @@ export function avantageOutilsNtic(avantageOutilsNticIn: AvantageOutilsNticIn): 
     arg = annuel__1.value;
     annuel = arg[0];
   }
-  return { applicable: applicable, annuel: annuel };
+  mensuel__1 = R.present([R.multMonRat(annuel, R.divRatRat(loc[12], R.Decimal.of("1"), R.Decimal.of("12"))), loc[11]] as const);
+  if (mensuel__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (mensuel__1.tag === "Present") {
+    arg = mensuel__1.value;
+    mensuel = arg[0];
+  }
+  return { applicable: applicable, annuel: annuel, mensuel: mensuel };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -205,9 +226,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2025, 1, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[11]] as const);
+  texte__1 = R.present([result1.texte, loc[14]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -221,7 +242,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[15]);
   }
   return { texte: texte };
 }
@@ -240,53 +261,83 @@ export function testOutils(testOutilsIn: TestOutilsIn): TestOutils {
   let result__2!: AvantageOutilsNtic;
   let result1__2!: AvantageOutilsNtic;
   let reel__1!: R.Option<readonly [AvantageOutilsNtic, R.SourcePosition]>;
+  let grand!: AvantageOutilsNtic;
+  let result__3!: AvantageOutilsNtic;
+  let result1__3!: AvantageOutilsNtic;
+  let grand__1!: R.Option<readonly [AvantageOutilsNtic, R.SourcePosition]>;
   result = avantageOutilsNtic({ dateAppreciationIn: R.date(2025, 1, 31), forfaitIn: true, coutIn: BigInt(89900), depensesReellesIn: BigInt(0) });
-  result1 = { applicable: result.applicable, annuel: result.annuel };
-  avant__1 = R.present([result1, loc[16]] as const);
+  result1 = { applicable: result.applicable, annuel: result.annuel, mensuel: result.mensuel };
+  avant__1 = R.present([result1, loc[20]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[16]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
   result__1 = avantageOutilsNtic({ dateAppreciationIn: R.date(2025, 6, 30), forfaitIn: true, coutIn: BigInt(89900), depensesReellesIn: BigInt(0) });
-  result1__1 = { applicable: result__1.applicable, annuel: result__1.annuel };
-  telephone__1 = R.present([result1__1, loc[17]] as const);
+  result1__1 = { applicable: result__1.applicable, annuel: result__1.annuel, mensuel: result__1.mensuel };
+  telephone__1 = R.present([result1__1, loc[21]] as const);
   if (telephone__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[17]);
   }
   else if (telephone__1.tag === "Present") {
     arg = telephone__1.value;
     telephone = arg[0];
   }
   result__2 = avantageOutilsNtic({ dateAppreciationIn: R.date(2025, 6, 30), forfaitIn: false, coutIn: BigInt(89900), depensesReellesIn: BigInt(4237) });
-  result1__2 = { applicable: result__2.applicable, annuel: result__2.annuel };
-  reel__1 = R.present([result1__2, loc[18]] as const);
+  result1__2 = { applicable: result__2.applicable, annuel: result__2.annuel, mensuel: result__2.mensuel };
+  reel__1 = R.present([result1__2, loc[22]] as const);
   if (reel__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[18]);
   }
   else if (reel__1.tag === "Present") {
     arg = reel__1.value;
     reel = arg[0];
   }
+  result__3 = avantageOutilsNtic({ dateAppreciationIn: R.date(2025, 6, 30), forfaitIn: true, coutIn: BigInt(30000000000), depensesReellesIn: BigInt(0) });
+  result1__3 = { applicable: result__3.applicable, annuel: result__3.annuel, mensuel: result__3.mensuel };
+  grand__1 = R.present([result1__3, loc[24]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[23]);
   }
   if ((!(avant.annuel === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[25]);
+  }
+  if ((!(avant.mensuel === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(telephone.annuel === BigInt(8990)))) {
     telephone;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[27]);
+  }
+  if ((!(telephone.mensuel === BigInt(749)))) {
+    telephone;
+    R.error("AssertionFailed", loc[28]);
   }
   if ((!(reel.annuel === BigInt(4237)))) {
     reel;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[29]);
   }
-  return { avant: avant, telephone: telephone, reel: reel };
+  if ((!(reel.mensuel === BigInt(353)))) {
+    reel;
+    R.error("AssertionFailed", loc[30]);
+  }
+  if ((!(grand.mensuel === BigInt(250000000)))) {
+    grand;
+    R.error("AssertionFailed", loc[31]);
+  }
+  return { avant: avant, telephone: telephone, reel: reel, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -295,9 +346,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[10], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[10], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -314,6 +365,10 @@ export const __tests: Record<string, () => unknown> = {
       testOutils1;
       R.error("AssertionFailed", loc[2], "Automatic test for annuel: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testOutils1.avant.mensuel === BigInt(0)))) {
+      testOutils1;
+      R.error("AssertionFailed", loc[3], "Automatic test for mensuel: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testOutils1.telephone.applicable === true))) {
       testOutils1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
@@ -322,6 +377,10 @@ export const __tests: Record<string, () => unknown> = {
       testOutils1;
       R.error("AssertionFailed", loc[2], "Automatic test for annuel: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testOutils1.telephone.mensuel === BigInt(749)))) {
+      testOutils1;
+      R.error("AssertionFailed", loc[3], "Automatic test for mensuel: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testOutils1.reel.applicable === true))) {
       testOutils1;
       R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
@@ -329,6 +388,22 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testOutils1.reel.annuel === BigInt(4237)))) {
       testOutils1;
       R.error("AssertionFailed", loc[2], "Automatic test for annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testOutils1.reel.mensuel === BigInt(353)))) {
+      testOutils1;
+      R.error("AssertionFailed", loc[3], "Automatic test for mensuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testOutils1.grand.applicable === true))) {
+      testOutils1;
+      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testOutils1.grand.annuel === BigInt(3000000000)))) {
+      testOutils1;
+      R.error("AssertionFailed", loc[2], "Automatic test for annuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testOutils1.grand.mensuel === BigInt(250000000)))) {
+      testOutils1;
+      R.error("AssertionFailed", loc[3], "Automatic test for mensuel: inconsistency between interpreter and runtime detected");
     }
     testOutilsTest = testOutils1;
     return testOutilsTest;
