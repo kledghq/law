@@ -8,6 +8,34 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.58.0 - 2026-12-27
+
+### Added
+
+- A dispatch module of a form part now exports `formulaires`: the
+  `formulaire` of each millésime it uses, keyed by millésime.
+- Dispatch modules for the forms held in one millésime: `Rcm2777_declaration`,
+  `Ifu2561_feuillet`, `Ras2494_declaration`, `Releve2067_releve`,
+  `Remb2573_demande`, `Rad2039_declaration`, `Rci2069_credits`,
+  `Rci2069_mecenat`, `Cir2069a_credits`, `Bpf_cadre_c` to `Bpf_cadre_g`,
+  `Avis3514_avis` and `Demande3519_demande`, each with
+  `MillesimesDisponibles`; their types moved to `_types` modules, which the
+  millésime modules still export.
+- Results held in one millésime, dispatched with an assertion on the
+  millésimes that hold them and a `MillesimesDe<Scope>` scope: cadre F (CES),
+  the maritime transport contribution and the SME reduced rate of the 2065-SD;
+  `RevenuBrutSocial` and `CotisationsObligatoires` of the 2033-D-SD;
+  `F2050_2052.classementDesTravaux`. `F2050_2053.beneficeOuPerte` takes the
+  2026 lines as optional inputs and gives the 2025 totals as optional results.
+- `Cgi_289_b.delaiDeDepot`: the deadline of the European statements (CGI
+  ann. III art. 96 K and 96 N), from 2022.
+- `DepotDeLAnnexe` of the 3310-A-SD (2025, 2026): whether the annex goes with
+  the CA3 or is filed alone.
+- `Calendrier` in `Cibs_l433_70` and `Cibs_l433_103`: the return and due date
+  of the tax on waste, from 2026-03-01.
+- `Ordonnance_2025_1247_49.registreDesBiensCirculant`: whether the register of
+  goods movements is due, CGI 286 quater then CIBS L216-42 and L216-43.
+
 ## 0.57.0 - 2026-12-26
 
 ### Added
