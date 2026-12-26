@@ -34,54 +34,6 @@
       "types": "./dist/plan-comptable.d.ts",
       "default": "./dist/plan-comptable.js"
     },
-    "./commun": {
-      "types": "./dist/api/commun/index.d.ts",
-      "default": "./dist/api/commun/index.js"
-    },
-    "./calendrier": {
-      "types": "./dist/api/calendrier/index.d.ts",
-      "default": "./dist/api/calendrier/index.js"
-    },
-    "./tva": {
-      "types": "./dist/api/tva/index.d.ts",
-      "default": "./dist/api/tva/index.js"
-    },
-    "./impot-societes": {
-      "types": "./dist/api/impot-societes/index.d.ts",
-      "default": "./dist/api/impot-societes/index.js"
-    },
-    "./impot-revenu": {
-      "types": "./dist/api/impot-revenu/index.d.ts",
-      "default": "./dist/api/impot-revenu/index.js"
-    },
-    "./paie": {
-      "types": "./dist/api/paie/index.d.ts",
-      "default": "./dist/api/paie/index.js"
-    },
-    "./societes": {
-      "types": "./dist/api/societes/index.d.ts",
-      "default": "./dist/api/societes/index.js"
-    },
-    "./comptabilite": {
-      "types": "./dist/api/comptabilite/index.d.ts",
-      "default": "./dist/api/comptabilite/index.js"
-    },
-    "./formulaires": {
-      "types": "./dist/api/formulaires/index.d.ts",
-      "default": "./dist/api/formulaires/index.js"
-    },
-    "./fiscalite-locale": {
-      "types": "./dist/api/fiscalite-locale/index.d.ts",
-      "default": "./dist/api/fiscalite-locale/index.js"
-    },
-    "./taxes": {
-      "types": "./dist/api/taxes/index.d.ts",
-      "default": "./dist/api/taxes/index.js"
-    },
-    "./controle-fiscal": {
-      "types": "./dist/api/controle-fiscal/index.d.ts",
-      "default": "./dist/api/controle-fiscal/index.js"
-    },
     "./*": {
       "types": "./dist/modules/*.d.ts",
       "default": "./dist/modules/*.js"

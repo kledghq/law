@@ -45,6 +45,12 @@ describe('src/modules (scripts/modules.mjs)', () => {
     }
   }, 120_000)
 
+  it('is the only subpath of the package with the values and the PCG list of accounts', () => {
+    const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { exports: Record<string, { types: string; default: string }> }
+    expect(Object.keys(pkg.exports)).toEqual(['.', './valeurs', './plan-comptable', './*'])
+    expect(pkg.exports['./*']).toEqual({ types: './dist/modules/*.d.ts', default: './dist/modules/*.js' })
+  })
+
   it('exports each module as a namespace of the package', () => {
     expect(Cgi_219.impotSurLesSocietes).toBe(Is.impotSurLesSocietes)
     expect(typeof Cgi_293_b.texteApplicable).toBe('function')

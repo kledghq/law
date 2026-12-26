@@ -59,9 +59,10 @@ jobs:
           npm pack --dry-run
           node --input-type=module -e '
             const L = await import(process.cwd() + "/dist/index.js");
-            const r = L.maxPaymentDueDate({ asOf: "2026-01-10" });
-            if (!r.applicable) process.exit(1);
-            console.log("package loads:", r.version, r.maxDueDate);
+            const t = L.textInForce(L.Ccom_l441_10, "2026-01-10");
+            if (!t) process.exit(1);
+            const r = L.Ccom_l441_10.delaiMaximalPaiement({ dateAppreciationIn: L.date("2026-01-10"), facturePeriodiqueIn: false });
+            console.log("package loads:", t.version, JSON.stringify(r, (k, v) => (typeof v === "bigint" ? v.toString() : v)));
           '
 
       # Each subpath of "exports" is imported by the package name: from the
