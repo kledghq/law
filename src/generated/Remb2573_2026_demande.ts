@@ -17,273 +17,135 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as remb2573DemandeTypes from "./Remb2573_demande_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 151, 12, 151, 15, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P1 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 152, 12, 152, 24, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P2 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 153, 12, 153, 17, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P3 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 154, 12, 154, 15, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P4 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 155, 12, 155, 17, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P5 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 156, 12, 156, 19, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P6 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 157, 12, 157, 17, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P7 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 169, 12, 169, 18, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P8 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 170, 12, 170, 45, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P9 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 171, 12, 171, 28, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P10 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 172, 12, 172, 38, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P11 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 174, 12, 174, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P12 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 193, 12, 193, 28, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P13 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 194, 12, 194, 30, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P14 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 195, 12, 195, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P15 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 212, 12, 212, 32, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P16 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 213, 12, 213, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P17 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 229, 12, 229, 34, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P18 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 230, 12, 230, 40, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P19 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 231, 12, 231, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P20 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 241, 5, 248, 30, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P21 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 254, 5, 262, 30, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P22 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 264, 5, 309, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P23 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 267, 10, 267, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P24 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 272, 10, 272, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P25 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 274, 16, 274, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P26 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 279, 10, 279, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P27 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 281, 16, 281, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P28 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 286, 10, 286, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P29 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 288, 16, 288, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P30 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 293, 10, 293, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P31 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 295, 16, 295, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P32 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 300, 10, 300, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P33 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 302, 16, 302, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P34 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 310, 34, 310, 70, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P35 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 320, 5, 321, 73, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P36 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 321, 7, 321, 73, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P37 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 323, 5, 323, 32, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P38 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 323, 5, 324, 82, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P39 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 326, 5, 329, 12, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P40 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 328, 21, 328, 54, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P41 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 328, 23, 328, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P42 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 331, 5, 333, 71, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P43 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 333, 10, 333, 70, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P44 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 335, 27, 348, 4, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P45 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 336, 8, 336, 11, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P46 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 337, 8, 337, 20, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P47 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 338, 8, 338, 22, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P48 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 341, 8, 341, 26, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P49 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 342, 8, 342, 26, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P50 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 343, 8, 343, 24, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P51 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 344, 8, 344, 24, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P52 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 345, 8, 345, 21, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P53 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 346, 8, 346, 29, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P54 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 352, 5, 353, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P55 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 355, 5, 355, 82, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P56 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 357, 5, 358, 81, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P57 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 360, 5, 360, 67, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P58 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 362, 45, 362, 68, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P59 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 370, 5, 371, 60, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P60 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 373, 5, 373, 79, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P61 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 375, 45, 375, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P62 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 379, 5, 379, 79, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P63 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 380, 45, 380, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P64 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 384, 5, 384, 79, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P65 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 386, 5, 387, 75, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P66 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 388, 45, 388, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P67 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 734, 12, 734, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P68 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 740, 23, 753, 11, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P69 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 754, 3, 754, 63, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P70 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 754, 13, 754, 63, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P71 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 755, 3, 755, 33, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P72 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 756, 3, 756, 33, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P73 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 757, 3, 757, 48, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P74 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 758, 3, 758, 46, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P75 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 759, 3, 759, 38, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P76 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 760, 3, 760, 38, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P77 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 761, 3, 761, 47, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P78 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 765, 12, 765, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P79 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 771, 23, 784, 11, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P80 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 785, 3, 785, 43, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P81 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 785, 13, 785, 43, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P82 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 786, 3, 786, 34, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P83 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 787, 3, 787, 51, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P84 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 791, 12, 791, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P85 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 798, 23, 823, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P86 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 824, 3, 825, 82, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P87 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 824, 13, 825, 82, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P88 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 826, 3, 826, 90, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P89 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 826, 13, 826, 90, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P90 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 827, 3, 827, 59, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P91 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 828, 3, 828, 41, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P92 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 829, 3, 829, 45, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P93 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 830, 3, 830, 42, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P94 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 834, 12, 834, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P95 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 839, 23, 847, 11, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P96 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 848, 3, 848, 48, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P97 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 849, 3, 849, 35, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P98 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 850, 3, 850, 46, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P99 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 854, 12, 854, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P100 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 855, 12, 855, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P101 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 856, 12, 856, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P102 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 859, 23, 866, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P103 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 867, 3, 867, 35, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P104 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 868, 3, 868, 48, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P105 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 869, 23, 874, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P106 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 875, 3, 875, 46, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P107 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 876, 23, 881, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P108 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 882, 3, 882, 45, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-const $P109 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 883, 3, 883, 50, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
-
-export type NatureDeLaCreance =
-  | R.Enum<"AgricultureBiologique", R.Unit>
-  | R.Enum<"Famille", R.Unit>
-  | R.Enum<"FormationDesDirigeants", R.Unit>
-  | R.Enum<"JeuxVideo", R.Unit>
-  | R.Enum<"MetiersDArt", R.Unit>
-  | R.Enum<"ProductionAudiovisuelle", R.Unit>
-  | R.Enum<"ProductionCinematographique", R.Unit>
-  | R.Enum<"CinemaInternational", R.Unit>
-  | R.Enum<"ProductionPhonographique", R.Unit>
-  | R.Enum<"EcoPtzEtPtzPlus", R.Unit>
-  | R.Enum<"RachatParLesSalaries", R.Unit>
-  | R.Enum<"SpectaclesVivants", R.Unit>
-  | R.Enum<"InvestissementsProductifsOutreMer", R.Unit>
-  | R.Enum<"LogementSocialOutreMer", R.Unit>
-  | R.Enum<"RenovationEnergetiqueTertiaire", R.Unit>
-  | R.Enum<"RepresentationTheatrale", R.Unit>
-  | R.Enum<"CulturesSansGlyphosate", R.Unit>
-  | R.Enum<"HauteValeurEnvironnementale", R.Unit>
-  | R.Enum<"EditeursDOEuvresMusicales", R.Unit>
-  | R.Enum<"IndustrieVerte", R.Unit>
-  | R.Enum<"PretAvanceMutation", R.Unit>
-  | R.Enum<"CarburantsDAviationDurables", R.Unit>
-  | R.Enum<"ReportEnArriereDesDeficits", R.Unit>
-  | R.Enum<"CreditDImpotRecherche", R.Unit>
-  | R.Enum<"RechercheCollaborative", R.Unit>
-  | R.Enum<"CompetitiviteEtEmploi", R.Unit>
-  | R.Enum<"InvestissementsEnCorse", R.Unit>
-  | R.Enum<"LogementLocatifIntermediaire", R.Unit>
-  | R.Enum<"AutreCreance", R.Unit>;
-export const NatureDeLaCreance = {
-  AgricultureBiologique: (v: R.Unit): NatureDeLaCreance => R.inj("AgricultureBiologique", v, 0),
-  Famille: (v: R.Unit): NatureDeLaCreance => R.inj("Famille", v, 1),
-  FormationDesDirigeants: (v: R.Unit): NatureDeLaCreance => R.inj("FormationDesDirigeants", v, 2),
-  JeuxVideo: (v: R.Unit): NatureDeLaCreance => R.inj("JeuxVideo", v, 3),
-  MetiersDArt: (v: R.Unit): NatureDeLaCreance => R.inj("MetiersDArt", v, 4),
-  ProductionAudiovisuelle: (v: R.Unit): NatureDeLaCreance => R.inj("ProductionAudiovisuelle", v, 5),
-  ProductionCinematographique: (v: R.Unit): NatureDeLaCreance => R.inj("ProductionCinematographique", v, 6),
-  CinemaInternational: (v: R.Unit): NatureDeLaCreance => R.inj("CinemaInternational", v, 7),
-  ProductionPhonographique: (v: R.Unit): NatureDeLaCreance => R.inj("ProductionPhonographique", v, 8),
-  EcoPtzEtPtzPlus: (v: R.Unit): NatureDeLaCreance => R.inj("EcoPtzEtPtzPlus", v, 9),
-  RachatParLesSalaries: (v: R.Unit): NatureDeLaCreance => R.inj("RachatParLesSalaries", v, 10),
-  SpectaclesVivants: (v: R.Unit): NatureDeLaCreance => R.inj("SpectaclesVivants", v, 11),
-  InvestissementsProductifsOutreMer: (v: R.Unit): NatureDeLaCreance => R.inj("InvestissementsProductifsOutreMer", v, 12),
-  LogementSocialOutreMer: (v: R.Unit): NatureDeLaCreance => R.inj("LogementSocialOutreMer", v, 13),
-  RenovationEnergetiqueTertiaire: (v: R.Unit): NatureDeLaCreance => R.inj("RenovationEnergetiqueTertiaire", v, 14),
-  RepresentationTheatrale: (v: R.Unit): NatureDeLaCreance => R.inj("RepresentationTheatrale", v, 15),
-  CulturesSansGlyphosate: (v: R.Unit): NatureDeLaCreance => R.inj("CulturesSansGlyphosate", v, 16),
-  HauteValeurEnvironnementale: (v: R.Unit): NatureDeLaCreance => R.inj("HauteValeurEnvironnementale", v, 17),
-  EditeursDOEuvresMusicales: (v: R.Unit): NatureDeLaCreance => R.inj("EditeursDOEuvresMusicales", v, 18),
-  IndustrieVerte: (v: R.Unit): NatureDeLaCreance => R.inj("IndustrieVerte", v, 19),
-  PretAvanceMutation: (v: R.Unit): NatureDeLaCreance => R.inj("PretAvanceMutation", v, 20),
-  CarburantsDAviationDurables: (v: R.Unit): NatureDeLaCreance => R.inj("CarburantsDAviationDurables", v, 21),
-  ReportEnArriereDesDeficits: (v: R.Unit): NatureDeLaCreance => R.inj("ReportEnArriereDesDeficits", v, 22),
-  CreditDImpotRecherche: (v: R.Unit): NatureDeLaCreance => R.inj("CreditDImpotRecherche", v, 23),
-  RechercheCollaborative: (v: R.Unit): NatureDeLaCreance => R.inj("RechercheCollaborative", v, 24),
-  CompetitiviteEtEmploi: (v: R.Unit): NatureDeLaCreance => R.inj("CompetitiviteEtEmploi", v, 25),
-  InvestissementsEnCorse: (v: R.Unit): NatureDeLaCreance => R.inj("InvestissementsEnCorse", v, 26),
-  LogementLocatifIntermediaire: (v: R.Unit): NatureDeLaCreance => R.inj("LogementLocatifIntermediaire", v, 27),
-  AutreCreance: (v: R.Unit): NatureDeLaCreance => R.inj("AutreCreance", v, 28),
-} as const
-
-export type Motif =
-  | R.Enum<"AucunMotif", R.Unit>
-  | R.Enum<"JeuneEntrepriseInnovante", R.Unit>
-  | R.Enum<"PetiteOuMoyenneEntreprise", R.Unit>
-  | R.Enum<"EntrepriseNouvelle", R.Unit>;
-export const Motif = {
-  AucunMotif: (v: R.Unit): Motif => R.inj("AucunMotif", v, 0),
-  JeuneEntrepriseInnovante: (v: R.Unit): Motif => R.inj("JeuneEntrepriseInnovante", v, 1),
-  PetiteOuMoyenneEntreprise: (v: R.Unit): Motif => R.inj("PetiteOuMoyenneEntreprise", v, 2),
-  EntrepriseNouvelle: (v: R.Unit): Motif => R.inj("EntrepriseNouvelle", v, 3),
-} as const
-
-export type Procedure =
-  | R.Enum<"AucuneProcedure", R.Unit>
-  | R.Enum<"Conciliation", R.Unit>
-  | R.Enum<"Sauvegarde", R.Unit>
-  | R.Enum<"RedressementJudiciaire", R.Unit>
-  | R.Enum<"LiquidationJudiciaire", R.Unit>;
-export const Procedure = {
-  AucuneProcedure: (v: R.Unit): Procedure => R.inj("AucuneProcedure", v, 0),
-  Conciliation: (v: R.Unit): Procedure => R.inj("Conciliation", v, 1),
-  Sauvegarde: (v: R.Unit): Procedure => R.inj("Sauvegarde", v, 2),
-  RedressementJudiciaire: (v: R.Unit): Procedure => R.inj("RedressementJudiciaire", v, 3),
-  LiquidationJudiciaire: (v: R.Unit): Procedure => R.inj("LiquidationJudiciaire", v, 4),
-} as const
-
-export type CasDeRemboursement =
-  | R.Enum<"NonRemboursable", R.Unit>
-  | R.Enum<"NonReportableRestituable", R.Unit>
-  | R.Enum<"ReportablePeriodeEchue", R.Unit>
-  | R.Enum<"RestitutionImmediateEntreprise", R.Unit>
-  | R.Enum<"RestitutionImmediateEntrepriseEnDifficulte", R.Unit>;
-export const CasDeRemboursement = {
-  NonRemboursable: (v: R.Unit): CasDeRemboursement => R.inj("NonRemboursable", v, 0),
-  NonReportableRestituable: (v: R.Unit): CasDeRemboursement => R.inj("NonReportableRestituable", v, 1),
-  ReportablePeriodeEchue: (v: R.Unit): CasDeRemboursement => R.inj("ReportablePeriodeEchue", v, 2),
-  RestitutionImmediateEntreprise: (v: R.Unit): CasDeRemboursement => R.inj("RestitutionImmediateEntreprise", v, 3),
-  RestitutionImmediateEntrepriseEnDifficulte: (v: R.Unit): CasDeRemboursement => R.inj("RestitutionImmediateEntrepriseEnDifficulte", v, 4),
-} as const
-
-export interface Creance {
-  readonly nature: NatureDeLaCreance;
-  readonly anneeDOrigine: R.Integer;
-  readonly periodeDImputationEchue: boolean;
-  readonly motif: Motif;
-  readonly procedure: Procedure;
-  readonly dateDOuvertureDeLaProcedure: R.CDate;
-  readonly montant: R.Money;
-  readonly dateDeLaDemande: R.CDate;
-  readonly clotureDeLExerciceDeLOption: R.CDate;
-  readonly tauxDeLInteretLegal: R.Decimal;
-}
-
-export interface LigneRemplie {
-  readonly cas: CasDeRemboursement;
-  readonly remboursable: boolean;
-  readonly motifAServir: boolean;
-  readonly procedureAServir: boolean;
-  readonly debutDesInterets: R.CDate;
-  readonly finDesInterets: R.CDate;
-  readonly joursDInterets: R.Integer;
-  readonly interetLegal: R.Money;
-  readonly remboursementDemande: R.Money;
-}
+const $P0 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 57, 12, 57, 15, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P1 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 58, 12, 58, 24, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P2 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 59, 12, 59, 17, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P3 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 60, 12, 60, 15, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P4 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 61, 12, 61, 17, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P5 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 62, 12, 62, 19, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P6 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 63, 12, 63, 17, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P7 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 68, 12, 68, 18, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P8 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 69, 12, 69, 45, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P9 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 70, 12, 70, 28, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P10 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 71, 12, 71, 38, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P11 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 73, 12, 73, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P12 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 79, 12, 79, 28, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P13 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 80, 12, 80, 30, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P14 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 81, 12, 81, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P15 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 85, 12, 85, 32, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P16 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 86, 12, 86, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P17 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 90, 12, 90, 34, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P18 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 91, 12, 91, 40, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P19 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 92, 12, 92, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P20 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 102, 5, 109, 30, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P21 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 115, 5, 123, 30, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P22 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 125, 5, 170, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P23 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 128, 10, 128, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P24 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 133, 10, 133, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P25 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 135, 16, 135, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P26 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 140, 10, 140, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P27 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 142, 16, 142, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P28 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 147, 10, 147, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P29 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 149, 16, 149, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P30 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 154, 10, 154, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P31 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 156, 16, 156, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P32 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 161, 10, 161, 42, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P33 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 163, 16, 163, 48, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P34 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 171, 34, 171, 70, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P35 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 181, 5, 182, 73, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P36 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 182, 7, 182, 73, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P37 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 184, 5, 184, 32, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P38 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 184, 5, 185, 82, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P39 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 187, 5, 190, 12, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P40 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 189, 21, 189, 54, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P41 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 189, 23, 189, 35, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P42 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 192, 5, 194, 71, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P43 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 194, 10, 194, 70, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P44 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 196, 27, 209, 4, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P45 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 197, 8, 197, 11, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P46 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 198, 8, 198, 20, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P47 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 199, 8, 199, 22, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P48 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 202, 8, 202, 26, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P49 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 203, 8, 203, 26, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P50 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 204, 8, 204, 24, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P51 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 205, 8, 205, 24, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P52 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 206, 8, 206, 21, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P53 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 207, 8, 207, 29, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P54 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 213, 5, 214, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P55 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 216, 5, 216, 82, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P56 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 218, 5, 219, 81, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P57 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 221, 5, 221, 67, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P58 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 223, 45, 223, 68, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P59 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 231, 5, 232, 60, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P60 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 234, 5, 234, 79, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P61 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 236, 45, 236, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P62 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 240, 5, 240, 79, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P63 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 241, 45, 241, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P64 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 245, 5, 245, 79, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P65 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 247, 5, 248, 75, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P66 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 249, 45, 249, 65, ["Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P67 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 595, 12, 595, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P68 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 601, 23, 614, 11, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P69 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 615, 3, 615, 63, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P70 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 615, 13, 615, 63, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P71 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 616, 3, 616, 33, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P72 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 617, 3, 617, 33, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P73 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 618, 3, 618, 48, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P74 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 619, 3, 619, 46, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P75 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 620, 3, 620, 38, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P76 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 621, 3, 621, 38, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P77 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 622, 3, 622, 47, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P78 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 626, 12, 626, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P79 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 632, 23, 645, 11, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P80 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 646, 3, 646, 43, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P81 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 646, 13, 646, 43, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P82 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 647, 3, 647, 34, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P83 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 648, 3, 648, 51, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P84 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 652, 12, 652, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P85 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 659, 23, 684, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P86 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 685, 3, 686, 82, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P87 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 685, 13, 686, 82, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P88 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 687, 3, 687, 90, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P89 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 687, 13, 687, 90, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P90 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 688, 3, 688, 59, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P91 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 689, 3, 689, 41, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P92 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 690, 3, 690, 45, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P93 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 691, 3, 691, 42, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P94 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 695, 12, 695, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P95 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 700, 23, 708, 11, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P96 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 709, 3, 709, 48, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P97 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 710, 3, 710, 35, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P98 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 711, 3, 711, 46, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P99 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 715, 12, 715, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P100 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 716, 12, 716, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P101 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 717, 12, 717, 13, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P102 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 720, 23, 727, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P103 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 728, 3, 728, 35, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P104 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 729, 3, 729, 48, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P105 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 730, 23, 735, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P106 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 736, 3, 736, 46, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P107 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 737, 23, 742, 4, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P108 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 743, 3, 743, 45, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
+const $P109 = R.pos("formulaires/dgfip/2573_sd/2026/article_demande.catala_fr", 744, 3, 744, 50, ["Tests", "Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances"])
 
 export interface LigneDeDemande {
-  readonly cas: CasDeRemboursement;
+  readonly cas: remb2573DemandeTypes.CasDeRemboursement;
   readonly remboursable: boolean;
   readonly debut: R.CDate;
   readonly fin: R.CDate;
   readonly jours: R.Integer;
   readonly interet: R.Money;
-  readonly ligne: LigneRemplie;
-}
-
-export interface Imputation {
-  readonly montantAUtiliser: R.Money;
-  readonly dateDeLEcheance: R.CDate;
+  readonly ligne: remb2573DemandeTypes.LigneRemplie;
 }
 
 export interface Demande {
-  readonly lignes: readonly (LigneRemplie)[];
+  readonly lignes: readonly (remb2573DemandeTypes.LigneRemplie)[];
   readonly totalDesRemboursementsDemandes: R.Money;
   readonly totalAUtiliser: R.Money;
   readonly creancesNonRemboursables: R.Integer;
   readonly lignesAuDelaDuCadre: boolean;
-}
-
-export interface LigneDeCession {
-  readonly nature: NatureDeLaCreance;
-  readonly dateDeCloture: R.CDate;
-  readonly dateDeCession: R.CDate;
-  readonly montant: R.Money;
 }
 
 export interface Cession {
@@ -292,24 +154,9 @@ export interface Cession {
   readonly lignesAuDelaDuCadre: boolean;
 }
 
-export interface LigneDeTransfert {
-  readonly nature: NatureDeLaCreance;
-  readonly dateDeCloture: R.CDate;
-  readonly dateDuTransfert: R.CDate;
-  readonly montant: R.Money;
-}
-
 export interface Transferts {
   readonly totalDesTransferts: R.Money;
   readonly lignesAuDelaDuCadre: boolean;
-}
-
-export interface LigneDeReversement {
-  readonly nature: NatureDeLaCreance;
-  readonly dateDeCloture: R.CDate;
-  readonly dateDuTransfert: R.CDate;
-  readonly montant: R.Money;
-  readonly interetDeRetard: R.Money;
 }
 
 export interface Reversements {
@@ -319,11 +166,11 @@ export interface Reversements {
 }
 
 export interface TestReportEnArriereEnDifficulte {
-  readonly r: LigneRemplie;
+  readonly r: remb2573DemandeTypes.LigneRemplie;
 }
 
 export interface TestReportEnArriereEchu {
-  readonly r: LigneRemplie;
+  readonly r: remb2573DemandeTypes.LigneRemplie;
 }
 
 export interface TestCirPme {
@@ -331,7 +178,7 @@ export interface TestCirPme {
 }
 
 export interface TestInteretNul {
-  readonly r: LigneRemplie;
+  readonly r: remb2573DemandeTypes.LigneRemplie;
 }
 
 export interface TestCadresIIaIV {
@@ -341,24 +188,24 @@ export interface TestCadresIIaIV {
 }
 
 export interface LigneDeDemandeIn {
-  readonly creanceIn: Creance;
+  readonly creanceIn: remb2573DemandeTypes.Creance;
 }
 
 export interface DemandeIn {
-  readonly creancesIn: readonly (Creance)[];
-  readonly imputationsIn: readonly (Imputation)[];
+  readonly creancesIn: readonly (remb2573DemandeTypes.Creance)[];
+  readonly imputationsIn: readonly (remb2573DemandeTypes.Imputation)[];
 }
 
 export interface CessionIn {
-  readonly lignesIn: readonly (LigneDeCession)[];
+  readonly lignesIn: readonly (remb2573DemandeTypes.LigneDeCession)[];
 }
 
 export interface TransfertsIn {
-  readonly lignesIn: readonly (LigneDeTransfert)[];
+  readonly lignesIn: readonly (remb2573DemandeTypes.LigneDeTransfert)[];
 }
 
 export interface ReversementsIn {
-  readonly lignesIn: readonly (LigneDeReversement)[];
+  readonly lignesIn: readonly (remb2573DemandeTypes.LigneDeReversement)[];
 }
 
 export interface TestReportEnArriereEnDifficulteIn {
@@ -379,24 +226,24 @@ export interface TestCadresIIaIVIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109];
 
 export function ligneDeDemande(ligneDeDemandeIn: LigneDeDemandeIn): LigneDeDemande {
-  let creance!: Creance;
+  let creance!: remb2573DemandeTypes.Creance;
   let restitutionImmediateEntreprise!: R.Option<readonly [boolean, R.SourcePosition]>;
   let restitutionImmediateEntreprise__1!: boolean;
-  let restitutionImmediateEntreprise1!: Motif;
+  let restitutionImmediateEntreprise1!: remb2573DemandeTypes.Motif;
   let restitutionImmediateEntreprise__2!: boolean;
-  let restitutionImmediateEntreprise2!: NatureDeLaCreance;
+  let restitutionImmediateEntreprise2!: remb2573DemandeTypes.NatureDeLaCreance;
   let restitutionImmediateDifficulte!: R.Option<readonly [boolean, R.SourcePosition]>;
   let restitutionImmediateDifficulte__1!: boolean;
-  let restitutionImmediateDifficulte1!: Procedure;
+  let restitutionImmediateDifficulte1!: remb2573DemandeTypes.Procedure;
   let restitutionImmediateDifficulte__2!: boolean;
-  let restitutionImmediateDifficulte2!: NatureDeLaCreance;
-  let cas!: CasDeRemboursement;
-  let cas__1!: CasDeRemboursement;
-  let cas1!: NatureDeLaCreance;
+  let restitutionImmediateDifficulte2!: remb2573DemandeTypes.NatureDeLaCreance;
+  let cas!: remb2573DemandeTypes.CasDeRemboursement;
+  let cas__1!: remb2573DemandeTypes.CasDeRemboursement;
+  let cas1!: remb2573DemandeTypes.NatureDeLaCreance;
   let cas1__1!: boolean;
   let arg!: any;
   let cas1__2!: boolean;
-  let cas__2!: R.Option<readonly [CasDeRemboursement, R.SourcePosition]>;
+  let cas__2!: R.Option<readonly [remb2573DemandeTypes.CasDeRemboursement, R.SourcePosition]>;
   let remboursable!: boolean;
   let remboursable__1!: boolean;
   let remboursable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
@@ -408,15 +255,15 @@ export function ligneDeDemande(ligneDeDemandeIn: LigneDeDemandeIn): LigneDeDeman
   let jours__1!: R.Integer;
   let jours1!: boolean;
   let jours1__1!: boolean;
-  let jours11!: NatureDeLaCreance;
+  let jours11!: remb2573DemandeTypes.NatureDeLaCreance;
   let jours__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let interet!: R.Money;
   let interet__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let ligne!: LigneRemplie;
+  let ligne!: remb2573DemandeTypes.LigneRemplie;
   let ligne__1!: boolean;
   let ligne__2!: boolean;
   let ligne__3!: R.Money;
-  let ligne__4!: R.Option<readonly [LigneRemplie, R.SourcePosition]>;
+  let ligne__4!: R.Option<readonly [remb2573DemandeTypes.LigneRemplie, R.SourcePosition]>;
   creance = ligneDeDemandeIn.creanceIn;
   restitutionImmediateEntreprise1 = creance.motif;
   if (restitutionImmediateEntreprise1.tag === "AucunMotif") {
@@ -1076,26 +923,26 @@ export function ligneDeDemande(ligneDeDemandeIn: LigneDeDemandeIn): LigneDeDeman
 }
 
 export function demande(demandeIn: DemandeIn): Demande {
-  let creances!: readonly (Creance)[];
-  let imputations!: readonly (Imputation)[];
-  let lignes!: readonly (LigneRemplie)[];
-  let lignes__1!: ((a0: Creance) => LigneRemplie);
-  let lignes__2!: R.Option<readonly [readonly (LigneRemplie)[], R.SourcePosition]>;
+  let creances!: readonly (remb2573DemandeTypes.Creance)[];
+  let imputations!: readonly (remb2573DemandeTypes.Imputation)[];
+  let lignes!: readonly (remb2573DemandeTypes.LigneRemplie)[];
+  let lignes__1!: ((a0: remb2573DemandeTypes.Creance) => remb2573DemandeTypes.LigneRemplie);
+  let lignes__2!: R.Option<readonly [readonly (remb2573DemandeTypes.LigneRemplie)[], R.SourcePosition]>;
   let arg!: any;
   let totalDesRemboursementsDemandes!: R.Money;
-  let totalDesRemboursementsDemandes__1!: ((a0: LigneRemplie) => R.Money);
+  let totalDesRemboursementsDemandes__1!: ((a0: remb2573DemandeTypes.LigneRemplie) => R.Money);
   let totalDesRemboursementsDemandes__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalAUtiliser!: R.Money;
-  let totalAUtiliser__1!: ((a0: Imputation) => R.Money);
+  let totalAUtiliser__1!: ((a0: remb2573DemandeTypes.Imputation) => R.Money);
   let totalAUtiliser__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let creancesNonRemboursables!: R.Integer;
-  let creancesNonRemboursables__1!: ((a0: LigneRemplie) => boolean);
+  let creancesNonRemboursables__1!: ((a0: remb2573DemandeTypes.LigneRemplie) => boolean);
   let creancesNonRemboursables__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let lignesAuDelaDuCadre!: boolean;
   let lignesAuDelaDuCadre__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   creances = demandeIn.creancesIn;
   imputations = demandeIn.imputationsIn;
-  lignes__1 = (c: Creance): LigneRemplie => {
+  lignes__1 = (c: remb2573DemandeTypes.Creance): remb2573DemandeTypes.LigneRemplie => {
                 let result!: LigneDeDemande;
                 let result1!: LigneDeDemande;
                 result = ligneDeDemande({ creanceIn: c });
@@ -1110,7 +957,7 @@ export function demande(demandeIn: DemandeIn): Demande {
     arg = lignes__2.value;
     lignes = arg[0];
   }
-  totalDesRemboursementsDemandes__1 = (l: LigneRemplie): R.Money => {
+  totalDesRemboursementsDemandes__1 = (l: remb2573DemandeTypes.LigneRemplie): R.Money => {
                                         return l.remboursementDemande;
   };
   totalDesRemboursementsDemandes__2 = R.present([moneyFr.somme(R.map(totalDesRemboursementsDemandes__1, lignes)), loc[55]] as const);
@@ -1121,7 +968,7 @@ export function demande(demandeIn: DemandeIn): Demande {
     arg = totalDesRemboursementsDemandes__2.value;
     totalDesRemboursementsDemandes = arg[0];
   }
-  totalAUtiliser__1 = (i: Imputation): R.Money => {
+  totalAUtiliser__1 = (i: remb2573DemandeTypes.Imputation): R.Money => {
                         return R.roundMoney(i.montantAUtiliser);
   };
   totalAUtiliser__2 = R.present([moneyFr.somme(R.map(totalAUtiliser__1, imputations)), loc[56]] as const);
@@ -1132,7 +979,7 @@ export function demande(demandeIn: DemandeIn): Demande {
     arg = totalAUtiliser__2.value;
     totalAUtiliser = arg[0];
   }
-  creancesNonRemboursables__1 = (l__1: LigneRemplie): boolean => {
+  creancesNonRemboursables__1 = (l__1: remb2573DemandeTypes.LigneRemplie): boolean => {
                                   return (!l__1.remboursable);
   };
   creancesNonRemboursables__2 = R.present([R.length(R.filter(creancesNonRemboursables__1, lignes)), loc[57]] as const);
@@ -1155,20 +1002,20 @@ export function demande(demandeIn: DemandeIn): Demande {
 }
 
 export function cession(cessionIn: CessionIn): Cession {
-  let lignes!: readonly (LigneDeCession)[];
+  let lignes!: readonly (remb2573DemandeTypes.LigneDeCession)[];
   let cessionPossible!: boolean;
-  let cessionPossible__1!: ((a0: LigneDeCession) => boolean);
+  let cessionPossible__1!: ((a0: remb2573DemandeTypes.LigneDeCession) => boolean);
   let cessionPossible__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let arg!: any;
   let totalDesCessions!: R.Money;
-  let totalDesCessions__1!: ((a0: LigneDeCession) => R.Money);
+  let totalDesCessions__1!: ((a0: remb2573DemandeTypes.LigneDeCession) => R.Money);
   let totalDesCessions__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let lignesAuDelaDuCadre!: boolean;
   let lignesAuDelaDuCadre__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   lignes = cessionIn.lignesIn;
-  cessionPossible__1 = (l: LigneDeCession): boolean => {
+  cessionPossible__1 = (l: remb2573DemandeTypes.LigneDeCession): boolean => {
                          let cessionPossible1!: boolean;
-                         let cessionPossible1__1!: NatureDeLaCreance;
+                         let cessionPossible1__1!: remb2573DemandeTypes.NatureDeLaCreance;
                          cessionPossible1__1 = l.nature;
                          if (cessionPossible1__1.tag === "AgricultureBiologique") {
                            cessionPossible1 = false;
@@ -1267,7 +1114,7 @@ export function cession(cessionIn: CessionIn): Cession {
     arg = cessionPossible__2.value;
     cessionPossible = arg[0];
   }
-  totalDesCessions__1 = (l__1: LigneDeCession): R.Money => {
+  totalDesCessions__1 = (l__1: remb2573DemandeTypes.LigneDeCession): R.Money => {
                           return R.roundMoney(l__1.montant);
   };
   totalDesCessions__2 = R.present([moneyFr.somme(R.map(totalDesCessions__1, lignes)), loc[60]] as const);
@@ -1290,15 +1137,15 @@ export function cession(cessionIn: CessionIn): Cession {
 }
 
 export function transferts(transfertsIn: TransfertsIn): Transferts {
-  let lignes!: readonly (LigneDeTransfert)[];
+  let lignes!: readonly (remb2573DemandeTypes.LigneDeTransfert)[];
   let totalDesTransferts!: R.Money;
-  let totalDesTransferts__1!: ((a0: LigneDeTransfert) => R.Money);
+  let totalDesTransferts__1!: ((a0: remb2573DemandeTypes.LigneDeTransfert) => R.Money);
   let totalDesTransferts__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: any;
   let lignesAuDelaDuCadre!: boolean;
   let lignesAuDelaDuCadre__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   lignes = transfertsIn.lignesIn;
-  totalDesTransferts__1 = (l: LigneDeTransfert): R.Money => {
+  totalDesTransferts__1 = (l: remb2573DemandeTypes.LigneDeTransfert): R.Money => {
                             return R.roundMoney(l.montant);
   };
   totalDesTransferts__2 = R.present([moneyFr.somme(R.map(totalDesTransferts__1, lignes)), loc[62]] as const);
@@ -1321,18 +1168,18 @@ export function transferts(transfertsIn: TransfertsIn): Transferts {
 }
 
 export function reversements(reversementsIn: ReversementsIn): Reversements {
-  let lignes!: readonly (LigneDeReversement)[];
+  let lignes!: readonly (remb2573DemandeTypes.LigneDeReversement)[];
   let totalDesReversements!: R.Money;
-  let totalDesReversements__1!: ((a0: LigneDeReversement) => R.Money);
+  let totalDesReversements__1!: ((a0: remb2573DemandeTypes.LigneDeReversement) => R.Money);
   let totalDesReversements__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: any;
   let totalDesInteretsDeRetard!: R.Money;
-  let totalDesInteretsDeRetard__1!: ((a0: LigneDeReversement) => R.Money);
+  let totalDesInteretsDeRetard__1!: ((a0: remb2573DemandeTypes.LigneDeReversement) => R.Money);
   let totalDesInteretsDeRetard__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let lignesAuDelaDuCadre!: boolean;
   let lignesAuDelaDuCadre__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   lignes = reversementsIn.lignesIn;
-  totalDesReversements__1 = (l: LigneDeReversement): R.Money => {
+  totalDesReversements__1 = (l: remb2573DemandeTypes.LigneDeReversement): R.Money => {
                               return R.roundMoney(l.montant);
   };
   totalDesReversements__2 = R.present([moneyFr.somme(R.map(totalDesReversements__1, lignes)), loc[64]] as const);
@@ -1343,7 +1190,7 @@ export function reversements(reversementsIn: ReversementsIn): Reversements {
     arg = totalDesReversements__2.value;
     totalDesReversements = arg[0];
   }
-  totalDesInteretsDeRetard__1 = (l__1: LigneDeReversement): R.Money => {
+  totalDesInteretsDeRetard__1 = (l__1: remb2573DemandeTypes.LigneDeReversement): R.Money => {
                                   return R.roundMoney(l__1.interetDeRetard);
   };
   totalDesInteretsDeRetard__2 = R.present([moneyFr.somme(R.map(totalDesInteretsDeRetard__1, lignes)), loc[65]] as const);
@@ -1366,11 +1213,11 @@ export function reversements(reversementsIn: ReversementsIn): Reversements {
 }
 
 export function testReportEnArriereEnDifficulte(testReportEnArriereEnDifficulteIn: TestReportEnArriereEnDifficulteIn): TestReportEnArriereEnDifficulte {
-  let r!: LigneRemplie;
+  let r!: remb2573DemandeTypes.LigneRemplie;
   let result!: LigneDeDemande;
   let result1!: LigneDeDemande;
-  let r__1!: R.Option<readonly [LigneRemplie, R.SourcePosition]>;
-  let arg!: readonly [LigneRemplie, R.SourcePosition];
+  let r__1!: R.Option<readonly [remb2573DemandeTypes.LigneRemplie, R.SourcePosition]>;
+  let arg!: readonly [remb2573DemandeTypes.LigneRemplie, R.SourcePosition];
   result = ligneDeDemande({ creanceIn: { nature: R.inj("ReportEnArriereDesDeficits", R.UNIT, 22), anneeDOrigine: BigInt(2023), periodeDImputationEchue: false, motif: R.inj("AucunMotif", R.UNIT, 0), procedure: R.inj("RedressementJudiciaire", R.UNIT, 3), dateDOuvertureDeLaProcedure: R.date(2026, 2, 1), montant: BigInt(10000000), dateDeLaDemande: R.date(2026, 3, 15), clotureDeLExerciceDeLOption: R.date(2023, 12, 31), tauxDeLInteretLegal: R.Decimal.of("3/100") } });
   result1 = { cas: result.cas, remboursable: result.remboursable, debut: result.debut, fin: result.fin, jours: result.jours, interet: result.interet, ligne: result.ligne };
   r__1 = R.present([result1.ligne, loc[68]] as const);
@@ -1417,11 +1264,11 @@ export function testReportEnArriereEnDifficulte(testReportEnArriereEnDifficulteI
 }
 
 export function testReportEnArriereEchu(testReportEnArriereEchuIn: TestReportEnArriereEchuIn): TestReportEnArriereEchu {
-  let r!: LigneRemplie;
+  let r!: remb2573DemandeTypes.LigneRemplie;
   let result!: LigneDeDemande;
   let result1!: LigneDeDemande;
-  let r__1!: R.Option<readonly [LigneRemplie, R.SourcePosition]>;
-  let arg!: readonly [LigneRemplie, R.SourcePosition];
+  let r__1!: R.Option<readonly [remb2573DemandeTypes.LigneRemplie, R.SourcePosition]>;
+  let arg!: readonly [remb2573DemandeTypes.LigneRemplie, R.SourcePosition];
   result = ligneDeDemande({ creanceIn: { nature: R.inj("ReportEnArriereDesDeficits", R.UNIT, 22), anneeDOrigine: BigInt(2020), periodeDImputationEchue: true, motif: R.inj("AucunMotif", R.UNIT, 0), procedure: R.inj("AucuneProcedure", R.UNIT, 0), dateDOuvertureDeLaProcedure: R.date(2026, 1, 1), montant: BigInt(3000000040), dateDeLaDemande: R.date(2026, 3, 15), clotureDeLExerciceDeLOption: R.date(2020, 12, 31), tauxDeLInteretLegal: R.Decimal.of("3/100") } });
   result1 = { cas: result.cas, remboursable: result.remboursable, debut: result.debut, fin: result.fin, jours: result.jours, interet: result.interet, ligne: result.ligne };
   r__1 = R.present([result1.ligne, loc[79]] as const);
@@ -1453,8 +1300,8 @@ export function testCirPme(testCirPmeIn: TestCirPmeIn): TestCirPme {
   let result1!: Demande;
   let r__1!: R.Option<readonly [Demande, R.SourcePosition]>;
   let arg!: readonly [Demande, R.SourcePosition];
-  let testCirPme__1!: ((a0: LigneRemplie) => CasDeRemboursement);
-  let testCirPme__2!: ((a0: LigneRemplie) => boolean);
+  let testCirPme__1!: ((a0: remb2573DemandeTypes.LigneRemplie) => remb2573DemandeTypes.CasDeRemboursement);
+  let testCirPme__2!: ((a0: remb2573DemandeTypes.LigneRemplie) => boolean);
   result = demande({ creancesIn: [{ nature: R.inj("CreditDImpotRecherche", R.UNIT, 23), anneeDOrigine: BigInt(2025), periodeDImputationEchue: false, motif: R.inj("PetiteOuMoyenneEntreprise", R.UNIT, 2), procedure: R.inj("AucuneProcedure", R.UNIT, 0), dateDOuvertureDeLaProcedure: R.date(2026, 1, 1), montant: BigInt(4200050), dateDeLaDemande: R.date(2026, 5, 15), clotureDeLExerciceDeLOption: R.date(2025, 12, 31), tauxDeLInteretLegal: R.Decimal.of("0") }, { nature: R.inj("Famille", R.UNIT, 1), anneeDOrigine: BigInt(2025), periodeDImputationEchue: false, motif: R.inj("AucunMotif", R.UNIT, 0), procedure: R.inj("AucuneProcedure", R.UNIT, 0), dateDOuvertureDeLaProcedure: R.date(2026, 1, 1), montant: BigInt(300000), dateDeLaDemande: R.date(2026, 5, 15), clotureDeLExerciceDeLOption: R.date(2025, 12, 31), tauxDeLInteretLegal: R.Decimal.of("0") }, { nature: R.inj("ReportEnArriereDesDeficits", R.UNIT, 22), anneeDOrigine: BigInt(2024), periodeDImputationEchue: false, motif: R.inj("PetiteOuMoyenneEntreprise", R.UNIT, 2), procedure: R.inj("AucuneProcedure", R.UNIT, 0), dateDOuvertureDeLaProcedure: R.date(2026, 1, 1), montant: BigInt(1000000), dateDeLaDemande: R.date(2026, 5, 15), clotureDeLExerciceDeLOption: R.date(2024, 12, 31), tauxDeLInteretLegal: R.Decimal.of("3/100") }], imputationsIn: [{ montantAUtiliser: BigInt(150000), dateDeLEcheance: R.date(2026, 6, 15) }] });
   result1 = { lignes: result.lignes, totalDesRemboursementsDemandes: result.totalDesRemboursementsDemandes, totalAUtiliser: result.totalAUtiliser, creancesNonRemboursables: result.creancesNonRemboursables, lignesAuDelaDuCadre: result.lignesAuDelaDuCadre };
   r__1 = R.present([result1, loc[85]] as const);
@@ -1465,14 +1312,14 @@ export function testCirPme(testCirPmeIn: TestCirPmeIn): TestCirPme {
     arg = r__1.value;
     r = arg[0];
   }
-  testCirPme__1 = (l: LigneRemplie): CasDeRemboursement => {
+  testCirPme__1 = (l: remb2573DemandeTypes.LigneRemplie): remb2573DemandeTypes.CasDeRemboursement => {
                     return l.cas;
   };
   if ((!R.eq(loc[87], R.map(testCirPme__1, r.lignes), [R.inj("RestitutionImmediateEntreprise", R.UNIT, 3), R.inj("NonReportableRestituable", R.UNIT, 1), R.inj("NonRemboursable", R.UNIT, 0)]))) {
     r;
     R.error("AssertionFailed", loc[86]);
   }
-  testCirPme__2 = (l__1: LigneRemplie): boolean => {
+  testCirPme__2 = (l__1: remb2573DemandeTypes.LigneRemplie): boolean => {
                     return l__1.motifAServir;
   };
   if ((!R.eq(loc[89], R.map(testCirPme__2, r.lignes), [true, false, false]))) {
@@ -1499,11 +1346,11 @@ export function testCirPme(testCirPmeIn: TestCirPmeIn): TestCirPme {
 }
 
 export function testInteretNul(testInteretNulIn: TestInteretNulIn): TestInteretNul {
-  let r!: LigneRemplie;
+  let r!: remb2573DemandeTypes.LigneRemplie;
   let result!: LigneDeDemande;
   let result1!: LigneDeDemande;
-  let r__1!: R.Option<readonly [LigneRemplie, R.SourcePosition]>;
-  let arg!: readonly [LigneRemplie, R.SourcePosition];
+  let r__1!: R.Option<readonly [remb2573DemandeTypes.LigneRemplie, R.SourcePosition]>;
+  let arg!: readonly [remb2573DemandeTypes.LigneRemplie, R.SourcePosition];
   result = ligneDeDemande({ creanceIn: { nature: R.inj("ReportEnArriereDesDeficits", R.UNIT, 22), anneeDOrigine: BigInt(2021), periodeDImputationEchue: false, motif: R.inj("AucunMotif", R.UNIT, 0), procedure: R.inj("Sauvegarde", R.UNIT, 2), dateDOuvertureDeLaProcedure: R.date(2026, 11, 1), montant: BigInt(500000), dateDeLaDemande: R.date(2026, 12, 10), clotureDeLExerciceDeLOption: R.date(2021, 12, 31), tauxDeLInteretLegal: R.Decimal.of("1/20") } });
   result1 = { cas: result.cas, remboursable: result.remboursable, debut: result.debut, fin: result.fin, jours: result.jours, interet: result.interet, ligne: result.ligne };
   r__1 = R.present([result1.ligne, loc[95]] as const);
@@ -1795,3 +1642,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Remb2573_demande_types.js'

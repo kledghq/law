@@ -1,5 +1,7 @@
 > Module Remb2573_2026_demande
 
+> Usage de Remb2573_demande_types
+
 ## Formulaire n° 2573-SD 2026, demande : Demande de remboursement, transfert et reversement de créances
 
 _Cerfa n° 12486*18, notice n° 2573-SD, page 3 du formulaire, impots.gouv.fr, retrieved 2026-12-14: 2573-sd_5287.pdf, pages 1 à 2; 2573-sd_5287.pdf, page 3._
@@ -48,184 +50,43 @@ utiliser, date de l'échéance), les SIREN et dates des cadres II à IV, et
 l'intérêt de retard d'un reversement.
 
 ```catala-metadata
-# « I – nature de la créance » : les créances que les précisions du cadre I
-# nomment.
-déclaration énumération NatureDeLaCréance:
-  # Cas généraux, 1 : créances non reportables restituables dès l'exercice.
-  -- AgricultureBiologique
-  -- Famille
-  -- FormationDesDirigeants
-  -- JeuxVidéo
-  -- MétiersDArt
-  -- ProductionAudiovisuelle
-  -- ProductionCinématographique
-  -- CinémaInternational
-  -- ProductionPhonographique
-  -- ÉcoPtzEtPtzPlus
-  -- RachatParLesSalariés
-  -- SpectaclesVivants
-  -- InvestissementsProductifsOutreMer
-  -- LogementSocialOutreMer
-  -- RénovationÉnergétiqueTertiaire
-  -- ReprésentationThéâtrale
-  -- CulturesSansGlyphosate
-  -- HauteValeurEnvironnementale
-  -- ÉditeursDŒuvresMusicales
-  -- IndustrieVerte
-  -- PrêtAvanceMutation
-  -- CarburantsDAviationDurables
-  # Cas généraux, 2 : créances reportables.
-  -- ReportEnArrièreDesDéficits
-  -- CréditDImpôtRecherche
-  -- RechercheCollaborative
-  -- CompétitivitéEtEmploi
-  -- InvestissementsEnCorse
-  -- LogementLocatifIntermédiaire
-  # Toute autre créance : les précisions du cadre I n'en prévoient pas le
-  # remboursement.
-  -- AutreCréance
-
-# « I – motif de la demande » : jeune entreprise innovante (JEI), PME au
-# sens de la réglementation européenne (PME), entreprise nouvelle (ENN).
-déclaration énumération Motif:
-  -- AucunMotif
-  -- JeuneEntrepriseInnovante
-  -- PetiteOuMoyenneEntreprise
-  -- EntrepriseNouvelle
-
-# « I – nature de la procédure ».
-déclaration énumération Procédure:
-  -- AucuneProcédure
-  -- Conciliation
-  -- Sauvegarde
-  -- RedressementJudiciaire
-  -- LiquidationJudiciaire
-
-déclaration énumération CasDeRemboursement:
-  -- NonRemboursable
-  -- NonReportableRestituable
-  -- ReportablePériodeÉchue
-  -- RestitutionImmédiateEntreprise
-  -- RestitutionImmédiateEntrepriseEnDifficulté
-
-# Une ligne du cadre I, telle que le déclarant la donne.
-déclaration structure Créance:
-  # I – nature de la créance, I – année d'origine de la créance.
-  donnée nature contenu NatureDeLaCréance
-  donnée année_d_origine contenu entier
-  # Créance reportable dont la période d'imputation est arrivée à échéance.
-  donnée période_d_imputation_échue contenu booléen
-  donnée motif contenu Motif
-  donnée procédure contenu Procédure
-  # I – date d'ouverture de la procédure.
-  donnée date_d_ouverture_de_la_procédure contenu date
-  # Créance restant à imputer, dont le remboursement est demandé.
-  donnée montant contenu argent
-  # Date de la demande ; clôture de l'exercice au titre duquel l'option du
-  # report en arrière a été exercée ; taux de l'intérêt légal applicable le
-  # mois suivant la demande.
-  donnée date_de_la_demande contenu date
-  donnée clôture_de_l_exercice_de_l_option contenu date
-  donnée taux_de_l_intérêt_légal contenu décimal
-
-# Les cases d'une ligne du cadre I, en euros.
-déclaration structure LigneRemplie:
-  donnée cas contenu CasDeRemboursement
-  donnée remboursable contenu booléen
-  # Les colonnes à servir : « I – motif de la demande », « I – nature de la
-  # procédure » et « I – date d'ouverture de la procédure ».
-  donnée motif_à_servir contenu booléen
-  donnée procédure_à_servir contenu booléen
-  donnée début_des_intérêts contenu date
-  donnée fin_des_intérêts contenu date
-  donnée jours_d_intérêts contenu entier
-  # I – montant de l'intérêt légal.
-  donnée intérêt_légal contenu argent
-  # I – montant du remboursement demandé.
-  donnée remboursement_demandé contenu argent
-
 déclaration champ d'application LigneDeDemande:
-  entrée créance contenu Créance
+  entrée créance contenu Remb2573_demande_types.Créance
   interne restitution_immédiate_entreprise contenu booléen
   interne restitution_immédiate_difficulté contenu booléen
-  résultat cas contenu CasDeRemboursement
+  résultat cas contenu Remb2573_demande_types.CasDeRemboursement
   résultat remboursable contenu booléen
   résultat début contenu date
   résultat fin contenu date
   résultat jours contenu entier
   résultat intérêt contenu argent
-  résultat ligne contenu LigneRemplie
-
-# « Demande d'imputation sur échéance future » : I – typologie d'impôt ou
-# taxe (l'impôt ou la taxe sur l'échéance duquel la créance s'impute), I –
-# montant à utiliser, I – date de l'échéance.
-déclaration structure Imputation:
-  donnée montant_à_utiliser contenu argent
-  donnée date_de_l_échéance contenu date
+  résultat ligne contenu Remb2573_demande_types.LigneRemplie
 
 déclaration champ d'application Demande:
-  entrée créances contenu liste de Créance
-  entrée imputations contenu liste de Imputation
-  résultat lignes contenu liste de LigneRemplie
+  entrée créances contenu liste de Remb2573_demande_types.Créance
+  entrée imputations contenu liste de Remb2573_demande_types.Imputation
+  résultat lignes contenu liste de Remb2573_demande_types.LigneRemplie
   résultat total_des_remboursements_demandés contenu argent
   résultat total_à_utiliser contenu argent
   résultat créances_non_remboursables contenu entier
   # Le cadre I imprime 10 lignes.
   résultat lignes_au_delà_du_cadre contenu booléen
 
-# Cadre II, une ligne : II – SIREN de la société tête de groupe (la société
-# mère quand la filiale dépose, la filiale quand la mère dépose), II – SIREN
-# de la société à l'origine de la créance (la société entrée dans le
-# groupe) ; ces numéros sont laissés au déclarant.
-déclaration structure LigneDeCession:
-  donnée nature contenu NatureDeLaCréance
-  # II – date de clôture de l'exercice de détermination de la créance née
-  # du report en arrière de déficit ; II – date de cession de la créance.
-  donnée date_de_clôture contenu date
-  donnée date_de_cession contenu date
-  # II – montant de la cession.
-  donnée montant contenu argent
-
 déclaration champ d'application Cession:
-  entrée lignes contenu liste de LigneDeCession
+  entrée lignes contenu liste de Remb2573_demande_types.LigneDeCession
   # Seule une créance de report en arrière peut être cédée (article 223 G,
   # 3).
   résultat cession_possible contenu booléen
   résultat total_des_cessions contenu argent
   résultat lignes_au_delà_du_cadre contenu booléen
 
-# Cadre III, une ligne : III – SIREN de la société absorbante (ou
-# bénéficiaire des apports), III – SIREN de la société à l'origine de la
-# créance (l'absorbée ou l'apporteuse), laissés au déclarant.
-déclaration structure LigneDeTransfert:
-  # III – nature du crédit, de la créance ou de la réduction d'impôt.
-  donnée nature contenu NatureDeLaCréance
-  # III – date de clôture de l'exercice de détermination du crédit ; III –
-  # date du transfert de la créance.
-  donnée date_de_clôture contenu date
-  donnée date_du_transfert contenu date
-  # III – montant du transfert.
-  donnée montant contenu argent
-
 déclaration champ d'application Transferts:
-  entrée lignes contenu liste de LigneDeTransfert
+  entrée lignes contenu liste de Remb2573_demande_types.LigneDeTransfert
   résultat total_des_transferts contenu argent
   résultat lignes_au_delà_du_cadre contenu booléen
 
-déclaration structure LigneDeReversement:
-  # IV – nature du crédit, de la créance ou de la réduction d'impôt.
-  donnée nature contenu NatureDeLaCréance
-  # IV – date de clôture de l'exercice de détermination du crédit ; IV –
-  # date du transfert de la créance.
-  donnée date_de_clôture contenu date
-  donnée date_du_transfert contenu date
-  # IV – montant du reversement ; IV – intérêt de retard (son taux et son
-  # décompte sont laissés au déclarant).
-  donnée montant contenu argent
-  donnée intérêt_de_retard contenu argent
-
 déclaration champ d'application Reversements:
-  entrée lignes contenu liste de LigneDeReversement
+  entrée lignes contenu liste de Remb2573_demande_types.LigneDeReversement
   résultat total_des_reversements contenu argent
   résultat total_des_intérêts_de_retard contenu argent
   résultat lignes_au_delà_du_cadre contenu booléen
@@ -332,7 +193,7 @@ champ d'application LigneDeDemande:
       (arrondi de créance.montant
        * (créance.taux_de_l_intérêt_légal * décimal de jours / 365,0))
 
-  définition ligne égal à LigneRemplie {
+  définition ligne égal à Remb2573_demande_types.LigneRemplie {
     -- cas: cas
     -- remboursable: remboursable
     -- motif_à_servir: cas sous forme RestitutionImmédiateEntreprise
@@ -731,14 +592,14 @@ apport, elle indique l'identification de la société absorbée ou apporteuse.
 ```catala
 #[test]
 déclaration champ d'application TestReportEnArrièreEnDifficulté:
-  résultat r contenu LigneRemplie
+  résultat r contenu Remb2573_demande_types.LigneRemplie
 
 champ d'application TestReportEnArrièreEnDifficulté:
   # Option exercée au titre de l'exercice clos le 2023-12-31 ; demande du
   # 2026-03-15 en redressement judiciaire : intérêt du 2026-04-01 au
   # 2028-12-31 (1 006 jours), au taux de 3 % sur 100 000 € : 8 268 €.
   définition r égal à (résultat de LigneDeDemande avec {
-    -- créance: Créance {
+    -- créance: Remb2573_demande_types.Créance {
       -- nature: ReportEnArrièreDesDéficits
       -- année_d_origine: 2023
       -- période_d_imputation_échue: faux
@@ -762,14 +623,14 @@ champ d'application TestReportEnArrièreEnDifficulté:
 
 #[test]
 déclaration champ d'application TestReportEnArrièreÉchu:
-  résultat r contenu LigneRemplie
+  résultat r contenu Remb2573_demande_types.LigneRemplie
 
 champ d'application TestReportEnArrièreÉchu:
   # Créance de report en arrière dont les cinq ans sont écoulés, sans
   # procédure : remboursée sans intérêt ; 30 000 000 € (au-delà de 2^31
   # centimes).
   définition r égal à (résultat de LigneDeDemande avec {
-    -- créance: Créance {
+    -- créance: Remb2573_demande_types.Créance {
       -- nature: ReportEnArrièreDesDéficits
       -- année_d_origine: 2020
       -- période_d_imputation_échue: vrai
@@ -797,21 +658,21 @@ champ d'application TestCirPme:
   # 1 500 € sur une échéance future.
   définition r égal à résultat de Demande avec {
     -- créances: [
-      Créance {
+      Remb2573_demande_types.Créance {
         -- nature: CréditDImpôtRecherche -- année_d_origine: 2025
         -- période_d_imputation_échue: faux -- motif: PetiteOuMoyenneEntreprise
         -- procédure: AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-01-01|
         -- montant: 42 000,50 € -- date_de_la_demande: |2026-05-15|
         -- clôture_de_l_exercice_de_l_option: |2025-12-31| -- taux_de_l_intérêt_légal: 0,0
       };
-      Créance {
+      Remb2573_demande_types.Créance {
         -- nature: Famille -- année_d_origine: 2025
         -- période_d_imputation_échue: faux -- motif: AucunMotif
         -- procédure: AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-01-01|
         -- montant: 3 000 € -- date_de_la_demande: |2026-05-15|
         -- clôture_de_l_exercice_de_l_option: |2025-12-31| -- taux_de_l_intérêt_légal: 0,0
       };
-      Créance {
+      Remb2573_demande_types.Créance {
         -- nature: ReportEnArrièreDesDéficits -- année_d_origine: 2024
         -- période_d_imputation_échue: faux -- motif: PetiteOuMoyenneEntreprise
         -- procédure: AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-01-01|
@@ -819,7 +680,7 @@ champ d'application TestCirPme:
         -- clôture_de_l_exercice_de_l_option: |2024-12-31| -- taux_de_l_intérêt_légal: 0,03
       }
     ]
-    -- imputations: [ Imputation { -- montant_à_utiliser: 1 500 € -- date_de_l_échéance: |2026-06-15| } ]
+    -- imputations: [ Remb2573_demande_types.Imputation { -- montant_à_utiliser: 1 500 € -- date_de_l_échéance: |2026-06-15| } ]
   }
   assertion (transforme chaque l parmi r.lignes en l.cas)
     = [RestitutionImmédiateEntreprise; NonReportableRestituable; NonRemboursable]
@@ -831,13 +692,13 @@ champ d'application TestCirPme:
 
 #[test]
 déclaration champ d'application TestIntérêtNul:
-  résultat r contenu LigneRemplie
+  résultat r contenu Remb2573_demande_types.LigneRemplie
 
 champ d'application TestIntérêtNul:
   # Demande en décembre de la cinquième année : le premier jour du mois
   # suivant est après le terme, pas d'intérêt.
   définition r égal à (résultat de LigneDeDemande avec {
-    -- créance: Créance {
+    -- créance: Remb2573_demande_types.Créance {
       -- nature: ReportEnArrièreDesDéficits -- année_d_origine: 2021
       -- période_d_imputation_échue: faux -- motif: AucunMotif
       -- procédure: Sauvegarde -- date_d_ouverture_de_la_procédure: |2026-11-01|
@@ -858,9 +719,9 @@ déclaration champ d'application TestCadresIIàIV:
 champ d'application TestCadresIIàIV:
   définition c égal à résultat de Cession avec {
     -- lignes: [
-      LigneDeCession { -- nature: ReportEnArrièreDesDéficits -- date_de_clôture: |2025-12-31|
+      Remb2573_demande_types.LigneDeCession { -- nature: ReportEnArrièreDesDéficits -- date_de_clôture: |2025-12-31|
         -- date_de_cession: |2026-01-01| -- montant: 25 000 000 € };
-      LigneDeCession { -- nature: CréditDImpôtRecherche -- date_de_clôture: |2025-12-31|
+      Remb2573_demande_types.LigneDeCession { -- nature: CréditDImpôtRecherche -- date_de_clôture: |2025-12-31|
         -- date_de_cession: |2026-01-01| -- montant: 1 000 € }
     ]
   }
@@ -868,14 +729,14 @@ champ d'application TestCadresIIàIV:
   assertion c.total_des_cessions = 25 001 000 €
   définition t égal à résultat de Transferts avec {
     -- lignes: [
-      LigneDeTransfert { -- nature: CréditDImpôtRecherche -- date_de_clôture: |2025-12-31|
+      Remb2573_demande_types.LigneDeTransfert { -- nature: CréditDImpôtRecherche -- date_de_clôture: |2025-12-31|
         -- date_du_transfert: |2026-06-30| -- montant: 12 345,50 € }
     ]
   }
   assertion t.total_des_transferts = 12 346 €
   définition v égal à résultat de Reversements avec {
     -- lignes: [
-      LigneDeReversement { -- nature: Famille -- date_de_clôture: |2025-12-31|
+      Remb2573_demande_types.LigneDeReversement { -- nature: Famille -- date_de_clôture: |2025-12-31|
         -- date_du_transfert: |2026-06-30| -- montant: 800 € -- intérêt_de_retard: 12 € }
     ]
   }
