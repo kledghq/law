@@ -1,6 +1,6 @@
 /**
  * Figures of corporate tax, remuneration, group, payroll tax and local taxes
- * that Kledg read back from the rules (its LAW-MISSING notes), read from the
+ * that a caller would otherwise read back from the rules, read from the
  * Catala that applies them: the first day in force, the day before, and
  * today (2026-12-13).
  */

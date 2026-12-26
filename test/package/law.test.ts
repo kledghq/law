@@ -58,7 +58,7 @@ function franchise(day: string, previous: Turnover, current: Turnover, o: { lawy
 }
 
 describe('franchise en base (CGI art. 293 B; CIBS art. L233-3, L233-9 and L233-10)', () => {
-  it('has no rule before 2025-03-01, the first version Kledg holds', () => {
+  it('has no rule before 2025-03-01, the first version held', () => {
     expect(textInForce(Cgi_293_b, '2025-02-28')).toBeNull()
     expect(textInForce(Cibs_l233_3, '2025-02-28')).toBeNull()
     expect(textInForce(Cgi_293_b, '2025-03-01')?.version).toBe('Cgi293B')
