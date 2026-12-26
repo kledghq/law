@@ -22,7 +22,7 @@ import * as Cibs_l421_121 from '../../src/modules/Cibs_l421_121.js'
 import * as Cibs_l421_122 from '../../src/modules/Cibs_l421_122.js'
 import * as Cibs_l421_125 from '../../src/modules/Cibs_l421_125.js'
 import * as Cibs_l421_135 from '../../src/modules/Cibs_l421_135.js'
-import { UNIT, cents, date, decimal, decimalOf, int, integer, isoDate, money, textInForce } from '../../src/valeurs.js'
+import { CatalaError, UNIT, cents, date, decimal, decimalOf, int, integer, isoDate, money, textInForce } from '../../src/valeurs.js'
 
 const eur = (n: number) => Math.round(n * 100)
 const jan1 = (year: number) => date(`${year}-01-01`)
@@ -340,6 +340,14 @@ describe('vehicle taxes (CIBS art. L421-107, L421-120 to L421-122, L421-125, L42
     expect(int(before.puissanceRetenue)).toBe(7)
   })
 
+  it('refuses negative CO2 emissions or power', () => {
+    const d = date('2026-12-12')
+    expect(() => Cibs_l421_120.tarifWltp({ dateAppreciationIn: d, emissionsIn: decimal(-1) })).toThrow(CatalaError)
+    expect(() => Cibs_l421_121.tarifNedc({ dateAppreciationIn: d, emissionsIn: decimal(-1) })).toThrow(CatalaError)
+    expect(() => Cibs_l421_122.tarifPuissance({ dateAppreciationIn: d, puissanceIn: integer(-1) })).toThrow(CatalaError)
+    expect(() => Cibs_l421_125.abattementE85({ dateAppreciationIn: d, superethanolE85In: true, emissionsIn: decimal(-1), puissanceIn: integer(7) })).toThrow(CatalaError)
+  })
+
   it('gives the tariff on pollutants, raised on 1 March 2026 and in 2027', () => {
     const C = Cibs_l421_135.CategoriePolluants
     const pollutants = (day: string, c: Cibs_l421_135.CategoriePolluants) => Cibs_l421_135.tarifPolluants({ dateAppreciationIn: date(day), categorieIn: c })
@@ -449,6 +457,10 @@ describe('rounding to the euro (CGI art. 1724)', () => {
     expect(rounded('2026-12-13', 12_549)).toBe(12_500)
     expect(rounded('2026-12-13', 12_550)).toBe(12_600)
     expect(rounded('2026-12-13', 0)).toBe(0)
+  })
+
+  it('refuses a negative amount: a sum to be received', () => {
+    expect(() => rounded('2026-12-13', -12_550)).toThrow(CatalaError)
   })
 
   it('holds no rule before 31 March 2002', () => {

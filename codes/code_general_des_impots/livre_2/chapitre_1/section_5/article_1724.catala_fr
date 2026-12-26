@@ -14,8 +14,7 @@ Cibs_l171_3).
 Lectures retenues : l'arrondi porte sur le décompte de chaque impôt ou taxe
 (second alinéa), c'est-à-dire sur le total dû au titre de cet impôt, et non
 sur chacune des lignes qui le composent ; une somme à recevoir est positive
-ou nulle (pour un montant négatif, l'arrondi de Catala compte la fraction de
-0,50 pour 1 en valeur absolue). Avant le 31 mars 2002, aucune règle n'est
+ou nulle : un montant négatif est refusé (assertion). Avant le 31 mars 2002, aucune règle n'est
 tenue : TexteApplicable donne AucunTexte et ArrondiEuro n'a pas de valeur.
 
 ```catala-metadata
@@ -69,6 +68,9 @@ champ d'application ArrondiEuro:
   définition montant_arrondi
   sous condition texte sous forme Cgi1724_2002_03_31
   conséquence égal à arrondi de montant
+
+  # « toutes sommes à recevoir » : une somme à recevoir n'est pas négative.
+  assertion texte sous forme AucunTexte ou montant >= 0 €
 ```
 
 ### Tests

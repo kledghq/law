@@ -18,31 +18,33 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 28, 12, 28, 17, ["Code général des impôts, article 1724"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 35, 12, 35, 27, ["Code général des impôts, article 1724"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 43, 27, 43, 37, ["Texte applicable", "Code général des impôts, article 1724"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 48, 22, 48, 40, ["Texte applicable", "Code général des impôts, article 1724"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 52, 5, 53, 57, ["Texte applicable", "Code général des impôts, article 1724"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 70, 18, 70, 23, ["Version à compter du 2002-03-31", "Code général des impôts, article 1724"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 71, 22, 71, 40, ["Version à compter du 2002-03-31", "Code général des impôts, article 1724"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 79, 12, 79, 17, ["Tests", "Code général des impôts, article 1724"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 83, 5, 84, 52, ["Tests", "Code général des impôts, article 1724"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 85, 3, 85, 40, ["Tests", "Code général des impôts, article 1724"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 89, 12, 89, 13, ["Tests", "Code général des impôts, article 1724"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 92, 23, 95, 4, ["Tests", "Code général des impôts, article 1724"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 96, 3, 96, 38, ["Tests", "Code général des impôts, article 1724"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 100, 12, 100, 13, ["Tests", "Code général des impôts, article 1724"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 103, 23, 106, 4, ["Tests", "Code général des impôts, article 1724"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 107, 3, 107, 38, ["Tests", "Code général des impôts, article 1724"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 111, 12, 111, 13, ["Tests", "Code général des impôts, article 1724"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 114, 23, 117, 4, ["Tests", "Code général des impôts, article 1724"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 118, 3, 118, 38, ["Tests", "Code général des impôts, article 1724"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 122, 12, 122, 13, ["Tests", "Code général des impôts, article 1724"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 125, 23, 128, 4, ["Tests", "Code général des impôts, article 1724"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 129, 3, 129, 36, ["Tests", "Code général des impôts, article 1724"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 133, 12, 133, 13, ["Tests", "Code général des impôts, article 1724"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 137, 23, 140, 4, ["Tests", "Code général des impôts, article 1724"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 141, 3, 141, 45, ["Tests", "Code général des impôts, article 1724"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 27, 12, 27, 17, ["Code général des impôts, article 1724"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 34, 12, 34, 27, ["Code général des impôts, article 1724"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 42, 27, 42, 37, ["Texte applicable", "Code général des impôts, article 1724"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 47, 22, 47, 40, ["Texte applicable", "Code général des impôts, article 1724"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 51, 5, 52, 57, ["Texte applicable", "Code général des impôts, article 1724"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 69, 18, 69, 23, ["Version à compter du 2002-03-31", "Code général des impôts, article 1724"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 70, 22, 70, 40, ["Version à compter du 2002-03-31", "Code général des impôts, article 1724"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 73, 3, 73, 58, ["Version à compter du 2002-03-31", "Code général des impôts, article 1724"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 73, 13, 73, 18, ["Version à compter du 2002-03-31", "Code général des impôts, article 1724"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 81, 12, 81, 17, ["Tests", "Code général des impôts, article 1724"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 85, 5, 86, 52, ["Tests", "Code général des impôts, article 1724"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 87, 3, 87, 40, ["Tests", "Code général des impôts, article 1724"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 91, 12, 91, 13, ["Tests", "Code général des impôts, article 1724"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 94, 23, 97, 4, ["Tests", "Code général des impôts, article 1724"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 98, 3, 98, 38, ["Tests", "Code général des impôts, article 1724"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 102, 12, 102, 13, ["Tests", "Code général des impôts, article 1724"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 105, 23, 108, 4, ["Tests", "Code général des impôts, article 1724"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 109, 3, 109, 38, ["Tests", "Code général des impôts, article 1724"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 113, 12, 113, 13, ["Tests", "Code général des impôts, article 1724"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 116, 23, 119, 4, ["Tests", "Code général des impôts, article 1724"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 120, 3, 120, 38, ["Tests", "Code général des impôts, article 1724"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 124, 12, 124, 13, ["Tests", "Code général des impôts, article 1724"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 127, 23, 130, 4, ["Tests", "Code général des impôts, article 1724"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 131, 3, 131, 36, ["Tests", "Code général des impôts, article 1724"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 135, 12, 135, 13, ["Tests", "Code général des impôts, article 1724"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 139, 23, 142, 4, ["Tests", "Code général des impôts, article 1724"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_5/article_1724.catala_fr", 143, 3, 143, 45, ["Tests", "Code général des impôts, article 1724"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -111,7 +113,7 @@ export interface TestNulIn {
 export interface TestAuDelaDe2Puissance31CentimesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -154,6 +156,8 @@ export function arrondiEuro(arrondiEuroIn: ArrondiEuroIn): ArrondiEuro {
   let montantArrondi1!: boolean;
   let montantArrondi1__1!: Texte;
   let arg!: any;
+  let arrondiEuro__1!: boolean;
+  let arrondiEuro1!: Texte;
   dateAppreciation = arrondiEuroIn.dateAppreciationIn;
   montant = arrondiEuroIn.montantIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
@@ -184,6 +188,24 @@ export function arrondiEuro(arrondiEuroIn: ArrondiEuroIn): ArrondiEuro {
     arg = montantArrondi__1.value;
     montantArrondi = arg[0];
   }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    arrondiEuro1 = arg[0];
+  }
+  if (arrondiEuro1.tag === "AucunTexte") {
+    arrondiEuro__1 = true;
+  }
+  else if (arrondiEuro1.tag === "Cgi1724_2002_03_31") {
+    arrondiEuro__1 = false;
+  }
+  if ((!(arrondiEuro__1 || (montant >= BigInt(0))))) {
+    texte;
+    montant;
+    R.error("AssertionFailed", loc[7]);
+  }
   return { montantArrondi: montantArrondi };
 }
 
@@ -196,9 +218,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2002, 3, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[8]] as const);
+  texte__1 = R.present([result1.texte, loc[10]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -212,7 +234,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[11]);
   }
   return { texte: texte };
 }
@@ -225,9 +247,9 @@ export function testPremierJour(testPremierJourIn: TestPremierJourIn): TestPremi
   let arg!: readonly [ArrondiEuro, R.SourcePosition];
   result = arrondiEuro({ dateAppreciationIn: R.date(2002, 3, 31), montantIn: BigInt(18249) });
   result1 = { montantArrondi: result.montantArrondi };
-  r__1 = R.present([result1, loc[11]] as const);
+  r__1 = R.present([result1, loc[13]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[12]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -235,7 +257,7 @@ export function testPremierJour(testPremierJourIn: TestPremierJourIn): TestPremi
   }
   if ((!(r.montantArrondi === BigInt(18200)))) {
     r;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[14]);
   }
   return { r: r };
 }
@@ -248,9 +270,9 @@ export function testDemiEuro(testDemiEuroIn: TestDemiEuroIn): TestDemiEuro {
   let arg!: readonly [ArrondiEuro, R.SourcePosition];
   result = arrondiEuro({ dateAppreciationIn: R.date(2026, 12, 13), montantIn: BigInt(12550) });
   result1 = { montantArrondi: result.montantArrondi };
-  r__1 = R.present([result1, loc[14]] as const);
+  r__1 = R.present([result1, loc[16]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -258,7 +280,7 @@ export function testDemiEuro(testDemiEuroIn: TestDemiEuroIn): TestDemiEuro {
   }
   if ((!(r.montantArrondi === BigInt(12600)))) {
     r;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[17]);
   }
   return { r: r };
 }
@@ -271,9 +293,9 @@ export function testSousDemiEuro(testSousDemiEuroIn: TestSousDemiEuroIn): TestSo
   let arg!: readonly [ArrondiEuro, R.SourcePosition];
   result = arrondiEuro({ dateAppreciationIn: R.date(2026, 12, 13), montantIn: BigInt(12549) });
   result1 = { montantArrondi: result.montantArrondi };
-  r__1 = R.present([result1, loc[17]] as const);
+  r__1 = R.present([result1, loc[19]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[18]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -281,7 +303,7 @@ export function testSousDemiEuro(testSousDemiEuroIn: TestSousDemiEuroIn): TestSo
   }
   if ((!(r.montantArrondi === BigInt(12500)))) {
     r;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[20]);
   }
   return { r: r };
 }
@@ -294,9 +316,9 @@ export function testNul(testNulIn: TestNulIn): TestNul {
   let arg!: readonly [ArrondiEuro, R.SourcePosition];
   result = arrondiEuro({ dateAppreciationIn: R.date(2026, 12, 13), montantIn: BigInt(0) });
   result1 = { montantArrondi: result.montantArrondi };
-  r__1 = R.present([result1, loc[20]] as const);
+  r__1 = R.present([result1, loc[22]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[21]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -304,7 +326,7 @@ export function testNul(testNulIn: TestNulIn): TestNul {
   }
   if ((!(r.montantArrondi === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[21]);
+    R.error("AssertionFailed", loc[23]);
   }
   return { r: r };
 }
@@ -317,9 +339,9 @@ export function testAuDelaDe2Puissance31Centimes(testAuDelaDe2Puissance31Centime
   let arg!: readonly [ArrondiEuro, R.SourcePosition];
   result = arrondiEuro({ dateAppreciationIn: R.date(2026, 12, 13), montantIn: BigInt(2147483698) });
   result1 = { montantArrondi: result.montantArrondi };
-  r__1 = R.present([result1, loc[23]] as const);
+  r__1 = R.present([result1, loc[25]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[24]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -327,7 +349,7 @@ export function testAuDelaDe2Puissance31Centimes(testAuDelaDe2Puissance31Centime
   }
   if ((!(r.montantArrondi === BigInt(2147483700)))) {
     r;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[26]);
   }
   return { r: r };
 }
@@ -338,9 +360,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[7], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[9], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;

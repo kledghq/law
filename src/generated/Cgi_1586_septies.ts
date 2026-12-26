@@ -93,146 +93,149 @@ const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapi
 const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 290, 31, 290, 46, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
 const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 292, 31, 292, 46, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
 const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 293, 35, 293, 86, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 294, 45, 294, 67, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 296, 5, 300, 49, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 298, 27, 298, 42, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 302, 5, 305, 62, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 303, 17, 303, 26, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 307, 5, 310, 76, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 312, 5, 315, 48, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 314, 27, 314, 42, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 314, 64, 314, 77, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 317, 5, 319, 33, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 317, 11, 317, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 321, 5, 323, 65, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 321, 11, 321, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 325, 5, 327, 80, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 325, 11, 325, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 329, 5, 330, 40, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 332, 5, 339, 64, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 333, 35, 333, 50, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 334, 11, 334, 27, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 336, 29, 336, 44, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 336, 66, 336, 79, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 337, 22, 337, 38, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 341, 5, 341, 75, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 343, 5, 343, 75, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 345, 5, 349, 76, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 346, 35, 346, 50, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 349, 29, 349, 44, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 351, 5, 356, 19, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 352, 17, 352, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 358, 5, 364, 38, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 359, 35, 359, 44, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 363, 29, 363, 38, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 366, 5, 368, 74, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 366, 11, 366, 27, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 370, 5, 371, 67, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 373, 5, 374, 37, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 376, 5, 381, 45, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 383, 5, 388, 48, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 390, 5, 395, 67, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 390, 11, 390, 19, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 393, 14, 393, 25, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 397, 5, 402, 67, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 397, 11, 397, 19, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 400, 14, 400, 25, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
-const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 410, 12, 410, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 414, 5, 415, 52, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 416, 3, 416, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 422, 12, 422, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 423, 12, 423, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 424, 12, 424, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 425, 12, 425, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 426, 12, 426, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 427, 12, 427, 21, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 428, 12, 428, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 429, 12, 429, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 433, 29, 438, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 439, 3, 439, 44, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 440, 3, 440, 37, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 441, 3, 441, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 442, 3, 442, 34, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 444, 29, 449, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 450, 3, 450, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 451, 29, 456, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 457, 3, 457, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 459, 29, 464, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 465, 3, 465, 42, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 468, 27, 473, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 474, 3, 474, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 475, 3, 475, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 477, 31, 482, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 483, 3, 483, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 484, 3, 484, 48, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 486, 27, 491, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 492, 3, 492, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 494, 27, 499, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 500, 3, 500, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 506, 12, 506, 20, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 507, 12, 507, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 508, 12, 508, 21, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 509, 12, 509, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 510, 12, 510, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 514, 30, 519, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 520, 3, 520, 43, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 522, 27, 527, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 528, 3, 528, 28, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 529, 3, 529, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 530, 3, 530, 39, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 531, 31, 536, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 537, 3, 537, 36, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 538, 3, 538, 47, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 539, 29, 544, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 545, 3, 545, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 547, 29, 552, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 553, 3, 553, 42, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 559, 12, 559, 24, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 560, 12, 560, 26, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 564, 34, 569, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 570, 36, 575, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 576, 3, 576, 46, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 577, 3, 577, 68, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 578, 3, 578, 46, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 579, 3, 579, 47, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 580, 3, 580, 47, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 581, 3, 581, 44, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 582, 3, 582, 50, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 588, 12, 588, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 589, 12, 589, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 590, 12, 590, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 595, 29, 600, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 601, 3, 601, 42, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 602, 3, 602, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 603, 3, 603, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 604, 29, 609, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 610, 3, 610, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 612, 29, 617, 4, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 618, 3, 618, 30, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 619, 3, 619, 41, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 625, 12, 625, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 626, 12, 626, 19, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 627, 12, 627, 18, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 628, 12, 628, 16, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 629, 12, 629, 17, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 632, 29, 640, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 641, 29, 649, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 650, 28, 658, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 659, 26, 667, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 668, 27, 676, 51, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 677, 3, 677, 31, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 678, 3, 678, 59, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 680, 3, 680, 75, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 680, 40, 680, 75, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 681, 3, 681, 48, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 682, 3, 682, 58, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 683, 3, 683, 54, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 684, 3, 684, 54, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 685, 3, 685, 40, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 686, 3, 686, 52, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 687, 3, 687, 58, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 687, 13, 687, 58, ["Tests", "Code général des impôts, article 1586 septies"])
-const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 688, 3, 688, 33, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 298, 5, 299, 33, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 301, 5, 305, 49, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 303, 27, 303, 42, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 307, 5, 310, 62, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 308, 17, 308, 26, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 312, 5, 315, 76, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 317, 5, 320, 48, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 319, 27, 319, 42, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 319, 64, 319, 77, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 322, 5, 324, 33, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 322, 11, 322, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 326, 5, 328, 65, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 326, 11, 326, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 330, 5, 332, 80, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 330, 11, 330, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 334, 5, 335, 40, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 337, 5, 344, 64, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 338, 35, 338, 50, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 339, 11, 339, 27, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 341, 29, 341, 44, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 341, 66, 341, 79, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 342, 22, 342, 38, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 346, 5, 346, 75, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 348, 5, 348, 75, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 350, 5, 354, 76, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 351, 35, 351, 50, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 354, 29, 354, 44, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 356, 5, 361, 19, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 357, 17, 357, 23, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 363, 5, 369, 38, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 364, 35, 364, 44, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 368, 29, 368, 38, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 371, 5, 373, 74, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 371, 11, 371, 27, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 375, 5, 376, 67, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 378, 5, 379, 37, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 381, 5, 386, 45, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 388, 5, 393, 48, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 395, 5, 400, 67, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 395, 11, 395, 19, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 398, 14, 398, 25, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 402, 5, 407, 67, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 402, 11, 402, 19, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 405, 14, 405, 25, ["Liquidation de la cotisation d'une année", "Code général des impôts, article 1586 septies"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 415, 12, 415, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 419, 5, 420, 52, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 421, 3, 421, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 427, 12, 427, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 428, 12, 428, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 429, 12, 429, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 430, 12, 430, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 431, 12, 431, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 432, 12, 432, 21, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 433, 12, 433, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 434, 12, 434, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 438, 29, 443, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 444, 3, 444, 44, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 445, 3, 445, 37, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 446, 3, 446, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 447, 3, 447, 34, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 449, 29, 454, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 455, 3, 455, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 456, 29, 461, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 462, 3, 462, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 464, 29, 469, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 470, 3, 470, 42, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 473, 27, 478, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 479, 3, 479, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 480, 3, 480, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 482, 31, 487, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 488, 3, 488, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 489, 3, 489, 48, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 491, 27, 496, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 497, 3, 497, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 499, 27, 504, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 505, 3, 505, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 511, 12, 511, 20, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 512, 12, 512, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 513, 12, 513, 21, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 514, 12, 514, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 515, 12, 515, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 519, 30, 524, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 525, 3, 525, 43, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 527, 27, 532, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 533, 3, 533, 28, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 534, 3, 534, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 535, 3, 535, 39, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 536, 31, 541, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 542, 3, 542, 36, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 543, 3, 543, 47, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 544, 29, 549, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 550, 3, 550, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 552, 29, 557, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 558, 3, 558, 42, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 564, 12, 564, 24, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 565, 12, 565, 26, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 569, 34, 574, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 575, 36, 580, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 581, 3, 581, 46, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 582, 3, 582, 68, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 583, 3, 583, 46, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 584, 3, 584, 47, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 585, 3, 585, 47, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 586, 3, 586, 44, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 587, 3, 587, 50, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 593, 12, 593, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 594, 12, 594, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 595, 12, 595, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 600, 29, 605, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 606, 3, 606, 42, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 607, 3, 607, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 608, 3, 608, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 609, 29, 614, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 615, 3, 615, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 617, 29, 622, 4, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 623, 3, 623, 30, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 624, 3, 624, 41, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 630, 12, 630, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 631, 12, 631, 19, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 632, 12, 632, 18, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 633, 12, 633, 16, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 634, 12, 634, 17, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 635, 12, 635, 20, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 639, 30, 647, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 648, 3, 648, 56, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 649, 29, 657, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 658, 29, 666, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 667, 28, 675, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 676, 26, 684, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 685, 27, 693, 51, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 694, 3, 694, 31, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 695, 3, 695, 59, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 697, 3, 697, 75, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 697, 40, 697, 75, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 698, 3, 698, 48, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 699, 3, 699, 58, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 700, 3, 700, 54, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 701, 3, 701, 54, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 702, 3, 702, 40, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 703, 3, 703, 52, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P210 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 704, 3, 704, 58, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P211 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 704, 13, 704, 58, ["Tests", "Code général des impôts, article 1586 septies"])
+const $P212 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_2/chapitre_1/i_bis/article_1586_septies.catala_fr", 705, 3, 705, 33, ["Tests", "Code général des impôts, article 1586 septies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -322,6 +325,7 @@ export interface TestLiquidationDeLAnnee {
   readonly petite: LiquidationDeLAnnee;
   readonly gros: LiquidationDeLAnnee;
   readonly avant: LiquidationDeLAnnee;
+  readonly negative: LiquidationDeLAnnee;
 }
 
 export interface TexteApplicableIn {
@@ -368,7 +372,7 @@ export interface TestValeurAjouteeExonereeIn {
 export interface TestLiquidationDeLAnneeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -879,7 +883,8 @@ export function liquidationDeLAnnee(liquidationDeLAnneeIn: LiquidationDeLAnneeIn
   let applicable3!: cgi1586Quater.Texte;
   let applicable__4!: R.Option<readonly [boolean, R.SourcePosition]>;
   let valeurAjouteeArrondie!: R.Money;
-  let valeurAjouteeArrondie__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let valeurAjouteeArrondie__1!: R.Money;
+  let valeurAjouteeArrondie__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let rPlafond!: R.Option<readonly [R.Option<cgi1586Sexies.PlafondValeurAjoutee>, R.SourcePosition]>;
   let rPlafond__1!: R.Option<cgi1586Sexies.PlafondValeurAjoutee>;
   let result__5!: any;
@@ -1125,12 +1130,17 @@ export function liquidationDeLAnnee(liquidationDeLAnneeIn: LiquidationDeLAnneeIn
     arg = applicable__4.value;
     applicable = arg[0];
   }
-  valeurAjouteeArrondie__1 = R.present([euro(valeurAjoutee), loc[70]] as const);
-  if (valeurAjouteeArrondie__1.tag === "Absent") {
+  if ((valeurAjoutee < BigInt(0))) {
+    valeurAjouteeArrondie__1 = (BigInt(0) - euro((BigInt(0) - valeurAjoutee)));
+  } else {
+     valeurAjouteeArrondie__1 = euro(valeurAjoutee);
+  }
+  valeurAjouteeArrondie__2 = R.present([valeurAjouteeArrondie__1, loc[70]] as const);
+  if (valeurAjouteeArrondie__2.tag === "Absent") {
     R.error("NoValue", loc[12]);
   }
-  else if (valeurAjouteeArrondie__1.tag === "Present") {
-    arg = valeurAjouteeArrondie__1.value;
+  else if (valeurAjouteeArrondie__2.tag === "Present") {
+    arg = valeurAjouteeArrondie__2.value;
     valeurAjouteeArrondie = arg[0];
   }
   if ((!applicable)) {
@@ -2120,9 +2130,13 @@ export function testLiquidationDeLAnnee(testLiquidationDeLAnneeIn: TestLiquidati
   let result__4!: LiquidationDeLAnnee;
   let result1__4!: LiquidationDeLAnnee;
   let avant__1!: R.Option<readonly [LiquidationDeLAnnee, R.SourcePosition]>;
+  let negative!: LiquidationDeLAnnee;
+  let result__5!: LiquidationDeLAnnee;
+  let result1__5!: LiquidationDeLAnnee;
+  let negative__1!: R.Option<readonly [LiquidationDeLAnnee, R.SourcePosition]>;
   result = liquidationDeLAnnee({ anneeIn: BigInt(2026), chiffreAffairesDeLaPeriodeIn: BigInt(10000000000), chiffreAffairesDeDouzeMoisIn: BigInt(10000000000), valeurAjouteeIn: BigInt(3000000040), sansPlafondIn: false, exonerationsIn: BigInt(0), reductionIn: BigInt(0), valeurAjouteeIntegralementExonereeIn: false, taxeAdditionnelleExonereeIn: false, acomptesCotisationIn: BigInt(5000000), acomptesTaxeAdditionnelleIn: BigInt(0), acomptesContributionComplementaireIn: BigInt(0) });
   result1 = { applicable: result.applicable, valeurAjouteeArrondie: result.valeurAjouteeArrondie, plafond: result.plafond, valeurAjouteeRetenue: result.valeurAjouteeRetenue, taux: result.taux, cotisationBrute: result.cotisationBrute, avantReduction: result.avantReduction, cotisationDue: result.cotisationDue, solde: result.solde, excedent: result.excedent, taxeAdditionnelle: result.taxeAdditionnelle, contributionComplementaire: result.contributionComplementaire, soldeContributionComplementaire: result.soldeContributionComplementaire, excedentContributionComplementaire: result.excedentContributionComplementaire, aPayer: result.aPayer, tropVerse: result.tropVerse };
-  an2026__1 = R.present([result1, loc[192]] as const);
+  an2026__1 = R.present([result1, loc[195]] as const);
   if (an2026__1.tag === "Absent") {
     R.error("NoValue", loc[187]);
   }
@@ -2132,7 +2146,7 @@ export function testLiquidationDeLAnnee(testLiquidationDeLAnneeIn: TestLiquidati
   }
   result__1 = liquidationDeLAnnee({ anneeIn: BigInt(2025), chiffreAffairesDeLaPeriodeIn: BigInt(10000000000), chiffreAffairesDeDouzeMoisIn: BigInt(10000000000), valeurAjouteeIn: BigInt(3000000000), sansPlafondIn: false, exonerationsIn: BigInt(0), reductionIn: BigInt(0), valeurAjouteeIntegralementExonereeIn: false, taxeAdditionnelleExonereeIn: false, acomptesCotisationIn: BigInt(0), acomptesTaxeAdditionnelleIn: BigInt(0), acomptesContributionComplementaireIn: BigInt(0) });
   result1__1 = { applicable: result__1.applicable, valeurAjouteeArrondie: result__1.valeurAjouteeArrondie, plafond: result__1.plafond, valeurAjouteeRetenue: result__1.valeurAjouteeRetenue, taux: result__1.taux, cotisationBrute: result__1.cotisationBrute, avantReduction: result__1.avantReduction, cotisationDue: result__1.cotisationDue, solde: result__1.solde, excedent: result__1.excedent, taxeAdditionnelle: result__1.taxeAdditionnelle, contributionComplementaire: result__1.contributionComplementaire, soldeContributionComplementaire: result__1.soldeContributionComplementaire, excedentContributionComplementaire: result__1.excedentContributionComplementaire, aPayer: result__1.aPayer, tropVerse: result__1.tropVerse };
-  an2025__1 = R.present([result1__1, loc[193]] as const);
+  an2025__1 = R.present([result1__1, loc[196]] as const);
   if (an2025__1.tag === "Absent") {
     R.error("NoValue", loc[188]);
   }
@@ -2142,7 +2156,7 @@ export function testLiquidationDeLAnnee(testLiquidationDeLAnneeIn: TestLiquidati
   }
   result__2 = liquidationDeLAnnee({ anneeIn: BigInt(2026), chiffreAffairesDeLaPeriodeIn: BigInt(40000000), chiffreAffairesDeDouzeMoisIn: BigInt(40000000), valeurAjouteeIn: BigInt(20000000), sansPlafondIn: false, exonerationsIn: BigInt(0), reductionIn: BigInt(0), valeurAjouteeIntegralementExonereeIn: false, taxeAdditionnelleExonereeIn: false, acomptesCotisationIn: BigInt(0), acomptesTaxeAdditionnelleIn: BigInt(0), acomptesContributionComplementaireIn: BigInt(0) });
   result1__2 = { applicable: result__2.applicable, valeurAjouteeArrondie: result__2.valeurAjouteeArrondie, plafond: result__2.plafond, valeurAjouteeRetenue: result__2.valeurAjouteeRetenue, taux: result__2.taux, cotisationBrute: result__2.cotisationBrute, avantReduction: result__2.avantReduction, cotisationDue: result__2.cotisationDue, solde: result__2.solde, excedent: result__2.excedent, taxeAdditionnelle: result__2.taxeAdditionnelle, contributionComplementaire: result__2.contributionComplementaire, soldeContributionComplementaire: result__2.soldeContributionComplementaire, excedentContributionComplementaire: result__2.excedentContributionComplementaire, aPayer: result__2.aPayer, tropVerse: result__2.tropVerse };
-  petite__1 = R.present([result1__2, loc[194]] as const);
+  petite__1 = R.present([result1__2, loc[197]] as const);
   if (petite__1.tag === "Absent") {
     R.error("NoValue", loc[189]);
   }
@@ -2152,7 +2166,7 @@ export function testLiquidationDeLAnnee(testLiquidationDeLAnneeIn: TestLiquidati
   }
   result__3 = liquidationDeLAnnee({ anneeIn: BigInt(2027), chiffreAffairesDeLaPeriodeIn: BigInt(2000000000000), chiffreAffairesDeDouzeMoisIn: BigInt(2000000000000), valeurAjouteeIn: BigInt(1000000000000), sansPlafondIn: false, exonerationsIn: BigInt(0), reductionIn: BigInt(0), valeurAjouteeIntegralementExonereeIn: false, taxeAdditionnelleExonereeIn: true, acomptesCotisationIn: BigInt(0), acomptesTaxeAdditionnelleIn: BigInt(0), acomptesContributionComplementaireIn: BigInt(0) });
   result1__3 = { applicable: result__3.applicable, valeurAjouteeArrondie: result__3.valeurAjouteeArrondie, plafond: result__3.plafond, valeurAjouteeRetenue: result__3.valeurAjouteeRetenue, taux: result__3.taux, cotisationBrute: result__3.cotisationBrute, avantReduction: result__3.avantReduction, cotisationDue: result__3.cotisationDue, solde: result__3.solde, excedent: result__3.excedent, taxeAdditionnelle: result__3.taxeAdditionnelle, contributionComplementaire: result__3.contributionComplementaire, soldeContributionComplementaire: result__3.soldeContributionComplementaire, excedentContributionComplementaire: result__3.excedentContributionComplementaire, aPayer: result__3.aPayer, tropVerse: result__3.tropVerse };
-  gros__1 = R.present([result1__3, loc[195]] as const);
+  gros__1 = R.present([result1__3, loc[198]] as const);
   if (gros__1.tag === "Absent") {
     R.error("NoValue", loc[190]);
   }
@@ -2162,7 +2176,7 @@ export function testLiquidationDeLAnnee(testLiquidationDeLAnneeIn: TestLiquidati
   }
   result__4 = liquidationDeLAnnee({ anneeIn: BigInt(2009), chiffreAffairesDeLaPeriodeIn: BigInt(10000000000), chiffreAffairesDeDouzeMoisIn: BigInt(10000000000), valeurAjouteeIn: BigInt(3000000000), sansPlafondIn: false, exonerationsIn: BigInt(0), reductionIn: BigInt(0), valeurAjouteeIntegralementExonereeIn: false, taxeAdditionnelleExonereeIn: false, acomptesCotisationIn: BigInt(0), acomptesTaxeAdditionnelleIn: BigInt(0), acomptesContributionComplementaireIn: BigInt(0) });
   result1__4 = { applicable: result__4.applicable, valeurAjouteeArrondie: result__4.valeurAjouteeArrondie, plafond: result__4.plafond, valeurAjouteeRetenue: result__4.valeurAjouteeRetenue, taux: result__4.taux, cotisationBrute: result__4.cotisationBrute, avantReduction: result__4.avantReduction, cotisationDue: result__4.cotisationDue, solde: result__4.solde, excedent: result__4.excedent, taxeAdditionnelle: result__4.taxeAdditionnelle, contributionComplementaire: result__4.contributionComplementaire, soldeContributionComplementaire: result__4.soldeContributionComplementaire, excedentContributionComplementaire: result__4.excedentContributionComplementaire, aPayer: result__4.aPayer, tropVerse: result__4.tropVerse };
-  avant__1 = R.present([result1__4, loc[196]] as const);
+  avant__1 = R.present([result1__4, loc[199]] as const);
   if (avant__1.tag === "Absent") {
     R.error("NoValue", loc[191]);
   }
@@ -2170,51 +2184,65 @@ export function testLiquidationDeLAnnee(testLiquidationDeLAnneeIn: TestLiquidati
     arg = avant__1.value;
     avant = arg[0];
   }
+  result__5 = liquidationDeLAnnee({ anneeIn: BigInt(2026), chiffreAffairesDeLaPeriodeIn: BigInt(100000000), chiffreAffairesDeDouzeMoisIn: BigInt(100000000), valeurAjouteeIn: BigInt(-100050), sansPlafondIn: false, exonerationsIn: BigInt(0), reductionIn: BigInt(0), valeurAjouteeIntegralementExonereeIn: false, taxeAdditionnelleExonereeIn: false, acomptesCotisationIn: BigInt(0), acomptesTaxeAdditionnelleIn: BigInt(0), acomptesContributionComplementaireIn: BigInt(0) });
+  result1__5 = { applicable: result__5.applicable, valeurAjouteeArrondie: result__5.valeurAjouteeArrondie, plafond: result__5.plafond, valeurAjouteeRetenue: result__5.valeurAjouteeRetenue, taux: result__5.taux, cotisationBrute: result__5.cotisationBrute, avantReduction: result__5.avantReduction, cotisationDue: result__5.cotisationDue, solde: result__5.solde, excedent: result__5.excedent, taxeAdditionnelle: result__5.taxeAdditionnelle, contributionComplementaire: result__5.contributionComplementaire, soldeContributionComplementaire: result__5.soldeContributionComplementaire, excedentContributionComplementaire: result__5.excedentContributionComplementaire, aPayer: result__5.aPayer, tropVerse: result__5.tropVerse };
+  negative__1 = R.present([result1__5, loc[193]] as const);
+  if (negative__1.tag === "Absent") {
+    R.error("NoValue", loc[192]);
+  }
+  else if (negative__1.tag === "Present") {
+    arg = negative__1.value;
+    negative = arg[0];
+  }
+  if ((!(negative.valeurAjouteeArrondie === BigInt(-100100)))) {
+    negative;
+    R.error("AssertionFailed", loc[194]);
+  }
   if ((!an2026.applicable)) {
     an2026;
-    R.error("AssertionFailed", loc[197]);
+    R.error("AssertionFailed", loc[200]);
   }
   if ((!(an2026.valeurAjouteeArrondie === BigInt(3000000000)))) {
     an2026;
-    R.error("AssertionFailed", loc[198]);
-  }
-  if ((!(an2026.cotisationBrute === R.divMonRat(loc[200], R.multMonRat(BigInt(3000000000), an2026.taux), R.Decimal.of("100"))))) {
-    an2026;
-    R.error("AssertionFailed", loc[199]);
-  }
-  if ((!(an2026.cotisationBrute === BigInt(8400000)))) {
-    an2026;
     R.error("AssertionFailed", loc[201]);
   }
-  if ((!((an2026.excedent === BigInt(0)) || (an2026.solde === BigInt(0))))) {
+  if ((!(an2026.cotisationBrute === R.divMonRat(loc[203], R.multMonRat(BigInt(3000000000), an2026.taux), R.Decimal.of("100"))))) {
     an2026;
     R.error("AssertionFailed", loc[202]);
   }
-  if ((!(an2025.contributionComplementaire > BigInt(0)))) {
-    an2025;
-    R.error("AssertionFailed", loc[203]);
-  }
-  if ((!(an2026.contributionComplementaire === BigInt(0)))) {
+  if ((!(an2026.cotisationBrute === BigInt(8400000)))) {
     an2026;
     R.error("AssertionFailed", loc[204]);
   }
+  if ((!((an2026.excedent === BigInt(0)) || (an2026.solde === BigInt(0))))) {
+    an2026;
+    R.error("AssertionFailed", loc[205]);
+  }
+  if ((!(an2025.contributionComplementaire > BigInt(0)))) {
+    an2025;
+    R.error("AssertionFailed", loc[206]);
+  }
+  if ((!(an2026.contributionComplementaire === BigInt(0)))) {
+    an2026;
+    R.error("AssertionFailed", loc[207]);
+  }
   if ((!(petite.cotisationDue === BigInt(0)))) {
     petite;
-    R.error("AssertionFailed", loc[205]);
+    R.error("AssertionFailed", loc[208]);
   }
   if ((!(gros.cotisationBrute > BigInt(2147483647)))) {
     gros;
-    R.error("AssertionFailed", loc[206]);
+    R.error("AssertionFailed", loc[209]);
   }
-  if ((!R.eq(loc[208], gros.taxeAdditionnelle, R.present(BigInt(0))))) {
+  if ((!R.eq(loc[211], gros.taxeAdditionnelle, R.present(BigInt(0))))) {
     gros;
-    R.error("AssertionFailed", loc[207]);
+    R.error("AssertionFailed", loc[210]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[209]);
+    R.error("AssertionFailed", loc[212]);
   }
-  return { an2026: an2026, an2025: an2025, petite: petite, gros: gros, avant: avant };
+  return { an2026: an2026, an2025: an2025, petite: petite, gros: gros, avant: avant, negative: negative };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -3155,6 +3183,70 @@ export const __tests: Record<string, () => unknown> = {
       R.error("AssertionFailed", loc[25], "Automatic test for à_payer: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[26], testLiquidationDeLAnnee1.avant.tropVerse, R.absent))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[26], "Automatic test for trop_versé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.applicable === true))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.valeurAjouteeArrondie === BigInt(-100100)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[12], "Automatic test for valeur_ajoutée_arrondie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[13], testLiquidationDeLAnnee1.negative.plafond, R.present(BigInt(80000000))))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[13], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.valeurAjouteeRetenue === BigInt(-100100)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[14], "Automatic test for valeur_ajoutée_retenue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testLiquidationDeLAnnee1.negative.taux, R.Decimal.of("1/50")) === 0))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[15], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.cotisationBrute === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[16], "Automatic test for cotisation_brute: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.avantReduction === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[17], "Automatic test for avant_réduction: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.cotisationDue === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[18], "Automatic test for cotisation_due: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.solde === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[19], "Automatic test for solde: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.excedent === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[20], "Automatic test for excédent: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[21], testLiquidationDeLAnnee1.negative.taxeAdditionnelle, R.present(BigInt(0))))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[21], "Automatic test for taxe_additionnelle: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.contributionComplementaire === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[22], "Automatic test for contribution_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.soldeContributionComplementaire === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[23], "Automatic test for solde_contribution_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidationDeLAnnee1.negative.excedentContributionComplementaire === BigInt(0)))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[24], "Automatic test for excédent_contribution_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testLiquidationDeLAnnee1.negative.aPayer, R.present(BigInt(0))))) {
+      testLiquidationDeLAnnee1;
+      R.error("AssertionFailed", loc[25], "Automatic test for à_payer: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[26], testLiquidationDeLAnnee1.negative.tropVerse, R.present(BigInt(0))))) {
       testLiquidationDeLAnnee1;
       R.error("AssertionFailed", loc[26], "Automatic test for trop_versé: inconsistency between interpreter and runtime detected");
     }
