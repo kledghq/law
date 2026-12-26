@@ -291,7 +291,12 @@ champ d'application LiquidationDeLAnnée:
     et non ((résultat de Cgi_1586_quater.TexteApplicable avec
       { -- date_appréciation: premier_janvier }).texte sous forme Cgi_1586_quater.Texte.AucunTexte)
   définition ca_douze_mois égal à euro de (positif de chiffre_affaires_de_douze_mois)
-  définition valeur_ajoutée_arrondie égal à euro de valeur_ajoutée
+  # La valeur ajoutée peut être négative : l'article 1724 arrondit une somme
+  # à recevoir, positive ; une valeur négative est arrondie comme sa valeur
+  # absolue, de signe contraire.
+  définition valeur_ajoutée_arrondie égal à
+    si valeur_ajoutée < 0 € alors 0 € - euro de (0 € - valeur_ajoutée)
+    sinon euro de valeur_ajoutée
   définition r_plafond égal à
     si non applicable alors Absent
     sinon Présent contenu résultat de Cgi_1586_sexies.PlafondValeurAjoutée avec {
@@ -627,8 +632,20 @@ déclaration champ d'application TestLiquidationDeLAnnée:
   résultat petite contenu LiquidationDeLAnnée
   résultat gros contenu LiquidationDeLAnnée
   résultat avant contenu LiquidationDeLAnnée
+  résultat négative contenu LiquidationDeLAnnée
 
 champ d'application TestLiquidationDeLAnnée:
+  # Une valeur ajoutée négative, arrondie comme sa valeur absolue.
+  définition négative égal à résultat de LiquidationDeLAnnée avec {
+    -- année: 2026
+    -- chiffre_affaires_de_la_période: 1 000 000 € -- chiffre_affaires_de_douze_mois: 1 000 000 €
+    -- valeur_ajoutée: -1 000,50 € -- sans_plafond: faux
+    -- exonérations: 0 € -- réduction: 0 €
+    -- valeur_ajoutée_intégralement_exonérée: faux
+    -- taxe_additionnelle_exonérée: faux
+    -- acomptes_cotisation: 0 € -- acomptes_taxe_additionnelle: 0 €
+    -- acomptes_contribution_complémentaire: 0 € }
+  assertion négative.valeur_ajoutée_arrondie = -1 001 €
   définition an_2026 égal à résultat de LiquidationDeLAnnée avec {
     -- année: 2026
     -- chiffre_affaires_de_la_période: 100 000 000 € -- chiffre_affaires_de_douze_mois: 100 000 000 €

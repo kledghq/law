@@ -3,14 +3,16 @@ import * as Cgi_299 from '../../src/modules/Cgi_299.js'
 import * as Cgi_299_quater from '../../src/modules/Cgi_299_quater.js'
 import * as Cgi_299_septies from '../../src/modules/Cgi_299_septies.js'
 import * as Cibs_l433_45 from '../../src/modules/Cibs_l433_45.js'
+import * as Cibs_l433_56 from '../../src/modules/Cibs_l433_56.js'
 import * as Cibs_l433_57 from '../../src/modules/Cibs_l433_57.js'
 import * as Cibs_l433_58 from '../../src/modules/Cibs_l433_58.js'
 import * as Cibs_l433_74 from '../../src/modules/Cibs_l433_74.js'
+import * as Cibs_l433_85 from '../../src/modules/Cibs_l433_85.js'
 import * as Cibs_l433_86 from '../../src/modules/Cibs_l433_86.js'
 import * as Cibs_l433_90 from '../../src/modules/Cibs_l433_90.js'
 import * as Douanes_266_nonies from '../../src/modules/Douanes_266_nonies.js'
 import * as Douanes_266_sexies from '../../src/modules/Douanes_266_sexies.js'
-import { UNIT, cents, date, decimal, isoDate, optional, percentOf, textInForce, type Decimal } from '../../src/valeurs.js'
+import { CatalaError, UNIT, cents, date, decimal, isoDate, optional, percentOf, textInForce, type Decimal } from '../../src/valeurs.js'
 
 // A tariff in euros per unit with cents, as cents.
 const rateCents = (d: Decimal) => percentOf(d)
@@ -115,5 +117,46 @@ describe('taxes on waste (CIBS art. L433-45, L433-57, L433-58, L433-74, L433-86,
   })
   it('no rule before 1 March 2026', () => {
     expect(textInForce(Cibs_l433_74, '2026-02-28')).toBeNull()
+  })
+})
+
+describe('TGAP of the declared operations (CGI art. 299 quater, C. douanes art. 266 nonies)', () => {
+  const tgap = (day: string, operations: [Douanes_266_nonies.Operation, number][]) =>
+    Cgi_299_quater.tgapALaDate({ dateAppreciationIn: date(day), operationsIn: operations.map(([operation, q]) => ({ operation, quantite: decimal(q) })) })
+  it('tonnes x rate per line, rounded to the cent, the total not rounded to the euro', () => {
+    const r = tgap('2025-06-30', [[Op.StockageAutre(UNIT), 1000], [Op.OxydesDAzote(UNIT), 10], [Op.MateriauxExtraction(UNIT), 50_000_000]])
+    expect(r.lignes.map((l) => cents(l.montant))).toEqual([6_500_000, 0, 0])
+    expect(r.lignes.map((l) => l.montantDonne)).toEqual([true, false, false])
+    // The base of the third line, above 2^31 cents.
+    expect(cents(r.lignes[2]!.montantSurLaQuotiteDuCode)).toBe(1_000_000_000)
+    expect(cents(r.total)).toBe(6_500_000)
+    expect(r.complet).toBe(false)
+    expect(cents(r.montantMinimal)).toBe(45_000)
+    expect(cents(tgap('2026-02-28', [[Op.StockageAutre(UNIT), 1500.5]]).total)).toBe(9_933_310)
+  })
+  it('a negative quantity is refused', () => {
+    expect(() => tgap('2025-06-30', [[Op.StockageAutre(UNIT), -1]])).toThrow(CatalaError)
+  })
+  it('no rule before 2018', () => {
+    expect(tgap('2017-12-31', []).code.tag).toBe('AucunCodeDuTarif')
+  })
+})
+
+describe('taxes on waste of the declared operations (CIBS art. L433-56 and L433-85)', () => {
+  const storage = (masse: number, irreguliere = false) => ({ transfertTransfrontalier: false, dangereux: false, irreguliere, exemptee: false, masse: decimal(masse) })
+  const thermal = (masse: number, performance: number) => ({ transfertTransfrontalier: false, dangereux: false, irreguliere: false, exemptee: false, performance: decimal(performance), installationDeDechetsNonDangereux: true, residuDeTriPerformant: false, masse: decimal(masse) })
+  it('storage: lines and total above 2^31 cents', () => {
+    const r = Cibs_l433_56.taxeDesOperations({ dateAppreciationIn: date('2026-12-31'), operationsIn: [storage(1000), storage(10, true), storage(1_000_000)] })
+    expect(r.applicable).toBe(true)
+    expect(r.lignes.map((l) => cents(l.montant))).toEqual([6_900_000, 269_000, 6_900_000_000])
+    expect(cents(r.total)).toBe(6_907_169_000)
+    expect(r.complet).toBe(true)
+  })
+  it('a negative mass or performance is refused; no rule before 1 March 2026', () => {
+    const d = date('2026-12-31')
+    expect(() => Cibs_l433_56.taxeDesOperations({ dateAppreciationIn: d, operationsIn: [storage(-1)] })).toThrow(CatalaError)
+    expect(() => Cibs_l433_85.taxeDesOperations({ dateAppreciationIn: d, operationsIn: [thermal(-1, 80)] })).toThrow(CatalaError)
+    expect(() => Cibs_l433_85.taxeDesOperations({ dateAppreciationIn: d, operationsIn: [thermal(1, -1)] })).toThrow(CatalaError)
+    expect(Cibs_l433_85.taxeDesOperations({ dateAppreciationIn: date('2026-02-28'), operationsIn: [] }).applicable).toBe(false)
   })
 })

@@ -53,102 +53,104 @@ const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_
 const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 325, 34, 325, 58, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-28"])
 const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 334, 5, 334, 10, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-28"])
 const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 337, 22, 337, 72, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-28"])
-const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 345, 12, 345, 17, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 349, 5, 350, 52, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 351, 3, 351, 40, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 357, 12, 357, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 358, 12, 358, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 359, 12, 359, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 360, 12, 360, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 364, 23, 367, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 369, 23, 372, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 374, 23, 377, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 379, 23, 382, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 383, 3, 383, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 383, 13, 383, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 384, 3, 384, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 384, 13, 384, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 385, 3, 385, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 385, 13, 385, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 386, 3, 386, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 386, 13, 386, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 390, 12, 390, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 391, 12, 391, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 392, 12, 392, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 393, 12, 393, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 397, 23, 400, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 402, 23, 405, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 407, 23, 410, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 412, 23, 415, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 416, 3, 416, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 416, 13, 416, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 417, 3, 417, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 417, 13, 417, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 418, 3, 418, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 418, 13, 418, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 419, 3, 419, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 419, 13, 419, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 423, 12, 423, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 424, 12, 424, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 425, 12, 425, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 426, 12, 426, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 427, 12, 427, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 431, 23, 434, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P75 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 436, 23, 439, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P76 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 441, 23, 444, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P77 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 446, 23, 449, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P78 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 452, 23, 455, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P79 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 456, 3, 456, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P80 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 456, 13, 456, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P81 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 457, 3, 457, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P82 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 457, 13, 457, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P83 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 458, 3, 458, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P84 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 458, 13, 458, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P85 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 459, 3, 459, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P86 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 459, 13, 459, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P87 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 460, 3, 460, 32, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P88 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 460, 13, 460, 32, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P89 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 464, 12, 464, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P90 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 465, 12, 465, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P91 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 466, 12, 466, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P92 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 467, 12, 467, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P93 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 468, 12, 468, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P94 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 472, 23, 475, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P95 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 477, 23, 480, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P96 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 482, 23, 485, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P97 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 487, 23, 490, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P98 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 492, 23, 495, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P99 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 496, 3, 496, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P100 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 496, 13, 496, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P101 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 497, 3, 497, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P102 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 497, 13, 497, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P103 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 498, 3, 498, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P104 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 498, 13, 498, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P105 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 499, 3, 499, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P106 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 499, 13, 499, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P107 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 500, 3, 500, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P108 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 500, 13, 500, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P109 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 504, 12, 504, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P110 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 505, 12, 505, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P111 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 506, 12, 506, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P112 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 507, 12, 507, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P113 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 511, 23, 514, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P114 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 516, 23, 519, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P115 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 521, 23, 524, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P116 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 526, 23, 529, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P117 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 530, 3, 530, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P118 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 530, 13, 530, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P119 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 531, 3, 531, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P120 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 531, 13, 531, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P121 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 532, 3, 532, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P122 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 532, 13, 532, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P123 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 533, 3, 533, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P124 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 533, 13, 533, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P125 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 539, 12, 539, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P126 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 542, 23, 545, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P127 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 546, 3, 546, 41, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P128 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 547, 3, 547, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
-const $P129 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 547, 13, 547, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 341, 3, 342, 50, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-28"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 341, 13, 341, 18, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-28"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 350, 12, 350, 17, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 354, 5, 355, 52, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 356, 3, 356, 40, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 362, 12, 362, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 363, 12, 363, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 364, 12, 364, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 365, 12, 365, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 369, 23, 372, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 374, 23, 377, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 379, 23, 382, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 384, 23, 387, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 388, 3, 388, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 388, 13, 388, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 389, 3, 389, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 389, 13, 389, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 390, 3, 390, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 390, 13, 390, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 391, 3, 391, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 391, 13, 391, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 395, 12, 395, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 396, 12, 396, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 397, 12, 397, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 398, 12, 398, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 402, 23, 405, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 407, 23, 410, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 412, 23, 415, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 417, 23, 420, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 421, 3, 421, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 421, 13, 421, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 422, 3, 422, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 422, 13, 422, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 423, 3, 423, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 423, 13, 423, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 424, 3, 424, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 424, 13, 424, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 428, 12, 428, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 429, 12, 429, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 430, 12, 430, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 431, 12, 431, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P75 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 432, 12, 432, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P76 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 436, 23, 439, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P77 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 441, 23, 444, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P78 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 446, 23, 449, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P79 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 451, 23, 454, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P80 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 457, 23, 460, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P81 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 461, 3, 461, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P82 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 461, 13, 461, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P83 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 462, 3, 462, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P84 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 462, 13, 462, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P85 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 463, 3, 463, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P86 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 463, 13, 463, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P87 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 464, 3, 464, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P88 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 464, 13, 464, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P89 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 465, 3, 465, 32, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P90 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 465, 13, 465, 32, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P91 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 469, 12, 469, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P92 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 470, 12, 470, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P93 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 471, 12, 471, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P94 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 472, 12, 472, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P95 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 473, 12, 473, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P96 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 477, 23, 480, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P97 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 482, 23, 485, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P98 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 487, 23, 490, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P99 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 492, 23, 495, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P100 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 497, 23, 500, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P101 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 501, 3, 501, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P102 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 501, 13, 501, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P103 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 502, 3, 502, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P104 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 502, 13, 502, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P105 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 503, 3, 503, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P106 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 503, 13, 503, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P107 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 504, 3, 504, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P108 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 504, 13, 504, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P109 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 505, 3, 505, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P110 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 505, 13, 505, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P111 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 509, 12, 509, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P112 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 510, 12, 510, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P113 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 511, 12, 511, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P114 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 512, 12, 512, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P115 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 516, 23, 519, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P116 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 521, 23, 524, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P117 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 526, 23, 529, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P118 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 531, 23, 534, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P119 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 535, 3, 535, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P120 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 535, 13, 535, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P121 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 536, 3, 536, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P122 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 536, 13, 536, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P123 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 537, 3, 537, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P124 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 537, 13, 537, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P125 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 538, 3, 538, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P126 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 538, 13, 538, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P127 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 544, 12, 544, 13, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P128 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 547, 23, 550, 60, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P129 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 551, 3, 551, 41, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P130 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 552, 3, 552, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
+const $P131 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 552, 13, 552, 54, ["Tests", "Code des impositions sur les biens et services, article A161-28"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -272,7 +274,7 @@ export interface TestAnnuelVersionsIn {
 export interface TestRangJourOuvreIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -360,6 +362,8 @@ export function echeanceDeclarative(echeanceDeclarativeIn: EcheanceDeclarativeIn
   let echeance13__1!: R.CDate;
   let premier__1!: R.CDate;
   let x!: readonly [R.Option<R.CDate>, R.SourcePosition];
+  let echeanceDeclarative__1!: boolean;
+  let echeanceDeclarative1!: Texte;
   dateAppreciation = echeanceDeclarativeIn.dateAppreciationIn;
   regime = echeanceDeclarativeIn.regimeIn;
   periode = echeanceDeclarativeIn.periodeIn;
@@ -674,6 +678,27 @@ export function echeanceDeclarative(echeanceDeclarativeIn: EcheanceDeclarativeIn
     arg = echeance__1.value;
     echeance = arg[0];
   }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    echeanceDeclarative1 = arg[0];
+  }
+  if (echeanceDeclarative1.tag === "AucunTexte") {
+    echeanceDeclarative__1 = true;
+  }
+  else if (echeanceDeclarative1.tag === "Cibsa16128_2025_01_01") {
+    echeanceDeclarative__1 = false;
+  }
+  else if (echeanceDeclarative1.tag === "Cibsa16128_2025_03_22") {
+    echeanceDeclarative__1 = false;
+  }
+  if ((!(echeanceDeclarative__1 || ((jourA161_29 >= BigInt(15)) && (jourA161_29 <= BigInt(24)))))) {
+    texte;
+    jourA161_29;
+    R.error("AssertionFailed", loc[34]);
+  }
   return { echeance: echeance, rangJourOuvreDeMai: rangJourOuvreDeMai };
 }
 
@@ -686,9 +711,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2024, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[35]] as const);
+  texte__1 = R.present([result1.texte, loc[37]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[36]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -705,7 +730,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[38]);
   }
   return { texte: texte };
 }
@@ -730,9 +755,9 @@ export function testMensuel(testMensuelIn: TestMensuelIn): TestMensuel {
   let d__1!: R.Option<readonly [EcheanceDeclarative, R.SourcePosition]>;
   result = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 11, 30), regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("MoisCivil", R.UNIT, 2), finPeriodeIn: R.date(2026, 11, 30), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(19) });
   result1 = { echeance: result.echeance, rangJourOuvreDeMai: result.rangJourOuvreDeMai };
-  a__1 = R.present([result1, loc[41]] as const);
+  a__1 = R.present([result1, loc[43]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[39]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -740,9 +765,9 @@ export function testMensuel(testMensuelIn: TestMensuelIn): TestMensuel {
   }
   result__1 = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("MoisCivil", R.UNIT, 2), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(24) });
   result1__1 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
-  b__1 = R.present([result1__1, loc[42]] as const);
+  b__1 = R.present([result1__1, loc[44]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[40]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -750,9 +775,9 @@ export function testMensuel(testMensuelIn: TestMensuelIn): TestMensuel {
   }
   result__2 = echeanceDeclarative({ dateAppreciationIn: R.date(2027, 3, 31), regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("TrimestreCivil", R.UNIT, 1), finPeriodeIn: R.date(2027, 3, 31), clotureExerciceIn: R.date(2027, 6, 30), jourA161_29In: BigInt(21) });
   result1__2 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
-  c__1 = R.present([result1__2, loc[43]] as const);
+  c__1 = R.present([result1__2, loc[45]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[41]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -760,29 +785,29 @@ export function testMensuel(testMensuelIn: TestMensuelIn): TestMensuel {
   }
   result__3 = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("MensuelOuTrimestriel", R.UNIT, 0), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(15) });
   result1__3 = { echeance: result__3.echeance, rangJourOuvreDeMai: result__3.rangJourOuvreDeMai };
-  d__1 = R.present([result1__3, loc[44]] as const);
+  d__1 = R.present([result1__3, loc[46]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[42]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
     d = arg[0];
   }
-  if ((!R.eq(loc[46], a.echeance, R.present(R.date(2026, 12, 19))))) {
+  if ((!R.eq(loc[48], a.echeance, R.present(R.date(2026, 12, 19))))) {
     a;
-    R.error("AssertionFailed", loc[45]);
-  }
-  if ((!R.eq(loc[48], b.echeance, R.present(R.date(2027, 1, 24))))) {
-    b;
     R.error("AssertionFailed", loc[47]);
   }
-  if ((!R.eq(loc[50], c.echeance, R.present(R.date(2027, 4, 21))))) {
-    c;
+  if ((!R.eq(loc[50], b.echeance, R.present(R.date(2027, 1, 24))))) {
+    b;
     R.error("AssertionFailed", loc[49]);
   }
-  if ((!R.eq(loc[52], d.echeance, R.present(R.date(2027, 4, 15))))) {
-    d;
+  if ((!R.eq(loc[52], c.echeance, R.present(R.date(2027, 4, 21))))) {
+    c;
     R.error("AssertionFailed", loc[51]);
+  }
+  if ((!R.eq(loc[54], d.echeance, R.present(R.date(2027, 4, 15))))) {
+    d;
+    R.error("AssertionFailed", loc[53]);
   }
   return { a: a, b: b, c: c, d: d };
 }
@@ -807,9 +832,9 @@ export function testSimplifieAnneeCivile(testSimplifieAnneeCivileIn: TestSimplif
   let d__1!: R.Option<readonly [EcheanceDeclarative, R.SourcePosition]>;
   result = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 1, 1), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2024, 12, 31), clotureExerciceIn: R.date(2024, 12, 31), jourA161_29In: BigInt(19) });
   result1 = { echeance: result.echeance, rangJourOuvreDeMai: result.rangJourOuvreDeMai };
-  a__1 = R.present([result1, loc[57]] as const);
+  a__1 = R.present([result1, loc[59]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[55]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -817,9 +842,9 @@ export function testSimplifieAnneeCivile(testSimplifieAnneeCivileIn: TestSimplif
   }
   result__1 = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2025, 12, 31), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(19) });
   result1__1 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
-  b__1 = R.present([result1__1, loc[58]] as const);
+  b__1 = R.present([result1__1, loc[60]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[56]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -827,9 +852,9 @@ export function testSimplifieAnneeCivile(testSimplifieAnneeCivileIn: TestSimplif
   }
   result__2 = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(19) });
   result1__2 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
-  c__1 = R.present([result1__2, loc[59]] as const);
+  c__1 = R.present([result1__2, loc[61]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[57]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -837,29 +862,29 @@ export function testSimplifieAnneeCivile(testSimplifieAnneeCivileIn: TestSimplif
   }
   result__3 = echeanceDeclarative({ dateAppreciationIn: R.date(2027, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2027, 12, 31), clotureExerciceIn: R.date(2027, 12, 31), jourA161_29In: BigInt(19) });
   result1__3 = { echeance: result__3.echeance, rangJourOuvreDeMai: result__3.rangJourOuvreDeMai };
-  d__1 = R.present([result1__3, loc[60]] as const);
+  d__1 = R.present([result1__3, loc[62]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[58]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
     d = arg[0];
   }
-  if ((!R.eq(loc[62], a.echeance, R.present(R.date(2025, 5, 5))))) {
+  if ((!R.eq(loc[64], a.echeance, R.present(R.date(2025, 5, 5))))) {
     a;
-    R.error("AssertionFailed", loc[61]);
-  }
-  if ((!R.eq(loc[64], b.echeance, R.present(R.date(2026, 5, 5))))) {
-    b;
     R.error("AssertionFailed", loc[63]);
   }
-  if ((!R.eq(loc[66], c.echeance, R.present(R.date(2027, 5, 4))))) {
-    c;
+  if ((!R.eq(loc[66], b.echeance, R.present(R.date(2026, 5, 5))))) {
+    b;
     R.error("AssertionFailed", loc[65]);
   }
-  if ((!R.eq(loc[68], d.echeance, R.present(R.date(2028, 5, 3))))) {
-    d;
+  if ((!R.eq(loc[68], c.echeance, R.present(R.date(2027, 5, 4))))) {
+    c;
     R.error("AssertionFailed", loc[67]);
+  }
+  if ((!R.eq(loc[70], d.echeance, R.present(R.date(2028, 5, 3))))) {
+    d;
+    R.error("AssertionFailed", loc[69]);
   }
   return { a: a, b: b, c: c, d: d };
 }
@@ -888,9 +913,9 @@ export function testSimplifieExerciceDecale(testSimplifieExerciceDecaleIn: TestS
   let e__1!: R.Option<readonly [EcheanceDeclarative, R.SourcePosition]>;
   result = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 9, 30), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2026, 9, 30), clotureExerciceIn: R.date(2026, 9, 30), jourA161_29In: BigInt(19) });
   result1 = { echeance: result.echeance, rangJourOuvreDeMai: result.rangJourOuvreDeMai };
-  a__1 = R.present([result1, loc[74]] as const);
+  a__1 = R.present([result1, loc[76]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[71]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -898,9 +923,9 @@ export function testSimplifieExerciceDecale(testSimplifieExerciceDecaleIn: TestS
   }
   result__1 = echeanceDeclarative({ dateAppreciationIn: R.date(2027, 2, 28), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2027, 2, 28), clotureExerciceIn: R.date(2027, 2, 28), jourA161_29In: BigInt(19) });
   result1__1 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
-  b__1 = R.present([result1__1, loc[75]] as const);
+  b__1 = R.present([result1__1, loc[77]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[72]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -908,9 +933,9 @@ export function testSimplifieExerciceDecale(testSimplifieExerciceDecaleIn: TestS
   }
   result__2 = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 11, 30), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2025, 11, 30), clotureExerciceIn: R.date(2025, 11, 30), jourA161_29In: BigInt(19) });
   result1__2 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
-  c__1 = R.present([result1__2, loc[76]] as const);
+  c__1 = R.present([result1__2, loc[78]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[73]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -918,9 +943,9 @@ export function testSimplifieExerciceDecale(testSimplifieExerciceDecaleIn: TestS
   }
   result__3 = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 6, 15), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2026, 6, 15), clotureExerciceIn: R.date(2026, 6, 15), jourA161_29In: BigInt(19) });
   result1__3 = { echeance: result__3.echeance, rangJourOuvreDeMai: result__3.rangJourOuvreDeMai };
-  d__1 = R.present([result1__3, loc[77]] as const);
+  d__1 = R.present([result1__3, loc[79]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[74]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
@@ -928,33 +953,33 @@ export function testSimplifieExerciceDecale(testSimplifieExerciceDecaleIn: TestS
   }
   result__4 = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2025, 12, 31), clotureExerciceIn: R.date(2026, 6, 30), jourA161_29In: BigInt(19) });
   result1__4 = { echeance: result__4.echeance, rangJourOuvreDeMai: result__4.rangJourOuvreDeMai };
-  e__1 = R.present([result1__4, loc[78]] as const);
+  e__1 = R.present([result1__4, loc[80]] as const);
   if (e__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[75]);
   }
   else if (e__1.tag === "Present") {
     arg = e__1.value;
     e = arg[0];
   }
-  if ((!R.eq(loc[80], a.echeance, R.present(R.date(2026, 12, 31))))) {
+  if ((!R.eq(loc[82], a.echeance, R.present(R.date(2026, 12, 31))))) {
     a;
-    R.error("AssertionFailed", loc[79]);
-  }
-  if ((!R.eq(loc[82], b.echeance, R.present(R.date(2027, 5, 31))))) {
-    b;
     R.error("AssertionFailed", loc[81]);
   }
-  if ((!R.eq(loc[84], c.echeance, R.present(R.date(2026, 2, 28))))) {
-    c;
+  if ((!R.eq(loc[84], b.echeance, R.present(R.date(2027, 5, 31))))) {
+    b;
     R.error("AssertionFailed", loc[83]);
   }
-  if ((!R.eq(loc[86], d.echeance, R.present(R.date(2026, 9, 15))))) {
-    d;
+  if ((!R.eq(loc[86], c.echeance, R.present(R.date(2026, 2, 28))))) {
+    c;
     R.error("AssertionFailed", loc[85]);
   }
-  if ((!R.eq(loc[88], e.echeance, R.absent))) {
-    e;
+  if ((!R.eq(loc[88], d.echeance, R.present(R.date(2026, 9, 15))))) {
+    d;
     R.error("AssertionFailed", loc[87]);
+  }
+  if ((!R.eq(loc[90], e.echeance, R.absent))) {
+    e;
+    R.error("AssertionFailed", loc[89]);
   }
   return { a: a, b: b, c: c, d: d, e: e };
 }
@@ -983,9 +1008,9 @@ export function testAgricole(testAgricoleIn: TestAgricoleIn): TestAgricole {
   let e__1!: R.Option<readonly [EcheanceDeclarative, R.SourcePosition]>;
   result = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 1, 31), regimeIn: R.inj("Agricole", R.UNIT, 1), periodeIn: R.inj("MoisCivil", R.UNIT, 2), finPeriodeIn: R.date(2026, 1, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(16) });
   result1 = { echeance: result.echeance, rangJourOuvreDeMai: result.rangJourOuvreDeMai };
-  a__1 = R.present([result1, loc[94]] as const);
+  a__1 = R.present([result1, loc[96]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[91]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -993,9 +1018,9 @@ export function testAgricole(testAgricoleIn: TestAgricoleIn): TestAgricole {
   }
   result__1 = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("Agricole", R.UNIT, 1), periodeIn: R.inj("TrimestreCivil", R.UNIT, 1), finPeriodeIn: R.date(2025, 12, 31), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(16) });
   result1__1 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
-  b__1 = R.present([result1__1, loc[95]] as const);
+  b__1 = R.present([result1__1, loc[97]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[90]);
+    R.error("NoValue", loc[92]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -1003,9 +1028,9 @@ export function testAgricole(testAgricoleIn: TestAgricoleIn): TestAgricole {
   }
   result__2 = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("Agricole", R.UNIT, 1), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2025, 12, 31), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(16) });
   result1__2 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
-  c__1 = R.present([result1__2, loc[96]] as const);
+  c__1 = R.present([result1__2, loc[98]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[91]);
+    R.error("NoValue", loc[93]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -1013,9 +1038,9 @@ export function testAgricole(testAgricoleIn: TestAgricoleIn): TestAgricole {
   }
   result__3 = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 6, 30), regimeIn: R.inj("Agricole", R.UNIT, 1), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2026, 6, 30), clotureExerciceIn: R.date(2026, 6, 30), jourA161_29In: BigInt(16) });
   result1__3 = { echeance: result__3.echeance, rangJourOuvreDeMai: result__3.rangJourOuvreDeMai };
-  d__1 = R.present([result1__3, loc[97]] as const);
+  d__1 = R.present([result1__3, loc[99]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[94]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
@@ -1023,33 +1048,33 @@ export function testAgricole(testAgricoleIn: TestAgricoleIn): TestAgricole {
   }
   result__4 = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 9, 30), regimeIn: R.inj("Agricole", R.UNIT, 1), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2026, 9, 30), clotureExerciceIn: R.date(2026, 9, 30), jourA161_29In: BigInt(16) });
   result1__4 = { echeance: result__4.echeance, rangJourOuvreDeMai: result__4.rangJourOuvreDeMai };
-  e__1 = R.present([result1__4, loc[98]] as const);
+  e__1 = R.present([result1__4, loc[100]] as const);
   if (e__1.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[95]);
   }
   else if (e__1.tag === "Present") {
     arg = e__1.value;
     e = arg[0];
   }
-  if ((!R.eq(loc[100], a.echeance, R.present(R.date(2026, 2, 16))))) {
+  if ((!R.eq(loc[102], a.echeance, R.present(R.date(2026, 2, 16))))) {
     a;
-    R.error("AssertionFailed", loc[99]);
-  }
-  if ((!R.eq(loc[102], b.echeance, R.present(R.date(2026, 2, 5))))) {
-    b;
     R.error("AssertionFailed", loc[101]);
   }
-  if ((!R.eq(loc[104], c.echeance, R.present(R.date(2026, 5, 5))))) {
-    c;
+  if ((!R.eq(loc[104], b.echeance, R.present(R.date(2026, 2, 5))))) {
+    b;
     R.error("AssertionFailed", loc[103]);
   }
-  if ((!R.eq(loc[106], d.echeance, R.present(R.date(2026, 11, 5))))) {
-    d;
+  if ((!R.eq(loc[106], c.echeance, R.present(R.date(2026, 5, 5))))) {
+    c;
     R.error("AssertionFailed", loc[105]);
   }
-  if ((!R.eq(loc[108], e.echeance, R.present(R.date(2027, 2, 5))))) {
-    e;
+  if ((!R.eq(loc[108], d.echeance, R.present(R.date(2026, 11, 5))))) {
+    d;
     R.error("AssertionFailed", loc[107]);
+  }
+  if ((!R.eq(loc[110], e.echeance, R.present(R.date(2027, 2, 5))))) {
+    e;
+    R.error("AssertionFailed", loc[109]);
   }
   return { a: a, b: b, c: c, d: d, e: e };
 }
@@ -1074,9 +1099,9 @@ export function testAnnuelVersions(testAnnuelVersionsIn: TestAnnuelVersionsIn): 
   let d__1!: R.Option<readonly [EcheanceDeclarative, R.SourcePosition]>;
   result = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 3, 21), regimeIn: R.inj("Annuel", R.UNIT, 3), periodeIn: R.inj("MoisCivil", R.UNIT, 2), finPeriodeIn: R.date(2025, 2, 28), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(19) });
   result1 = { echeance: result.echeance, rangJourOuvreDeMai: result.rangJourOuvreDeMai };
-  a__1 = R.present([result1, loc[113]] as const);
+  a__1 = R.present([result1, loc[115]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[111]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -1084,9 +1109,9 @@ export function testAnnuelVersions(testAnnuelVersionsIn: TestAnnuelVersionsIn): 
   }
   result__1 = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 3, 22), regimeIn: R.inj("Annuel", R.UNIT, 3), periodeIn: R.inj("MoisCivil", R.UNIT, 2), finPeriodeIn: R.date(2025, 2, 28), clotureExerciceIn: R.date(2025, 12, 31), jourA161_29In: BigInt(19) });
   result1__1 = { echeance: result__1.echeance, rangJourOuvreDeMai: result__1.rangJourOuvreDeMai };
-  b__1 = R.present([result1__1, loc[114]] as const);
+  b__1 = R.present([result1__1, loc[116]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[112]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -1094,9 +1119,9 @@ export function testAnnuelVersions(testAnnuelVersionsIn: TestAnnuelVersionsIn): 
   }
   result__2 = echeanceDeclarative({ dateAppreciationIn: R.date(2025, 1, 1), regimeIn: R.inj("Annuel", R.UNIT, 3), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2024, 12, 31), clotureExerciceIn: R.date(2024, 12, 31), jourA161_29In: BigInt(19) });
   result1__2 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
-  c__1 = R.present([result1__2, loc[115]] as const);
+  c__1 = R.present([result1__2, loc[117]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[113]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -1104,29 +1129,29 @@ export function testAnnuelVersions(testAnnuelVersionsIn: TestAnnuelVersionsIn): 
   }
   result__3 = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Annuel", R.UNIT, 3), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(19) });
   result1__3 = { echeance: result__3.echeance, rangJourOuvreDeMai: result__3.rangJourOuvreDeMai };
-  d__1 = R.present([result1__3, loc[116]] as const);
+  d__1 = R.present([result1__3, loc[118]] as const);
   if (d__1.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[114]);
   }
   else if (d__1.tag === "Present") {
     arg = d__1.value;
     d = arg[0];
   }
-  if ((!R.eq(loc[118], a.echeance, R.present(R.date(2025, 3, 25))))) {
+  if ((!R.eq(loc[120], a.echeance, R.present(R.date(2025, 3, 25))))) {
     a;
-    R.error("AssertionFailed", loc[117]);
-  }
-  if ((!R.eq(loc[120], b.echeance, R.present(R.date(2025, 6, 25))))) {
-    b;
     R.error("AssertionFailed", loc[119]);
   }
-  if ((!R.eq(loc[122], c.echeance, R.present(R.date(2025, 4, 25))))) {
-    c;
+  if ((!R.eq(loc[122], b.echeance, R.present(R.date(2025, 6, 25))))) {
+    b;
     R.error("AssertionFailed", loc[121]);
   }
-  if ((!R.eq(loc[124], d.echeance, R.present(R.date(2027, 4, 25))))) {
-    d;
+  if ((!R.eq(loc[124], c.echeance, R.present(R.date(2025, 4, 25))))) {
+    c;
     R.error("AssertionFailed", loc[123]);
+  }
+  if ((!R.eq(loc[126], d.echeance, R.present(R.date(2027, 4, 25))))) {
+    d;
+    R.error("AssertionFailed", loc[125]);
   }
   return { a: a, b: b, c: c, d: d };
 }
@@ -1139,9 +1164,9 @@ export function testRangJourOuvre(testRangJourOuvreIn: TestRangJourOuvreIn): Tes
   let arg!: readonly [EcheanceDeclarative, R.SourcePosition];
   result = echeanceDeclarative({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AnneeCivile", R.UNIT, 0), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(19) });
   result1 = { echeance: result.echeance, rangJourOuvreDeMai: result.rangJourOuvreDeMai };
-  r__1 = R.present([result1, loc[126]] as const);
+  r__1 = R.present([result1, loc[128]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[125]);
+    R.error("NoValue", loc[127]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1149,11 +1174,11 @@ export function testRangJourOuvre(testRangJourOuvreIn: TestRangJourOuvreIn): Tes
   }
   if ((!(r.rangJourOuvreDeMai === BigInt(2)))) {
     r;
-    R.error("AssertionFailed", loc[127]);
+    R.error("AssertionFailed", loc[129]);
   }
-  if ((!R.eq(loc[129], r.echeance, R.present(R.date(2027, 5, 4))))) {
+  if ((!R.eq(loc[131], r.echeance, R.present(R.date(2027, 5, 4))))) {
     r;
-    R.error("AssertionFailed", loc[128]);
+    R.error("AssertionFailed", loc[130]);
   }
   return { r: r };
 }
@@ -1164,9 +1189,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[34], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[36], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[34], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;

@@ -335,6 +335,11 @@ champ d'application ÉchéanceDéclarative:
     et régime sous forme Annuel
     et (période sous forme MoisCivil ou période sous forme TrimestreCivil)
   conséquence égal à Présent contenu (le_jour_du_mois_suivant de 1, 25)
+
+  # « Entre le 15 et le 24 » : le jour des articles A. 161-29 et A. 161-30
+  # est l'un de ces jours (le 25, par exemple, n'en est pas un).
+  assertion texte sous forme AucunTexte
+    ou (jour_a161_29 >= 15 et jour_a161_29 <= 24)
 ```
 
 ### Tests

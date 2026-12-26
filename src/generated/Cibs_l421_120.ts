@@ -29,83 +29,84 @@ const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_l
 const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 84, 22, 84, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L421-120"])
 const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 89, 22, 89, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L421-120"])
 const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 94, 22, 94, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L421-120"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1347, 5, 1348, 57, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1350, 5, 1351, 53, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1350, 10, 1350, 15, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1351, 13, 1351, 18, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1354, 36, 1354, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1355, 22, 1355, 74, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1357, 36, 1357, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1358, 22, 1358, 73, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1360, 36, 1360, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1361, 22, 1361, 73, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1363, 36, 1363, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1364, 22, 1364, 73, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1367, 5, 1369, 26, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1367, 35, 1367, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1369, 16, 1369, 26, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1371, 5, 1372, 51, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1379, 5, 1387, 83, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1390, 34, 1416, 6, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1420, 35, 1420, 40, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1422, 5, 1428, 27, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1424, 38, 1424, 50, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1427, 19, 1427, 29, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
-const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1436, 12, 1436, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1440, 5, 1441, 52, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1442, 3, 1442, 40, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1448, 12, 1448, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1449, 12, 1449, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1450, 12, 1450, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1451, 12, 1451, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1452, 12, 1452, 15, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1453, 12, 1453, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1454, 12, 1454, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1455, 12, 1455, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1456, 12, 1456, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1460, 27, 1461, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1462, 3, 1462, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1464, 27, 1465, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1466, 3, 1466, 34, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1467, 27, 1468, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1469, 3, 1469, 30, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1471, 27, 1472, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1473, 3, 1473, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1475, 25, 1476, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1477, 3, 1477, 33, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1479, 27, 1480, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1481, 3, 1481, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1483, 27, 1484, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1485, 3, 1485, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1486, 27, 1487, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1488, 3, 1488, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1491, 27, 1492, 66, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1493, 3, 1493, 39, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1497, 12, 1497, 15, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1498, 12, 1498, 15, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1499, 12, 1499, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1500, 12, 1500, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1501, 12, 1501, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1502, 12, 1502, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1503, 12, 1503, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1504, 12, 1504, 20, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1507, 25, 1508, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1509, 3, 1509, 28, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1510, 3, 1510, 36, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1511, 25, 1512, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P75 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1513, 3, 1513, 29, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P76 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1514, 26, 1515, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P77 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1516, 3, 1516, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P78 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1517, 26, 1518, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P79 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1519, 3, 1519, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P80 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1520, 26, 1521, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P81 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1522, 3, 1522, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P82 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1523, 26, 1524, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P83 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1525, 3, 1525, 33, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P84 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1527, 26, 1528, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P85 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1529, 3, 1529, 33, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P86 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1531, 30, 1532, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
-const $P87 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1533, 3, 1533, 35, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1348, 3, 1348, 29, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1350, 5, 1351, 57, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1353, 5, 1354, 53, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1353, 10, 1353, 15, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1354, 13, 1354, 18, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1357, 36, 1357, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1358, 22, 1358, 74, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1360, 36, 1360, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1361, 22, 1361, 73, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1363, 36, 1363, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1364, 22, 1364, 73, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1366, 36, 1366, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1367, 22, 1367, 73, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1370, 5, 1372, 26, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1370, 35, 1370, 41, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1372, 16, 1372, 26, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1374, 5, 1375, 51, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1382, 5, 1390, 83, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1393, 34, 1419, 6, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1423, 35, 1423, 40, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1425, 5, 1431, 27, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1427, 38, 1427, 50, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1430, 19, 1430, 29, ["Règles calculées", "Code des impositions sur les biens et services, article L421-120"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1439, 12, 1439, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1443, 5, 1444, 52, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1445, 3, 1445, 40, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1451, 12, 1451, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1452, 12, 1452, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1453, 12, 1453, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1454, 12, 1454, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1455, 12, 1455, 15, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1456, 12, 1456, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1457, 12, 1457, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1458, 12, 1458, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1459, 12, 1459, 17, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1463, 27, 1464, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1465, 3, 1465, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1467, 27, 1468, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1469, 3, 1469, 34, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1470, 27, 1471, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1472, 3, 1472, 30, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1474, 27, 1475, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1476, 3, 1476, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1478, 25, 1479, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1480, 3, 1480, 33, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1482, 27, 1483, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1484, 3, 1484, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1486, 27, 1487, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1488, 3, 1488, 32, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1489, 27, 1490, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1491, 3, 1491, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1494, 27, 1495, 66, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1496, 3, 1496, 39, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1500, 12, 1500, 15, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1501, 12, 1501, 15, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1502, 12, 1502, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1503, 12, 1503, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1504, 12, 1504, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1505, 12, 1505, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1506, 12, 1506, 16, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1507, 12, 1507, 20, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1510, 25, 1511, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1512, 3, 1512, 28, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1513, 3, 1513, 36, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P75 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1514, 25, 1515, 62, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P76 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1516, 3, 1516, 29, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P77 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1517, 26, 1518, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P78 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1519, 3, 1519, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P79 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1520, 26, 1521, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P80 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1522, 3, 1522, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P81 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1523, 26, 1524, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P82 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1525, 3, 1525, 31, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P83 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1526, 26, 1527, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P84 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1528, 3, 1528, 33, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P85 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1530, 26, 1531, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P86 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1532, 3, 1532, 33, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P87 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1534, 30, 1535, 63, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
+const $P88 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_3/paragraphe_3/sous_paragraphe_1/article_l421_120.catala_fr", 1536, 3, 1536, 35, ["Tests", "Code des impositions sur les biens et services, article L421-120"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -177,7 +178,7 @@ export interface TestMarginalIn {
 export interface TestTableau2022In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -299,12 +300,12 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
   let tarif__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   dateAppreciation = tarifWltpIn.dateAppreciationIn;
   emissions = tarifWltpIn.emissionsIn;
-  tableau2022 = R.present([[BigInt(1700), BigInt(1800), BigInt(1800), BigInt(1900), BigInt(2000), BigInt(2100), BigInt(2200), BigInt(2200), BigInt(2300), BigInt(2400), BigInt(2500), BigInt(2600), BigInt(2600), BigInt(2700), BigInt(2800), BigInt(2900), BigInt(3000), BigInt(3000), BigInt(3100), BigInt(3200), BigInt(3300), BigInt(3400), BigInt(3400), BigInt(3500), BigInt(3600), BigInt(3700), BigInt(3800), BigInt(3800), BigInt(3900), BigInt(4000), BigInt(4100), BigInt(4200), BigInt(4200), BigInt(4300), BigInt(4400), BigInt(4500), BigInt(4600), BigInt(4600), BigInt(4700), BigInt(4800), BigInt(4900), BigInt(5000), BigInt(5000), BigInt(5100), BigInt(5200), BigInt(5300), BigInt(5400), BigInt(5400), BigInt(5500), BigInt(5600), BigInt(5700), BigInt(5800), BigInt(5800), BigInt(5900), BigInt(6000), BigInt(6100), BigInt(6200), BigInt(11700), BigInt(11900), BigInt(12000), BigInt(12200), BigInt(12300), BigInt(12500), BigInt(12600), BigInt(12800), BigInt(12900), BigInt(13100), BigInt(13200), BigInt(13400), BigInt(13500), BigInt(13700), BigInt(13800), BigInt(14000), BigInt(14100), BigInt(14300), BigInt(14400), BigInt(14600), BigInt(14700), BigInt(14900), BigInt(15000), BigInt(16200), BigInt(16300), BigInt(16500), BigInt(16600), BigInt(16800), BigInt(17000), BigInt(17100), BigInt(17300), BigInt(17400), BigInt(17600), BigInt(17800), BigInt(17900), BigInt(18100), BigInt(18200), BigInt(18400), BigInt(18600), BigInt(18700), BigInt(18900), BigInt(19000), BigInt(19200), BigInt(19400), BigInt(19500), BigInt(19700), BigInt(19800), BigInt(20000), BigInt(20200), BigInt(20300), BigInt(21800), BigInt(23200), BigInt(24700), BigInt(24900), BigInt(26400), BigInt(26600), BigInt(29500), BigInt(31100), BigInt(32600), BigInt(34300), BigInt(35900), BigInt(37500), BigInt(39200), BigInt(40900), BigInt(42600), BigInt(44300), BigInt(46100), BigInt(47900), BigInt(48200), BigInt(50000), BigInt(51800), BigInt(55100), BigInt(60000), BigInt(66400), BigInt(73000), BigInt(79600), BigInt(84700), BigInt(89900), BigInt(95200), BigInt(100500), BigInt(105900), BigInt(111300), BigInt(116800), BigInt(122400), BigInt(128000), BigInt(133700), BigInt(139400), BigInt(145200), BigInt(151100), BigInt(157000), BigInt(163000), BigInt(169000), BigInt(175100), BigInt(181300), BigInt(187500), BigInt(193800), BigInt(200100), BigInt(206500), BigInt(213000), BigInt(219500), BigInt(226100), BigInt(232700), BigInt(239400), BigInt(248000), BigInt(254800), BigInt(261700), BigInt(268600), BigInt(275700), BigInt(282700), BigInt(289900), BigInt(297000), BigInt(304300), BigInt(311600), BigInt(319000), BigInt(326400), BigInt(330000), BigInt(333700), BigInt(337400), BigInt(341000), BigInt(344800), BigInt(348500), BigInt(352200), BigInt(358000), BigInt(361800), BigInt(367600), BigInt(373500), BigInt(377400), BigInt(381300), BigInt(385200), BigInt(389200), BigInt(395200), BigInt(399200), BigInt(403200), BigInt(407200), BigInt(411300), BigInt(417500), BigInt(421600), BigInt(425700), BigInt(429800), BigInt(434000), BigInt(440400), BigInt(444600), BigInt(448800), BigInt(453100), BigInt(457300), BigInt(463800), BigInt(468200), BigInt(472500), BigInt(476900), BigInt(481200), BigInt(488000), BigInt(492400), BigInt(496800), BigInt(503600), BigInt(508100), BigInt(515000), BigInt(521800), BigInt(528800), BigInt(533400), BigInt(540400), BigInt(547400), BigInt(552100), BigInt(559200), BigInt(566400), BigInt(573500), BigInt(578300), BigInt(585600), BigInt(592900), BigInt(600200), BigInt(605200), BigInt(612600), BigInt(620000), BigInt(625000), BigInt(632500), BigInt(640100), BigInt(647700), BigInt(652800), BigInt(660500), BigInt(668200), BigInt(673300), BigInt(681100), BigInt(688900), BigInt(696800), BigInt(704700), BigInt(712600), BigInt(720600), BigInt(728600), BigInt(736700), BigInt(744800), BigInt(752900), BigInt(763800), BigInt(774700)], loc[28]] as const);
+  tableau2022 = R.present([[BigInt(1700), BigInt(1800), BigInt(1800), BigInt(1900), BigInt(2000), BigInt(2100), BigInt(2200), BigInt(2200), BigInt(2300), BigInt(2400), BigInt(2500), BigInt(2600), BigInt(2600), BigInt(2700), BigInt(2800), BigInt(2900), BigInt(3000), BigInt(3000), BigInt(3100), BigInt(3200), BigInt(3300), BigInt(3400), BigInt(3400), BigInt(3500), BigInt(3600), BigInt(3700), BigInt(3800), BigInt(3800), BigInt(3900), BigInt(4000), BigInt(4100), BigInt(4200), BigInt(4200), BigInt(4300), BigInt(4400), BigInt(4500), BigInt(4600), BigInt(4600), BigInt(4700), BigInt(4800), BigInt(4900), BigInt(5000), BigInt(5000), BigInt(5100), BigInt(5200), BigInt(5300), BigInt(5400), BigInt(5400), BigInt(5500), BigInt(5600), BigInt(5700), BigInt(5800), BigInt(5800), BigInt(5900), BigInt(6000), BigInt(6100), BigInt(6200), BigInt(11700), BigInt(11900), BigInt(12000), BigInt(12200), BigInt(12300), BigInt(12500), BigInt(12600), BigInt(12800), BigInt(12900), BigInt(13100), BigInt(13200), BigInt(13400), BigInt(13500), BigInt(13700), BigInt(13800), BigInt(14000), BigInt(14100), BigInt(14300), BigInt(14400), BigInt(14600), BigInt(14700), BigInt(14900), BigInt(15000), BigInt(16200), BigInt(16300), BigInt(16500), BigInt(16600), BigInt(16800), BigInt(17000), BigInt(17100), BigInt(17300), BigInt(17400), BigInt(17600), BigInt(17800), BigInt(17900), BigInt(18100), BigInt(18200), BigInt(18400), BigInt(18600), BigInt(18700), BigInt(18900), BigInt(19000), BigInt(19200), BigInt(19400), BigInt(19500), BigInt(19700), BigInt(19800), BigInt(20000), BigInt(20200), BigInt(20300), BigInt(21800), BigInt(23200), BigInt(24700), BigInt(24900), BigInt(26400), BigInt(26600), BigInt(29500), BigInt(31100), BigInt(32600), BigInt(34300), BigInt(35900), BigInt(37500), BigInt(39200), BigInt(40900), BigInt(42600), BigInt(44300), BigInt(46100), BigInt(47900), BigInt(48200), BigInt(50000), BigInt(51800), BigInt(55100), BigInt(60000), BigInt(66400), BigInt(73000), BigInt(79600), BigInt(84700), BigInt(89900), BigInt(95200), BigInt(100500), BigInt(105900), BigInt(111300), BigInt(116800), BigInt(122400), BigInt(128000), BigInt(133700), BigInt(139400), BigInt(145200), BigInt(151100), BigInt(157000), BigInt(163000), BigInt(169000), BigInt(175100), BigInt(181300), BigInt(187500), BigInt(193800), BigInt(200100), BigInt(206500), BigInt(213000), BigInt(219500), BigInt(226100), BigInt(232700), BigInt(239400), BigInt(248000), BigInt(254800), BigInt(261700), BigInt(268600), BigInt(275700), BigInt(282700), BigInt(289900), BigInt(297000), BigInt(304300), BigInt(311600), BigInt(319000), BigInt(326400), BigInt(330000), BigInt(333700), BigInt(337400), BigInt(341000), BigInt(344800), BigInt(348500), BigInt(352200), BigInt(358000), BigInt(361800), BigInt(367600), BigInt(373500), BigInt(377400), BigInt(381300), BigInt(385200), BigInt(389200), BigInt(395200), BigInt(399200), BigInt(403200), BigInt(407200), BigInt(411300), BigInt(417500), BigInt(421600), BigInt(425700), BigInt(429800), BigInt(434000), BigInt(440400), BigInt(444600), BigInt(448800), BigInt(453100), BigInt(457300), BigInt(463800), BigInt(468200), BigInt(472500), BigInt(476900), BigInt(481200), BigInt(488000), BigInt(492400), BigInt(496800), BigInt(503600), BigInt(508100), BigInt(515000), BigInt(521800), BigInt(528800), BigInt(533400), BigInt(540400), BigInt(547400), BigInt(552100), BigInt(559200), BigInt(566400), BigInt(573500), BigInt(578300), BigInt(585600), BigInt(592900), BigInt(600200), BigInt(605200), BigInt(612600), BigInt(620000), BigInt(625000), BigInt(632500), BigInt(640100), BigInt(647700), BigInt(652800), BigInt(660500), BigInt(668200), BigInt(673300), BigInt(681100), BigInt(688900), BigInt(696800), BigInt(704700), BigInt(712600), BigInt(720600), BigInt(728600), BigInt(736700), BigInt(744800), BigInt(752900), BigInt(763800), BigInt(774700)], loc[29]] as const);
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[12]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[16]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -329,12 +330,12 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
     bornes1 = false;
   }
   if (bornes1) {
-    bornes__1 = R.present([[R.Decimal.of("14"), R.Decimal.of("55"), R.Decimal.of("63"), R.Decimal.of("95"), R.Decimal.of("115"), R.Decimal.of("135"), R.Decimal.of("155"), R.Decimal.of("175")], loc[16]] as const);
+    bornes__1 = R.present([[R.Decimal.of("14"), R.Decimal.of("55"), R.Decimal.of("63"), R.Decimal.of("95"), R.Decimal.of("115"), R.Decimal.of("135"), R.Decimal.of("155"), R.Decimal.of("175")], loc[17]] as const);
   } else {
      bornes__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -359,12 +360,12 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
     bornes2 = false;
   }
   if (bornes2) {
-    bornes__2 = R.present([[R.Decimal.of("9"), R.Decimal.of("50"), R.Decimal.of("58"), R.Decimal.of("90"), R.Decimal.of("110"), R.Decimal.of("130"), R.Decimal.of("150"), R.Decimal.of("170")], loc[18]] as const);
+    bornes__2 = R.present([[R.Decimal.of("9"), R.Decimal.of("50"), R.Decimal.of("58"), R.Decimal.of("90"), R.Decimal.of("110"), R.Decimal.of("130"), R.Decimal.of("150"), R.Decimal.of("170")], loc[19]] as const);
   } else {
      bornes__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[20]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -389,12 +390,12 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
     bornes3 = false;
   }
   if (bornes3) {
-    bornes__3 = R.present([[R.Decimal.of("4"), R.Decimal.of("45"), R.Decimal.of("53"), R.Decimal.of("85"), R.Decimal.of("105"), R.Decimal.of("125"), R.Decimal.of("145"), R.Decimal.of("165")], loc[20]] as const);
+    bornes__3 = R.present([[R.Decimal.of("4"), R.Decimal.of("45"), R.Decimal.of("53"), R.Decimal.of("85"), R.Decimal.of("105"), R.Decimal.of("125"), R.Decimal.of("145"), R.Decimal.of("165")], loc[21]] as const);
   } else {
      bornes__3 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -419,7 +420,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
     bornes4 = true;
   }
   if (bornes4) {
-    bornes__4 = R.present([[R.Decimal.of("0"), R.Decimal.of("40"), R.Decimal.of("48"), R.Decimal.of("80"), R.Decimal.of("100"), R.Decimal.of("120"), R.Decimal.of("140"), R.Decimal.of("160")], loc[22]] as const);
+    bornes__4 = R.present([[R.Decimal.of("0"), R.Decimal.of("40"), R.Decimal.of("48"), R.Decimal.of("80"), R.Decimal.of("100"), R.Decimal.of("120"), R.Decimal.of("140"), R.Decimal.of("160")], loc[23]] as const);
   } else {
      bornes__4 = R.absent;
   }
@@ -432,7 +433,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
             let b!: R.Decimal;
             let borne__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
             if (bornes.tag === "Absent") {
-              R.error("NoValue", loc[24]);
+              R.error("NoValue", loc[25]);
             }
             else if (bornes.tag === "Present") {
               arg = bornes.value;
@@ -440,13 +441,13 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
             }
             borne1__1 = listFr.niemeElement(borne1, rang);
             if (borne1__1.tag === "Absent") {
-              R.error("Impossible", loc[25]);
+              R.error("Impossible", loc[26]);
             }
             else if (borne1__1.tag === "Present") {
               b = borne1__1.value;
               borne__1 = b;
             }
-            borne__2 = R.present([borne__1, loc[23]] as const);
+            borne__2 = R.present([borne__1, loc[24]] as const);
             if (borne__2.tag === "Absent") {
               R.error("NoValue", loc[1]);
             }
@@ -470,7 +471,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
                } else {
                   fraction__1 = R.Decimal.of("0");
                }
-               fraction__2 = R.present([fraction__1, loc[26]] as const);
+               fraction__2 = R.present([fraction__1, loc[27]] as const);
                if (fraction__2.tag === "Absent") {
                  R.error("NoValue", loc[2]);
                }
@@ -480,7 +481,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
                }
   };
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -505,7 +506,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
     baremeMarginal__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -529,7 +530,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
   else if (baremeMarginal2.tag === "Cibsl421120_2027_01_01") {
     baremeMarginal__2 = false;
   }
-  baremeMarginal__3 = R.present([((!baremeMarginal__1) && (!baremeMarginal__2)), loc[12]] as const);
+  baremeMarginal__3 = R.present([((!baremeMarginal__1) && (!baremeMarginal__2)), loc[13]] as const);
   if (baremeMarginal__3.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -543,12 +544,12 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
     } else {
        tarif1 = R.Decimal.of("0");
     }
-    tarif__1 = R.present([R.multMonRat(BigInt(100), R.addRat(R.addRat(R.addRat(R.addRat(R.addRat(R.addRat(R.addRat(R.mulRat(R.Decimal.of("1"), fraction(borne(BigInt(1)), borne(BigInt(2)))), R.mulRat(R.Decimal.of("2"), fraction(borne(BigInt(2)), borne(BigInt(3))))), R.mulRat(R.Decimal.of("3"), fraction(borne(BigInt(3)), borne(BigInt(4))))), R.mulRat(R.Decimal.of("4"), fraction(borne(BigInt(4)), borne(BigInt(5))))), R.mulRat(R.Decimal.of("10"), fraction(borne(BigInt(5)), borne(BigInt(6))))), R.mulRat(R.Decimal.of("50"), fraction(borne(BigInt(6)), borne(BigInt(7))))), R.mulRat(R.Decimal.of("60"), fraction(borne(BigInt(7)), borne(BigInt(8))))), R.mulRat(R.Decimal.of("65"), tarif1))), loc[27]] as const);
+    tarif__1 = R.present([R.multMonRat(BigInt(100), R.addRat(R.addRat(R.addRat(R.addRat(R.addRat(R.addRat(R.addRat(R.mulRat(R.Decimal.of("1"), fraction(borne(BigInt(1)), borne(BigInt(2)))), R.mulRat(R.Decimal.of("2"), fraction(borne(BigInt(2)), borne(BigInt(3))))), R.mulRat(R.Decimal.of("3"), fraction(borne(BigInt(3)), borne(BigInt(4))))), R.mulRat(R.Decimal.of("4"), fraction(borne(BigInt(4)), borne(BigInt(5))))), R.mulRat(R.Decimal.of("10"), fraction(borne(BigInt(5)), borne(BigInt(6))))), R.mulRat(R.Decimal.of("50"), fraction(borne(BigInt(6)), borne(BigInt(7))))), R.mulRat(R.Decimal.of("60"), fraction(borne(BigInt(7)), borne(BigInt(8))))), R.mulRat(R.Decimal.of("65"), tarif1))), loc[28]] as const);
   } else {
      tarif__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[30]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -578,7 +579,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
     } else {
        if ((R.compareRat(emissions, R.Decimal.of("270")) < 0)) {
          if (tableau2022.tag === "Absent") {
-           R.error("NoValue", loc[31]);
+           R.error("NoValue", loc[32]);
          }
          else if (tableau2022.tag === "Present") {
            arg = tableau2022.value;
@@ -586,7 +587,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
          }
          tarif22__1 = listFr.niemeElement(tarif22, (R.integerOfDecimal(emissions) - BigInt(20)));
          if (tarif22__1.tag === "Absent") {
-           R.error("Impossible", loc[32]);
+           R.error("Impossible", loc[33]);
          }
          else if (tarif22__1.tag === "Present") {
            montant = tarif22__1.value;
@@ -596,7 +597,7 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
           tarif2__2 = R.multMonRat(BigInt(2900), emissions);
        }
     }
-    tarif__2 = R.present([tarif2__2, loc[30]] as const);
+    tarif__2 = R.present([tarif2__2, loc[31]] as const);
   } else {
      tarif__2 = R.absent;
   }
@@ -607,6 +608,10 @@ export function tarifWltp(tarifWltpIn: TarifWltpIn): TarifWltp {
   else if (tarif__3.tag === "Present") {
     arg = tarif__3.value;
     tarif = arg[0];
+  }
+  if ((!(R.compareRat(emissions, R.Decimal.of("0")) >= 0))) {
+    emissions;
+    R.error("AssertionFailed", loc[11]);
   }
   return { baremeMarginal: baremeMarginal, tarif: tarif };
 }
@@ -620,9 +625,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[34]] as const);
+  texte__1 = R.present([result1.texte, loc[35]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[34]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -648,7 +653,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[36]);
   }
   return { texte: texte };
 }
@@ -693,9 +698,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   let grand__1!: R.Option<readonly [TarifWltp, R.SourcePosition]>;
   result = tarifWltp({ dateAppreciationIn: R.date(2024, 1, 1), emissionsIn: R.Decimal.of("100") });
   result1 = { baremeMarginal: result.baremeMarginal, tarif: result.tarif };
-  a2024__1 = R.present([result1, loc[45]] as const);
+  a2024__1 = R.present([result1, loc[46]] as const);
   if (a2024__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[37]);
   }
   else if (a2024__1.tag === "Present") {
     arg = a2024__1.value;
@@ -703,9 +708,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__1 = tarifWltp({ dateAppreciationIn: R.date(2024, 1, 1), emissionsIn: R.Decimal.of("200") });
   result1__1 = { baremeMarginal: result__1.baremeMarginal, tarif: result__1.tarif };
-  b2024__1 = R.present([result1__1, loc[47]] as const);
+  b2024__1 = R.present([result1__1, loc[48]] as const);
   if (b2024__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[38]);
   }
   else if (b2024__1.tag === "Present") {
     arg = b2024__1.value;
@@ -713,9 +718,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__2 = tarifWltp({ dateAppreciationIn: R.date(2024, 1, 1), emissionsIn: R.Decimal.of("14") });
   result1__2 = { baremeMarginal: result__2.baremeMarginal, tarif: result__2.tarif };
-  c2024__1 = R.present([result1__2, loc[49]] as const);
+  c2024__1 = R.present([result1__2, loc[50]] as const);
   if (c2024__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[39]);
   }
   else if (c2024__1.tag === "Present") {
     arg = c2024__1.value;
@@ -723,9 +728,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__3 = tarifWltp({ dateAppreciationIn: R.date(2025, 1, 1), emissionsIn: R.Decimal.of("100") });
   result1__3 = { baremeMarginal: result__3.baremeMarginal, tarif: result__3.tarif };
-  a2025__1 = R.present([result1__3, loc[51]] as const);
+  a2025__1 = R.present([result1__3, loc[52]] as const);
   if (a2025__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[40]);
   }
   else if (a2025__1.tag === "Present") {
     arg = a2025__1.value;
@@ -733,9 +738,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__4 = tarifWltp({ dateAppreciationIn: R.date(2025, 1, 1), emissionsIn: R.Decimal.of("399/5") });
   result1__4 = { baremeMarginal: result__4.baremeMarginal, tarif: result__4.tarif };
-  e85__1 = R.present([result1__4, loc[53]] as const);
+  e85__1 = R.present([result1__4, loc[54]] as const);
   if (e85__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[41]);
   }
   else if (e85__1.tag === "Present") {
     arg = e85__1.value;
@@ -743,9 +748,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__5 = tarifWltp({ dateAppreciationIn: R.date(2026, 12, 12), emissionsIn: R.Decimal.of("100") });
   result1__5 = { baremeMarginal: result__5.baremeMarginal, tarif: result__5.tarif };
-  a2026__1 = R.present([result1__5, loc[55]] as const);
+  a2026__1 = R.present([result1__5, loc[56]] as const);
   if (a2026__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[42]);
   }
   else if (a2026__1.tag === "Present") {
     arg = a2026__1.value;
@@ -753,9 +758,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__6 = tarifWltp({ dateAppreciationIn: R.date(2027, 1, 1), emissionsIn: R.Decimal.of("100") });
   result1__6 = { baremeMarginal: result__6.baremeMarginal, tarif: result__6.tarif };
-  a2027__1 = R.present([result1__6, loc[57]] as const);
+  a2027__1 = R.present([result1__6, loc[58]] as const);
   if (a2027__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[43]);
   }
   else if (a2027__1.tag === "Present") {
     arg = a2027__1.value;
@@ -763,9 +768,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__7 = tarifWltp({ dateAppreciationIn: R.date(2027, 1, 1), emissionsIn: R.Decimal.of("10") });
   result1__7 = { baremeMarginal: result__7.baremeMarginal, tarif: result__7.tarif };
-  b2027__1 = R.present([result1__7, loc[59]] as const);
+  b2027__1 = R.present([result1__7, loc[60]] as const);
   if (b2027__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[44]);
   }
   else if (b2027__1.tag === "Present") {
     arg = b2027__1.value;
@@ -773,9 +778,9 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   result__8 = tarifWltp({ dateAppreciationIn: R.date(2026, 1, 1), emissionsIn: R.Decimal.of("400000") });
   result1__8 = { baremeMarginal: result__8.baremeMarginal, tarif: result__8.tarif };
-  grand__1 = R.present([result1__8, loc[61]] as const);
+  grand__1 = R.present([result1__8, loc[62]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[45]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -783,39 +788,39 @@ export function testMarginal(testMarginalIn: TestMarginalIn): TestMarginal {
   }
   if ((!(a2024.tarif === BigInt(17300)))) {
     a2024;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(b2024.tarif === BigInt(425800)))) {
     b2024;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(c2024.tarif === BigInt(0)))) {
     c2024;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(a2025.tarif === BigInt(19300)))) {
     a2025;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[53]);
   }
   if ((!(e85.tarif === BigInt(12240)))) {
     e85;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[55]);
   }
   if ((!(a2026.tarif === BigInt(21300)))) {
     a2026;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(a2027.tarif === BigInt(23200)))) {
     a2027;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(b2027.tarif === BigInt(1000)))) {
     b2027;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!(grand.tarif === BigInt(2599190800)))) {
     grand;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { a2024: a2024, b2024: b2024, c2024: c2024, a2025: a2025, e85: e85, a2026: a2026, a2027: a2027, b2027: b2027, grand: grand };
 }
@@ -856,9 +861,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   let fin2023__1!: R.Option<readonly [TarifWltp, R.SourcePosition]>;
   result = tarifWltp({ dateAppreciationIn: R.date(2022, 1, 1), emissionsIn: R.Decimal.of("20") });
   result1 = { baremeMarginal: result.baremeMarginal, tarif: result.tarif };
-  t20__1 = R.present([result1, loc[71]] as const);
+  t20__1 = R.present([result1, loc[72]] as const);
   if (t20__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[64]);
   }
   else if (t20__1.tag === "Present") {
     arg = t20__1.value;
@@ -866,9 +871,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   result__1 = tarifWltp({ dateAppreciationIn: R.date(2022, 1, 1), emissionsIn: R.Decimal.of("21") });
   result1__1 = { baremeMarginal: result__1.baremeMarginal, tarif: result__1.tarif };
-  t21__1 = R.present([result1__1, loc[74]] as const);
+  t21__1 = R.present([result1__1, loc[75]] as const);
   if (t21__1.tag === "Absent") {
-    R.error("NoValue", loc[64]);
+    R.error("NoValue", loc[65]);
   }
   else if (t21__1.tag === "Present") {
     arg = t21__1.value;
@@ -876,9 +881,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   result__2 = tarifWltp({ dateAppreciationIn: R.date(2023, 6, 30), emissionsIn: R.Decimal.of("100") });
   result1__2 = { baremeMarginal: result__2.baremeMarginal, tarif: result__2.tarif };
-  t100__1 = R.present([result1__2, loc[76]] as const);
+  t100__1 = R.present([result1__2, loc[77]] as const);
   if (t100__1.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[66]);
   }
   else if (t100__1.tag === "Present") {
     arg = t100__1.value;
@@ -886,9 +891,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   result__3 = tarifWltp({ dateAppreciationIn: R.date(2023, 6, 30), emissionsIn: R.Decimal.of("127") });
   result1__3 = { baremeMarginal: result__3.baremeMarginal, tarif: result__3.tarif };
-  t127__1 = R.present([result1__3, loc[78]] as const);
+  t127__1 = R.present([result1__3, loc[79]] as const);
   if (t127__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[67]);
   }
   else if (t127__1.tag === "Present") {
     arg = t127__1.value;
@@ -896,9 +901,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   result__4 = tarifWltp({ dateAppreciationIn: R.date(2023, 6, 30), emissionsIn: R.Decimal.of("128") });
   result1__4 = { baremeMarginal: result__4.baremeMarginal, tarif: result__4.tarif };
-  t128__1 = R.present([result1__4, loc[80]] as const);
+  t128__1 = R.present([result1__4, loc[81]] as const);
   if (t128__1.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[68]);
   }
   else if (t128__1.tag === "Present") {
     arg = t128__1.value;
@@ -906,9 +911,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   result__5 = tarifWltp({ dateAppreciationIn: R.date(2023, 6, 30), emissionsIn: R.Decimal.of("269") });
   result1__5 = { baremeMarginal: result__5.baremeMarginal, tarif: result__5.tarif };
-  t269__1 = R.present([result1__5, loc[82]] as const);
+  t269__1 = R.present([result1__5, loc[83]] as const);
   if (t269__1.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[69]);
   }
   else if (t269__1.tag === "Present") {
     arg = t269__1.value;
@@ -916,9 +921,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   result__6 = tarifWltp({ dateAppreciationIn: R.date(2023, 6, 30), emissionsIn: R.Decimal.of("270") });
   result1__6 = { baremeMarginal: result__6.baremeMarginal, tarif: result__6.tarif };
-  t270__1 = R.present([result1__6, loc[84]] as const);
+  t270__1 = R.present([result1__6, loc[85]] as const);
   if (t270__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[70]);
   }
   else if (t270__1.tag === "Present") {
     arg = t270__1.value;
@@ -926,9 +931,9 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   result__7 = tarifWltp({ dateAppreciationIn: R.date(2023, 12, 31), emissionsIn: R.Decimal.of("100") });
   result1__7 = { baremeMarginal: result__7.baremeMarginal, tarif: result__7.tarif };
-  fin2023__1 = R.present([result1__7, loc[86]] as const);
+  fin2023__1 = R.present([result1__7, loc[87]] as const);
   if (fin2023__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[71]);
   }
   else if (fin2023__1.tag === "Present") {
     arg = fin2023__1.value;
@@ -936,39 +941,39 @@ export function testTableau2022(testTableau2022In: TestTableau2022In): TestTable
   }
   if ((!(t20.tarif === BigInt(0)))) {
     t20;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(!t20.baremeMarginal))) {
     t20;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(t21.tarif === BigInt(1700)))) {
     t21;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(t100.tarif === BigInt(15000)))) {
     t100;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(t127.tarif === BigInt(20300)))) {
     t127;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(t128.tarif === BigInt(21800)))) {
     t128;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!(t269.tarif === BigInt(774700)))) {
     t269;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!(t270.tarif === BigInt(783000)))) {
     t270;
-    R.error("AssertionFailed", loc[85]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!(fin2023.tarif === BigInt(17300)))) {
     fin2023;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[88]);
   }
   return { t20: t20, t21: t21, t100: t100, t127: t127, t128: t128, t269: t269, t270: t270, fin2023: fin2023 };
 }
@@ -979,9 +984,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[33], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[34], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[33], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[34], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;

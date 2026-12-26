@@ -46,6 +46,10 @@ traitement thermique de déchets, oxydes de soufre, acide chlorhydrique,
 lubrifiants) n'est pas prévue à compter du 31 mars 2026. Le montant minimal
 par installation n'est donné que par l'article 266 nonies.
 
+Le champ TgapÀLaDate applique ce tarif à la quantité de chaque opération
+déclarée : le montant de chaque ligne, le total des montants dont le tarif
+de l'année est donné, et si toutes les lignes l'ont (complet).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -128,6 +132,41 @@ déclaration champ d'application TarifÀLaDate:
   résultat unité contenu Douanes_266_nonies.Unité
   résultat montant_minimal contenu argent
   résultat composantes contenu liste de Douanes_266_sexies.Composante
+
+# Une opération imposable déclarée : l'opération du tableau et sa quantité,
+# dans l'unité de perception du tableau (tonne, ou kilogramme pour les
+# métaux, le benzène et les hydrocarbures aromatiques polycycliques).
+déclaration structure OpérationDéclarée:
+  donnée opération contenu Douanes_266_nonies.Opération
+  donnée quantité contenu décimal
+
+déclaration structure LigneDeTgap:
+  donnée opération contenu Douanes_266_nonies.Opération
+  donnée quantité contenu décimal
+  donnée prévu contenu booléen
+  donnée tarif_donné contenu booléen
+  donnée tarif_constaté_par_l_arrêté contenu booléen
+  # Tarif appliqué, en euros par unité (0 quand l'opération n'est pas prévue).
+  donnée quotité contenu décimal
+  donnée unité contenu Douanes_266_nonies.Unité
+  # quantité × tarif, au centime ; 0 € quand le tarif de l'année n'est pas
+  # donné (montant_donné faux).
+  donnée montant contenu argent
+  donnée montant_donné contenu booléen
+  # quantité × quotité du code, donnée ou de base, au centime.
+  donnée montant_sur_la_quotité_du_code contenu argent
+
+déclaration champ d'application TgapÀLaDate:
+  entrée date_appréciation contenu date
+  entrée opérations contenu liste de OpérationDéclarée
+  interne tarif contenu TarifÀLaDate dépend de opération contenu Douanes_266_nonies.Opération
+  résultat code contenu CodeDuTarif
+  résultat lignes contenu liste de LigneDeTgap
+  # Somme des montants dont le tarif est donné.
+  résultat total contenu argent
+  # Chaque opération est prévue et son tarif de l'année donné.
+  résultat complet contenu booléen
+  résultat montant_minimal contenu argent
 ```
 
 ### Texte applicable
@@ -546,6 +585,49 @@ champ d'application TarifÀLaDate:
           sinon []))
 ```
 
+### Taxe des opérations déclarées, par le code en vigueur
+
+Le champ TgapÀLaDate applique le tarif de chaque opération (TarifÀLaDate) à
+sa quantité : une ligne par opération, avec son montant, et le total des
+montants dont le tarif de l'année est donné. Lectures retenues : ni
+l'article 266 nonies ni le présent article ne disent comment arrondir le
+produit de la quantité par le tarif ; il est arrondi au centime, et le
+total n'est pas arrondi à l'euro ici (l'arrondi de l'article 1724 porte sur
+le décompte de l'impôt déclaré). Une quantité est positive ou nulle. Quand
+le tarif de l'année n'est pas donné, le montant de la ligne vaut 0 € et
+montant_donné est faux ; le montant sur la quotité du code reste calculé.
+Le montant minimal par installation est celui de l'article 266 nonies
+(jusqu'au 30 mars 2026), 0 € ensuite.
+
+```catala
+champ d'application TgapÀLaDate:
+  définition tarif de opération égal à résultat de TarifÀLaDate avec {
+    -- date_appréciation: date_appréciation -- opération: opération }
+  définition code égal à
+    (tarif de Douanes_266_nonies.Opération.StockageAutre).code
+  définition montant_minimal égal à
+    (tarif de Douanes_266_nonies.Opération.StockageAutre).montant_minimal
+  assertion pour tout o parmi opérations on a o.quantité >= 0,0
+  définition lignes égal à
+    transforme chaque o parmi opérations en
+      (soit t égal à tarif de o.opération dans
+       LigneDeTgap {
+         -- opération: o.opération
+         -- quantité: o.quantité
+         -- prévu: t.prévu
+         -- tarif_donné: t.tarif_donné
+         -- tarif_constaté_par_l_arrêté: t.tarif_constaté_par_l_arrêté
+         -- quotité: t.quotité
+         -- unité: t.unité
+         -- montant: si t.tarif_donné alors 1 € * (o.quantité * t.quotité) sinon 0 €
+         -- montant_donné: t.tarif_donné
+         -- montant_sur_la_quotité_du_code: 1 € * (o.quantité * t.quotité_du_code) })
+  définition total égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.montant)
+  définition complet égal à
+    pour tout l parmi lignes on a (l.prévu et l.tarif_donné)
+```
+
 ### Tests
 
 ```catala
@@ -642,4 +724,51 @@ champ d'application TestTarifÀLaDate:
   assertion lessives_après.composantes = [Douanes_266_sexies.Composante.Lessives]
   assertion lessives_avant.code sous forme Article299Quater
   assertion avant_2018.code sous forme AucunCodeDuTarif et non avant_2018.prévu
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTgapÀLaDate:
+  résultat r_2025 contenu TgapÀLaDate
+  résultat r_2026 contenu TgapÀLaDate
+  résultat r_cgi contenu TgapÀLaDate
+  résultat r_avant contenu TgapÀLaDate
+
+champ d'application TestTgapÀLaDate:
+  # 1 000 tonnes stockées, 10 tonnes d'oxydes d'azote, 50 000 000 tonnes de
+  # matériaux d'extraction : le stockage a son tarif de 2025 (65 €), les
+  # autres sont indexés et non donnés.
+  définition r_2025 égal à résultat de TgapÀLaDate avec {
+    -- date_appréciation: |2025-06-30|
+    -- opérations: [
+      OpérationDéclarée { -- opération: Douanes_266_nonies.Opération.StockageAutre -- quantité: 1000,0 };
+      OpérationDéclarée { -- opération: Douanes_266_nonies.Opération.OxydesDAzote -- quantité: 10,0 };
+      OpérationDéclarée { -- opération: Douanes_266_nonies.Opération.MatériauxExtraction -- quantité: 50000000,0 }] }
+  assertion r_2025.code sous forme Article266Nonies
+  assertion r_2025.total = 65 000 €
+  assertion non r_2025.complet
+  assertion r_2025.montant_minimal = 450 €
+  assertion (transforme chaque l parmi r_2025.lignes en l.montant) = [65 000 €; 0 €; 0 €]
+  assertion (transforme chaque l parmi r_2025.lignes en l.montant_donné) = [vrai; faux; faux]
+  # Plus de 2^31 centimes sur la quotité de base : 50 000 000 t × 0,20 €.
+  assertion (transforme chaque l parmi r_2025.lignes en l.montant_sur_la_quotité_du_code)
+    = [65 000 €; 518,90 €; 10 000 000 €]
+  # 2026, avant le 1er mars : le tarif du stockage constaté par l'arrêté
+  # (66,20 €), la quantité avec une décimale.
+  définition r_2026 égal à résultat de TgapÀLaDate avec {
+    -- date_appréciation: |2026-02-28|
+    -- opérations: [
+      OpérationDéclarée { -- opération: Douanes_266_nonies.Opération.StockageAutre -- quantité: 1500,5 }] }
+  assertion r_2026.total = 99 333,10 €
+  assertion r_2026.complet
+  # Code général des impôts : le stockage n'est plus prévu.
+  définition r_cgi égal à résultat de TgapÀLaDate avec {
+    -- date_appréciation: |2026-03-31|
+    -- opérations: [
+      OpérationDéclarée { -- opération: Douanes_266_nonies.Opération.StockageAutre -- quantité: 1000,0 }] }
+  assertion r_cgi.code sous forme Article299Quater
+  assertion r_cgi.total = 0 € et non r_cgi.complet et r_cgi.montant_minimal = 0 €
+  définition r_avant égal à résultat de TgapÀLaDate avec {
+    -- date_appréciation: |2017-12-31| -- opérations: [] }
+  assertion r_avant.code sous forme AucunCodeDuTarif et r_avant.total = 0 €
 ```

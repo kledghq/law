@@ -10,11 +10,13 @@ import * as Cibs_l211_31 from '../../src/modules/Cibs_l211_31.js'
 import * as Cibs_l211_92 from '../../src/modules/Cibs_l211_92.js'
 import * as Cibs_l211_93 from '../../src/modules/Cibs_l211_93.js'
 import * as Cibs_l215_5 from '../../src/modules/Cibs_l215_5.js'
+import * as Cibs_l217_3 from '../../src/modules/Cibs_l217_3.js'
 import * as Cibs_l217_7 from '../../src/modules/Cibs_l217_7.js'
 import * as Cibs_l231_38 from '../../src/modules/Cibs_l231_38.js'
 import * as Cibs_l232_16 from '../../src/modules/Cibs_l232_16.js'
 import * as Cibs_l232_18 from '../../src/modules/Cibs_l232_18.js'
-import { cents, date, integer, isoDate, money, textInForce } from '../../src/valeurs.js'
+import * as Ordonnance_2025_1247_49 from '../../src/modules/Ordonnance_2025_1247_49.js'
+import { cents, date, integer, isoDate, money, optional, textInForce } from '../../src/valeurs.js'
 
 // Person liable for the VAT (CGI art. 283; CIBS art. L215-5 and L231-38 from 2027)
 
@@ -357,5 +359,25 @@ describe('correction of a one-stop shop return (CGI art. 298 sexdecies G, VI)', 
   it('provides none in the version of 2015', () => {
     expect(correction('2021-06-30', '2021-04-30')).toMatchObject({ provided: false, inTime: false })
     expect(textInForce(Cgi_298_sexdecies_g, '2014-12-31')).toBeNull()
+  })
+})
+
+describe('payment of the one-stop shop return (CGI art. 298 sexdecies G, VIII; CIBS L217-3; ordonnance 2025-1247 art. 15)', () => {
+  const day = (d: ReturnType<typeof Cgi_298_sexdecies_g.delaiDePaiement>['dernierJour']) => {
+    const x = optional(d)
+    return x === null ? null : isoDate(x)
+  }
+  const pay = (periodEnd: string) => Ordonnance_2025_1247_49.paiementGuichetUnique({ dateAppreciationIn: date(periodEnd) })
+  it('pays by the end of the month after the quarter, under the CGI until 2026 and CIBS L217-3 from 2027', () => {
+    expect([pay('2026-12-31').code.tag, day(pay('2026-12-31').dernierJour)]).toEqual(['CodeGeneralDesImpots', '2027-01-31'])
+    expect([pay('2027-03-31').code.tag, day(pay('2027-03-31').dernierJour)]).toEqual(['CodeDesImpositionsSurLesBiensEtServices', '2027-04-30'])
+    expect(day(Cgi_298_sexdecies_g.delaiDePaiement({ dateAppreciationIn: date('2021-09-30') }).dernierJour)).toBe('2021-10-31')
+    // Version of 2015: twenty days after the quarter.
+    expect(day(Cgi_298_sexdecies_g.delaiDePaiement({ dateAppreciationIn: date('2021-03-31') }).dernierJour)).toBe('2021-04-20')
+    expect(Cibs_l217_3.paiementAuGuichet({ dateAppreciationIn: date('2027-01-01'), guichetMisEnOeuvreParLaFranceIn: false }).dispositionsFrancaises).toBe(false)
+  })
+  it('no rule before 2015', () => {
+    expect(pay('2014-12-31').code.tag).toBe('AucunCode')
+    expect(day(pay('2014-12-31').dernierJour)).toBeNull()
   })
 })

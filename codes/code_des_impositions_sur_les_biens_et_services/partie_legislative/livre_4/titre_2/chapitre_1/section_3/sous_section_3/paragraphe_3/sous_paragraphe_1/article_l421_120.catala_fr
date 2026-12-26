@@ -1343,6 +1343,9 @@ A partir de 161
 
 ```catala
 champ d'application TarifWltp:
+  # Des émissions de dioxyde de carbone, en grammes par kilomètre,
+  # sont positives ou nulles.
+  assertion émissions >= 0,0
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte

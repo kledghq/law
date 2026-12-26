@@ -9,16 +9,21 @@ export {
   tarifALaDate,
   tarifTgap,
   texteApplicable,
+  tgapALaDate,
 } from '../generated/Cgi_299_quater.js'
 export type {
   ComposanteDeLOperation,
   ComposanteDeLOperationIn,
+  LigneDeTgap,
+  OperationDeclaree,
   TarifALaDate,
   TarifALaDateIn,
   TarifTgap,
   TarifTgapIn,
   TexteApplicable,
   TexteApplicableIn,
+  TgapALaDate,
+  TgapALaDateIn,
 } from '../generated/Cgi_299_quater.js'
 
 /** The version of the text each case of Texte stands for, from the Catala file. */

@@ -39,7 +39,8 @@ Ce que le relevé laisse au déclarant est une entrée : les bases de l'impôt
 préfinancement, et sans le report en arrière de la ligne II-B12 dans le
 sous-total II-B22), la base de la contribution sociale (l'impôt diminué de
 l'abattement de 763 000 €), l'assiette et le taux de la contribution
-exceptionnelle (20,6 %, 41,2 % ou le taux lissé de la notice).
+exceptionnelle (20,6 %, 41,2 % ou le taux lissé de la notice). Un taux hors
+de 0 à 41,2 % est refusé (assertion) : la notice n'en connaît pas d'autre.
 
 ```catala-metadata
 déclaration champ d'application RelevéDeSolde:
@@ -1319,6 +1320,11 @@ d’aviation durables (CAD).
 ```catala
 champ d'application RelevéDeSolde:
   définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # V-A03 « Taux appliqué (cf. notice) » : 20,6 % (T1), 41,2 % (T2) ou le
+  # taux lissé entre 0 et T1 ou entre T1 et T2 ; nul quand la contribution
+  # n'est pas due.
+  assertion taux_ces >= 0,0 et taux_ces <= 41,2 %
 
   # « Impôt sur les sociétés (au taux normal à 25 %) », « (au taux réduit) 15% »
   définition i_a01 égal à arrondi de ((arrondi de base_taux_normal) * 25 %)

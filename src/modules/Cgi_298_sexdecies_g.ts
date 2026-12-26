@@ -3,11 +3,14 @@
 export {
   Operation,
   Texte,
+  delaiDePaiement,
   modificationDeclaration,
   regimeParticulier,
   texteApplicable,
 } from '../generated/Cgi_298_sexdecies_g.js'
 export type {
+  DelaiDePaiement,
+  DelaiDePaiementIn,
   ModificationDeclaration,
   ModificationDeclarationIn,
   RegimeParticulier,

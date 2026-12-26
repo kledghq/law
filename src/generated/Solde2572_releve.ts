@@ -477,55 +477,55 @@ const $P452 = R.pos("formulaires/dgfip/2572_sd/2025/article_releve.catala_fr", 1
 const $P453 = R.pos("formulaires/dgfip/2572_sd/2025/article_releve.catala_fr", 1253, 12, 1253, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2025, relevé : Relevé de solde"])
 const $P454 = R.pos("formulaires/dgfip/2572_sd/2025/article_releve.catala_fr", 1257, 12, 1257, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2025, relevé : Relevé de solde"])
 const $P455 = R.pos("formulaires/dgfip/2572_sd/2025/article_releve.catala_fr", 1258, 12, 1258, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2025, relevé : Relevé de solde"])
-const $P456 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 79, 12, 79, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P457 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 80, 12, 80, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P458 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 81, 12, 81, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P459 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 82, 12, 82, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P460 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 83, 12, 83, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P461 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 84, 12, 84, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P462 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 85, 12, 85, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P463 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 86, 12, 86, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P464 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 87, 12, 87, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P465 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 88, 12, 88, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P466 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 89, 12, 89, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P467 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 90, 12, 90, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P468 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 91, 12, 91, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P469 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 92, 12, 92, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P470 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 93, 12, 93, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P471 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 94, 12, 94, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P472 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 95, 12, 95, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P473 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 96, 12, 96, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P474 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 97, 12, 97, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P475 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 98, 12, 98, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P476 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 99, 12, 99, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P477 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 100, 12, 100, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P478 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 101, 12, 101, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P479 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 102, 12, 102, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P480 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 103, 12, 103, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P481 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 104, 12, 104, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P482 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 105, 12, 105, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P483 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 106, 12, 106, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P484 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 107, 12, 107, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P485 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 108, 12, 108, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P486 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 109, 12, 109, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P487 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 110, 12, 110, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P488 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 115, 12, 115, 16, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P489 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1485, 12, 1485, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P490 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1488, 12, 1488, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P491 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1491, 12, 1491, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P492 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1492, 12, 1492, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P493 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1495, 12, 1495, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P494 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1496, 12, 1496, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P495 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1500, 12, 1500, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P496 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1501, 12, 1501, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P497 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1502, 12, 1502, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P498 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1507, 12, 1507, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P499 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1508, 12, 1508, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P500 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1509, 12, 1509, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P501 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1510, 12, 1510, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P502 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1513, 12, 1513, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P503 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1514, 12, 1514, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
-const $P504 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1515, 12, 1515, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P456 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 80, 12, 80, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P457 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 81, 12, 81, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P458 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 82, 12, 82, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P459 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 83, 12, 83, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P460 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 84, 12, 84, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P461 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 85, 12, 85, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P462 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 86, 12, 86, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P463 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 87, 12, 87, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P464 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 88, 12, 88, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P465 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 89, 12, 89, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P466 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 90, 12, 90, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P467 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 91, 12, 91, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P468 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 92, 12, 92, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P469 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 93, 12, 93, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P470 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 94, 12, 94, 17, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P471 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 95, 12, 95, 18, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P472 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 96, 12, 96, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P473 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 97, 12, 97, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P474 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 98, 12, 98, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P475 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 99, 12, 99, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P476 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 100, 12, 100, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P477 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 101, 12, 101, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P478 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 102, 12, 102, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P479 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 103, 12, 103, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P480 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 104, 12, 104, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P481 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 105, 12, 105, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P482 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 106, 12, 106, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P483 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 107, 12, 107, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P484 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 108, 12, 108, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P485 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 109, 12, 109, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P486 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 110, 12, 110, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P487 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 111, 12, 111, 19, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P488 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 116, 12, 116, 16, ["Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P489 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1491, 12, 1491, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P490 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1494, 12, 1494, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P491 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1497, 12, 1497, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P492 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1498, 12, 1498, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P493 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1501, 12, 1501, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P494 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1502, 12, 1502, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P495 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1506, 12, 1506, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P496 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1507, 12, 1507, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P497 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1508, 12, 1508, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P498 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1513, 12, 1513, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P499 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1514, 12, 1514, 20, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P500 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1515, 12, 1515, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P501 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1516, 12, 1516, 17, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P502 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1519, 12, 1519, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P503 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1520, 12, 1520, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
+const $P504 = R.pos("formulaires/dgfip/2572_sd/2026/article_releve.catala_fr", 1521, 12, 1521, 18, ["Lignes complémentaires", "Formulaire n° 2572-SD 2026, relevé : Relevé de solde"])
 
 export interface MillesimesDisponibles {
   readonly millesimes: readonly (R.Integer)[];
@@ -3051,7 +3051,7 @@ export function testReleveDeSolde(testReleveDeSoldeIn: TestReleveDeSoldeIn): Tes
     arg = m2025__1.value;
     m2025 = arg[0];
   }
-  result__2 = releveDeSolde({ millesimeIn: BigInt(2026), baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("1/2"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000) });
+  result__2 = releveDeSolde({ millesimeIn: BigInt(2026), baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("103/500"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000) });
   result1__2 = { iA01: result__2.iA01, iA02: result__2.iA02, iA05: result__2.iA05, iiA05: result__2.iiA05, iiA06: result__2.iiA06, iiB22: result__2.iiB22, iiB23: result__2.iiB23, iiC24: result__2.iiC24, iiC25: result__2.iiC25, iiD01: result__2.iiD01, iiiA01: result__2.iiiA01, iiiA03: result__2.iiiA03, ivA02: result__2.ivA02, vA04: result__2.vA04, vA06: result__2.vA06, viA04: result__2.viA04, case01: result__2.case01, case06: result__2.case06, case03: result__2.case03, case08: result__2.case08, case04: result__2.case04, case09: result__2.case09, caseA0: result__2.caseA0, caseA3: result__2.caseA3, caseA2: result__2.caseA2, caseA4: result__2.caseA4, case05: result__2.case05, case10: result__2.case10, case11: result__2.case11, case12: result__2.case12, case13: result__2.case13, case14: result__2.case14 };
   d2026__1 = R.present([result1__2, loc[317]] as const);
   if (d2026__1.tag === "Absent") {
@@ -3061,7 +3061,7 @@ export function testReleveDeSolde(testReleveDeSoldeIn: TestReleveDeSoldeIn): Tes
     arg = d2026__1.value;
     d2026 = arg[0];
   }
-  result__3 = solde2572_2026Releve.releveDeSolde({ baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("1/2"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000) });
+  result__3 = solde2572_2026Releve.releveDeSolde({ baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("103/500"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000) });
   result1__3 = { iA01: result__3.iA01, iA02: result__3.iA02, iA05: result__3.iA05, iiA05: result__3.iiA05, iiA06: result__3.iiA06, iiB22: result__3.iiB22, iiB23: result__3.iiB23, iiC24: result__3.iiC24, iiC25: result__3.iiC25, iiD01: result__3.iiD01, iiiA01: result__3.iiiA01, iiiA03: result__3.iiiA03, ivA02: result__3.ivA02, vA04: result__3.vA04, vA06: result__3.vA06, viA04: result__3.viA04, case01: result__3.case01, case06: result__3.case06, case03: result__3.case03, case08: result__3.case08, case04: result__3.case04, case09: result__3.case09, caseA0: result__3.caseA0, caseA3: result__3.caseA3, caseA2: result__3.caseA2, caseA4: result__3.caseA4, case05: result__3.case05, case10: result__3.case10, case11: result__3.case11, case12: result__3.case12, case13: result__3.case13, case14: result__3.case14 };
   m2026__1 = R.present([result1__3, loc[318]] as const);
   if (m2026__1.tag === "Absent") {
@@ -3573,7 +3573,7 @@ export function testLignesComplementaires(testLignesComplementairesIn: TestLigne
     arg = m2025__1.value;
     m2025 = arg[0];
   }
-  result__2 = lignesComplementaires({ millesimeIn: BigInt(2026), baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("1/2"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000), nouvelleCreanceReportableIn: BigInt(3000000000), nouvelleCreanceRestituableIn: BigInt(3000000000), montantExcluDesAcomptesIn: BigInt(3000000000), chiffreDAffairesCesIn: BigInt(3000000000), chiffreDAffairesCtmIn: BigInt(3000000000) });
+  result__2 = lignesComplementaires({ millesimeIn: BigInt(2026), baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("103/500"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000), nouvelleCreanceReportableIn: BigInt(3000000000), nouvelleCreanceRestituableIn: BigInt(3000000000), montantExcluDesAcomptesIn: BigInt(3000000000), chiffreDAffairesCesIn: BigInt(3000000000), chiffreDAffairesCtmIn: BigInt(3000000000) });
   result1__2 = { iiB21: result__2.iiB21, typeDeCreanceRestituableAIndiquer: result__2.typeDeCreanceRestituableAIndiquer, iiC23: result__2.iiC23, iiD02: result__2.iiD02, iiE01: result__2.iiE01, ligne36: result__2.ligne36, ligne19: result__2.ligne19, ivA03: result__2.ivA03, ivA04: result__2.ivA04, vA01: result__2.vA01, ligneA6: result__2.ligneA6, ligneA7: result__2.ligneA7, vA07: result__2.vA07, vA08: result__2.vA08, viA01: result__2.viA01, viA05: result__2.viA05, viA06: result__2.viA06 };
   d2026__1 = R.present([result1__2, loc[394]] as const);
   if (d2026__1.tag === "Absent") {
@@ -3583,7 +3583,7 @@ export function testLignesComplementaires(testLignesComplementairesIn: TestLigne
     arg = d2026__1.value;
     d2026 = arg[0];
   }
-  result__3 = solde2572_2026Releve.lignesComplementaires({ baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("1/2"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000), nouvelleCreanceReportableIn: BigInt(3000000000), nouvelleCreanceRestituableIn: BigInt(3000000000), montantExcluDesAcomptesIn: BigInt(3000000000), chiffreDAffairesCesIn: BigInt(3000000000), chiffreDAffairesCtmIn: BigInt(3000000000) });
+  result__3 = solde2572_2026Releve.lignesComplementaires({ baseTauxNormalIn: BigInt(3000000000), baseTauxReduitIn: BigInt(3000000000), impotPlusValuesIn: BigInt(3000000000), impotTauxParticulierIn: BigInt(3000000000), creancesNonReportablesIn: [BigInt(3000000000)], creancesReportablesIn: [BigInt(3000000000)], creancesRestituablesIn: [BigInt(3000000000)], versementsIsIn: BigInt(3000000000), baseContributionSocialeIn: BigInt(3000000000), creditsEtrangersContributionSocialeIn: BigInt(3000000000), versementsContributionSocialeIn: BigInt(3000000000), recettesRevenusLocatifsIn: BigInt(3000000000), versementsRevenusLocatifsIn: BigInt(3000000000), assietteCesIn: BigInt(3000000000), tauxCesIn: R.Decimal.of("103/500"), creditsEtrangersCesIn: BigInt(3000000000), versementAnticipeCesIn: BigInt(3000000000), assietteCtmIn: BigInt(3000000000), versementAnticipeCtmIn: BigInt(3000000000), excedentAImputerSurPremierAcompteIn: BigInt(3000000000), imputationSurEcheanceFutureIn: BigInt(3000000000), nouvelleCreanceReportableIn: BigInt(3000000000), nouvelleCreanceRestituableIn: BigInt(3000000000), montantExcluDesAcomptesIn: BigInt(3000000000), chiffreDAffairesCesIn: BigInt(3000000000), chiffreDAffairesCtmIn: BigInt(3000000000) });
   result1__3 = { iiB21: result__3.iiB21, iiC23: result__3.iiC23, iiD02: result__3.iiD02, iiE01: result__3.iiE01, ligne36: result__3.ligne36, ligne19: result__3.ligne19, ivA03: result__3.ivA03, ivA04: result__3.ivA04, vA01: result__3.vA01, ligneA6: result__3.ligneA6, ligneA7: result__3.ligneA7, vA07: result__3.vA07, vA08: result__3.vA08, viA01: result__3.viA01, viA05: result__3.viA05, viA06: result__3.viA06 };
   m2026__1 = R.present([result1__3, loc[395]] as const);
   if (m2026__1.tag === "Absent") {
@@ -4133,7 +4133,7 @@ export const __tests: Record<string, () => unknown> = {
       testReleveDeSolde1;
       R.error("AssertionFailed", loc[14], "Automatic test for iv_a02: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[15], testReleveDeSolde1.d2026.vA04, R.present(BigInt(1500000000))))) {
+    if ((!R.eq(loc[15], testReleveDeSolde1.d2026.vA04, R.present(BigInt(618000000))))) {
       testReleveDeSolde1;
       R.error("AssertionFailed", loc[15], "Automatic test for v_a04: inconsistency between interpreter and runtime detected");
     }
@@ -4261,7 +4261,7 @@ export const __tests: Record<string, () => unknown> = {
       testReleveDeSolde1;
       R.error("AssertionFailed", loc[468], "Automatic test for iv_a02: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testReleveDeSolde1.m2026.vA04 === BigInt(1500000000)))) {
+    if ((!(testReleveDeSolde1.m2026.vA04 === BigInt(618000000)))) {
       testReleveDeSolde1;
       R.error("AssertionFailed", loc[469], "Automatic test for v_a04: inconsistency between interpreter and runtime detected");
     }
@@ -4507,7 +4507,7 @@ export const __tests: Record<string, () => unknown> = {
       testLignesComplementaires1;
       R.error("AssertionFailed", loc[188], "Automatic test for v_a01: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[189], testLignesComplementaires1.d2026.ligneA6, R.present(BigInt(1500000000))))) {
+    if ((!R.eq(loc[189], testLignesComplementaires1.d2026.ligneA6, R.present(BigInt(618000000))))) {
       testLignesComplementaires1;
       R.error("AssertionFailed", loc[189], "Automatic test for ligne_a6: inconsistency between interpreter and runtime detected");
     }
@@ -4571,7 +4571,7 @@ export const __tests: Record<string, () => unknown> = {
       testLignesComplementaires1;
       R.error("AssertionFailed", loc[497], "Automatic test for v_a01: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testLignesComplementaires1.m2026.ligneA6 === BigInt(1500000000)))) {
+    if ((!(testLignesComplementaires1.m2026.ligneA6 === BigInt(618000000)))) {
       testLignesComplementaires1;
       R.error("AssertionFailed", loc[498], "Automatic test for ligne_a6: inconsistency between interpreter and runtime detected");
     }

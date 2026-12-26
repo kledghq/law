@@ -51,6 +51,32 @@ déclaration champ d'application TaxeDUneOpération:
   résultat majoration contenu décimal
   résultat montant_donné contenu booléen
   résultat montant contenu argent
+# Une réception ou un transfert transfrontalier déclaré.
+déclaration structure OpérationDéclarée:
+  donnée transfert_transfrontalier contenu booléen
+  donnée dangereux contenu booléen
+  donnée irrégulière contenu booléen
+  donnée exemptée contenu booléen
+  # Masse des déchets, en tonnes.
+  donnée masse contenu décimal
+
+déclaration structure LigneDeTaxe:
+  donnée masse contenu décimal
+  donnée taxée contenu booléen
+  donnée tarif contenu décimal
+  donnée majoration contenu décimal
+  donnée montant_donné contenu booléen
+  donnée montant contenu argent
+
+déclaration champ d'application TaxeDesOpérations:
+  entrée date_appréciation contenu date
+  entrée opérations contenu liste de OpérationDéclarée
+  résultat applicable contenu booléen
+  résultat lignes contenu liste de LigneDeTaxe
+  # Somme des montants donnés par le texte.
+  résultat total contenu argent
+  # Le texte donne le montant de chaque opération.
+  résultat complet contenu booléen
 ```
 
 ### Texte applicable
@@ -106,6 +132,42 @@ champ d'application TaxeDUneOpération:
   définition montant_donné égal à
     non taxée ou (r_tarif.tarif_donné et r_majoration.majoration_donnée)
   définition montant égal à 1 € * (masse * (tarif + majoration))
+  # Une masse est positive ou nulle.
+  assertion masse >= 0,0
+```
+
+### Taxe des opérations déclarées
+
+Le champ TaxeDesOpérations applique le champ TaxeDUneOpération à chaque
+réception ou transfert transfrontalier déclaré : une ligne par opération, le
+total des montants que le texte donne, et si le texte les donne tous
+(complet). Lecture retenue : la taxe due est la somme des taxes de chaque
+opération (« pour chaque réception ou transfert transfrontalier »), sans
+autre arrondi que celui de chaque montant au centime.
+
+```catala
+champ d'application TaxeDesOpérations:
+  définition applicable égal à
+    non ((résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte sous forme AucunTexte)
+  définition lignes égal à
+    transforme chaque o parmi opérations en
+      (soit r égal à résultat de TaxeDUneOpération avec {
+          -- date_appréciation: date_appréciation
+          -- transfert_transfrontalier: o.transfert_transfrontalier
+          -- dangereux: o.dangereux
+          -- irrégulière: o.irrégulière
+          -- exemptée: o.exemptée
+          -- masse: o.masse } dans
+       LigneDeTaxe {
+         -- masse: o.masse -- taxée: r.taxée -- tarif: r.tarif
+         -- majoration: r.majoration -- montant_donné: r.montant_donné
+         -- montant: r.montant })
+  définition total égal à
+    Argent.somme de
+      (transforme chaque l parmi lignes en
+        (si l.montant_donné alors l.montant sinon 0 €))
+  définition complet égal à pour tout l parmi lignes on a l.montant_donné
 ```
 
 ### Tests
@@ -156,4 +218,36 @@ champ d'application TestTaxeDUneOpération:
   assertion non exemptée.taxée et exemptée.montant = 0 €
   assertion gros.montant > 21 474 836,47 €
   assertion non avant.applicable et avant.montant = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaxeDesOpérations:
+  résultat r contenu TaxeDesOpérations
+  résultat avant contenu TaxeDesOpérations
+
+champ d'application TestTaxeDesOpérations:
+  # 1 000 tonnes reçues, 10 tonnes d'une opération irrégulière, et un
+  # million de tonnes (plus de 2^31 centimes).
+  définition r égal à résultat de TaxeDesOpérations avec {
+    -- date_appréciation: |2026-12-31|
+    -- opérations: [
+      OpérationDéclarée { -- transfert_transfrontalier: faux -- dangereux: faux
+        -- irrégulière: faux -- exemptée: faux -- masse: 1000,0 };
+      OpérationDéclarée { -- transfert_transfrontalier: faux -- dangereux: faux
+        -- irrégulière: vrai -- exemptée: faux -- masse: 10,0 };
+      OpérationDéclarée { -- transfert_transfrontalier: faux -- dangereux: faux
+        -- irrégulière: faux -- exemptée: faux -- masse: 1000000,0 }] }
+  assertion r.applicable et r.complet
+  # Tarif de 2026 : 69 € par tonne ; majoration de 200 € par tonne.
+  assertion (transforme chaque l parmi r.lignes en l.montant)
+    = [69 000 €; 2 690 €; 69 000 000 €]
+  assertion r.total = 69 071 690 €
+  assertion (transforme chaque l parmi r.lignes en l.majoration) = [0,0; 200,0; 0,0]
+  définition avant égal à résultat de TaxeDesOpérations avec {
+    -- date_appréciation: |2026-02-28|
+    -- opérations: [
+      OpérationDéclarée { -- transfert_transfrontalier: faux -- dangereux: faux
+        -- irrégulière: faux -- exemptée: faux -- masse: 1000,0 }] }
+  assertion non avant.applicable et avant.total = 0 €
 ```

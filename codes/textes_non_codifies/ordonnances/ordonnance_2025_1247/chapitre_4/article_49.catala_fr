@@ -78,6 +78,8 @@
 > Usage de Cibs_l215_10
 > Usage de Cibs_l215_12
 > Usage de Cibs_l251_24
+> Usage de Cgi_298_sexdecies_g
+> Usage de Cibs_l217_3
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -110,8 +112,8 @@ exigibilité, naissance du droit à déduction, exigibilité intracommunautaire,
 taxe d'un encaissement, taxe d'une créance impayée, franchise en base et ses
 plafonds, mention de la franchise, régularisations des biens autres que les
 immobilisations et livraison assimilée à la cessation, logiciels de caisse,
-paiement de la taxe au dépôt de la déclaration, transmission d'une
-universalité de biens. La date d'appréciation est celle du
+paiement de la taxe au dépôt de la déclaration, paiement de la taxe déclarée
+au guichet unique de l'Union, transmission d'une universalité de biens. La date d'appréciation est celle du
 fait générateur ou de l'exigibilité de l'opération, non celle de sa
 déclaration ; les dispositions dont l'article 15 reporte l'abrogation restent
 appliquées après 2026 (voir chaque champ).
@@ -500,6 +502,16 @@ déclaration champ d'application PaiementAuDépôt:
   résultat paiement_au_dépôt contenu booléen
   # Jour du paiement ; Absent quand la taxe n'est pas payée au dépôt.
   résultat date_paiement contenu optionnel de date
+
+déclaration champ d'application PaiementGuichetUnique:
+  # Dernier jour de la période de la déclaration du guichet.
+  entrée date_appréciation contenu date
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  interne délai contenu Cgi_298_sexdecies_g.DélaiDePaiement
+  résultat code contenu CodeApplicable
+  # Dernier jour du paiement ; Absent sans texte.
+  résultat dernier_jour contenu optionnel de date
 
 déclaration champ d'application TransmissionUniversalité:
   # Jour de la transmission.
@@ -2375,6 +2387,35 @@ champ d'application TransmissionUniversalité:
         -- entre_redevables: entre_redevables }).bénéficiaire_continue_le_cédant
 ```
 
+#### Paiement de la taxe déclarée au guichet unique de l'Union
+
+Le guichet unique de l'Union mis en œuvre par la France (assujetti établi en
+France, article 298 sexdecies G) : la taxe est acquittée au plus tard à
+l'expiration du délai de dépôt de la déclaration (VIII de cet article, délai
+de l'article 41 nonies de l'annexe IV) jusqu'au 31 décembre 2026 ; à compter
+de 2027, l'article L217-3 renvoie aux dispositions de l'État qui a mis en
+œuvre le guichet, pour la France ce même VIII, dont l'article 15 reporte
+l'abrogation (I à IX de l'article 298 sexdecies G). La date d'appréciation
+est le dernier jour de la période de la déclaration.
+
+```catala
+champ d'application PaiementGuichetUnique:
+  définition délai égal à résultat de Cgi_298_sexdecies_g.DélaiDePaiement avec
+    { -- date_appréciation: date_appréciation }
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+    et (résultat de Cibs_l217_3.PaiementAuGuichet avec {
+      -- date_appréciation: date_appréciation
+      -- guichet_mis_en_œuvre_par_la_france: vrai }).dispositions_françaises
+  définition cgi égal à délai.applicable
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition dernier_jour égal à
+    si code sous forme AucunCode alors Absent sinon délai.dernier_jour
+```
+
 ### Tests
 
 ```catala
@@ -3432,4 +3473,25 @@ champ d'application TestTransmissionUniversalité:
   assertion janvier_non_redevables.aucune_livraison
   assertion non insuffisant_janvier.aucune_livraison
   assertion avant.code sous forme AucunCode et non avant.aucune_livraison
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPaiementGuichetUnique:
+  résultat t4_2026 contenu PaiementGuichetUnique
+  résultat t1_2027 contenu PaiementGuichetUnique
+  résultat avant contenu PaiementGuichetUnique
+
+champ d'application TestPaiementGuichetUnique:
+  définition t4_2026 égal à résultat de PaiementGuichetUnique avec
+    { -- date_appréciation: |2026-12-31| }
+  définition t1_2027 égal à résultat de PaiementGuichetUnique avec
+    { -- date_appréciation: |2027-03-31| }
+  définition avant égal à résultat de PaiementGuichetUnique avec
+    { -- date_appréciation: |2014-12-31| }
+  assertion t4_2026.code sous forme CodeGénéralDesImpôts
+  assertion t4_2026.dernier_jour = Présent contenu |2027-01-31|
+  assertion t1_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion t1_2027.dernier_jour = Présent contenu |2027-04-30|
+  assertion avant.code sous forme AucunCode et avant.dernier_jour = Absent
 ```

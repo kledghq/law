@@ -251,6 +251,8 @@ A partir de 16
 
 ```catala
 champ d'application TarifPuissance:
+  # Une puissance administrative, en chevaux, est positive ou nulle.
+  assertion puissance >= 0
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte

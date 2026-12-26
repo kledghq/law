@@ -14,8 +14,9 @@ _Cerfa n° 11084*28, notice n° 2065-SD, pages 3 à 5 du formulaire, impots.gouv
   15 % ou 19 %) : la moins-value à long terme restant à reporter, celle qui
   restait à l'ouverture de l'exercice, moins celle imputée sur les
   plus-values à long terme de l'exercice, plus celle réalisée au cours de
-  l'exercice. `imputation_excessive` signale une imputation supérieure à ce
-  qui restait à reporter. Le formulaire n'imprime pas l'opération : elle
+  l'exercice ; chacune des quatre lignes du taux, arrondie (case_à_l_ouverture,
+  case_imputée, case_réalisée, restant_à_reporter). `imputation_excessive`
+  signale une imputation supérieure à ce qui restait à reporter. Le formulaire n'imprime pas l'opération : elle
   découle des intitulés des quatre lignes.
 
 Chaque montant est arrondi à l'euro le plus proche (l'opérateur `arrondi de`
@@ -37,6 +38,10 @@ déclaration champ d'application MoinsValuesÀLongTerme:
   entrée imputée contenu argent
   # « MVLT réalisée au cours de l'exercice »
   entrée réalisée contenu argent
+  # Les quatre lignes du taux, chacune arrondie à l'euro.
+  résultat case_à_l_ouverture contenu argent
+  résultat case_imputée contenu argent
+  résultat case_réalisée contenu argent
   résultat imputation_excessive contenu booléen
   résultat restant_à_reporter contenu argent
 ```
@@ -49,10 +54,15 @@ champ d'application RépartitionDesDistributions:
     avec total + arrondi de x
 
 champ d'application MoinsValuesÀLongTerme:
-  définition imputation_excessive égal à arrondi de imputée > arrondi de à_l_ouverture
+  # « MVLT restant à reporter à l'ouverture de l'exercice », « MVLT imputée
+  # sur les PVLT de l'exercice », « MVLT réalisée au cours de l'exercice »
+  définition case_à_l_ouverture égal à arrondi de à_l_ouverture
+  définition case_imputée égal à arrondi de imputée
+  définition case_réalisée égal à arrondi de réalisée
+  définition imputation_excessive égal à case_imputée > case_à_l_ouverture
   # « MVLT restant à reporter »
   définition restant_à_reporter égal à
-    arrondi de à_l_ouverture - arrondi de imputée + arrondi de réalisée
+    case_à_l_ouverture - case_imputée + case_réalisée
 ```
 
 
@@ -330,6 +340,23 @@ champ d'application TestMoinsValues:
   }
   assertion r.restant_à_reporter = 7 500 €
   assertion non r.imputation_excessive
+
+#[test]
+déclaration champ d'application TestMoinsValuesArrondies:
+  résultat r contenu MoinsValuesÀLongTerme
+
+champ d'application TestMoinsValuesArrondies:
+  # Chaque ligne à l'euro le plus proche, 0,50 € compté pour un euro ;
+  # au-delà de 21 474 836,47 €.
+  définition r égal à résultat de MoinsValuesÀLongTerme avec {
+    -- à_l_ouverture: 30 000 000,50 €
+    -- imputée: 4 000,49 €
+    -- réalisée: 1 500,51 €
+  }
+  assertion r.case_à_l_ouverture = 30 000 001 €
+  assertion r.case_imputée = 4 000 €
+  assertion r.case_réalisée = 1 501 €
+  assertion r.restant_à_reporter = 29 997 502 €
 
 #[test]
 déclaration champ d'application TestMoinsValuesImputationExcessive:

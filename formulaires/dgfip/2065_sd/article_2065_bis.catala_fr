@@ -64,6 +64,9 @@ déclaration champ d'application MoinsValuesÀLongTerme:
   entrée réalisée contenu argent
   interne champ_2025 contenu optionnel de F2065_2025_2065_bis.MoinsValuesÀLongTerme
   interne champ_2026 contenu optionnel de F2065_2026_2065_bis.MoinsValuesÀLongTerme
+  résultat case_à_l_ouverture contenu argent
+  résultat case_imputée contenu argent
+  résultat case_réalisée contenu argent
   résultat imputation_excessive contenu booléen
   résultat restant_à_reporter contenu argent
 ```
@@ -83,6 +86,27 @@ champ d'application MoinsValuesÀLongTerme:
       -- imputée: imputée
       -- réalisée: réalisée
     }) sinon Absent
+  définition case_à_l_ouverture égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_à_l_ouverture
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_à_l_ouverture
+      -- Absent: impossible
+  définition case_imputée égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_imputée
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_imputée
+      -- Absent: impossible
+  définition case_réalisée égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_réalisée
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_réalisée
+      -- Absent: impossible
   définition imputation_excessive égal à
     selon champ_2025 sous forme
     -- Présent contenu r: r.imputation_excessive
@@ -288,24 +312,24 @@ champ d'application Annexe:
       -- Absent: impossible
   définition mvlt_0 égal à
     selon champ_2025 sous forme
-    -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_0.imputation_excessive -- restant_à_reporter: r.mvlt_0.restant_à_reporter }
+    -- Présent contenu r: MoinsValuesÀLongTerme { -- case_à_l_ouverture: r.mvlt_0.case_à_l_ouverture -- case_imputée: r.mvlt_0.case_imputée -- case_réalisée: r.mvlt_0.case_réalisée -- imputation_excessive: r.mvlt_0.imputation_excessive -- restant_à_reporter: r.mvlt_0.restant_à_reporter }
     -- Absent:
       selon champ_2026 sous forme
-      -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_0.imputation_excessive -- restant_à_reporter: r.mvlt_0.restant_à_reporter }
+      -- Présent contenu r: MoinsValuesÀLongTerme { -- case_à_l_ouverture: r.mvlt_0.case_à_l_ouverture -- case_imputée: r.mvlt_0.case_imputée -- case_réalisée: r.mvlt_0.case_réalisée -- imputation_excessive: r.mvlt_0.imputation_excessive -- restant_à_reporter: r.mvlt_0.restant_à_reporter }
       -- Absent: impossible
   définition mvlt_15 égal à
     selon champ_2025 sous forme
-    -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_15.imputation_excessive -- restant_à_reporter: r.mvlt_15.restant_à_reporter }
+    -- Présent contenu r: MoinsValuesÀLongTerme { -- case_à_l_ouverture: r.mvlt_15.case_à_l_ouverture -- case_imputée: r.mvlt_15.case_imputée -- case_réalisée: r.mvlt_15.case_réalisée -- imputation_excessive: r.mvlt_15.imputation_excessive -- restant_à_reporter: r.mvlt_15.restant_à_reporter }
     -- Absent:
       selon champ_2026 sous forme
-      -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_15.imputation_excessive -- restant_à_reporter: r.mvlt_15.restant_à_reporter }
+      -- Présent contenu r: MoinsValuesÀLongTerme { -- case_à_l_ouverture: r.mvlt_15.case_à_l_ouverture -- case_imputée: r.mvlt_15.case_imputée -- case_réalisée: r.mvlt_15.case_réalisée -- imputation_excessive: r.mvlt_15.imputation_excessive -- restant_à_reporter: r.mvlt_15.restant_à_reporter }
       -- Absent: impossible
   définition mvlt_19 égal à
     selon champ_2025 sous forme
-    -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_19.imputation_excessive -- restant_à_reporter: r.mvlt_19.restant_à_reporter }
+    -- Présent contenu r: MoinsValuesÀLongTerme { -- case_à_l_ouverture: r.mvlt_19.case_à_l_ouverture -- case_imputée: r.mvlt_19.case_imputée -- case_réalisée: r.mvlt_19.case_réalisée -- imputation_excessive: r.mvlt_19.imputation_excessive -- restant_à_reporter: r.mvlt_19.restant_à_reporter }
     -- Absent:
       selon champ_2026 sous forme
-      -- Présent contenu r: MoinsValuesÀLongTerme { -- imputation_excessive: r.mvlt_19.imputation_excessive -- restant_à_reporter: r.mvlt_19.restant_à_reporter }
+      -- Présent contenu r: MoinsValuesÀLongTerme { -- case_à_l_ouverture: r.mvlt_19.case_à_l_ouverture -- case_imputée: r.mvlt_19.case_imputée -- case_réalisée: r.mvlt_19.case_réalisée -- imputation_excessive: r.mvlt_19.imputation_excessive -- restant_à_reporter: r.mvlt_19.restant_à_reporter }
       -- Absent: impossible
   définition case_dons égal à
     selon champ_2025 sous forme
@@ -384,6 +408,9 @@ champ d'application TestMoinsValuesÀLongTerme:
   }
   assertion d_2025.imputation_excessive = m_2025.imputation_excessive
   assertion d_2025.restant_à_reporter = m_2025.restant_à_reporter
+  assertion d_2025.case_à_l_ouverture = m_2025.case_à_l_ouverture
+  assertion d_2025.case_imputée = m_2025.case_imputée
+  assertion d_2025.case_réalisée = m_2025.case_réalisée
   définition d_2026 égal à résultat de MoinsValuesÀLongTerme avec {
     -- millésime: 2026
     -- à_l_ouverture: 30 000 000 €
@@ -397,6 +424,9 @@ champ d'application TestMoinsValuesÀLongTerme:
   }
   assertion d_2026.imputation_excessive = m_2026.imputation_excessive
   assertion d_2026.restant_à_reporter = m_2026.restant_à_reporter
+  assertion d_2026.case_à_l_ouverture = m_2026.case_à_l_ouverture
+  assertion d_2026.case_imputée = m_2026.case_imputée
+  assertion d_2026.case_réalisée = m_2026.case_réalisée
 ```
 
 ```catala
@@ -465,10 +495,13 @@ champ d'application TestAnnexe:
   assertion d_2025.case_rétrocessions_b = m_2025.case_rétrocessions_b
   assertion d_2025.mvlt_0.imputation_excessive = m_2025.mvlt_0.imputation_excessive
   assertion d_2025.mvlt_0.restant_à_reporter = m_2025.mvlt_0.restant_à_reporter
+  assertion d_2025.mvlt_0.case_imputée = m_2025.mvlt_0.case_imputée
   assertion d_2025.mvlt_15.imputation_excessive = m_2025.mvlt_15.imputation_excessive
   assertion d_2025.mvlt_15.restant_à_reporter = m_2025.mvlt_15.restant_à_reporter
+  assertion d_2025.mvlt_15.case_imputée = m_2025.mvlt_15.case_imputée
   assertion d_2025.mvlt_19.imputation_excessive = m_2025.mvlt_19.imputation_excessive
   assertion d_2025.mvlt_19.restant_à_reporter = m_2025.mvlt_19.restant_à_reporter
+  assertion d_2025.mvlt_19.case_imputée = m_2025.mvlt_19.case_imputée
   assertion d_2025.case_dons = m_2025.case_dons
   assertion d_2025.case_nombre_de_reçus = m_2025.case_nombre_de_reçus
   définition d_2026 égal à résultat de Annexe avec {
@@ -528,10 +561,13 @@ champ d'application TestAnnexe:
   assertion d_2026.case_rétrocessions_b = m_2026.case_rétrocessions_b
   assertion d_2026.mvlt_0.imputation_excessive = m_2026.mvlt_0.imputation_excessive
   assertion d_2026.mvlt_0.restant_à_reporter = m_2026.mvlt_0.restant_à_reporter
+  assertion d_2026.mvlt_0.case_imputée = m_2026.mvlt_0.case_imputée
   assertion d_2026.mvlt_15.imputation_excessive = m_2026.mvlt_15.imputation_excessive
   assertion d_2026.mvlt_15.restant_à_reporter = m_2026.mvlt_15.restant_à_reporter
+  assertion d_2026.mvlt_15.case_imputée = m_2026.mvlt_15.case_imputée
   assertion d_2026.mvlt_19.imputation_excessive = m_2026.mvlt_19.imputation_excessive
   assertion d_2026.mvlt_19.restant_à_reporter = m_2026.mvlt_19.restant_à_reporter
+  assertion d_2026.mvlt_19.case_imputée = m_2026.mvlt_19.case_imputée
   assertion d_2026.case_dons = m_2026.case_dons
   assertion d_2026.case_nombre_de_reçus = m_2026.case_nombre_de_reçus
 ```

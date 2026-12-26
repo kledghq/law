@@ -17,92 +17,119 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgian4_41Nonies from "./Cgian4_41_nonies.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 46, 12, 46, 17, ["Code général des impôts, article 298 sexdecies G"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 75, 12, 75, 29, ["Code général des impôts, article 298 sexdecies G"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 76, 12, 76, 25, ["Code général des impôts, article 298 sexdecies G"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 77, 12, 77, 23, ["Code général des impôts, article 298 sexdecies G"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 85, 12, 85, 31, ["Code général des impôts, article 298 sexdecies G"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 86, 12, 86, 36, ["Code général des impôts, article 298 sexdecies G"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 87, 12, 87, 25, ["Code général des impôts, article 298 sexdecies G"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 95, 27, 95, 37, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 100, 22, 100, 49, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 105, 22, 105, 49, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 109, 22, 109, 32, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 317, 5, 318, 57, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 322, 5, 324, 46, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 326, 5, 328, 62, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 327, 30, 327, 39, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 328, 5, 328, 32, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 330, 5, 333, 66, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 331, 30, 331, 39, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 333, 8, 333, 35, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 337, 5, 353, 15, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 337, 8, 337, 13, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 344, 14, 344, 19, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 357, 5, 358, 57, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 363, 5, 363, 10, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 363, 5, 363, 49, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 365, 5, 365, 63, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 367, 5, 367, 73, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 375, 12, 375, 17, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 379, 5, 380, 52, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 381, 3, 381, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 385, 12, 385, 17, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 386, 12, 386, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 387, 12, 387, 35, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 388, 12, 388, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 389, 12, 389, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 390, 12, 390, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 391, 12, 391, 27, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 392, 12, 392, 21, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 393, 12, 393, 21, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 394, 12, 394, 27, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 397, 27, 406, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 407, 35, 416, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 417, 45, 426, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 427, 35, 436, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 437, 35, 446, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 447, 35, 456, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 457, 37, 466, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 467, 31, 476, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 477, 31, 486, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 487, 37, 496, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 497, 3, 497, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 498, 3, 498, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 499, 3, 499, 55, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 500, 3, 500, 53, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 501, 3, 501, 58, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 502, 3, 502, 65, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 503, 3, 503, 63, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 504, 3, 504, 48, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 505, 3, 505, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 506, 3, 506, 55, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 507, 3, 507, 53, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 508, 3, 508, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 509, 3, 509, 55, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 510, 3, 510, 53, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 511, 3, 511, 50, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 512, 3, 512, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 513, 3, 513, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 514, 3, 514, 49, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 515, 3, 515, 50, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 519, 12, 519, 24, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 520, 12, 520, 21, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 521, 12, 521, 22, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 522, 12, 522, 24, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 525, 34, 528, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 529, 31, 532, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 533, 32, 536, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 537, 34, 540, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 541, 3, 541, 45, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 542, 3, 542, 65, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 543, 3, 543, 39, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 544, 3, 544, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 545, 3, 545, 63, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 546, 3, 546, 37, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 547, 3, 547, 49, ["Tests", "Code général des impôts, article 298 sexdecies G"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 548, 3, 548, 43, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 54, 12, 54, 17, ["Code général des impôts, article 298 sexdecies G"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 83, 12, 83, 29, ["Code général des impôts, article 298 sexdecies G"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 84, 12, 84, 25, ["Code général des impôts, article 298 sexdecies G"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 85, 12, 85, 23, ["Code général des impôts, article 298 sexdecies G"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 93, 12, 93, 31, ["Code général des impôts, article 298 sexdecies G"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 94, 12, 94, 36, ["Code général des impôts, article 298 sexdecies G"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 95, 12, 95, 25, ["Code général des impôts, article 298 sexdecies G"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 100, 12, 100, 22, ["Code général des impôts, article 298 sexdecies G"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 102, 12, 102, 24, ["Code général des impôts, article 298 sexdecies G"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 110, 27, 110, 37, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 115, 22, 115, 49, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 120, 22, 120, 49, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 124, 22, 124, 32, ["Texte applicable", "Code général des impôts, article 298 sexdecies G"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 332, 5, 333, 57, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 337, 5, 339, 46, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 341, 5, 343, 62, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 342, 30, 342, 39, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 343, 5, 343, 32, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 345, 5, 348, 66, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 346, 30, 346, 39, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 348, 8, 348, 35, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 352, 5, 368, 15, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 352, 8, 352, 13, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 359, 14, 359, 19, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 372, 5, 373, 57, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 378, 5, 378, 10, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 378, 5, 378, 49, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 380, 5, 380, 63, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 382, 5, 382, 73, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 388, 5, 389, 57, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 390, 32, 390, 65, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 390, 37, 390, 42, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 396, 5, 398, 64, ["Version du 2021-07-01 au 2222-02-22", "Code général des impôts, article 298 sexdecies G"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 406, 12, 406, 17, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 410, 5, 411, 52, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 412, 3, 412, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 416, 12, 416, 17, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 417, 12, 417, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 418, 12, 418, 35, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 419, 12, 419, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 420, 12, 420, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 421, 12, 421, 25, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 422, 12, 422, 27, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 423, 12, 423, 21, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 424, 12, 424, 21, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 425, 12, 425, 27, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 428, 27, 437, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 438, 35, 447, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 448, 45, 457, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 458, 35, 467, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 468, 35, 477, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 478, 35, 487, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 488, 37, 497, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 498, 31, 507, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 508, 31, 517, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 518, 37, 527, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 528, 3, 528, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 529, 3, 529, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 530, 3, 530, 55, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 531, 3, 531, 53, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 532, 3, 532, 58, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 533, 3, 533, 65, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 534, 3, 534, 63, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 535, 3, 535, 48, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 536, 3, 536, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 537, 3, 537, 55, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 538, 3, 538, 53, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 539, 3, 539, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 540, 3, 540, 55, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 541, 3, 541, 53, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 542, 3, 542, 50, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 543, 3, 543, 44, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 544, 3, 544, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 545, 3, 545, 49, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 546, 3, 546, 50, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 550, 12, 550, 24, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 551, 12, 551, 21, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 552, 12, 552, 22, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 553, 12, 553, 24, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 556, 34, 559, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 560, 31, 563, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 564, 32, 567, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 568, 34, 571, 4, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 572, 3, 572, 45, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 573, 3, 573, 65, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 574, 3, 574, 39, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 575, 3, 575, 40, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 576, 3, 576, 63, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 577, 3, 577, 37, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 578, 3, 578, 49, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 579, 3, 579, 43, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 585, 12, 585, 19, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 586, 12, 586, 19, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 587, 12, 587, 19, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 588, 12, 588, 19, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 589, 12, 589, 17, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 592, 29, 593, 43, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 594, 29, 595, 43, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 597, 29, 598, 43, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 599, 29, 600, 43, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 601, 27, 602, 43, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 603, 3, 603, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 603, 13, 603, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 604, 3, 604, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 604, 13, 604, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 605, 3, 605, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 605, 13, 605, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 606, 3, 606, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 606, 13, 606, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 607, 3, 607, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ix/b/article_298_sexdecies_g.catala_fr", 607, 37, 607, 64, ["Tests", "Code général des impôts, article 298 sexdecies G"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -140,6 +167,11 @@ export interface ModificationDeclaration {
   readonly dansLeDelai: boolean;
 }
 
+export interface DelaiDePaiement {
+  readonly applicable: boolean;
+  readonly dernierJour: R.Option<R.CDate>;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -164,6 +196,14 @@ export interface TestModificationDeclaration {
   readonly version2015: ModificationDeclaration;
 }
 
+export interface TestDelaiDePaiement {
+  readonly t4_2026: DelaiDePaiement;
+  readonly t1_2027: DelaiDePaiement;
+  readonly t1_2021: DelaiDePaiement;
+  readonly t3_2021: DelaiDePaiement;
+  readonly avant: DelaiDePaiement;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -184,6 +224,10 @@ export interface ModificationDeclarationIn {
   readonly dateLimiteInitialeIn: R.CDate;
 }
 
+export interface DelaiDePaiementIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
 export interface TestAvantIn {
 }
 
@@ -193,7 +237,10 @@ export interface TestRegimeParticulierIn {
 export interface TestModificationDeclarationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84];
+export interface TestDelaiDePaiementIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -206,13 +253,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2222, 2, 22)) >= 0)) {
-    texte11 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
+    texte11 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[12]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 7, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi298sexdeciesg2021_07_01", R.UNIT, 2), loc[9]] as const);
+      texte1__1 = R.present([R.inj("Cgi298sexdeciesg2021_07_01", R.UNIT, 2), loc[11]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -223,7 +270,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2015, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi298sexdeciesg2015_01_01", R.UNIT, 1), loc[8]] as const);
+      texte1 = R.present([R.inj("Cgi298sexdeciesg2015_01_01", R.UNIT, 1), loc[10]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -233,7 +280,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -292,7 +339,7 @@ export function regimeParticulier(regimeParticulierIn: RegimeParticulierIn): Reg
   departEtArriveeDansLeMemeEtat = regimeParticulierIn.departEtArriveeDansLeMemeEtatIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   numeroMois = dateFr.accesMois(dateAppreciation);
   if ((numeroMois <= BigInt(3))) {
     trimestre__1 = BigInt(0);
@@ -307,9 +354,9 @@ export function regimeParticulier(regimeParticulierIn: RegimeParticulierIn): Reg
         }
      }
   }
-  trimestre = R.present([trimestre__1, loc[12]] as const);
+  trimestre = R.present([trimestre__1, loc[14]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -337,7 +384,7 @@ export function regimeParticulier(regimeParticulierIn: RegimeParticulierIn): Reg
     peutSePrevaloir__1 = (etabliEnFrance && peutSePrevaloir1__2);
   } else {
      if (texte.tag === "Absent") {
-       R.error("NoValue", loc[21]);
+       R.error("NoValue", loc[23]);
      }
      else if (texte.tag === "Present") {
        arg = texte.value;
@@ -366,7 +413,7 @@ export function regimeParticulier(regimeParticulierIn: RegimeParticulierIn): Reg
         peutSePrevaloir__1 = false;
      }
   }
-  peutSePrevaloir__2 = R.present([peutSePrevaloir__1, loc[19]] as const);
+  peutSePrevaloir__2 = R.present([peutSePrevaloir__1, loc[21]] as const);
   if (peutSePrevaloir__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -376,14 +423,14 @@ export function regimeParticulier(regimeParticulierIn: RegimeParticulierIn): Reg
   }
   millesime = dateFr.accesAnnee(dateAppreciation);
   if (trimestre.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[16]);
   }
   else if (trimestre.tag === "Present") {
     arg = trimestre.value;
     premierMois__1 = arg[0];
   }
   premierMois = ((premierMois__1 * BigInt(3)) + BigInt(1));
-  debutPeriode__1 = R.present([dateFr.depuisAnneeMoisJour(loc[15], millesime, premierMois, BigInt(1)), loc[13]] as const);
+  debutPeriode__1 = R.present([dateFr.depuisAnneeMoisJour(loc[17], millesime, premierMois, BigInt(1)), loc[15]] as const);
   if (debutPeriode__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -393,14 +440,14 @@ export function regimeParticulier(regimeParticulierIn: RegimeParticulierIn): Reg
   }
   millesime__1 = dateFr.accesAnnee(dateAppreciation);
   if (trimestre.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[19]);
   }
   else if (trimestre.tag === "Present") {
     arg = trimestre.value;
     dernierMois__1 = arg[0];
   }
   dernierMois = ((dernierMois__1 * BigInt(3)) + BigInt(3));
-  finPeriode__1 = R.present([dateFr.dernierJourDuMois(dateFr.depuisAnneeMoisJour(loc[18], millesime__1, dernierMois, BigInt(1))), loc[16]] as const);
+  finPeriode__1 = R.present([dateFr.dernierJourDuMois(dateFr.depuisAnneeMoisJour(loc[20], millesime__1, dernierMois, BigInt(1))), loc[18]] as const);
   if (finPeriode__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -430,9 +477,9 @@ export function modificationDeclaration(modificationDeclarationIn: ModificationD
   dateLimiteInitiale = modificationDeclarationIn.dateLimiteInitialeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[22]] as const);
+  texte = R.present([result1.texte, loc[24]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -447,7 +494,7 @@ export function modificationDeclaration(modificationDeclarationIn: ModificationD
   else if (modificationPrevue1.tag === "Cgi298sexdeciesg2021_07_01") {
     modificationPrevue__1 = true;
   }
-  modificationPrevue__2 = R.present([modificationPrevue__1, loc[24]] as const);
+  modificationPrevue__2 = R.present([modificationPrevue__1, loc[26]] as const);
   if (modificationPrevue__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -455,7 +502,7 @@ export function modificationDeclaration(modificationDeclarationIn: ModificationD
     arg = modificationPrevue__2.value;
     modificationPrevue = arg[0];
   }
-  dateLimiteModification__1 = R.present([dateFr.ajoutArrondiInferieur(dateLimiteInitiale, R.duration(3, 0, 0)), loc[25]] as const);
+  dateLimiteModification__1 = R.present([dateFr.ajoutArrondiInferieur(dateLimiteInitiale, R.duration(3, 0, 0)), loc[27]] as const);
   if (dateLimiteModification__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -463,7 +510,7 @@ export function modificationDeclaration(modificationDeclarationIn: ModificationD
     arg = dateLimiteModification__1.value;
     dateLimiteModification = arg[0];
   }
-  dansLeDelai__1 = R.present([(modificationPrevue && (R.compareDate(dateAppreciation, dateLimiteModification) <= 0)), loc[26]] as const);
+  dansLeDelai__1 = R.present([(modificationPrevue && (R.compareDate(dateAppreciation, dateLimiteModification) <= 0)), loc[28]] as const);
   if (dansLeDelai__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -472,6 +519,67 @@ export function modificationDeclaration(modificationDeclarationIn: ModificationD
     dansLeDelai = arg[0];
   }
   return { modificationPrevue: modificationPrevue, dateLimiteModification: dateLimiteModification, dansLeDelai: dansLeDelai };
+}
+
+export function delaiDePaiement(delaiDePaiementIn: DelaiDePaiementIn): DelaiDePaiement {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dernierJour!: R.Option<R.CDate>;
+  let dernierJour__1!: R.Option<R.CDate>;
+  let result__1!: cgian4_41Nonies.DelaiDeDepot;
+  let result1__1!: cgian4_41Nonies.DelaiDeDepot;
+  let dernierJour__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  dateAppreciation = delaiDePaiementIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[29]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi298sexdeciesg2015_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi298sexdeciesg2021_07_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[30]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if ((!applicable)) {
+    dernierJour__1 = R.absent;
+  } else {
+     result__1 = cgian4_41Nonies.delaiDeDepot({ dateAppreciationIn: dateAppreciation });
+     result1__1 = { applicable: result__1.applicable, dernierJour: result__1.dernierJour };
+     dernierJour__1 = result1__1.dernierJour;
+  }
+  dernierJour__2 = R.present([dernierJour__1, loc[32]] as const);
+  if (dernierJour__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (dernierJour__2.tag === "Present") {
+    arg = dernierJour__2.value;
+    dernierJour = arg[0];
+  }
+  return { applicable: applicable, dernierJour: dernierJour };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -483,9 +591,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2014, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[28]] as const);
+  texte__1 = R.present([result1.texte, loc[34]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -502,7 +610,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[35]);
   }
   return { texte: texte };
 }
@@ -551,9 +659,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   let interfaceAutre__1!: R.Option<readonly [RegimeParticulier, R.SourcePosition]>;
   result = regimeParticulier({ dateAppreciationIn: R.date(2014, 12, 31), operationIn: R.inj("PrestationDeServices", R.UNIT, 0), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: true, departEtArriveeDansLeMemeEtatIn: false });
   result1 = { peutSePrevaloir: result.peutSePrevaloir, debutPeriode: result.debutPeriode, finPeriode: result.finPeriode };
-  avant__1 = R.present([result1, loc[40]] as const);
+  avant__1 = R.present([result1, loc[46]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[36]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -561,9 +669,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__1 = regimeParticulier({ dateAppreciationIn: R.date(2015, 1, 1), operationIn: R.inj("PrestationDeServices", R.UNIT, 0), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: true, departEtArriveeDansLeMemeEtatIn: false });
   result1__1 = { peutSePrevaloir: result__1.peutSePrevaloir, debutPeriode: result__1.debutPeriode, finPeriode: result__1.finPeriode };
-  services2015__1 = R.present([result1__1, loc[41]] as const);
+  services2015__1 = R.present([result1__1, loc[47]] as const);
   if (services2015__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[37]);
   }
   else if (services2015__1.tag === "Present") {
     arg = services2015__1.value;
@@ -571,9 +679,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__2 = regimeParticulier({ dateAppreciationIn: R.date(2018, 5, 15), operationIn: R.inj("PrestationDeServices", R.UNIT, 0), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: false });
   result1__2 = { peutSePrevaloir: result__2.peutSePrevaloir, debutPeriode: result__2.debutPeriode, finPeriode: result__2.finPeriode };
-  services2015Hors259d__1 = R.present([result1__2, loc[42]] as const);
+  services2015Hors259d__1 = R.present([result1__2, loc[48]] as const);
   if (services2015Hors259d__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[38]);
   }
   else if (services2015Hors259d__1.tag === "Present") {
     arg = services2015Hors259d__1.value;
@@ -581,9 +689,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__3 = regimeParticulier({ dateAppreciationIn: R.date(2021, 6, 30), operationIn: R.inj("VenteADistanceIntracommunautaire", R.UNIT, 1), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: false });
   result1__3 = { peutSePrevaloir: result__3.peutSePrevaloir, debutPeriode: result__3.debutPeriode, finPeriode: result__3.finPeriode };
-  vente2021_06__1 = R.present([result1__3, loc[43]] as const);
+  vente2021_06__1 = R.present([result1__3, loc[49]] as const);
   if (vente2021_06__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[39]);
   }
   else if (vente2021_06__1.tag === "Present") {
     arg = vente2021_06__1.value;
@@ -591,9 +699,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__4 = regimeParticulier({ dateAppreciationIn: R.date(2021, 7, 1), operationIn: R.inj("VenteADistanceIntracommunautaire", R.UNIT, 1), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: false });
   result1__4 = { peutSePrevaloir: result__4.peutSePrevaloir, debutPeriode: result__4.debutPeriode, finPeriode: result__4.finPeriode };
-  vente2021_07__1 = R.present([result1__4, loc[44]] as const);
+  vente2021_07__1 = R.present([result1__4, loc[50]] as const);
   if (vente2021_07__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[40]);
   }
   else if (vente2021_07__1.tag === "Present") {
     arg = vente2021_07__1.value;
@@ -601,9 +709,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__5 = regimeParticulier({ dateAppreciationIn: R.date(2027, 11, 30), operationIn: R.inj("PrestationDeServices", R.UNIT, 0), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: false });
   result1__5 = { peutSePrevaloir: result__5.peutSePrevaloir, debutPeriode: result__5.debutPeriode, finPeriode: result__5.finPeriode };
-  services2021__1 = R.present([result1__5, loc[45]] as const);
+  services2021__1 = R.present([result1__5, loc[51]] as const);
   if (services2021__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[41]);
   }
   else if (services2021__1.tag === "Present") {
     arg = services2021__1.value;
@@ -611,9 +719,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__6 = regimeParticulier({ dateAppreciationIn: R.date(2026, 12, 31), operationIn: R.inj("PrestationDeServices", R.UNIT, 0), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: true, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: false });
   result1__6 = { peutSePrevaloir: result__6.peutSePrevaloir, debutPeriode: result__6.debutPeriode, finPeriode: result__6.finPeriode };
-  etabliAilleurs__1 = R.present([result1__6, loc[46]] as const);
+  etabliAilleurs__1 = R.present([result1__6, loc[52]] as const);
   if (etabliAilleurs__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[42]);
   }
   else if (etabliAilleurs__1.tag === "Present") {
     arg = etabliAilleurs__1.value;
@@ -621,9 +729,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__7 = regimeParticulier({ dateAppreciationIn: R.date(2026, 12, 31), operationIn: R.inj("PrestationDeServices", R.UNIT, 0), etabliEnFranceIn: true, destinataireNonAssujettiIn: false, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: false });
   result1__7 = { peutSePrevaloir: result__7.peutSePrevaloir, debutPeriode: result__7.debutPeriode, finPeriode: result__7.finPeriode };
-  assujetti__1 = R.present([result1__7, loc[47]] as const);
+  assujetti__1 = R.present([result1__7, loc[53]] as const);
   if (assujetti__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[43]);
   }
   else if (assujetti__1.tag === "Present") {
     arg = assujetti__1.value;
@@ -631,9 +739,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__8 = regimeParticulier({ dateAppreciationIn: R.date(2024, 2, 29), operationIn: R.inj("LivraisonFaciliteeParUneInterface", R.UNIT, 2), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: true });
   result1__8 = { peutSePrevaloir: result__8.peutSePrevaloir, debutPeriode: result__8.debutPeriode, finPeriode: result__8.finPeriode };
-  interface1__1 = R.present([result1__8, loc[48]] as const);
+  interface1__1 = R.present([result1__8, loc[54]] as const);
   if (interface1__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[44]);
   }
   else if (interface1__1.tag === "Present") {
     arg = interface1__1.value;
@@ -641,9 +749,9 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   result__9 = regimeParticulier({ dateAppreciationIn: R.date(2024, 2, 29), operationIn: R.inj("LivraisonFaciliteeParUneInterface", R.UNIT, 2), etabliEnFranceIn: true, destinataireNonAssujettiIn: true, imposableDansUnAutreEtatMembreIn: true, etabliDansLEtatDeConsommationIn: false, serviceDeLArticle259DIn: false, departEtArriveeDansLeMemeEtatIn: false });
   result1__9 = { peutSePrevaloir: result__9.peutSePrevaloir, debutPeriode: result__9.debutPeriode, finPeriode: result__9.finPeriode };
-  interfaceAutre__1 = R.present([result1__9, loc[49]] as const);
+  interfaceAutre__1 = R.present([result1__9, loc[55]] as const);
   if (interfaceAutre__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[45]);
   }
   else if (interfaceAutre__1.tag === "Present") {
     arg = interfaceAutre__1.value;
@@ -651,79 +759,79 @@ export function testRegimeParticulier(testRegimeParticulierIn: TestRegimeParticu
   }
   if ((!(!avant.peutSePrevaloir))) {
     avant;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!services2015.peutSePrevaloir)) {
     services2015;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(R.compareDate(services2015.debutPeriode, R.date(2015, 1, 1)) === 0))) {
     services2015;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(R.compareDate(services2015.finPeriode, R.date(2015, 3, 31)) === 0))) {
     services2015;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(!services2015Hors259d.peutSePrevaloir))) {
     services2015Hors259d;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!(R.compareDate(services2015Hors259d.debutPeriode, R.date(2018, 4, 1)) === 0))) {
     services2015Hors259d;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!(R.compareDate(services2015Hors259d.finPeriode, R.date(2018, 6, 30)) === 0))) {
     services2015Hors259d;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!(!vente2021_06.peutSePrevaloir))) {
     vente2021_06;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[63]);
   }
   if ((!vente2021_07.peutSePrevaloir)) {
     vente2021_07;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[64]);
   }
   if ((!(R.compareDate(vente2021_07.debutPeriode, R.date(2021, 7, 1)) === 0))) {
     vente2021_07;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(R.compareDate(vente2021_07.finPeriode, R.date(2021, 9, 30)) === 0))) {
     vente2021_07;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!services2021.peutSePrevaloir)) {
     services2021;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!(R.compareDate(services2021.debutPeriode, R.date(2027, 10, 1)) === 0))) {
     services2021;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[68]);
   }
   if ((!(R.compareDate(services2021.finPeriode, R.date(2027, 12, 31)) === 0))) {
     services2021;
-    R.error("AssertionFailed", loc[63]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(!etabliAilleurs.peutSePrevaloir))) {
     etabliAilleurs;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(!assujetti.peutSePrevaloir))) {
     assujetti;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!interface1.peutSePrevaloir)) {
     interface1;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(R.compareDate(interface1.finPeriode, R.date(2024, 3, 31)) === 0))) {
     interface1;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!(!interfaceAutre.peutSePrevaloir))) {
     interfaceAutre;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[74]);
   }
   return { avant: avant, services2015: services2015, services2015Hors259d: services2015Hors259d, vente2021_06: vente2021_06, vente2021_07: vente2021_07, services2021: services2021, etabliAilleurs: etabliAilleurs, assujetti: assujetti, interface__1: interface1, interfaceAutre: interfaceAutre };
 }
@@ -748,9 +856,9 @@ export function testModificationDeclaration(testModificationDeclarationIn: TestM
   let version2015__1!: R.Option<readonly [ModificationDeclaration, R.SourcePosition]>;
   result = modificationDeclaration({ dateAppreciationIn: R.date(2027, 4, 30), dateLimiteInitialeIn: R.date(2024, 4, 30) });
   result1 = { modificationPrevue: result.modificationPrevue, dateLimiteModification: result.dateLimiteModification, dansLeDelai: result.dansLeDelai };
-  dernierJour__1 = R.present([result1, loc[73]] as const);
+  dernierJour__1 = R.present([result1, loc[79]] as const);
   if (dernierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[75]);
   }
   else if (dernierJour__1.tag === "Present") {
     arg = dernierJour__1.value;
@@ -758,9 +866,9 @@ export function testModificationDeclaration(testModificationDeclarationIn: TestM
   }
   result__1 = modificationDeclaration({ dateAppreciationIn: R.date(2027, 5, 1), dateLimiteInitialeIn: R.date(2024, 4, 30) });
   result1__1 = { modificationPrevue: result__1.modificationPrevue, dateLimiteModification: result__1.dateLimiteModification, dansLeDelai: result__1.dansLeDelai };
-  tropTard__1 = R.present([result1__1, loc[74]] as const);
+  tropTard__1 = R.present([result1__1, loc[80]] as const);
   if (tropTard__1.tag === "Absent") {
-    R.error("NoValue", loc[70]);
+    R.error("NoValue", loc[76]);
   }
   else if (tropTard__1.tag === "Present") {
     arg = tropTard__1.value;
@@ -768,9 +876,9 @@ export function testModificationDeclaration(testModificationDeclarationIn: TestM
   }
   result__2 = modificationDeclaration({ dateAppreciationIn: R.date(2027, 2, 28), dateLimiteInitialeIn: R.date(2024, 2, 29) });
   result1__2 = { modificationPrevue: result__2.modificationPrevue, dateLimiteModification: result__2.dateLimiteModification, dansLeDelai: result__2.dansLeDelai };
-  bissextile__1 = R.present([result1__2, loc[75]] as const);
+  bissextile__1 = R.present([result1__2, loc[81]] as const);
   if (bissextile__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[77]);
   }
   else if (bissextile__1.tag === "Present") {
     arg = bissextile__1.value;
@@ -778,9 +886,9 @@ export function testModificationDeclaration(testModificationDeclarationIn: TestM
   }
   result__3 = modificationDeclaration({ dateAppreciationIn: R.date(2021, 6, 30), dateLimiteInitialeIn: R.date(2021, 4, 30) });
   result1__3 = { modificationPrevue: result__3.modificationPrevue, dateLimiteModification: result__3.dateLimiteModification, dansLeDelai: result__3.dansLeDelai };
-  version2015__1 = R.present([result1__3, loc[76]] as const);
+  version2015__1 = R.present([result1__3, loc[82]] as const);
   if (version2015__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[78]);
   }
   else if (version2015__1.tag === "Present") {
     arg = version2015__1.value;
@@ -788,37 +896,132 @@ export function testModificationDeclaration(testModificationDeclarationIn: TestM
   }
   if ((!dernierJour.modificationPrevue)) {
     dernierJour;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[83]);
   }
   if ((!(R.compareDate(dernierJour.dateLimiteModification, R.date(2027, 4, 30)) === 0))) {
     dernierJour;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[84]);
   }
   if ((!dernierJour.dansLeDelai)) {
     dernierJour;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(!tropTard.dansLeDelai))) {
     tropTard;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!(R.compareDate(bissextile.dateLimiteModification, R.date(2027, 2, 28)) === 0))) {
     bissextile;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[87]);
   }
   if ((!bissextile.dansLeDelai)) {
     bissextile;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[88]);
   }
   if ((!(!version2015.modificationPrevue))) {
     version2015;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[89]);
   }
   if ((!(!version2015.dansLeDelai))) {
     version2015;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[90]);
   }
   return { dernierJour: dernierJour, tropTard: tropTard, bissextile: bissextile, version2015: version2015 };
+}
+
+export function testDelaiDePaiement(testDelaiDePaiementIn: TestDelaiDePaiementIn): TestDelaiDePaiement {
+  let t4_2026!: DelaiDePaiement;
+  let result!: DelaiDePaiement;
+  let result1!: DelaiDePaiement;
+  let t4_2026__1!: R.Option<readonly [DelaiDePaiement, R.SourcePosition]>;
+  let arg!: readonly [DelaiDePaiement, R.SourcePosition];
+  let t1_2027!: DelaiDePaiement;
+  let result__1!: DelaiDePaiement;
+  let result1__1!: DelaiDePaiement;
+  let t1_2027__1!: R.Option<readonly [DelaiDePaiement, R.SourcePosition]>;
+  let t1_2021!: DelaiDePaiement;
+  let result__2!: DelaiDePaiement;
+  let result1__2!: DelaiDePaiement;
+  let t1_2021__1!: R.Option<readonly [DelaiDePaiement, R.SourcePosition]>;
+  let t3_2021!: DelaiDePaiement;
+  let result__3!: DelaiDePaiement;
+  let result1__3!: DelaiDePaiement;
+  let t3_2021__1!: R.Option<readonly [DelaiDePaiement, R.SourcePosition]>;
+  let avant!: DelaiDePaiement;
+  let result__4!: DelaiDePaiement;
+  let result1__4!: DelaiDePaiement;
+  let avant__1!: R.Option<readonly [DelaiDePaiement, R.SourcePosition]>;
+  result = delaiDePaiement({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1 = { applicable: result.applicable, dernierJour: result.dernierJour };
+  t4_2026__1 = R.present([result1, loc[96]] as const);
+  if (t4_2026__1.tag === "Absent") {
+    R.error("NoValue", loc[91]);
+  }
+  else if (t4_2026__1.tag === "Present") {
+    arg = t4_2026__1.value;
+    t4_2026 = arg[0];
+  }
+  result__1 = delaiDePaiement({ dateAppreciationIn: R.date(2027, 3, 31) });
+  result1__1 = { applicable: result__1.applicable, dernierJour: result__1.dernierJour };
+  t1_2027__1 = R.present([result1__1, loc[97]] as const);
+  if (t1_2027__1.tag === "Absent") {
+    R.error("NoValue", loc[92]);
+  }
+  else if (t1_2027__1.tag === "Present") {
+    arg = t1_2027__1.value;
+    t1_2027 = arg[0];
+  }
+  result__2 = delaiDePaiement({ dateAppreciationIn: R.date(2021, 3, 31) });
+  result1__2 = { applicable: result__2.applicable, dernierJour: result__2.dernierJour };
+  t1_2021__1 = R.present([result1__2, loc[98]] as const);
+  if (t1_2021__1.tag === "Absent") {
+    R.error("NoValue", loc[93]);
+  }
+  else if (t1_2021__1.tag === "Present") {
+    arg = t1_2021__1.value;
+    t1_2021 = arg[0];
+  }
+  result__3 = delaiDePaiement({ dateAppreciationIn: R.date(2021, 9, 30) });
+  result1__3 = { applicable: result__3.applicable, dernierJour: result__3.dernierJour };
+  t3_2021__1 = R.present([result1__3, loc[99]] as const);
+  if (t3_2021__1.tag === "Absent") {
+    R.error("NoValue", loc[94]);
+  }
+  else if (t3_2021__1.tag === "Present") {
+    arg = t3_2021__1.value;
+    t3_2021 = arg[0];
+  }
+  result__4 = delaiDePaiement({ dateAppreciationIn: R.date(2014, 12, 31) });
+  result1__4 = { applicable: result__4.applicable, dernierJour: result__4.dernierJour };
+  avant__1 = R.present([result1__4, loc[100]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[95]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!R.eq(loc[102], t4_2026.dernierJour, R.present(R.date(2027, 1, 31))))) {
+    t4_2026;
+    R.error("AssertionFailed", loc[101]);
+  }
+  if ((!R.eq(loc[104], t1_2027.dernierJour, R.present(R.date(2027, 4, 30))))) {
+    t1_2027;
+    R.error("AssertionFailed", loc[103]);
+  }
+  if ((!R.eq(loc[106], t1_2021.dernierJour, R.present(R.date(2021, 4, 20))))) {
+    t1_2021;
+    R.error("AssertionFailed", loc[105]);
+  }
+  if ((!R.eq(loc[108], t3_2021.dernierJour, R.present(R.date(2021, 10, 31))))) {
+    t3_2021;
+    R.error("AssertionFailed", loc[107]);
+  }
+  if ((!((!avant.applicable) && R.eq(loc[110], avant.dernierJour, R.absent)))) {
+    avant;
+    R.error("AssertionFailed", loc[109]);
+  }
+  return { t4_2026: t4_2026, t1_2027: t1_2027, t1_2021: t1_2021, t3_2021: t3_2021, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -827,9 +1030,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[27], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[33], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1015,6 +1218,53 @@ export const __tests: Record<string, () => unknown> = {
     }
     testModificationDeclarationTest = testModificationDeclaration1;
     return testModificationDeclarationTest;
+  },
+  "TestDélaiDePaiement": () => {
+    let testDelaiDePaiement1!: TestDelaiDePaiement;
+    let testDelaiDePaiementTest!: TestDelaiDePaiement;
+    testDelaiDePaiement1 = testDelaiDePaiement({  });
+    if ((!(testDelaiDePaiement1.t4_2026.applicable === true))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testDelaiDePaiement1.t4_2026.dernierJour, R.present(R.date(2027, 1, 31))))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDelaiDePaiement1.t1_2027.applicable === true))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testDelaiDePaiement1.t1_2027.dernierJour, R.present(R.date(2027, 4, 30))))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDelaiDePaiement1.t1_2021.applicable === true))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testDelaiDePaiement1.t1_2021.dernierJour, R.present(R.date(2021, 4, 20))))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDelaiDePaiement1.t3_2021.applicable === true))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testDelaiDePaiement1.t3_2021.dernierJour, R.present(R.date(2021, 10, 31))))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDelaiDePaiement1.avant.applicable === false))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testDelaiDePaiement1.avant.dernierJour, R.absent))) {
+      testDelaiDePaiement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    testDelaiDePaiementTest = testDelaiDePaiement1;
+    return testDelaiDePaiementTest;
   },
 }
 
