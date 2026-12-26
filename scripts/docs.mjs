@@ -3,10 +3,11 @@
 // - catala/<Module>.html: one page per Catala module (codes/, normes/,
 //   formulaires/, test/openfisca/), the text of the law and the rules interleaved
 //   as in the source, with the scopes (inputs, outputs and their types),
-//   the versions held (linked to Légifrance), the tests, the TypeScript
-//   function the module compiles to and the API functions that call it;
-// - api/: the TypeScript API (src/index.ts), by TypeDoc;
-// - index.html: both, cross-linked.
+//   the versions held (linked to Légifrance), the tests, and the TypeScript
+//   functions the module compiles to, as the package exports them;
+// - api/: the TypeScript reference of the package (src/index.ts: the modules
+//   as namespaces and the values of src/valeurs.ts), by TypeDoc;
+// - index.html: the modules, searchable.
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -94,31 +95,6 @@ function parseModule(file) {
   return { file, rel: path.relative(root, file), src, name, title, crumbs, summary, versions, scopes: scopes.filter((s) => !s.test), enums, tests }
 }
 
-// ---------------------------------------------------------------- API
-
-function apiFunctions() {
-  const fns = []
-  const dir = path.join(root, 'src', 'api')
-  // One folder per domain (tva/, paie/...); commun/ holds the helpers the API
-  // files share, not rules, and each index.ts only re-exports its domain.
-  const files = fs.readdirSync(dir, { recursive: true }).map((x) => x.split(path.sep).join('/'))
-  for (const f of files.filter((x) => x.endsWith('.ts') && !x.startsWith('commun/') && path.posix.basename(x) !== 'index.ts').sort()) {
-    const src = fs.readFileSync(path.join(dir, f), 'utf8')
-    const aliases = Object.fromEntries([...src.matchAll(/import \* as (\w+) from '(?:\.\.\/)+generated\/(\w+)\.js'/g)].map((m) => [m[1], m[2]]))
-    const parts = src.split(/\n(?=(?:\/\*\*[\s\S]*?\*\/\n)?export function )/)
-    for (const p of parts) {
-      const m = p.match(/(?:\/\*\*([\s\S]*?)\*\/\n)?export function (\w+)/)
-      if (!m) continue
-      const body = p.slice(m.index)
-      const end = body.search(/\n(?:\/\/ |export (?:interface|type|const))/)
-      const code = end > 0 ? body.slice(0, end) : body
-      const used = [...new Set([...code.matchAll(/\b(\w+)\.\w+\(/g)].map((x) => aliases[x[1]]).filter(Boolean))]
-      fns.push({ name: m[2], file: f, doc: (m[1] || '').replace(/^\s*\* ?/gm, '').trim(), modules: used })
-    }
-  }
-  return fns
-}
-
 // ---------------------------------------------------------------- pages
 
 const CSS = `
@@ -150,8 +126,8 @@ function page(title, body, depth = 0) {
   const up = depth ? '../'.repeat(depth) : ''
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · @kledg/law ${pkg.version}</title>
-<meta name="claude:search" content="Reference of the @kledg/law package: French tax, accounting and commercial law rules written in Catala next to the text of each article, and the TypeScript API compiled from them. One page per article module shows the law text, the rules, their inputs, outputs, versions and tests; a searchable index links them to the API functions. Also called a law-as-code reference or API documentation."><style>${CSS}</style></head><body>
-<header><b><a href="${up}index.html">@kledg/law ${pkg.version}</a></b><nav><a href="${up}index.html#modules">Modules Catala</a><a href="${up}index.html#api">API TypeScript</a><a href="${up}api/index.html">TypeDoc</a></nav></header>
+<meta name="claude:search" content="Reference of the @kledg/law package: French tax, accounting and commercial law rules written in Catala next to the text of each article, compiled to TypeScript. One page per article module shows the law text, the rules, their inputs, outputs, versions and tests, and the TypeScript functions they compile to; a searchable index lists them. Also called a law-as-code reference or API documentation."><style>${CSS}</style></head><body>
+<header><b><a href="${up}index.html">@kledg/law ${pkg.version}</a></b><nav><a href="${up}index.html#modules">Modules Catala</a><a href="${up}api/index.html">TypeDoc</a></nav></header>
 <main>${body}</main></body></html>`
 }
 
@@ -164,7 +140,7 @@ function generatedSignatures(name) {
   return sigs
 }
 
-function modulePage(mod, usedBy) {
+function modulePage(mod) {
   // The source, with each catala block highlighted and the law text as Markdown.
   const pieces = mod.src.replace(/^> Module .+\n/, '').replace(/^## .+\n/m, '').replace(/^_.+_\n/m, '').split(/(```catala(?:-metadata)?\n[\s\S]*?```)/)
   let html = ''
@@ -185,7 +161,7 @@ function modulePage(mod, usedBy) {
   const side = `
 <h3>Fichier</h3><code>${esc(mod.rel)}</code>
 <h3>Versions (${mod.versions.length})</h3><ul class="list">${mod.versions.map((v) => `<li>${esc(v.when)}<br><a href="https://www.legifrance.gouv.fr/codes/article_lc/${v.id}">${v.id}</a></li>`).join('') || '<li class="s">aucune (norme ou formulaire)</li>'}</ul>
-<h3>Utilisé par l'API</h3><ul class="list">${usedBy.map((f) => `<li><a href="../index.html#fn-${f.name}"><code>${f.name}</code></a></li>`).join('') || '<li class="s">aucune fonction</li>'}</ul>
+<h3>Import</h3><code>import { ${mod.name} } from '@kledg/law'</code><br><code>import * as ${mod.name} from '@kledg/law/${mod.name}'</code>
 <h3>Tests</h3><div>${mod.tests} champs #[test]</div>
 ${mod.enums.filter((e) => e.name !== 'Texte').map((e) => `<h3>${esc(e.name)}</h3><div>${e.cases.map((c) => `<span class="tag">${esc(c)}</span>`).join(' ')}</div>`).join('')}`
   const body = `<div class="cols"><div><div class="crumbs">${esc(mod.crumbs)}</div><h1>${esc(mod.title)}</h1><div class="crumbs"><code>${mod.name}</code></div>
@@ -204,18 +180,15 @@ function group(mod) {
   return 'Autres'
 }
 
-function indexPage(mods, fns) {
-  const byName = Object.fromEntries(mods.map((m) => [m.name, m]))
+function indexPage(mods) {
   const groups = {}
   for (const m of mods) (groups[group(m)] ||= []).push(m)
   const modList = Object.entries(groups).sort().map(([g, ms]) => `<h3>${esc(g)} <span class="tag">${ms.length}</span></h3><ul class="list">${ms.map((m) =>
     `<li data-q="${esc((m.name + ' ' + m.title + ' ' + m.summary).toLowerCase())}"><a href="catala/${m.name}.html">${esc(m.title)}</a> <code class="s">${m.name}</code>${m.summary ? `<div class="s">${esc(m.summary)}</div>` : ''}</li>`).join('')}</ul>`).join('')
-  const fnList = fns.map((f) => `<li id="fn-${f.name}" data-q="${esc((f.name + ' ' + f.doc).toLowerCase())}"><a href="api/functions/${f.name}.html"><code>${f.name}</code></a> <span class="tag">${f.file}</span>
-<div class="s">${esc(f.doc.split('\n')[0])}</div><div>${f.modules.map((m) => byName[m] ? `<a class="tag" href="catala/${m}.html">${m}</a>` : `<span class="tag">${m}</span>`).join(' ')}</div></li>`).join('')
   const body = `<h1>Référence de @kledg/law ${pkg.version}</h1>
-<p>Les règles écrites en Catala à côté de leur texte, compilées en TypeScript, et l'API que Kledg appelle. ${mods.length} modules Catala, ${fns.length} fonctions d'API, ${mods.reduce((n, m) => n + m.tests, 0)} tests Catala.</p>
-<input type="search" id="q" placeholder="Chercher un article, une fonction, une notion (franchise, acompte, carburant...)" autofocus>
-<div class="cols"><div><h2 id="modules">Modules Catala</h2>${modList}</div><aside style="position:static;max-height:none"><h2 id="api" style="margin-top:0">API TypeScript</h2><ul class="list">${fnList}</ul></aside></div>
+<p>Les règles écrites en Catala à côté de leur texte, compilées en TypeScript : chaque module est exporté par le paquet comme un espace de noms (<code>import { Cgi_219 } from '@kledg/law'</code>), avec les conversions de <code>@kledg/law/valeurs</code>. ${mods.length} modules Catala, ${mods.reduce((n, m) => n + m.tests, 0)} tests Catala.</p>
+<input type="search" id="q" placeholder="Chercher un article, un module, une notion (franchise, acompte, carburant...)" autofocus>
+<h2 id="modules">Modules Catala</h2>${modList}
 <script>document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('[data-q]').forEach(li=>li.style.display=!q||li.dataset.q.includes(q)?'':'none')})</script>`
   return page('Référence', body)
 }
@@ -225,8 +198,7 @@ function indexPage(mods, fns) {
 fs.rmSync(out, { recursive: true, force: true })
 fs.mkdirSync(path.join(out, 'catala'), { recursive: true })
 const mods = moduleFiles().map(parseModule).filter((m) => m.name)
-const fns = apiFunctions()
-for (const m of mods) fs.writeFileSync(path.join(out, 'catala', `${m.name}.html`), modulePage(m, fns.filter((f) => f.modules.includes(m.name))))
-fs.writeFileSync(path.join(out, 'index.html'), indexPage(mods, fns))
+for (const m of mods) fs.writeFileSync(path.join(out, 'catala', `${m.name}.html`), modulePage(m))
+fs.writeFileSync(path.join(out, 'index.html'), indexPage(mods))
 execFileSync(path.join(root, 'node_modules', '.bin', 'typedoc'), ['--entryPoints', 'src/index.ts', '--out', path.join(out, 'api'), '--tsconfig', 'tsconfig.build.json', '--name', `@kledg/law ${pkg.version}`, '--readme', 'none', '--excludeExternals', '--logLevel', 'Warn'], { cwd: root, stdio: 'inherit' })
-console.log(`_site: ${mods.length} Catala modules, ${fns.length} API functions`)
+console.log(`_site: ${mods.length} Catala modules`)

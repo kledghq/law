@@ -26,8 +26,8 @@ See [Development](docs/development.md#requirements). In short: Node 20 or later 
 pnpm, Python 3 (standard library only), Docker with the image of the
 [Catala fork](https://github.com/kledghq/catala) to compile the Catala, and,
 for the checks against the sources, the databases under `~/legal-data`.
-Without Docker and the databases you can still change the TypeScript API,
-the tests and the scripts: the CI runs what needs neither.
+Without Docker and the databases you can still change the tests and the
+scripts: the CI runs what needs neither.
 
 ## Make a change
 
