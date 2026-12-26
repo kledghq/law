@@ -553,6 +553,152 @@ champ d'application Déclaration:
       -- Absent: impossible
 ```
 
+ContributionExceptionnelleGrandesEntreprises (cadre F) et
+ContributionTransportMaritime (cadre I) : le millésime 2026 seul les imprime ;
+TauxRéduitPetitesEtMoyennesEntreprises : le millésime 2025 seul. Chacun est
+pris au module du millésime qui le tient, pour un millésime que
+MillésimesDe<champ> donne ; un autre millésime est une erreur.
+
+```catala-metadata
+déclaration champ d'application MillésimesDeContributionExceptionnelleGrandesEntreprises:
+  résultat millésimes contenu liste de entier
+
+déclaration champ d'application ContributionExceptionnelleGrandesEntreprises:
+  entrée millésime contenu entier
+  entrée chiffre_d_affaires_exercice contenu argent
+  entrée chiffre_d_affaires_exercice_précédent contenu argent
+  entrée impôt_exercice contenu argent
+  entrée impôt_exercice_précédent contenu argent
+  interne champ_2026 contenu optionnel de F2065_2026_2065.ContributionExceptionnelleGrandesEntreprises
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat base contenu argent
+  résultat contribution contenu argent
+```
+
+```catala
+champ d'application MillésimesDeContributionExceptionnelleGrandesEntreprises:
+  définition millésimes égal à [2026]
+
+champ d'application ContributionExceptionnelleGrandesEntreprises:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2065_2026_2065.ContributionExceptionnelleGrandesEntreprises avec {
+      -- chiffre_d_affaires_exercice: chiffre_d_affaires_exercice
+      -- chiffre_d_affaires_exercice_précédent: chiffre_d_affaires_exercice_précédent
+      -- impôt_exercice: impôt_exercice
+      -- impôt_exercice_précédent: impôt_exercice_précédent
+    }) sinon Absent
+  définition redevable égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.redevable
+    -- Absent: impossible
+  définition taux égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.taux
+    -- Absent: impossible
+  définition base égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base
+    -- Absent: impossible
+  définition contribution égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.contribution
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application MillésimesDeContributionTransportMaritime:
+  résultat millésimes contenu liste de entier
+
+déclaration champ d'application ContributionTransportMaritime:
+  entrée millésime contenu entier
+  entrée chiffre_d_affaires contenu argent
+  entrée résultat_exploitation_exercice contenu argent
+  entrée résultat_exploitation_exercice_précédent contenu argent
+  interne champ_2026 contenu optionnel de F2065_2026_2065.ContributionTransportMaritime
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat base contenu argent
+  résultat contribution contenu argent
+```
+
+```catala
+champ d'application MillésimesDeContributionTransportMaritime:
+  définition millésimes égal à [2026]
+
+champ d'application ContributionTransportMaritime:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2065_2026_2065.ContributionTransportMaritime avec {
+      -- chiffre_d_affaires: chiffre_d_affaires
+      -- résultat_exploitation_exercice: résultat_exploitation_exercice
+      -- résultat_exploitation_exercice_précédent: résultat_exploitation_exercice_précédent
+    }) sinon Absent
+  définition redevable égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.redevable
+    -- Absent: impossible
+  définition taux égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.taux
+    -- Absent: impossible
+  définition base égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base
+    -- Absent: impossible
+  définition contribution égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.contribution
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application MillésimesDeTauxRéduitPetitesEtMoyennesEntreprises:
+  résultat millésimes contenu liste de entier
+
+déclaration champ d'application TauxRéduitPetitesEtMoyennesEntreprises:
+  entrée millésime contenu entier
+  entrée chiffre_d_affaires contenu argent
+  entrée capital_libéré_et_détenu_à_75_pourcent contenu booléen
+  entrée résultat_fiscal contenu argent
+  interne champ_2025 contenu optionnel de F2065_2025_2065.TauxRéduitPetitesEtMoyennesEntreprises
+  résultat éligible contenu booléen
+  résultat bénéfice_imposable_à_15 contenu argent
+  résultat bénéfice_imposable_au_taux_normal contenu argent
+  résultat déficit contenu argent
+```
+
+```catala
+champ d'application MillésimesDeTauxRéduitPetitesEtMoyennesEntreprises:
+  définition millésimes égal à [2025]
+
+champ d'application TauxRéduitPetitesEtMoyennesEntreprises:
+  assertion millésime = 2025
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2065_2025_2065.TauxRéduitPetitesEtMoyennesEntreprises avec {
+      -- chiffre_d_affaires: chiffre_d_affaires
+      -- capital_libéré_et_détenu_à_75_pourcent: capital_libéré_et_détenu_à_75_pourcent
+      -- résultat_fiscal: résultat_fiscal
+    }) sinon Absent
+  définition éligible égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.éligible
+    -- Absent: impossible
+  définition bénéfice_imposable_à_15 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.bénéfice_imposable_à_15
+    -- Absent: impossible
+  définition bénéfice_imposable_au_taux_normal égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.bénéfice_imposable_au_taux_normal
+    -- Absent: impossible
+  définition déficit égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.déficit
+    -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -803,4 +949,111 @@ champ d'application TestDéclaration:
   assertion d_2026.case_oga_omga sous forme Absent
   assertion d_2026.case_viseur_conventionné sous forme Absent
   assertion d_2026.case_date_de_l_examen_de_conformité = Présent contenu m_2026.case_date_de_l_examen_de_conformité
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDeContributionExceptionnelleGrandesEntreprises:
+  résultat r contenu MillésimesDeContributionExceptionnelleGrandesEntreprises
+
+champ d'application TestMillésimesDeContributionExceptionnelleGrandesEntreprises:
+  définition r égal à résultat de MillésimesDeContributionExceptionnelleGrandesEntreprises
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContributionExceptionnelleGrandesEntreprises:
+  résultat d_2026 contenu ContributionExceptionnelleGrandesEntreprises
+  résultat m_2026 contenu F2065_2026_2065.ContributionExceptionnelleGrandesEntreprises
+
+champ d'application TestContributionExceptionnelleGrandesEntreprises:
+  définition d_2026 égal à résultat de ContributionExceptionnelleGrandesEntreprises avec {
+    -- millésime: 2026
+    -- chiffre_d_affaires_exercice: 3 050 000 000 €
+    -- chiffre_d_affaires_exercice_précédent: 2 900 000 000 €
+    -- impôt_exercice: 40 000 000 €
+    -- impôt_exercice_précédent: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de F2065_2026_2065.ContributionExceptionnelleGrandesEntreprises avec {
+    -- chiffre_d_affaires_exercice: 3 050 000 000 €
+    -- chiffre_d_affaires_exercice_précédent: 2 900 000 000 €
+    -- impôt_exercice: 40 000 000 €
+    -- impôt_exercice_précédent: 30 000 000 €
+  }
+  assertion d_2026.redevable = m_2026.redevable
+  assertion d_2026.taux = m_2026.taux
+  assertion d_2026.base = m_2026.base
+  assertion d_2026.contribution = m_2026.contribution
+  # 3 050 M€ : 20,6 % + 20,6 % × 50 % = 30,9 % de la moyenne de 35 M€.
+  assertion d_2026.taux = 30,9 %
+  assertion d_2026.contribution = 10 815 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDeContributionTransportMaritime:
+  résultat r contenu MillésimesDeContributionTransportMaritime
+
+champ d'application TestMillésimesDeContributionTransportMaritime:
+  définition r égal à résultat de MillésimesDeContributionTransportMaritime
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContributionTransportMaritime:
+  résultat d_2026 contenu ContributionTransportMaritime
+  résultat m_2026 contenu F2065_2026_2065.ContributionTransportMaritime
+
+champ d'application TestContributionTransportMaritime:
+  définition d_2026 égal à résultat de ContributionTransportMaritime avec {
+    -- millésime: 2026
+    -- chiffre_d_affaires: 3 000 000 000 €
+    -- résultat_exploitation_exercice: 30 000 000 €
+    -- résultat_exploitation_exercice_précédent: 20 000 000 €
+  }
+  définition m_2026 égal à résultat de F2065_2026_2065.ContributionTransportMaritime avec {
+    -- chiffre_d_affaires: 3 000 000 000 €
+    -- résultat_exploitation_exercice: 30 000 000 €
+    -- résultat_exploitation_exercice_précédent: 20 000 000 €
+  }
+  assertion d_2026.redevable = m_2026.redevable
+  assertion d_2026.taux = m_2026.taux
+  assertion d_2026.base = m_2026.base
+  assertion d_2026.contribution = m_2026.contribution
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDeTauxRéduitPetitesEtMoyennesEntreprises:
+  résultat r contenu MillésimesDeTauxRéduitPetitesEtMoyennesEntreprises
+
+champ d'application TestMillésimesDeTauxRéduitPetitesEtMoyennesEntreprises:
+  définition r égal à résultat de MillésimesDeTauxRéduitPetitesEtMoyennesEntreprises
+  assertion r.millésimes = [2025]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxRéduitPetitesEtMoyennesEntreprises:
+  résultat d_2025 contenu TauxRéduitPetitesEtMoyennesEntreprises
+  résultat m_2025 contenu F2065_2025_2065.TauxRéduitPetitesEtMoyennesEntreprises
+
+champ d'application TestTauxRéduitPetitesEtMoyennesEntreprises:
+  définition d_2025 égal à résultat de TauxRéduitPetitesEtMoyennesEntreprises avec {
+    -- millésime: 2025
+    -- chiffre_d_affaires: 5 000 000 €
+    -- capital_libéré_et_détenu_à_75_pourcent: vrai
+    -- résultat_fiscal: 30 000 000 €
+  }
+  définition m_2025 égal à résultat de F2065_2025_2065.TauxRéduitPetitesEtMoyennesEntreprises avec {
+    -- chiffre_d_affaires: 5 000 000 €
+    -- capital_libéré_et_détenu_à_75_pourcent: vrai
+    -- résultat_fiscal: 30 000 000 €
+  }
+  assertion d_2025.éligible = m_2025.éligible
+  assertion d_2025.bénéfice_imposable_à_15 = m_2025.bénéfice_imposable_à_15
+  assertion d_2025.bénéfice_imposable_au_taux_normal = m_2025.bénéfice_imposable_au_taux_normal
+  assertion d_2025.déficit = m_2025.déficit
 ```
