@@ -3,12 +3,15 @@
 export {
   Texte,
   formeDuNumero,
+  numeroDeLEtablissement,
   parametresNumero,
   texteApplicable,
 } from '../generated/Ccom_r123_221.js'
 export type {
   FormeDuNumero,
   FormeDuNumeroIn,
+  NumeroDeLEtablissement,
+  NumeroDeLEtablissementIn,
   ParametresNumero,
   ParametresNumeroIn,
   TexteApplicable,

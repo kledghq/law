@@ -14,6 +14,10 @@ légale (SIREN) ; ces neuf chiffres suivis du numéro complémentaire pour
 l'établissement (SIRET). Catala n'ayant pas de chaînes de caractères,
 l'appelant passe le nombre de chiffres et si le numéro n'a que des
 chiffres ; la clé de contrôle (algorithme de Luhn) n'est pas dans le texte.
+Le champ NuméroDeLÉtablissement dit si le numéro d'un établissement commence
+par les neuf chiffres du numéro de l'unité légale qui y exerce son activité :
+l'appelant passe les deux numéros lus comme des entiers en base décimale et le
+nombre de chiffres du numéro de l'établissement (les zéros de tête comptent).
 Avant le 27 mars 2007, aucune rédaction n'est tenue.
 
 ```catala-metadata
@@ -39,6 +43,26 @@ déclaration champ d'application FormeDuNuméro:
   interne texte contenu Texte
   résultat siren_conforme contenu booléen
   résultat siret_conforme contenu booléen
+
+déclaration champ d'application NuméroDeLÉtablissement:
+  entrée date_appréciation contenu date
+  # Le numéro de l'unité légale (SIREN) et celui de l'établissement (SIRET),
+  # lus comme des entiers en base décimale.
+  entrée numéro_unité_légale contenu entier
+  entrée numéro_établissement contenu entier
+  # Le nombre de chiffres du numéro de l'établissement, zéros de tête compris.
+  entrée chiffres_du_numéro_établissement contenu entier
+  interne texte contenu Texte
+  interne chiffres_du_complément contenu entier
+  # 10 puissance le nombre de chiffres du numéro complémentaire.
+  interne rang_du_complément contenu entier
+  résultat applicable contenu booléen
+  # Le numéro de l'établissement est composé des neuf chiffres du numéro de
+  # l'unité légale, suivis de son numéro complémentaire.
+  résultat de_l_unité_légale contenu booléen
+  # Le numéro complémentaire (les chiffres qui suivent les neuf premiers) ;
+  # 0 quand le numéro n'est pas celui d'un établissement de l'unité.
+  résultat numéro_complémentaire contenu entier
 
 # Nombre de chiffres du numéro de l'unité légale et bornes du numéro
 # complémentaire de l'établissement (0 sans règle).
@@ -112,6 +136,37 @@ champ d'application ParamètresNuméro:
   définition chiffres_complément_maximum
   sous condition texte sous forme Ccomr123221_2007_03_27
   conséquence égal à 5
+
+# « composé des neuf chiffres du numéro de la personne inscrite qui y exerce
+# son activité, suivis d'un numéro complémentaire » : les neuf premiers
+# chiffres du numéro de l'établissement sont ceux de l'unité. Les deux
+# rédactions le disent dans les mêmes termes.
+champ d'application NuméroDeLÉtablissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition chiffres_du_complément égal à
+    chiffres_du_numéro_établissement - 9
+  définition rang_du_complément égal à
+    si chiffres_du_complément <= 0 alors 1
+    sinon
+      combine tout i parmi Liste.séquence de 1, chiffres_du_complément
+      dans puissance initialement 1 avec puissance * 10
+  définition de_l_unité_légale égal à
+    applicable
+    et chiffres_du_complément >= 1
+    et numéro_unité_légale < 1000000000
+    et numéro_établissement >= numéro_unité_légale * rang_du_complément
+    et numéro_établissement < (numéro_unité_légale + 1) * rang_du_complément
+  définition numéro_complémentaire égal à
+    si de_l_unité_légale
+    alors numéro_établissement - numéro_unité_légale * rang_du_complément
+    sinon 0
+
+  assertion numéro_unité_légale >= 0
+  assertion numéro_établissement >= 0
+  assertion chiffres_du_numéro_établissement >= 0
 ```
 
 ### Version à compter du 2023-01-01 | LEGIARTI000046073469
@@ -227,4 +282,63 @@ champ d'application TestParamètresNuméro:
   assertion r2023.chiffres_complément_minimum = 5
   assertion r2023.chiffres_complément_maximum = 5
   assertion avant.chiffres_siren = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNuméroDeLÉtablissement:
+  résultat siège contenu NuméroDeLÉtablissement
+  résultat autre_unité contenu NuméroDeLÉtablissement
+  résultat zéros_de_tête contenu NuméroDeLÉtablissement
+  résultat court_2022 contenu NuméroDeLÉtablissement
+  résultat siren_seul contenu NuméroDeLÉtablissement
+  résultat avant contenu NuméroDeLÉtablissement
+
+champ d'application TestNuméroDeLÉtablissement:
+  # 732 829 320 00074 : un établissement de l'unité 732 829 320.
+  définition siège égal à résultat de NuméroDeLÉtablissement avec {
+    -- date_appréciation: |2023-01-01|
+    -- numéro_unité_légale: 732829320
+    -- numéro_établissement: 73282932000074
+    -- chiffres_du_numéro_établissement: 14 }
+  assertion siège.de_l_unité_légale
+  assertion siège.numéro_complémentaire = 74
+  # Le même numéro d'établissement n'est pas celui d'une autre unité.
+  définition autre_unité égal à résultat de NuméroDeLÉtablissement avec {
+    -- date_appréciation: |2026-12-31|
+    -- numéro_unité_légale: 732829321
+    -- numéro_établissement: 73282932000074
+    -- chiffres_du_numéro_établissement: 14 }
+  assertion non autre_unité.de_l_unité_légale
+  assertion autre_unité.numéro_complémentaire = 0
+  # 005 420 120 00014 : les zéros de tête sont des chiffres du numéro.
+  définition zéros_de_tête égal à résultat de NuméroDeLÉtablissement avec {
+    -- date_appréciation: |2026-12-31|
+    -- numéro_unité_légale: 5420120
+    -- numéro_établissement: 542012000014
+    -- chiffres_du_numéro_établissement: 14 }
+  assertion zéros_de_tête.de_l_unité_légale
+  assertion zéros_de_tête.numéro_complémentaire = 14
+  # Avant 2023, un numéro complémentaire de deux chiffres : 732 829 320 12.
+  définition court_2022 égal à résultat de NuméroDeLÉtablissement avec {
+    -- date_appréciation: |2022-12-31|
+    -- numéro_unité_légale: 732829320
+    -- numéro_établissement: 73282932012
+    -- chiffres_du_numéro_établissement: 11 }
+  assertion court_2022.de_l_unité_légale
+  assertion court_2022.numéro_complémentaire = 12
+  # Neuf chiffres seulement : pas de numéro complémentaire.
+  définition siren_seul égal à résultat de NuméroDeLÉtablissement avec {
+    -- date_appréciation: |2026-12-31|
+    -- numéro_unité_légale: 732829320
+    -- numéro_établissement: 732829320
+    -- chiffres_du_numéro_établissement: 9 }
+  assertion non siren_seul.de_l_unité_légale
+  définition avant égal à résultat de NuméroDeLÉtablissement avec {
+    -- date_appréciation: |2007-03-26|
+    -- numéro_unité_légale: 732829320
+    -- numéro_établissement: 73282932000074
+    -- chiffres_du_numéro_établissement: 14 }
+  assertion non avant.applicable
+  assertion non avant.de_l_unité_légale
 ```
