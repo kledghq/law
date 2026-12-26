@@ -54,11 +54,11 @@ performers. Never include a file (`> Inclusion:` is refused by `check`).
 
 **Rules across codes.** When the law moves from one code to another, each
 article keeps its own module and its own dates: the VAT franchise is CGI
-293 B until 31 December 2026, then CIBS L233-3. The TypeScript API asks each
-module whether it applies on the day (`TexteApplicable`) and calls the one
-that does.
+293 B until 31 December 2026, then CIBS L233-3. A caller asks each module
+whether it applies on the day (its `TexteApplicable` scope, or
+`textInForce(module, day)` of `@kledg/law/valeurs`) and calls the one that
+does; when none applies there is no rule that day, never a guess.
 
-**API.** In `src/api/<domain>/`, one function per computation. It takes
-plain values (amounts in cents, dates) and `asOf`, returns `{ applicable: false, asOf }` when no
-article applies (never a guess), else the result with `version` and its
-`sources` (TypeScript refuses a version without its link).
+**Package.** The package exports the compiled modules and nothing written by
+hand on top of them ([The npm package](package.md)). A computation that
+combines several articles is a Catala scope that uses them, not TypeScript.

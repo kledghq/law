@@ -1,20 +1,49 @@
 import { describe, expect, it } from 'vitest'
-import { ca3Totals, type Ca3Totals, type FormHeld, type ForMillesime } from '../../src/index.js'
+import * as Ca3B from '../../src/modules/Ca3_cadre_b.js'
+import { CatalaError, cents, integer, money } from '../../src/valeurs.js'
 
 const TWO_POW_31 = 2 ** 31
 
-function held<T>(r: ForMillesime<T>): FormHeld & T {
-  if (!r.available) throw new Error(`no form for ${r.millesime}`)
-  return r
+interface Ca3Input {
+  millesime?: number
+  grossVatCents?: number[]
+  deductibleVatCents?: number[]
+  refundRequestedCents?: number
+  yearEnd?: boolean
+  groupMember?: boolean
+  exciseCreditCents?: number
+  exciseDueCents?: number
+  assimilatedTaxesCents?: number
 }
 
-const ca3 = (input: Partial<Parameters<typeof ca3Totals>[0]>): Ca3Totals =>
-  held(ca3Totals({ millesime: 2026, grossVatCents: [], deductibleVatCents: [], ...input }))
+/** Cadre B of the 3310-CA3-SD (decompteTva), every line in whole euros as the form takes them. */
+const ca3 = (i: Ca3Input) => {
+  const r = Ca3B.decompteTva({
+    millesimeIn: integer(i.millesime ?? 2026),
+    tvaBruteIn: (i.grossVatCents ?? []).map((c) => money(c)),
+    tvaDeductibleIn: (i.deductibleVatCents ?? []).map((c) => money(c)),
+    remboursementDemandeIn: money(i.refundRequestedCents ?? 0),
+    finDAnneeIn: i.yearEnd ?? false,
+    membreDUnGroupeIn: i.groupMember ?? false,
+    creditAcciseConstateIn: money(i.exciseCreditCents ?? 0),
+    acciseDueIn: money(i.exciseDueCents ?? 0),
+    taxesAssimileesIn: money(i.assimilatedTaxesCents ?? 0),
+  })
+  const e = (m: bigint) => cents(m) / 100
+  return {
+    negativeGrossLine: r.montantNegatif,
+    refundThresholdReached: r.seuilRemboursementAtteint,
+    line16: e(r.ligne16), line23: e(r.ligne23), line25: e(r.ligne25), lineTD: e(r.ligneTd), line26: e(r.ligne26),
+    lineAA: e(r.ligneAa), line27: e(r.ligne27), lineX4: e(r.ligneX4), lineZ4: e(r.ligneZ4), lineX5: e(r.ligneX5),
+    lineY4: e(r.ligneY4), line28: e(r.ligne28), line29: e(r.ligne29), lineZ5: e(r.ligneZ5), lineAB: e(r.ligneAb), line32: e(r.ligne32),
+  }
+}
 
-describe('ca3Totals', () => {
+describe('cadre B of the CA3 (3310-CA3-SD), decompteTva', () => {
   it('holds the 2025 and 2026 forms only', () => {
-    expect(ca3Totals({ millesime: 2024, grossVatCents: [], deductibleVatCents: [] })).toEqual({ available: false, millesime: 2024 })
-    expect(held(ca3Totals({ millesime: 2026, grossVatCents: [], deductibleVatCents: [] })).sources[0].url).toContain('3310-ca3-sd_5377.pdf')
+    expect(Ca3B.millesimesDisponibles({}).millesimes).toEqual([2025n, 2026n])
+    expect(() => ca3({ millesime: 2024 })).toThrow(CatalaError)
+    expect(ca3({ millesime: 2025 }).line32).toBe(0)
   })
 
   it('rounds each line before the totals, half away from zero', () => {

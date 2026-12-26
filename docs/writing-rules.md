@@ -15,7 +15,7 @@
 4. `scripts/tools.sh law.py sync` (READMEs, modules/), then
    `scripts/tools.sh law.py check`: structure, places, dates and quotes
    against LEGI (`normes.py check` for the ANC regulations).
-5. `scripts/generate.sh`, then the API function and its tests.
+5. `scripts/generate.sh`, then the tests of the module in `test/<domain>/`.
 6. `pnpm typecheck && pnpm test`.
 
 ## When the law changes

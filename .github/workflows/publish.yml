@@ -1,8 +1,8 @@
 name: publish
 
-# Publishes @kledg/law to npm when a tag `vX.Y.Z` is pushed: the typed API
-# and the TypeScript generated from the articles in Catala (src/), built to
-# dist/. The CI (ci.yml) must pass first, which checks among others that the
+# Publishes @kledg/law to npm when a tag `vX.Y.Z` is pushed: the TypeScript
+# generated from the articles in Catala and its public modules (src/), built
+# to dist/. The CI (ci.yml) must pass first, which checks among others that the
 # generated code is up to date (test/package/manifest.test.ts), and the tag must match
 # package.json.
 #

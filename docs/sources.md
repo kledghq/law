@@ -114,7 +114,8 @@ the AGS) from the documents of their issuer under
 in Catala does not quote its text; `accords.py implement accords/.../article_N.md`
 starts the article in Catala, as `law.py implement` does. `law.py check`
 also checks that no module outside `test/openfisca/` uses an `Openfisca_*`
-module, and that no file of `src/api` imports one.
+module, and that no file of the package (`src/`, `src/generated/` aside)
+imports one.
 
 ### Sources and licences
 

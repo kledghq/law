@@ -8,6 +8,21 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+### Removed
+
+- Breaking (a minor release before 1.0.0): the hand-written API is gone,
+  with its domain subpaths `@kledg/law/commun`, `/calendrier`, `/tva`,
+  `/impot-societes`, `/impot-revenu`, `/paie`, `/societes`, `/comptabilite`,
+  `/formulaires`, `/fiscalite-locale`, `/taxes` and `/controle-fiscal`, and
+  its functions and types in `@kledg/law` (`corporateTax`,
+  `franchiseEligibility`, `Dated`, `LawSource`...). Call the compiled
+  modules instead: each is a namespace of `@kledg/law`
+  (`import { Cgi_219 } from '@kledg/law'`) and its own subpath
+  (`@kledg/law/Cgi_219`), with the conversions of `@kledg/law/valeurs`
+  (`money`, `cents`, `date`, `percentOf`, `textInForce`...). The PCG list of
+  accounts is at `@kledg/law/plan-comptable`. The tests now call the modules
+  directly.
+
 ## 0.55.0 - 2026-12-26
 
 ### Added

@@ -113,9 +113,10 @@ The compiler writes `src/generated/<Module>.ts`; `scripts/modules.mjs`
 writes its public face, `src/modules/<Module>.ts`, without the test scopes,
 and its `versions` table (or, for a part of a form, its `formulaire`).
 
-The hand-written API of the earlier releases (`src/api`, `corporateTax`,
-`@kledg/law/impot-societes`...) is still exported, and is being retired: new
-code calls the modules.
+The package exports only the compiled modules, `@kledg/law/valeurs` (the
+conversions) and `@kledg/law/plan-comptable` (the PCG list of accounts): the
+hand-written API of the earlier releases (`corporateTax`,
+`@kledg/law/impot-societes`...) is gone.
 
 ## Documentation
 

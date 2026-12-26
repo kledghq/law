@@ -1,163 +1,222 @@
 import { describe, expect, it } from 'vitest'
-import type { Applicable, Dated } from '../../src/api/commun/common.js'
-import {
-  conventionalTerminationMinimum,
-  monthlySalaryPayment,
-  paidLeaveMaintainedPay,
-  salaryCashAdvances,
-  salaryCashLimit,
-  salaryPaymentMethod,
-  unfitnessDismissalIndemnities,
-  unfitnessReferenceSalary,
-} from '../../src/api/paie/travail.js'
-import { payrollTaxExemption, payrollTaxRegularisation, payrollTaxReleve, payrollTaxSectorBase, yearHeadcount } from '../../src/api/paie/autres.js'
-import { fnalContribution, forfaitSocialLiability, mobilityPaymentLiability, mobilityPaymentMaxRate, workAccidentPricingMode } from '../../src/api/paie/cotisations.js'
-import { constructionEffort } from '../../src/api/paie/obligations.js'
+import * as Cgi_231 from '../../src/modules/Cgi_231.js'
+import * as Cgi_231_bis_d from '../../src/modules/Cgi_231_bis_d.js'
+import * as Cgi_231_bis_i from '../../src/modules/Cgi_231_bis_i.js'
+import * as Cgi_231_bis_q from '../../src/modules/Cgi_231_bis_q.js'
+import * as Cgian2_142 from '../../src/modules/Cgian2_142.js'
+import * as Cgian2_143 from '../../src/modules/Cgian2_143.js'
+import * as Construction_et_de_l_habitation_l313_1 from '../../src/modules/Construction_et_de_l_habitation_l313_1.js'
+import * as Construction_et_de_l_habitation_l813_5 from '../../src/modules/Construction_et_de_l_habitation_l813_5.js'
+import * as Decret_85_1073_1 from '../../src/modules/Decret_85_1073_1.js'
+import * as Decret_85_1073_2 from '../../src/modules/Decret_85_1073_2.js'
+import * as General_des_collectivites_territoriales_l2333_64 from '../../src/modules/General_des_collectivites_territoriales_l2333_64.js'
+import * as General_des_collectivites_territoriales_l2333_67 from '../../src/modules/General_des_collectivites_territoriales_l2333_67.js'
+import * as Securite_sociale_d242_6_2 from '../../src/modules/Securite_sociale_d242_6_2.js'
+import * as Securite_sociale_l130_1 from '../../src/modules/Securite_sociale_l130_1.js'
+import * as Securite_sociale_l137_15 from '../../src/modules/Securite_sociale_l137_15.js'
+import * as Travail_l1226_14 from '../../src/modules/Travail_l1226_14.js'
+import * as Travail_l1226_16 from '../../src/modules/Travail_l1226_16.js'
+import * as Travail_l1237_13 from '../../src/modules/Travail_l1237_13.js'
+import * as Travail_l3141_24 from '../../src/modules/Travail_l3141_24.js'
+import * as Travail_l3241_1 from '../../src/modules/Travail_l3241_1.js'
+import * as Travail_l3242_1 from '../../src/modules/Travail_l3242_1.js'
+import { cents, date, decimal, decimalOf, integer, isoDate, money, percentOf, textInForce } from '../../src/valeurs.js'
 
 const TODAY = '2026-12-19'
-const LEGIFRANCE = 'https://www.legifrance.gouv.fr/codes/article_lc/'
-
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
-}
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
 
 describe('salary payment (L3241-1, décret n° 85-1073, L3242-1)', () => {
+  const mode = (day: string, monthlyPayCents: number, m: 'Especes' | 'Virement', cashRequested: boolean, employeeAccount = true) =>
+    Travail_l3241_1.modeDePaiement({ ...on(day), salaireMensuelIn: money(monthlyPayCents), modeIn: Travail_l3241_1.Mode[m](null), demandeEspecesIn: cashRequested, compteDuSalarieIn: employeeAccount })
+
   it('gives the 1 500 € monthly cash limit', () => {
-    const r = applied(salaryCashLimit({ asOf: TODAY }))
-    expect(r.limitCents).toBe(150_000)
-    expect(r.sources[0].url).toBe(`${LEGIFRANCE}LEGIARTI000006735404`)
-    expect(salaryCashLimit({ asOf: '2001-12-31' }).applicable).toBe(false)
+    expect(cents(Decret_85_1073_1.montant(on(TODAY)).montant)).toBe(150_000)
+    expect(textInForce(Decret_85_1073_1, TODAY)?.text?.source).toBe('LEGIARTI000006735404')
+    expect(textInForce(Decret_85_1073_1, '2001-12-31')).toBeNull()
   })
   it('allows cash up to the limit (due on request), not above', () => {
-    const at = applied(salaryPaymentMethod({ asOf: TODAY, monthlyPayCents: 150_000, method: 'cash', cashRequestedByEmployee: true }))
-    expect(at.compliant).toBe(true)
-    expect(at.cashAllowed).toBe(true)
-    expect(applied(salaryPaymentMethod({ asOf: TODAY, monthlyPayCents: 150_000, method: 'cash' })).compliant).toBe(true)
-    const above = applied(salaryPaymentMethod({ asOf: TODAY, monthlyPayCents: 150_001, method: 'cash', cashRequestedByEmployee: true }))
-    expect(above.chequeOrTransferRequired).toBe(true)
-    expect(above.compliant).toBe(false)
-    expect(applied(salaryPaymentMethod({ asOf: TODAY, monthlyPayCents: 300_000_000_000, method: 'transfer' })).compliant).toBe(true)
+    expect(textInForce(Travail_l3241_1, TODAY)).not.toBeNull()
+    const at = mode(TODAY, 150_000, 'Especes', true)
+    expect(at.conforme).toBe(true)
+    expect(at.especesSurDemande).toBe(true)
+    expect(mode(TODAY, 150_000, 'Especes', false).conforme).toBe(true)
+    const above = mode(TODAY, 150_001, 'Especes', true)
+    expect(above.chequeOuVirementObligatoire).toBe(true)
+    expect(above.conforme).toBe(false)
+    expect(mode(TODAY, 300_000_000_000, 'Virement', false).conforme).toBe(true)
   })
   it('requires an account of the employee for a transfer from 27 December 2022', () => {
-    expect(applied(salaryPaymentMethod({ asOf: TODAY, monthlyPayCents: 200_000, method: 'transfer', employeeAccount: false })).compliant).toBe(false)
-    expect(applied(salaryPaymentMethod({ asOf: '2022-12-26', monthlyPayCents: 200_000, method: 'transfer', employeeAccount: false })).compliant).toBe(true)
+    expect(mode(TODAY, 200_000, 'Virement', false, false).conforme).toBe(false)
+    expect(mode('2022-12-26', 200_000, 'Virement', false, false).conforme).toBe(true)
   })
   it('allows cash advances when the whole pay is within the limit', () => {
-    expect(applied(salaryCashAdvances({ asOf: TODAY, totalPayCents: 120_000, requestedByEmployee: true })).cashAdvancesAllowed).toBe(true)
-    expect(applied(salaryCashAdvances({ asOf: TODAY, totalPayCents: 160_000, requestedByEmployee: true })).cashAdvancesAllowed).toBe(false)
+    expect(textInForce(Decret_85_1073_2, TODAY)).not.toBeNull()
+    expect(Decret_85_1073_2.acomptes({ ...on(TODAY), salaireTotalIn: money(120_000), demandeDuSalarieIn: true }).acomptesEnEspeces).toBe(true)
+    expect(Decret_85_1073_2.acomptes({ ...on(TODAY), salaireTotalIn: money(160_000), demandeDuSalarieIn: true }).acomptesEnEspeces).toBe(false)
   })
   it('pays at most one month after the previous payment, with a half-month advance on request', () => {
-    const r = applied(monthlySalaryPayment({ asOf: TODAY, monthlyPayCents: 300_000, advanceRequested: true, previousPaymentOn: '2026-10-31', paymentOn: '2026-11-30' }))
-    expect(r.latestPaymentOn).toBe('2026-11-30')
-    expect(r.compliant).toBe(true)
-    expect(r.advanceCents).toBe(150_000)
-    expect(applied(monthlySalaryPayment({ asOf: TODAY, monthlyPayCents: 300_000, previousPaymentOn: '2026-10-31', paymentOn: '2026-12-01' })).compliant).toBe(false)
-    expect(applied(monthlySalaryPayment({ asOf: TODAY, excluded: true, monthlyPayCents: 300_000, previousPaymentOn: '2026-10-31', paymentOn: '2026-12-15' })).applies).toBe(false)
+    expect(textInForce(Travail_l3242_1, TODAY)).not.toBeNull()
+    const pay = (paymentOn: string, advanceRequested = false, excluded = false) =>
+      Travail_l3242_1.paiementMensuel({ ...on(TODAY), salarieExcluIn: excluded, remunerationMensuelleIn: money(300_000), acompteDemandeIn: advanceRequested, datePaiementPrecedentIn: date('2026-10-31'), datePaiementIn: date(paymentOn) })
+    const r = pay('2026-11-30', true)
+    expect(isoDate(r.dernierJourAdmis)).toBe('2026-11-30')
+    expect(r.conforme).toBe(true)
+    expect(cents(r.acompte)).toBe(150_000)
+    expect(pay('2026-12-01').conforme).toBe(false)
+    expect(pay('2026-12-15', false, true).sApplique).toBe(false)
   })
 })
 
 describe('rupture conventionnelle floor whatever the seniority (L1237-13, R1234-2)', () => {
+  const floor = (day: string, agreed: number, reference: number, fullYears: number, extraMonths = 0) =>
+    Travail_l1237_13.plancherSelonAnciennete({ ...on(day), indemniteConvenueIn: money(agreed), salaireDeReferenceIn: money(reference), anneesPleinesIn: integer(fullYears), moisCompletsIn: integer(extraMonths) })
+
   it('is the R1234-2 amount under eight months', () => {
-    const r = applied(conventionalTerminationMinimum({ asOf: TODAY, agreedIndemnityCents: 20_000, referenceSalaryCents: 240_000, fullYears: 0, extraMonths: 5 }))
-    expect(r.floorCents).toBe(25_000)
-    expect(r.shortfallCents).toBe(5_000)
-    expect(r.compliant).toBe(false)
+    const r = floor(TODAY, 20_000, 240_000, 0, 5)
+    expect(r.applicable).toBe(true)
+    expect(cents(r.plancher)).toBe(25_000)
+    expect(cents(r.insuffisance)).toBe(5_000)
+    expect(r.conforme).toBe(false)
   })
   it('works above 2^31 cents and not before R1234-2', () => {
-    expect(applied(conventionalTerminationMinimum({ asOf: TODAY, agreedIndemnityCents: 950_000_000, referenceSalaryCents: 300_000_000, fullYears: 12 })).floorCents).toBe(950_000_000)
-    expect(conventionalTerminationMinimum({ asOf: '2017-09-26', agreedIndemnityCents: 0, referenceSalaryCents: 240_000, fullYears: 1 }).applicable).toBe(false)
+    expect(cents(floor(TODAY, 950_000_000, 300_000_000, 12).plancher)).toBe(950_000_000)
+    expect(floor('2017-09-26', 0, 240_000, 1).applicable).toBe(false)
   })
 })
 
 describe('dismissal for occupational unfitness (L1226-14, L1226-16)', () => {
+  const indemnities = (i: { notice: number; reference: number; fullYears: number; extraMonths?: number; conventional?: number; abusiveRefusal?: boolean }) =>
+    Travail_l1226_14.indemnites({
+      ...on(TODAY),
+      indemniteDePreavisIn: money(i.notice),
+      salaireDeReferenceIn: money(i.reference),
+      anneesPleinesIn: integer(i.fullYears),
+      moisCompletsIn: integer(i.extraMonths ?? 0),
+      indemniteConventionnelleIn: money(i.conventional ?? 0),
+      refusAbusifIn: i.abusiveRefusal ?? false,
+    })
+
   it('averages the last three months', () => {
-    expect(applied(unfitnessReferenceSalary({ asOf: TODAY, last3MonthsCents: 9_000_000_000 })).referenceCents).toBe(3_000_000_000)
+    expect(textInForce(Travail_l1226_16, TODAY)).not.toBeNull()
+    expect(cents(Travail_l1226_16.salaireDeReference({ ...on(TODAY), salaireTroisMoisIn: money(9_000_000_000) }).salaireMoyen)).toBe(3_000_000_000)
   })
   it('doubles the legal indemnity and adds the notice indemnity', () => {
-    const r = applied(unfitnessDismissalIndemnities({ asOf: TODAY, noticeIndemnityCents: 600_000_000, referenceSalaryCents: 300_000_000, fullYears: 4 }))
-    expect(r.legalIndemnityCents).toBe(300_000_000)
-    expect(r.specialIndemnityCents).toBe(600_000_000)
-    expect(r.totalCents).toBe(1_200_000_000)
-    expect(r.sources.map((s) => s.url)).toContain(`${LEGIFRANCE}LEGIARTI000006900981`)
+    const r = indemnities({ notice: 600_000_000, reference: 300_000_000, fullYears: 4 })
+    expect(r.applicable).toBe(true)
+    expect(cents(r.indemniteLegale)).toBe(300_000_000)
+    expect(cents(r.indemniteSpeciale)).toBe(600_000_000)
+    expect(cents(r.total)).toBe(1_200_000_000)
+    expect(textInForce(Travail_l1226_14, TODAY)?.text?.source).toBe('LEGIARTI000006900981')
   })
   it('keeps a higher conventional indemnity, and gives nothing on an abusive refusal', () => {
-    expect(applied(unfitnessDismissalIndemnities({ asOf: TODAY, noticeIndemnityCents: 240_000, referenceSalaryCents: 240_000, fullYears: 0, extraMonths: 6, conventionalIndemnityCents: 100_000 })).specialIndemnityCents).toBe(100_000)
-    expect(applied(unfitnessDismissalIndemnities({ asOf: TODAY, noticeIndemnityCents: 240_000, referenceSalaryCents: 240_000, fullYears: 3, abusiveRefusal: true })).totalCents).toBe(0)
+    expect(cents(indemnities({ notice: 240_000, reference: 240_000, fullYears: 0, extraMonths: 6, conventional: 100_000 }).indemniteSpeciale)).toBe(100_000)
+    expect(cents(indemnities({ notice: 240_000, reference: 240_000, fullYears: 3, abusiveRefusal: true }).total)).toBe(0)
   })
 })
 
 describe('paid leave maintained pay (L3141-24, II)', () => {
   it('is the month pay in proportion of the leave days of the schedule', () => {
-    expect(applied(paidLeaveMaintainedPay({ asOf: TODAY, monthlyPayCents: 210_000, workingDaysInMonth: 21, leaveWorkingDays: 5 })).maintainedPayCents).toBe(50_000)
-    expect(applied(paidLeaveMaintainedPay({ asOf: '2024-04-23', monthlyPayCents: 3_000_000_000, workingDaysInMonth: 20, leaveWorkingDays: 10 })).maintainedPayCents).toBe(1_500_000_000)
+    const maintained = (day: string, monthlyPayCents: number, workingDays: number, leaveDays: number) =>
+      cents(Travail_l3141_24.maintienDeSalaire({ ...on(day), salaireMensuelIn: money(monthlyPayCents), joursTravaillesDuMoisIn: decimal(workingDays), joursDeCongeTravaillesIn: decimal(leaveDays) }).maintienDeSalaire)
+    expect(textInForce(Travail_l3141_24, TODAY)).not.toBeNull()
+    expect(maintained(TODAY, 210_000, 21, 5)).toBe(50_000)
+    expect(maintained('2024-04-23', 3_000_000_000, 20, 10)).toBe(1_500_000_000)
   })
 })
 
 describe('taxe sur les salaires', () => {
-  it('exempts an apprentice in full up to ten employees, 11 % of the SMIC above', () => {
-    expect(applied(payrollTaxExemption({ asOf: TODAY, payCents: 100_000, kind: 'apprentice', headcount: 10, smicCents: 182_303 })).exemptCents).toBe(100_000)
-    const r = applied(payrollTaxExemption({ asOf: TODAY, payCents: 100_000, kind: 'apprentice', headcount: 10.5, smicCents: 182_303 }))
-    expect(r.exemptCents).toBe(20_053)
-    expect(r.taxableCents).toBe(79_947)
+  it('exempts an apprentice in full up to ten employees, 11 % of the SMIC above (CGI art. 231 bis I)', () => {
+    const exempt = (headcount: number) => cents(Cgi_231_bis_i.exoneration({ ...on(TODAY), remunerationIn: money(100_000), effectifIn: decimal(headcount), smicIn: money(182_303) }).partExoneree)
+    expect(textInForce(Cgi_231_bis_i, TODAY)).not.toBeNull()
+    expect(exempt(10)).toBe(100_000)
+    expect(exempt(10.5)).toBe(20_053)
+    expect(100_000 - exempt(10.5)).toBe(79_947)
   })
-  it('exempts partial activity allowances in full', () => {
-    const r = applied(payrollTaxExemption({ asOf: TODAY, payCents: 5_000_000_000, kind: 'partial_activity_or_unemployment' }))
-    expect(r.exemptCents).toBe(5_000_000_000)
-    expect(r.sources[0].url).toBe(`${LEGIFRANCE}LEGIARTI000027565898`)
+  it('exempts partial activity allowances in full (CGI art. 231 bis D)', () => {
+    expect(cents(Cgi_231_bis_d.exoneration({ ...on(TODAY), remunerationIn: money(5_000_000_000) }).partExoneree)).toBe(5_000_000_000)
+    expect(textInForce(Cgi_231_bis_d, TODAY)?.text?.source).toBe('LEGIARTI000027565898')
   })
-  it('exempts an impatriate from 6 July 2016 only', () => {
-    expect(applied(payrollTaxExemption({ asOf: TODAY, payCents: 1_000_000, kind: 'impatriate', tookOfficeOn: '2020-01-01', article155BConditions: true, flatRateOption: true, exemptUnder155BCents: 0 })).exemptCents).toBe(300_000)
-    expect(applied(payrollTaxExemption({ asOf: TODAY, payCents: 1_000_000, kind: 'impatriate', tookOfficeOn: '2016-07-05', article155BConditions: true, flatRateOption: true, exemptUnder155BCents: 0 })).exemptCents).toBe(0)
+  it('exempts an impatriate from 6 July 2016 only (CGI art. 231 bis Q)', () => {
+    const exempt = (tookOfficeOn: string) =>
+      cents(Cgi_231_bis_q.exoneration({ ...on(TODAY), remunerationIn: money(1_000_000), datePriseDeFonctionIn: date(tookOfficeOn), conditions155BIn: true, optionForfaitaireIn: true, montantExonere155BIn: money(0) }).partExoneree)
+    expect(textInForce(Cgi_231_bis_q, TODAY)).not.toBeNull()
+    expect(exempt('2020-01-01')).toBe(300_000)
+    expect(exempt('2016-07-05')).toBe(0)
   })
-  it('computes a monthly relevé on the twelfths of the thresholds', () => {
-    const r = applied(payrollTaxReleve({ asOf: '2026-03-31', year: 2026, payCents: 100_000, months: 1 }))
-    expect(r.increaseCents).toBe(981)
-    expect(r.taxCents).toBe(5_231)
-    const q = applied(payrollTaxReleve({ asOf: '2026-03-31', year: 2026, payCents: 300_000, months: 3 }))
-    expect(q.increaseCents).toBe(2_943)
-    expect(q.taxCents).toBe(15_693)
-    expect(payrollTaxReleve({ asOf: '2027-03-31', year: 2027, payCents: 100_000, months: 1 }).applicable).toBe(false)
+  it('computes a monthly relevé on the twelfths of the thresholds (CGI ann. II art. 142)', () => {
+    const releve = (day: string, year: number, payCents: number, months: number) =>
+      Cgian2_142.taxeDuMois({ ...on(day), millesimeIn: integer(year), territoireIn: Cgi_231.Territoire.Metropole(null), remunerationIn: money(payCents), periodeEnMoisIn: decimal(months) })
+    expect(textInForce(Cgian2_142, '2026-03-31')).not.toBeNull()
+    const r = releve('2026-03-31', 2026, 100_000, 1)
+    expect(r.seuilsConnus).toBe(true)
+    expect(cents(r.majoration)).toBe(981)
+    expect(cents(r.taxe)).toBe(5_231)
+    const q = releve('2026-03-31', 2026, 300_000, 3)
+    expect(cents(q.majoration)).toBe(2_943)
+    expect(cents(q.taxe)).toBe(15_693)
+    // The thresholds of 2027 are not known yet.
+    expect(textInForce(Cgian2_142, '2027-03-31')).not.toBeNull()
+    expect(releve('2027-03-31', 2027, 100_000, 1).seuilsConnus).toBe(false)
   })
-  it('regularises the higher rates for a part of the year', () => {
-    const r = applied(payrollTaxRegularisation({ year: 2026, annualPayCents: 1_200_000, periodPayCents: 1_200_000, months: 12 }))
-    expect(r.increaseCents).toBe(11_777)
-    expect(r.lowerThresholdCents).toBe(922_900)
-    expect(payrollTaxRegularisation({ year: 2022, annualPayCents: 1_200_000, periodPayCents: 1_200_000, months: 12 }).applicable).toBe(false)
+  it('regularises the higher rates for a part of the year (CGI ann. II art. 143)', () => {
+    const regularisation = (year: number) => Cgian2_143.regularisation({ millesimeIn: integer(year), remunerationAnnuelleIn: money(1_200_000), remunerationPeriodeIn: money(1_200_000), moisPeriodeIn: decimal(12) })
+    expect(textInForce(Cgian2_143, '2026-12-31')).not.toBeNull()
+    const r = regularisation(2026)
+    expect(r.seuilsConnus).toBe(true)
+    expect(cents(r.majoration)).toBe(11_777)
+    expect(cents(r.seuilBas)).toBe(922_900)
+    // No version of the article in force in 2022.
+    expect(textInForce(Cgian2_143, '2022-12-31')).toBeNull()
   })
-  it('sums the bases of distinct sectors', () => {
-    const r = applied(payrollTaxSectorBase({
-      asOf: TODAY,
-      sectors: [{ payCents: 2_000_000_000, totalReceiptsCents: 1_000_000_000, nonDeductibleReceiptsCents: 1_000_000_000 }, { payCents: 1_000_000_000, totalReceiptsCents: 1_000_000_000, nonDeductibleReceiptsCents: 0 }],
-      commonPayCents: 1_800_000_000,
-      totalReceiptsCents: 2_000_000_000,
-      nonDeductibleReceiptsCents: 1_000_000_000,
-    }))
-    expect(r.sectors.map((s) => s.baseCents)).toEqual([2_000_000_000, 0])
-    expect(r.commonBaseCents).toBe(900_000_000)
-    expect(r.baseCents).toBe(2_900_000_000)
+  it('sums the bases of distinct sectors (BOI-TPS-TS-20-30, § 190 and § 200)', () => {
+    const r = Cgi_231.assietteParSecteurs({
+      ...on(TODAY),
+      secteursIn: [
+        { remunerations: money(2_000_000_000), recettesTotales: money(1_000_000_000), recettesSansDroitADeduction: money(1_000_000_000) },
+        { remunerations: money(1_000_000_000), recettesTotales: money(1_000_000_000), recettesSansDroitADeduction: money(0) },
+      ],
+      remunerationsCommunesIn: money(1_800_000_000),
+      recettesTotalesIn: money(2_000_000_000),
+      recettesSansDroitADeductionIn: money(1_000_000_000),
+    })
+    expect(r.applicable).toBe(true)
+    expect(r.parSecteur.map((s) => cents(s.assiette))).toEqual([2_000_000_000, 0])
+    expect(cents(r.assietteCommune)).toBe(900_000_000)
+    expect(cents(r.assiette)).toBe(2_900_000_000)
   })
 })
 
 describe('headcount', () => {
-  it('takes the end of the month of the first hire in that year', () => {
-    expect(applied(yearHeadcount({ asOf: TODAY, firstHireYear: true, headcountAtEndOfFirstHireMonth: 1.5 })).headcount).toBe(1.5)
-    expect(applied(yearHeadcount({ asOf: TODAY, firstHireYear: false, monthlyHeadcounts: Array(12).fill(1.8) })).headcount).toBe(1.8)
+  it('takes the end of the month of the first hire in that year (CSS art. L130-1, I)', () => {
+    const year = (firstHireYear: boolean, endOfFirstHireMonth: number, monthly: number[]) =>
+      decimalOf(Securite_sociale_l130_1.effectifDeLAnnee({ ...on(TODAY), anneeDeLaPremiereEmbaucheIn: firstHireYear, effectifFinDuMoisDeLaPremiereEmbaucheIn: decimal(endOfFirstHireMonth), effectifsMensuelsAnneePrecedenteIn: monthly.map((n) => decimal(n)) }).effectif)
+    expect(textInForce(Securite_sociale_l130_1, TODAY)).not.toBeNull()
+    expect(year(true, 1.5, [])).toBe(1.5)
+    expect(year(false, 0, Array(12).fill(1.8))).toBe(1.8)
   })
   it('takes a decimal headcount in the threshold rules', () => {
-    expect(applied(fnalContribution({ asOf: TODAY, headcount: 49.99, cappedBaseCents: 400_000, totalBaseCents: 500_000 })).capped).toBe(true)
-    expect(applied(fnalContribution({ asOf: TODAY, headcount: 50, cappedBaseCents: 400_000, totalBaseCents: 500_000 })).capped).toBe(false)
-    expect(applied(workAccidentPricingMode({ asOf: TODAY, headcount: 19.99 })).mode).toBe('collective')
-    expect(applied(mobilityPaymentLiability({ asOf: TODAY, headcount: 10.99 })).liable).toBe(false)
-    expect(applied(forfaitSocialLiability({ asOf: TODAY, sum: 'supplementary_benefits', headcount: 10.5, participationRequired: false })).liable).toBe(false)
-    expect(applied(constructionEffort({ asOf: '2019-06-30', headcount: 19.5, payrollTaxLiable: true, payCents: 10_000_000 })).liable).toBe(false)
+    const fnal = (headcount: number) => Construction_et_de_l_habitation_l813_5.contributionFnal({ ...on(TODAY), effectifIn: decimal(headcount), employeurAgricoleIn: false, assiettePlafonneeIn: money(400_000), assietteTotaleIn: money(500_000) }).plafonnee
+    expect(fnal(49.99)).toBe(true)
+    expect(fnal(50)).toBe(false)
+    expect(Securite_sociale_d242_6_2.modeTarification({ ...on(TODAY), effectifIn: decimal(19.99) }).mode.tag).toBe('Collective')
+    expect(General_des_collectivites_territoriales_l2333_64.assujettissementVersementMobilite({ ...on(TODAY), effectifIn: decimal(10.99), organismeSocialReconnuUtilitePubliqueIn: false, associationIntermediaireIn: false, rangAnneeFranchissementIn: integer(0) }).assujetti).toBe(false)
+    expect(Securite_sociale_l137_15.assujettissementForfaitSocial({ ...on(TODAY), natureIn: Securite_sociale_l137_15.NatureSomme.PrevoyanceComplementaire(null), effectifIn: decimal(10.5), obligationParticipationIn: false }).assujetti).toBe(false)
+    expect(Construction_et_de_l_habitation_l313_1.obligation({ ...on('2019-06-30'), effectifIn: decimal(19.5), seuilCinquanteFranchiIn: false, assujettiTaxeSurLesSalairesIn: true, employeurPublicAdministratifIn: false, regimeAgricoleIn: false, remunerationsIn: money(10_000_000), excedentReporteIn: money(0) }).assujetti).toBe(false)
   })
 })
 
 describe('versement mobilité cap (L2333-67)', () => {
   it('gives the highest rate by population', () => {
-    const r = applied(mobilityPaymentMaxRate({ asOf: TODAY, population: 60_000 }))
-    expect(r.maxRateBp).toBeGreaterThan(0)
-    expect(r).not.toHaveProperty('paymentCents')
+    const r = General_des_collectivites_territoriales_l2333_67.versementMobilite({
+      ...on(TODAY),
+      assietteIn: money(0),
+      tauxIn: decimal(0),
+      fractionDueIn: decimal(1),
+      populationIn: integer(60_000),
+      infrastructureDecideeIn: false,
+      faculteMajorationIn: false,
+      communeTouristiqueIn: false,
+    })
+    expect(percentOf(r.tauxMaximal)).toBeGreaterThan(0)
   })
 })

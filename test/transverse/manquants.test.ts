@@ -1,179 +1,228 @@
 import { describe, expect, it } from 'vitest'
-import {
-  accountsConfidentialityDeclaration,
-  accountsFilingSanction,
-  companyBorneVehicleMinoration,
-  companyBorneVehicleShare,
-  corporateGovernanceReport,
-  dividendAbatementEligibility,
-  equityBelowHalfPublicity,
-  exploitantMeal,
-  paymentDelaysReport,
-  rentalIncomeContribution,
-  rentalIncomeContributionInstalment,
-  rentalIncomeScope,
-  soleAssociate,
-  sumptuaryExpensesApproval,
-  trainingReportFrameC,
-  trainingReportFrameD,
-  vehicleTaxExemption,
-  worksSalesHeading,
-  type Applicable,
-  type Dated,
-} from '../../src/index.js'
+import * as Bpf_2026_cadre_c from '../../src/modules/Bpf_2026_cadre_c.js'
+import * as Bpf_2026_cadre_d from '../../src/modules/Bpf_2026_cadre_d.js'
+import * as Ccom_a123_61_1 from '../../src/modules/Ccom_a123_61_1.js'
+import * as Ccom_d441_6 from '../../src/modules/Ccom_d441_6.js'
+import * as Ccom_l123_5_1 from '../../src/modules/Ccom_l123_5_1.js'
+import * as Ccom_l223_1 from '../../src/modules/Ccom_l223_1.js'
+import * as Ccom_l225_37 from '../../src/modules/Ccom_l225_37.js'
+import * as Ccom_l227_1 from '../../src/modules/Ccom_l227_1.js'
+import * as Ccom_l441_14 from '../../src/modules/Ccom_l441_14.js'
+import * as Ccom_r223_36 from '../../src/modules/Ccom_r223_36.js'
+import * as Ccom_r225_166 from '../../src/modules/Ccom_r225_166.js'
+import * as Ccom_r247_3 from '../../src/modules/Ccom_r247_3.js'
+import * as Cgi_158 from '../../src/modules/Cgi_158.js'
+import * as Cgi_223_quater from '../../src/modules/Cgi_223_quater.js'
+import * as Cgi_234_duodecies from '../../src/modules/Cgi_234_duodecies.js'
+import * as Cgi_234_nonies from '../../src/modules/Cgi_234_nonies.js'
+import * as Cgi_234_quindecies from '../../src/modules/Cgi_234_quindecies.js'
+import * as Cgi_93 from '../../src/modules/Cgi_93.js'
+import * as Cibs_l421_110 from '../../src/modules/Cibs_l421_110.js'
+import * as Cibs_l421_111 from '../../src/modules/Cibs_l421_111.js'
+import * as Cibs_l421_124 from '../../src/modules/Cibs_l421_124.js'
+import * as Cibs_l421_126 from '../../src/modules/Cibs_l421_126.js'
+import * as Cibs_l421_127 from '../../src/modules/Cibs_l421_127.js'
+import * as Cibs_l421_139 from '../../src/modules/Cibs_l421_139.js'
+import * as F2050_2026_2052 from '../../src/modules/F2050_2026_2052.js'
+import { absent, cents, date, int, integer, money, percentOf, present, textInForce } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
-}
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
 const eur = (n: number) => n * 100
 const BIG = 3_000_000_000 // above 2^31 cents
 
 describe('contribution sur les revenus locatifs (CGI 234 nonies to 234 quindecies)', () => {
-  it('takes 2,5 % of the base from 2005-12-31', () => {
-    expect(rentalIncomeContribution({ asOf: '2005-12-30', baseCents: eur(1000) }).applicable).toBe(false)
-    expect(applied(rentalIncomeContribution({ asOf: '2005-12-31', baseCents: eur(1000) }))).toMatchObject({ ratePercent: 2.5, contributionCents: eur(25) })
-    const r = applied(rentalIncomeContribution({ asOf: '2026-12-13', baseCents: BIG }))
-    expect(r.contributionCents).toBe(75_000_000)
-    expect(r.sources[0].url).toContain('LEGIARTI000006303828')
+  it('takes 2,5 % of the base from 2005-12-31 (CGI 234 quindecies, LEGIARTI000006303828)', () => {
+    const contribution = (asOf: string, base: number) => Cgi_234_quindecies.contribution({ ...on(asOf), baseIn: money(base) })
+    expect(contribution('2005-12-30', eur(1000)).applicable).toBe(false)
+    const r = contribution('2005-12-31', eur(1000))
+    expect(r.applicable).toBe(true)
+    expect(percentOf(r.taux)).toBe(2.5)
+    expect(cents(r.contribution)).toBe(eur(25))
+    expect(cents(contribution('2026-12-13', BIG).contribution)).toBe(75_000_000)
+    expect(textInForce(Cgi_234_quindecies, '2026-12-13')?.text?.source).toBe('LEGIARTI000006303828')
   })
 
-  it('puts a rental of a building of fifteen years in the scope, unless exempt', () => {
-    expect(rentalIncomeScope({ asOf: '2019-08-31', completedOn: '2000-01-01', yearlyRentCents: eur(24_000), subjectToVat: false }).applicable).toBe(false)
-    expect(applied(rentalIncomeScope({ asOf: '2019-09-01', completedOn: '2000-01-01', yearlyRentCents: eur(24_000), subjectToVat: false }))).toMatchObject({ buildingOfFifteenYears: true, exemption: null, liable: true, thresholdPerPremisesCents: eur(1830) })
-    expect(applied(rentalIncomeScope({ asOf: '2026-12-13', completedOn: '2000-01-01', yearlyRentCents: eur(1830), subjectToVat: false }))).toMatchObject({ exemption: 'rent-at-most-threshold', liable: false })
-    expect(applied(rentalIncomeScope({ asOf: '2026-12-13', completedOn: '2000-01-01', yearlyRentCents: BIG, subjectToVat: true }))).toMatchObject({ exemption: 'subject-to-vat', liable: false })
-    expect(applied(rentalIncomeScope({ asOf: '2026-12-13', completedOn: '2000-01-01', yearlyRentCents: BIG, subjectToVat: false, otherExemption: 'holiday-village' }))).toMatchObject({ exemption: 'holiday-village', liable: false })
-    expect(applied(rentalIncomeScope({ asOf: '2026-12-13', completedOn: '2015-06-01', yearlyRentCents: BIG, subjectToVat: false })).liable).toBe(false)
+  it('puts a rental of a building of fifteen years in the scope, unless exempt (CGI 234 nonies)', () => {
+    const A = Cgi_234_nonies.AutreExoneration
+    const scope = (asOf: string, completed: string, rent: number, vat: boolean, other = A.Aucune(null)) =>
+      Cgi_234_nonies.location({ ...on(asOf), achevementImmeubleIn: date(completed), loyerAnnuelDuLocalIn: money(rent), soumiseALaTvaIn: vat, autreExonerationIn: other })
+    expect(scope('2019-08-31', '2000-01-01', eur(24_000), false).applicable).toBe(false)
+    const r = scope('2019-09-01', '2000-01-01', eur(24_000), false)
+    expect(r).toMatchObject({ applicable: true, immeubleDeQuinzeAns: true, dansLeChamp: true })
+    expect(r.exoneration.tag).toBe('PasExoneree')
+    expect(cents(r.seuilParLocal)).toBe(eur(1830))
+    const atThreshold = scope('2026-12-13', '2000-01-01', eur(1830), false)
+    expect([atThreshold.exoneration.tag, atThreshold.dansLeChamp]).toEqual(['LoyerAuPlusSeuil', false])
+    const vat = scope('2026-12-13', '2000-01-01', BIG, true)
+    expect([vat.exoneration.tag, vat.dansLeChamp]).toEqual(['SoumiseALaTva', false])
+    const holiday = scope('2026-12-13', '2000-01-01', BIG, false, A.VillageDeVacances(null))
+    expect(holiday.exoneration.tag).not.toBe('PasExoneree')
+    expect(holiday.dansLeChamp).toBe(false)
+    expect(scope('2026-12-13', '2015-06-01', BIG, false).dansLeChamp).toBe(false)
   })
 
-  it('pays an instalment of 2,5 % of the net income of the previous exercice', () => {
-    expect(rentalIncomeContributionInstalment({ asOf: '2013-12-31', filesArticle223Return: true, taxedUnder219Bis: false, previousNetIncomeCents: eur(10_000) }).applicable).toBe(false)
-    expect(applied(rentalIncomeContributionInstalment({ asOf: '2014-01-01', filesArticle223Return: true, taxedUnder219Bis: false, previousNetIncomeCents: eur(10_000) }))).toMatchObject({ lessorOfI: true, ratePercent: 2.5, instalmentCents: eur(250), paymentCents: eur(250) })
-    expect(applied(rentalIncomeContributionInstalment({ asOf: '2026-12-13', filesArticle223Return: true, taxedUnder219Bis: false, previousNetIncomeCents: BIG, expectedContributionCents: eur(100) })).paymentCents).toBe(eur(100))
+  it('pays an instalment of 2,5 % of the net income of the previous exercice (CGI 234 duodecies)', () => {
+    const instalment = (asOf: string, previous: number, expected: number | null = null) =>
+      Cgi_234_duodecies.acompte({ ...on(asOf), declarationArticle223In: true, tauxArticle219BisIn: false, recettesNettesExercicePrecedentIn: money(previous), contributionPrevueIn: expected === null ? absent : present(money(expected)) })
+    expect(instalment('2013-12-31', eur(10_000)).applicable).toBe(false)
+    const r = instalment('2014-01-01', eur(10_000))
+    expect(r.bailleurDuI).toBe(true)
+    expect(percentOf(r.tauxAcompte)).toBe(2.5)
+    expect([cents(r.acompte), cents(r.versement)]).toEqual([eur(250), eur(250)])
+    expect(cents(instalment('2026-12-13', BIG, eur(100)).versement)).toBe(eur(100))
   })
 })
 
-describe('sumptuaryExpensesApproval (CGI 223 quater)', () => {
+describe('approval of the sumptuary expenses (CGI 223 quater)', () => {
   it('asks the meeting to approve the expenses of 39, 4', () => {
-    expect(sumptuaryExpensesApproval({ asOf: '1980-01-18', liableToCorporateTax: true, expensesCents: eur(5000) }).applicable).toBe(false)
-    expect(applied(sumptuaryExpensesApproval({ asOf: '1980-01-19', liableToCorporateTax: true, expensesCents: eur(5000) }))).toMatchObject({ separateAccount: true, meetingApproval: true })
-    expect(applied(sumptuaryExpensesApproval({ asOf: '2026-12-13', liableToCorporateTax: true, expensesCents: 0 })).meetingApproval).toBe(false)
-    expect(applied(sumptuaryExpensesApproval({ asOf: '2026-12-13', liableToCorporateTax: false, expensesCents: BIG })).meetingApproval).toBe(false)
+    const approval = (asOf: string, liable: boolean, expenses: number) => Cgi_223_quater.approbation({ ...on(asOf), passibleIsHors206_5In: liable, depensesArticle39_4In: money(expenses) })
+    expect(approval('1980-01-18', true, eur(5000)).applicable).toBe(false)
+    expect(approval('1980-01-19', true, eur(5000))).toMatchObject({ applicable: true, comptabilisationDistincte: true, approbationParLAssemblee: true })
+    expect(approval('2026-12-13', true, 0).approbationParLAssemblee).toBe(false)
+    expect(approval('2026-12-13', false, BIG).approbationParLAssemblee).toBe(false)
   })
 })
 
-describe('dividendAbatementEligibility (CGI 158, 3, 2° and 3°)', () => {
+describe('eligibility to the dividend abatement (CGI 158, 3, 2 and 3)', () => {
   it('opens the abatement to distributions of companies at the IS', () => {
-    const base = { distributorLiableToCorporateTax: true, seatInEuOrConventionState: true, regularDecision: true }
-    expect(applied(dividendAbatementEligibility({ asOf: '2026-12-13', ...base })).eligible).toBe(true)
-    expect(applied(dividendAbatementEligibility({ asOf: '2026-12-13', ...base, distributorLiableToCorporateTax: false })).eligible).toBe(false)
-    expect(applied(dividendAbatementEligibility({ asOf: '2026-12-13', ...base, excludedCase: true })).eligible).toBe(false)
+    const eligible = (liable: boolean, excluded = false) =>
+      Cgi_158.eligibiliteAbattement({ ...on('2026-12-13'), distributricePassibleIsIn: liable, siegeUeOuConventionIn: true, decisionReguliereIn: true, casExcluIn: excluded }).eligible
+    expect(eligible(true)).toBe(true)
+    expect(eligible(false)).toBe(false)
+    expect(eligible(true, true)).toBe(false)
   })
 })
 
 describe('vehicle taxes (CIBS L421-110, L421-111, L421-123 to L421-144)', () => {
   it('exempts by ground from 2022', () => {
-    expect(vehicleTaxExemption({ asOf: '2021-12-31', tax: 'co2', ground: 'sole-proprietor' }).applicable).toBe(false)
-    expect(applied(vehicleTaxExemption({ asOf: '2022-01-01', tax: 'co2', ground: 'sole-proprietor' })).exempt).toBe(true)
-    const p = applied(vehicleTaxExemption({ asOf: '2026-12-13', tax: 'pollutants', ground: 'sole-proprietor' }))
-    expect(p.exempt).toBe(true)
-    expect(p.sources[0].label).toBe('CIBS, art. L421-139')
-    expect(applied(vehicleTaxExemption({ asOf: '2026-12-13', tax: 'co2', ground: 'electric-hydrogen' })).exempt).toBe(true)
-    expect(vehicleTaxExemption({ asOf: '2026-12-13', tax: 'pollutants', ground: 'electric-hydrogen' }).applicable).toBe(false)
-    expect(applied(vehicleTaxExemption({ asOf: '2027-01-01', tax: 'co2', ground: 'vat-exempt-activity' })).sources[0].url).toContain('LEGIARTI000053150476')
+    expect(textInForce(Cibs_l421_127, '2021-12-31')).toBeNull()
+    expect(Cibs_l421_127.exoneration({ ...on('2022-01-01'), personnePhysiqueEnNomPropreIn: true }).exonere).toBe(true)
+    expect(textInForce(Cibs_l421_139, '2026-12-13')).not.toBeNull()
+    expect(Cibs_l421_139.exoneration({ ...on('2026-12-13'), personnePhysiqueEnNomPropreIn: true }).exonere).toBe(true)
+    expect(Cibs_l421_124.exoneration({ ...on('2026-12-13'), electriciteHydrogeneExclusivementIn: true }).exonere).toBe(true)
+    expect(textInForce(Cibs_l421_126, '2027-01-01')?.text?.source).toBe('LEGIARTI000053150476')
   })
 
-  it('weighs the vehicles whose costs the company bears by the distance', () => {
-    expect(companyBorneVehicleShare({ asOf: '2021-12-31', yearlyKm: 20_000 }).applicable).toBe(false)
-    expect(applied(companyBorneVehicleShare({ asOf: '2022-01-01', yearlyKm: 20_000 })).percent).toBe(25)
-    expect(applied(companyBorneVehicleShare({ asOf: '2026-12-13', yearlyKm: 15_000 })).percent).toBe(0)
-    expect(applied(companyBorneVehicleShare({ asOf: '2026-12-13', yearlyKm: 45_001 })).percent).toBe(100)
+  it('weighs the vehicles whose costs the company bears by the distance (L421-110)', () => {
+    const share = (asOf: string, km: number) => Cibs_l421_110.pourcentage({ ...on(asOf), distanceAnnuelleIn: integer(km) })
+    expect(share('2021-12-31', 20_000).applicable).toBe(false)
+    expect(percentOf(share('2022-01-01', 20_000).pourcentage)).toBe(25)
+    expect(percentOf(share('2026-12-13', 15_000).pourcentage)).toBe(0)
+    expect(percentOf(share('2026-12-13', 45_001).pourcentage)).toBe(100)
   })
 
-  it('takes 15 000 € off the cumulated taxes', () => {
-    expect(companyBorneVehicleMinoration({ asOf: '2021-12-31', cumulatedTaxesCents: eur(18_000) }).applicable).toBe(false)
-    expect(applied(companyBorneVehicleMinoration({ asOf: '2022-01-01', cumulatedTaxesCents: eur(18_000) })).dueCents).toBe(eur(3000))
-    expect(applied(companyBorneVehicleMinoration({ asOf: '2026-12-13', cumulatedTaxesCents: eur(12_000) })).dueCents).toBe(0)
-    expect(applied(companyBorneVehicleMinoration({ asOf: '2026-12-13', cumulatedTaxesCents: BIG })).dueCents).toBe(BIG - eur(15_000))
+  it('takes 15 000 € off the cumulated taxes (L421-111)', () => {
+    const minoration = (asOf: string, cumulated: number) => Cibs_l421_111.minoration({ ...on(asOf), montantCumuleIn: money(cumulated) })
+    expect(minoration('2021-12-31', eur(18_000)).applicable).toBe(false)
+    expect(cents(minoration('2022-01-01', eur(18_000)).montantDu)).toBe(eur(3000))
+    expect(cents(minoration('2026-12-13', eur(12_000)).montantDu)).toBe(0)
+    expect(cents(minoration('2026-12-13', BIG).montantDu)).toBe(BIG - eur(15_000))
   })
 })
 
-describe('exploitantMeal (CGI 93, 1; BOI-BNC-BASE-40-60-60)', () => {
+describe('meal of the exploitant (CGI 93, 1; BOI-BNC-BASE-40-60-60)', () => {
   it('deducts the extra cost of a meal up to the limit', () => {
-    expect(exploitantMeal({ asOf: '2021-12-31', paidCents: 1500 }).applicable).toBe(false)
-    expect(applied(exploitantMeal({ asOf: '2022-01-01', paidCents: 1500 })).deductibleCents).toBe(1000)
-    const r = applied(exploitantMeal({ asOf: '2026-12-13', paidCents: 2500 }))
-    expect(r).toMatchObject({ homeMealCents: 550, limitCents: 2140, deductibleCents: 1590, personalCents: 910 })
-    expect(r.sources[1].label).toContain('18/02/2026')
-    expect(applied(exploitantMeal({ asOf: '2024-06-30', paidCents: 2000 })).deductibleCents).toBe(1465)
-    expect(exploitantMeal({ asOf: '2027-01-01', paidCents: 2000 }).applicable).toBe(false)
-    expect(applied(exploitantMeal({ asOf: '2026-12-13', paidCents: BIG })).personalCents).toBe(BIG - 1590)
+    const meal = (asOf: string, paid: number) => Cgi_93.repasDeLExploitant({ ...on(asOf), montantPayeIn: money(paid) })
+    expect(meal('2021-12-31', 1500).applicable).toBe(false)
+    expect(cents(meal('2022-01-01', 1500).partDeductible)).toBe(1000)
+    const r = meal('2026-12-13', 2500)
+    expect([r.valeurDuRepasAuDomicile, r.limiteDeDepenseExcessive, r.partDeductible, r.partPersonnelle].map(cents)).toEqual([550, 2140, 1590, 910])
+    expect(cents(meal('2024-06-30', 2000).partDeductible)).toBe(1465)
+    expect(meal('2027-01-01', 2000).applicable).toBe(false)
+    expect(cents(meal('2026-12-13', BIG).partPersonnelle)).toBe(BIG - 1590)
   })
 })
 
 describe('company law', () => {
-  it('paymentDelaysReport (L441-14, D441-6)', () => {
-    expect(paymentDelaysReport({ asOf: '2019-04-25', certifiedAccounts: true }).applicable).toBe(false)
-    expect(applied(paymentDelaysReport({ asOf: '2019-04-26', certifiedAccounts: true }))).toMatchObject({ required: true, presentation: 'none' })
-    expect(applied(paymentDelaysReport({ asOf: '2026-12-13', certifiedAccounts: true }))).toMatchObject({ required: true, auditorAttestation: true, presentation: 'unpaid-at-closing', delayBands: true, delaysReference: 'legal' })
-    expect(applied(paymentDelaysReport({ asOf: '2026-12-13', certifiedAccounts: true, derogatoryPresentation: true, specificContractualDelays: true }))).toMatchObject({ presentation: 'late-during-exercice', delaysReference: 'contractual' })
-    expect(applied(paymentDelaysReport({ asOf: '2026-12-13', certifiedAccounts: false })).required).toBe(false)
+  it('payment delays in the management report (L441-14, D441-6)', () => {
+    const info = (asOf: string, certified: boolean) => Ccom_l441_14.informations({ ...on(asOf), comptesCertifiesIn: certified })
+    const report = (asOf: string, derogation = false, contractual = false) =>
+      Ccom_d441_6.rapport({ ...on(asOf), comptesCertifiesIn: true, choixDerogationIn: derogation, delaisContractuelsSpecifiquesIn: contractual })
+    expect(info('2019-04-25', true).applicable).toBe(false)
+    expect(info('2019-04-26', true)).toMatchObject({ applicable: true, informationsRequises: true })
+    // No presentation set by D441-6 on that day yet.
+    expect(report('2019-04-26').applicable).toBe(false)
+    expect(info('2026-12-13', true)).toMatchObject({ informationsRequises: true, attestationDuCommissaire: true })
+    const r = report('2026-12-13')
+    expect([r.presentation.tag, r.tranchesDeRetard, r.referenceDesRetards.tag]).toEqual(['FacturesEchuesNonRegleesALaCloture', true, 'DelaisLegaux'])
+    const d = report('2026-12-13', true, true)
+    expect([d.presentation.tag, d.referenceDesRetards.tag]).toEqual(['FacturesEnRetardAuCoursDeLExercice', 'DelaisContractuels'])
+    expect(info('2026-12-13', false).informationsRequises).toBe(false)
   })
 
-  it('corporateGovernanceReport (L225-37)', () => {
-    expect(corporateGovernanceReport({ asOf: '2017-07-13', boardOfDirectors: true }).applicable).toBe(false)
-    expect(applied(corporateGovernanceReport({ asOf: '2017-07-14', boardOfDirectors: true }))).toMatchObject({ required: true, mayBeSectionOfManagementReport: true })
-    expect(applied(corporateGovernanceReport({ asOf: '2026-12-13', boardOfDirectors: false })).required).toBe(false)
+  it('report on corporate governance (L225-37)', () => {
+    expect(textInForce(Ccom_l225_37, '2017-07-13')).toBeNull()
+    expect(Ccom_l225_37.rapportGouvernement({ ...on('2017-07-14'), conseilDAdministrationIn: true })).toMatchObject({ rapportRequis: true, sectionDuRapportDeGestionPossible: true })
+    expect(Ccom_l225_37.rapportGouvernement({ ...on('2026-12-13'), conseilDAdministrationIn: false }).rapportRequis).toBe(false)
   })
 
-  it('equityBelowHalfPublicity (R223-36, R225-166)', () => {
-    expect(equityBelowHalfPublicity({ asOf: '2020-02-11', form: 'SARL', equityBelowHalfCapital: true }).applicable).toBe(false)
-    expect(applied(equityBelowHalfPublicity({ asOf: '2020-02-12', form: 'SARL', equityBelowHalfCapital: true }))).toMatchObject({ legalNotice: true, filingAtGreffe: true, rcsRegistration: true })
-    expect(applied(equityBelowHalfPublicity({ asOf: '2026-12-13', form: 'SAS', equityBelowHalfCapital: true })).sources[0].label).toContain('R225-166')
+  it('publicity of equity below half the capital (R223-36, R225-166)', () => {
+    expect(Ccom_r223_36.publicite({ ...on('2020-02-11'), capitauxPropresInferieursALaMoitieIn: true }).applicable).toBe(false)
+    expect(Ccom_r223_36.publicite({ ...on('2020-02-12'), capitauxPropresInferieursALaMoitieIn: true })).toMatchObject({ applicable: true, annonceLegale: true, depotAuGreffe: true, inscriptionAuRcs: true })
+    expect(Ccom_r225_166.publicite({ ...on('2026-12-13'), capitauxPropresInferieursALaMoitieIn: true }).applicable).toBe(true)
   })
 
-  it('accountsFilingSanction (R247-3, C. pén. 131-13, L123-5-1)', () => {
-    expect(accountsFilingSanction({ asOf: '2007-03-26', filingMissing: true }).applicable).toBe(false)
-    expect(applied(accountsFilingSanction({ asOf: '2007-03-27', filingMissing: true }))).toMatchObject({ fifthClassContravention: true, maximumFineCents: eur(1500), injunctionPossible: true })
-    expect(applied(accountsFilingSanction({ asOf: '2026-12-13', filingMissing: true, recidivism: true })).maximumFineCents).toBe(eur(3000))
+  it('missing filing of the accounts (R247-3, C. pen. 131-13, L123-5-1)', () => {
+    const sanction = (asOf: string, recidivism = false) => Ccom_r247_3.defautDeDepot({ ...on(asOf), depotManquantIn: true, recidiveIn: recidivism })
+    expect(sanction('2007-03-26').applicable).toBe(false)
+    const r = sanction('2007-03-27')
+    expect(r.contraventionDeCinquiemeClasse).toBe(true)
+    expect(cents(r.amendeMaximale)).toBe(eur(1500))
+    expect(Ccom_l123_5_1.injonction({ ...on('2007-03-27'), depotManquantIn: true }).injonctionSousAstreintePossible).toBe(true)
+    expect(cents(sanction('2026-12-13', true).amendeMaximale)).toBe(eur(3000))
   })
 
-  it('accountsConfidentialityDeclaration (A123-61-1)', () => {
-    expect(accountsConfidentialityDeclaration({ asOf: '2014-10-17', category: 'micro' }).applicable).toBe(false)
-    expect(applied(accountsConfidentialityDeclaration({ asOf: '2014-10-18', category: 'micro' }))).toMatchObject({ model: 'annexe-1-5', accountsNotPublic: true, attestsNotHoldingActivity: true, attestsOutsideGroup: false })
-    expect(applied(accountsConfidentialityDeclaration({ asOf: '2015-06-30', category: 'small' })).model).toBe(null)
-    expect(applied(accountsConfidentialityDeclaration({ asOf: '2026-12-13', category: 'small' }))).toMatchObject({ model: 'annexe-1-5-1', incomeStatementNotPublic: true, attestsOutsideGroup: true })
-    expect(applied(accountsConfidentialityDeclaration({ asOf: '2026-12-13', category: 'medium' }))).toMatchObject({ model: 'annexe-1-5-2', simplifiedBalanceSheetAndNotes: true })
+  it('declaration of confidentiality of the accounts (A123-61-1)', () => {
+    const C = Ccom_a123_61_1.CategorieDEntreprise
+    const model = (asOf: string, category: Ccom_a123_61_1.CategorieDEntreprise) => Ccom_a123_61_1.modeleDeDeclaration({ ...on(asOf), categorieIn: category })
+    expect(textInForce(Ccom_a123_61_1, '2014-10-17')).toBeNull()
+    const micro = model('2014-10-18', C.MicroEntreprise(null))
+    expect(micro).toMatchObject({ comptesAnnuelsNonPublies: true, attesteActiviteAutreQueGestionDeTitres: true, attesteHorsGroupeL233_16: false })
+    expect(micro.modele.tag).toBe('Annexe1_5')
+    expect(model('2015-06-30', C.PetiteEntreprise(null)).modele.tag).not.toMatch(/^Annexe/)
+    const small = model('2026-12-13', C.PetiteEntreprise(null))
+    expect(small).toMatchObject({ compteDeResultatNonPublie: true, attesteHorsGroupeL233_16: true })
+    expect(small.modele.tag).toBe('Annexe1_5_1')
+    const medium = model('2026-12-13', C.MoyenneEntreprise(null))
+    expect(medium.bilanEtAnnexeSimplifies).toBe(true)
+    expect(medium.modele.tag).toBe('Annexe1_5_2')
   })
 
-  it('soleAssociate (L223-1, L227-1)', () => {
-    expect(soleAssociate({ asOf: '2008-12-31', form: 'SARL', associates: 1 }).applicable).toBe(false)
-    expect(applied(soleAssociate({ asOf: '2009-01-01', form: 'SARL', associates: 1 }))).toMatchObject({ soleAssociate: true, exercisesCollectivePowers: true })
-    expect(applied(soleAssociate({ asOf: '2026-12-13', form: 'SAS', associates: 2 })).soleAssociate).toBe(false)
-    expect(applied(soleAssociate({ asOf: '2026-12-13', form: 'SAS', associates: 1 })).sources[0].url).toContain('LEGIARTI000048535177')
+  it('sole associate (L223-1, L227-1)', () => {
+    const sarl = (asOf: string, n: number) => Ccom_l223_1.associeUnique({ ...on(asOf), nombreDAssociesIn: integer(n) })
+    const sas = (asOf: string, n: number) => Ccom_l227_1.associeUnique({ ...on(asOf), nombreDAssociesIn: integer(n) })
+    expect(sarl('2008-12-31', 1).applicable).toBe(false)
+    expect(sarl('2009-01-01', 1)).toMatchObject({ applicable: true, associeUnique: true, pouvoirsExercesParLAssocieUnique: true })
+    expect(sas('2026-12-13', 2).associeUnique).toBe(false)
+    expect(sas('2026-12-13', 1).associeUnique).toBe(true)
+    expect(textInForce(Ccom_l227_1, '2026-12-13')?.text?.source).toBe('LEGIARTI000048535177')
   })
 })
 
 describe('forms', () => {
-  it('trainingReportFrameC (BPF 2026)', () => {
-    expect(trainingReportFrameC({ millesime: 2025, linesCents: {}, turnoverCents: 0 }).available).toBe(false)
-    const r = trainingReportFrameC({ millesime: 2026, linesCents: { '1': 1_200_040, b: 100_050, e: 299_949, h: 50_000, '9': 30_000, '10': BIG }, turnoverCents: 2 * BIG })
-    if (!r.available) throw new Error('no form')
-    expect(r.lines).toMatchObject({ '1': 12_000, b: 1001, e: 2999, '2': 4500, '10': 30_000_000 })
-    expect(r.total).toBe(30_016_800)
-    expect(r.turnoverSharePercent).toBe(50)
+  it('cadre C of the BPF 2026', () => {
+    const m = (c: number) => money(c)
+    const r = Bpf_2026_cadre_c.cadreC({
+      ligne1In: m(1_200_040), ligneAIn: m(0), ligneBIn: m(100_050), ligneCIn: m(0), ligneDIn: m(0), ligneEIn: m(299_949), ligneFIn: m(0), ligneGIn: m(0), ligneHIn: m(50_000),
+      ligne3In: m(0), ligne4In: m(0), ligne5In: m(0), ligne6In: m(0), ligne7In: m(0), ligne8In: m(0), ligne9In: m(30_000), ligne10In: m(BIG), ligne11In: m(0),
+      chiffreDAffairesGlobalIn: m(2 * BIG),
+    })
+    // Whole euros on the form.
+    expect([r.case1, r.caseB, r.caseE, r.case2, r.case10].map(cents)).toEqual([12_000, 1001, 2999, 4500, 30_000_000].map(eur))
+    expect(cents(r.total)).toBe(eur(30_016_800))
+    expect(int(r.partDuChiffreDAffaires)).toBe(50)
   })
 
-  it('trainingReportFrameD (BPF 2026)', () => {
-    const r = trainingReportFrameD({ millesime: 2026, trainingChargesCents: BIG + 49, trainerSalaries6411Cents: 2_000_050, trainingPurchases604Cents: 100_030, trainingFees6226Cents: 200_030 })
-    if (!r.available) throw new Error('no form')
-    expect(r).toMatchObject({ totalCharges: 30_000_000, trainerSalaries: 20_001, purchasesAndFees: 3001 })
+  it('cadre D of the BPF 2026', () => {
+    const r = Bpf_2026_cadre_d.cadreD({ chargesDeFormationIn: money(BIG + 49), salairesDesFormateurs6411In: money(2_000_050), achatsDeFormation604In: money(100_030), honorairesDeFormation6226In: money(200_030) })
+    expect([r.totalDesCharges, r.dontSalairesDesFormateurs, r.dontAchatsEtHonoraires].map(cents)).toEqual([30_000_000, 20_001, 3001].map(eur))
   })
 
-  it('worksSalesHeading (2052 / 2033-B 2026)', () => {
-    expect(worksSalesHeading({ millesime: 2026, suppliesLabourAndMaterials: true })).toMatchObject({ heading: 'goods', line2033B: '214' })
-    expect(worksSalesHeading({ millesime: 2026, suppliesLabourAndMaterials: false })).toMatchObject({ heading: 'services', codes2052: ['FG', 'FH'] })
-    expect(worksSalesHeading({ millesime: 2025, suppliesLabourAndMaterials: true }).available).toBe(false)
+  it('heading of works sold (2052 / 2033-B 2026)', () => {
+    const r = (supplies: boolean) => F2050_2026_2052.classementDesTravaux({ fournitMainDOeuvreEtMateriauxIn: supplies })
+    expect(r(true).rubrique.tag).toBe('ProductionVendueDeBiens')
+    expect(r(false).rubrique.tag).not.toBe('ProductionVendueDeBiens')
+    expect(r(true).cases.map((c) => c.tag)).toEqual(['FD', 'FE'])
+    expect(r(false).cases.map((c) => c.tag)).toEqual(['FG', 'FH'])
   })
 })

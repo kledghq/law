@@ -35,34 +35,14 @@ as it read before règlement ANC n° 2022-06): `PCG_CLASSES`, `PCG_ACCOUNT_LIST`
 label. `law-tools/sync/pcg_comptes.py` writes it from the text, next to the
 Catala module `Pcg_1121_1` that holds the same numbers.
 
-The hand-written API of the earlier releases is still exported and
-deprecated: new code calls the modules.
+Nothing else is exported: the hand-written API of the earlier releases
+(`corporateTax`, `@kledg/law/tva`...) is gone.
 
-The deprecated API is grouped by domain in `src/api/<domain>/`, each with its
-`index.ts`. Everything is exported from `@kledg/law`, and each domain from its
-own subpath:
-
-| Subpath | Domain |
-| --- | --- |
-| `@kledg/law/commun` | result shape (`Dated`, `LawSource`), `CatalaError` |
-| `@kledg/law/calendrier` | public holidays, delays |
-| `@kledg/law/tva` | VAT, e-invoicing, cash register software |
-| `@kledg/law/impot-societes` | corporate tax |
-| `@kledg/law/impot-revenu` | personal income tax, withholdings |
-| `@kledg/law/paie` | payroll and labour law |
-| `@kledg/law/societes` | company and commercial law |
-| `@kledg/law/comptabilite` | accounting: Code de commerce, PCG, FEC |
-| `@kledg/law/formulaires` | arithmetic of the DGFiP forms |
-| `@kledg/law/fiscalite-locale` | CFE, CVAE, IFER, taxes foncières |
-| `@kledg/law/taxes` | TGAP, registration duties, other taxes |
-| `@kledg/law/controle-fiscal` | tax audits, penalties, regularisation |
-
-```ts
-import { franchiseEligibility } from '@kledg/law/tva'
-```
-
-The tests mirror the layout in `test/<domain>/`; `test/package/` holds the
-package-wide tests and `test/transverse/` those that span several domains.
+The tests are grouped by domain in `test/<domain>/` (`tva`, `paie`,
+`impot-societes`...) and call the modules as a caller of the package does;
+`test/package/` holds the package-wide tests (the `#[test]` scopes of every
+module, the subpaths, the manifest) and `test/transverse/` those that span
+several domains.
 
 ## Releasing
 
@@ -76,4 +56,4 @@ package-wide tests and `test/transverse/` those that span several domains.
 
 ## Reference site
 
-`pnpm reference` writes a static reference site to `_site` (not committed): one page per Catala module, with the law text and the rules interleaved, its scopes and their types, the versions held (linked to Légifrance), its tests, the TypeScript function it compiles to and the API functions that call it; and the TypeScript API by TypeDoc.
+`pnpm reference` writes a static reference site to `_site` (not committed): one page per Catala module, with the law text and the rules interleaved, its scopes and their types, the versions held (linked to Légifrance), its tests and the TypeScript functions it compiles to, with its import; and the TypeScript reference of the package (the modules and `@kledg/law/valeurs`) by TypeDoc.

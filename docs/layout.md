@@ -16,8 +16,8 @@ eu/             EU texts, the VAT directive (eu.py), text only
 The package and its build:
 
 ```
-src/            the npm package: generated/ (from the Catala), modules/ and modules.ts (their public face, scripts/modules.mjs), valeurs.ts (conversions), plan-comptable.ts (the PCG list of accounts, data); api/ (deprecated hand-written API)
-test/           interpreter results, API tests, manifest check; openfisca/: OpenFisca
+src/            the npm package: generated/ (from the Catala), modules/ and modules.ts (their public face, scripts/modules.mjs), valeurs.ts (conversions), plan-comptable.ts (the PCG list of accounts, data)
+test/           tests of the modules by domain, interpreter results, manifest check; openfisca/: OpenFisca
                 parameters as Catala, for comparison tests only (openfisca.py)
 scripts/        build: generate.sh, run.sh, catala.sh, links.mjs (modules/),
                 modules.mjs (src/modules), manifest.mjs, docs.mjs, changelog-section.sh; tools.sh runs a tool

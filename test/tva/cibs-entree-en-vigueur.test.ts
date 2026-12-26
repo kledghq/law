@@ -1,26 +1,25 @@
 import { describe, expect, it } from 'vitest'
-import type { Applicable, Dated } from '../../src/api/commun/common.js'
-import { cibsVatEntryIntoForce } from '../../src/index.js'
+import * as Ordonnance_2025_1247_49 from '../../src/modules/Ordonnance_2025_1247_49.js'
+import { date, isoDate, textInForce } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
+const entree = (day: string) => {
+  const r = Ordonnance_2025_1247_49.entreeEnVigueur({ dateAppreciationIn: date(day) })
+  return { entryIntoForce: isoDate(r.dateDEntreeEnVigueur), inForce: r.enVigueur }
 }
-const eur = (n: number) => Math.round(n * 100)
-const TWO_POW_31 = 2 ** 31
 
-describe('cibsVatEntryIntoForce (ordonnance n° 2025-1247, art. 49)', () => {
+describe('entry into force of the CIBS for VAT (ordonnance n° 2025-1247, art. 49)', () => {
   it('gives 1 September 2026 in the original wording', () => {
-    expect(applied(cibsVatEntryIntoForce('2025-12-21'))).toMatchObject({ entryIntoForce: '2026-09-01', inForce: false, version: 'Ordonnance2025124749_2025_12_21' })
-    expect(applied(cibsVatEntryIntoForce('2026-07-28')).entryIntoForce).toBe('2026-09-01')
+    expect(textInForce(Ordonnance_2025_1247_49, '2025-12-21')?.version).toBe('Ordonnance2025124749_2025_12_21')
+    expect(entree('2025-12-21')).toEqual({ entryIntoForce: '2026-09-01', inForce: false })
+    expect(entree('2026-07-28').entryIntoForce).toBe('2026-09-01')
   })
   it('gives 1 January 2027 from the wording of 29 July 2026', () => {
-    expect(applied(cibsVatEntryIntoForce('2026-07-29'))).toMatchObject({ entryIntoForce: '2027-01-01', inForce: false })
-    expect(applied(cibsVatEntryIntoForce('2026-12-31')).inForce).toBe(false)
-    expect(applied(cibsVatEntryIntoForce('2027-01-01')).inForce).toBe(true)
-    expect(applied(cibsVatEntryIntoForce('2027-01-01')).sources[0].url).toContain('LEGIARTI000054587047')
+    expect(entree('2026-07-29')).toEqual({ entryIntoForce: '2027-01-01', inForce: false })
+    expect(entree('2026-12-31').inForce).toBe(false)
+    expect(entree('2027-01-01').inForce).toBe(true)
+    expect(textInForce(Ordonnance_2025_1247_49, '2027-01-01')?.text?.source).toBe('LEGIARTI000054587047')
   })
   it('has no rule before the ordonnance', () => {
-    expect(cibsVatEntryIntoForce('2025-12-20')).toEqual({ applicable: false, asOf: '2025-12-20' })
+    expect(textInForce(Ordonnance_2025_1247_49, '2025-12-20')).toBeNull()
   })
 })

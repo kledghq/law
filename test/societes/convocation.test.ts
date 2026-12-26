@@ -1,44 +1,75 @@
 import { describe, expect, it } from 'vitest'
-import { civilCompanyAccountsDocuments, civilCompanyManagementReport, conveningDelay, saMeetingTellers, sarlMeetingDocuments } from '../../src/index.js'
+import * as Ccom_r223_18 from '../../src/modules/Ccom_r223_18.js'
+import * as Ccom_r223_20 from '../../src/modules/Ccom_r223_20.js'
+import * as Ccom_r225_69 from '../../src/modules/Ccom_r225_69.js'
+import * as Ccom_r225_101 from '../../src/modules/Ccom_r225_101.js'
+import * as Civil_1856 from '../../src/modules/Civil_1856.js'
+import * as Decret_78_704_40 from '../../src/modules/Decret_78_704_40.js'
+import * as Decret_78_704_41 from '../../src/modules/Decret_78_704_41.js'
+import { date, int, isoDate } from '../../src/valeurs.js'
+
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
 
 describe('conveningDelay', () => {
+  const sarl = (day: string, deathOfSoleManager = false) => Ccom_r223_20.convocation({ ...on(day), decesDuGerantUniqueIn: deathOfSoleManager })
+  const sa = (day: string, secondCall = false, takeoverBid = false) => Ccom_r225_69.convocation({ ...on(day), convocationSuivanteIn: secondCall, offrePubliqueIn: takeoverBid })
+
   it('SARL: 15 days, 8 on the death of the sole gérant (R223-20)', () => {
-    expect(conveningDelay({ form: 'sarl', meetingDate: '2026-06-30' })).toMatchObject({ minDays: 15, lastDayToConvene: '2026-06-15' })
-    expect(conveningDelay({ form: 'sarl', meetingDate: '2026-06-30', deathOfSoleManager: true })).toMatchObject({ minDays: 8, lastDayToConvene: '2026-06-22' })
+    const r = sarl('2026-06-30')
+    expect(int(r.delaiJours)).toBe(15)
+    expect(isoDate(r.dernierJourDEnvoi)).toBe('2026-06-15')
+    const death = sarl('2026-06-30', true)
+    expect(int(death.delaiJours)).toBe(8)
+    expect(isoDate(death.dernierJourDEnvoi)).toBe('2026-06-22')
   })
   it('SA: 15 days, 10 on second call, 6 before 26 June 2010 (R225-69)', () => {
-    expect(conveningDelay({ form: 'sa', meetingDate: '2026-06-30' })).toMatchObject({ minDays: 15 })
-    expect(conveningDelay({ form: 'sa', meetingDate: '2026-06-30', secondCall: true })).toMatchObject({ minDays: 10, lastDayToConvene: '2026-06-20' })
-    expect(conveningDelay({ form: 'sa', meetingDate: '2010-06-25', secondCall: true })).toMatchObject({ minDays: 6 })
-    expect(conveningDelay({ form: 'sa', meetingDate: '2026-06-30', takeoverBid: true, secondCall: true })).toMatchObject({ minDays: 4 })
+    expect(int(sa('2026-06-30').delaiJours)).toBe(15)
+    const second = sa('2026-06-30', true)
+    expect(int(second.delaiJours)).toBe(10)
+    expect(isoDate(second.dernierJourDeConvocation)).toBe('2026-06-20')
+    expect(int(sa('2010-06-25', true).delaiJours)).toBe(6)
+    expect(int(sa('2026-06-30', true, true).delaiJours)).toBe(4)
   })
   it('société civile: 15 days (décret 78-704, art. 40)', () => {
-    expect(conveningDelay({ form: 'civile', meetingDate: '2026-03-31' })).toMatchObject({ minDays: 15, lastDayToConvene: '2026-03-16' })
+    const r = Decret_78_704_40.convocation(on('2026-03-31'))
+    expect(int(r.delaiJours)).toBe(15)
+    expect(isoDate(r.dernierJourDEnvoi)).toBe('2026-03-16')
   })
   it('has no rule before the codified decree', () => {
-    expect(conveningDelay({ form: 'sarl', meetingDate: '2007-03-26' }).applicable).toBe(false)
+    expect(sarl('2007-03-26').applicable).toBe(false)
   })
 })
 
 describe('meeting documents', () => {
   it('SARL documents and inventory (R223-18)', () => {
-    expect(sarlMeetingDocuments({ meetingDate: '2026-06-30', sustainabilityReport: true })).toMatchObject({ lastDayToSend: '2026-06-15', inventoryAtHeadOfficeFrom: '2026-06-15', inventoryCopyAllowed: false, sendSustainabilityReport: true })
-    expect(sarlMeetingDocuments({ meetingDate: '2024-06-30', sustainabilityReport: true })).toMatchObject({ sendSustainabilityReport: false })
+    const r = Ccom_r223_18.documents({ ...on('2026-06-30'), rapportDurabiliteIn: true })
+    expect(isoDate(r.dernierJourDEnvoi)).toBe('2026-06-15')
+    expect(isoDate(r.inventaireAuSiegeDes)).toBe('2026-06-15')
+    expect(r.copieDeLInventaire).toBe(false)
+    expect(r.rapportDurabiliteAEnvoyer).toBe(true)
+    expect(Ccom_r223_18.documents({ ...on('2024-06-30'), rapportDurabiliteIn: true }).rapportDurabiliteAEnvoyer).toBe(false)
   })
   it('société civile report (décret 78-704, art. 41)', () => {
-    expect(civilCompanyAccountsDocuments({ meetingDate: '2026-03-31', managersAccount: true })).toMatchObject({ sendReport: true, lastDayToSend: '2026-03-16' })
+    const r = Decret_78_704_41.documents({ ...on('2026-03-31'), redditionDeCompteIn: true })
+    expect(r.rapportDEnsembleAEnvoyer).toBe(true)
+    expect(isoDate(r.dernierJourDEnvoi)).toBe('2026-03-16')
   })
 })
 
 describe('saMeetingTellers (R225-101)', () => {
   it('takes the two accepting members with the most votes', () => {
-    expect(saMeetingTellers({ asOf: '2026-06-30', members: [{ votes: 5000, accepts: false }, { votes: 1200, accepts: true }, { votes: 3000, accepts: true }, { votes: 1200, accepts: true }] })).toMatchObject({ tellers: [1, 2] })
+    const members = [{ votes: 5000, accepts: false }, { votes: 1200, accepts: true }, { votes: 3000, accepts: true }, { votes: 1200, accepts: true }]
+    const r = Ccom_r225_101.scrutateurs({ ...on('2026-06-30'), membresIn: members.map((m, i) => ({ rang: BigInt(i), voix: BigInt(m.votes), accepte: m.accepts })) })
+    expect(r.scrutateurs.map(int)).toEqual([1, 2])
   })
 })
 
 describe('civilCompanyManagementReport (C. civ. 1856)', () => {
   it('requires a written report at least once a year', () => {
-    expect(civilCompanyManagementReport({ asOf: '2026-06-30', lastAccount: '2025-06-30' })).toMatchObject({ writtenReportRequired: true, nextAtTheLatest: '2026-06-30', due: true })
-    expect(civilCompanyManagementReport({ asOf: '2026-06-29', lastAccount: '2025-06-30' })).toMatchObject({ due: false })
+    const r = Civil_1856.redditionDeCompte({ ...on('2026-06-30'), derniereRedditionIn: date('2025-06-30') })
+    expect(r.rapportEcritRequis).toBe(true)
+    expect(isoDate(r.prochaineAuPlusTard)).toBe('2026-06-30')
+    expect(r.redditionDue).toBe(true)
+    expect(Civil_1856.redditionDeCompte({ ...on('2026-06-29'), derniereRedditionIn: date('2025-06-30') }).redditionDue).toBe(false)
   })
 })
