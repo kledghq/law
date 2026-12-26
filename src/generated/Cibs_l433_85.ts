@@ -30,53 +30,72 @@ const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_l
 const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 66, 12, 66, 22, ["Code des impositions sur les biens et services, article L433-85"])
 const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 67, 12, 67, 25, ["Code des impositions sur les biens et services, article L433-85"])
 const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 68, 12, 68, 19, ["Code des impositions sur les biens et services, article L433-85"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 76, 27, 76, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L433-85"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 81, 22, 81, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L433-85"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 103, 5, 104, 57, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 105, 32, 105, 65, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 105, 37, 105, 42, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 107, 5, 114, 56, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 115, 41, 115, 83, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 117, 5, 122, 90, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 121, 23, 121, 42, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 124, 5, 130, 59, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 124, 8, 124, 14, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 130, 25, 130, 44, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 132, 5, 138, 55, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 132, 8, 132, 14, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 138, 25, 138, 44, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 139, 34, 140, 74, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 141, 27, 141, 59, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 141, 42, 141, 49, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 142, 32, 142, 80, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 142, 47, 142, 59, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 144, 5, 144, 65, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 144, 19, 144, 30, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 144, 34, 144, 46, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 145, 29, 145, 65, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
-const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 153, 12, 153, 17, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 157, 5, 158, 52, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 159, 3, 159, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 165, 12, 165, 21, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 166, 12, 166, 32, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 167, 12, 167, 20, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 168, 12, 168, 16, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 169, 12, 169, 17, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 170, 12, 170, 15, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 173, 31, 177, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 178, 42, 182, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 183, 30, 187, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 189, 26, 193, 87, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 194, 25, 198, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 199, 27, 203, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 204, 3, 204, 55, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 205, 3, 205, 64, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 206, 3, 206, 39, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 207, 3, 207, 52, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 208, 3, 208, 57, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 209, 3, 209, 75, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 210, 3, 210, 51, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
-const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 211, 3, 211, 56, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 93, 12, 93, 22, ["Code des impositions sur les biens et services, article L433-85"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 94, 12, 94, 18, ["Code des impositions sur les biens et services, article L433-85"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 96, 12, 96, 17, ["Code des impositions sur les biens et services, article L433-85"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 98, 12, 98, 19, ["Code des impositions sur les biens et services, article L433-85"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 106, 27, 106, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L433-85"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 111, 22, 111, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L433-85"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 133, 5, 134, 57, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 135, 32, 135, 65, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 135, 37, 135, 42, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 137, 5, 144, 56, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 145, 41, 145, 83, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 147, 5, 152, 90, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 151, 23, 151, 42, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 154, 5, 160, 59, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 154, 8, 154, 14, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 160, 25, 160, 44, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 162, 5, 168, 55, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 162, 8, 162, 14, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 168, 25, 168, 44, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 169, 34, 170, 74, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 171, 27, 171, 59, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 171, 42, 171, 49, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 172, 32, 172, 80, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 172, 47, 172, 59, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 174, 5, 174, 65, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 174, 19, 174, 30, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 174, 34, 174, 46, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 175, 29, 175, 65, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 177, 3, 177, 25, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 178, 3, 178, 31, ["Version à compter du 2026-03-01", "Code des impositions sur les biens et services, article L433-85"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 193, 5, 194, 80, ["Taxe des opérations déclarées", "Code des impositions sur les biens et services, article L433-85"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 196, 5, 210, 34, ["Taxe des opérations déclarées", "Code des impositions sur les biens et services, article L433-85"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 212, 5, 214, 56, ["Taxe des opérations déclarées", "Code des impositions sur les biens et services, article L433-85"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 215, 29, 215, 74, ["Taxe des opérations déclarées", "Code des impositions sur les biens et services, article L433-85"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 223, 12, 223, 17, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 227, 5, 228, 52, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 229, 3, 229, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 235, 12, 235, 21, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 236, 12, 236, 32, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 237, 12, 237, 20, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 238, 12, 238, 16, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 239, 12, 239, 17, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 240, 12, 240, 15, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 243, 31, 247, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 248, 42, 252, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 253, 30, 257, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 259, 26, 263, 87, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 264, 25, 268, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 269, 27, 273, 40, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 274, 3, 274, 55, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 275, 3, 275, 64, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 276, 3, 276, 39, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 277, 3, 277, 52, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 278, 3, 278, 57, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 279, 3, 279, 75, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 280, 3, 280, 51, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 281, 3, 281, 56, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 287, 12, 287, 13, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 288, 12, 288, 17, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 293, 23, 311, 67, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 312, 3, 312, 38, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 316, 3, 317, 47, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 316, 13, 317, 47, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 318, 3, 318, 35, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 319, 27, 320, 59, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
+const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_5/sous_section_3/paragraphe_1/article_l433_85.catala_fr", 321, 3, 321, 71, ["Tests", "Code des impositions sur les biens et services, article L433-85"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -99,6 +118,33 @@ export interface TaxeDUneOperation {
   readonly montant: R.Money;
 }
 
+export interface OperationDeclaree {
+  readonly transfertTransfrontalier: boolean;
+  readonly dangereux: boolean;
+  readonly irreguliere: boolean;
+  readonly exemptee: boolean;
+  readonly performance: R.Decimal;
+  readonly installationDeDechetsNonDangereux: boolean;
+  readonly residuDeTriPerformant: boolean;
+  readonly masse: R.Decimal;
+}
+
+export interface LigneDeTaxe {
+  readonly masse: R.Decimal;
+  readonly taxee: boolean;
+  readonly tarif: R.Decimal;
+  readonly majoration: R.Decimal;
+  readonly montantDonne: boolean;
+  readonly montant: R.Money;
+}
+
+export interface TaxeDesOperations {
+  readonly applicable: boolean;
+  readonly lignes: readonly (LigneDeTaxe)[];
+  readonly total: R.Money;
+  readonly complet: boolean;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -110,6 +156,11 @@ export interface TestTaxeDUneOperation {
   readonly gros: TaxeDUneOperation;
   readonly avant: TaxeDUneOperation;
   readonly tri: TaxeDUneOperation;
+}
+
+export interface TestTaxeDesOperations {
+  readonly r: TaxeDesOperations;
+  readonly avant: TaxeDesOperations;
 }
 
 export interface TexteApplicableIn {
@@ -128,13 +179,21 @@ export interface TaxeDUneOperationIn {
   readonly masseIn: R.Decimal;
 }
 
+export interface TaxeDesOperationsIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly operationsIn: readonly (OperationDeclaree)[];
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestTaxeDUneOperationIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53];
+export interface TestTaxeDesOperationsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -145,12 +204,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 3, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsl43385_2026_03_01", R.UNIT, 1), loc[8]] as const);
+    texte1 = R.present([R.inj("Cibsl43385_2026_03_01", R.UNIT, 1), loc[12]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -229,15 +288,15 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   masse = taxeDUneOperationIn.masseIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   if (irreguliere) {
     performanceRetenue__1 = R.Decimal.of("0");
   } else {
      performanceRetenue__1 = performance;
   }
-  performanceRetenue = R.present([performanceRetenue__1, loc[13]] as const);
+  performanceRetenue = R.present([performanceRetenue__1, loc[17]] as const);
   if (performanceRetenue.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[19]);
   }
   else if (performanceRetenue.tag === "Present") {
     arg = performanceRetenue.value;
@@ -245,9 +304,9 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   }
   result__1 = cibsL433_89.residuDeTriPerformant({ dateAppreciationIn: dateAppreciation, installationDeDechetsNonDangereuxIn: installationDeDechetsNonDangereux, dechetNonDangereuxIn: (!dangereux), performanceIn: result1__1, irreguliereIn: irreguliere, residuDeTriPerformantIn: residuDeTriPerformant });
   result1__2 = { applicable: result__1.applicable, tarifDeLArticleL433_90: result__1.tarifDeLArticleL433_90 };
-  residu = R.present([result1__2.tarifDeLArticleL433_90, loc[14]] as const);
+  residu = R.present([result1__2.tarifDeLArticleL433_90, loc[18]] as const);
   if (residu.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[21]);
   }
   else if (residu.tag === "Present") {
     arg = residu.value;
@@ -259,7 +318,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
     tarifDonne__1 = result1__3.tarifDonne;
   } else {
      if (performanceRetenue.tag === "Absent") {
-       R.error("NoValue", loc[18]);
+       R.error("NoValue", loc[22]);
      }
      else if (performanceRetenue.tag === "Present") {
        arg = performanceRetenue.value;
@@ -269,9 +328,9 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
      result1__3 = { prevu: result__2.prevu, tarifDonne: result__2.tarifDonne, quotite: result__2.quotite };
      tarifDonne__1 = result1__3.tarifDonne;
   }
-  tarifDonne = R.present([tarifDonne__1, loc[16]] as const);
+  tarifDonne = R.present([tarifDonne__1, loc[20]] as const);
   if (residu.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[24]);
   }
   else if (residu.tag === "Present") {
     arg = residu.value;
@@ -283,7 +342,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
     quotite__1 = result1__3.quotite;
   } else {
      if (performanceRetenue.tag === "Absent") {
-       R.error("NoValue", loc[21]);
+       R.error("NoValue", loc[25]);
      }
      else if (performanceRetenue.tag === "Present") {
        arg = performanceRetenue.value;
@@ -293,12 +352,12 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
      result1__3 = { prevu: result__2.prevu, tarifDonne: result__2.tarifDonne, quotite: result__2.quotite };
      quotite__1 = result1__3.quotite;
   }
-  quotite = R.present([quotite__1, loc[19]] as const);
+  quotite = R.present([quotite__1, loc[23]] as const);
   result__2 = cibsL433_88.majoration({ dateAppreciationIn: dateAppreciation, irreguliereIn: irreguliere });
   result1__3 = { majorationDonnee: result__2.majorationDonnee, majoration: result__2.majoration };
-  rMajoration = R.present([result1__3, loc[22]] as const);
+  rMajoration = R.present([result1__3, loc[26]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -310,7 +369,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   else if (applicable1.tag === "Cibsl43385_2026_03_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[10]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[14]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -325,7 +384,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   }
   result__3 = cibsL433_74.operationTaxee({ dateAppreciationIn: dateAppreciation, operationIn: result3, exempteeIn: (exemptee && (!irreguliere)) });
   result1__4 = { taxee: result__3.taxee };
-  taxee__1 = R.present([(applicable && result1__4.taxee), loc[12]] as const);
+  taxee__1 = R.present([(applicable && result1__4.taxee), loc[16]] as const);
   if (taxee__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -335,7 +394,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   }
   if (taxee) {
     if (quotite.tag === "Absent") {
-      R.error("NoValue", loc[24]);
+      R.error("NoValue", loc[28]);
     }
     else if (quotite.tag === "Present") {
       arg = quotite.value;
@@ -344,7 +403,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   } else {
      tarif__1 = R.Decimal.of("0");
   }
-  tarif__2 = R.present([tarif__1, loc[23]] as const);
+  tarif__2 = R.present([tarif__1, loc[27]] as const);
   if (tarif__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -354,7 +413,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   }
   if (taxee) {
     if (rMajoration.tag === "Absent") {
-      R.error("NoValue", loc[26]);
+      R.error("NoValue", loc[30]);
     }
     else if (rMajoration.tag === "Present") {
       arg = rMajoration.value;
@@ -364,7 +423,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
   } else {
      majoration__1 = R.Decimal.of("0");
   }
-  majoration__2 = R.present([majoration__1, loc[25]] as const);
+  majoration__2 = R.present([majoration__1, loc[29]] as const);
   if (majoration__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -373,20 +432,20 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
     majoration = arg[0];
   }
   if (tarifDonne.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[32]);
   }
   else if (tarifDonne.tag === "Present") {
     arg = tarifDonne.value;
     montantDonne__1 = arg[0];
   }
   if (rMajoration.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[33]);
   }
   else if (rMajoration.tag === "Present") {
     arg = rMajoration.value;
     montantDonne__2 = arg[0];
   }
-  montantDonne__3 = R.present([((!taxee) || (montantDonne__1 && montantDonne__2.majorationDonnee)), loc[27]] as const);
+  montantDonne__3 = R.present([((!taxee) || (montantDonne__1 && montantDonne__2.majorationDonnee)), loc[31]] as const);
   if (montantDonne__3.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -394,7 +453,7 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
     arg = montantDonne__3.value;
     montantDonne = arg[0];
   }
-  montant__1 = R.present([R.multMonRat(BigInt(100), R.mulRat(masse, R.addRat(tarif, majoration))), loc[30]] as const);
+  montant__1 = R.present([R.multMonRat(BigInt(100), R.mulRat(masse, R.addRat(tarif, majoration))), loc[34]] as const);
   if (montant__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -402,7 +461,101 @@ export function taxeDUneOperation(taxeDUneOperationIn: TaxeDUneOperationIn): Tax
     arg = montant__1.value;
     montant = arg[0];
   }
+  if ((!(R.compareRat(masse, R.Decimal.of("0")) >= 0))) {
+    masse;
+    R.error("AssertionFailed", loc[35]);
+  }
+  if ((!(R.compareRat(performance, R.Decimal.of("0")) >= 0))) {
+    performance;
+    R.error("AssertionFailed", loc[36]);
+  }
   return { applicable: applicable, taxee: taxee, tarif: tarif, majoration: majoration, montantDonne: montantDonne, montant: montant };
+}
+
+export function taxeDesOperations(taxeDesOperationsIn: TaxeDesOperationsIn): TaxeDesOperations {
+  let dateAppreciation!: R.CDate;
+  let operations!: readonly (OperationDeclaree)[];
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable1!: Texte;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let lignes!: readonly (LigneDeTaxe)[];
+  let lignes__1!: ((a0: OperationDeclaree) => LigneDeTaxe);
+  let lignes__2!: R.Option<readonly [readonly (LigneDeTaxe)[], R.SourcePosition]>;
+  let total!: R.Money;
+  let total__1!: ((a0: LigneDeTaxe) => R.Money);
+  let total__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let complet!: boolean;
+  let complet__1!: ((a0: LigneDeTaxe) => boolean);
+  let complet__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = taxeDesOperationsIn.dateAppreciationIn;
+  operations = taxeDesOperationsIn.operationsIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  applicable1 = result1.texte;
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cibsl43385_2026_03_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[37]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  lignes__1 = (o: OperationDeclaree): LigneDeTaxe => {
+                let r!: TaxeDUneOperation;
+                let result__1!: TaxeDUneOperation;
+                let result1__1!: TaxeDUneOperation;
+                result__1 = taxeDUneOperation({ dateAppreciationIn: dateAppreciation, transfertTransfrontalierIn: o.transfertTransfrontalier, dangereuxIn: o.dangereux, irreguliereIn: o.irreguliere, exempteeIn: o.exemptee, performanceIn: o.performance, installationDeDechetsNonDangereuxIn: o.installationDeDechetsNonDangereux, residuDeTriPerformantIn: o.residuDeTriPerformant, masseIn: o.masse });
+                result1__1 = { applicable: result__1.applicable, taxee: result__1.taxee, tarif: result__1.tarif, majoration: result__1.majoration, montantDonne: result__1.montantDonne, montant: result__1.montant };
+                r = result1__1;
+                return { masse: o.masse, taxee: r.taxee, tarif: r.tarif, majoration: r.majoration, montantDonne: r.montantDonne, montant: r.montant };
+  };
+  lignes__2 = R.present([R.map(lignes__1, operations), loc[38]] as const);
+  if (lignes__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (lignes__2.tag === "Present") {
+    arg = lignes__2.value;
+    lignes = arg[0];
+  }
+  total__1 = (l: LigneDeTaxe): R.Money => {
+               if (l.montantDonne) {
+                 return l.montant;
+               } else {
+                  return BigInt(0);
+               }
+  };
+  total__2 = R.present([moneyFr.somme(R.map(total__1, lignes)), loc[39]] as const);
+  if (total__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (total__2.tag === "Present") {
+    arg = total__2.value;
+    total = arg[0];
+  }
+  complet__1 = (x: LigneDeTaxe): boolean => {
+                 let l__1!: LigneDeTaxe;
+                 l__1 = x;
+                 return (!l__1.montantDonne);
+  };
+  complet__2 = R.present([(R.find(complet__1, lignes).tag === "Absent"), loc[40]] as const);
+  if (complet__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (complet__2.tag === "Present") {
+    arg = complet__2.value;
+    complet = arg[0];
+  }
+  return { applicable: applicable, lignes: lignes, total: total, complet: complet };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -414,9 +567,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 2, 28) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[32]] as const);
+  texte__1 = R.present([result1.texte, loc[42]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -430,7 +583,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { texte: texte };
 }
@@ -463,9 +616,9 @@ export function testTaxeDUneOperation(testTaxeDUneOperationIn: TestTaxeDUneOpera
   let tri__1!: R.Option<readonly [TaxeDUneOperation, R.SourcePosition]>;
   result = taxeDUneOperation({ dateAppreciationIn: R.date(2026, 6, 15), transfertTransfrontalierIn: false, dangereuxIn: false, irreguliereIn: false, exempteeIn: false, performanceIn: R.Decimal.of("80"), installationDeDechetsNonDangereuxIn: true, residuDeTriPerformantIn: false, masseIn: R.Decimal.of("100") });
   result1 = { applicable: result.applicable, taxee: result.taxee, tarif: result.tarif, majoration: result.majoration, montantDonne: result.montantDonne, montant: result.montant };
-  reguliere__1 = R.present([result1, loc[40]] as const);
+  reguliere__1 = R.present([result1, loc[50]] as const);
   if (reguliere__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[44]);
   }
   else if (reguliere__1.tag === "Present") {
     arg = reguliere__1.value;
@@ -473,9 +626,9 @@ export function testTaxeDUneOperation(testTaxeDUneOperationIn: TestTaxeDUneOpera
   }
   result__1 = taxeDUneOperation({ dateAppreciationIn: R.date(2026, 6, 15), transfertTransfrontalierIn: false, dangereuxIn: false, irreguliereIn: true, exempteeIn: true, performanceIn: R.Decimal.of("80"), installationDeDechetsNonDangereuxIn: true, residuDeTriPerformantIn: true, masseIn: R.Decimal.of("100") });
   result1__1 = { applicable: result__1.applicable, taxee: result__1.taxee, tarif: result__1.tarif, majoration: result__1.majoration, montantDonne: result__1.montantDonne, montant: result__1.montant };
-  irreguliereExemptee__1 = R.present([result1__1, loc[41]] as const);
+  irreguliereExemptee__1 = R.present([result1__1, loc[51]] as const);
   if (irreguliereExemptee__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[45]);
   }
   else if (irreguliereExemptee__1.tag === "Present") {
     arg = irreguliereExemptee__1.value;
@@ -483,9 +636,9 @@ export function testTaxeDUneOperation(testTaxeDUneOperationIn: TestTaxeDUneOpera
   }
   result__2 = taxeDUneOperation({ dateAppreciationIn: R.date(2026, 6, 15), transfertTransfrontalierIn: false, dangereuxIn: false, irreguliereIn: false, exempteeIn: true, performanceIn: R.Decimal.of("80"), installationDeDechetsNonDangereuxIn: true, residuDeTriPerformantIn: false, masseIn: R.Decimal.of("100") });
   result1__2 = { applicable: result__2.applicable, taxee: result__2.taxee, tarif: result__2.tarif, majoration: result__2.majoration, montantDonne: result__2.montantDonne, montant: result__2.montant };
-  exemptee__1 = R.present([result1__2, loc[42]] as const);
+  exemptee__1 = R.present([result1__2, loc[52]] as const);
   if (exemptee__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[46]);
   }
   else if (exemptee__1.tag === "Present") {
     arg = exemptee__1.value;
@@ -493,9 +646,9 @@ export function testTaxeDUneOperation(testTaxeDUneOperationIn: TestTaxeDUneOpera
   }
   result__3 = taxeDUneOperation({ dateAppreciationIn: R.date(2026, 12, 31), transfertTransfrontalierIn: false, dangereuxIn: false, irreguliereIn: false, exempteeIn: false, performanceIn: R.Decimal.of("80"), installationDeDechetsNonDangereuxIn: true, residuDeTriPerformantIn: false, masseIn: R.Decimal.of("10000000") });
   result1__3 = { applicable: result__3.applicable, taxee: result__3.taxee, tarif: result__3.tarif, majoration: result__3.majoration, montantDonne: result__3.montantDonne, montant: result__3.montant };
-  gros__1 = R.present([result1__3, loc[43]] as const);
+  gros__1 = R.present([result1__3, loc[53]] as const);
   if (gros__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[47]);
   }
   else if (gros__1.tag === "Present") {
     arg = gros__1.value;
@@ -503,9 +656,9 @@ export function testTaxeDUneOperation(testTaxeDUneOperationIn: TestTaxeDUneOpera
   }
   result__4 = taxeDUneOperation({ dateAppreciationIn: R.date(2026, 2, 28), transfertTransfrontalierIn: false, dangereuxIn: false, irreguliereIn: false, exempteeIn: false, performanceIn: R.Decimal.of("80"), installationDeDechetsNonDangereuxIn: true, residuDeTriPerformantIn: false, masseIn: R.Decimal.of("100") });
   result1__4 = { applicable: result__4.applicable, taxee: result__4.taxee, tarif: result__4.tarif, majoration: result__4.majoration, montantDonne: result__4.montantDonne, montant: result__4.montant };
-  avant__1 = R.present([result1__4, loc[45]] as const);
+  avant__1 = R.present([result1__4, loc[55]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[48]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -513,9 +666,9 @@ export function testTaxeDUneOperation(testTaxeDUneOperationIn: TestTaxeDUneOpera
   }
   result__5 = taxeDUneOperation({ dateAppreciationIn: R.date(2026, 6, 15), transfertTransfrontalierIn: false, dangereuxIn: false, irreguliereIn: false, exempteeIn: false, performanceIn: R.Decimal.of("70"), installationDeDechetsNonDangereuxIn: true, residuDeTriPerformantIn: true, masseIn: R.Decimal.of("100") });
   result1__5 = { applicable: result__5.applicable, taxee: result__5.taxee, tarif: result__5.tarif, majoration: result__5.majoration, montantDonne: result__5.montantDonne, montant: result__5.montant };
-  tri__1 = R.present([result1__5, loc[44]] as const);
+  tri__1 = R.present([result1__5, loc[54]] as const);
   if (tri__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[49]);
   }
   else if (tri__1.tag === "Present") {
     arg = tri__1.value;
@@ -523,37 +676,90 @@ export function testTaxeDUneOperation(testTaxeDUneOperationIn: TestTaxeDUneOpera
   }
   if ((!(reguliere.taxee && reguliere.montantDonne))) {
     reguliere;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(reguliere.montant === R.multMonRat(BigInt(100), R.mulRat(R.Decimal.of("100"), reguliere.tarif))))) {
     reguliere;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!irreguliereExemptee.taxee)) {
     irreguliereExemptee;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(R.compareRat(irreguliereExemptee.majoration, R.Decimal.of("200")) === 0))) {
     irreguliereExemptee;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!((!exemptee.taxee) && (exemptee.montant === BigInt(0))))) {
     exemptee;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!((gros.montant > BigInt(2147483647)) && (gros.montant === BigInt(16000000000))))) {
     gros;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!((R.compareRat(tri.tarif, R.Decimal.of("8")) === 0) && (tri.montant === BigInt(80000))))) {
     tri;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!((!avant.applicable) && (avant.montant === BigInt(0))))) {
     avant;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { reguliere: reguliere, irreguliereExemptee: irreguliereExemptee, exemptee: exemptee, gros: gros, avant: avant, tri: tri };
+}
+
+export function testTaxeDesOperations(testTaxeDesOperationsIn: TestTaxeDesOperationsIn): TestTaxeDesOperations {
+  let r!: TaxeDesOperations;
+  let result!: TaxeDesOperations;
+  let result1!: TaxeDesOperations;
+  let r__1!: R.Option<readonly [TaxeDesOperations, R.SourcePosition]>;
+  let arg!: readonly [TaxeDesOperations, R.SourcePosition];
+  let avant!: TaxeDesOperations;
+  let result__1!: TaxeDesOperations;
+  let result1__1!: TaxeDesOperations;
+  let avant__1!: R.Option<readonly [TaxeDesOperations, R.SourcePosition]>;
+  let testTaxeDesOperations__1!: ((a0: LigneDeTaxe) => R.Money);
+  result = taxeDesOperations({ dateAppreciationIn: R.date(2026, 12, 31), operationsIn: [{ transfertTransfrontalier: false, dangereux: false, irreguliere: false, exemptee: false, performance: R.Decimal.of("75"), installationDeDechetsNonDangereux: true, residuDeTriPerformant: false, masse: R.Decimal.of("1000") }, { transfertTransfrontalier: false, dangereux: false, irreguliere: true, exemptee: false, performance: R.Decimal.of("75"), installationDeDechetsNonDangereux: true, residuDeTriPerformant: false, masse: R.Decimal.of("10") }, { transfertTransfrontalier: false, dangereux: false, irreguliere: false, exemptee: false, performance: R.Decimal.of("75"), installationDeDechetsNonDangereux: true, residuDeTriPerformant: true, masse: R.Decimal.of("100") }, { transfertTransfrontalier: false, dangereux: false, irreguliere: false, exemptee: false, performance: R.Decimal.of("0"), installationDeDechetsNonDangereux: true, residuDeTriPerformant: false, masse: R.Decimal.of("1000000") }] });
+  result1 = { applicable: result.applicable, lignes: result.lignes, total: result.total, complet: result.complet };
+  r__1 = R.present([result1, loc[66]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  result__1 = taxeDesOperations({ dateAppreciationIn: R.date(2026, 2, 28), operationsIn: [] });
+  result1__1 = { applicable: result__1.applicable, lignes: result__1.lignes, total: result__1.total, complet: result__1.complet };
+  avant__1 = R.present([result1__1, loc[71]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(r.applicable && r.complet))) {
+    r;
+    R.error("AssertionFailed", loc[67]);
+  }
+  testTaxeDesOperations__1 = (l: LigneDeTaxe): R.Money => {
+                               return l.montant;
+  };
+  if ((!R.eq(loc[69], R.map(testTaxeDesOperations__1, r.lignes), [BigInt(1600000), BigInt(229000), BigInt(80000), BigInt(2900000000)]))) {
+    r;
+    R.error("AssertionFailed", loc[68]);
+  }
+  if ((!(r.total === BigInt(2901909000)))) {
+    r;
+    R.error("AssertionFailed", loc[70]);
+  }
+  if ((!((!avant.applicable) && ((avant.total === BigInt(0)) && avant.complet)))) {
+    avant;
+    R.error("AssertionFailed", loc[72]);
+  }
+  return { r: r, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -562,9 +768,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[31], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[41], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[31], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[41], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -719,6 +925,45 @@ export const __tests: Record<string, () => unknown> = {
     }
     testTaxeDUneOperationTest = testTaxeDUneOperation1;
     return testTaxeDUneOperationTest;
+  },
+  "TestTaxeDesOpérations": () => {
+    let testTaxeDesOperations1!: TestTaxeDesOperations;
+    let testTaxeDesOperationsTest!: TestTaxeDesOperations;
+    testTaxeDesOperations1 = testTaxeDesOperations({  });
+    if ((!(testTaxeDesOperations1.r.applicable === true))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testTaxeDesOperations1.r.lignes, [{ masse: R.Decimal.of("1000"), taxee: true, tarif: R.Decimal.of("16"), majoration: R.Decimal.of("0"), montantDonne: true, montant: BigInt(1600000) }, { masse: R.Decimal.of("10"), taxee: true, tarif: R.Decimal.of("29"), majoration: R.Decimal.of("200"), montantDonne: true, montant: BigInt(229000) }, { masse: R.Decimal.of("100"), taxee: true, tarif: R.Decimal.of("8"), majoration: R.Decimal.of("0"), montantDonne: true, montant: BigInt(80000) }, { masse: R.Decimal.of("1000000"), taxee: true, tarif: R.Decimal.of("29"), majoration: R.Decimal.of("0"), montantDonne: true, montant: BigInt(2900000000) }]))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesOperations1.r.total === BigInt(2901909000)))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for total: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesOperations1.r.complet === true))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for complet: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesOperations1.avant.applicable === false))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testTaxeDesOperations1.avant.lignes, []))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[8], "Automatic test for lignes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesOperations1.avant.total === BigInt(0)))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[9], "Automatic test for total: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxeDesOperations1.avant.complet === true))) {
+      testTaxeDesOperations1;
+      R.error("AssertionFailed", loc[10], "Automatic test for complet: inconsistency between interpreter and runtime detected");
+    }
+    testTaxeDesOperationsTest = testTaxeDesOperations1;
+    return testTaxeDesOperationsTest;
   },
 }
 

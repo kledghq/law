@@ -3,11 +3,16 @@
 export {
   Texte,
   taxeDUneOperation,
+  taxeDesOperations,
   texteApplicable,
 } from '../generated/Cibs_l433_56.js'
 export type {
+  LigneDeTaxe,
+  OperationDeclaree,
   TaxeDUneOperation,
   TaxeDUneOperationIn,
+  TaxeDesOperations,
+  TaxeDesOperationsIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cibs_l433_56.js'
