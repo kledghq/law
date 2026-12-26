@@ -80,6 +80,9 @@
 > Usage de Cibs_l251_24
 > Usage de Cgi_298_sexdecies_g
 > Usage de Cibs_l217_3
+> Usage de Cgi_286_quater
+> Usage de Cibs_l216_42
+> Usage de Cibs_l216_43
 
 ## Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49
 
@@ -113,7 +116,8 @@ taxe d'un encaissement, taxe d'une créance impayée, franchise en base et ses
 plafonds, mention de la franchise, régularisations des biens autres que les
 immobilisations et livraison assimilée à la cessation, logiciels de caisse,
 paiement de la taxe au dépôt de la déclaration, paiement de la taxe déclarée
-au guichet unique de l'Union, transmission d'une universalité de biens. La date d'appréciation est celle du
+au guichet unique de l'Union, transmission d'une universalité de biens,
+registres des biens circulant entre États membres. La date d'appréciation est celle du
 fait générateur ou de l'exigibilité de l'opération, non celle de sa
 déclaration ; les dispositions dont l'article 15 reporte l'abrogation restent
 appliquées après 2026 (voir chaque champ).
@@ -559,6 +563,19 @@ déclaration champ d'application LogicielDeCaisse:
   résultat conditions contenu liste de Cgi_286.Condition
   résultat certificat_admis contenu booléen
   résultat attestation_de_l_éditeur_admise contenu booléen
+
+déclaration champ d'application RegistreDesBiensCirculant:
+  # Jour de l'opération (expédition, transport ou réception des biens).
+  entrée date_appréciation contenu date
+  entrée situation contenu Cgi_286_quater.Situation
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  # Le registre est dû, et chacun des articles qui le demandent.
+  résultat dû contenu booléen
+  résultat dû_article_286_quater contenu booléen
+  résultat dû_article_l216_42 contenu booléen
+  résultat dû_article_l216_43 contenu booléen
 ```
 
 ### Texte applicable
@@ -2487,6 +2504,60 @@ champ d'application PaiementGuichetUnique:
     si code sous forme AucunCode alors Absent sinon délai.dernier_jour
 ```
 
+#### Registres des biens circulant entre États membres
+
+Article 286 quater, puis L216-42 (biens expédiés ou transportés au départ du
+territoire) et L216-43 (biens reçus). L'article 15 de l'ordonnance reporte
+l'abrogation du II de l'article 286 quater (façonnier, travaux et expertises
+sur des biens reçus d'un autre État membre) jusqu'à sa reprise par voie
+réglementaire (article L216-41) ; son I passe aux articles L216-42 et L216-43
+le 1er janvier 2027 (le module Cgi_286_quater le dit : `dû` y est faux pour
+le I à compter de cette date). Le registre est dû quand l'un des articles en
+vigueur le demande. Lectures retenues : les biens du I, 1 (utilisation
+temporaire, expertises ou travaux dans un autre État membre) sont ceux de la
+présence temporaire de l'article L211-114 ; les biens du II, 1 (façonnier)
+ceux du travail à façon de l'article L211-49 ; ceux du II, 3 ceux du
+perfectionnement intra-européen de l'article L211-115.
+
+```catala
+champ d'application RegistreDesBiensCirculant:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_286_quater.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_286_quater.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition dû_article_286_quater égal à
+    cgi et (résultat de Cgi_286_quater.Registre avec {
+      -- date_appréciation: date_appréciation
+      -- situation: situation }).dû
+  définition dû_article_l216_42 égal à
+    (résultat de Cibs_l216_42.Registre avec {
+      -- date_appréciation: date_appréciation
+      -- transport: selon situation sous forme
+        -- Cgi_286_quater.Situation.BiensExpédiésPourUtilisationTemporaireOuTravaux:
+          Cibs_l216_42.Transport.PrésenceTemporaire
+        -- Cgi_286_quater.Situation.StocksSousContratDeDépôtTransférés:
+          Cibs_l216_42.Transport.StocksSousContratDeDépôt
+        -- n'importe quel: Cibs_l216_42.Transport.AutreTransport }).dû
+  définition dû_article_l216_43 égal à
+    (résultat de Cibs_l216_43.Registre avec {
+      -- date_appréciation: date_appréciation
+      -- biens: selon situation sous forme
+        -- Cgi_286_quater.Situation.StocksSousContratDeDépôtReçus:
+          Cibs_l216_43.BiensReçus.StocksSousContratDeDépôt
+        -- Cgi_286_quater.Situation.Façonnier: Cibs_l216_43.BiensReçus.TravailÀFaçon
+        -- Cgi_286_quater.Situation.TravauxSurBiensReçusDUnAutreÉtat:
+          Cibs_l216_43.BiensReçus.PerfectionnementIntraEuropéen
+        -- n'importe quel: Cibs_l216_43.BiensReçus.AutresBiens }).dû
+  définition dû égal à
+    dû_article_286_quater ou dû_article_l216_42 ou dû_article_l216_43
+```
+
 ### Tests
 
 ```catala
@@ -3609,4 +3680,58 @@ champ d'application TestPaiementGuichetUnique:
   assertion t1_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
   assertion t1_2027.dernier_jour = Présent contenu |2027-04-30|
   assertion avant.code sous forme AucunCode et avant.dernier_jour = Absent
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRegistreDesBiensCirculant:
+  résultat avant contenu RegistreDesBiensCirculant
+  résultat stock_2026 contenu RegistreDesBiensCirculant
+  résultat stock_2027 contenu RegistreDesBiensCirculant
+  résultat façon_2026 contenu RegistreDesBiensCirculant
+  résultat façon_2027 contenu RegistreDesBiensCirculant
+  résultat stock_reçu_2027_07 contenu RegistreDesBiensCirculant
+
+champ d'application TestRegistreDesBiensCirculant:
+  définition avant égal à résultat de RegistreDesBiensCirculant avec {
+    -- date_appréciation: |2019-12-31|
+    -- situation: Cgi_286_quater.Situation.Façonnier }
+  assertion avant.code sous forme AucunCode
+  assertion non avant.dû
+  # Kledg : des biens expédiés sous contrat d'appel de stocks le 31 décembre
+  # 2026 (article 286 quater, I, 2) puis le 1er janvier 2027 (L216-42).
+  définition stock_2026 égal à résultat de RegistreDesBiensCirculant avec {
+    -- date_appréciation: |2026-12-31|
+    -- situation: Cgi_286_quater.Situation.StocksSousContratDeDépôtTransférés }
+  assertion stock_2026.code sous forme CodeGénéralDesImpôts
+  assertion stock_2026.dû et stock_2026.dû_article_286_quater
+  assertion non stock_2026.dû_article_l216_42
+  définition stock_2027 égal à résultat de RegistreDesBiensCirculant avec {
+    -- date_appréciation: |2027-01-01|
+    -- situation: Cgi_286_quater.Situation.StocksSousContratDeDépôtTransférés }
+  assertion stock_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion stock_2027.dû et stock_2027.dû_article_l216_42
+  assertion non stock_2027.dû_article_286_quater
+  # Façonnier : le II de l'article 286 quater, maintenu, et L216-43.
+  définition façon_2026 égal à résultat de RegistreDesBiensCirculant avec {
+    -- date_appréciation: |2026-12-31|
+    -- situation: Cgi_286_quater.Situation.Façonnier }
+  assertion façon_2026.dû_article_286_quater et non façon_2026.dû_article_l216_43
+  définition façon_2027 égal à résultat de RegistreDesBiensCirculant avec {
+    -- date_appréciation: |2027-01-01|
+    -- situation: Cgi_286_quater.Situation.Façonnier }
+  assertion façon_2027.dû
+  assertion façon_2027.dû_article_l216_43
+  assertion façon_2027.dû_article_286_quater =
+    (résultat de Cgi_286_quater.Registre avec {
+      -- date_appréciation: |2027-01-01|
+      -- situation: Cgi_286_quater.Situation.Façonnier }).dû
+  # Les biens reçus sous contrat de dépôt : L216-43 jusqu'au 30 juin 2027.
+  définition stock_reçu_2027_07 égal à résultat de RegistreDesBiensCirculant avec {
+    -- date_appréciation: |2027-07-01|
+    -- situation: Cgi_286_quater.Situation.StocksSousContratDeDépôtReçus }
+  assertion stock_reçu_2027_07.dû =
+    (résultat de Cibs_l216_43.Registre avec {
+      -- date_appréciation: |2027-07-01|
+      -- biens: Cibs_l216_43.BiensReçus.StocksSousContratDeDépôt }).dû
 ```
