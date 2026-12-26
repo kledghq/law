@@ -1,0 +1,85 @@
+> Module Bpf_cadre_e
+
+> Usage de Bpf_cadre_e_types
+
+> Usage de Bpf_2026_cadre_e
+
+## Formulaire n° 10443 (BPF), cadre E : Personnes dispensant des heures de formation, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Bpf_2026_cadre_e). Un autre millésime est une erreur. MillésimesDisponibles
+donne les millésimes tenus ; un millésime suivant s'ajoute ici, son module
+prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Bpf_cadre_e_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application CadreE:
+  entrée millésime contenu entier
+  entrée de_l_organisme contenu Bpf_cadre_e_types.Personnes
+  entrée extérieures contenu Bpf_cadre_e_types.Personnes
+  interne champ_2026 contenu optionnel de Bpf_2026_cadre_e.CadreE
+  résultat ligne_organisme contenu Bpf_cadre_e_types.Personnes
+  résultat ligne_extérieures contenu Bpf_cadre_e_types.Personnes
+```
+
+```catala
+champ d'application CadreE:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Bpf_2026_cadre_e.CadreE avec {
+      -- de_l_organisme: de_l_organisme
+      -- extérieures: extérieures
+    }) sinon Absent
+  définition ligne_organisme égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_organisme
+    -- Absent: impossible
+  définition ligne_extérieures égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_extérieures
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreE:
+  résultat d_2026 contenu CadreE
+  résultat m_2026 contenu Bpf_2026_cadre_e.CadreE
+
+champ d'application TestCadreE:
+  définition d_2026 égal à résultat de CadreE avec {
+    -- millésime: 2026
+    -- de_l_organisme: Bpf_cadre_e_types.Personnes { -- personnes: 2 -- heures: 0,5 }
+    -- extérieures: Bpf_cadre_e_types.Personnes { -- personnes: 2 -- heures: 0,5 }
+  }
+  définition m_2026 égal à résultat de Bpf_2026_cadre_e.CadreE avec {
+    -- de_l_organisme: Bpf_cadre_e_types.Personnes { -- personnes: 2 -- heures: 0,5 }
+    -- extérieures: Bpf_cadre_e_types.Personnes { -- personnes: 2 -- heures: 0,5 }
+  }
+  assertion d_2026.ligne_organisme = m_2026.ligne_organisme
+  assertion d_2026.ligne_extérieures = m_2026.ligne_extérieures
+```

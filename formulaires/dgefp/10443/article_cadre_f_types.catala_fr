@@ -1,0 +1,22 @@
+> Module Bpf_cadre_f_types
+
+## Formulaire n° 10443 (BPF), cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Bpf_2026_cadre_f) les prend ici,
+de sorte qu'un champ d'application qui choisit le millésime (module de la
+partie, à côté de celui-ci) les donne, et qu'un millésime suivant les prenne
+aussi.
+
+```catala-metadata
+déclaration structure Ligne:
+  donnée stagiaires contenu entier
+  # Nombre d'heures, arrondi par le champ au nombre entier le plus proche.
+  donnée heures contenu décimal
+
+déclaration structure Spécialité:
+  # Code de la spécialité de formation (annexe de la notice, page 4).
+  donnée code contenu entier
+  donnée stagiaires contenu entier
+  donnée heures contenu décimal
+```

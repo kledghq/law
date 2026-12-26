@@ -17,93 +17,83 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as bpfCadreFTypes from "./Bpf_cadre_f_types.js"
 
-const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 60, 12, 60, 14, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 61, 12, 61, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 62, 12, 62, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 64, 12, 64, 14, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 65, 12, 65, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 67, 12, 67, 35, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 68, 12, 68, 30, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 69, 12, 69, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 71, 12, 71, 24, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 73, 12, 73, 30, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 75, 12, 75, 40, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 365, 5, 368, 76, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P12 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 370, 29, 372, 77, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P13 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 371, 8, 371, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P14 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 372, 8, 372, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P15 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 373, 29, 375, 57, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P16 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 374, 8, 374, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P17 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 375, 8, 375, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P18 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 378, 5, 379, 40, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P19 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 381, 5, 386, 76, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P20 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 389, 5, 396, 83, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P21 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 395, 10, 395, 20, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P22 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 396, 10, 396, 16, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P23 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 398, 5, 405, 32, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P24 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 407, 5, 408, 83, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P25 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 414, 5, 443, 36, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P26 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 414, 23, 414, 32, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P27 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 415, 35, 415, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P28 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 420, 26, 420, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P29 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 421, 35, 421, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P30 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 426, 26, 426, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P31 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 427, 35, 427, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P32 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 432, 26, 432, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P33 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 433, 35, 433, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P34 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 438, 26, 438, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P35 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 439, 35, 439, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P36 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 445, 5, 454, 83, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P37 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 446, 24, 446, 33, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P38 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 447, 37, 447, 46, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P39 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 453, 10, 453, 20, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P40 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 454, 10, 454, 16, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P41 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 457, 29, 459, 84, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P42 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 458, 8, 458, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P43 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 458, 63, 458, 72, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P44 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 459, 8, 459, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P45 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 459, 60, 459, 69, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P46 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 461, 5, 464, 39, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P47 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 472, 12, 472, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P48 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 475, 23, 501, 69, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P49 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 502, 3, 502, 66, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P50 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 503, 3, 503, 35, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P51 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 504, 3, 504, 66, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P52 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 505, 3, 505, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P53 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 506, 3, 506, 33, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P54 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 507, 3, 508, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P55 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 507, 13, 508, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P56 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 509, 3, 509, 48, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P57 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 510, 3, 510, 47, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P58 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 511, 3, 511, 66, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P59 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 512, 3, 512, 27, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P60 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 513, 3, 513, 43, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P61 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 517, 12, 517, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P62 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 521, 23, 540, 85, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P63 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 541, 3, 541, 27, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-const $P64 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 542, 3, 542, 47, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
-
-export interface Ligne {
-  readonly stagiaires: R.Integer;
-  readonly heures: R.Decimal;
-}
-
-export interface Specialite {
-  readonly code: R.Integer;
-  readonly stagiaires: R.Integer;
-  readonly heures: R.Decimal;
-}
+const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 51, 12, 51, 14, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 52, 12, 52, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 53, 12, 53, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 55, 12, 55, 14, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 56, 12, 56, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 58, 12, 58, 35, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 59, 12, 59, 30, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 60, 12, 60, 19, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 62, 12, 62, 24, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 64, 12, 64, 30, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 66, 12, 66, 40, ["Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 356, 5, 359, 94, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P12 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 361, 29, 363, 77, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P13 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 362, 8, 362, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P14 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 363, 8, 363, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P15 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 364, 29, 366, 57, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P16 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 365, 8, 365, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P17 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 366, 8, 366, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P18 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 369, 5, 370, 40, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P19 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 372, 5, 377, 94, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P20 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 380, 5, 387, 83, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P21 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 386, 10, 386, 20, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P22 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 387, 10, 387, 16, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P23 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 389, 5, 396, 32, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P24 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 398, 5, 399, 83, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P25 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 405, 5, 434, 36, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P26 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 405, 23, 405, 32, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P27 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 406, 35, 406, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P28 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 411, 26, 411, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P29 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 412, 35, 412, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P30 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 417, 26, 417, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P31 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 418, 35, 418, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P32 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 423, 26, 423, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P33 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 424, 35, 424, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P34 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 429, 26, 429, 35, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P35 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 430, 35, 430, 44, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P36 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 436, 5, 445, 83, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P37 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 437, 24, 437, 33, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P38 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 438, 37, 438, 46, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P39 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 444, 10, 444, 20, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P40 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 445, 10, 445, 16, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P41 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 448, 29, 450, 84, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P42 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 449, 8, 449, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P43 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 449, 63, 449, 72, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P44 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 450, 8, 450, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P45 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 450, 60, 450, 69, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P46 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 452, 5, 455, 39, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P47 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 463, 12, 463, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P48 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 466, 23, 492, 87, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P49 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 493, 3, 493, 66, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P50 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 494, 3, 494, 35, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P51 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 495, 3, 495, 66, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P52 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 496, 3, 496, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P53 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 497, 3, 497, 33, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P54 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 498, 3, 499, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P55 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 498, 13, 499, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P56 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 500, 3, 500, 48, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P57 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 501, 3, 501, 47, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P58 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 502, 3, 502, 66, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P59 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 503, 3, 503, 27, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P60 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 504, 3, 504, 43, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P61 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 508, 12, 508, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P62 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 512, 23, 531, 103, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P63 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 532, 3, 532, 27, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
+const $P64 = R.pos("formulaires/dgefp/10443/2026/article_cadre_f.catala_fr", 533, 3, 533, 47, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation"])
 
 export interface CadreF {
-  readonly f1: readonly (Ligne)[];
-  readonly total1: Ligne;
-  readonly ligne2: Ligne;
-  readonly f3: readonly (Ligne)[];
-  readonly total3: Ligne;
-  readonly principalesSpecialites: readonly (Specialite)[];
-  readonly autresSpecialites: Ligne;
-  readonly total4: Ligne;
+  readonly f1: readonly (bpfCadreFTypes.Ligne)[];
+  readonly total1: bpfCadreFTypes.Ligne;
+  readonly ligne2: bpfCadreFTypes.Ligne;
+  readonly f3: readonly (bpfCadreFTypes.Ligne)[];
+  readonly total3: bpfCadreFTypes.Ligne;
+  readonly principalesSpecialites: readonly (bpfCadreFTypes.Specialite)[];
+  readonly autresSpecialites: bpfCadreFTypes.Ligne;
+  readonly total4: bpfCadreFTypes.Ligne;
   readonly totauxEgaux: boolean;
   readonly dontInclusDansA: boolean;
   readonly ligne2IncluseDansTotal1: boolean;
@@ -118,25 +108,25 @@ export interface TestLigne2AuDelaDuTotal {
 }
 
 export interface CadreFIn {
-  readonly salariesDEmployeursPrivesIn: Ligne;
-  readonly apprentisIn: Ligne;
-  readonly personnesEnRechercheDEmploiIn: Ligne;
-  readonly particuliersALeursFraisIn: Ligne;
-  readonly autresStagiairesIn: Ligne;
-  readonly activiteSousTraiteeIn: Ligne;
-  readonly rncpIn: Ligne;
-  readonly dontNiveau6A8In: Ligne;
-  readonly dontNiveau5In: Ligne;
-  readonly dontNiveau4In: Ligne;
-  readonly dontNiveau3In: Ligne;
-  readonly dontNiveau2In: Ligne;
-  readonly dontCqpSansNiveauIn: Ligne;
-  readonly repertoireSpecifiqueIn: Ligne;
-  readonly cqpNonEnregistreIn: Ligne;
-  readonly autresFormationsIn: Ligne;
-  readonly bilansDeCompetencesIn: Ligne;
-  readonly validationDesAcquisIn: Ligne;
-  readonly specialitesIn: readonly (Specialite)[];
+  readonly salariesDEmployeursPrivesIn: bpfCadreFTypes.Ligne;
+  readonly apprentisIn: bpfCadreFTypes.Ligne;
+  readonly personnesEnRechercheDEmploiIn: bpfCadreFTypes.Ligne;
+  readonly particuliersALeursFraisIn: bpfCadreFTypes.Ligne;
+  readonly autresStagiairesIn: bpfCadreFTypes.Ligne;
+  readonly activiteSousTraiteeIn: bpfCadreFTypes.Ligne;
+  readonly rncpIn: bpfCadreFTypes.Ligne;
+  readonly dontNiveau6A8In: bpfCadreFTypes.Ligne;
+  readonly dontNiveau5In: bpfCadreFTypes.Ligne;
+  readonly dontNiveau4In: bpfCadreFTypes.Ligne;
+  readonly dontNiveau3In: bpfCadreFTypes.Ligne;
+  readonly dontNiveau2In: bpfCadreFTypes.Ligne;
+  readonly dontCqpSansNiveauIn: bpfCadreFTypes.Ligne;
+  readonly repertoireSpecifiqueIn: bpfCadreFTypes.Ligne;
+  readonly cqpNonEnregistreIn: bpfCadreFTypes.Ligne;
+  readonly autresFormationsIn: bpfCadreFTypes.Ligne;
+  readonly bilansDeCompetencesIn: bpfCadreFTypes.Ligne;
+  readonly validationDesAcquisIn: bpfCadreFTypes.Ligne;
+  readonly specialitesIn: readonly (bpfCadreFTypes.Specialite)[];
 }
 
 export interface TestCadreFIn {
@@ -148,107 +138,107 @@ export interface TestLigne2AuDelaDuTotalIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64];
 
 export function cadreF(cadreFIn: CadreFIn): CadreF {
-  let salariesDEmployeursPrives!: Ligne;
-  let apprentis!: Ligne;
-  let personnesEnRechercheDEmploi!: Ligne;
-  let particuliersALeursFrais!: Ligne;
-  let autresStagiaires!: Ligne;
-  let activiteSousTraitee!: Ligne;
-  let rncp!: Ligne;
-  let dontNiveau6A8!: Ligne;
-  let dontNiveau5!: Ligne;
-  let dontNiveau4!: Ligne;
-  let dontNiveau3!: Ligne;
-  let dontNiveau2!: Ligne;
-  let dontCqpSansNiveau!: Ligne;
-  let repertoireSpecifique!: Ligne;
-  let cqpNonEnregistre!: Ligne;
-  let autresFormations!: Ligne;
-  let bilansDeCompetences!: Ligne;
-  let validationDesAcquis!: Ligne;
-  let specialites!: readonly (Specialite)[];
-  let arrondies!: R.Option<readonly [readonly (Specialite)[], R.SourcePosition]>;
-  let arrondies__1!: ((a0: Specialite) => Specialite);
-  let f1!: readonly (Ligne)[];
-  let f1__1!: ((a0: Ligne) => Ligne);
-  let f1__2!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
+  let salariesDEmployeursPrives!: bpfCadreFTypes.Ligne;
+  let apprentis!: bpfCadreFTypes.Ligne;
+  let personnesEnRechercheDEmploi!: bpfCadreFTypes.Ligne;
+  let particuliersALeursFrais!: bpfCadreFTypes.Ligne;
+  let autresStagiaires!: bpfCadreFTypes.Ligne;
+  let activiteSousTraitee!: bpfCadreFTypes.Ligne;
+  let rncp!: bpfCadreFTypes.Ligne;
+  let dontNiveau6A8!: bpfCadreFTypes.Ligne;
+  let dontNiveau5!: bpfCadreFTypes.Ligne;
+  let dontNiveau4!: bpfCadreFTypes.Ligne;
+  let dontNiveau3!: bpfCadreFTypes.Ligne;
+  let dontNiveau2!: bpfCadreFTypes.Ligne;
+  let dontCqpSansNiveau!: bpfCadreFTypes.Ligne;
+  let repertoireSpecifique!: bpfCadreFTypes.Ligne;
+  let cqpNonEnregistre!: bpfCadreFTypes.Ligne;
+  let autresFormations!: bpfCadreFTypes.Ligne;
+  let bilansDeCompetences!: bpfCadreFTypes.Ligne;
+  let validationDesAcquis!: bpfCadreFTypes.Ligne;
+  let specialites!: readonly (bpfCadreFTypes.Specialite)[];
+  let arrondies!: R.Option<readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition]>;
+  let arrondies__1!: ((a0: bpfCadreFTypes.Specialite) => bpfCadreFTypes.Specialite);
+  let f1!: readonly (bpfCadreFTypes.Ligne)[];
+  let f1__1!: ((a0: bpfCadreFTypes.Ligne) => bpfCadreFTypes.Ligne);
+  let f1__2!: R.Option<readonly [readonly (bpfCadreFTypes.Ligne)[], R.SourcePosition]>;
   let arg!: any;
-  let total1!: Ligne;
+  let total1!: bpfCadreFTypes.Ligne;
   let total1__1!: R.Integer;
   let total11!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
-  let total11__1!: ((a0: Ligne) => R.Integer);
+  let total11__1!: ((a0: bpfCadreFTypes.Ligne) => R.Integer);
   let total11__2!: R.Option<R.Integer>;
   let x!: any;
   let total1__2!: R.Decimal;
   let total12!: ((a0: R.Decimal, a1: R.Decimal) => R.Decimal);
-  let total12__1!: ((a0: Ligne) => R.Decimal);
+  let total12__1!: ((a0: bpfCadreFTypes.Ligne) => R.Decimal);
   let total12__2!: R.Option<R.Decimal>;
-  let total1__3!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let ligne2!: Ligne;
-  let ligne2__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let f3!: readonly (Ligne)[];
-  let f3__1!: ((a0: Ligne) => Ligne);
-  let f3__2!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
-  let total3!: Ligne;
-  let lignes!: readonly (Ligne)[];
-  let lignes__1!: ((a0: Ligne) => Ligne);
+  let total1__3!: R.Option<readonly [bpfCadreFTypes.Ligne, R.SourcePosition]>;
+  let ligne2!: bpfCadreFTypes.Ligne;
+  let ligne2__1!: R.Option<readonly [bpfCadreFTypes.Ligne, R.SourcePosition]>;
+  let f3!: readonly (bpfCadreFTypes.Ligne)[];
+  let f3__1!: ((a0: bpfCadreFTypes.Ligne) => bpfCadreFTypes.Ligne);
+  let f3__2!: R.Option<readonly [readonly (bpfCadreFTypes.Ligne)[], R.SourcePosition]>;
+  let total3!: bpfCadreFTypes.Ligne;
+  let lignes!: readonly (bpfCadreFTypes.Ligne)[];
+  let lignes__1!: ((a0: bpfCadreFTypes.Ligne) => bpfCadreFTypes.Ligne);
   let total3__1!: R.Integer;
   let total31!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
-  let total31__1!: ((a0: Ligne) => R.Integer);
+  let total31__1!: ((a0: bpfCadreFTypes.Ligne) => R.Integer);
   let total31__2!: R.Option<R.Integer>;
   let total3__2!: R.Decimal;
   let total32!: ((a0: R.Decimal, a1: R.Decimal) => R.Decimal);
-  let total32__1!: ((a0: Ligne) => R.Decimal);
+  let total32__1!: ((a0: bpfCadreFTypes.Ligne) => R.Decimal);
   let total32__2!: R.Option<R.Decimal>;
-  let total3__3!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let principalesSpecialites!: readonly (Specialite)[];
-  let principalesSpecialites__1!: ((a0: Specialite) => boolean);
-  let principalesSpecialites__2!: readonly (Specialite)[];
-  let principalesSpecialites__3!: ((a0: Specialite) => boolean);
-  let principalesSpecialites__4!: readonly (Specialite)[];
-  let principalesSpecialites__5!: ((a0: Specialite) => boolean);
-  let principalesSpecialites__6!: readonly (Specialite)[];
-  let principalesSpecialites__7!: ((a0: Specialite) => boolean);
-  let principalesSpecialites__8!: readonly (Specialite)[];
-  let principalesSpecialites__9!: ((a0: Specialite) => boolean);
-  let principalesSpecialites__10!: readonly (Specialite)[];
-  let principalesSpecialites__11!: R.Option<readonly [readonly (Specialite)[], R.SourcePosition]>;
-  let autresSpecialites!: Ligne;
-  let autres!: readonly (Specialite)[];
-  let autres__1!: ((a0: Specialite) => boolean);
-  let autres__2!: readonly (Specialite)[];
+  let total3__3!: R.Option<readonly [bpfCadreFTypes.Ligne, R.SourcePosition]>;
+  let principalesSpecialites!: readonly (bpfCadreFTypes.Specialite)[];
+  let principalesSpecialites__1!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+  let principalesSpecialites__2!: readonly (bpfCadreFTypes.Specialite)[];
+  let principalesSpecialites__3!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+  let principalesSpecialites__4!: readonly (bpfCadreFTypes.Specialite)[];
+  let principalesSpecialites__5!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+  let principalesSpecialites__6!: readonly (bpfCadreFTypes.Specialite)[];
+  let principalesSpecialites__7!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+  let principalesSpecialites__8!: readonly (bpfCadreFTypes.Specialite)[];
+  let principalesSpecialites__9!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+  let principalesSpecialites__10!: readonly (bpfCadreFTypes.Specialite)[];
+  let principalesSpecialites__11!: R.Option<readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition]>;
+  let autresSpecialites!: bpfCadreFTypes.Ligne;
+  let autres!: readonly (bpfCadreFTypes.Specialite)[];
+  let autres__1!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+  let autres__2!: readonly (bpfCadreFTypes.Specialite)[];
   let autresSpecialites__1!: R.Integer;
   let autresSpecialites1!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
-  let autresSpecialites1__1!: ((a0: Specialite) => R.Integer);
+  let autresSpecialites1__1!: ((a0: bpfCadreFTypes.Specialite) => R.Integer);
   let autresSpecialites1__2!: R.Option<R.Integer>;
   let autresSpecialites__2!: R.Decimal;
   let autresSpecialites2!: ((a0: R.Decimal, a1: R.Decimal) => R.Decimal);
-  let autresSpecialites2__1!: ((a0: Specialite) => R.Decimal);
+  let autresSpecialites2__1!: ((a0: bpfCadreFTypes.Specialite) => R.Decimal);
   let autresSpecialites2__2!: R.Option<R.Decimal>;
-  let autresSpecialites__3!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let total4!: Ligne;
+  let autresSpecialites__3!: R.Option<readonly [bpfCadreFTypes.Ligne, R.SourcePosition]>;
+  let total4!: bpfCadreFTypes.Ligne;
   let total4__1!: R.Integer;
   let total41!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
-  let total41__1!: ((a0: Specialite) => R.Integer);
-  let total41__2!: readonly (Specialite)[];
+  let total41__1!: ((a0: bpfCadreFTypes.Specialite) => R.Integer);
+  let total41__2!: readonly (bpfCadreFTypes.Specialite)[];
   let total41__3!: R.Option<R.Integer>;
   let total4__2!: R.Decimal;
   let total42!: ((a0: R.Decimal, a1: R.Decimal) => R.Decimal);
-  let total42__1!: ((a0: Specialite) => R.Decimal);
-  let total42__2!: readonly (Specialite)[];
+  let total42__1!: ((a0: bpfCadreFTypes.Specialite) => R.Decimal);
+  let total42__2!: readonly (bpfCadreFTypes.Specialite)[];
   let total42__3!: R.Option<R.Decimal>;
-  let total4__3!: R.Option<readonly [Ligne, R.SourcePosition]>;
+  let total4__3!: R.Option<readonly [bpfCadreFTypes.Ligne, R.SourcePosition]>;
   let totauxEgaux!: boolean;
   let totauxEgaux__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let dontInclusDansA!: boolean;
-  let dont!: readonly (Ligne)[];
+  let dont!: readonly (bpfCadreFTypes.Ligne)[];
   let dontInclusDansA__1!: R.Integer;
   let dontInclusDansA1!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
-  let dontInclusDansA1__1!: ((a0: Ligne) => R.Integer);
+  let dontInclusDansA1__1!: ((a0: bpfCadreFTypes.Ligne) => R.Integer);
   let dontInclusDansA1__2!: R.Option<R.Integer>;
   let dontInclusDansA__2!: R.Decimal;
   let dontInclusDansA2!: ((a0: R.Decimal, a1: R.Decimal) => R.Decimal);
-  let dontInclusDansA2__1!: ((a0: Ligne) => R.Decimal);
+  let dontInclusDansA2__1!: ((a0: bpfCadreFTypes.Ligne) => R.Decimal);
   let dontInclusDansA2__2!: R.Option<R.Decimal>;
   let dontInclusDansA__3!: R.Option<readonly [boolean, R.SourcePosition]>;
   let ligne2IncluseDansTotal1!: boolean;
@@ -272,11 +262,11 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   bilansDeCompetences = cadreFIn.bilansDeCompetencesIn;
   validationDesAcquis = cadreFIn.validationDesAcquisIn;
   specialites = cadreFIn.specialitesIn;
-  arrondies__1 = (s: Specialite): Specialite => {
+  arrondies__1 = (s: bpfCadreFTypes.Specialite): bpfCadreFTypes.Specialite => {
                    return { code: s.code, stagiaires: s.stagiaires, heures: R.roundDecimal(s.heures) };
   };
   arrondies = R.present([R.map(arrondies__1, specialites), loc[24]] as const);
-  f1__1 = (l: Ligne): Ligne => {
+  f1__1 = (l: bpfCadreFTypes.Ligne): bpfCadreFTypes.Ligne => {
             return { stagiaires: l.stagiaires, heures: R.roundDecimal(l.heures) };
   };
   f1__2 = R.present([R.map(f1__1, [salariesDEmployeursPrives, apprentis, personnesEnRechercheDEmploi, particuliersALeursFrais, autresStagiaires]), loc[11]] as const);
@@ -290,7 +280,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   total11 = (sum1: R.Integer, sum2: R.Integer): R.Integer => {
               return (sum1 + sum2);
   };
-  total11__1 = (l__1: Ligne): R.Integer => {
+  total11__1 = (l__1: bpfCadreFTypes.Ligne): R.Integer => {
                  return l__1.stagiaires;
   };
   total11__2 = R.reduce(total11, R.map(total11__1, f1));
@@ -304,7 +294,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   total12 = (sum1__1: R.Decimal, sum2__1: R.Decimal): R.Decimal => {
               return R.addRat(sum1__1, sum2__1);
   };
-  total12__1 = (l__2: Ligne): R.Decimal => {
+  total12__1 = (l__2: bpfCadreFTypes.Ligne): R.Decimal => {
                  return l__2.heures;
   };
   total12__2 = R.reduce(total12, R.map(total12__1, f1));
@@ -331,7 +321,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = ligne2__1.value;
     ligne2 = arg[0];
   }
-  f3__1 = (l__3: Ligne): Ligne => {
+  f3__1 = (l__3: bpfCadreFTypes.Ligne): bpfCadreFTypes.Ligne => {
             return { stagiaires: l__3.stagiaires, heures: R.roundDecimal(l__3.heures) };
   };
   f3__2 = R.present([R.map(f3__1, [rncp, dontNiveau6A8, dontNiveau5, dontNiveau4, dontNiveau3, dontNiveau2, dontCqpSansNiveau, repertoireSpecifique, cqpNonEnregistre, autresFormations, bilansDeCompetences, validationDesAcquis]), loc[19]] as const);
@@ -342,14 +332,14 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = f3__2.value;
     f3 = arg[0];
   }
-  lignes__1 = (l__4: Ligne): Ligne => {
+  lignes__1 = (l__4: bpfCadreFTypes.Ligne): bpfCadreFTypes.Ligne => {
                 return { stagiaires: l__4.stagiaires, heures: R.roundDecimal(l__4.heures) };
   };
   lignes = R.map(lignes__1, [rncp, repertoireSpecifique, cqpNonEnregistre, autresFormations, bilansDeCompetences, validationDesAcquis]);
   total31 = (sum1__2: R.Integer, sum2__2: R.Integer): R.Integer => {
               return (sum1__2 + sum2__2);
   };
-  total31__1 = (l__5: Ligne): R.Integer => {
+  total31__1 = (l__5: bpfCadreFTypes.Ligne): R.Integer => {
                  return l__5.stagiaires;
   };
   total31__2 = R.reduce(total31, R.map(total31__1, lignes));
@@ -363,7 +353,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   total32 = (sum1__3: R.Decimal, sum2__3: R.Decimal): R.Decimal => {
               return R.addRat(sum1__3, sum2__3);
   };
-  total32__1 = (l__6: Ligne): R.Decimal => {
+  total32__1 = (l__6: bpfCadreFTypes.Ligne): R.Decimal => {
                  return l__6.heures;
   };
   total32__2 = R.reduce(total32, R.map(total32__1, lignes));
@@ -382,11 +372,11 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = total3__3.value;
     total3 = arg[0];
   }
-  principalesSpecialites__1 = (s__1: Specialite): boolean => {
-                                let principalesSpecialites1!: ((a0: Specialite) => boolean);
-                                let principalesSpecialites1__1!: readonly (Specialite)[];
-                                let arg!: readonly [readonly (Specialite)[], R.SourcePosition];
-                                principalesSpecialites1 = (t: Specialite): boolean => {
+  principalesSpecialites__1 = (s__1: bpfCadreFTypes.Specialite): boolean => {
+                                let principalesSpecialites1!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+                                let principalesSpecialites1__1!: readonly (bpfCadreFTypes.Specialite)[];
+                                let arg!: readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition];
+                                principalesSpecialites1 = (t: bpfCadreFTypes.Specialite): boolean => {
                                                             return ((R.compareRat(t.heures, s__1.heures) > 0) || (((R.compareRat(t.heures, s__1.heures) === 0) && (t.stagiaires > s__1.stagiaires)) || ((R.compareRat(t.heures, s__1.heures) === 0) && ((t.stagiaires === s__1.stagiaires) && (t.code < s__1.code)))));
                                 };
                                 if (arrondies.tag === "Absent") {
@@ -405,11 +395,11 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = arrondies.value;
     principalesSpecialites__2 = arg[0];
   }
-  principalesSpecialites__3 = (s__2: Specialite): boolean => {
-                                let principalesSpecialites3!: ((a0: Specialite) => boolean);
-                                let principalesSpecialites3__1!: readonly (Specialite)[];
-                                let arg!: readonly [readonly (Specialite)[], R.SourcePosition];
-                                principalesSpecialites3 = (t__1: Specialite): boolean => {
+  principalesSpecialites__3 = (s__2: bpfCadreFTypes.Specialite): boolean => {
+                                let principalesSpecialites3!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+                                let principalesSpecialites3__1!: readonly (bpfCadreFTypes.Specialite)[];
+                                let arg!: readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition];
+                                principalesSpecialites3 = (t__1: bpfCadreFTypes.Specialite): boolean => {
                                                             return ((R.compareRat(t__1.heures, s__2.heures) > 0) || (((R.compareRat(t__1.heures, s__2.heures) === 0) && (t__1.stagiaires > s__2.stagiaires)) || ((R.compareRat(t__1.heures, s__2.heures) === 0) && ((t__1.stagiaires === s__2.stagiaires) && (t__1.code < s__2.code)))));
                                 };
                                 if (arrondies.tag === "Absent") {
@@ -428,11 +418,11 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = arrondies.value;
     principalesSpecialites__4 = arg[0];
   }
-  principalesSpecialites__5 = (s__3: Specialite): boolean => {
-                                let principalesSpecialites5!: ((a0: Specialite) => boolean);
-                                let principalesSpecialites5__1!: readonly (Specialite)[];
-                                let arg!: readonly [readonly (Specialite)[], R.SourcePosition];
-                                principalesSpecialites5 = (t__2: Specialite): boolean => {
+  principalesSpecialites__5 = (s__3: bpfCadreFTypes.Specialite): boolean => {
+                                let principalesSpecialites5!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+                                let principalesSpecialites5__1!: readonly (bpfCadreFTypes.Specialite)[];
+                                let arg!: readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition];
+                                principalesSpecialites5 = (t__2: bpfCadreFTypes.Specialite): boolean => {
                                                             return ((R.compareRat(t__2.heures, s__3.heures) > 0) || (((R.compareRat(t__2.heures, s__3.heures) === 0) && (t__2.stagiaires > s__3.stagiaires)) || ((R.compareRat(t__2.heures, s__3.heures) === 0) && ((t__2.stagiaires === s__3.stagiaires) && (t__2.code < s__3.code)))));
                                 };
                                 if (arrondies.tag === "Absent") {
@@ -451,11 +441,11 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = arrondies.value;
     principalesSpecialites__6 = arg[0];
   }
-  principalesSpecialites__7 = (s__4: Specialite): boolean => {
-                                let principalesSpecialites7!: ((a0: Specialite) => boolean);
-                                let principalesSpecialites7__1!: readonly (Specialite)[];
-                                let arg!: readonly [readonly (Specialite)[], R.SourcePosition];
-                                principalesSpecialites7 = (t__3: Specialite): boolean => {
+  principalesSpecialites__7 = (s__4: bpfCadreFTypes.Specialite): boolean => {
+                                let principalesSpecialites7!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+                                let principalesSpecialites7__1!: readonly (bpfCadreFTypes.Specialite)[];
+                                let arg!: readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition];
+                                principalesSpecialites7 = (t__3: bpfCadreFTypes.Specialite): boolean => {
                                                             return ((R.compareRat(t__3.heures, s__4.heures) > 0) || (((R.compareRat(t__3.heures, s__4.heures) === 0) && (t__3.stagiaires > s__4.stagiaires)) || ((R.compareRat(t__3.heures, s__4.heures) === 0) && ((t__3.stagiaires === s__4.stagiaires) && (t__3.code < s__4.code)))));
                                 };
                                 if (arrondies.tag === "Absent") {
@@ -474,11 +464,11 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = arrondies.value;
     principalesSpecialites__8 = arg[0];
   }
-  principalesSpecialites__9 = (s__5: Specialite): boolean => {
-                                let principalesSpecialites9!: ((a0: Specialite) => boolean);
-                                let principalesSpecialites9__1!: readonly (Specialite)[];
-                                let arg!: readonly [readonly (Specialite)[], R.SourcePosition];
-                                principalesSpecialites9 = (t__4: Specialite): boolean => {
+  principalesSpecialites__9 = (s__5: bpfCadreFTypes.Specialite): boolean => {
+                                let principalesSpecialites9!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+                                let principalesSpecialites9__1!: readonly (bpfCadreFTypes.Specialite)[];
+                                let arg!: readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition];
+                                principalesSpecialites9 = (t__4: bpfCadreFTypes.Specialite): boolean => {
                                                             return ((R.compareRat(t__4.heures, s__5.heures) > 0) || (((R.compareRat(t__4.heures, s__5.heures) === 0) && (t__4.stagiaires > s__5.stagiaires)) || ((R.compareRat(t__4.heures, s__5.heures) === 0) && ((t__4.stagiaires === s__5.stagiaires) && (t__4.code < s__5.code)))));
                                 };
                                 if (arrondies.tag === "Absent") {
@@ -505,11 +495,11 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
     arg = principalesSpecialites__11.value;
     principalesSpecialites = arg[0];
   }
-  autres__1 = (s__6: Specialite): boolean => {
-                let autres1!: ((a0: Specialite) => boolean);
-                let autres1__1!: readonly (Specialite)[];
-                let arg!: readonly [readonly (Specialite)[], R.SourcePosition];
-                autres1 = (t__5: Specialite): boolean => {
+  autres__1 = (s__6: bpfCadreFTypes.Specialite): boolean => {
+                let autres1!: ((a0: bpfCadreFTypes.Specialite) => boolean);
+                let autres1__1!: readonly (bpfCadreFTypes.Specialite)[];
+                let arg!: readonly [readonly (bpfCadreFTypes.Specialite)[], R.SourcePosition];
+                autres1 = (t__5: bpfCadreFTypes.Specialite): boolean => {
                             return ((R.compareRat(t__5.heures, s__6.heures) > 0) || (((R.compareRat(t__5.heures, s__6.heures) === 0) && (t__5.stagiaires > s__6.stagiaires)) || ((R.compareRat(t__5.heures, s__6.heures) === 0) && ((t__5.stagiaires === s__6.stagiaires) && (t__5.code < s__6.code)))));
                 };
                 if (arrondies.tag === "Absent") {
@@ -532,7 +522,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   autresSpecialites1 = (sum1__4: R.Integer, sum2__4: R.Integer): R.Integer => {
                          return (sum1__4 + sum2__4);
   };
-  autresSpecialites1__1 = (s__7: Specialite): R.Integer => {
+  autresSpecialites1__1 = (s__7: bpfCadreFTypes.Specialite): R.Integer => {
                             return s__7.stagiaires;
   };
   autresSpecialites1__2 = R.reduce(autresSpecialites1, R.map(autresSpecialites1__1, autres));
@@ -546,7 +536,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   autresSpecialites2 = (sum1__5: R.Decimal, sum2__5: R.Decimal): R.Decimal => {
                          return R.addRat(sum1__5, sum2__5);
   };
-  autresSpecialites2__1 = (s__8: Specialite): R.Decimal => {
+  autresSpecialites2__1 = (s__8: bpfCadreFTypes.Specialite): R.Decimal => {
                             return s__8.heures;
   };
   autresSpecialites2__2 = R.reduce(autresSpecialites2, R.map(autresSpecialites2__1, autres));
@@ -568,7 +558,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   total41 = (sum1__6: R.Integer, sum2__6: R.Integer): R.Integer => {
               return (sum1__6 + sum2__6);
   };
-  total41__1 = (s__9: Specialite): R.Integer => {
+  total41__1 = (s__9: bpfCadreFTypes.Specialite): R.Integer => {
                  return s__9.stagiaires;
   };
   if (arrondies.tag === "Absent") {
@@ -589,7 +579,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   total42 = (sum1__7: R.Decimal, sum2__7: R.Decimal): R.Decimal => {
               return R.addRat(sum1__7, sum2__7);
   };
-  total42__1 = (s__10: Specialite): R.Decimal => {
+  total42__1 = (s__10: bpfCadreFTypes.Specialite): R.Decimal => {
                  return s__10.heures;
   };
   if (arrondies.tag === "Absent") {
@@ -627,7 +617,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   dontInclusDansA1 = (sum1__8: R.Integer, sum2__8: R.Integer): R.Integer => {
                        return (sum1__8 + sum2__8);
   };
-  dontInclusDansA1__1 = (l__7: Ligne): R.Integer => {
+  dontInclusDansA1__1 = (l__7: bpfCadreFTypes.Ligne): R.Integer => {
                           return l__7.stagiaires;
   };
   dontInclusDansA1__2 = R.reduce(dontInclusDansA1, R.map(dontInclusDansA1__1, dont));
@@ -641,7 +631,7 @@ export function cadreF(cadreFIn: CadreFIn): CadreF {
   dontInclusDansA2 = (sum1__9: R.Decimal, sum2__9: R.Decimal): R.Decimal => {
                        return R.addRat(sum1__9, sum2__9);
   };
-  dontInclusDansA2__1 = (l__8: Ligne): R.Decimal => {
+  dontInclusDansA2__1 = (l__8: bpfCadreFTypes.Ligne): R.Decimal => {
                           return R.roundDecimal(l__8.heures);
   };
   dontInclusDansA2__2 = R.reduce(dontInclusDansA2, R.map(dontInclusDansA2__1, dont));
@@ -677,7 +667,7 @@ export function testCadreF(testCadreFIn: TestCadreFIn): TestCadreF {
   let result1!: CadreF;
   let r__1!: R.Option<readonly [CadreF, R.SourcePosition]>;
   let arg!: readonly [CadreF, R.SourcePosition];
-  let testCadreF__1!: ((a0: Specialite) => R.Integer);
+  let testCadreF__1!: ((a0: bpfCadreFTypes.Specialite) => R.Integer);
   result = cadreF({ salariesDEmployeursPrivesIn: { stagiaires: BigInt(10), heures: R.Decimal.of("352/5") }, apprentisIn: { stagiaires: BigInt(2), heures: R.Decimal.of("800") }, personnesEnRechercheDEmploiIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, particuliersALeursFraisIn: { stagiaires: BigInt(3), heures: R.Decimal.of("30") }, autresStagiairesIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, activiteSousTraiteeIn: { stagiaires: BigInt(1), heures: R.Decimal.of("15/2") }, rncpIn: { stagiaires: BigInt(2), heures: R.Decimal.of("800") }, dontNiveau6A8In: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, dontNiveau5In: { stagiaires: BigInt(2), heures: R.Decimal.of("800") }, dontNiveau4In: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, dontNiveau3In: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, dontNiveau2In: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, dontCqpSansNiveauIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, repertoireSpecifiqueIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, cqpNonEnregistreIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, autresFormationsIn: { stagiaires: BigInt(13), heures: R.Decimal.of("502/5") }, bilansDeCompetencesIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, validationDesAcquisIn: { stagiaires: BigInt(0), heures: R.Decimal.of("0") }, specialitesIn: [{ code: BigInt(314), stagiaires: BigInt(2), heures: R.Decimal.of("800") }, { code: BigInt(326), stagiaires: BigInt(4), heures: R.Decimal.of("40") }, { code: BigInt(315), stagiaires: BigInt(3), heures: R.Decimal.of("20") }, { code: BigInt(312), stagiaires: BigInt(2), heures: R.Decimal.of("20") }, { code: BigInt(136), stagiaires: BigInt(2), heures: R.Decimal.of("52/5") }, { code: BigInt(100), stagiaires: BigInt(1), heures: R.Decimal.of("5") }, { code: BigInt(200), stagiaires: BigInt(1), heures: R.Decimal.of("5") }] });
   result1 = { f1: result.f1, total1: result.total1, ligne2: result.ligne2, f3: result.f3, total3: result.total3, principalesSpecialites: result.principalesSpecialites, autresSpecialites: result.autresSpecialites, total4: result.total4, totauxEgaux: result.totauxEgaux, dontInclusDansA: result.dontInclusDansA, ligne2IncluseDansTotal1: result.ligne2IncluseDansTotal1 };
   r__1 = R.present([result1, loc[48]] as const);
@@ -708,7 +698,7 @@ export function testCadreF(testCadreFIn: TestCadreFIn): TestCadreF {
     r;
     R.error("AssertionFailed", loc[53]);
   }
-  testCadreF__1 = (s: Specialite): R.Integer => {
+  testCadreF__1 = (s: bpfCadreFTypes.Specialite): R.Integer => {
                     return s.code;
   };
   if ((!R.eq(loc[55], R.map(testCadreF__1, r.principalesSpecialites), [BigInt(314), BigInt(326), BigInt(315), BigInt(312), BigInt(136)]))) {
@@ -911,3 +901,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Bpf_cadre_f_types.js'

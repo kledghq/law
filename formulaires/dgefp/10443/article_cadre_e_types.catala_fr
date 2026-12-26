@@ -1,0 +1,15 @@
+> Module Bpf_cadre_e_types
+
+## Formulaire n° 10443 (BPF), cadre E : Personnes dispensant des heures de formation, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Bpf_2026_cadre_e) les prend ici,
+de sorte qu'un champ d'application qui choisit le millésime (module de la
+partie, à côté de celui-ci) les donne, et qu'un millésime suivant les prenne
+aussi.
+
+```catala-metadata
+déclaration structure Personnes:
+  donnée personnes contenu entier
+  donnée heures contenu décimal
+```

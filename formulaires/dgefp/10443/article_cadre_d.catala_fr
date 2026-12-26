@@ -1,0 +1,151 @@
+> Module Bpf_cadre_d
+
+> Usage de Bpf_2026_cadre_d
+
+## Formulaire n° 10443 (BPF), cadre D : Bilan financier hors taxes : charges de l'organisme, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Bpf_2026_cadre_d). Un autre millésime est une erreur. MillésimesDisponibles
+donne les millésimes tenus ; un millésime suivant s'ajoute ici, son module
+prenant les mêmes types.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application CadreD:
+  entrée millésime contenu entier
+  entrée charges_de_formation contenu argent
+  entrée salaires_des_formateurs_6411 contenu argent
+  entrée achats_de_formation_604 contenu argent
+  entrée honoraires_de_formation_6226 contenu argent
+  interne champ_2026 contenu optionnel de Bpf_2026_cadre_d.CadreD
+  résultat total_des_charges contenu argent
+  résultat dont_salaires_des_formateurs contenu argent
+  résultat dont_achats_et_honoraires contenu argent
+```
+
+```catala
+champ d'application CadreD:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Bpf_2026_cadre_d.CadreD avec {
+      -- charges_de_formation: charges_de_formation
+      -- salaires_des_formateurs_6411: salaires_des_formateurs_6411
+      -- achats_de_formation_604: achats_de_formation_604
+      -- honoraires_de_formation_6226: honoraires_de_formation_6226
+    }) sinon Absent
+  définition total_des_charges égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_charges
+    -- Absent: impossible
+  définition dont_salaires_des_formateurs égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dont_salaires_des_formateurs
+    -- Absent: impossible
+  définition dont_achats_et_honoraires égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dont_achats_et_honoraires
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ComptesDuCadreD:
+  entrée millésime contenu entier
+  entrée organisme_de_droit_public contenu booléen
+  interne champ_2026 contenu optionnel de Bpf_2026_cadre_d.ComptesDuCadreD
+  résultat salaires_des_formateurs contenu liste de entier
+  résultat achats_de_formation contenu liste de entier
+  résultat honoraires_de_formation contenu liste de entier
+  résultat correspondance_par_le_libellé contenu booléen
+```
+
+```catala
+champ d'application ComptesDuCadreD:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Bpf_2026_cadre_d.ComptesDuCadreD avec {
+      -- organisme_de_droit_public: organisme_de_droit_public
+    }) sinon Absent
+  définition salaires_des_formateurs égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.salaires_des_formateurs
+    -- Absent: impossible
+  définition achats_de_formation égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.achats_de_formation
+    -- Absent: impossible
+  définition honoraires_de_formation égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.honoraires_de_formation
+    -- Absent: impossible
+  définition correspondance_par_le_libellé égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.correspondance_par_le_libellé
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreD:
+  résultat d_2026 contenu CadreD
+  résultat m_2026 contenu Bpf_2026_cadre_d.CadreD
+
+champ d'application TestCadreD:
+  définition d_2026 égal à résultat de CadreD avec {
+    -- millésime: 2026
+    -- charges_de_formation: 30 000 000 €
+    -- salaires_des_formateurs_6411: 30 000 000 €
+    -- achats_de_formation_604: 30 000 000 €
+    -- honoraires_de_formation_6226: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Bpf_2026_cadre_d.CadreD avec {
+    -- charges_de_formation: 30 000 000 €
+    -- salaires_des_formateurs_6411: 30 000 000 €
+    -- achats_de_formation_604: 30 000 000 €
+    -- honoraires_de_formation_6226: 30 000 000 €
+  }
+  assertion d_2026.total_des_charges = m_2026.total_des_charges
+  assertion d_2026.dont_salaires_des_formateurs = m_2026.dont_salaires_des_formateurs
+  assertion d_2026.dont_achats_et_honoraires = m_2026.dont_achats_et_honoraires
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComptesDuCadreD:
+  résultat d_2026 contenu ComptesDuCadreD
+  résultat m_2026 contenu Bpf_2026_cadre_d.ComptesDuCadreD
+
+champ d'application TestComptesDuCadreD:
+  définition d_2026 égal à résultat de ComptesDuCadreD avec {
+    -- millésime: 2026
+    -- organisme_de_droit_public: vrai
+  }
+  définition m_2026 égal à résultat de Bpf_2026_cadre_d.ComptesDuCadreD avec {
+    -- organisme_de_droit_public: vrai
+  }
+  assertion d_2026.salaires_des_formateurs = m_2026.salaires_des_formateurs
+  assertion d_2026.achats_de_formation = m_2026.achats_de_formation
+  assertion d_2026.honoraires_de_formation = m_2026.honoraires_de_formation
+  assertion d_2026.correspondance_par_le_libellé = m_2026.correspondance_par_le_libellé
+```

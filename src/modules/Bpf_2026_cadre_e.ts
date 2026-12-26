@@ -6,8 +6,10 @@ export {
 export type {
   CadreE,
   CadreEIn,
-  Personnes,
 } from '../generated/Bpf_2026_cadre_e.js'
+export type {
+  Personnes,
+} from '../generated/Bpf_cadre_e_types.js'
 
 /** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
 export const formulaire = {
