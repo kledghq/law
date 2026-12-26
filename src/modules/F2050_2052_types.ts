@@ -4,6 +4,7 @@ export {
   CaseDuFormulaire,
   ColonneDeLaCase,
   RoleDeLaCase,
+  RubriqueDesTravaux,
   RubriqueDesVentes,
 } from '../generated/F2050_2052_types.js'
 export type {

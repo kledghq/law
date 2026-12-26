@@ -165,6 +165,14 @@ export const RubriqueDesVentes = {
   Services: (v: R.Unit): RubriqueDesVentes => R.inj("Services", v, 2),
 } as const
 
+export type RubriqueDesTravaux =
+  | R.Enum<"ProductionVendueDeBiens", R.Unit>
+  | R.Enum<"ProductionVendueDeServices", R.Unit>;
+export const RubriqueDesTravaux = {
+  ProductionVendueDeBiens: (v: R.Unit): RubriqueDesTravaux => R.inj("ProductionVendueDeBiens", v, 0),
+  ProductionVendueDeServices: (v: R.Unit): RubriqueDesTravaux => R.inj("ProductionVendueDeServices", v, 1),
+} as const
+
 export interface CaseDuTableau {
   readonly caseDuTableau: CaseDuFormulaire;
   readonly role: RoleDeLaCase;

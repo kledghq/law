@@ -294,6 +294,42 @@ champ d'application CasesDesListes:
       -- Absent: impossible
 ```
 
+ClassementDesTravaux : seul le module du millésime 2026 le tient. Il est pris
+à ce module, pour un millésime que MillésimesDeClassementDesTravaux donne ; un
+autre millésime est une erreur.
+
+```catala-metadata
+déclaration champ d'application MillésimesDeClassementDesTravaux:
+  résultat millésimes contenu liste de entier
+
+déclaration champ d'application ClassementDesTravaux:
+  entrée millésime contenu entier
+  entrée fournit_main_d_œuvre_et_matériaux contenu booléen
+  interne champ_2026 contenu optionnel de F2050_2026_2052.ClassementDesTravaux
+  résultat rubrique contenu F2050_2052_types.RubriqueDesTravaux
+  résultat cases contenu liste de F2050_2052_types.CaseDuFormulaire
+```
+
+```catala
+champ d'application MillésimesDeClassementDesTravaux:
+  définition millésimes égal à [2026]
+
+champ d'application ClassementDesTravaux:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2052.ClassementDesTravaux avec {
+      -- fournit_main_d_œuvre_et_matériaux: fournit_main_d_œuvre_et_matériaux
+    }) sinon Absent
+  définition rubrique égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.rubrique
+    -- Absent: impossible
+  définition cases égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.cases
+    -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -466,4 +502,35 @@ champ d'application TestCasesDesListes:
   assertion d_2026.charges_d_exploitation = m_2026.charges_d_exploitation
   assertion d_2026.produits_financiers = m_2026.produits_financiers
   assertion d_2026.charges_financières = m_2026.charges_financières
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDeClassementDesTravaux:
+  résultat r contenu MillésimesDeClassementDesTravaux
+
+champ d'application TestMillésimesDeClassementDesTravaux:
+  définition r égal à résultat de MillésimesDeClassementDesTravaux
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClassementDesTravaux:
+  résultat d_2026 contenu ClassementDesTravaux
+  résultat m_2026 contenu F2050_2026_2052.ClassementDesTravaux
+
+champ d'application TestClassementDesTravaux:
+  définition d_2026 égal à résultat de ClassementDesTravaux avec {
+    -- millésime: 2026
+    -- fournit_main_d_œuvre_et_matériaux: vrai
+  }
+  définition m_2026 égal à résultat de F2050_2026_2052.ClassementDesTravaux avec {
+    -- fournit_main_d_œuvre_et_matériaux: vrai
+  }
+  assertion d_2026.rubrique = m_2026.rubrique
+  assertion d_2026.cases = m_2026.cases
+  # Une entreprise du bâtiment fournit main-d'œuvre et matériaux : biens, FD et FE.
+  assertion d_2026.rubrique = F2050_2052_types.RubriqueDesTravaux.ProductionVendueDeBiens
+  assertion d_2026.cases = [F2050_2052_types.CaseDuFormulaire.FD; F2050_2052_types.CaseDuFormulaire.FE]
 ```
