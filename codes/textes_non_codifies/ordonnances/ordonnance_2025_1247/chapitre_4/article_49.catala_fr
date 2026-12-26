@@ -299,6 +299,9 @@ déclaration énumération OpérationExonérée:
   -- Timbres contenu booléen
   # Location nue de locaux, ni stationnement ni poursuite d'exploitation.
   -- LocationNue
+  # Location d'un terrain non aménagé, ni stationnement ni poursuite
+  # d'exploitation.
+  -- LocationDeTerrainNonAménagé
 
 déclaration champ d'application Exonération:
   entrée date_appréciation contenu date
@@ -369,6 +372,12 @@ déclaration champ d'application ExigibilitéIntracommunautaire:
   résultat code contenu CodeApplicable
   résultat quinze_du_mois_suivant contenu date
   résultat date_exigibilité contenu date
+  # Moment de l'exigibilité : la facture, au plus tard le 15 du mois suivant
+  # (QuinzeDuMoisSuivant), dans les deux textes.
+  résultat moment contenu Cgi_269.Moment
+  # Taxe exigible à l'encaissement d'un acompte : jamais, dans les deux
+  # textes.
+  résultat acompte_exigible contenu booléen
 
 déclaration champ d'application TaxeDUnEncaissement:
   entrée date_appréciation contenu date
@@ -1279,7 +1288,8 @@ champ d'application AutoliquidationInterne:
 
 Exonérations : 261, 4, 4° a (formation professionnelle continue), 261, 4,
 11° (service universel postal), 261 C, 1° a (crédit), 1° c (dépôts et
-paiements), 2° (assurance), 3° (timbres), 261 D, 2° (location nue) ; options
+paiements), 2° (assurance), 3° (timbres), 261 D, 2° (location nue de locaux
+ou d'un terrain non aménagé) ; options
 des articles 260 B et 260, 2°. À compter de 2027 : L213-93, L213-121,
 L213-137, L213-140, L213-129, L213-123, L231-28 ; options des articles
 L213-134 et L231-27. L'article 15 de l'ordonnance reporte l'abrogation des
@@ -1303,6 +1313,10 @@ champ d'application Exonération:
         { -- date_appréciation: date_appréciation }).texte
         sous forme Cgi_261.Texte.AucunTexte)
     -- LocationNue:
+      non ((résultat de Cgi_261_d.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261_d.Texte.AucunTexte)
+    -- LocationDeTerrainNonAménagé:
       non ((résultat de Cgi_261_d.TexteApplicable avec
         { -- date_appréciation: date_appréciation }).texte
         sous forme Cgi_261_d.Texte.AucunTexte)
@@ -1356,6 +1370,12 @@ champ d'application Exonération:
            -- date_appréciation: date_appréciation
            -- terrain_non_aménagé: faux
            -- activité_étroitement_associée: faux
+           -- usage_agricole: faux }).exonérée
+       -- LocationDeTerrainNonAménagé:
+         (résultat de Cibs_l231_28.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- terrain_non_aménagé: vrai
+           -- activité_étroitement_associée: faux
            -- usage_agricole: faux }).exonérée)
     sinon cgi et
       (selon opération sous forme
@@ -1376,6 +1396,12 @@ champ d'application Exonération:
            -- service_universel_postal: vrai
            -- prestataire_du_service_universel: prestataire }).service_postal_exonéré
        -- LocationNue:
+         (résultat de Cgi_261_d.LocationNue avec {
+           -- date_appréciation: date_appréciation
+           -- stationnement: faux
+           -- poursuite_d_exploitation: faux
+           -- bailleur_participe_aux_résultats: faux }).exonérée
+       -- LocationDeTerrainNonAménagé:
          (résultat de Cgi_261_d.LocationNue avec {
            -- date_appréciation: date_appréciation
            -- stationnement: faux
@@ -1407,6 +1433,7 @@ champ d'application Exonération:
      -- Crédit: vrai
      -- TransfertDArgent contenu recouvrement: vrai
      -- LocationNue: vrai
+     -- LocationDeTerrainNonAménagé: vrai
      -- n'importe quel: faux) et
     (si cibs alors
       (selon opération sous forme
@@ -1414,6 +1441,17 @@ champ d'application Exonération:
          (résultat de Cibs_l231_28.Exonération avec {
            -- date_appréciation: date_appréciation
            -- terrain_non_aménagé: faux
+           -- activité_étroitement_associée: faux
+           -- usage_agricole: faux }).option_possible
+         et (résultat de Cibs_l231_27.Option avec {
+           -- date_appréciation: date_appréciation
+           -- exonérée_par_le_paragraphe: vrai }).option_possible
+       # « L'exonération [...] ne peut être écartée sur option [...] lorsque
+       # la location porte sur un terrain non aménagé » (L231-28).
+       -- LocationDeTerrainNonAménagé:
+         (résultat de Cibs_l231_28.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- terrain_non_aménagé: vrai
            -- activité_étroitement_associée: faux
            -- usage_agricole: faux }).option_possible
          et (résultat de Cibs_l231_27.Option avec {
@@ -1428,6 +1466,15 @@ champ d'application Exonération:
        -- LocationNue:
          (résultat de Cgi_260.LocationDeLocauxNus avec {
            -- date_appréciation: date_appréciation
+           -- preneur_assujetti: vrai
+           -- bail_conclu_depuis_1991: vrai
+           -- bail_mentionne_l_option: faux
+           -- habitation_ou_usage_agricole: faux }).option_possible
+       # Le 2° de l'article 260 vise les locaux nus, non les terrains.
+       -- LocationDeTerrainNonAménagé:
+         (résultat de Cgi_260.OptionLocationNue avec {
+           -- date_appréciation: date_appréciation
+           -- bien: Cgi_260.BienLoué.TerrainNonAménagé
            -- preneur_assujetti: vrai
            -- bail_conclu_depuis_1991: vrai
            -- bail_mentionne_l_option: faux
@@ -1693,6 +1740,30 @@ champ d'application ExigibilitéIntracommunautaire:
         -- facture_délivrée: facture_délivrée
         -- date_facture: date_facture
         -- facture_acompte: facture_acompte }).date_exigibilité
+  # Jusqu'en 2026 : le d du 2 de l'article 269, par le champ Exigibilité de
+  # cet article. À compter de 2027 : l'article L214-3 rend la taxe exigible
+  # « lors de l'émission de la facture », au plus tard le 15 du mois suivant,
+  # « par dérogation aux articles L. 141-2 et L. 214-2 » : la perception
+  # anticipée de l'article L214-2 ne joue pas.
+  définition moment égal à
+    si cibs alors
+      (si (résultat de Cibs_l214_3.TexteApplicable avec
+            { -- date_appréciation: date_appréciation }).texte
+            sous forme Cibs_l214_3.Texte.AucunTexte
+       alors Cgi_269.Moment.FaitGénérateur
+       sinon Cgi_269.Moment.QuinzeDuMoisSuivant)
+    sinon
+      (résultat de Cgi_269.Exigibilité avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cgi_269.Opération.AcquisitionIntracommunautaire
+        -- option_débits: faux }).moment
+  définition acompte_exigible égal à
+    si cibs alors faux
+    sinon cgi et
+      (résultat de Cgi_269.Exigibilité avec {
+        -- date_appréciation: date_appréciation
+        -- opération: Cgi_269.Opération.AcquisitionIntracommunautaire
+        -- option_débits: faux }).acompte_exigible
 ```
 
 Taxe d'un encaissement partiel : article 269, 2 (taxe exigible à
@@ -2887,6 +2958,30 @@ champ d'application TestExonération:
 
 ```catala
 #[test]
+déclaration champ d'application TestExonérationTerrain:
+  résultat veille contenu Exonération
+  résultat janvier contenu Exonération
+  résultat avant contenu Exonération
+
+champ d'application TestExonérationTerrain:
+  # Location d'un terrain non aménagé : exonérée par les deux codes, sans
+  # option (260, 2°, puis L231-28, troisième alinéa).
+  définition veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-31| -- opération: LocationDeTerrainNonAménagé }
+  définition janvier égal à résultat de Exonération avec
+    { -- date_appréciation: |2027-01-01| -- opération: LocationDeTerrainNonAménagé }
+  définition avant égal à résultat de Exonération avec
+    { -- date_appréciation: |2009-12-31| -- opération: LocationDeTerrainNonAménagé }
+  assertion veille.code sous forme CodeGénéralDesImpôts
+  assertion veille.exonérée et non veille.option_possible
+  assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion janvier.exonérée et non janvier.option_possible
+  assertion avant.code sous forme AucunCode et non avant.exonérée
+  assertion non avant.option_possible
+```
+
+```catala
+#[test]
 déclaration champ d'application TestDéductionCarburant:
   résultat essence_veille contenu DéductionCarburant
   résultat essence_janvier contenu DéductionCarburant
@@ -2987,6 +3082,26 @@ champ d'application TestExigibilitéIntracommunautaire:
   assertion janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
   assertion janvier.date_exigibilité = |2027-01-05|
   assertion acompte.date_exigibilité = |2027-02-15|
+  # Le moment, des deux côtés du 1er janvier 2027 : la facture, au plus tard
+  # le 15 du mois suivant ; pas de taxe exigible sur un acompte.
+  assertion veille.moment sous forme Cgi_269.Moment.QuinzeDuMoisSuivant
+  assertion janvier.moment sous forme Cgi_269.Moment.QuinzeDuMoisSuivant
+  assertion non veille.acompte_exigible et non janvier.acompte_exigible
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExigibilitéIntracommunautaireAvant:
+  résultat avant contenu ExigibilitéIntracommunautaire
+
+champ d'application TestExigibilitéIntracommunautaireAvant:
+  # Avant la première rédaction tenue de l'article 269 : aucun code.
+  définition avant égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2012-12-31| -- date_fait_générateur: |2012-12-31|
+    -- facture_délivrée: faux -- date_facture: |2012-12-31|
+    -- facture_acompte: faux -- transfert: faux }
+  assertion avant.code sous forme AucunCode
+  assertion non avant.acompte_exigible
 ```
 
 ```catala
