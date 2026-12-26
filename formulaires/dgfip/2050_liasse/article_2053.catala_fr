@@ -2,6 +2,8 @@
 
 > Usage de F2050_2053_types
 
+> Usage de F2050_2052_types
+
 > Usage de F2050_2025_2053
 
 > Usage de F2050_2026_2053
@@ -303,6 +305,128 @@ champ d'application RenvoisDuCompte:
       -- Absent: impossible
 ```
 
+BénéficeOuPerte : les millésimes n'ont pas les mêmes cases. Celui de 2025
+prend les produits exceptionnels HA, HB, HC et les charges exceptionnelles
+HE, HF, HG, et donne leurs totaux HD et HH ; celui de 2026 prend HD et HH
+eux-mêmes. Le champ prend les cases de chacun : HA à HG doivent être nuls
+en 2026 ; HD et HH sont absents en 2025, présents en 2026 ; total_hd et
+total_hh, les totaux HD et HH que le millésime 2025 donne, sont absents en
+2026. cases_du_2052 donne les cases du tableau n° 2052-SD que le champ de
+chaque millésime prend : produits FR (I), GH (III), GP (V), charges GF
+(II), GI (IV), GU (VI).
+
+```catala-metadata
+déclaration champ d'application BénéficeOuPerte:
+  entrée millésime contenu entier
+  entrée ligne_fr contenu argent
+  entrée ligne_gh contenu argent
+  entrée ligne_gp contenu argent
+  entrée ligne_gf contenu argent
+  entrée ligne_gi contenu argent
+  entrée ligne_gu contenu argent
+  entrée ligne_ha contenu argent
+  entrée ligne_hb contenu argent
+  entrée ligne_hc contenu argent
+  entrée ligne_he contenu argent
+  entrée ligne_hf contenu argent
+  entrée ligne_hg contenu argent
+  entrée ligne_hd contenu optionnel de argent
+  entrée ligne_hh contenu optionnel de argent
+  entrée ligne_hj contenu argent
+  entrée ligne_hk contenu argent
+  interne champ_2025 contenu optionnel de F2050_2025_2053.BénéficeOuPerte
+  interne champ_2026 contenu optionnel de F2050_2026_2053.BénéficeOuPerte
+  résultat cases_du_2052 contenu liste de F2050_2052_types.CaseDuFormulaire
+  résultat total_hd contenu optionnel de argent
+  résultat total_hh contenu optionnel de argent
+  résultat ligne_hi contenu argent
+  résultat ligne_hl contenu argent
+  résultat ligne_hm contenu argent
+  résultat ligne_hn contenu argent
+```
+
+```catala
+champ d'application BénéficeOuPerte:
+  assertion millésime = 2025 ou millésime = 2026
+  assertion millésime != 2025 ou ligne_hd sous forme Absent
+  assertion millésime != 2025 ou ligne_hh sous forme Absent
+  assertion millésime != 2026 ou ligne_hd sous forme Présent
+  assertion millésime != 2026 ou ligne_hh sous forme Présent
+  assertion millésime != 2026 ou (ligne_ha = 0 € et ligne_hb = 0 € et ligne_hc = 0 €
+    et ligne_he = 0 € et ligne_hf = 0 € et ligne_hg = 0 €)
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2050_2025_2053.BénéficeOuPerte avec {
+      -- ligne_fr: ligne_fr
+      -- ligne_gh: ligne_gh
+      -- ligne_gp: ligne_gp
+      -- ligne_gf: ligne_gf
+      -- ligne_gi: ligne_gi
+      -- ligne_gu: ligne_gu
+      -- ligne_ha: ligne_ha
+      -- ligne_hb: ligne_hb
+      -- ligne_hc: ligne_hc
+      -- ligne_he: ligne_he
+      -- ligne_hf: ligne_hf
+      -- ligne_hg: ligne_hg
+      -- ligne_hj: ligne_hj
+      -- ligne_hk: ligne_hk
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2050_2026_2053.BénéficeOuPerte avec {
+      -- ligne_fr: ligne_fr
+      -- ligne_gh: ligne_gh
+      -- ligne_gp: ligne_gp
+      -- ligne_gf: ligne_gf
+      -- ligne_gi: ligne_gi
+      -- ligne_gu: ligne_gu
+      -- ligne_hd: (selon ligne_hd sous forme -- Présent contenu v: v -- Absent: impossible)
+      -- ligne_hh: (selon ligne_hh sous forme -- Présent contenu v: v -- Absent: impossible)
+      -- ligne_hj: ligne_hj
+      -- ligne_hk: ligne_hk
+    }) sinon Absent
+  # Les entrées ligne_fr à ligne_gu du champ de chaque millésime.
+  définition cases_du_2052 égal à
+    [F2050_2052_types.CaseDuFormulaire.FR; F2050_2052_types.CaseDuFormulaire.GH;
+     F2050_2052_types.CaseDuFormulaire.GP; F2050_2052_types.CaseDuFormulaire.GF;
+     F2050_2052_types.CaseDuFormulaire.GI; F2050_2052_types.CaseDuFormulaire.GU]
+  définition total_hd égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Présent contenu r.ligne_hd
+    -- Absent: Absent
+  définition total_hh égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: Présent contenu r.ligne_hh
+    -- Absent: Absent
+  définition ligne_hi égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_hi
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_hi
+      -- Absent: impossible
+  définition ligne_hl égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_hl
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_hl
+      -- Absent: impossible
+  définition ligne_hm égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_hm
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_hm
+      -- Absent: impossible
+  définition ligne_hn égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_hn
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_hn
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -577,4 +701,103 @@ champ d'application TestRenvoisDuCompte:
     -- débuts_du_numéro: [2]
   }
   assertion d_2026.renvois = m_2026.renvois
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBénéficeOuPerte:
+  résultat d_2025 contenu BénéficeOuPerte
+  résultat m_2025 contenu F2050_2025_2053.BénéficeOuPerte
+  résultat d_2026 contenu BénéficeOuPerte
+  résultat m_2026 contenu F2050_2026_2053.BénéficeOuPerte
+
+champ d'application TestBénéficeOuPerte:
+  # Cas courant : 30 000 000 € de produits d'exploitation (FR), 20 000 000 € de
+  # charges (GF), 1 000 € de produits financiers (GP), 500 € de charges
+  # financières (GU), 2 000,40 € de produits exceptionnels sur opérations de
+  # gestion et 300 € de charges, 3 000 000 € d'impôt sur les bénéfices.
+  définition d_2025 égal à résultat de BénéficeOuPerte avec {
+    -- millésime: 2025
+    -- ligne_fr: 30 000 000 €
+    -- ligne_gh: 0 €
+    -- ligne_gp: 1 000 €
+    -- ligne_gf: 20 000 000 €
+    -- ligne_gi: 0 €
+    -- ligne_gu: 500 €
+    -- ligne_ha: 2 000,40 €
+    -- ligne_hb: 0 €
+    -- ligne_hc: 0 €
+    -- ligne_he: 300 €
+    -- ligne_hf: 0 €
+    -- ligne_hg: 0 €
+    -- ligne_hd: Absent
+    -- ligne_hh: Absent
+    -- ligne_hj: 0 €
+    -- ligne_hk: 3 000 000 €
+  }
+  définition m_2025 égal à résultat de F2050_2025_2053.BénéficeOuPerte avec {
+    -- ligne_fr: 30 000 000 €
+    -- ligne_gh: 0 €
+    -- ligne_gp: 1 000 €
+    -- ligne_gf: 20 000 000 €
+    -- ligne_gi: 0 €
+    -- ligne_gu: 500 €
+    -- ligne_ha: 2 000,40 €
+    -- ligne_hb: 0 €
+    -- ligne_hc: 0 €
+    -- ligne_he: 300 €
+    -- ligne_hf: 0 €
+    -- ligne_hg: 0 €
+    -- ligne_hj: 0 €
+    -- ligne_hk: 3 000 000 €
+  }
+  assertion d_2025.total_hd = Présent contenu m_2025.ligne_hd
+  assertion d_2025.total_hh = Présent contenu m_2025.ligne_hh
+  assertion d_2025.ligne_hi = m_2025.ligne_hi
+  assertion d_2025.ligne_hl = m_2025.ligne_hl
+  assertion d_2025.ligne_hm = m_2025.ligne_hm
+  assertion d_2025.ligne_hn = m_2025.ligne_hn
+  assertion d_2025.ligne_hn = 7 002 200 €
+  assertion d_2025.cases_du_2052 = [F2050_2052_types.CaseDuFormulaire.FR;
+    F2050_2052_types.CaseDuFormulaire.GH; F2050_2052_types.CaseDuFormulaire.GP;
+    F2050_2052_types.CaseDuFormulaire.GF; F2050_2052_types.CaseDuFormulaire.GI;
+    F2050_2052_types.CaseDuFormulaire.GU]
+  définition d_2026 égal à résultat de BénéficeOuPerte avec {
+    -- millésime: 2026
+    -- ligne_fr: 30 000 000 €
+    -- ligne_gh: 0 €
+    -- ligne_gp: 1 000 €
+    -- ligne_gf: 20 000 000 €
+    -- ligne_gi: 0 €
+    -- ligne_gu: 500 €
+    -- ligne_ha: 0 €
+    -- ligne_hb: 0 €
+    -- ligne_hc: 0 €
+    -- ligne_he: 0 €
+    -- ligne_hf: 0 €
+    -- ligne_hg: 0 €
+    -- ligne_hd: Présent contenu 2 000,40 €
+    -- ligne_hh: Présent contenu 300 €
+    -- ligne_hj: 0 €
+    -- ligne_hk: 3 000 000 €
+  }
+  définition m_2026 égal à résultat de F2050_2026_2053.BénéficeOuPerte avec {
+    -- ligne_fr: 30 000 000 €
+    -- ligne_gh: 0 €
+    -- ligne_gp: 1 000 €
+    -- ligne_gf: 20 000 000 €
+    -- ligne_gi: 0 €
+    -- ligne_gu: 500 €
+    -- ligne_hd: 2 000,40 €
+    -- ligne_hh: 300 €
+    -- ligne_hj: 0 €
+    -- ligne_hk: 3 000 000 €
+  }
+  assertion d_2026.total_hd sous forme Absent
+  assertion d_2026.total_hh sous forme Absent
+  assertion d_2026.ligne_hi = m_2026.ligne_hi
+  assertion d_2026.ligne_hl = m_2026.ligne_hl
+  assertion d_2026.ligne_hm = m_2026.ligne_hm
+  assertion d_2026.ligne_hn = m_2026.ligne_hn
+  assertion d_2026.ligne_hn = 7 002 200 €
 ```

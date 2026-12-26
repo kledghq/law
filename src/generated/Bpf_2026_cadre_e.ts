@@ -17,28 +17,24 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as bpfCadreETypes from "./Bpf_cadre_e_types.js"
 
-const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 23, 12, 23, 27, ["Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 24, 12, 24, 29, ["Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 83, 37, 85, 50, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 84, 8, 84, 17, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 85, 8, 85, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 86, 39, 88, 47, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 87, 8, 87, 17, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 88, 8, 88, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 96, 12, 96, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 99, 23, 101, 68, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 102, 3, 102, 81, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 103, 3, 103, 83, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
-
-export interface Personnes {
-  readonly personnes: R.Integer;
-  readonly heures: R.Decimal;
-}
+const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 21, 12, 21, 27, ["Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 22, 12, 22, 29, ["Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 81, 37, 83, 50, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 82, 8, 82, 17, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 83, 8, 83, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 84, 39, 86, 47, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 85, 8, 85, 17, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 86, 8, 86, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 94, 12, 94, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 97, 23, 99, 86, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 100, 3, 100, 81, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
+const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_e.catala_fr", 101, 3, 101, 83, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre E : Personnes dispensant des heures de formation"])
 
 export interface CadreE {
-  readonly ligneOrganisme: Personnes;
-  readonly ligneExterieures: Personnes;
+  readonly ligneOrganisme: bpfCadreETypes.Personnes;
+  readonly ligneExterieures: bpfCadreETypes.Personnes;
 }
 
 export interface TestCadreE {
@@ -46,8 +42,8 @@ export interface TestCadreE {
 }
 
 export interface CadreEIn {
-  readonly deLOrganismeIn: Personnes;
-  readonly exterieuresIn: Personnes;
+  readonly deLOrganismeIn: bpfCadreETypes.Personnes;
+  readonly exterieuresIn: bpfCadreETypes.Personnes;
 }
 
 export interface TestCadreEIn {
@@ -56,13 +52,13 @@ export interface TestCadreEIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11];
 
 export function cadreE(cadreEIn: CadreEIn): CadreE {
-  let deLOrganisme!: Personnes;
-  let exterieures!: Personnes;
-  let ligneOrganisme!: Personnes;
-  let ligneOrganisme__1!: R.Option<readonly [Personnes, R.SourcePosition]>;
-  let arg!: readonly [Personnes, R.SourcePosition];
-  let ligneExterieures!: Personnes;
-  let ligneExterieures__1!: R.Option<readonly [Personnes, R.SourcePosition]>;
+  let deLOrganisme!: bpfCadreETypes.Personnes;
+  let exterieures!: bpfCadreETypes.Personnes;
+  let ligneOrganisme!: bpfCadreETypes.Personnes;
+  let ligneOrganisme__1!: R.Option<readonly [bpfCadreETypes.Personnes, R.SourcePosition]>;
+  let arg!: readonly [bpfCadreETypes.Personnes, R.SourcePosition];
+  let ligneExterieures!: bpfCadreETypes.Personnes;
+  let ligneExterieures__1!: R.Option<readonly [bpfCadreETypes.Personnes, R.SourcePosition]>;
   deLOrganisme = cadreEIn.deLOrganismeIn;
   exterieures = cadreEIn.exterieuresIn;
   ligneOrganisme__1 = R.present([{ personnes: deLOrganisme.personnes, heures: R.roundDecimal(deLOrganisme.heures) }, loc[2]] as const);
@@ -138,3 +134,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Bpf_cadre_e_types.js'

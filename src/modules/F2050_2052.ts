@@ -3,7 +3,9 @@
 export {
   casesDesListes,
   casesDuTableau,
+  classementDesTravaux,
   compteDeResultat,
+  millesimesDeClassementDesTravaux,
   millesimesDisponibles,
   rubriquesDesVentes,
 } from '../generated/F2050_2052.js'
@@ -12,8 +14,12 @@ export type {
   CasesDesListesIn,
   CasesDuTableau,
   CasesDuTableauIn,
+  ClassementDesTravaux,
+  ClassementDesTravauxIn,
   CompteDeResultat,
   CompteDeResultatIn,
+  MillesimesDeClassementDesTravaux,
+  MillesimesDeClassementDesTravauxIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
   RubriquesDesVentes,

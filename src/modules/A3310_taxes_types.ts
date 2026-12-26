@@ -3,5 +3,6 @@
 export {
   LigneDeLaPubliciteImprimee,
   LigneDuVehicule,
+  ModeDeDepot,
   TaxeSurLesVehiculesDeTourisme,
 } from '../generated/A3310_taxes_types.js'

@@ -17,120 +17,97 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as releve2067ReleveTypes from "./Releve2067_releve_types.js"
 import * as cgian4_4J from "./Cgian4_4_j.js"
 
-const $P0 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 90, 12, 90, 17, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P1 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 117, 11, 117, 31, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P2 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 120, 11, 120, 18, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P3 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 121, 12, 121, 31, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P4 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 122, 12, 122, 18, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P5 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 124, 12, 124, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P6 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 125, 12, 125, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P7 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 126, 12, 126, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P8 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 127, 12, 127, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P9 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 128, 12, 128, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P10 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 129, 12, 129, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P11 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 130, 12, 130, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P12 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 131, 12, 131, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P13 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 132, 12, 132, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P14 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 134, 12, 134, 28, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P15 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 135, 12, 135, 39, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P16 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 136, 12, 136, 22, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P17 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 138, 12, 138, 44, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P18 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 139, 12, 139, 54, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P19 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 140, 12, 140, 46, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P20 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 141, 12, 141, 56, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P21 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 142, 12, 142, 25, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P22 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 150, 5, 169, 6, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P23 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 176, 41, 176, 75, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P24 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 178, 5, 178, 72, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P25 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 180, 5, 184, 28, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P26 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 188, 5, 189, 65, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P27 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 188, 31, 188, 39, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P28 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 193, 5, 193, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P29 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 195, 5, 195, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P30 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 197, 5, 197, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P31 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 199, 5, 199, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P32 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 201, 5, 201, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P33 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 203, 5, 203, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P34 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 205, 5, 205, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P35 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 207, 5, 207, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P36 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 209, 5, 209, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P37 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 213, 38, 213, 56, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P38 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 214, 49, 214, 78, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P39 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 215, 32, 215, 78, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P40 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 221, 5, 225, 84, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P41 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 225, 18, 225, 83, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P42 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 230, 54, 230, 82, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P43 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 233, 5, 233, 43, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P44 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 239, 5, 240, 82, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P45 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 243, 5, 243, 43, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P46 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 246, 32, 257, 4, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P47 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 258, 35, 258, 45, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P48 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 258, 35, 258, 59, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P49 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 567, 12, 567, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P50 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 573, 23, 607, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P51 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 608, 3, 608, 38, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P52 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 609, 3, 609, 78, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P53 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 609, 13, 609, 78, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P54 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 610, 3, 610, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P55 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 611, 3, 611, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P56 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 612, 3, 612, 40, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P57 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 613, 3, 613, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P58 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 614, 3, 614, 35, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P59 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 615, 3, 615, 59, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P60 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 616, 3, 616, 69, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P61 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 617, 3, 617, 61, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P62 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 618, 3, 618, 71, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P63 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 620, 3, 620, 28, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P64 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 624, 12, 624, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P65 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 630, 23, 649, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P66 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 650, 3, 650, 58, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P67 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 651, 3, 651, 61, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P68 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 652, 3, 652, 32, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P69 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 656, 12, 656, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P70 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 661, 23, 680, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P71 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 681, 3, 681, 39, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P72 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 682, 3, 682, 45, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P73 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 683, 3, 683, 62, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P74 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 684, 3, 684, 72, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P75 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 685, 3, 685, 28, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P76 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 689, 12, 689, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P77 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 695, 23, 714, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P78 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 715, 3, 715, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-const $P79 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 716, 3, 716, 32, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
-
-export interface Personne {
-  readonly ordre: R.Integer;
-  readonly remunerations: R.Money;
-  readonly indemnites: R.Money;
-  readonly avantagesEnNature: R.Money;
-  readonly remboursements: R.Money;
-  readonly fraisDeVoyage: R.Money;
-  readonly vehicules: R.Money;
-  readonly immeubles: R.Money;
-}
-
-export interface Ligne {
-  readonly ordre: R.Integer;
-  readonly colonne1: R.Money;
-  readonly colonne2: R.Money;
-  readonly colonne3: R.Money;
-  readonly colonne4: R.Money;
-  readonly colonne5: R.Money;
-  readonly colonne6: R.Money;
-  readonly colonne7: R.Money;
-  readonly colonne8: R.Money;
-  readonly colonne9: R.Money;
-}
+const $P0 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 58, 12, 58, 17, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P1 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 85, 11, 85, 31, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P2 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 88, 11, 88, 18, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P3 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 89, 12, 89, 31, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P4 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 90, 12, 90, 18, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P5 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 92, 12, 92, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P6 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 93, 12, 93, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P7 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 94, 12, 94, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P8 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 95, 12, 95, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P9 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 96, 12, 96, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P10 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 97, 12, 97, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P11 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 98, 12, 98, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P12 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 99, 12, 99, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P13 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 100, 12, 100, 27, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P14 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 102, 12, 102, 28, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P15 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 103, 12, 103, 39, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P16 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 104, 12, 104, 22, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P17 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 106, 12, 106, 44, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P18 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 107, 12, 107, 54, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P19 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 108, 12, 108, 46, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P20 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 109, 12, 109, 56, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P21 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 110, 12, 110, 25, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P22 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 118, 5, 137, 6, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P23 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 144, 41, 144, 75, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P24 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 146, 5, 146, 72, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P25 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 148, 5, 152, 28, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P26 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 156, 5, 157, 65, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P27 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 156, 31, 156, 39, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P28 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 161, 5, 161, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P29 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 163, 5, 163, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P30 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 165, 5, 165, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P31 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 167, 5, 167, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P32 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 169, 5, 169, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P33 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 171, 5, 171, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P34 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 173, 5, 173, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P35 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 175, 5, 175, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P36 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 177, 5, 177, 70, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P37 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 181, 38, 181, 56, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P38 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 182, 49, 182, 78, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P39 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 183, 32, 183, 78, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P40 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 189, 5, 193, 84, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P41 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 193, 18, 193, 83, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P42 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 198, 54, 198, 82, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P43 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 201, 5, 201, 43, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P44 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 207, 5, 208, 82, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P45 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 211, 5, 211, 43, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P46 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 214, 32, 225, 4, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P47 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 226, 35, 226, 45, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P48 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 226, 35, 226, 59, ["Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P49 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 535, 12, 535, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P50 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 541, 23, 575, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P51 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 576, 3, 576, 38, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P52 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 577, 3, 577, 78, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P53 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 577, 13, 577, 78, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P54 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 578, 3, 578, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P55 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 579, 3, 579, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P56 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 580, 3, 580, 40, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P57 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 581, 3, 581, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P58 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 582, 3, 582, 35, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P59 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 583, 3, 583, 59, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P60 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 584, 3, 584, 69, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P61 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 585, 3, 585, 61, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P62 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 586, 3, 586, 71, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P63 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 588, 3, 588, 28, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P64 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 592, 12, 592, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P65 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 598, 23, 617, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P66 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 618, 3, 618, 58, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P67 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 619, 3, 619, 61, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P68 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 620, 3, 620, 32, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P69 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 624, 12, 624, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P70 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 629, 23, 648, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P71 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 649, 3, 649, 39, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P72 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 650, 3, 650, 45, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P73 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 651, 3, 651, 62, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P74 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 652, 3, 652, 72, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P75 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 653, 3, 653, 28, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P76 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 657, 12, 657, 13, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P77 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 663, 23, 682, 4, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P78 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 683, 3, 683, 42, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
+const $P79 = R.pos("formulaires/dgfip/2067_sd/2026/article_releve.catala_fr", 684, 3, 684, 32, ["Tests", "Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux"])
 
 export interface LigneDuReleve {
-  readonly ligne: Ligne;
+  readonly ligne: releve2067ReleveTypes.Ligne;
 }
 
 export interface ReleveDeFraisGeneraux {
   readonly nombreDePersonnes: R.Integer;
-  readonly lignes: readonly (Ligne)[];
+  readonly lignes: readonly (releve2067ReleveTypes.Ligne)[];
   readonly totalColonne1: R.Money;
   readonly totalColonne2: R.Money;
   readonly totalColonne3: R.Money;
@@ -167,14 +144,14 @@ export interface TestAvantArticle {
 }
 
 export interface LigneDuReleveIn {
-  readonly personneIn: Personne;
+  readonly personneIn: releve2067ReleveTypes.Personne;
 }
 
 export interface ReleveDeFraisGenerauxIn {
   readonly dateClotureIn: R.CDate;
   readonly entrepriseConcerneeIn: boolean;
   readonly effectifIn: R.Integer;
-  readonly personnesIn: readonly (Personne)[];
+  readonly personnesIn: readonly (releve2067ReleveTypes.Personne)[];
   readonly cadeauxIn: R.Money;
   readonly fraisDeReceptionIn: R.Money;
   readonly resultatFiscalIn: R.Money;
@@ -202,8 +179,8 @@ export interface TestAvantArticleIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79];
 
 export function ligneDuReleve(ligneDuReleveIn: LigneDuReleveIn): LigneDuReleve {
-  let personne!: Personne;
-  let ligne!: Ligne;
+  let personne!: releve2067ReleveTypes.Personne;
+  let ligne!: releve2067ReleveTypes.Ligne;
   let c1!: R.Money;
   let c2!: R.Money;
   let c3!: R.Money;
@@ -212,8 +189,8 @@ export function ligneDuReleve(ligneDuReleveIn: LigneDuReleveIn): LigneDuReleve {
   let c7!: R.Money;
   let c8!: R.Money;
   let c5!: R.Money;
-  let ligne__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
-  let arg!: readonly [Ligne, R.SourcePosition];
+  let ligne__1!: R.Option<readonly [releve2067ReleveTypes.Ligne, R.SourcePosition]>;
+  let arg!: readonly [releve2067ReleveTypes.Ligne, R.SourcePosition];
   personne = ligneDuReleveIn.personneIn;
   c1 = R.roundMoney(personne.remunerations);
   c2 = R.roundMoney(personne.indemnites);
@@ -238,7 +215,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
   let dateCloture!: R.CDate;
   let entrepriseConcernee!: boolean;
   let effectif!: R.Integer;
-  let personnes!: readonly (Personne)[];
+  let personnes!: readonly (releve2067ReleveTypes.Personne)[];
   let cadeaux!: R.Money;
   let fraisDeReception!: R.Money;
   let resultatFiscal!: R.Money;
@@ -249,44 +226,44 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
   let beneficeExercicePrecedent!: R.Money;
   let dureeExercice!: R.Integer;
   let dureeExercicePrecedent!: R.Integer;
-  let remunerationGlobale!: ((a0: Personne) => R.Money);
+  let remunerationGlobale!: ((a0: releve2067ReleveTypes.Personne) => R.Money);
   let prorata!: ((a0: R.Money) => R.Money);
   let nombreDePersonnes!: R.Integer;
   let nombreDePersonnes__1!: R.Integer;
   let nombreDePersonnes__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let arg!: any;
-  let retenues!: R.Option<readonly [readonly (Personne)[], R.SourcePosition]>;
-  let retenues__1!: ((a0: Personne) => boolean);
-  let lignes!: readonly (Ligne)[];
-  let lignes__1!: ((a0: Personne) => Ligne);
-  let lignes__2!: readonly (Personne)[];
-  let lignes__3!: R.Option<readonly [readonly (Ligne)[], R.SourcePosition]>;
+  let retenues!: R.Option<readonly [readonly (releve2067ReleveTypes.Personne)[], R.SourcePosition]>;
+  let retenues__1!: ((a0: releve2067ReleveTypes.Personne) => boolean);
+  let lignes!: readonly (releve2067ReleveTypes.Ligne)[];
+  let lignes__1!: ((a0: releve2067ReleveTypes.Personne) => releve2067ReleveTypes.Ligne);
+  let lignes__2!: readonly (releve2067ReleveTypes.Personne)[];
+  let lignes__3!: R.Option<readonly [readonly (releve2067ReleveTypes.Ligne)[], R.SourcePosition]>;
   let totalColonne1!: R.Money;
-  let totalColonne1__1!: ((a0: Ligne) => R.Money);
+  let totalColonne1__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne2!: R.Money;
-  let totalColonne2__1!: ((a0: Ligne) => R.Money);
+  let totalColonne2__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne2__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne3!: R.Money;
-  let totalColonne3__1!: ((a0: Ligne) => R.Money);
+  let totalColonne3__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne3__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne4!: R.Money;
-  let totalColonne4__1!: ((a0: Ligne) => R.Money);
+  let totalColonne4__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne4__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne5!: R.Money;
-  let totalColonne5__1!: ((a0: Ligne) => R.Money);
+  let totalColonne5__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne5__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne6!: R.Money;
-  let totalColonne6__1!: ((a0: Ligne) => R.Money);
+  let totalColonne6__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne6__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne7!: R.Money;
-  let totalColonne7__1!: ((a0: Ligne) => R.Money);
+  let totalColonne7__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne7__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne8!: R.Money;
-  let totalColonne8__1!: ((a0: Ligne) => R.Money);
+  let totalColonne8__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne8__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne9!: R.Money;
-  let totalColonne9__1!: ((a0: Ligne) => R.Money);
+  let totalColonne9__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Money);
   let totalColonne9__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let cadeauxArrondis!: R.Money;
   let cadeauxArrondis__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -294,7 +271,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
   let fraisDeReceptionArrondis__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let obligation!: R.Option<readonly [cgian4_4J.ReleveDesFraisGeneraux, R.SourcePosition]>;
   let result__2!: cgian4_4J.ReleveDesFraisGeneraux;
-  let result2!: ((a0: Personne) => cgian4_4J.Remuneration);
+  let result2!: ((a0: releve2067ReleveTypes.Personne) => cgian4_4J.Remuneration);
   let result1__2!: cgian4_4J.ReleveDesFraisGeneraux;
   let colonne10!: R.Money;
   let colonne10__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -323,7 +300,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
   beneficeExercicePrecedent = releveDeFraisGenerauxIn.beneficeExercicePrecedentIn;
   dureeExercice = releveDeFraisGenerauxIn.dureeExerciceIn;
   dureeExercicePrecedent = releveDeFraisGenerauxIn.dureeExercicePrecedentIn;
-  remunerationGlobale = (p: Personne): R.Money => {
+  remunerationGlobale = (p: releve2067ReleveTypes.Personne): R.Money => {
                           let result!: LigneDuReleve;
                           let result1!: LigneDuReleve;
                           let remunerationGlobale__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -370,15 +347,15 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = nombreDePersonnes__2.value;
     nombreDePersonnes = arg[0];
   }
-  retenues__1 = (m: Personne): boolean => {
-                  let retenues1!: ((a0: Personne) => boolean);
-                  retenues1 = (n: Personne): boolean => {
+  retenues__1 = (m: releve2067ReleveTypes.Personne): boolean => {
+                  let retenues1!: ((a0: releve2067ReleveTypes.Personne) => boolean);
+                  retenues1 = (n: releve2067ReleveTypes.Personne): boolean => {
                                 return ((remunerationGlobale(n) > remunerationGlobale(m)) || ((remunerationGlobale(n) === remunerationGlobale(m)) && (n.ordre < m.ordre)));
                   };
                   return (R.length(R.filter(retenues1, personnes)) < nombreDePersonnes);
   };
   retenues = R.present([R.filter(retenues__1, personnes), loc[25]] as const);
-  lignes__1 = (p__1: Personne): Ligne => {
+  lignes__1 = (p__1: releve2067ReleveTypes.Personne): releve2067ReleveTypes.Ligne => {
                 let result__1!: LigneDuReleve;
                 let result1__1!: LigneDuReleve;
                 result__1 = ligneDuReleve({ personneIn: p__1 });
@@ -400,7 +377,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = lignes__3.value;
     lignes = arg[0];
   }
-  totalColonne1__1 = (l: Ligne): R.Money => {
+  totalColonne1__1 = (l: releve2067ReleveTypes.Ligne): R.Money => {
                        return l.colonne1;
   };
   totalColonne1__2 = R.present([moneyFr.somme(R.map(totalColonne1__1, lignes)), loc[28]] as const);
@@ -411,7 +388,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne1__2.value;
     totalColonne1 = arg[0];
   }
-  totalColonne2__1 = (l__1: Ligne): R.Money => {
+  totalColonne2__1 = (l__1: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__1.colonne2;
   };
   totalColonne2__2 = R.present([moneyFr.somme(R.map(totalColonne2__1, lignes)), loc[29]] as const);
@@ -422,7 +399,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne2__2.value;
     totalColonne2 = arg[0];
   }
-  totalColonne3__1 = (l__2: Ligne): R.Money => {
+  totalColonne3__1 = (l__2: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__2.colonne3;
   };
   totalColonne3__2 = R.present([moneyFr.somme(R.map(totalColonne3__1, lignes)), loc[30]] as const);
@@ -433,7 +410,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne3__2.value;
     totalColonne3 = arg[0];
   }
-  totalColonne4__1 = (l__3: Ligne): R.Money => {
+  totalColonne4__1 = (l__3: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__3.colonne4;
   };
   totalColonne4__2 = R.present([moneyFr.somme(R.map(totalColonne4__1, lignes)), loc[31]] as const);
@@ -444,7 +421,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne4__2.value;
     totalColonne4 = arg[0];
   }
-  totalColonne5__1 = (l__4: Ligne): R.Money => {
+  totalColonne5__1 = (l__4: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__4.colonne5;
   };
   totalColonne5__2 = R.present([moneyFr.somme(R.map(totalColonne5__1, lignes)), loc[32]] as const);
@@ -455,7 +432,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne5__2.value;
     totalColonne5 = arg[0];
   }
-  totalColonne6__1 = (l__5: Ligne): R.Money => {
+  totalColonne6__1 = (l__5: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__5.colonne6;
   };
   totalColonne6__2 = R.present([moneyFr.somme(R.map(totalColonne6__1, lignes)), loc[33]] as const);
@@ -466,7 +443,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne6__2.value;
     totalColonne6 = arg[0];
   }
-  totalColonne7__1 = (l__6: Ligne): R.Money => {
+  totalColonne7__1 = (l__6: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__6.colonne7;
   };
   totalColonne7__2 = R.present([moneyFr.somme(R.map(totalColonne7__1, lignes)), loc[34]] as const);
@@ -477,7 +454,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne7__2.value;
     totalColonne7 = arg[0];
   }
-  totalColonne8__1 = (l__7: Ligne): R.Money => {
+  totalColonne8__1 = (l__7: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__7.colonne8;
   };
   totalColonne8__2 = R.present([moneyFr.somme(R.map(totalColonne8__1, lignes)), loc[35]] as const);
@@ -488,7 +465,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = totalColonne8__2.value;
     totalColonne8 = arg[0];
   }
-  totalColonne9__1 = (l__8: Ligne): R.Money => {
+  totalColonne9__1 = (l__8: releve2067ReleveTypes.Ligne): R.Money => {
                        return l__8.colonne9;
   };
   totalColonne9__2 = R.present([moneyFr.somme(R.map(totalColonne9__1, lignes)), loc[36]] as const);
@@ -515,7 +492,7 @@ export function releveDeFraisGeneraux(releveDeFraisGenerauxIn: ReleveDeFraisGene
     arg = fraisDeReceptionArrondis__1.value;
     fraisDeReceptionArrondis = arg[0];
   }
-  result2 = (p__2: Personne): cgian4_4J.Remuneration => {
+  result2 = (p__2: releve2067ReleveTypes.Personne): cgian4_4J.Remuneration => {
               return { rang: p__2.ordre, montant: remunerationGlobale(p__2) };
   };
   result__2 = cgian4_4J.releveDesFraisGeneraux({ dateAppreciationIn: dateCloture, entrepriseConcerneeIn: entrepriseConcernee, effectifIn: effectif, remunerationsIn: R.map(result2, personnes), fraisDeVoyageIn: totalColonne6, vehiculesEtImmeublesIn: (totalColonne7 + totalColonne8), cadeauxIn: cadeauxArrondis, fraisDeReceptionIn: fraisDeReceptionArrondis });
@@ -585,7 +562,7 @@ export function testCinqPersonnes(testCinqPersonnesIn: TestCinqPersonnesIn): Tes
   let result1!: ReleveDeFraisGeneraux;
   let r__1!: R.Option<readonly [ReleveDeFraisGeneraux, R.SourcePosition]>;
   let arg!: readonly [ReleveDeFraisGeneraux, R.SourcePosition];
-  let testCinqPersonnes__1!: ((a0: Ligne) => R.Integer);
+  let testCinqPersonnes__1!: ((a0: releve2067ReleveTypes.Ligne) => R.Integer);
   result = releveDeFraisGeneraux({ dateClotureIn: R.date(2026, 12, 31), entrepriseConcerneeIn: true, effectifIn: BigInt(12), personnesIn: [{ ordre: BigInt(1), remunerations: BigInt(8000040), indemnites: BigInt(100000), avantagesEnNature: BigInt(240000), remboursements: BigInt(0), fraisDeVoyage: BigInt(300050), vehicules: BigInt(600000), immeubles: BigInt(0) }, { ordre: BigInt(2), remunerations: BigInt(5000000), indemnites: BigInt(0), avantagesEnNature: BigInt(0), remboursements: BigInt(0), fraisDeVoyage: BigInt(0), vehicules: BigInt(0), immeubles: BigInt(0) }, { ordre: BigInt(3), remunerations: BigInt(6000000), indemnites: BigInt(0), avantagesEnNature: BigInt(0), remboursements: BigInt(50000), fraisDeVoyage: BigInt(0), vehicules: BigInt(0), immeubles: BigInt(1200000) }, { ordre: BigInt(4), remunerations: BigInt(5500000), indemnites: BigInt(0), avantagesEnNature: BigInt(0), remboursements: BigInt(0), fraisDeVoyage: BigInt(0), vehicules: BigInt(0), immeubles: BigInt(0) }, { ordre: BigInt(5), remunerations: BigInt(5000000), indemnites: BigInt(0), avantagesEnNature: BigInt(0), remboursements: BigInt(0), fraisDeVoyage: BigInt(0), vehicules: BigInt(0), immeubles: BigInt(0) }, { ordre: BigInt(6), remunerations: BigInt(3000000), indemnites: BigInt(0), avantagesEnNature: BigInt(0), remboursements: BigInt(0), fraisDeVoyage: BigInt(0), vehicules: BigInt(0), immeubles: BigInt(0) }], cadeauxIn: BigInt(200049), fraisDeReceptionIn: BigInt(450000), resultatFiscalIn: BigInt(15000000), plusValuesDeCessionIn: BigInt(2000000), moinsValuesDeCessionIn: BigInt(500000), deficitsAnterieursImputesIn: BigInt(1000000), depensesExercicePrecedentIn: BigInt(45000000), beneficeExercicePrecedentIn: BigInt(18000000), dureeExerciceIn: BigInt(12), dureeExercicePrecedentIn: BigInt(18) });
   result1 = { nombreDePersonnes: result.nombreDePersonnes, lignes: result.lignes, totalColonne1: result.totalColonne1, totalColonne2: result.totalColonne2, totalColonne3: result.totalColonne3, totalColonne4: result.totalColonne4, totalColonne5: result.totalColonne5, totalColonne6: result.totalColonne6, totalColonne7: result.totalColonne7, totalColonne8: result.totalColonne8, totalColonne9: result.totalColonne9, cadeauxArrondis: result.cadeauxArrondis, fraisDeReceptionArrondis: result.fraisDeReceptionArrondis, colonne10: result.colonne10, totalDesDepensesDeLExercice: result.totalDesDepensesDeLExercice, totalDesDepensesDeLExercicePrecedent: result.totalDesDepensesDeLExercicePrecedent, beneficesImposablesDeLExercice: result.beneficesImposablesDeLExercice, beneficesImposablesDeLExercicePrecedent: result.beneficesImposablesDeLExercicePrecedent, releveRequis: result.releveRequis };
   r__1 = R.present([result1, loc[50]] as const);
@@ -600,7 +577,7 @@ export function testCinqPersonnes(testCinqPersonnesIn: TestCinqPersonnesIn): Tes
     r;
     R.error("AssertionFailed", loc[51]);
   }
-  testCinqPersonnes__1 = (l: Ligne): R.Integer => {
+  testCinqPersonnes__1 = (l: releve2067ReleveTypes.Ligne): R.Integer => {
                            return l.ordre;
   };
   if ((!R.eq(loc[53], R.map(testCinqPersonnes__1, r.lignes), [BigInt(1), BigInt(2), BigInt(3), BigInt(4), BigInt(5)]))) {
@@ -1083,3 +1060,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Releve2067_releve_types.js'

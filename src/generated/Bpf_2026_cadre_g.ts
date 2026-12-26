@@ -17,39 +17,35 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as bpfCadreGTypes from "./Bpf_cadre_g_types.js"
 
-const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 30, 12, 30, 19, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 32, 12, 32, 29, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 34, 12, 34, 34, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 58, 29, 60, 55, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 59, 8, 59, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 60, 8, 60, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 63, 39, 63, 62, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 65, 5, 65, 49, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 73, 12, 73, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 76, 23, 78, 44, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 79, 3, 79, 65, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 80, 3, 80, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P12 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 81, 3, 81, 37, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P13 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 85, 12, 85, 27, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P14 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 86, 12, 86, 25, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P15 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 87, 12, 87, 16, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P16 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 91, 37, 93, 35, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P17 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 94, 3, 94, 46, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P18 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 95, 3, 95, 55, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P19 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 97, 35, 99, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P20 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 100, 3, 100, 48, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P21 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 101, 3, 101, 53, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P22 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 102, 26, 104, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-const $P23 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 105, 3, 105, 40, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
-
-export interface Ligne {
-  readonly stagiaires: R.Integer;
-  readonly heures: R.Decimal;
-}
+const $P0 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 27, 12, 27, 19, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P1 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 29, 12, 29, 29, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P2 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 31, 12, 31, 34, ["Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P3 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 55, 29, 57, 55, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P4 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 56, 8, 56, 18, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P5 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 57, 8, 57, 14, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P6 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 60, 39, 60, 62, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P7 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 62, 5, 62, 49, ["Notice", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P8 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 70, 12, 70, 13, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P9 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 73, 23, 75, 44, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P10 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 76, 3, 76, 65, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P11 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 77, 3, 77, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P12 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 78, 3, 78, 37, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P13 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 82, 12, 82, 27, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P14 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 83, 12, 83, 25, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P15 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 84, 12, 84, 16, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P16 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 88, 37, 90, 35, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P17 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 91, 3, 91, 46, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P18 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 92, 3, 92, 55, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P19 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 94, 35, 96, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P20 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 97, 3, 97, 48, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P21 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 98, 3, 98, 53, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P22 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 99, 26, 101, 32, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
+const $P23 = R.pos("formulaires/dgefp/10443/2026/article_cadre_g.catala_fr", 102, 3, 102, 40, ["Tests", "Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation"])
 
 export interface CadreG {
-  readonly ligne5: Ligne;
+  readonly ligne5: bpfCadreGTypes.Ligne;
   readonly stagiairesRequis: boolean;
   readonly coherentAvecLigne10: boolean;
 }
@@ -65,7 +61,7 @@ export interface TestLigne10SansStagiaires {
 }
 
 export interface CadreGIn {
-  readonly formationsConfieesIn: Ligne;
+  readonly formationsConfieesIn: bpfCadreGTypes.Ligne;
   readonly produitsLigne10In: R.Money;
 }
 
@@ -78,10 +74,10 @@ export interface TestLigne10SansStagiairesIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23];
 
 export function cadreG(cadreGIn: CadreGIn): CadreG {
-  let formationsConfiees!: Ligne;
+  let formationsConfiees!: bpfCadreGTypes.Ligne;
   let produitsLigne10!: R.Money;
-  let ligne5!: Ligne;
-  let ligne5__1!: R.Option<readonly [Ligne, R.SourcePosition]>;
+  let ligne5!: bpfCadreGTypes.Ligne;
+  let ligne5__1!: R.Option<readonly [bpfCadreGTypes.Ligne, R.SourcePosition]>;
   let arg!: any;
   let stagiairesRequis!: boolean;
   let stagiairesRequis__1!: R.Option<readonly [boolean, R.SourcePosition]>;
@@ -296,3 +292,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Bpf_cadre_g_types.js'

@@ -1,0 +1,321 @@
+> Module Remb2573_demande
+
+> Usage de Remb2573_demande_types
+
+> Usage de Remb2573_2026_demande
+
+## Formulaire n° 2573-SD, demande : Demande de remboursement, transfert et reversement de créances, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Remb2573_2026_demande). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Remb2573_demande_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application LigneDeDemande:
+  entrée millésime contenu entier
+  entrée créance contenu Remb2573_demande_types.Créance
+  interne champ_2026 contenu optionnel de Remb2573_2026_demande.LigneDeDemande
+  résultat cas contenu Remb2573_demande_types.CasDeRemboursement
+  résultat remboursable contenu booléen
+  résultat début contenu date
+  résultat fin contenu date
+  résultat jours contenu entier
+  résultat intérêt contenu argent
+  résultat ligne contenu Remb2573_demande_types.LigneRemplie
+```
+
+```catala
+champ d'application LigneDeDemande:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Remb2573_2026_demande.LigneDeDemande avec {
+      -- créance: créance
+    }) sinon Absent
+  définition cas égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.cas
+    -- Absent: impossible
+  définition remboursable égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.remboursable
+    -- Absent: impossible
+  définition début égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.début
+    -- Absent: impossible
+  définition fin égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.fin
+    -- Absent: impossible
+  définition jours égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.jours
+    -- Absent: impossible
+  définition intérêt égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.intérêt
+    -- Absent: impossible
+  définition ligne égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Demande:
+  entrée millésime contenu entier
+  entrée créances contenu liste de Remb2573_demande_types.Créance
+  entrée imputations contenu liste de Remb2573_demande_types.Imputation
+  interne champ_2026 contenu optionnel de Remb2573_2026_demande.Demande
+  résultat lignes contenu liste de Remb2573_demande_types.LigneRemplie
+  résultat total_des_remboursements_demandés contenu argent
+  résultat total_à_utiliser contenu argent
+  résultat créances_non_remboursables contenu entier
+  résultat lignes_au_delà_du_cadre contenu booléen
+```
+
+```catala
+champ d'application Demande:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Remb2573_2026_demande.Demande avec {
+      -- créances: créances
+      -- imputations: imputations
+    }) sinon Absent
+  définition lignes égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent: impossible
+  définition total_des_remboursements_demandés égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_remboursements_demandés
+    -- Absent: impossible
+  définition total_à_utiliser égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_à_utiliser
+    -- Absent: impossible
+  définition créances_non_remboursables égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.créances_non_remboursables
+    -- Absent: impossible
+  définition lignes_au_delà_du_cadre égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.lignes_au_delà_du_cadre
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Cession:
+  entrée millésime contenu entier
+  entrée lignes contenu liste de Remb2573_demande_types.LigneDeCession
+  interne champ_2026 contenu optionnel de Remb2573_2026_demande.Cession
+  résultat cession_possible contenu booléen
+  résultat total_des_cessions contenu argent
+  résultat lignes_au_delà_du_cadre contenu booléen
+```
+
+```catala
+champ d'application Cession:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Remb2573_2026_demande.Cession avec {
+      -- lignes: lignes
+    }) sinon Absent
+  définition cession_possible égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.cession_possible
+    -- Absent: impossible
+  définition total_des_cessions égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_cessions
+    -- Absent: impossible
+  définition lignes_au_delà_du_cadre égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.lignes_au_delà_du_cadre
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Transferts:
+  entrée millésime contenu entier
+  entrée lignes contenu liste de Remb2573_demande_types.LigneDeTransfert
+  interne champ_2026 contenu optionnel de Remb2573_2026_demande.Transferts
+  résultat total_des_transferts contenu argent
+  résultat lignes_au_delà_du_cadre contenu booléen
+```
+
+```catala
+champ d'application Transferts:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Remb2573_2026_demande.Transferts avec {
+      -- lignes: lignes
+    }) sinon Absent
+  définition total_des_transferts égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_transferts
+    -- Absent: impossible
+  définition lignes_au_delà_du_cadre égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.lignes_au_delà_du_cadre
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Reversements:
+  entrée millésime contenu entier
+  entrée lignes contenu liste de Remb2573_demande_types.LigneDeReversement
+  interne champ_2026 contenu optionnel de Remb2573_2026_demande.Reversements
+  résultat total_des_reversements contenu argent
+  résultat total_des_intérêts_de_retard contenu argent
+  résultat lignes_au_delà_du_cadre contenu booléen
+```
+
+```catala
+champ d'application Reversements:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Remb2573_2026_demande.Reversements avec {
+      -- lignes: lignes
+    }) sinon Absent
+  définition total_des_reversements égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_reversements
+    -- Absent: impossible
+  définition total_des_intérêts_de_retard égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_intérêts_de_retard
+    -- Absent: impossible
+  définition lignes_au_delà_du_cadre égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.lignes_au_delà_du_cadre
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDeDemande:
+  résultat d_2026 contenu LigneDeDemande
+  résultat m_2026 contenu Remb2573_2026_demande.LigneDeDemande
+
+champ d'application TestLigneDeDemande:
+  définition d_2026 égal à résultat de LigneDeDemande avec {
+    -- millésime: 2026
+    -- créance: Remb2573_demande_types.Créance { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- année_d_origine: 2 -- période_d_imputation_échue: vrai -- motif: Remb2573_demande_types.Motif.AucunMotif -- procédure: Remb2573_demande_types.Procédure.AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-06-30| -- montant: 30 000 000 € -- date_de_la_demande: |2026-06-30| -- clôture_de_l_exercice_de_l_option: |2026-06-30| -- taux_de_l_intérêt_légal: 0,5 }
+  }
+  définition m_2026 égal à résultat de Remb2573_2026_demande.LigneDeDemande avec {
+    -- créance: Remb2573_demande_types.Créance { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- année_d_origine: 2 -- période_d_imputation_échue: vrai -- motif: Remb2573_demande_types.Motif.AucunMotif -- procédure: Remb2573_demande_types.Procédure.AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-06-30| -- montant: 30 000 000 € -- date_de_la_demande: |2026-06-30| -- clôture_de_l_exercice_de_l_option: |2026-06-30| -- taux_de_l_intérêt_légal: 0,5 }
+  }
+  assertion d_2026.cas = m_2026.cas
+  assertion d_2026.remboursable = m_2026.remboursable
+  assertion d_2026.début = m_2026.début
+  assertion d_2026.fin = m_2026.fin
+  assertion d_2026.jours = m_2026.jours
+  assertion d_2026.intérêt = m_2026.intérêt
+  assertion d_2026.ligne = m_2026.ligne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDemande:
+  résultat d_2026 contenu Demande
+  résultat m_2026 contenu Remb2573_2026_demande.Demande
+
+champ d'application TestDemande:
+  définition d_2026 égal à résultat de Demande avec {
+    -- millésime: 2026
+    -- créances: [Remb2573_demande_types.Créance { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- année_d_origine: 2 -- période_d_imputation_échue: vrai -- motif: Remb2573_demande_types.Motif.AucunMotif -- procédure: Remb2573_demande_types.Procédure.AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-06-30| -- montant: 30 000 000 € -- date_de_la_demande: |2026-06-30| -- clôture_de_l_exercice_de_l_option: |2026-06-30| -- taux_de_l_intérêt_légal: 0,5 }]
+    -- imputations: [Remb2573_demande_types.Imputation { -- montant_à_utiliser: 30 000 000 € -- date_de_l_échéance: |2026-06-30| }]
+  }
+  définition m_2026 égal à résultat de Remb2573_2026_demande.Demande avec {
+    -- créances: [Remb2573_demande_types.Créance { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- année_d_origine: 2 -- période_d_imputation_échue: vrai -- motif: Remb2573_demande_types.Motif.AucunMotif -- procédure: Remb2573_demande_types.Procédure.AucuneProcédure -- date_d_ouverture_de_la_procédure: |2026-06-30| -- montant: 30 000 000 € -- date_de_la_demande: |2026-06-30| -- clôture_de_l_exercice_de_l_option: |2026-06-30| -- taux_de_l_intérêt_légal: 0,5 }]
+    -- imputations: [Remb2573_demande_types.Imputation { -- montant_à_utiliser: 30 000 000 € -- date_de_l_échéance: |2026-06-30| }]
+  }
+  assertion d_2026.lignes = m_2026.lignes
+  assertion d_2026.total_des_remboursements_demandés = m_2026.total_des_remboursements_demandés
+  assertion d_2026.total_à_utiliser = m_2026.total_à_utiliser
+  assertion d_2026.créances_non_remboursables = m_2026.créances_non_remboursables
+  assertion d_2026.lignes_au_delà_du_cadre = m_2026.lignes_au_delà_du_cadre
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCession:
+  résultat d_2026 contenu Cession
+  résultat m_2026 contenu Remb2573_2026_demande.Cession
+
+champ d'application TestCession:
+  définition d_2026 égal à résultat de Cession avec {
+    -- millésime: 2026
+    -- lignes: [Remb2573_demande_types.LigneDeCession { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- date_de_clôture: |2026-06-30| -- date_de_cession: |2026-06-30| -- montant: 30 000 000 € }]
+  }
+  définition m_2026 égal à résultat de Remb2573_2026_demande.Cession avec {
+    -- lignes: [Remb2573_demande_types.LigneDeCession { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- date_de_clôture: |2026-06-30| -- date_de_cession: |2026-06-30| -- montant: 30 000 000 € }]
+  }
+  assertion d_2026.cession_possible = m_2026.cession_possible
+  assertion d_2026.total_des_cessions = m_2026.total_des_cessions
+  assertion d_2026.lignes_au_delà_du_cadre = m_2026.lignes_au_delà_du_cadre
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransferts:
+  résultat d_2026 contenu Transferts
+  résultat m_2026 contenu Remb2573_2026_demande.Transferts
+
+champ d'application TestTransferts:
+  définition d_2026 égal à résultat de Transferts avec {
+    -- millésime: 2026
+    -- lignes: [Remb2573_demande_types.LigneDeTransfert { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- date_de_clôture: |2026-06-30| -- date_du_transfert: |2026-06-30| -- montant: 30 000 000 € }]
+  }
+  définition m_2026 égal à résultat de Remb2573_2026_demande.Transferts avec {
+    -- lignes: [Remb2573_demande_types.LigneDeTransfert { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- date_de_clôture: |2026-06-30| -- date_du_transfert: |2026-06-30| -- montant: 30 000 000 € }]
+  }
+  assertion d_2026.total_des_transferts = m_2026.total_des_transferts
+  assertion d_2026.lignes_au_delà_du_cadre = m_2026.lignes_au_delà_du_cadre
+```
+
+```catala
+#[test]
+déclaration champ d'application TestReversements:
+  résultat d_2026 contenu Reversements
+  résultat m_2026 contenu Remb2573_2026_demande.Reversements
+
+champ d'application TestReversements:
+  définition d_2026 égal à résultat de Reversements avec {
+    -- millésime: 2026
+    -- lignes: [Remb2573_demande_types.LigneDeReversement { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- date_de_clôture: |2026-06-30| -- date_du_transfert: |2026-06-30| -- montant: 30 000 000 € -- intérêt_de_retard: 30 000 000 € }]
+  }
+  définition m_2026 égal à résultat de Remb2573_2026_demande.Reversements avec {
+    -- lignes: [Remb2573_demande_types.LigneDeReversement { -- nature: Remb2573_demande_types.NatureDeLaCréance.AgricultureBiologique -- date_de_clôture: |2026-06-30| -- date_du_transfert: |2026-06-30| -- montant: 30 000 000 € -- intérêt_de_retard: 30 000 000 € }]
+  }
+  assertion d_2026.total_des_reversements = m_2026.total_des_reversements
+  assertion d_2026.total_des_intérêts_de_retard = m_2026.total_des_intérêts_de_retard
+  assertion d_2026.lignes_au_delà_du_cadre = m_2026.lignes_au_delà_du_cadre
+```

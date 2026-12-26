@@ -1,5 +1,7 @@
 > Module Releve2067_2026_releve
 
+> Usage de Releve2067_releve_types
+
 > Usage de Cgian4_4_j
 
 ## Formulaire n° 2067-SD 2026, relevé : Relevé de frais généraux
@@ -51,43 +53,9 @@ nature (article 82 du code), la règle pratique de l'exercice précédent pour
 désigner les personnes, et le choix d'un cadeau hors objets publicitaires.
 
 ```catala-metadata
-déclaration structure Personne:
-  # Ordre de la personne dans la liste donnée (départage les égalités).
-  donnée ordre contenu entier
-  # Colonne 1 : montant des rémunérations de toute nature (notice ②).
-  donnée rémunérations contenu argent
-  # Colonne 2 : montant des indemnités et allocations diverses (notice ③).
-  donnée indemnités contenu argent
-  # Colonne 3 : valeur des avantages en nature (notice ④).
-  donnée avantages_en_nature contenu argent
-  # Colonne 4 : montant des remboursements de dépenses à caractère
-  # personnel (notice ⑤).
-  donnée remboursements contenu argent
-  # Colonne 6 : frais de voyage et de déplacement (notice ⑥).
-  donnée frais_de_voyage contenu argent
-  # Colonne 7 : dépenses et charges afférentes aux véhicules et autres
-  # biens (notice ⑦).
-  donnée véhicules contenu argent
-  # Colonne 8 : dépenses et charges afférentes aux immeubles non affectés à
-  # l'exploitation (notice ⑧).
-  donnée immeubles contenu argent
-
-# Une ligne du cadre A, colonnes 1 à 9, en euros.
-déclaration structure Ligne:
-  donnée ordre contenu entier
-  donnée colonne_1 contenu argent
-  donnée colonne_2 contenu argent
-  donnée colonne_3 contenu argent
-  donnée colonne_4 contenu argent
-  donnée colonne_5 contenu argent
-  donnée colonne_6 contenu argent
-  donnée colonne_7 contenu argent
-  donnée colonne_8 contenu argent
-  donnée colonne_9 contenu argent
-
 déclaration champ d'application LigneDuRelevé:
-  entrée personne contenu Personne
-  résultat ligne contenu Ligne
+  entrée personne contenu Releve2067_releve_types.Personne
+  résultat ligne contenu Releve2067_releve_types.Ligne
 
 déclaration champ d'application RelevéDeFraisGénéraux:
   # Clôture de l'exercice du relevé (date d'appréciation de l'article 4 J).
@@ -96,7 +64,7 @@ déclaration champ d'application RelevéDeFraisGénéraux:
   # ou passible de l'impôt sur les sociétés.
   entrée entreprise_concernée contenu booléen
   entrée effectif contenu entier
-  entrée personnes contenu liste de Personne
+  entrée personnes contenu liste de Releve2067_releve_types.Personne
   # Colonne 10, cadre B : cadeaux (hors objets publicitaires d'au plus 73 €
   # par bénéficiaire) et frais de réception.
   entrée cadeaux contenu argent
@@ -114,12 +82,12 @@ déclaration champ d'application RelevéDeFraisGénéraux:
   entrée bénéfice_exercice_précédent contenu argent
   entrée durée_exercice contenu entier
   entrée durée_exercice_précédent contenu entier
-  interne rémunération_globale contenu argent dépend de p contenu Personne
-  interne retenues contenu liste de Personne
+  interne rémunération_globale contenu argent dépend de p contenu Releve2067_releve_types.Personne
+  interne retenues contenu liste de Releve2067_releve_types.Personne
   interne obligation contenu Cgian4_4_j.RelevéDesFraisGénéraux
   interne prorata contenu argent dépend de montant contenu argent
   résultat nombre_de_personnes contenu entier
-  résultat lignes contenu liste de Ligne
+  résultat lignes contenu liste de Releve2067_releve_types.Ligne
   # Ligne « TOTAUX » du cadre A, colonnes 1 à 9.
   résultat total_colonne_1 contenu argent
   résultat total_colonne_2 contenu argent
@@ -155,7 +123,7 @@ champ d'application LigneDuRelevé:
     soit c7 égal à arrondi de personne.véhicules dans
     soit c8 égal à arrondi de personne.immeubles dans
     soit c5 égal à c1 + c2 + c3 + c4 dans
-    Ligne {
+    Releve2067_releve_types.Ligne {
       -- ordre: personne.ordre
       -- colonne_1: c1
       -- colonne_2: c2
@@ -575,22 +543,22 @@ champ d'application TestCinqPersonnes:
     -- entreprise_concernée: vrai
     -- effectif: 12
     -- personnes: [
-      Personne { -- ordre: 1 -- rémunérations: 80 000,40 € -- indemnités: 1 000 €
+      Releve2067_releve_types.Personne { -- ordre: 1 -- rémunérations: 80 000,40 € -- indemnités: 1 000 €
         -- avantages_en_nature: 2 400 € -- remboursements: 0 € -- frais_de_voyage: 3 000,50 €
         -- véhicules: 6 000 € -- immeubles: 0 € };
-      Personne { -- ordre: 2 -- rémunérations: 50 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 2 -- rémunérations: 50 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
         -- véhicules: 0 € -- immeubles: 0 € };
-      Personne { -- ordre: 3 -- rémunérations: 60 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 3 -- rémunérations: 60 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 500 € -- frais_de_voyage: 0 €
         -- véhicules: 0 € -- immeubles: 12 000 € };
-      Personne { -- ordre: 4 -- rémunérations: 55 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 4 -- rémunérations: 55 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
         -- véhicules: 0 € -- immeubles: 0 € };
-      Personne { -- ordre: 5 -- rémunérations: 50 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 5 -- rémunérations: 50 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
         -- véhicules: 0 € -- immeubles: 0 € };
-      Personne { -- ordre: 6 -- rémunérations: 30 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 6 -- rémunérations: 30 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
         -- véhicules: 0 € -- immeubles: 0 € }
     ]
@@ -632,7 +600,7 @@ champ d'application TestNonRequis:
     -- entreprise_concernée: vrai
     -- effectif: 0
     -- personnes: [
-      Personne { -- ordre: 1 -- rémunérations: 48 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 1 -- rémunérations: 48 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 5 000 €
         -- véhicules: 0 € -- immeubles: 0 € }
     ]
@@ -663,7 +631,7 @@ champ d'application TestDixPersonnesGrandsMontants:
     -- entreprise_concernée: vrai
     -- effectif: 201
     -- personnes: [
-      Personne { -- ordre: 1 -- rémunérations: 30 000 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 1 -- rémunérations: 30 000 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
         -- véhicules: 0 € -- immeubles: 25 000 000 € }
     ]
@@ -697,7 +665,7 @@ champ d'application TestAvantArticle:
     -- entreprise_concernée: vrai
     -- effectif: 3
     -- personnes: [
-      Personne { -- ordre: 1 -- rémunérations: 400 000 € -- indemnités: 0 €
+      Releve2067_releve_types.Personne { -- ordre: 1 -- rémunérations: 400 000 € -- indemnités: 0 €
         -- avantages_en_nature: 0 € -- remboursements: 0 € -- frais_de_voyage: 0 €
         -- véhicules: 0 € -- immeubles: 0 € }
     ]

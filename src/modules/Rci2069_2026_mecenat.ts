@@ -4,10 +4,12 @@ export {
   listeDesBeneficiaires,
 } from '../generated/Rci2069_2026_mecenat.js'
 export type {
-  Don,
   ListeDesBeneficiaires,
   ListeDesBeneficiairesIn,
 } from '../generated/Rci2069_2026_mecenat.js'
+export type {
+  Don,
+} from '../generated/Rci2069_mecenat_types.js'
 
 /** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
 export const formulaire = {

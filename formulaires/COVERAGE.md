@@ -6,7 +6,7 @@ Catala of the part computes or describes them. Written by
 stale. The rule (what counts as a box, when it is covered) is in
 [README.md](README.md#coverage).
 
-Total: 4028 of 4067 boxes (99 %).
+Total: 3929 of 4067 boxes (96 %).
 
 | Form | Millésime | Parts in Catala | Boxes | In Catala | % |
 |---|---|---|---|---|---|
@@ -28,18 +28,18 @@ Total: 4028 of 4067 boxes (99 %).
 | [2050-LIASSE](dgfip/2050_liasse/2025/README.md) | 2025 | 20 of 20 | 843 | 843 | 100 |
 | [2065-SD](dgfip/2065_sd/2026/README.md) | 2026 | 2 of 2 | 0 | 0 | – |
 | [2065-SD](dgfip/2065_sd/2025/README.md) | 2025 | 2 of 2 | 0 | 0 | – |
-| [2067-SD](dgfip/2067_sd/2026/README.md) | 2026 | 1 of 1 | 14 | 14 | 100 |
+| [2067-SD](dgfip/2067_sd/2026/README.md) | 2026 | 1 of 1 | 14 | 8 | 57 |
 | [2069-A-SD](dgfip/2069_a_sd/2026/README.md) | 2026 | 1 of 1 | 138 | 99 | 71 |
-| [2069-RCI-SD](dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 48 | 100 |
+| [2069-RCI-SD](dgfip/2069_rci_sd/2026/README.md) | 2026 | 2 of 2 | 48 | 10 | 20 |
 | [2494-SD](dgfip/2494_sd/2026/README.md) | 2026 | 1 of 1 | 3 | 3 | 100 |
 | [2502-SD](dgfip/2502_sd/2026/README.md) | 2026 | 1 of 1 | 29 | 29 | 100 |
 | [2502-SD](dgfip/2502_sd/2025/README.md) | 2025 | 1 of 1 | 29 | 29 | 100 |
-| [2561](dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 83 | 100 |
+| [2561](dgfip/2561/2026/README.md) | 2026 | 1 of 1 | 83 | 54 | 65 |
 | [2571-SD](dgfip/2571_sd/2026/README.md) | 2026 | 1 of 1 | 23 | 23 | 100 |
 | [2571-SD](dgfip/2571_sd/2025/README.md) | 2025 | 1 of 1 | 22 | 22 | 100 |
 | [2572-SD](dgfip/2572_sd/2026/README.md) | 2026 | 1 of 1 | 102 | 102 | 100 |
 | [2572-SD](dgfip/2572_sd/2025/README.md) | 2025 | 1 of 1 | 83 | 83 | 100 |
-| [2573-SD](dgfip/2573_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 26 | 100 |
+| [2573-SD](dgfip/2573_sd/2026/README.md) | 2026 | 1 of 1 | 26 | 0 | 0 |
 | [2777-SD](dgfip/2777_sd/2026/README.md) | 2026 | 1 of 1 | 78 | 78 | 100 |
 | [3310-A-SD](dgfip/3310_a_sd/2026/README.md) | 2026 | 1 of 1 | 96 | 96 | 100 |
 | [3310-A-SD](dgfip/3310_a_sd/2025/README.md) | 2025 | 1 of 1 | 96 | 96 | 100 |
@@ -153,8 +153,9 @@ Total: 4028 of 4067 boxes (99 %).
   - in Catala: QR, QT, QS, AB, CO, DC, DF, DK, DG, DH, DI, DL, DP, DQ, DD, DO, EA, CL, CQ, CZ, CC, CY, GH, GI, HA, HF, HK, HD, HE, HG, HH, HI, HL, HJ, IL, JK, MM, NP, NQ, OP, 10, PP, PW, PN, QE, QG, QI, PQ, PY, QA, QB, QC, QD, PS, PR, PF, QF, QH, PG, AAA, AAB, AAC, AAD, AAE, AAF, AAG, AAH, AAI, PU, 11, RY, ABB, ABC, 12, TJ, 13, SF, TG
 ### 2561 2026
 
-- [feuillet n° 2561](dgfip/2561/2026/article_feuillet.catala_fr) (in Catala): 83 of 83 boxes
-  - in Catala: ZM, ZN, ZO, AB, ZP, AQ, ZQ, BO, ZR, AG, CR, AI, ZS, AH, ZT, BR, ZX, ZW, ZZ, ZY, ZC, AC, ZD, CU, ZE, AE, ZF, ZG, AF, ZH, ZI, CT, ZJ, AW, AR, AZ, AS, BA, BW, KR, AY, KS, BJ, BB, AN, AK, BN, BP, BC, BV, BQ, BT, BS, BD, DQ, BE, BU, BF, BI, BX, BH, BZ, BM, CV, AV, CX, AX, CY, AT, JA, AP, JB, BG, AJ, AM, AA, AL, AD, BK, KB, BL, KC, KA
+- [feuillet n° 2561](dgfip/2561/2026/article_feuillet.catala_fr) (in Catala): 54 of 83 boxes
+  - in Catala: AB, AQ, AH, BR, AC, AF, AW, AR, AZ, AS, BA, BW, KR, AY, KS, BJ, BB, AN, AK, BN, BP, BC, BV, BQ, BT, BS, DQ, BE, BU, BF, BI, BX, BH, BZ, BM, CV, AV, CX, AX, CY, AT, JA, AP, JB, BG, AJ, AM, AA, AL, AD, KB, BL, KC, KA
+  - not: ZM, ZN, ZO, ZP, ZQ, BO, ZR, AG, CR, AI, ZS, ZT, ZX, ZW, ZZ, ZY, ZC, ZD, CU, ZE, AE, ZF, ZG, ZH, ZI, CT, ZJ, BD, BK
 ### 2494-SD 2026
 
 - [déclaration](dgfip/2494_sd/2026/article_declaration.catala_fr) (in Catala): 3 of 3 boxes
@@ -212,18 +213,20 @@ Total: 4028 of 4067 boxes (99 %).
 - [état](dgfip/das2_t_sd/2026/article_etat.catala_fr) (in Catala): 0 of 0 boxes
 ### 2067-SD 2026
 
-- [relevé](dgfip/2067_sd/2026/article_releve.catala_fr) (in Catala): 14 of 14 boxes
-  - in Catala: colonne 1, colonne 2, colonne 3, colonne 4, colonne 5, colonne 6, colonne 7, colonne 8, colonne 9, colonne 10, total des dépenses de l'exercice, total des dépenses de l'exercice précédent, bénéfices imposables de l'exercice, bénéfices imposables de l'exercice précédent
+- [relevé](dgfip/2067_sd/2026/article_releve.catala_fr) (in Catala): 8 of 14 boxes
+  - in Catala: colonne 1, colonne 5, colonne 9, colonne 10, total des dépenses de l'exercice, total des dépenses de l'exercice précédent, bénéfices imposables de l'exercice, bénéfices imposables de l'exercice précédent
+  - not: colonne 2, colonne 3, colonne 4, colonne 6, colonne 7, colonne 8
 ### 2573-SD 2026
 
-- [demande](dgfip/2573_sd/2026/article_demande.catala_fr) (in Catala): 26 of 26 boxes
-  - in Catala: I – nature de la créance, I – année d'origine de la créance, I – nature de la procédure, I – date d'ouverture de la procédure, I – montant de l'intérêt légal, I – montant du remboursement demandé, I – motif de la demande, I – typologie d'impôt ou taxe, I – montant à utiliser, I – date de l'échéance, II – SIREN de la société tête de groupe, II – date de clôture de l'exercice de détermination de la créance, II – date de cession de la créance, II – SIREN de la société à l'origine de la créance, II – montant de la cession, III – SIREN de la société absorbante, III – nature du crédit, III – date de clôture de l'exercice, III – date du transfert de la créance, III – SIREN de la société à l'origine de la créance, III – montant du transfert, IV – nature du crédit, IV – date de clôture de l'exercice, IV – date du transfert de la créance, IV – montant du reversement, IV – intérêt de retard
+- [demande](dgfip/2573_sd/2026/article_demande.catala_fr) (in Catala): 0 of 26 boxes
+  - not: I – nature de la créance, I – année d'origine de la créance, I – nature de la procédure, I – date d'ouverture de la procédure, I – montant de l'intérêt légal, I – montant du remboursement demandé, I – motif de la demande, I – typologie d'impôt ou taxe, I – montant à utiliser, I – date de l'échéance, II – SIREN de la société tête de groupe, II – date de clôture de l'exercice de détermination de la créance, II – date de cession de la créance, II – SIREN de la société à l'origine de la créance, II – montant de la cession, III – SIREN de la société absorbante, III – nature du crédit, III – date de clôture de l'exercice, III – date du transfert de la créance, III – SIREN de la société à l'origine de la créance, III – montant du transfert, IV – nature du crédit, IV – date de clôture de l'exercice, IV – date du transfert de la créance, IV – montant du reversement, IV – intérêt de retard
 ### 2069-RCI-SD 2026
 
-- [cadres I et II](dgfip/2069_rci_sd/2026/article_credits.catala_fr) (in Catala): 39 of 39 boxes
-  - in Catala: flotte de vélos, mécénat, consentis à des organismes dont le siège est situé au sein de l'Union européenne, versés aux fédérations ou unions d'organismes, compétitivité et l'emploi, dont montant préfinancé, rémunérations versées n'excédant pas 2,5 SMIC, rémunérations éligibles à la majoration, quote-part de crédit d'impôt résultant de la participation, collectivités d'outre-mer et en Nouvelle-Calédonie, logement locatif intermédiaire, rachat du capital d'une société par ses salariés, production déléguée, production d'œuvres audiovisuelles, production exécutive, spectacles vivants, représentations théâtrales, rénovation énergétique des bâtiments à usage tertiaire, haute valeur environnementale, industrie verte, prêt avance mutation, carburants d'aviation durables, valeurs mobilières, investissement en Corse, crédit d'impôt recherche, dépenses exposées dans des exploitations situées dans les DOM, recherche collaborative, prêt à taux zéro mobilité, crédit d'impôt famille, agriculture biologique, œuvres phonographiques, métiers d'art, jeux vidéo, œuvres musicales, Éco-PTZ, prêt à taux zéro renforcé, remplacement temporaire de l'exploitant agricole, outre-mer dans le secteur productif, outre-mer dans le secteur du logement social
-- [annexe, cadre III](dgfip/2069_rci_sd/2026/article_mecenat.catala_fr) (in Catala): 9 of 9 boxes
-  - in Catala: nom du bénéficiaire, adresse du bénéficiaire, identification du bénéficiaire, montant des dons, date de versement, nom de l'intermédiaire, adresse de l'intermédiaire, identification de l'intermédiaire, valeur de la contrepartie
+- [cadres I et II](dgfip/2069_rci_sd/2026/article_credits.catala_fr) (in Catala): 10 of 39 boxes
+  - in Catala: mécénat, consentis à des organismes dont le siège est situé au sein de l'Union européenne, versés aux fédérations ou unions d'organismes, compétitivité et l'emploi, dont montant préfinancé, rémunérations versées n'excédant pas 2,5 SMIC, rémunérations éligibles à la majoration, quote-part de crédit d'impôt résultant de la participation, crédit d'impôt recherche, dépenses exposées dans des exploitations situées dans les DOM
+  - not: flotte de vélos, collectivités d'outre-mer et en Nouvelle-Calédonie, logement locatif intermédiaire, rachat du capital d'une société par ses salariés, production déléguée, production d'œuvres audiovisuelles, production exécutive, spectacles vivants, représentations théâtrales, rénovation énergétique des bâtiments à usage tertiaire, haute valeur environnementale, industrie verte, prêt avance mutation, carburants d'aviation durables, valeurs mobilières, investissement en Corse, recherche collaborative, prêt à taux zéro mobilité, crédit d'impôt famille, agriculture biologique, œuvres phonographiques, métiers d'art, jeux vidéo, œuvres musicales, Éco-PTZ, prêt à taux zéro renforcé, remplacement temporaire de l'exploitant agricole, outre-mer dans le secteur productif, outre-mer dans le secteur du logement social
+- [annexe, cadre III](dgfip/2069_rci_sd/2026/article_mecenat.catala_fr) (in Catala): 0 of 9 boxes
+  - not: nom du bénéficiaire, adresse du bénéficiaire, identification du bénéficiaire, montant des dons, date de versement, nom de l'intermédiaire, adresse de l'intermédiaire, identification de l'intermédiaire, valeur de la contrepartie
 ### 2069-A-SD 2026
 
 - [cadres I à VIII](dgfip/2069_a_sd/2026/article_credits.catala_fr) (in Catala): 99 of 138 boxes

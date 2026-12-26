@@ -1,5 +1,7 @@
 > Module Rcm2777_2026_declaration
 
+> Usage de Rcm2777_declaration_types
+
 > Usage de Cgi_117_quater
 
 > Usage de Cgi_125_a
@@ -74,216 +76,6 @@ déclaration se dépose dans les quinze jours qui suivent le mois du paiement
 (articles 1671 C et 1678 quater).
 
 ```catala-metadata
-déclaration énumération NatureDuPaiement:
-  # Revenus distribués (dividendes) : article 117 quater, ligne EA.
-  -- RevenusDistribués
-  # Intérêts, arrérages et produits de toute nature : article 125 A, ligne AB.
-  -- Intérêts
-
-déclaration structure Paiement:
-  donnée nature contenu NatureDuPaiement
-  donnée date_paiement contenu date
-  # Montant brut soumis au prélèvement forfaitaire (0 € si dispensé).
-  donnée base_prélèvement contenu argent
-  # Montant brut soumis aux contributions sociales (0 € si non dues).
-  donnée base_contributions contenu argent
-
-# Les lignes « BASE IMPOSABLE | TAUX | CODE | IMPÔT » dont l'impôt est la
-# base multipliée par un taux : celui que la ligne imprime ou celui de
-# l'article qu'elle applique.
-déclaration énumération LigneÀTaux:
-  # Cadre 1 : « Intérêts, arrérages et produits de toute nature » 12,8 %.
-  -- AB
-  # « Produits versés dans un État ou territoire non coopératif » 75 %.
-  -- CO
-  # « Produits d'épargne solidaire de partage » 5 %.
-  -- DC
-  # Cadre 2, primes versées avant le 27-09-17, bons émis à compter du 01-01-90 « de moins de 4 ans » 35 %.
-  -- DE
-  # « de 4 à moins de 8 ans » 15 %.
-  -- DF
-  # « de 8 ans et plus » 7,5 %.
-  -- DK
-  # bons émis entre le 01-01-83 et le 31-12-89 « de moins de 2 ans » 45 %.
-  -- DG
-  # « de 2 à moins de 4 ans » 25 %.
-  -- DH
-  # « de 4 à moins de 6 ans » 15 %.
-  -- DI
-  # « de 6 ans et plus » 7,5 %.
-  -- DL
-  # primes versées à compter du 27-09-17, bons de 6 ou 8 ans et plus, 7,5 %.
-  -- DP
-  # primes versées à compter du 27-09-17, « autres cas » 12,8 %.
-  -- DQ
-  # « Primes versées à compter du 10-10-19 pour les bons émis avant le 01-01-83 » 7,5 %.
-  -- DD
-  # Produits bénéficiant à des personnes d'un État ou territoire non coopératif, 75 %.
-  -- DO
-  # Cadre 3 : « Revenus distribués » 12,8 %.
-  -- EA
-  # Cadre 4 : « Autres produits soumis à prélèvements » ….. %.
-  -- CL
-  # Cadre 6 : bons de caisse, « bénéficiaires personnes morales » 15 %.
-  -- GH
-  # « bénéficiaires personnes physiques » 12,8 %.
-  -- GI
-  # Cadre 7 : « Personnes morales » 75 %.
-  -- HA
-  # « Personnes physiques » 75 %.
-  -- HF
-  # « Personnes morales » 25 %.
-  -- HK
-  # « Dividendes et autres revenus distribués (taux légaux en France) – Personnes morales » 15 %.
-  -- HD
-  # « – Personnes physiques » 12,8 %.
-  -- HE
-  # Cadre 10, CSG : « entre le 01-01-1997 et le 31-12-1997 » 3,4 %.
-  -- PP
-  # « entre le 01-01-1998 et le 31-12-2004 » 7,5 %.
-  -- PW
-  # « entre le 01-01-2005 et le 31-12-2017 » 8,2 %.
-  -- PN
-  # « entre le 01-01-2018 et le 31-12-2018 » 9,9 %.
-  -- QE
-  # « depuis le 01-01-2019 » 9,2 %.
-  -- QG
-  # « depuis le 01-01-2026 » 10,6 %.
-  -- QI
-  # Prélèvement social : « avant le 01-01-2011 » 2 %.
-  -- PY
-  # « entre le 01-01-2011 et le 30-09-2011 » 2,2 %.
-  -- QA
-  # « entre le 01-10-2011 et le 30-06-2012 » 3,4 %.
-  -- QB
-  # « entre le 01-07-2012 et le 31-12-2012 » 5,4 %.
-  -- QC
-  # « entre le 01-01-2013 et le 31-12-2018 » 4,5 %.
-  -- QD
-  # Contribution additionnelle : « entre le 01-07-2004 et le 31-12-2018 » 0,3 %.
-  -- PR
-  # Contribution additionnelle 1,1 % : « entre le 01-01-2009 et le 31-12-2012 ».
-  -- PF
-  # Prélèvement de solidarité « entre le 01-01-2013 et le 31-12-2018 » 2 %.
-  -- QF
-  # Prélèvement de solidarité « depuis le 01-01-2019 » 7,5 %.
-  -- QH
-  # CRDS 0,5 % : « Intérêts sur livrets ».
-  -- AAA
-  # « Revenus obligataires ».
-  -- AAB
-  # « Revenus distribués entrant dans le champ de l'article 117 quater du CGI ».
-  -- AAC
-  # « Produits des plans et comptes épargne logement (PEL et CEL) ».
-  -- AAD
-  # « Gains sur plans d'épargne en actions (PEA et PEA-PME) ».
-  -- AAE
-  # « Produits de la participation ou de l'épargne salariale (PEE, PEI, Perco) ».
-  -- AAF
-  # « Produits des contrats de capitalisation ou assimilés multi-supports ou en UC ».
-  -- AAG
-  # « Produits des contrats de capitalisation ou assimilés en euros ».
-  -- AAH
-  # « Autres produits ».
-  -- AAI
-
-# Une base portée par le déclarant sur une ligne à taux (elle s'ajoute, pour
-# AB, EA, QG, QI, QH, AAC et AAI, aux bases tirées des paiements).
-déclaration structure BaseDeLigne:
-  donnée ligne contenu LigneÀTaux
-  donnée base contenu argent
-
-# Cadre 5 : les quatre lignes de la retenue sur les bénéfices des sociétés
-# étrangères, CQ (25 %), CZ (taux conventionnel), CC (12,8 %), CY (taux
-# conventionnel).
-déclaration énumération LigneDuCadre5:
-  -- CQ
-  -- CZ
-  -- CC
-  -- CY
-
-déclaration structure BénéficesDeSociétéÉtrangère:
-  donnée ligne contenu LigneDuCadre5
-  # « Bénéfices et plus-values retenus pour l'assiette de l'IS (A) »
-  donnée a contenu argent
-  # « Bénéfices et plus-values de l'exercice, non compris dans la base de
-  # l'IS (B) »
-  donnée b contenu argent
-  # « IS dû pour l'exercice (C) »
-  donnée c contenu argent
-  # « Bénéfices ou plus-values antérieurs, compris dans la base de l'IS (D) »
-  donnée d contenu argent
-  # Le taux conventionnel des lignes CZ et CY (ignoré pour CQ et CC).
-  donnée taux_conventionnel contenu décimal
-
-# Cadre 7 : une ligne « Dividendes et autres revenus distribués supportant
-# une retenue à la source inférieure au taux légal en application des
-# conventions internationales » (5 %, 10 %, 12 %, 12,5 %, 15 %, 20 % ou un
-# taux à indiquer).
-déclaration structure RetenueConventionnelle:
-  donnée personne_physique contenu booléen
-  donnée taux contenu décimal
-  donnée base contenu argent
-
-# Cadre 9 B : une ligne A à E du tableau des régularisations au titre des
-# formulaires 5000 et 5001.
-déclaration structure RégularisationAuTitreDesFormulaires5000:
-  # « Déclaration n° 2777 du mois de versement » (Mois, Année).
-  donnée mois_de_versement contenu date
-  # « A- RÉGULARISATION HORS PFU »
-  donnée hors_pfu contenu argent
-  # « B- RÉGULARISATION PFU »
-  donnée pfu contenu argent
-
-# Cadre « Paiement » : la ligne A, B ou C servie.
-déclaration énumération Déclaration2777:
-  # « A – Déclaration mensuelle (cadres 11, 12 et 13 non servis) »
-  -- Mensuelle
-  # « B – Déclaration d'acompte (cadre 11 servi) », celle de septembre,
-  # déposée au 15 octobre.
-  -- DéclarationDAcompte
-  # « C – Déclaration de régularisation », « Déclaration n° 2777 de janvier
-  # N (au titre de décembre N – 1) ».
-  -- RégularisationDeJanvier
-  # « Déclaration n° 2777 de février N (au titre de janvier N) ».
-  -- RégularisationDeFévrier
-
-# Cadre « Demande de report ou de remboursement ».
-déclaration énumération DemandeSurCrédit:
-  -- AucuneDemande
-  # « demande le report du crédit » (QT).
-  -- Report
-  # « demande le remboursement de la somme de [...] € » (QS).
-  -- Remboursement
-
-# Les zones de texte de la déclaration, que le déclarant recopie : Catala
-# n'a pas de type texte, elles ne sont que nommées ici.
-déclaration énumération MentionÀRecopier:
-  # Identification du redevable : « DÉNOMINATION ».
-  -- Dénomination
-  # « ADRESSE DU SIÈGE SOCIAL ».
-  -- AdresseDuSiègeSocial
-  # « ADRESSE DU PRINCIPAL ÉTABLISSEMENT ».
-  -- AdresseDuPrincipalÉtablissement
-  # « NOM DU DESTINATAIRE ET ADRESSE DE CORRESPONDANCE ».
-  -- NomDuDestinataireEtAdresseDeCorrespondance
-  # « Indiquez votre numéro de téléphone ».
-  -- Téléphone
-  # « N° SIREN DU PRINCIPAL ÉTABLISSEMENT ».
-  -- Siren
-  # « ADRESSE COURRIEL DE CONTACT ».
-  -- AdresseCourriel
-  # Demande de report ou de remboursement : « Nom ou dénomination ou personne
-  # ayant qualité pour agir ».
-  -- NomDuDemandeur
-  # « Compte : BIC », « IBAN », « Titulaire du compte », « Date »,
-  # « Signature ».
-  -- Bic
-  -- Iban
-  -- TitulaireDuCompte
-  -- DateDeLaDemande
-  -- Signature
-
 déclaration champ d'application Déclaration:
   # « Déclaration relative au mois de » : un jour du mois au cours duquel
   # les revenus ont été payés (les taux des articles appliqués sont ceux de
@@ -291,11 +83,11 @@ déclaration champ d'application Déclaration:
   entrée mois_déclaré contenu date
   # La ligne du cadre « Paiement » servie, et « Versement de l'acompte dû au
   # 15 octobre » coché pour l'acompte.
-  entrée ligne_servie contenu Déclaration2777
-  entrée paiements contenu liste de Paiement
-  entrée bases contenu liste de BaseDeLigne
-  entrée cadre_5 contenu liste de BénéficesDeSociétéÉtrangère
-  entrée retenues_conventionnelles contenu liste de RetenueConventionnelle
+  entrée ligne_servie contenu Rcm2777_declaration_types.Déclaration2777
+  entrée paiements contenu liste de Rcm2777_declaration_types.Paiement
+  entrée bases contenu liste de Rcm2777_declaration_types.BaseDeLigne
+  entrée cadre_5 contenu liste de Rcm2777_declaration_types.BénéficesDeSociétéÉtrangère
+  entrée retenues_conventionnelles contenu liste de Rcm2777_declaration_types.RetenueConventionnelle
   # HL : « Dont montant des sommes visées au 1 de l'article 119 bis A du CGI
   # et retenues y afférentes ».
   entrée montant_hl contenu argent
@@ -305,7 +97,7 @@ déclaration champ d'application Déclaration:
   entrée montant_hj contenu argent
   # JK : crédit des déclarations précédentes non remboursé.
   entrée montant_jk contenu argent
-  entrée régularisations_5000 contenu liste de RégularisationAuTitreDesFormulaires5000
+  entrée régularisations_5000 contenu liste de Rcm2777_declaration_types.RégularisationAuTitreDesFormulaires5000
   # MM, NP, NQ : régularisations PFU, hors PFU, personnes morales.
   entrée montant_mm contenu argent
   entrée montant_np contenu argent
@@ -327,15 +119,15 @@ déclaration champ d'application Déclaration:
   entrée versé_abc contenu argent
   entrée versé_abd contenu argent
   entrée crédit_tc contenu argent
-  entrée demande contenu DemandeSurCrédit
+  entrée demande contenu Rcm2777_declaration_types.DemandeSurCrédit
   interne somme_prélèvement contenu argent
-    dépend de nature contenu NatureDuPaiement
+    dépend de nature contenu Rcm2777_declaration_types.NatureDuPaiement
   interne somme_contributions contenu argent
-    dépend de nature contenu NatureDuPaiement
+    dépend de nature contenu Rcm2777_declaration_types.NatureDuPaiement
   interne somme_csg contenu argent dépend de depuis_2026 contenu booléen
   interne somme_solidarité contenu argent
-  interne base_déclarée contenu argent dépend de ligne contenu LigneÀTaux
-  interne taux contenu décimal dépend de ligne contenu LigneÀTaux
+  interne base_déclarée contenu argent dépend de ligne contenu Rcm2777_declaration_types.LigneÀTaux
+  interne taux contenu décimal dépend de ligne contenu Rcm2777_declaration_types.LigneÀTaux
   interne taux_125_a contenu décimal
   interne taux_117_quater contenu décimal
   interne retenue_personnes_physiques contenu décimal
@@ -346,8 +138,8 @@ déclaration champ d'application Déclaration:
   interne taux_solidarité contenu décimal
   interne taux_crds contenu décimal
   interne taux_acompte_prélèvements contenu décimal
-  interne base_du_cadre_5 contenu argent dépend de ligne contenu LigneDuCadre5
-  interne taux_du_cadre_5 contenu décimal dépend de ligne contenu LigneDuCadre5
+  interne base_du_cadre_5 contenu argent dépend de ligne contenu Rcm2777_declaration_types.LigneDuCadre5
+  interne taux_du_cadre_5 contenu décimal dépend de ligne contenu Rcm2777_declaration_types.LigneDuCadre5
   interne retenues_conventionnelles_de contenu argent
     dépend de personne_physique contenu booléen
   interne avant_imputation contenu argent
@@ -960,7 +752,7 @@ toutes les autres lignes nulles, au jour du dernier paiement (le 1er janvier
 
 ```catala-metadata
 déclaration champ d'application DéclarationMensuelle:
-  entrée paiements contenu liste de Paiement
+  entrée paiements contenu liste de Rcm2777_declaration_types.Paiement
   interne d contenu Déclaration
   résultat base_ab contenu argent
   résultat ab contenu argent
@@ -3117,7 +2909,7 @@ déclaration champ d'application TestDividendeSasu:
 champ d'application TestDividendeSasu:
   # Dividende de 10 000 € versé le 15 juin 2026 au président d'une SASU.
   définition r égal à résultat de DéclarationMensuelle avec {
-    -- paiements: [ Paiement {
+    -- paiements: [ Rcm2777_declaration_types.Paiement {
       -- nature: RevenusDistribués -- date_paiement: |2026-06-15|
       -- base_prélèvement: 10 000 € -- base_contributions: 10 000 € } ] }
   assertion r.ea = 1 280 € et r.il = 1 280 € et r.op = 1 280 €
@@ -3134,10 +2926,10 @@ champ d'application TestArrondisEtDispense:
   # compte courant.
   définition r égal à résultat de DéclarationMensuelle avec {
     -- paiements: [
-      Paiement {
+      Rcm2777_declaration_types.Paiement {
         -- nature: RevenusDistribués -- date_paiement: |2025-12-31|
         -- base_prélèvement: 0 € -- base_contributions: 1 234,49 € };
-      Paiement {
+      Rcm2777_declaration_types.Paiement {
         -- nature: Intérêts -- date_paiement: |2025-12-31|
         -- base_prélèvement: 100,50 € -- base_contributions: 100,50 € } ] }
   assertion r.base_ea = 0 € et r.ea = 0 €
@@ -3157,11 +2949,11 @@ déclaration champ d'application TestAvant2019EtGrosMontants:
 
 champ d'application TestAvant2019EtGrosMontants:
   définition avant égal à résultat de DéclarationMensuelle avec {
-    -- paiements: [ Paiement {
+    -- paiements: [ Rcm2777_declaration_types.Paiement {
       -- nature: RevenusDistribués -- date_paiement: |2018-12-31|
       -- base_prélèvement: 1 000 € -- base_contributions: 1 000 € } ] }
   définition gros égal à résultat de DéclarationMensuelle avec {
-    -- paiements: [ Paiement {
+    -- paiements: [ Rcm2777_declaration_types.Paiement {
       -- nature: RevenusDistribués -- date_paiement: |2026-01-01|
       -- base_prélèvement: 30 000 000 € -- base_contributions: 30 000 000 € } ] }
   assertion avant.ea = 128 € et avant.pq = 0 € et avant.pg = 0 €
@@ -3184,53 +2976,53 @@ champ d'application TestToutesLesLignes:
     -- ligne_servie: Mensuelle
     -- paiements: []
     -- bases: [
-      BaseDeLigne { -- ligne: AB -- base: 1 000 € };
-      BaseDeLigne { -- ligne: CO -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DC -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DE -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DF -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DK -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DG -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DH -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DI -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DL -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DP -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DQ -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DD -- base: 1 000 € };
-      BaseDeLigne { -- ligne: DO -- base: 1 000 € };
-      BaseDeLigne { -- ligne: EA -- base: 1 000 € };
-      BaseDeLigne { -- ligne: CL -- base: 1 000 € };
-      BaseDeLigne { -- ligne: GH -- base: 1 000 € };
-      BaseDeLigne { -- ligne: GI -- base: 1 000 € };
-      BaseDeLigne { -- ligne: HA -- base: 1 000 € };
-      BaseDeLigne { -- ligne: HF -- base: 1 000 € };
-      BaseDeLigne { -- ligne: HK -- base: 1 000 € };
-      BaseDeLigne { -- ligne: HD -- base: 1 000 € };
-      BaseDeLigne { -- ligne: HE -- base: 1 000 € };
-      BaseDeLigne { -- ligne: PP -- base: 1 000 € };
-      BaseDeLigne { -- ligne: PW -- base: 1 000 € };
-      BaseDeLigne { -- ligne: PN -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QE -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QG -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QI -- base: 1 000 € };
-      BaseDeLigne { -- ligne: PY -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QA -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QB -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QC -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QD -- base: 1 000 € };
-      BaseDeLigne { -- ligne: PR -- base: 1 000 € };
-      BaseDeLigne { -- ligne: PF -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QF -- base: 1 000 € };
-      BaseDeLigne { -- ligne: QH -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAA -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAB -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAC -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAD -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAE -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAF -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAG -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAH -- base: 1 000 € };
-      BaseDeLigne { -- ligne: AAI -- base: 1 000 € } ]
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AB -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: CO -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DC -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DE -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DF -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DK -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DG -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DH -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DI -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DL -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DP -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DQ -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DD -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: DO -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: EA -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: CL -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: GH -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: GI -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: HA -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: HF -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: HK -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: HD -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: HE -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: PP -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: PW -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: PN -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QE -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QG -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QI -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: PY -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QA -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QB -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QC -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QD -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: PR -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: PF -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QF -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: QH -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAA -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAB -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAC -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAD -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAE -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAF -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAG -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAH -- base: 1 000 € };
+      Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAI -- base: 1 000 € } ]
     -- cadre_5: []
     -- retenues_conventionnelles: []
     -- montant_hl: 0 €
@@ -3280,20 +3072,20 @@ champ d'application TestCadres5Et7Et9:
     -- mois_déclaré: |2026-06-15|
     -- ligne_servie: Mensuelle
     -- paiements: []
-    -- bases: [ BaseDeLigne { -- ligne: HE -- base: 1 000 € } ]
+    -- bases: [ Rcm2777_declaration_types.BaseDeLigne { -- ligne: HE -- base: 1 000 € } ]
     -- cadre_5: [
-      BénéficesDeSociétéÉtrangère { -- ligne: CQ -- a: 100 000 € -- b: 0 € -- c: 25 000 € -- d: 0 € -- taux_conventionnel: 0 % };
-      BénéficesDeSociétéÉtrangère { -- ligne: CZ -- a: 10 000 € -- b: 2 000 € -- c: 1 000 € -- d: 1 000 € -- taux_conventionnel: 5 % };
-      BénéficesDeSociétéÉtrangère { -- ligne: CC -- a: 1 000 € -- b: 0 € -- c: 0 € -- d: 0 € -- taux_conventionnel: 0 % } ]
+      Rcm2777_declaration_types.BénéficesDeSociétéÉtrangère { -- ligne: CQ -- a: 100 000 € -- b: 0 € -- c: 25 000 € -- d: 0 € -- taux_conventionnel: 0 % };
+      Rcm2777_declaration_types.BénéficesDeSociétéÉtrangère { -- ligne: CZ -- a: 10 000 € -- b: 2 000 € -- c: 1 000 € -- d: 1 000 € -- taux_conventionnel: 5 % };
+      Rcm2777_declaration_types.BénéficesDeSociétéÉtrangère { -- ligne: CC -- a: 1 000 € -- b: 0 € -- c: 0 € -- d: 0 € -- taux_conventionnel: 0 % } ]
     -- retenues_conventionnelles: [
-      RetenueConventionnelle { -- personne_physique: vrai -- taux: 15 % -- base: 1 000 € };
-      RetenueConventionnelle { -- personne_physique: faux -- taux: 5 % -- base: 2 000 € } ]
+      Rcm2777_declaration_types.RetenueConventionnelle { -- personne_physique: vrai -- taux: 15 % -- base: 1 000 € };
+      Rcm2777_declaration_types.RetenueConventionnelle { -- personne_physique: faux -- taux: 5 % -- base: 2 000 € } ]
     -- montant_hl: 49,50 €
     -- montant_hj: 1 000 €
     -- montant_jk: 10 €
     -- régularisations_5000: [
-      RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-03-01| -- hors_pfu: 100,40 € -- pfu: 50 € };
-      RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-04-01| -- hors_pfu: 0 € -- pfu: 20,50 € } ]
+      Rcm2777_declaration_types.RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-03-01| -- hors_pfu: 100,40 € -- pfu: 50 € };
+      Rcm2777_declaration_types.RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-04-01| -- hors_pfu: 0 € -- pfu: 20,50 € } ]
     -- montant_mm: 5 €
     -- montant_np: 4 €
     -- montant_nq: 3 €
@@ -3329,7 +3121,7 @@ champ d'application TestAcompte:
   définition r égal à résultat de Déclaration avec {
     -- mois_déclaré: |2026-09-30|
     -- ligne_servie: DéclarationDAcompte
-    -- paiements: [ Paiement { -- nature: RevenusDistribués -- date_paiement: |2026-09-15| -- base_prélèvement: 1 000 € -- base_contributions: 1 000 € } ]
+    -- paiements: [ Rcm2777_declaration_types.Paiement { -- nature: RevenusDistribués -- date_paiement: |2026-09-15| -- base_prélèvement: 1 000 € -- base_contributions: 1 000 € } ]
     -- bases: []
     -- cadre_5: []
     -- retenues_conventionnelles: []
@@ -3369,7 +3161,7 @@ champ d'application TestRégularisationDeJanvier:
   définition r égal à résultat de Déclaration avec {
     -- mois_déclaré: |2026-12-15|
     -- ligne_servie: RégularisationDeJanvier
-    -- paiements: [ Paiement { -- nature: RevenusDistribués -- date_paiement: |2026-12-15| -- base_prélèvement: 10 000 € -- base_contributions: 10 000 € } ]
+    -- paiements: [ Rcm2777_declaration_types.Paiement { -- nature: RevenusDistribués -- date_paiement: |2026-12-15| -- base_prélèvement: 10 000 € -- base_contributions: 10 000 € } ]
     -- bases: []
     -- cadre_5: []
     -- retenues_conventionnelles: []
@@ -3472,7 +3264,7 @@ champ d'application TestCréditMensuel:
     -- mois_déclaré: |2026-06-15|
     -- ligne_servie: Mensuelle
     -- paiements: []
-    -- bases: [ BaseDeLigne { -- ligne: EA -- base: 1 000 € } ]
+    -- bases: [ Rcm2777_declaration_types.BaseDeLigne { -- ligne: EA -- base: 1 000 € } ]
     -- cadre_5: []
     -- retenues_conventionnelles: []
     -- montant_hl: 0 €
@@ -3508,7 +3300,7 @@ champ d'application TestAvantLesArticles:
     -- mois_déclaré: |2017-12-31|
     -- ligne_servie: Mensuelle
     -- paiements: []
-    -- bases: [ BaseDeLigne { -- ligne: AB -- base: 1 000 € }; BaseDeLigne { -- ligne: EA -- base: 1 000 € }; BaseDeLigne { -- ligne: HE -- base: 1 000 € }; BaseDeLigne { -- ligne: HK -- base: 1 000 € }; BaseDeLigne { -- ligne: AAA -- base: 1 000 € } ]
+    -- bases: [ Rcm2777_declaration_types.BaseDeLigne { -- ligne: AB -- base: 1 000 € }; Rcm2777_declaration_types.BaseDeLigne { -- ligne: EA -- base: 1 000 € }; Rcm2777_declaration_types.BaseDeLigne { -- ligne: HE -- base: 1 000 € }; Rcm2777_declaration_types.BaseDeLigne { -- ligne: HK -- base: 1 000 € }; Rcm2777_declaration_types.BaseDeLigne { -- ligne: AAA -- base: 1 000 € } ]
     -- cadre_5: []
     -- retenues_conventionnelles: []
     -- montant_hl: 0 €
@@ -3542,7 +3334,7 @@ champ d'application TestGrosMontants:
     -- mois_déclaré: |2026-06-15|
     -- ligne_servie: Mensuelle
     -- paiements: []
-    -- bases: [ BaseDeLigne { -- ligne: EA -- base: 30 000 000 € }; BaseDeLigne { -- ligne: HK -- base: 30 000 000 € }; BaseDeLigne { -- ligne: QI -- base: 30 000 000 € } ]
+    -- bases: [ Rcm2777_declaration_types.BaseDeLigne { -- ligne: EA -- base: 30 000 000 € }; Rcm2777_declaration_types.BaseDeLigne { -- ligne: HK -- base: 30 000 000 € }; Rcm2777_declaration_types.BaseDeLigne { -- ligne: QI -- base: 30 000 000 € } ]
     -- cadre_5: []
     -- retenues_conventionnelles: []
     -- montant_hl: 0 €

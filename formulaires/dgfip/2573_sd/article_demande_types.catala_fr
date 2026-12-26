@@ -1,0 +1,152 @@
+> Module Remb2573_demande_types
+
+## Formulaire n° 2573-SD, demande : Demande de remboursement, transfert et reversement de créances, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Remb2573_2026_demande) les prend
+ici, de sorte qu'un champ d'application qui choisit le millésime (module de la
+partie, à côté de celui-ci) les donne, et qu'un millésime suivant les prenne
+aussi.
+
+```catala-metadata
+# « I – nature de la créance » : les créances que les précisions du cadre I
+# nomment.
+déclaration énumération NatureDeLaCréance:
+  # Cas généraux, 1 : créances non reportables restituables dès l'exercice.
+  -- AgricultureBiologique
+  -- Famille
+  -- FormationDesDirigeants
+  -- JeuxVidéo
+  -- MétiersDArt
+  -- ProductionAudiovisuelle
+  -- ProductionCinématographique
+  -- CinémaInternational
+  -- ProductionPhonographique
+  -- ÉcoPtzEtPtzPlus
+  -- RachatParLesSalariés
+  -- SpectaclesVivants
+  -- InvestissementsProductifsOutreMer
+  -- LogementSocialOutreMer
+  -- RénovationÉnergétiqueTertiaire
+  -- ReprésentationThéâtrale
+  -- CulturesSansGlyphosate
+  -- HauteValeurEnvironnementale
+  -- ÉditeursDŒuvresMusicales
+  -- IndustrieVerte
+  -- PrêtAvanceMutation
+  -- CarburantsDAviationDurables
+  # Cas généraux, 2 : créances reportables.
+  -- ReportEnArrièreDesDéficits
+  -- CréditDImpôtRecherche
+  -- RechercheCollaborative
+  -- CompétitivitéEtEmploi
+  -- InvestissementsEnCorse
+  -- LogementLocatifIntermédiaire
+  # Toute autre créance : les précisions du cadre I n'en prévoient pas le
+  # remboursement.
+  -- AutreCréance
+
+# « I – motif de la demande » : jeune entreprise innovante (JEI), PME au
+# sens de la réglementation européenne (PME), entreprise nouvelle (ENN).
+déclaration énumération Motif:
+  -- AucunMotif
+  -- JeuneEntrepriseInnovante
+  -- PetiteOuMoyenneEntreprise
+  -- EntrepriseNouvelle
+
+# « I – nature de la procédure ».
+déclaration énumération Procédure:
+  -- AucuneProcédure
+  -- Conciliation
+  -- Sauvegarde
+  -- RedressementJudiciaire
+  -- LiquidationJudiciaire
+
+déclaration énumération CasDeRemboursement:
+  -- NonRemboursable
+  -- NonReportableRestituable
+  -- ReportablePériodeÉchue
+  -- RestitutionImmédiateEntreprise
+  -- RestitutionImmédiateEntrepriseEnDifficulté
+
+# Une ligne du cadre I, telle que le déclarant la donne.
+déclaration structure Créance:
+  # I – nature de la créance, I – année d'origine de la créance.
+  donnée nature contenu NatureDeLaCréance
+  donnée année_d_origine contenu entier
+  # Créance reportable dont la période d'imputation est arrivée à échéance.
+  donnée période_d_imputation_échue contenu booléen
+  donnée motif contenu Motif
+  donnée procédure contenu Procédure
+  # I – date d'ouverture de la procédure.
+  donnée date_d_ouverture_de_la_procédure contenu date
+  # Créance restant à imputer, dont le remboursement est demandé.
+  donnée montant contenu argent
+  # Date de la demande ; clôture de l'exercice au titre duquel l'option du
+  # report en arrière a été exercée ; taux de l'intérêt légal applicable le
+  # mois suivant la demande.
+  donnée date_de_la_demande contenu date
+  donnée clôture_de_l_exercice_de_l_option contenu date
+  donnée taux_de_l_intérêt_légal contenu décimal
+
+# Les cases d'une ligne du cadre I, en euros.
+déclaration structure LigneRemplie:
+  donnée cas contenu CasDeRemboursement
+  donnée remboursable contenu booléen
+  # Les colonnes à servir : « I – motif de la demande », « I – nature de la
+  # procédure » et « I – date d'ouverture de la procédure ».
+  donnée motif_à_servir contenu booléen
+  donnée procédure_à_servir contenu booléen
+  donnée début_des_intérêts contenu date
+  donnée fin_des_intérêts contenu date
+  donnée jours_d_intérêts contenu entier
+  # I – montant de l'intérêt légal.
+  donnée intérêt_légal contenu argent
+  # I – montant du remboursement demandé.
+  donnée remboursement_demandé contenu argent
+
+# « Demande d'imputation sur échéance future » : I – typologie d'impôt ou
+# taxe (l'impôt ou la taxe sur l'échéance duquel la créance s'impute), I –
+# montant à utiliser, I – date de l'échéance.
+déclaration structure Imputation:
+  donnée montant_à_utiliser contenu argent
+  donnée date_de_l_échéance contenu date
+
+# Cadre II, une ligne : II – SIREN de la société tête de groupe (la société
+# mère quand la filiale dépose, la filiale quand la mère dépose), II – SIREN
+# de la société à l'origine de la créance (la société entrée dans le
+# groupe) ; ces numéros sont laissés au déclarant.
+déclaration structure LigneDeCession:
+  donnée nature contenu NatureDeLaCréance
+  # II – date de clôture de l'exercice de détermination de la créance née
+  # du report en arrière de déficit ; II – date de cession de la créance.
+  donnée date_de_clôture contenu date
+  donnée date_de_cession contenu date
+  # II – montant de la cession.
+  donnée montant contenu argent
+
+# Cadre III, une ligne : III – SIREN de la société absorbante (ou
+# bénéficiaire des apports), III – SIREN de la société à l'origine de la
+# créance (l'absorbée ou l'apporteuse), laissés au déclarant.
+déclaration structure LigneDeTransfert:
+  # III – nature du crédit, de la créance ou de la réduction d'impôt.
+  donnée nature contenu NatureDeLaCréance
+  # III – date de clôture de l'exercice de détermination du crédit ; III –
+  # date du transfert de la créance.
+  donnée date_de_clôture contenu date
+  donnée date_du_transfert contenu date
+  # III – montant du transfert.
+  donnée montant contenu argent
+
+déclaration structure LigneDeReversement:
+  # IV – nature du crédit, de la créance ou de la réduction d'impôt.
+  donnée nature contenu NatureDeLaCréance
+  # IV – date de clôture de l'exercice de détermination du crédit ; IV –
+  # date du transfert de la créance.
+  donnée date_de_clôture contenu date
+  donnée date_du_transfert contenu date
+  # IV – montant du reversement ; IV – intérêt de retard (son taux et son
+  # décompte sont laissés au déclarant).
+  donnée montant contenu argent
+  donnée intérêt_de_retard contenu argent
+```

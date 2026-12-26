@@ -1,5 +1,7 @@
 > Module Ifu2561_2026_feuillet
 
+> Usage de Ifu2561_feuillet_types
+
 ## Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire
 
 _Cerfa n° 11428*28, notice n° 50673#28, impots.gouv.fr, retrieved 2026-12-13: 2561_5575.pdf, page 1; 2561_5578.pdf, pages 1 à 5._
@@ -46,44 +48,17 @@ procédé informatique « au plus tard le 15 février de l'année suivant celle
 des revenus concernés » (article 49 D de l'annexe III, module Cgian3_49_d).
 
 ```catala-metadata
-déclaration énumération NatureDuRevenu:
-  -- RevenusDistribuésÉligibles
-  -- RevenusDistribuésNonÉligibles
-  -- ProduitsDePlacementÀRevenuFixe
-
-déclaration énumération PrélèvementsSociaux:
-  # Les prélèvements sociaux ont été appliqués à la source.
-  -- Appliqués
-  # Dispositions « de Ruyter » : seul le prélèvement de solidarité.
-  -- SeulPrélèvementDeSolidarité
-  # Aucun prélèvement social à la source.
-  -- NonAppliqués
-
-déclaration structure Paiement:
-  donnée nature contenu NatureDuRevenu
-  donnée montant_brut contenu argent
-  # Prélèvement forfaitaire non libératoire de 12,8 % effectivement opéré.
-  donnée prélèvement contenu argent
-  donnée prélèvements_sociaux contenu PrélèvementsSociaux
-
 déclaration champ d'application ZonesDuBénéficiaire:
-  entrée paiements contenu liste de Paiement
-  interne brut contenu argent dépend de nature contenu NatureDuRevenu
+  entrée paiements contenu liste de Ifu2561_feuillet_types.Paiement
+  interne brut contenu argent dépend de nature contenu Ifu2561_feuillet_types.NatureDuRevenu
   résultat ay contenu argent
   résultat az contenu argent
   résultat ar contenu argent
   résultat ad contenu argent
   résultat dq contenu argent
   résultat bx contenu argent
-# Un paiement à un bénéficiaire établi ou domicilié hors de France.
-déclaration structure PaiementÀUnNonRésident:
-  donnée montant_brut contenu argent
-  # Prélèvement ou retenue à la source opéré (prélèvements sociaux exclus) ;
-  # zéro pour un revenu dispensé.
-  donnée retenue contenu argent
-
 déclaration champ d'application ZonesDuNonRésident:
-  entrée paiements contenu liste de PaiementÀUnNonRésident
+  entrée paiements contenu liste de Ifu2561_feuillet_types.PaiementÀUnNonRésident
   résultat bn contenu argent
   résultat bp contenu argent
 ```
@@ -152,197 +127,15 @@ qui sont codées sont calculées :
   « Exercice ne coïncidant pas avec l'année civile ».
 
 ```catala-metadata
-déclaration énumération ZoneDeMontant:
-  # « Avances, prêts ou acomptes » (2TS).
-  -- ZoneAW
-  # « Distributions non éligibles à l'abattement de 40 % » (2TS).
-  -- ZoneAZ
-  # « Dont valeurs étrangères ».
-  -- ZoneBA
-  # « Jetons de présence » (2TS).
-  -- ZoneBW
-  # « Revenus distribués éligibles à l'abattement de 40 % » (2DC).
-  -- ZoneAY
-  # « Produits attachés aux retraits en capital des PER » (2TZ).
-  -- ZoneBJ
-  # « Revenus exonérés ».
-  -- ZoneBB
-  # « Revenus soumis à prélèvement libératoire : base du prélèvement » (2EE).
-  -- ZoneBN
-  # « Montant du prélèvement ».
-  -- ZoneBP
-  # « Établissement financier européen : base de la retenue à la source ».
-  -- ZoneBV
-  # « Produits n'ouvrant pas droit à CSG déductible » (2CG).
-  -- ZoneBS
-  # « Produits susceptibles d'ouvrir droit à CSG déductible en cas d'option pour le barème progressif » (2BH).
-  -- ZoneDQ
-  # « Produits ouvrant toujours droit à CSG déductible » (2DF).
-  -- ZoneBU
-  # « Dispositions « de Ruyter » : produits déjà soumis au seul prélèvement de solidarité » (2DG).
-  -- ZoneBX
-  # « Produits à imposer à la CSG/CRDS » (2DI).
-  -- ZoneBZ
-  # « Contrats de moins de huit ans : produits des versements effectués avant le 27/09/17 soumis au barème » (2YY).
-  -- ZoneAV
-  # « Produits des versements effectués avant le 27/09/17 soumis à PFL » (2XX).
-  -- ZoneAX
-  # « Montant du PFL appliqué aux produits des versements effectués avant le 27/09/17 ».
-  -- ZoneAT
-  # « Produits des versements effectués à compter du 27/09/17 » (2ZZ).
-  -- ZoneAP
-  # « Contrats de plus de huit ans : produits des versements effectués avant le 27/09/17 avec abattement soumis au barème » (2CH).
-  -- ZoneBG
-  # « Produits des versements effectués avant le 27/09/17 avec abattement soumis à PFL » (2DH).
-  -- ZoneAM
-  # « Produits des versements effectués à compter du 27/09/17 » (2UU).
-  -- ZoneAL
-  # « DAC 1 : produits et gains versés à des résidents de l'UE ».
-  -- ZoneKB
-  # « Retenue à la source appliquée à des résidents de l'UE ».
-  -- ZoneKC
-  # « Jetons de présence versés à des résidents de l'UE ».
-  -- ZoneKA
-  # « Produits de placement à revenu fixe : gains » (2TR).
-  -- ZoneAR
-  # « Pertes ».
-  -- ZoneAS
-  # « Minibons et prêts dans le cadre du financement participatif : produits » (2TT).
-  -- ZoneKR
-  # « Pertes » (2TY).
-  -- ZoneKS
-  # « Cessions de valeurs mobilières : montant total des cessions ».
-  -- ZoneAN
-  # « Soultes reçues lors d'opérations d'échange ou d'apport de titres ».
-  -- ZoneAK
-  # « PEA : produits éligibles à l'abattement de 40 % des titres non cotés » (2FU).
-  -- ZoneBC
-  # « Produits non éligibles à l'abattement de 40 % des titres non cotés » (2TS).
-  -- ZoneBQ
-  # « Crédit d'impôt sur titres non cotés étrangers » (8VL).
-  -- ZoneBT
-  # « En cas de retrait ou clôture avant 5 ans ou PEA en perte : cumul des versements ».
-  -- ZoneBI
-  # « Valeur liquidative ».
-  -- ZoneBH
-  # « Retraits autorisés sur PEA de moins de 5 ans ».
-  -- ZoneBM
-  # « Épargne retraite : cotisations PERP et assimilées » (6RS).
-  -- ZoneCV
-  # « Cotisations des contrats « Madelin » » (6QS).
-  -- ZoneCX
-  # « Cotisations plan d'épargne retraite (PER) » (6NS).
-  -- ZoneJA
-  # « Retraits en capital des PER » (1AI).
-  -- ZoneJB
-  # « Crédit d'impôt restituable » (2CK).
-  -- ZoneAJ
-  # « Crédit d'impôt non restituable » (2AB).
-  -- ZoneAA
-  # « Crédit d'impôt prélèvement » (2CK).
-  -- ZoneAD
-  # « Frais : montant des frais » (2CA).
-  -- ZoneKF
-
-déclaration structure MontantDeZone:
-  donnée zone contenu ZoneDeMontant
-  donnée montant contenu argent
-
-# Les zones de texte du feuillet, que le déclarant recopie : Catala n'a pas
-# de type texte, elles ne sont que nommées ici.
-déclaration énumération MentionÀRecopier:
-  # Désignation du payeur : « Raison sociale » (ZM), « Complément d'adresse »
-  # (ZN), « N° de la voie » et « Bis, ter, quater » (ZO), « Nature et nom de
-  # la voie » (ZP), « Commune (libellé) » (ZQ), « Code postal » (ZR),
-  # « Bureau distributeur » (CR), « N° SIRET au 31-12-2026 » (ZS), « N°
-  # SIRET au 31-12-2025 » (ZT).
-  -- ZM
-  -- ZN
-  -- ZO
-  -- ZP
-  -- ZQ
-  -- ZR
-  -- CR
-  -- ZS
-  -- ZT
-  # Correspondant : « Nom » (ZX), « Prénom » (ZW), « Tél. » (ZZ),
-  # « Courriel » (ZY).
-  -- ZX
-  -- ZW
-  -- ZZ
-  -- ZY
-  # Compte : « Code établissement » (BO), « Code guichet » (AG),
-  # « Référence du compte » (AI).
-  -- BO
-  -- AG
-  -- AI
-  # Désignation du bénéficiaire : « Nom de famille » (ZC), « Prénoms » (ZD),
-  # « ou raison sociale » (ZE), « Complément d'adresse » (ZF), « N° de la
-  # voie » (ZG), « Nature et nom de la voie » (ZH), « Commune (libellé) »
-  # (ZI), « Nom d'usage » (CT), « Code postal » (ZJ), « Commune de
-  # naissance (libellé) » (AE, le nom du pays pour une personne née à
-  # l'étranger), « Ou n° SIRET » (CU).
-  -- ZC
-  -- ZD
-  -- ZE
-  -- ZF
-  -- ZG
-  -- ZH
-  -- ZI
-  -- CT
-  -- ZJ
-  -- AE
-  -- CU
-  # « Références du plan » (BD, PEA) et « Référence du PEP » (BK).
-  -- BD
-  -- BK
-
-déclaration énumération CodeBénéficiaire:
-  # « B » : opérations pour son propre compte.
-  -- B
-  # « T » : pour compte de tiers sans donner l'identité de ce dernier.
-  -- T
-
-déclaration énumération NatureDuCompte:
-  -- NonIndiquée
-  -- CompteBancaire
-  -- ContratDAssurance
-  -- AutreNature
-
-déclaration énumération TypeDeCompte:
-  -- NonIndiqué
-  -- CompteSimple
-  -- CompteJointEntreÉpouxOuPartenairesDePacs
-  -- CompteCollectif
-  -- Indivision
-  -- Succession
-  -- AutreType
-
-déclaration énumération Bénéficiaire:
-  -- PersonnePhysiqueHomme
-  -- PersonnePhysiqueFemme
-  -- PersonneMorale
-
-déclaration énumération CodeSexe:
-  -- AucunCode
-  -- Case1
-  -- Case2
-
-déclaration énumération DépartementDeNaissance:
-  -- SansObjet
-  # Le code du département, à recopier.
-  -- CodeDuDépartement
-  -- Code99
-
 déclaration champ d'application Feuillet:
-  entrée paiements contenu liste de Paiement
-  entrée paiements_non_résidents contenu liste de PaiementÀUnNonRésident
-  entrée montants contenu liste de MontantDeZone
+  entrée paiements contenu liste de Ifu2561_feuillet_types.Paiement
+  entrée paiements_non_résidents contenu liste de Ifu2561_feuillet_types.PaiementÀUnNonRésident
+  entrée montants contenu liste de Ifu2561_feuillet_types.MontantDeZone
   entrée pour_compte_de_tiers contenu booléen
-  entrée bénéficiaire contenu Bénéficiaire
+  entrée bénéficiaire contenu Ifu2561_feuillet_types.Bénéficiaire
   entrée né_à_l_étranger contenu booléen
-  entrée nature_du_compte contenu NatureDuCompte
-  entrée type_de_compte contenu TypeDeCompte
+  entrée nature_du_compte contenu Ifu2561_feuillet_types.NatureDuCompte
+  entrée type_de_compte contenu Ifu2561_feuillet_types.TypeDeCompte
   entrée période_de_référence contenu optionnel de date
   entrée date_de_naissance contenu optionnel de date
   entrée date_d_ouverture_du_plan contenu optionnel de date
@@ -351,9 +144,9 @@ déclaration champ d'application Feuillet:
   entrée exercice_décalé contenu booléen
   interne zones contenu ZonesDuBénéficiaire
   interne zones_non_résident contenu ZonesDuNonRésident
-  interne montant_porté contenu argent dépend de zone contenu ZoneDeMontant
-  interne montant_des_paiements contenu argent dépend de zone contenu ZoneDeMontant
-  interne montant contenu argent dépend de zone contenu ZoneDeMontant
+  interne montant_porté contenu argent dépend de zone contenu Ifu2561_feuillet_types.ZoneDeMontant
+  interne montant_des_paiements contenu argent dépend de zone contenu Ifu2561_feuillet_types.ZoneDeMontant
+  interne montant contenu argent dépend de zone contenu Ifu2561_feuillet_types.ZoneDeMontant
   résultat zone_aw contenu argent
   résultat zone_az contenu argent
   résultat zone_ba contenu argent
@@ -399,11 +192,11 @@ déclaration champ d'application Feuillet:
   résultat zone_aa contenu argent
   résultat zone_ad contenu argent
   résultat zone_kf contenu argent
-  résultat zone_ab contenu CodeBénéficiaire
-  résultat zone_ah contenu NatureDuCompte
-  résultat zone_br contenu TypeDeCompte
-  résultat zone_ao contenu CodeSexe
-  résultat zone_af contenu DépartementDeNaissance
+  résultat zone_ab contenu Ifu2561_feuillet_types.CodeBénéficiaire
+  résultat zone_ah contenu Ifu2561_feuillet_types.NatureDuCompte
+  résultat zone_br contenu Ifu2561_feuillet_types.TypeDeCompte
+  résultat zone_ao contenu Ifu2561_feuillet_types.CodeSexe
+  résultat zone_af contenu Ifu2561_feuillet_types.DépartementDeNaissance
   résultat zone_aq contenu optionnel de date
   résultat zone_ac contenu optionnel de date
   résultat zone_be contenu optionnel de date
@@ -522,14 +315,14 @@ champ d'application TestFeuillet:
   # jetons de présence de 99,50 € et des frais de 10,49 €.
   définition r égal à résultat de Feuillet avec {
     -- paiements_non_résidents: []
-    -- paiements: [ Paiement {
+    -- paiements: [ Ifu2561_feuillet_types.Paiement {
       -- nature: RevenusDistribuésÉligibles -- montant_brut: 1 000,40 €
       -- prélèvement: 128,05 € -- prélèvements_sociaux: Appliqués } ]
     -- montants: [
-      MontantDeZone { -- zone: ZoneBW -- montant: 99,50 € };
-      MontantDeZone { -- zone: ZoneKF -- montant: 10,49 € };
-      MontantDeZone { -- zone: ZoneAY -- montant: 100 € };
-      MontantDeZone { -- zone: ZoneAN -- montant: 30 000 000 € } ]
+      Ifu2561_feuillet_types.MontantDeZone { -- zone: ZoneBW -- montant: 99,50 € };
+      Ifu2561_feuillet_types.MontantDeZone { -- zone: ZoneKF -- montant: 10,49 € };
+      Ifu2561_feuillet_types.MontantDeZone { -- zone: ZoneAY -- montant: 100 € };
+      Ifu2561_feuillet_types.MontantDeZone { -- zone: ZoneAN -- montant: 30 000 000 € } ]
     -- pour_compte_de_tiers: faux
     -- bénéficiaire: PersonnePhysiqueFemme -- né_à_l_étranger: vrai
     -- nature_du_compte: CompteBancaire -- type_de_compte: CompteSimple
@@ -556,8 +349,8 @@ champ d'application TestFeuillet:
   définition société égal à résultat de Feuillet avec {
     -- paiements_non_résidents: []
     -- paiements: [] -- montants: [
-      MontantDeZone { -- zone: ZoneBN -- montant: 100 € };
-      MontantDeZone { -- zone: ZoneBP -- montant: 12,80 € } ]
+      Ifu2561_feuillet_types.MontantDeZone { -- zone: ZoneBN -- montant: 100 € };
+      Ifu2561_feuillet_types.MontantDeZone { -- zone: ZoneBP -- montant: 12,80 € } ]
     -- pour_compte_de_tiers: faux
     -- bénéficiaire: PersonneMorale -- né_à_l_étranger: faux
     -- nature_du_compte: NonIndiquée -- type_de_compte: NonIndiqué
@@ -1363,9 +1156,9 @@ champ d'application TestSasu:
   # et prélèvement de 12,8 % ; puis 1 000,49 € d'intérêts de compte courant.
   définition r égal à résultat de ZonesDuBénéficiaire avec {
     -- paiements: [
-      Paiement { -- nature: RevenusDistribuésÉligibles -- montant_brut: 100 €
+      Ifu2561_feuillet_types.Paiement { -- nature: RevenusDistribuésÉligibles -- montant_brut: 100 €
         -- prélèvement: 12,80 € -- prélèvements_sociaux: Appliqués };
-      Paiement { -- nature: ProduitsDePlacementÀRevenuFixe
+      Ifu2561_feuillet_types.Paiement { -- nature: ProduitsDePlacementÀRevenuFixe
         -- montant_brut: 1 000,49 € -- prélèvement: 128,06 €
         -- prélèvements_sociaux: Appliqués } ] }
   assertion r.ay = 100 € et r.az = 0 € et r.ar = 1 000 €
@@ -1381,15 +1174,15 @@ déclaration champ d'application TestDispenseRuyterGros:
 
 champ d'application TestDispenseRuyterGros:
   définition dispense égal à résultat de ZonesDuBénéficiaire avec {
-    -- paiements: [ Paiement { -- nature: RevenusDistribuésNonÉligibles
+    -- paiements: [ Ifu2561_feuillet_types.Paiement { -- nature: RevenusDistribuésNonÉligibles
       -- montant_brut: 500,50 € -- prélèvement: 0 €
       -- prélèvements_sociaux: Appliqués } ] }
   définition ruyter égal à résultat de ZonesDuBénéficiaire avec {
-    -- paiements: [ Paiement { -- nature: RevenusDistribuésÉligibles
+    -- paiements: [ Ifu2561_feuillet_types.Paiement { -- nature: RevenusDistribuésÉligibles
       -- montant_brut: 2 000 € -- prélèvement: 256 €
       -- prélèvements_sociaux: SeulPrélèvementDeSolidarité } ] }
   définition gros égal à résultat de ZonesDuBénéficiaire avec {
-    -- paiements: [ Paiement { -- nature: RevenusDistribuésÉligibles
+    -- paiements: [ Ifu2561_feuillet_types.Paiement { -- nature: RevenusDistribuésÉligibles
       -- montant_brut: 30 000 000 € -- prélèvement: 3 840 000 €
       -- prélèvements_sociaux: Appliqués } ] }
   assertion dispense.az = 501 € et dispense.ad = 0 € et dispense.dq = 501 €
@@ -1410,21 +1203,21 @@ champ d'application TestNonRésident:
   # application d'une retenue à la source au taux de 12,8 %. Il convient de
   # reporter 100 dans la zone BN et 13 dans la zone BP. »
   définition exemple égal à résultat de ZonesDuNonRésident avec {
-    -- paiements: [ PaiementÀUnNonRésident {
+    -- paiements: [ Ifu2561_feuillet_types.PaiementÀUnNonRésident {
       -- montant_brut: 100 € -- retenue: 12,80 € } ] }
   assertion exemple.bn = 100 € et exemple.bp = 13 €
   # Un revenu dispensé : BP égale à zéro ; montants au-delà de 2^31
   # centimes.
   définition dispensé égal à résultat de ZonesDuNonRésident avec {
     -- paiements: [
-      PaiementÀUnNonRésident { -- montant_brut: 30 000 000,40 € -- retenue: 0 € };
-      PaiementÀUnNonRésident { -- montant_brut: 0,20 € -- retenue: 0 € } ] }
+      Ifu2561_feuillet_types.PaiementÀUnNonRésident { -- montant_brut: 30 000 000,40 € -- retenue: 0 € };
+      Ifu2561_feuillet_types.PaiementÀUnNonRésident { -- montant_brut: 0,20 € -- retenue: 0 € } ] }
   assertion dispensé.bn = 30 000 001 € et dispensé.bp = 0 €
   définition feuillet égal à résultat de Feuillet avec {
     -- paiements: []
-    -- paiements_non_résidents: [ PaiementÀUnNonRésident {
+    -- paiements_non_résidents: [ Ifu2561_feuillet_types.PaiementÀUnNonRésident {
       -- montant_brut: 100 € -- retenue: 12,80 € } ]
-    -- montants: [ MontantDeZone { -- zone: ZoneBN -- montant: 50 € } ]
+    -- montants: [ Ifu2561_feuillet_types.MontantDeZone { -- zone: ZoneBN -- montant: 50 € } ]
     -- pour_compte_de_tiers: faux
     -- bénéficiaire: PersonneMorale -- né_à_l_étranger: faux
     -- nature_du_compte: NonIndiquée -- type_de_compte: NonIndiqué

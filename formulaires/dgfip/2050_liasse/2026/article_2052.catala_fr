@@ -56,17 +56,13 @@ déclaration champ d'application CompteDeRésultat:
 ```
 
 ```catala-metadata
-déclaration énumération RubriqueDesTravaux:
-  -- ProductionVendueDeBiens
-  -- ProductionVendueDeServices
-
 # Rubrique des travaux vendus (compte 704) : biens (FD, FE) quand
 # l'entreprise fournit à la fois la main-d'œuvre et les matériaux ou matières
 # premières entrant à titre principal dans les ouvrages, services (FG, FH)
 # sinon. Savoir si l'entreprise les fournit reste au déclarant.
 déclaration champ d'application ClassementDesTravaux:
   entrée fournit_main_d_œuvre_et_matériaux contenu booléen
-  résultat rubrique contenu RubriqueDesTravaux
+  résultat rubrique contenu F2050_2052_types.RubriqueDesTravaux
   # Les cases de la rubrique : FD et FE (colonnes « France » et «
   # Exportations ») pour les biens, FG et FH pour les services.
   résultat cases contenu liste de F2050_2052_types.CaseDuFormulaire

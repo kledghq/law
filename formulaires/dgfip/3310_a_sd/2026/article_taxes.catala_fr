@@ -1384,6 +1384,29 @@ champ d'application LigneDeTaxeSurLaPublicitéImprimée:
   définition code égal à 4213
 ```
 
+### Dépôt de l'annexe
+
+Le champ d'application DépôtDeLAnnexe reprend l'avertissement de la notice
+(« IMPORTANT ») : « Si votre entreprise est redevable de la TVA, cette annexe
+doit être déposée en même temps que la déclaration n° 3310-CA3 » ; « Si votre
+entreprise n’est pas redevable de la TVA (non-assujettie à la TVA en France,
+membre d’un assujetti unique ou bénéficiaire du régime de la franchise en
+base), l’annexe n° 3310 A peut-être déposée isolément ». Le déclarant dit
+s'il est redevable de la TVA.
+
+```catala-metadata
+déclaration champ d'application DépôtDeLAnnexe:
+  entrée redevable_de_la_tva contenu booléen
+  résultat mode_de_dépôt contenu A3310_taxes_types.ModeDeDépôt
+```
+
+```catala
+champ d'application DépôtDeLAnnexe:
+  définition mode_de_dépôt égal à
+    si redevable_de_la_tva alors A3310_taxes_types.ModeDeDépôt.AvecLaDéclaration3310Ca3
+    sinon A3310_taxes_types.ModeDeDépôt.Isolément
+```
+
 ### Pénalités
 
 Le champ d'application PénalitésDuCadreRéservé reprend le cadre « Pénalités »
@@ -1495,4 +1518,21 @@ champ d'application TestPénalitésDuCadreRéservé:
   assertion r.case_9005 = 2 000 000 €
   assertion r.case_9007 = 4 000 000 €
   assertion r.case_9006 = 80 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDépôtDeLAnnexe:
+  résultat redevable contenu DépôtDeLAnnexe
+  résultat non_redevable contenu DépôtDeLAnnexe
+
+champ d'application TestDépôtDeLAnnexe:
+  définition redevable égal à résultat de DépôtDeLAnnexe avec {
+    -- redevable_de_la_tva: vrai
+  }
+  définition non_redevable égal à résultat de DépôtDeLAnnexe avec {
+    -- redevable_de_la_tva: faux
+  }
+  assertion redevable.mode_de_dépôt sous forme AvecLaDéclaration3310Ca3
+  assertion non_redevable.mode_de_dépôt sous forme Isolément
 ```

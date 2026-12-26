@@ -1,0 +1,207 @@
+> Module Bpf_cadre_f
+
+> Usage de Bpf_cadre_f_types
+
+> Usage de Bpf_2026_cadre_f
+
+## Formulaire n° 10443 (BPF), cadre F : Bilan pédagogique : stagiaires bénéficiant d'une formation dispensée par l'organisme et apprentis en formation, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Bpf_2026_cadre_f). Un autre millésime est une erreur. MillésimesDisponibles
+donne les millésimes tenus ; un millésime suivant s'ajoute ici, son module
+prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Bpf_cadre_f_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application CadreF:
+  entrée millésime contenu entier
+  entrée salariés_d_employeurs_privés contenu Bpf_cadre_f_types.Ligne
+  entrée apprentis contenu Bpf_cadre_f_types.Ligne
+  entrée personnes_en_recherche_d_emploi contenu Bpf_cadre_f_types.Ligne
+  entrée particuliers_à_leurs_frais contenu Bpf_cadre_f_types.Ligne
+  entrée autres_stagiaires contenu Bpf_cadre_f_types.Ligne
+  entrée activité_sous_traitée contenu Bpf_cadre_f_types.Ligne
+  entrée rncp contenu Bpf_cadre_f_types.Ligne
+  entrée dont_niveau_6_à_8 contenu Bpf_cadre_f_types.Ligne
+  entrée dont_niveau_5 contenu Bpf_cadre_f_types.Ligne
+  entrée dont_niveau_4 contenu Bpf_cadre_f_types.Ligne
+  entrée dont_niveau_3 contenu Bpf_cadre_f_types.Ligne
+  entrée dont_niveau_2 contenu Bpf_cadre_f_types.Ligne
+  entrée dont_cqp_sans_niveau contenu Bpf_cadre_f_types.Ligne
+  entrée répertoire_spécifique contenu Bpf_cadre_f_types.Ligne
+  entrée cqp_non_enregistré contenu Bpf_cadre_f_types.Ligne
+  entrée autres_formations contenu Bpf_cadre_f_types.Ligne
+  entrée bilans_de_compétences contenu Bpf_cadre_f_types.Ligne
+  entrée validation_des_acquis contenu Bpf_cadre_f_types.Ligne
+  entrée spécialités contenu liste de Bpf_cadre_f_types.Spécialité
+  interne champ_2026 contenu optionnel de Bpf_2026_cadre_f.CadreF
+  résultat f1 contenu liste de Bpf_cadre_f_types.Ligne
+  résultat total_1 contenu Bpf_cadre_f_types.Ligne
+  résultat ligne_2 contenu Bpf_cadre_f_types.Ligne
+  résultat f3 contenu liste de Bpf_cadre_f_types.Ligne
+  résultat total_3 contenu Bpf_cadre_f_types.Ligne
+  résultat principales_spécialités contenu liste de Bpf_cadre_f_types.Spécialité
+  résultat autres_spécialités contenu Bpf_cadre_f_types.Ligne
+  résultat total_4 contenu Bpf_cadre_f_types.Ligne
+  résultat totaux_égaux contenu booléen
+  résultat dont_inclus_dans_a contenu booléen
+  résultat ligne_2_incluse_dans_total_1 contenu booléen
+```
+
+```catala
+champ d'application CadreF:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Bpf_2026_cadre_f.CadreF avec {
+      -- salariés_d_employeurs_privés: salariés_d_employeurs_privés
+      -- apprentis: apprentis
+      -- personnes_en_recherche_d_emploi: personnes_en_recherche_d_emploi
+      -- particuliers_à_leurs_frais: particuliers_à_leurs_frais
+      -- autres_stagiaires: autres_stagiaires
+      -- activité_sous_traitée: activité_sous_traitée
+      -- rncp: rncp
+      -- dont_niveau_6_à_8: dont_niveau_6_à_8
+      -- dont_niveau_5: dont_niveau_5
+      -- dont_niveau_4: dont_niveau_4
+      -- dont_niveau_3: dont_niveau_3
+      -- dont_niveau_2: dont_niveau_2
+      -- dont_cqp_sans_niveau: dont_cqp_sans_niveau
+      -- répertoire_spécifique: répertoire_spécifique
+      -- cqp_non_enregistré: cqp_non_enregistré
+      -- autres_formations: autres_formations
+      -- bilans_de_compétences: bilans_de_compétences
+      -- validation_des_acquis: validation_des_acquis
+      -- spécialités: spécialités
+    }) sinon Absent
+  définition f1 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.f1
+    -- Absent: impossible
+  définition total_1 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_1
+    -- Absent: impossible
+  définition ligne_2 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_2
+    -- Absent: impossible
+  définition f3 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.f3
+    -- Absent: impossible
+  définition total_3 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_3
+    -- Absent: impossible
+  définition principales_spécialités égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.principales_spécialités
+    -- Absent: impossible
+  définition autres_spécialités égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.autres_spécialités
+    -- Absent: impossible
+  définition total_4 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_4
+    -- Absent: impossible
+  définition totaux_égaux égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.totaux_égaux
+    -- Absent: impossible
+  définition dont_inclus_dans_a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dont_inclus_dans_a
+    -- Absent: impossible
+  définition ligne_2_incluse_dans_total_1 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_2_incluse_dans_total_1
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreF:
+  résultat d_2026 contenu CadreF
+  résultat m_2026 contenu Bpf_2026_cadre_f.CadreF
+
+champ d'application TestCadreF:
+  définition d_2026 égal à résultat de CadreF avec {
+    -- millésime: 2026
+    -- salariés_d_employeurs_privés: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- apprentis: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- personnes_en_recherche_d_emploi: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- particuliers_à_leurs_frais: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- autres_stagiaires: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- activité_sous_traitée: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- rncp: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_6_à_8: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_5: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_4: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_3: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_2: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_cqp_sans_niveau: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- répertoire_spécifique: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- cqp_non_enregistré: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- autres_formations: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- bilans_de_compétences: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- validation_des_acquis: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- spécialités: [Bpf_cadre_f_types.Spécialité { -- code: 2 -- stagiaires: 2 -- heures: 0,5 }]
+  }
+  définition m_2026 égal à résultat de Bpf_2026_cadre_f.CadreF avec {
+    -- salariés_d_employeurs_privés: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- apprentis: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- personnes_en_recherche_d_emploi: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- particuliers_à_leurs_frais: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- autres_stagiaires: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- activité_sous_traitée: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- rncp: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_6_à_8: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_5: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_4: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_3: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_niveau_2: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- dont_cqp_sans_niveau: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- répertoire_spécifique: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- cqp_non_enregistré: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- autres_formations: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- bilans_de_compétences: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- validation_des_acquis: Bpf_cadre_f_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- spécialités: [Bpf_cadre_f_types.Spécialité { -- code: 2 -- stagiaires: 2 -- heures: 0,5 }]
+  }
+  assertion d_2026.f1 = m_2026.f1
+  assertion d_2026.total_1 = m_2026.total_1
+  assertion d_2026.ligne_2 = m_2026.ligne_2
+  assertion d_2026.f3 = m_2026.f3
+  assertion d_2026.total_3 = m_2026.total_3
+  assertion d_2026.principales_spécialités = m_2026.principales_spécialités
+  assertion d_2026.autres_spécialités = m_2026.autres_spécialités
+  assertion d_2026.total_4 = m_2026.total_4
+  assertion d_2026.totaux_égaux = m_2026.totaux_égaux
+  assertion d_2026.dont_inclus_dans_a = m_2026.dont_inclus_dans_a
+  assertion d_2026.ligne_2_incluse_dans_total_1 = m_2026.ligne_2_incluse_dans_total_1
+```

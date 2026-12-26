@@ -1,0 +1,553 @@
+> Module Cir2069a_credits
+
+> Usage de Cir2069a_2026_credits
+
+## Formulaire n° 2069-A-SD, cadres I à VIII : Crédits d'impôt pour dépenses de recherche, de collection et d'innovation, et en faveur de la recherche collaborative, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Cir2069a_2026_credits). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application CréditsRecherche:
+  entrée millésime contenu entier
+  entrée ligne_1 contenu argent
+  entrée ligne_1_jusqu_au_14_février contenu argent
+  entrée ligne_2 contenu argent
+  entrée ligne_3a contenu argent
+  entrée ligne_3a_jusqu_au_14_février contenu argent
+  entrée ligne_3b contenu argent
+  entrée ligne_3b_jusqu_au_14_février contenu argent
+  entrée ligne_4 contenu argent
+  entrée ligne_4_jusqu_au_14_février contenu argent
+  entrée ligne_5 contenu argent
+  entrée ligne_8 contenu argent
+  entrée ligne_9 contenu argent
+  entrée ligne_10 contenu argent
+  entrée ligne_11 contenu argent
+  entrée ligne_12 contenu argent
+  entrée ligne_13 contenu argent
+  entrée ligne_15a contenu argent
+  entrée ligne_15b contenu argent
+  entrée ligne_16a contenu argent
+  entrée ligne_16b contenu argent
+  entrée ligne_23a contenu argent
+  entrée ligne_23b contenu argent
+  entrée ligne_24 contenu argent
+  entrée ligne_25 contenu argent
+  entrée ligne_26b contenu argent
+  entrée ligne_27 contenu argent
+  entrée ligne_28 contenu argent
+  entrée ligne_30 contenu argent
+  entrée ligne_31 contenu argent
+  entrée ligne_32 contenu argent
+  entrée ligne_33b contenu argent
+  entrée ligne_37 contenu argent
+  entrée ligne_41 contenu argent
+  entrée ligne_78 contenu argent
+  entrée ligne_89 contenu argent
+  entrée ligne_43 contenu argent
+  entrée ligne_65 contenu argent
+  entrée ligne_66 contenu argent
+  entrée ligne_67 contenu argent
+  entrée ligne_68 contenu argent
+  entrée ligne_69 contenu argent
+  entrée ligne_72 contenu argent
+  entrée ligne_73 contenu argent
+  entrée ligne_74 contenu argent
+  entrée ligne_75 contenu argent
+  entrée ligne_76b contenu argent
+  entrée ligne_76c contenu argent
+  entrée ligne_76d contenu argent
+  entrée ligne_81 contenu argent
+  entrée ligne_82a contenu argent
+  entrée ligne_82b contenu argent
+  entrée ligne_84 contenu argent
+  entrée ligne_85 contenu argent
+  entrée ligne_87 contenu argent
+  interne champ_2026 contenu optionnel de Cir2069a_2026_credits.CréditsRecherche
+  résultat cadre_iii_b contenu booléen
+  résultat ligne_6 contenu argent
+  résultat ligne_7 contenu argent
+  résultat ligne_12_retenue contenu argent
+  résultat ligne_13_retenue contenu argent
+  résultat ligne_14 contenu argent
+  résultat ligne_17 contenu argent
+  résultat ligne_18 contenu argent
+  résultat ligne_19 contenu argent
+  résultat ligne_20 contenu argent
+  résultat ligne_21 contenu argent
+  résultat ligne_22 contenu argent
+  résultat ligne_26a contenu argent
+  résultat ligne_28_retenue contenu argent
+  résultat ligne_29 contenu argent
+  résultat ligne_33a contenu argent
+  résultat ligne_34a contenu argent
+  résultat ligne_34b contenu argent
+  résultat ligne_35a contenu argent
+  résultat ligne_35b contenu argent
+  résultat ligne_36 contenu argent
+  résultat ligne_38a contenu argent
+  résultat ligne_38b contenu argent
+  résultat ligne_39a contenu argent
+  résultat ligne_39b contenu argent
+  résultat ligne_40 contenu argent
+  résultat ligne_42a contenu argent
+  résultat ligne_42b contenu argent
+  résultat ligne_44 contenu argent
+  résultat ligne_45a contenu argent
+  résultat ligne_45b contenu argent
+  résultat ligne_46a contenu argent
+  résultat ligne_46b contenu argent
+  résultat ligne_70 contenu argent
+  résultat ligne_71 contenu argent
+  résultat ligne_76a contenu argent
+  résultat ligne_77 contenu argent
+  résultat ligne_79a contenu argent
+  résultat ligne_79b contenu argent
+  résultat ligne_79c contenu argent
+  résultat ligne_80a contenu argent
+  résultat ligne_80b contenu argent
+  résultat ligne_83 contenu argent
+  résultat ligne_86 contenu argent
+  résultat ligne_88 contenu argent
+  résultat ligne_90 contenu argent
+```
+
+```catala
+champ d'application CréditsRecherche:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Cir2069a_2026_credits.CréditsRecherche avec {
+      -- ligne_1: ligne_1
+      -- ligne_1_jusqu_au_14_février: ligne_1_jusqu_au_14_février
+      -- ligne_2: ligne_2
+      -- ligne_3a: ligne_3a
+      -- ligne_3a_jusqu_au_14_février: ligne_3a_jusqu_au_14_février
+      -- ligne_3b: ligne_3b
+      -- ligne_3b_jusqu_au_14_février: ligne_3b_jusqu_au_14_février
+      -- ligne_4: ligne_4
+      -- ligne_4_jusqu_au_14_février: ligne_4_jusqu_au_14_février
+      -- ligne_5: ligne_5
+      -- ligne_8: ligne_8
+      -- ligne_9: ligne_9
+      -- ligne_10: ligne_10
+      -- ligne_11: ligne_11
+      -- ligne_12: ligne_12
+      -- ligne_13: ligne_13
+      -- ligne_15a: ligne_15a
+      -- ligne_15b: ligne_15b
+      -- ligne_16a: ligne_16a
+      -- ligne_16b: ligne_16b
+      -- ligne_23a: ligne_23a
+      -- ligne_23b: ligne_23b
+      -- ligne_24: ligne_24
+      -- ligne_25: ligne_25
+      -- ligne_26b: ligne_26b
+      -- ligne_27: ligne_27
+      -- ligne_28: ligne_28
+      -- ligne_30: ligne_30
+      -- ligne_31: ligne_31
+      -- ligne_32: ligne_32
+      -- ligne_33b: ligne_33b
+      -- ligne_37: ligne_37
+      -- ligne_41: ligne_41
+      -- ligne_78: ligne_78
+      -- ligne_89: ligne_89
+      -- ligne_43: ligne_43
+      -- ligne_65: ligne_65
+      -- ligne_66: ligne_66
+      -- ligne_67: ligne_67
+      -- ligne_68: ligne_68
+      -- ligne_69: ligne_69
+      -- ligne_72: ligne_72
+      -- ligne_73: ligne_73
+      -- ligne_74: ligne_74
+      -- ligne_75: ligne_75
+      -- ligne_76b: ligne_76b
+      -- ligne_76c: ligne_76c
+      -- ligne_76d: ligne_76d
+      -- ligne_81: ligne_81
+      -- ligne_82a: ligne_82a
+      -- ligne_82b: ligne_82b
+      -- ligne_84: ligne_84
+      -- ligne_85: ligne_85
+      -- ligne_87: ligne_87
+    }) sinon Absent
+  définition cadre_iii_b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.cadre_iii_b
+    -- Absent: impossible
+  définition ligne_6 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_6
+    -- Absent: impossible
+  définition ligne_7 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_7
+    -- Absent: impossible
+  définition ligne_12_retenue égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_12_retenue
+    -- Absent: impossible
+  définition ligne_13_retenue égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_13_retenue
+    -- Absent: impossible
+  définition ligne_14 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_14
+    -- Absent: impossible
+  définition ligne_17 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_17
+    -- Absent: impossible
+  définition ligne_18 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_18
+    -- Absent: impossible
+  définition ligne_19 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_19
+    -- Absent: impossible
+  définition ligne_20 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_20
+    -- Absent: impossible
+  définition ligne_21 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_21
+    -- Absent: impossible
+  définition ligne_22 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_22
+    -- Absent: impossible
+  définition ligne_26a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_26a
+    -- Absent: impossible
+  définition ligne_28_retenue égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_28_retenue
+    -- Absent: impossible
+  définition ligne_29 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_29
+    -- Absent: impossible
+  définition ligne_33a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_33a
+    -- Absent: impossible
+  définition ligne_34a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_34a
+    -- Absent: impossible
+  définition ligne_34b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_34b
+    -- Absent: impossible
+  définition ligne_35a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_35a
+    -- Absent: impossible
+  définition ligne_35b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_35b
+    -- Absent: impossible
+  définition ligne_36 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_36
+    -- Absent: impossible
+  définition ligne_38a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_38a
+    -- Absent: impossible
+  définition ligne_38b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_38b
+    -- Absent: impossible
+  définition ligne_39a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_39a
+    -- Absent: impossible
+  définition ligne_39b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_39b
+    -- Absent: impossible
+  définition ligne_40 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_40
+    -- Absent: impossible
+  définition ligne_42a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_42a
+    -- Absent: impossible
+  définition ligne_42b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_42b
+    -- Absent: impossible
+  définition ligne_44 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_44
+    -- Absent: impossible
+  définition ligne_45a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_45a
+    -- Absent: impossible
+  définition ligne_45b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_45b
+    -- Absent: impossible
+  définition ligne_46a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_46a
+    -- Absent: impossible
+  définition ligne_46b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_46b
+    -- Absent: impossible
+  définition ligne_70 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_70
+    -- Absent: impossible
+  définition ligne_71 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_71
+    -- Absent: impossible
+  définition ligne_76a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_76a
+    -- Absent: impossible
+  définition ligne_77 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_77
+    -- Absent: impossible
+  définition ligne_79a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_79a
+    -- Absent: impossible
+  définition ligne_79b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_79b
+    -- Absent: impossible
+  définition ligne_79c égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_79c
+    -- Absent: impossible
+  définition ligne_80a égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_80a
+    -- Absent: impossible
+  définition ligne_80b égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_80b
+    -- Absent: impossible
+  définition ligne_83 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_83
+    -- Absent: impossible
+  définition ligne_86 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_86
+    -- Absent: impossible
+  définition ligne_88 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_88
+    -- Absent: impossible
+  définition ligne_90 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_90
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCréditsRecherche:
+  résultat d_2026 contenu CréditsRecherche
+  résultat m_2026 contenu Cir2069a_2026_credits.CréditsRecherche
+
+champ d'application TestCréditsRecherche:
+  définition d_2026 égal à résultat de CréditsRecherche avec {
+    -- millésime: 2026
+    -- ligne_1: 30 000 000 €
+    -- ligne_1_jusqu_au_14_février: 30 000 000 €
+    -- ligne_2: 30 000 000 €
+    -- ligne_3a: 30 000 000 €
+    -- ligne_3a_jusqu_au_14_février: 30 000 000 €
+    -- ligne_3b: 30 000 000 €
+    -- ligne_3b_jusqu_au_14_février: 30 000 000 €
+    -- ligne_4: 30 000 000 €
+    -- ligne_4_jusqu_au_14_février: 30 000 000 €
+    -- ligne_5: 30 000 000 €
+    -- ligne_8: 30 000 000 €
+    -- ligne_9: 30 000 000 €
+    -- ligne_10: 30 000 000 €
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- ligne_13: 30 000 000 €
+    -- ligne_15a: 30 000 000 €
+    -- ligne_15b: 30 000 000 €
+    -- ligne_16a: 30 000 000 €
+    -- ligne_16b: 30 000 000 €
+    -- ligne_23a: 30 000 000 €
+    -- ligne_23b: 30 000 000 €
+    -- ligne_24: 30 000 000 €
+    -- ligne_25: 30 000 000 €
+    -- ligne_26b: 30 000 000 €
+    -- ligne_27: 30 000 000 €
+    -- ligne_28: 30 000 000 €
+    -- ligne_30: 30 000 000 €
+    -- ligne_31: 30 000 000 €
+    -- ligne_32: 30 000 000 €
+    -- ligne_33b: 30 000 000 €
+    -- ligne_37: 30 000 000 €
+    -- ligne_41: 30 000 000 €
+    -- ligne_78: 30 000 000 €
+    -- ligne_89: 30 000 000 €
+    -- ligne_43: 30 000 000 €
+    -- ligne_65: 30 000 000 €
+    -- ligne_66: 30 000 000 €
+    -- ligne_67: 30 000 000 €
+    -- ligne_68: 30 000 000 €
+    -- ligne_69: 30 000 000 €
+    -- ligne_72: 30 000 000 €
+    -- ligne_73: 30 000 000 €
+    -- ligne_74: 30 000 000 €
+    -- ligne_75: 30 000 000 €
+    -- ligne_76b: 30 000 000 €
+    -- ligne_76c: 30 000 000 €
+    -- ligne_76d: 30 000 000 €
+    -- ligne_81: 30 000 000 €
+    -- ligne_82a: 30 000 000 €
+    -- ligne_82b: 30 000 000 €
+    -- ligne_84: 30 000 000 €
+    -- ligne_85: 30 000 000 €
+    -- ligne_87: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Cir2069a_2026_credits.CréditsRecherche avec {
+    -- ligne_1: 30 000 000 €
+    -- ligne_1_jusqu_au_14_février: 30 000 000 €
+    -- ligne_2: 30 000 000 €
+    -- ligne_3a: 30 000 000 €
+    -- ligne_3a_jusqu_au_14_février: 30 000 000 €
+    -- ligne_3b: 30 000 000 €
+    -- ligne_3b_jusqu_au_14_février: 30 000 000 €
+    -- ligne_4: 30 000 000 €
+    -- ligne_4_jusqu_au_14_février: 30 000 000 €
+    -- ligne_5: 30 000 000 €
+    -- ligne_8: 30 000 000 €
+    -- ligne_9: 30 000 000 €
+    -- ligne_10: 30 000 000 €
+    -- ligne_11: 30 000 000 €
+    -- ligne_12: 30 000 000 €
+    -- ligne_13: 30 000 000 €
+    -- ligne_15a: 30 000 000 €
+    -- ligne_15b: 30 000 000 €
+    -- ligne_16a: 30 000 000 €
+    -- ligne_16b: 30 000 000 €
+    -- ligne_23a: 30 000 000 €
+    -- ligne_23b: 30 000 000 €
+    -- ligne_24: 30 000 000 €
+    -- ligne_25: 30 000 000 €
+    -- ligne_26b: 30 000 000 €
+    -- ligne_27: 30 000 000 €
+    -- ligne_28: 30 000 000 €
+    -- ligne_30: 30 000 000 €
+    -- ligne_31: 30 000 000 €
+    -- ligne_32: 30 000 000 €
+    -- ligne_33b: 30 000 000 €
+    -- ligne_37: 30 000 000 €
+    -- ligne_41: 30 000 000 €
+    -- ligne_78: 30 000 000 €
+    -- ligne_89: 30 000 000 €
+    -- ligne_43: 30 000 000 €
+    -- ligne_65: 30 000 000 €
+    -- ligne_66: 30 000 000 €
+    -- ligne_67: 30 000 000 €
+    -- ligne_68: 30 000 000 €
+    -- ligne_69: 30 000 000 €
+    -- ligne_72: 30 000 000 €
+    -- ligne_73: 30 000 000 €
+    -- ligne_74: 30 000 000 €
+    -- ligne_75: 30 000 000 €
+    -- ligne_76b: 30 000 000 €
+    -- ligne_76c: 30 000 000 €
+    -- ligne_76d: 30 000 000 €
+    -- ligne_81: 30 000 000 €
+    -- ligne_82a: 30 000 000 €
+    -- ligne_82b: 30 000 000 €
+    -- ligne_84: 30 000 000 €
+    -- ligne_85: 30 000 000 €
+    -- ligne_87: 30 000 000 €
+  }
+  assertion d_2026.cadre_iii_b = m_2026.cadre_iii_b
+  assertion d_2026.ligne_6 = m_2026.ligne_6
+  assertion d_2026.ligne_7 = m_2026.ligne_7
+  assertion d_2026.ligne_12_retenue = m_2026.ligne_12_retenue
+  assertion d_2026.ligne_13_retenue = m_2026.ligne_13_retenue
+  assertion d_2026.ligne_14 = m_2026.ligne_14
+  assertion d_2026.ligne_17 = m_2026.ligne_17
+  assertion d_2026.ligne_18 = m_2026.ligne_18
+  assertion d_2026.ligne_19 = m_2026.ligne_19
+  assertion d_2026.ligne_20 = m_2026.ligne_20
+  assertion d_2026.ligne_21 = m_2026.ligne_21
+  assertion d_2026.ligne_22 = m_2026.ligne_22
+  assertion d_2026.ligne_26a = m_2026.ligne_26a
+  assertion d_2026.ligne_28_retenue = m_2026.ligne_28_retenue
+  assertion d_2026.ligne_29 = m_2026.ligne_29
+  assertion d_2026.ligne_33a = m_2026.ligne_33a
+  assertion d_2026.ligne_34a = m_2026.ligne_34a
+  assertion d_2026.ligne_34b = m_2026.ligne_34b
+  assertion d_2026.ligne_35a = m_2026.ligne_35a
+  assertion d_2026.ligne_35b = m_2026.ligne_35b
+  assertion d_2026.ligne_36 = m_2026.ligne_36
+  assertion d_2026.ligne_38a = m_2026.ligne_38a
+  assertion d_2026.ligne_38b = m_2026.ligne_38b
+  assertion d_2026.ligne_39a = m_2026.ligne_39a
+  assertion d_2026.ligne_39b = m_2026.ligne_39b
+  assertion d_2026.ligne_40 = m_2026.ligne_40
+  assertion d_2026.ligne_42a = m_2026.ligne_42a
+  assertion d_2026.ligne_42b = m_2026.ligne_42b
+  assertion d_2026.ligne_44 = m_2026.ligne_44
+  assertion d_2026.ligne_45a = m_2026.ligne_45a
+  assertion d_2026.ligne_45b = m_2026.ligne_45b
+  assertion d_2026.ligne_46a = m_2026.ligne_46a
+  assertion d_2026.ligne_46b = m_2026.ligne_46b
+  assertion d_2026.ligne_70 = m_2026.ligne_70
+  assertion d_2026.ligne_71 = m_2026.ligne_71
+  assertion d_2026.ligne_76a = m_2026.ligne_76a
+  assertion d_2026.ligne_77 = m_2026.ligne_77
+  assertion d_2026.ligne_79a = m_2026.ligne_79a
+  assertion d_2026.ligne_79b = m_2026.ligne_79b
+  assertion d_2026.ligne_79c = m_2026.ligne_79c
+  assertion d_2026.ligne_80a = m_2026.ligne_80a
+  assertion d_2026.ligne_80b = m_2026.ligne_80b
+  assertion d_2026.ligne_83 = m_2026.ligne_83
+  assertion d_2026.ligne_86 = m_2026.ligne_86
+  assertion d_2026.ligne_88 = m_2026.ligne_88
+  assertion d_2026.ligne_90 = m_2026.ligne_90
+```

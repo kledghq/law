@@ -17,23 +17,61 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cibsD161_27 from "./Cibs_d161_27.js"
+import * as travailL3133_1 from "./Travail_l3133_1.js"
+import * as cibsA161_28 from "./Cibs_a161_28.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 19, 12, 19, 17, ["Code des impositions sur les biens et services, article L433-70"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 24, 12, 24, 17, ["Code des impositions sur les biens et services, article L433-70"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 25, 12, 25, 24, ["Code des impositions sur les biens et services, article L433-70"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 33, 27, 33, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 38, 22, 38, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 44, 5, 45, 57, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 46, 34, 46, 67, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 58, 12, 58, 17, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 62, 5, 63, 52, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 64, 3, 64, 40, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 68, 12, 68, 17, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 69, 12, 69, 18, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 72, 27, 73, 43, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 74, 28, 75, 43, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 76, 3, 76, 35, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 77, 3, 77, 81, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 76, 12, 76, 20, ["Code des impositions sur les biens et services, article A161-28"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 78, 12, 78, 34, ["Code des impositions sur les biens et services, article A161-28"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 30, 12, 30, 17, ["Code des impositions sur les biens et services, article L433-70"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 35, 12, 35, 17, ["Code des impositions sur les biens et services, article L433-70"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 36, 12, 36, 24, ["Code des impositions sur les biens et services, article L433-70"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 51, 12, 51, 17, ["Code des impositions sur les biens et services, article L433-70"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 52, 12, 52, 24, ["Code des impositions sur les biens et services, article L433-70"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 53, 12, 53, 19, ["Code des impositions sur les biens et services, article L433-70"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 54, 12, 54, 20, ["Code des impositions sur les biens et services, article L433-70"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 62, 27, 62, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 67, 22, 67, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 73, 5, 74, 57, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 75, 34, 75, 67, ["Texte applicable", "Code des impositions sur les biens et services, article L433-70"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 86, 30, 88, 4, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 89, 27, 89, 35, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 89, 27, 89, 41, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 90, 34, 90, 42, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 90, 34, 90, 55, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 91, 41, 95, 4, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 97, 5, 98, 38, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 98, 11, 98, 30, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 100, 5, 120, 18, ["Calendrier, par les articles D. 161-27 et A. 161-28", "Code des impositions sur les biens et services, article L433-70"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 128, 12, 128, 17, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 132, 5, 133, 52, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 134, 3, 134, 40, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 138, 12, 138, 17, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 139, 12, 139, 18, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 142, 27, 143, 43, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 144, 28, 145, 43, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 146, 3, 146, 35, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 147, 3, 147, 81, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 153, 12, 153, 17, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 154, 12, 154, 19, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 155, 12, 155, 21, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 156, 12, 156, 19, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 159, 27, 162, 26, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 163, 3, 163, 44, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 164, 3, 164, 45, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 166, 29, 169, 26, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 170, 3, 170, 33, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 171, 3, 171, 59, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 172, 3, 172, 77, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 172, 13, 172, 77, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 173, 3, 173, 60, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 173, 13, 173, 60, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 175, 31, 178, 26, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 179, 29, 182, 60, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 183, 3, 183, 87, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 183, 13, 183, 87, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 184, 3, 184, 50, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 184, 13, 184, 50, ["Tests", "Code des impositions sur les biens et services, article L433-70"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -52,6 +90,13 @@ export interface Paiement {
   readonly parAcomptes: boolean;
 }
 
+export interface Calendrier {
+  readonly texte: Texte;
+  readonly parAcomptes: boolean;
+  readonly periode: R.Option<cibsD161_27.Periode>;
+  readonly echeance: R.Option<R.CDate>;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -59,6 +104,13 @@ export interface TestAvant {
 export interface TestPaiement {
   readonly avant: Paiement;
   readonly depuis: Paiement;
+}
+
+export interface TestCalendrier {
+  readonly avant: Calendrier;
+  readonly mensuel: Calendrier;
+  readonly simplifie: Calendrier;
+  readonly a161_28: cibsA161_28.EcheanceDeclarative;
 }
 
 export interface TexteApplicableIn {
@@ -69,13 +121,24 @@ export interface PaiementIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
+export interface CalendrierIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly regimeIn: cibsD161_27.Regime;
+  readonly finPeriodeIn: R.CDate;
+  readonly clotureExerciceIn: R.CDate;
+  readonly jourA161_29In: R.Integer;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestPaiementIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15];
+export interface TestCalendrierIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -86,19 +149,19 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 3, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsl43370_2026_03_01", R.UNIT, 1), loc[4]] as const);
+    texte1 = R.present([R.inj("Cibsl43370_2026_03_01", R.UNIT, 1), loc[10]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
     texte__1 = R.present(x);
   }
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[0]);
+    R.error("NoValue", loc[2]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -120,9 +183,9 @@ export function paiement(paiementIn: PaiementIn): Paiement {
   dateAppreciation = paiementIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[5]] as const);
+  texte__1 = R.present([result1.texte, loc[11]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[3]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -134,15 +197,164 @@ export function paiement(paiementIn: PaiementIn): Paiement {
   else if (texte.tag === "Cibsl43370_2026_03_01") {
     parAcomptes__1 = false;
   }
-  parAcomptes__2 = R.present([(!parAcomptes__1), loc[6]] as const);
+  parAcomptes__2 = R.present([(!parAcomptes__1), loc[12]] as const);
   if (parAcomptes__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[4]);
   }
   else if (parAcomptes__2.tag === "Present") {
     arg = parAcomptes__2.value;
     parAcomptes = arg[0];
   }
   return { texte: texte, parAcomptes: parAcomptes };
+}
+
+export function calendrier(calendrierIn: CalendrierIn): Calendrier {
+  let dateAppreciation!: R.CDate;
+  let regime!: cibsD161_27.Regime;
+  let finPeriode!: R.CDate;
+  let clotureExercice!: R.CDate;
+  let jourA161_29!: R.Integer;
+  let paiement1!: R.Option<readonly [Paiement, R.SourcePosition]>;
+  let result!: Paiement;
+  let result1!: Paiement;
+  let periodeDeclarative!: R.Option<readonly [cibsD161_27.PeriodeDeclarative, R.SourcePosition]>;
+  let result__1!: cibsD161_27.PeriodeDeclarative;
+  let result1__1!: cibsD161_27.PeriodeDeclarative;
+  let texte!: Texte;
+  let texte__1!: Paiement;
+  let arg!: any;
+  let texte__2!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let parAcomptes!: boolean;
+  let parAcomptes__1!: Paiement;
+  let parAcomptes__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let periode!: R.Option<cibsD161_27.Periode>;
+  let periode__1!: R.Option<cibsD161_27.Periode>;
+  let periode1!: boolean;
+  let periode1__1!: cibsD161_27.PeriodeDeclarative;
+  let periode__2!: R.Option<readonly [R.Option<cibsD161_27.Periode>, R.SourcePosition]>;
+  let echeance!: R.Option<R.CDate>;
+  let echeance__1!: R.Option<R.CDate>;
+  let p!: cibsD161_27.Periode;
+  let result__2!: cibsA161_28.EcheanceDeclarative;
+  let result2!: cibsA161_28.Regime;
+  let result2__1!: cibsA161_28.Periode;
+  let result1__2!: cibsA161_28.EcheanceDeclarative;
+  let echeance__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  dateAppreciation = calendrierIn.dateAppreciationIn;
+  regime = calendrierIn.regimeIn;
+  finPeriode = calendrierIn.finPeriodeIn;
+  clotureExercice = calendrierIn.clotureExerciceIn;
+  jourA161_29 = calendrierIn.jourA161_29In;
+  result = paiement({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte, parAcomptes: result.parAcomptes };
+  paiement1 = R.present([result1, loc[13]] as const);
+  result__1 = cibsD161_27.periodeDeclarative({ dateAppreciationIn: dateAppreciation, regimeIn: regime, periodePropreIn: false });
+  result1__1 = { applicable: result__1.applicable, periode: result__1.periode };
+  periodeDeclarative = R.present([result1__1, loc[18]] as const);
+  if (paiement1.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (paiement1.tag === "Present") {
+    arg = paiement1.value;
+    texte__1 = arg[0];
+  }
+  texte__2 = R.present([texte__1.texte, loc[15]] as const);
+  if (texte__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (texte__2.tag === "Present") {
+    arg = texte__2.value;
+    texte = arg[0];
+  }
+  if (paiement1.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (paiement1.tag === "Present") {
+    arg = paiement1.value;
+    parAcomptes__1 = arg[0];
+  }
+  parAcomptes__2 = R.present([parAcomptes__1.parAcomptes, loc[17]] as const);
+  if (parAcomptes__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (parAcomptes__2.tag === "Present") {
+    arg = parAcomptes__2.value;
+    parAcomptes = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    periode1 = true;
+  }
+  else if (texte.tag === "Cibsl43370_2026_03_01") {
+    periode1 = false;
+  }
+  if (periode1) {
+    periode__1 = R.absent;
+  } else {
+     if (periodeDeclarative.tag === "Absent") {
+       R.error("NoValue", loc[20]);
+     }
+     else if (periodeDeclarative.tag === "Present") {
+       arg = periodeDeclarative.value;
+       periode1__1 = arg[0];
+     }
+     periode__1 = periode1__1.periode;
+  }
+  periode__2 = R.present([periode__1, loc[19]] as const);
+  if (periode__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (periode__2.tag === "Present") {
+    arg = periode__2.value;
+    periode = arg[0];
+  }
+  if (periode.tag === "Absent") {
+    echeance__1 = R.absent;
+  }
+  else if (periode.tag === "Present") {
+    p = periode.value;
+    if (regime.tag === "Mensuel") {
+      result2 = R.inj("MensuelOuTrimestriel", R.UNIT, 0);
+    }
+    else if (regime.tag === "Trimestriel") {
+      result2 = R.inj("MensuelOuTrimestriel", R.UNIT, 0);
+    }
+    else if (regime.tag === "Agricole") {
+      result2 = R.inj("Agricole", R.UNIT, 1);
+    }
+    else if (regime.tag === "Simplifie") {
+      result2 = R.inj("Simplifie", R.UNIT, 2);
+    }
+    else if (regime.tag === "Annuel") {
+      result2 = R.inj("Annuel", R.UNIT, 3);
+    }
+    if (p.tag === "MoisCivil") {
+      result2__1 = R.inj("MoisCivil", R.UNIT, 2);
+    }
+    else if (p.tag === "TrimestreCivil") {
+      result2__1 = R.inj("TrimestreCivil", R.UNIT, 1);
+    }
+    else if (p.tag === "AnneeCivile") {
+      result2__1 = R.inj("AnneeCivile", R.UNIT, 0);
+    }
+    else if (p.tag === "ExerciceComptable") {
+      result2__1 = R.inj("AutrePeriode", R.UNIT, 3);
+    }
+    else if (p.tag === "PeriodePropre") {
+      result2__1 = R.inj("AutrePeriode", R.UNIT, 3);
+    }
+    result__2 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: dateAppreciation, regimeIn: result2, periodeIn: result2__1, finPeriodeIn: finPeriode, clotureExerciceIn: clotureExercice, jourA161_29In: jourA161_29 });
+    result1__2 = { echeance: result__2.echeance, rangJourOuvreDeMai: result__2.rangJourOuvreDeMai };
+    echeance__1 = result1__2.echeance;
+  }
+  echeance__2 = R.present([echeance__1, loc[21]] as const);
+  if (echeance__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (echeance__2.tag === "Present") {
+    arg = echeance__2.value;
+    echeance = arg[0];
+  }
+  return { texte: texte, parAcomptes: parAcomptes, periode: periode, echeance: echeance };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -154,9 +366,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 2, 28) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[8]] as const);
+  texte__1 = R.present([result1.texte, loc[23]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -170,7 +382,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[24]);
   }
   return { texte: texte };
 }
@@ -189,9 +401,9 @@ export function testPaiement(testPaiementIn: TestPaiementIn): TestPaiement {
   let testPaiement1!: Texte;
   result = paiement({ dateAppreciationIn: R.date(2026, 2, 28) });
   result1 = { texte: result.texte, parAcomptes: result.parAcomptes };
-  avant__1 = R.present([result1, loc[12]] as const);
+  avant__1 = R.present([result1, loc[27]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[25]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -199,9 +411,9 @@ export function testPaiement(testPaiementIn: TestPaiementIn): TestPaiement {
   }
   result__1 = paiement({ dateAppreciationIn: R.date(2026, 3, 1) });
   result1__1 = { texte: result__1.texte, parAcomptes: result__1.parAcomptes };
-  depuis__1 = R.present([result1__1, loc[13]] as const);
+  depuis__1 = R.present([result1__1, loc[28]] as const);
   if (depuis__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[26]);
   }
   else if (depuis__1.tag === "Present") {
     arg = depuis__1.value;
@@ -209,7 +421,7 @@ export function testPaiement(testPaiementIn: TestPaiementIn): TestPaiement {
   }
   if ((!(!avant.parAcomptes))) {
     avant;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[29]);
   }
   testPaiement1 = depuis.texte;
   if (testPaiement1.tag === "AucunTexte") {
@@ -220,9 +432,133 @@ export function testPaiement(testPaiementIn: TestPaiementIn): TestPaiement {
   }
   if ((!(depuis.parAcomptes && testPaiement__1))) {
     depuis;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[30]);
   }
   return { avant: avant, depuis: depuis };
+}
+
+export function testCalendrier(testCalendrierIn: TestCalendrierIn): TestCalendrier {
+  let avant!: Calendrier;
+  let result!: Calendrier;
+  let result1!: Calendrier;
+  let avant__1!: R.Option<readonly [Calendrier, R.SourcePosition]>;
+  let arg!: any;
+  let mensuel!: Calendrier;
+  let result__1!: Calendrier;
+  let result1__1!: Calendrier;
+  let mensuel__1!: R.Option<readonly [Calendrier, R.SourcePosition]>;
+  let simplifie!: Calendrier;
+  let result__2!: Calendrier;
+  let result1__2!: Calendrier;
+  let simplifie__1!: R.Option<readonly [Calendrier, R.SourcePosition]>;
+  let a161_28!: cibsA161_28.EcheanceDeclarative;
+  let result__3!: cibsA161_28.EcheanceDeclarative;
+  let result1__3!: cibsA161_28.EcheanceDeclarative;
+  let a161_28__1!: R.Option<readonly [cibsA161_28.EcheanceDeclarative, R.SourcePosition]>;
+  let testCalendrier__1!: boolean;
+  let testCalendrier1!: R.Option<cibsD161_27.Periode>;
+  let x!: any;
+  let testCalendrier__2!: boolean;
+  let testCalendrier2!: R.Option<R.CDate>;
+  let testCalendrier__3!: boolean;
+  let testCalendrier3!: Texte;
+  result = calendrier({ dateAppreciationIn: R.date(2026, 2, 28), regimeIn: R.inj("Mensuel", R.UNIT, 0), finPeriodeIn: R.date(2026, 2, 28), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(19) });
+  result1 = { texte: result.texte, parAcomptes: result.parAcomptes, periode: result.periode, echeance: result.echeance };
+  avant__1 = R.present([result1, loc[35]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__1 = calendrier({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Mensuel", R.UNIT, 0), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(19) });
+  result1__1 = { texte: result__1.texte, parAcomptes: result__1.parAcomptes, periode: result__1.periode, echeance: result__1.echeance };
+  mensuel__1 = R.present([result1__1, loc[38]] as const);
+  if (mensuel__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (mensuel__1.tag === "Present") {
+    arg = mensuel__1.value;
+    mensuel = arg[0];
+  }
+  result__2 = calendrier({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 3), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(15) });
+  result1__2 = { texte: result__2.texte, parAcomptes: result__2.parAcomptes, periode: result__2.periode, echeance: result__2.echeance };
+  simplifie__1 = R.present([result1__2, loc[45]] as const);
+  if (simplifie__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (simplifie__1.tag === "Present") {
+    arg = simplifie__1.value;
+    simplifie = arg[0];
+  }
+  result__3 = cibsA161_28.echeanceDeclarative({ dateAppreciationIn: R.date(2026, 12, 31), regimeIn: R.inj("Simplifie", R.UNIT, 2), periodeIn: R.inj("AutrePeriode", R.UNIT, 3), finPeriodeIn: R.date(2026, 12, 31), clotureExerciceIn: R.date(2026, 12, 31), jourA161_29In: BigInt(15) });
+  result1__3 = { echeance: result__3.echeance, rangJourOuvreDeMai: result__3.rangJourOuvreDeMai };
+  a161_28__1 = R.present([result1__3, loc[46]] as const);
+  if (a161_28__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (a161_28__1.tag === "Present") {
+    arg = a161_28__1.value;
+    a161_28 = arg[0];
+  }
+  testCalendrier1 = avant.periode;
+  if (testCalendrier1.tag === "Absent") {
+    testCalendrier__1 = true;
+  }
+  else if (testCalendrier1.tag === "Present") {
+    x = testCalendrier1.value;
+    testCalendrier__1 = false;
+  }
+  if ((!testCalendrier__1)) {
+    avant;
+    R.error("AssertionFailed", loc[36]);
+  }
+  testCalendrier2 = avant.echeance;
+  if (testCalendrier2.tag === "Absent") {
+    testCalendrier__2 = true;
+  }
+  else if (testCalendrier2.tag === "Present") {
+    x = testCalendrier2.value;
+    testCalendrier__2 = false;
+  }
+  if ((!testCalendrier__2)) {
+    avant;
+    R.error("AssertionFailed", loc[37]);
+  }
+  if ((!mensuel.parAcomptes)) {
+    mensuel;
+    R.error("AssertionFailed", loc[39]);
+  }
+  testCalendrier3 = mensuel.texte;
+  if (testCalendrier3.tag === "AucunTexte") {
+    testCalendrier__3 = false;
+  }
+  else if (testCalendrier3.tag === "Cibsl43370_2026_03_01") {
+    testCalendrier__3 = true;
+  }
+  if ((!testCalendrier__3)) {
+    mensuel;
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!R.eq(loc[42], mensuel.periode, R.present(R.inj("MoisCivil", R.UNIT, 0))))) {
+    mensuel;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!R.eq(loc[44], mensuel.echeance, R.present(R.date(2027, 1, 19))))) {
+    mensuel;
+    R.error("AssertionFailed", loc[43]);
+  }
+  if ((!R.eq(loc[48], simplifie.periode, R.present(R.inj("ExerciceComptable", R.UNIT, 3))))) {
+    simplifie;
+    R.error("AssertionFailed", loc[47]);
+  }
+  if ((!R.eq(loc[50], simplifie.echeance, a161_28.echeance))) {
+    a161_28;
+    simplifie;
+    R.error("AssertionFailed", loc[49]);
+  }
+  return { avant: avant, mensuel: mensuel, simplifie: simplifie, a161_28: a161_28 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -231,9 +567,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[7], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[22], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -242,24 +578,87 @@ export const __tests: Record<string, () => unknown> = {
     let testPaiement1!: TestPaiement;
     let testPaiementTest!: TestPaiement;
     testPaiement1 = testPaiement({  });
-    if ((!R.eq(loc[1], testPaiement1.avant.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[3], testPaiement1.avant.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testPaiement1;
-      R.error("AssertionFailed", loc[1], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiement1.avant.parAcomptes === false))) {
       testPaiement1;
-      R.error("AssertionFailed", loc[2], "Automatic test for par_acomptes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for par_acomptes: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[1], testPaiement1.depuis.texte, R.inj("Cibsl43370_2026_03_01", R.UNIT, 1)))) {
+    if ((!R.eq(loc[3], testPaiement1.depuis.texte, R.inj("Cibsl43370_2026_03_01", R.UNIT, 1)))) {
       testPaiement1;
-      R.error("AssertionFailed", loc[1], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPaiement1.depuis.parAcomptes === true))) {
       testPaiement1;
-      R.error("AssertionFailed", loc[2], "Automatic test for par_acomptes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for par_acomptes: inconsistency between interpreter and runtime detected");
     }
     testPaiementTest = testPaiement1;
     return testPaiementTest;
+  },
+  "TestCalendrier": () => {
+    let testCalendrier1!: TestCalendrier;
+    let testCalendrierTest!: TestCalendrier;
+    testCalendrier1 = testCalendrier({  });
+    if ((!R.eq(loc[5], testCalendrier1.avant.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[5], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCalendrier1.avant.parAcomptes === false))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_acomptes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testCalendrier1.avant.periode, R.absent))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[7], "Automatic test for période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testCalendrier1.avant.echeance, R.absent))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[8], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testCalendrier1.mensuel.texte, R.inj("Cibsl43370_2026_03_01", R.UNIT, 1)))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[5], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCalendrier1.mensuel.parAcomptes === true))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_acomptes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testCalendrier1.mensuel.periode, R.present(R.inj("MoisCivil", R.UNIT, 0))))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[7], "Automatic test for période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testCalendrier1.mensuel.echeance, R.present(R.date(2027, 1, 19))))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[8], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testCalendrier1.simplifie.texte, R.inj("Cibsl43370_2026_03_01", R.UNIT, 1)))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[5], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCalendrier1.simplifie.parAcomptes === true))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[6], "Automatic test for par_acomptes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[7], testCalendrier1.simplifie.periode, R.present(R.inj("ExerciceComptable", R.UNIT, 3))))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[7], "Automatic test for période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[8], testCalendrier1.simplifie.echeance, R.present(R.date(2027, 5, 4))))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[8], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[0], testCalendrier1.a161_28.echeance, R.present(R.date(2027, 5, 4))))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[0], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCalendrier1.a161_28.rangJourOuvreDeMai === BigInt(2)))) {
+      testCalendrier1;
+      R.error("AssertionFailed", loc[1], "Automatic test for rang_jour_ouvré_de_mai: inconsistency between interpreter and runtime detected");
+    }
+    testCalendrierTest = testCalendrier1;
+    return testCalendrierTest;
   },
 }
 

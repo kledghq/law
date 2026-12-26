@@ -1,0 +1,45 @@
+> Module Releve2067_releve_types
+
+## Formulaire n° 2067-SD, relevé : Relevé de frais généraux, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Releve2067_2026_releve) les prend
+ici, de sorte qu'un champ d'application qui choisit le millésime (module de la
+partie, à côté de celui-ci) les donne, et qu'un millésime suivant les prenne
+aussi.
+
+```catala-metadata
+déclaration structure Personne:
+  # Ordre de la personne dans la liste donnée (départage les égalités).
+  donnée ordre contenu entier
+  # Colonne 1 : montant des rémunérations de toute nature (notice ②).
+  donnée rémunérations contenu argent
+  # Colonne 2 : montant des indemnités et allocations diverses (notice ③).
+  donnée indemnités contenu argent
+  # Colonne 3 : valeur des avantages en nature (notice ④).
+  donnée avantages_en_nature contenu argent
+  # Colonne 4 : montant des remboursements de dépenses à caractère
+  # personnel (notice ⑤).
+  donnée remboursements contenu argent
+  # Colonne 6 : frais de voyage et de déplacement (notice ⑥).
+  donnée frais_de_voyage contenu argent
+  # Colonne 7 : dépenses et charges afférentes aux véhicules et autres
+  # biens (notice ⑦).
+  donnée véhicules contenu argent
+  # Colonne 8 : dépenses et charges afférentes aux immeubles non affectés à
+  # l'exploitation (notice ⑧).
+  donnée immeubles contenu argent
+
+# Une ligne du cadre A, colonnes 1 à 9, en euros.
+déclaration structure Ligne:
+  donnée ordre contenu entier
+  donnée colonne_1 contenu argent
+  donnée colonne_2 contenu argent
+  donnée colonne_3 contenu argent
+  donnée colonne_4 contenu argent
+  donnée colonne_5 contenu argent
+  donnée colonne_6 contenu argent
+  donnée colonne_7 contenu argent
+  donnée colonne_8 contenu argent
+  donnée colonne_9 contenu argent
+```

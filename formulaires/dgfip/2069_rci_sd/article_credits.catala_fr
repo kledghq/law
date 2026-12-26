@@ -1,0 +1,239 @@
+> Module Rci2069_credits
+
+> Usage de Rci2069_credits_types
+
+> Usage de Rci2069_2026_credits
+
+## Formulaire n° 2069-RCI-SD, cadres I et II : Réductions et crédits d'impôt, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Rci2069_2026_credits). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Rci2069_credits_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application ClasseDeLaLigne:
+  entrée millésime contenu entier
+  entrée ligne contenu Rci2069_credits_types.LigneDuFormulaire
+  interne champ_2026 contenu optionnel de Rci2069_2026_credits.ClasseDeLaLigne
+  résultat cadre contenu entier
+  résultat catégorie contenu Rci2069_credits_types.Catégorie
+  résultat déclaration_spéciale contenu booléen
+  résultat transparence_des_aides contenu booléen
+```
+
+```catala
+champ d'application ClasseDeLaLigne:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Rci2069_2026_credits.ClasseDeLaLigne avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition cadre égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.cadre
+    -- Absent: impossible
+  définition catégorie égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.catégorie
+    -- Absent: impossible
+  définition déclaration_spéciale égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.déclaration_spéciale
+    -- Absent: impossible
+  définition transparence_des_aides égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.transparence_des_aides
+    -- Absent: impossible
+```
+
+Récapitulatif donne aussi, pour une ligne et pour une catégorie, le montant
+et le total du millésime (montant_de, total_de).
+
+```catala-metadata
+déclaration champ d'application Récapitulatif:
+  entrée millésime contenu entier
+  entrée date_clôture contenu date
+  entrée montants contenu liste de Rci2069_credits_types.Montant
+  entrée dons_et_versements contenu argent
+  entrée versements_aide_aux_personnes contenu argent
+  entrée chiffre_d_affaires contenu argent
+  entrée dont_union_européenne contenu argent
+  entrée dont_fédérations contenu argent
+  entrée cice_ligne_1 contenu argent
+  entrée cice_ligne_2 contenu argent
+  entrée cice_ligne_3 contenu argent
+  entrée dont_préfinancé contenu argent
+  entrée dont_dom contenu argent
+  interne champ_2026 contenu optionnel de Rci2069_2026_credits.Récapitulatif
+  résultat mécénat contenu argent
+  résultat annexe_mécénat_requise contenu booléen
+  résultat compétitivité_et_emploi contenu argent
+  résultat dont_union_européenne_arrondi contenu argent
+  résultat dont_fédérations_arrondi contenu argent
+  résultat dont_préfinancé_arrondi contenu argent
+  résultat dont_dom_arrondi contenu argent
+  résultat montant_de contenu argent dépend de ligne contenu Rci2069_credits_types.LigneDuFormulaire
+  résultat total_de contenu argent dépend de catégorie contenu Rci2069_credits_types.Catégorie
+  résultat total contenu argent
+```
+
+```catala
+champ d'application Récapitulatif:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Rci2069_2026_credits.Récapitulatif avec {
+      -- date_clôture: date_clôture
+      -- montants: montants
+      -- dons_et_versements: dons_et_versements
+      -- versements_aide_aux_personnes: versements_aide_aux_personnes
+      -- chiffre_d_affaires: chiffre_d_affaires
+      -- dont_union_européenne: dont_union_européenne
+      -- dont_fédérations: dont_fédérations
+      -- cice_ligne_1: cice_ligne_1
+      -- cice_ligne_2: cice_ligne_2
+      -- cice_ligne_3: cice_ligne_3
+      -- dont_préfinancé: dont_préfinancé
+      -- dont_dom: dont_dom
+    }) sinon Absent
+  définition mécénat égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.mécénat
+    -- Absent: impossible
+  définition annexe_mécénat_requise égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.annexe_mécénat_requise
+    -- Absent: impossible
+  définition compétitivité_et_emploi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.compétitivité_et_emploi
+    -- Absent: impossible
+  définition dont_union_européenne_arrondi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dont_union_européenne_arrondi
+    -- Absent: impossible
+  définition dont_fédérations_arrondi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dont_fédérations_arrondi
+    -- Absent: impossible
+  définition dont_préfinancé_arrondi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dont_préfinancé_arrondi
+    -- Absent: impossible
+  définition dont_dom_arrondi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dont_dom_arrondi
+    -- Absent: impossible
+  définition total égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total
+    -- Absent: impossible
+  définition montant_de de ligne égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.montant_de de ligne
+    -- Absent: impossible
+  définition total_de de catégorie égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_de de catégorie
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClasseDeLaLigne:
+  résultat d_2026 contenu ClasseDeLaLigne
+  résultat m_2026 contenu Rci2069_2026_credits.ClasseDeLaLigne
+
+champ d'application TestClasseDeLaLigne:
+  définition d_2026 égal à résultat de ClasseDeLaLigne avec {
+    -- millésime: 2026
+    -- ligne: Rci2069_credits_types.LigneDuFormulaire.FlotteDeVélos
+  }
+  définition m_2026 égal à résultat de Rci2069_2026_credits.ClasseDeLaLigne avec {
+    -- ligne: Rci2069_credits_types.LigneDuFormulaire.FlotteDeVélos
+  }
+  assertion d_2026.cadre = m_2026.cadre
+  assertion d_2026.catégorie = m_2026.catégorie
+  assertion d_2026.déclaration_spéciale = m_2026.déclaration_spéciale
+  assertion d_2026.transparence_des_aides = m_2026.transparence_des_aides
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRécapitulatif:
+  résultat d_2026 contenu Récapitulatif
+  résultat m_2026 contenu Rci2069_2026_credits.Récapitulatif
+
+champ d'application TestRécapitulatif:
+  définition d_2026 égal à résultat de Récapitulatif avec {
+    -- millésime: 2026
+    -- date_clôture: |2026-12-31|
+    -- montants: [
+      Rci2069_credits_types.Montant { -- ligne: Rci2069_credits_types.LigneDuFormulaire.Recherche -- montant: 30 000 000 € };
+      Rci2069_credits_types.Montant { -- ligne: Rci2069_credits_types.LigneDuFormulaire.Famille -- montant: 1 000 € }
+    ]
+    -- dons_et_versements: 12 000 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_d_affaires: 800 000 €
+    -- dont_union_européenne: 0 €
+    -- dont_fédérations: 0 €
+    -- cice_ligne_1: 0 €
+    -- cice_ligne_2: 0 €
+    -- cice_ligne_3: 0 €
+    -- dont_préfinancé: 0 €
+    -- dont_dom: 0 €
+  }
+  définition m_2026 égal à résultat de Rci2069_2026_credits.Récapitulatif avec {
+    -- date_clôture: |2026-12-31|
+    -- montants: [
+      Rci2069_credits_types.Montant { -- ligne: Rci2069_credits_types.LigneDuFormulaire.Recherche -- montant: 30 000 000 € };
+      Rci2069_credits_types.Montant { -- ligne: Rci2069_credits_types.LigneDuFormulaire.Famille -- montant: 1 000 € }
+    ]
+    -- dons_et_versements: 12 000 €
+    -- versements_aide_aux_personnes: 0 €
+    -- chiffre_d_affaires: 800 000 €
+    -- dont_union_européenne: 0 €
+    -- dont_fédérations: 0 €
+    -- cice_ligne_1: 0 €
+    -- cice_ligne_2: 0 €
+    -- cice_ligne_3: 0 €
+    -- dont_préfinancé: 0 €
+    -- dont_dom: 0 €
+  }
+  assertion d_2026.mécénat = m_2026.mécénat
+  assertion d_2026.annexe_mécénat_requise = m_2026.annexe_mécénat_requise
+  assertion d_2026.compétitivité_et_emploi = m_2026.compétitivité_et_emploi
+  assertion d_2026.dont_union_européenne_arrondi = m_2026.dont_union_européenne_arrondi
+  assertion d_2026.dont_fédérations_arrondi = m_2026.dont_fédérations_arrondi
+  assertion d_2026.dont_préfinancé_arrondi = m_2026.dont_préfinancé_arrondi
+  assertion d_2026.dont_dom_arrondi = m_2026.dont_dom_arrondi
+  assertion d_2026.total = m_2026.total
+  assertion d_2026.montant_de de Rci2069_credits_types.LigneDuFormulaire.Recherche = m_2026.montant_de de Rci2069_credits_types.LigneDuFormulaire.Recherche
+  assertion d_2026.total_de de Rci2069_credits_types.Catégorie.Reportable = m_2026.total_de de Rci2069_credits_types.Catégorie.Reportable
+  assertion d_2026.total = 30 008 200 €
+```

@@ -1,5 +1,7 @@
 > Module Bpf_2026_cadre_g
 
+> Usage de Bpf_cadre_g_types
+
 ## Formulaire n° 10443 (BPF) 2026, cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation
 
 _Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 2; notice-50199_17.pdf, page 3._
@@ -17,17 +19,12 @@ stagiaires à la ligne (5), et des stagiaires à la ligne (5) des produits à la
 ligne 10.
 
 ```catala-metadata
-déclaration structure Ligne:
-  donnée stagiaires contenu entier
-  # Nombre d'heures, arrondi par le champ au nombre entier le plus proche.
-  donnée heures contenu décimal
-
 déclaration champ d'application CadreG:
-  entrée formations_confiées contenu Ligne
+  entrée formations_confiées contenu Bpf_cadre_g_types.Ligne
   # Ligne 10 du cadre C : produits des contrats conclus avec d'autres
   # organismes de formation.
   entrée produits_ligne_10 contenu argent
-  résultat ligne_5 contenu Ligne
+  résultat ligne_5 contenu Bpf_cadre_g_types.Ligne
   # Des produits à la ligne 10 : des stagiaires sont attendus à la ligne (5).
   résultat stagiaires_requis contenu booléen
   # La ligne (5) et la ligne 10 du cadre C sont servies ensemble.
@@ -55,7 +52,7 @@ vous avez indiqué des produits ligne 10 du cadre C.
 
 ```catala
 champ d'application CadreG:
-  définition ligne_5 égal à Ligne {
+  définition ligne_5 égal à Bpf_cadre_g_types.Ligne {
     -- stagiaires: formations_confiées.stagiaires
     -- heures: arrondi de formations_confiées.heures }
   # « Ces données correspondent aux actions pour lesquelles vous avez
@@ -74,7 +71,7 @@ déclaration champ d'application TestCadreG:
 
 champ d'application TestCadreG:
   définition r égal à résultat de CadreG avec {
-    -- formations_confiées: Ligne { -- stagiaires: 12 -- heures: 84,5 }
+    -- formations_confiées: Bpf_cadre_g_types.Ligne { -- stagiaires: 12 -- heures: 84,5 }
     -- produits_ligne_10: 21 474 836,48 € }
   assertion r.ligne_5.stagiaires = 12 et r.ligne_5.heures = 85,0
   assertion r.stagiaires_requis
@@ -89,18 +86,18 @@ déclaration champ d'application TestLigne10SansStagiaires:
 champ d'application TestLigne10SansStagiaires:
   # Des produits à la ligne 10, aucun stagiaire à la ligne (5).
   définition sans_stagiaires égal à résultat de CadreG avec {
-    -- formations_confiées: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- formations_confiées: Bpf_cadre_g_types.Ligne { -- stagiaires: 0 -- heures: 0,0 }
     -- produits_ligne_10: 0,01 € }
   assertion sans_stagiaires.stagiaires_requis
   assertion non sans_stagiaires.cohérent_avec_ligne_10
   # Des stagiaires à la ligne (5), aucun produit à la ligne 10.
   définition sans_produits égal à résultat de CadreG avec {
-    -- formations_confiées: Ligne { -- stagiaires: 4 -- heures: 21,0 }
+    -- formations_confiées: Bpf_cadre_g_types.Ligne { -- stagiaires: 4 -- heures: 21,0 }
     -- produits_ligne_10: 0 € }
   assertion non sans_produits.stagiaires_requis
   assertion non sans_produits.cohérent_avec_ligne_10
   définition vide égal à résultat de CadreG avec {
-    -- formations_confiées: Ligne { -- stagiaires: 0 -- heures: 0,0 }
+    -- formations_confiées: Bpf_cadre_g_types.Ligne { -- stagiaires: 0 -- heures: 0,0 }
     -- produits_ligne_10: 0 € }
   assertion vide.cohérent_avec_ligne_10
 ```

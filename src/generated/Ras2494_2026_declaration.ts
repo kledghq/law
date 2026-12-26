@@ -17,120 +17,77 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ras2494DeclarationTypes from "./Ras2494_declaration_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 97, 12, 97, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P1 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 98, 12, 98, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P2 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 100, 12, 100, 25, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P3 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 102, 12, 102, 25, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P4 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 104, 12, 104, 35, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P5 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 105, 12, 105, 34, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P6 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 106, 12, 106, 34, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P7 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 107, 12, 107, 25, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P8 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 108, 12, 108, 23, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P9 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 109, 12, 109, 29, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P10 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 120, 5, 135, 36, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P11 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 138, 35, 146, 88, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P12 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 139, 8, 139, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P13 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 140, 8, 140, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P14 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 141, 8, 141, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P15 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 142, 8, 142, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P16 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 143, 8, 143, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P17 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 144, 8, 144, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P18 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 145, 8, 145, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P19 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 146, 8, 146, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P20 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 152, 5, 164, 53, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P21 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 167, 35, 172, 86, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P22 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 168, 8, 168, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P23 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 169, 8, 169, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P24 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 170, 8, 170, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P25 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 171, 8, 171, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P26 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 172, 8, 172, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P27 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 176, 45, 176, 69, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P28 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 177, 44, 177, 67, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P29 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 178, 44, 178, 67, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P30 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 183, 5, 183, 78, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P31 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 188, 5, 190, 72, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P32 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 189, 11, 189, 38, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P33 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 190, 11, 190, 38, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P34 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 195, 5, 198, 14, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P35 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 488, 12, 488, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P36 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 493, 23, 506, 4, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P37 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 508, 3, 508, 45, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P38 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 509, 3, 509, 49, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P39 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 510, 3, 510, 45, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P40 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 511, 3, 511, 45, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P41 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 512, 3, 512, 48, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P42 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 513, 3, 513, 36, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P43 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 514, 3, 514, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P44 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 515, 3, 515, 38, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P45 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 519, 12, 519, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P46 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 523, 23, 530, 4, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P47 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 531, 3, 531, 46, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P48 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 532, 3, 532, 36, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P49 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 533, 3, 533, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P50 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 535, 3, 535, 39, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P51 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 539, 12, 539, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P52 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 544, 23, 551, 4, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P53 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 552, 3, 552, 53, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P54 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 553, 3, 553, 52, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P55 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 554, 3, 554, 43, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P56 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 555, 3, 555, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P57 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 556, 3, 556, 46, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P58 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 560, 12, 560, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P59 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 563, 23, 565, 48, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P60 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 566, 3, 566, 34, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P61 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 567, 3, 567, 38, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-const $P62 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 568, 3, 568, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
-
-export type ColonneDeLaRetenue =
-  | R.Enum<"PrestationsArtistiquesOuSportives", R.Unit>
-  | R.Enum<"AutresRevenus", R.Unit>;
-export const ColonneDeLaRetenue = {
-  PrestationsArtistiquesOuSportives: (v: R.Unit): ColonneDeLaRetenue => R.inj("PrestationsArtistiquesOuSportives", v, 0),
-  AutresRevenus: (v: R.Unit): ColonneDeLaRetenue => R.inj("AutresRevenus", v, 1),
-} as const
-
-export interface LigneDeLaPage3 {
-  readonly montant: R.Money;
-  readonly base: R.Money;
-  readonly fractionA0: R.Money;
-  readonly fractionA12: R.Money;
-  readonly fractionA20: R.Money;
-  readonly outreMer: boolean;
-}
-
-export interface ColonnesDeLaPage3 {
-  readonly colonne3: R.Money;
-  readonly colonne4: R.Money;
-  readonly colonne6: R.Money;
-  readonly colonne7: R.Money;
-  readonly colonne8: R.Money;
-  readonly colonne9: R.Money;
-  readonly colonne10: R.Money;
-  readonly colonne11: R.Money;
-}
-
-export interface LigneDeLaPage4 {
-  readonly montantBrut: R.Money;
-  readonly base: R.Money;
-  readonly taux: R.Decimal;
-  readonly retenue: R.Money;
-  readonly colonne: ColonneDeLaRetenue;
-}
-
-export interface ColonnesDeLaPage4 {
-  readonly colonne3: R.Money;
-  readonly colonne4: R.Money;
-  readonly colonne5: R.Decimal;
-  readonly colonne6: R.Money;
-  readonly colonne7: R.Money;
-}
+const $P0 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 52, 12, 52, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P1 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 53, 12, 53, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P2 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 55, 12, 55, 25, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P3 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 57, 12, 57, 25, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P4 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 59, 12, 59, 35, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P5 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 60, 12, 60, 34, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P6 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 61, 12, 61, 34, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P7 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 62, 12, 62, 25, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P8 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 63, 12, 63, 23, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P9 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 64, 12, 64, 29, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P10 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 75, 5, 90, 36, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P11 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 93, 35, 101, 88, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P12 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 94, 8, 94, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P13 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 95, 8, 95, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P14 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 96, 8, 96, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P15 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 97, 8, 97, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P16 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 98, 8, 98, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P17 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 99, 8, 99, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P18 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 100, 8, 100, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P19 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 101, 8, 101, 18, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P20 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 107, 5, 119, 53, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P21 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 122, 35, 127, 86, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P22 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 123, 8, 123, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P23 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 124, 8, 124, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P24 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 125, 8, 125, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P25 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 126, 8, 126, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P26 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 127, 8, 127, 17, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P27 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 131, 45, 131, 69, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P28 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 132, 44, 132, 67, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P29 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 133, 44, 133, 67, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P30 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 138, 5, 138, 78, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P31 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 143, 5, 145, 72, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P32 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 144, 11, 144, 38, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P33 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 145, 11, 145, 38, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P34 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 150, 5, 153, 14, ["Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P35 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 443, 12, 443, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P36 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 448, 23, 461, 4, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P37 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 463, 3, 463, 45, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P38 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 464, 3, 464, 49, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P39 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 465, 3, 465, 45, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P40 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 466, 3, 466, 45, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P41 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 467, 3, 467, 48, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P42 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 468, 3, 468, 36, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P43 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 469, 3, 469, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P44 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 470, 3, 470, 38, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P45 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 474, 12, 474, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P46 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 478, 23, 485, 4, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P47 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 486, 3, 486, 46, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P48 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 487, 3, 487, 36, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P49 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 488, 3, 488, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P50 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 490, 3, 490, 39, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P51 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 494, 12, 494, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P52 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 499, 23, 506, 4, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P53 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 507, 3, 507, 53, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P54 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 508, 3, 508, 52, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P55 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 509, 3, 509, 43, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P56 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 510, 3, 510, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P57 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 511, 3, 511, 46, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P58 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 515, 12, 515, 13, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P59 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 518, 23, 520, 48, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P60 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 521, 3, 521, 34, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P61 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 522, 3, 522, 38, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
+const $P62 = R.pos("formulaires/dgfip/2494_sd/2026/article_declaration.catala_fr", 523, 3, 523, 41, ["Tests", "Formulaire n° 2494-SD 2026, déclaration : Déclaration trimestrielle de la retenue à la source"])
 
 export interface Declaration {
-  readonly page3: readonly (ColonnesDeLaPage3)[];
-  readonly page4: readonly (ColonnesDeLaPage4)[];
-  readonly totauxPage3: ColonnesDeLaPage3;
-  readonly totauxPage4: ColonnesDeLaPage4;
+  readonly page3: readonly (ras2494DeclarationTypes.ColonnesDeLaPage3)[];
+  readonly page4: readonly (ras2494DeclarationTypes.ColonnesDeLaPage4)[];
+  readonly totauxPage3: ras2494DeclarationTypes.ColonnesDeLaPage3;
+  readonly totauxPage4: ras2494DeclarationTypes.ColonnesDeLaPage4;
   readonly totalColonne11Page3: R.Money;
   readonly totalColonne6Page4: R.Money;
   readonly totalColonne7Page4: R.Money;
@@ -158,8 +115,8 @@ export interface TestVide {
 export interface DeclarationIn {
   readonly anneeIn: R.Integer;
   readonly trimestreIn: R.Integer;
-  readonly lignesPage3In: readonly (LigneDeLaPage3)[];
-  readonly lignesPage4In: readonly (LigneDeLaPage4)[];
+  readonly lignesPage3In: readonly (ras2494DeclarationTypes.LigneDeLaPage3)[];
+  readonly lignesPage4In: readonly (ras2494DeclarationTypes.LigneDeLaPage4)[];
   readonly payeParChequeIn: boolean;
 }
 
@@ -180,69 +137,69 @@ export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5,
 export function declaration(declarationIn: DeclarationIn): Declaration {
   let annee!: R.Integer;
   let trimestre!: R.Integer;
-  let lignesPage3!: readonly (LigneDeLaPage3)[];
-  let lignesPage4!: readonly (LigneDeLaPage4)[];
+  let lignesPage3!: readonly (ras2494DeclarationTypes.LigneDeLaPage3)[];
+  let lignesPage4!: readonly (ras2494DeclarationTypes.LigneDeLaPage4)[];
   let payeParCheque!: boolean;
-  let page3!: readonly (ColonnesDeLaPage3)[];
-  let page3__1!: ((a0: LigneDeLaPage3) => ColonnesDeLaPage3);
-  let page3__2!: R.Option<readonly [readonly (ColonnesDeLaPage3)[], R.SourcePosition]>;
+  let page3!: readonly (ras2494DeclarationTypes.ColonnesDeLaPage3)[];
+  let page3__1!: ((a0: ras2494DeclarationTypes.LigneDeLaPage3) => ras2494DeclarationTypes.ColonnesDeLaPage3);
+  let page3__2!: R.Option<readonly [readonly (ras2494DeclarationTypes.ColonnesDeLaPage3)[], R.SourcePosition]>;
   let arg!: any;
-  let page4!: readonly (ColonnesDeLaPage4)[];
-  let page4__1!: ((a0: LigneDeLaPage4) => ColonnesDeLaPage4);
-  let page4__2!: R.Option<readonly [readonly (ColonnesDeLaPage4)[], R.SourcePosition]>;
-  let totauxPage3!: ColonnesDeLaPage3;
+  let page4!: readonly (ras2494DeclarationTypes.ColonnesDeLaPage4)[];
+  let page4__1!: ((a0: ras2494DeclarationTypes.LigneDeLaPage4) => ras2494DeclarationTypes.ColonnesDeLaPage4);
+  let page4__2!: R.Option<readonly [readonly (ras2494DeclarationTypes.ColonnesDeLaPage4)[], R.SourcePosition]>;
+  let totauxPage3!: ras2494DeclarationTypes.ColonnesDeLaPage3;
   let totauxPage3__1!: R.Money;
   let totauxPage31!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage31__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage31__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage31__2!: R.Option<R.Money>;
   let x!: R.Money;
   let totauxPage3__2!: R.Money;
   let totauxPage32!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage32__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage32__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage32__2!: R.Option<R.Money>;
   let totauxPage3__3!: R.Money;
   let totauxPage33!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage33__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage33__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage33__2!: R.Option<R.Money>;
   let totauxPage3__4!: R.Money;
   let totauxPage34!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage34__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage34__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage34__2!: R.Option<R.Money>;
   let totauxPage3__5!: R.Money;
   let totauxPage35!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage35__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage35__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage35__2!: R.Option<R.Money>;
   let totauxPage3__6!: R.Money;
   let totauxPage36!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage36__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage36__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage36__2!: R.Option<R.Money>;
   let totauxPage3__7!: R.Money;
   let totauxPage37!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage37__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage37__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage37__2!: R.Option<R.Money>;
   let totauxPage3__8!: R.Money;
   let totauxPage38!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage38__1!: ((a0: ColonnesDeLaPage3) => R.Money);
+  let totauxPage38__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage3) => R.Money);
   let totauxPage38__2!: R.Option<R.Money>;
-  let totauxPage3__9!: R.Option<readonly [ColonnesDeLaPage3, R.SourcePosition]>;
-  let totauxPage4!: ColonnesDeLaPage4;
+  let totauxPage3__9!: R.Option<readonly [ras2494DeclarationTypes.ColonnesDeLaPage3, R.SourcePosition]>;
+  let totauxPage4!: ras2494DeclarationTypes.ColonnesDeLaPage4;
   let totauxPage4__1!: R.Money;
   let totauxPage41!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage41__1!: ((a0: ColonnesDeLaPage4) => R.Money);
+  let totauxPage41__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage4) => R.Money);
   let totauxPage41__2!: R.Option<R.Money>;
   let totauxPage4__2!: R.Money;
   let totauxPage42!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage42__1!: ((a0: ColonnesDeLaPage4) => R.Money);
+  let totauxPage42__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage4) => R.Money);
   let totauxPage42__2!: R.Option<R.Money>;
   let totauxPage4__3!: R.Money;
   let totauxPage43!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage43__1!: ((a0: ColonnesDeLaPage4) => R.Money);
+  let totauxPage43__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage4) => R.Money);
   let totauxPage43__2!: R.Option<R.Money>;
   let totauxPage4__4!: R.Money;
   let totauxPage44!: ((a0: R.Money, a1: R.Money) => R.Money);
-  let totauxPage44__1!: ((a0: ColonnesDeLaPage4) => R.Money);
+  let totauxPage44__1!: ((a0: ras2494DeclarationTypes.ColonnesDeLaPage4) => R.Money);
   let totauxPage44__2!: R.Option<R.Money>;
-  let totauxPage4__5!: R.Option<readonly [ColonnesDeLaPage4, R.SourcePosition]>;
+  let totauxPage4__5!: R.Option<readonly [ras2494DeclarationTypes.ColonnesDeLaPage4, R.SourcePosition]>;
   let totalColonne11Page3!: R.Money;
   let totalColonne11Page3__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalColonne6Page4!: R.Money;
@@ -263,7 +220,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   lignesPage3 = declarationIn.lignesPage3In;
   lignesPage4 = declarationIn.lignesPage4In;
   payeParCheque = declarationIn.payeParChequeIn;
-  page3__1 = (l: LigneDeLaPage3): ColonnesDeLaPage3 => {
+  page3__1 = (l: ras2494DeclarationTypes.LigneDeLaPage3): ras2494DeclarationTypes.ColonnesDeLaPage3 => {
                let c9!: R.Money;
                let c9__1!: R.Decimal;
                let c10!: R.Money;
@@ -290,11 +247,11 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
     arg = page3__2.value;
     page3 = arg[0];
   }
-  page4__1 = (l__1: LigneDeLaPage4): ColonnesDeLaPage4 => {
+  page4__1 = (l__1: ras2494DeclarationTypes.LigneDeLaPage4): ras2494DeclarationTypes.ColonnesDeLaPage4 => {
                let page41!: R.Money;
-               let page41__1!: ColonneDeLaRetenue;
+               let page41__1!: ras2494DeclarationTypes.ColonneDeLaRetenue;
                let page41__2!: R.Money;
-               let page412!: ColonneDeLaRetenue;
+               let page412!: ras2494DeclarationTypes.ColonneDeLaRetenue;
                page41__1 = l__1.colonne;
                if (page41__1.tag === "PrestationsArtistiquesOuSportives") {
                  page41 = R.roundMoney(l__1.retenue);
@@ -322,7 +279,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage31 = (sum1: R.Money, sum2: R.Money): R.Money => {
                    return (sum1 + sum2);
   };
-  totauxPage31__1 = (c: ColonnesDeLaPage3): R.Money => {
+  totauxPage31__1 = (c: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c.colonne3;
   };
   totauxPage31__2 = R.reduce(totauxPage31, R.map(totauxPage31__1, page3));
@@ -336,7 +293,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage32 = (sum1__1: R.Money, sum2__1: R.Money): R.Money => {
                    return (sum1__1 + sum2__1);
   };
-  totauxPage32__1 = (c__1: ColonnesDeLaPage3): R.Money => {
+  totauxPage32__1 = (c__1: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c__1.colonne4;
   };
   totauxPage32__2 = R.reduce(totauxPage32, R.map(totauxPage32__1, page3));
@@ -350,7 +307,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage33 = (sum1__2: R.Money, sum2__2: R.Money): R.Money => {
                    return (sum1__2 + sum2__2);
   };
-  totauxPage33__1 = (c__2: ColonnesDeLaPage3): R.Money => {
+  totauxPage33__1 = (c__2: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c__2.colonne6;
   };
   totauxPage33__2 = R.reduce(totauxPage33, R.map(totauxPage33__1, page3));
@@ -364,7 +321,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage34 = (sum1__3: R.Money, sum2__3: R.Money): R.Money => {
                    return (sum1__3 + sum2__3);
   };
-  totauxPage34__1 = (c__3: ColonnesDeLaPage3): R.Money => {
+  totauxPage34__1 = (c__3: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c__3.colonne7;
   };
   totauxPage34__2 = R.reduce(totauxPage34, R.map(totauxPage34__1, page3));
@@ -378,7 +335,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage35 = (sum1__4: R.Money, sum2__4: R.Money): R.Money => {
                    return (sum1__4 + sum2__4);
   };
-  totauxPage35__1 = (c__4: ColonnesDeLaPage3): R.Money => {
+  totauxPage35__1 = (c__4: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c__4.colonne8;
   };
   totauxPage35__2 = R.reduce(totauxPage35, R.map(totauxPage35__1, page3));
@@ -392,7 +349,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage36 = (sum1__5: R.Money, sum2__5: R.Money): R.Money => {
                    return (sum1__5 + sum2__5);
   };
-  totauxPage36__1 = (c__5: ColonnesDeLaPage3): R.Money => {
+  totauxPage36__1 = (c__5: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c__5.colonne9;
   };
   totauxPage36__2 = R.reduce(totauxPage36, R.map(totauxPage36__1, page3));
@@ -406,7 +363,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage37 = (sum1__6: R.Money, sum2__6: R.Money): R.Money => {
                    return (sum1__6 + sum2__6);
   };
-  totauxPage37__1 = (c__6: ColonnesDeLaPage3): R.Money => {
+  totauxPage37__1 = (c__6: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c__6.colonne10;
   };
   totauxPage37__2 = R.reduce(totauxPage37, R.map(totauxPage37__1, page3));
@@ -420,7 +377,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage38 = (sum1__7: R.Money, sum2__7: R.Money): R.Money => {
                    return (sum1__7 + sum2__7);
   };
-  totauxPage38__1 = (c__7: ColonnesDeLaPage3): R.Money => {
+  totauxPage38__1 = (c__7: ras2494DeclarationTypes.ColonnesDeLaPage3): R.Money => {
                       return c__7.colonne11;
   };
   totauxPage38__2 = R.reduce(totauxPage38, R.map(totauxPage38__1, page3));
@@ -442,7 +399,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage41 = (sum1__8: R.Money, sum2__8: R.Money): R.Money => {
                    return (sum1__8 + sum2__8);
   };
-  totauxPage41__1 = (c__8: ColonnesDeLaPage4): R.Money => {
+  totauxPage41__1 = (c__8: ras2494DeclarationTypes.ColonnesDeLaPage4): R.Money => {
                       return c__8.colonne3;
   };
   totauxPage41__2 = R.reduce(totauxPage41, R.map(totauxPage41__1, page4));
@@ -456,7 +413,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage42 = (sum1__9: R.Money, sum2__9: R.Money): R.Money => {
                    return (sum1__9 + sum2__9);
   };
-  totauxPage42__1 = (c__9: ColonnesDeLaPage4): R.Money => {
+  totauxPage42__1 = (c__9: ras2494DeclarationTypes.ColonnesDeLaPage4): R.Money => {
                       return c__9.colonne4;
   };
   totauxPage42__2 = R.reduce(totauxPage42, R.map(totauxPage42__1, page4));
@@ -470,7 +427,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage43 = (sum1__10: R.Money, sum2__10: R.Money): R.Money => {
                    return (sum1__10 + sum2__10);
   };
-  totauxPage43__1 = (c__10: ColonnesDeLaPage4): R.Money => {
+  totauxPage43__1 = (c__10: ras2494DeclarationTypes.ColonnesDeLaPage4): R.Money => {
                       return c__10.colonne6;
   };
   totauxPage43__2 = R.reduce(totauxPage43, R.map(totauxPage43__1, page4));
@@ -484,7 +441,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   totauxPage44 = (sum1__11: R.Money, sum2__11: R.Money): R.Money => {
                    return (sum1__11 + sum2__11);
   };
-  totauxPage44__1 = (c__11: ColonnesDeLaPage4): R.Money => {
+  totauxPage44__1 = (c__11: ras2494DeclarationTypes.ColonnesDeLaPage4): R.Money => {
                       return c__11.colonne7;
   };
   totauxPage44__2 = R.reduce(totauxPage44, R.map(totauxPage44__1, page4));
@@ -1093,3 +1050,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Ras2494_declaration_types.js'

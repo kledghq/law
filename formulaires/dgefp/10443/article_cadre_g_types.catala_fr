@@ -1,0 +1,16 @@
+> Module Bpf_cadre_g_types
+
+## Formulaire n° 10443 (BPF), cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Bpf_2026_cadre_g) les prend ici,
+de sorte qu'un champ d'application qui choisit le millésime (module de la
+partie, à côté de celui-ci) les donne, et qu'un millésime suivant les prenne
+aussi.
+
+```catala-metadata
+déclaration structure Ligne:
+  donnée stagiaires contenu entier
+  # Nombre d'heures, arrondi par le champ au nombre entier le plus proche.
+  donnée heures contenu décimal
+```

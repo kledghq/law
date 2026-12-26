@@ -17,175 +17,91 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as rci2069CreditsTypes from "./Rci2069_credits_types.js"
 import * as cgi238Bis from "./Cgi_238_bis.js"
 
-const $P0 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 156, 12, 156, 17, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P1 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 157, 12, 157, 21, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P2 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 158, 12, 158, 32, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P3 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 159, 12, 159, 34, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P4 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 199, 12, 199, 19, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P5 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 200, 12, 200, 34, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P6 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 201, 12, 201, 35, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P7 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 202, 12, 202, 41, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P8 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 203, 12, 203, 36, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P9 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 204, 12, 204, 35, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P10 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 205, 12, 205, 28, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P11 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 206, 12, 206, 22, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P12 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 207, 12, 207, 20, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P13 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 208, 12, 208, 17, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P14 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 214, 5, 231, 25, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P15 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 234, 42, 234, 51, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P16 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 236, 5, 247, 48, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P17 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 254, 5, 272, 28, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P18 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 277, 39, 282, 4, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P19 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 283, 29, 283, 67, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P20 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 283, 40, 283, 57, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P21 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 288, 5, 288, 66, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P22 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 294, 5, 295, 79, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P23 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 295, 50, 295, 63, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P24 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 297, 51, 297, 83, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P25 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 298, 46, 298, 73, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P26 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 299, 45, 299, 71, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P27 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 300, 38, 300, 57, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P28 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 303, 5, 309, 34, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P29 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 308, 71, 308, 86, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P30 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 312, 5, 324, 17, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P31 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 316, 15, 317, 28, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P32 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 326, 5, 327, 82, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P33 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 630, 12, 630, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P34 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 637, 23, 655, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P35 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 656, 3, 656, 32, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P36 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 657, 3, 657, 37, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P37 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 658, 3, 658, 49, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P38 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 659, 3, 659, 46, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P39 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 660, 3, 660, 48, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P40 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 661, 3, 661, 61, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P41 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 662, 3, 662, 31, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P42 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 663, 3, 663, 54, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P43 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 667, 12, 667, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P44 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 673, 23, 686, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P45 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 687, 3, 687, 49, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P46 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 688, 3, 688, 28, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P47 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 689, 3, 689, 41, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P48 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 690, 3, 690, 31, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P49 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 694, 12, 694, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P50 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 697, 23, 710, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P51 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 711, 3, 711, 52, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P52 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 713, 3, 713, 41, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P53 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 714, 3, 714, 32, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P54 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 715, 3, 715, 69, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P55 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 716, 3, 716, 35, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P56 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 720, 12, 720, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P57 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 725, 23, 738, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P58 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 739, 3, 739, 28, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P59 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 743, 12, 743, 21, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P60 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 744, 12, 744, 17, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P61 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 745, 12, 745, 20, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P62 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 748, 31, 748, 87, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P63 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 749, 27, 749, 87, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P64 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 750, 30, 750, 98, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P65 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 751, 3, 751, 32, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P66 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 752, 3, 752, 43, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P67 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 753, 3, 753, 45, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P68 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 753, 13, 753, 45, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P69 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 754, 3, 754, 49, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P70 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 755, 3, 755, 28, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P71 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 756, 3, 756, 43, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P72 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 757, 3, 757, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P73 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 757, 13, 757, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P74 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 758, 3, 758, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-const $P75 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 758, 13, 758, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
-
-export type LigneDuFormulaire =
-  | R.Enum<"FlotteDeVelos", R.Unit>
-  | R.Enum<"Mecenat", R.Unit>
-  | R.Enum<"CompetitiviteEtEmploi", R.Unit>
-  | R.Enum<"OutreMerEtNouvelleCaledonie", R.Unit>
-  | R.Enum<"LogementLocatifIntermediaire", R.Unit>
-  | R.Enum<"RachatDuCapital", R.Unit>
-  | R.Enum<"ProductionDeleguee", R.Unit>
-  | R.Enum<"ProductionAudiovisuelle", R.Unit>
-  | R.Enum<"ProductionExecutive", R.Unit>
-  | R.Enum<"SpectaclesVivants", R.Unit>
-  | R.Enum<"RepresentationsTheatrales", R.Unit>
-  | R.Enum<"RenovationEnergetique", R.Unit>
-  | R.Enum<"HauteValeurEnvironnementale", R.Unit>
-  | R.Enum<"IndustrieVerte", R.Unit>
-  | R.Enum<"PretAvanceMutation", R.Unit>
-  | R.Enum<"CarburantsDAviationDurables", R.Unit>
-  | R.Enum<"ValeursMobilieres", R.Unit>
-  | R.Enum<"InvestissementEnCorse", R.Unit>
-  | R.Enum<"Recherche", R.Unit>
-  | R.Enum<"RechercheCollaborative", R.Unit>
-  | R.Enum<"PretATauxZeroMobilite", R.Unit>
-  | R.Enum<"Famille", R.Unit>
-  | R.Enum<"AgricultureBiologique", R.Unit>
-  | R.Enum<"OEuvresPhonographiques", R.Unit>
-  | R.Enum<"MetiersDArt", R.Unit>
-  | R.Enum<"JeuxVideo", R.Unit>
-  | R.Enum<"OEuvresMusicales", R.Unit>
-  | R.Enum<"EcoPtz", R.Unit>
-  | R.Enum<"PretATauxZeroRenforce", R.Unit>
-  | R.Enum<"RemplacementAgricole", R.Unit>
-  | R.Enum<"OutreMerSecteurProductif", R.Unit>
-  | R.Enum<"OutreMerLogementSocial", R.Unit>;
-export const LigneDuFormulaire = {
-  FlotteDeVelos: (v: R.Unit): LigneDuFormulaire => R.inj("FlotteDeVelos", v, 0),
-  Mecenat: (v: R.Unit): LigneDuFormulaire => R.inj("Mecenat", v, 1),
-  CompetitiviteEtEmploi: (v: R.Unit): LigneDuFormulaire => R.inj("CompetitiviteEtEmploi", v, 2),
-  OutreMerEtNouvelleCaledonie: (v: R.Unit): LigneDuFormulaire => R.inj("OutreMerEtNouvelleCaledonie", v, 3),
-  LogementLocatifIntermediaire: (v: R.Unit): LigneDuFormulaire => R.inj("LogementLocatifIntermediaire", v, 4),
-  RachatDuCapital: (v: R.Unit): LigneDuFormulaire => R.inj("RachatDuCapital", v, 5),
-  ProductionDeleguee: (v: R.Unit): LigneDuFormulaire => R.inj("ProductionDeleguee", v, 6),
-  ProductionAudiovisuelle: (v: R.Unit): LigneDuFormulaire => R.inj("ProductionAudiovisuelle", v, 7),
-  ProductionExecutive: (v: R.Unit): LigneDuFormulaire => R.inj("ProductionExecutive", v, 8),
-  SpectaclesVivants: (v: R.Unit): LigneDuFormulaire => R.inj("SpectaclesVivants", v, 9),
-  RepresentationsTheatrales: (v: R.Unit): LigneDuFormulaire => R.inj("RepresentationsTheatrales", v, 10),
-  RenovationEnergetique: (v: R.Unit): LigneDuFormulaire => R.inj("RenovationEnergetique", v, 11),
-  HauteValeurEnvironnementale: (v: R.Unit): LigneDuFormulaire => R.inj("HauteValeurEnvironnementale", v, 12),
-  IndustrieVerte: (v: R.Unit): LigneDuFormulaire => R.inj("IndustrieVerte", v, 13),
-  PretAvanceMutation: (v: R.Unit): LigneDuFormulaire => R.inj("PretAvanceMutation", v, 14),
-  CarburantsDAviationDurables: (v: R.Unit): LigneDuFormulaire => R.inj("CarburantsDAviationDurables", v, 15),
-  ValeursMobilieres: (v: R.Unit): LigneDuFormulaire => R.inj("ValeursMobilieres", v, 16),
-  InvestissementEnCorse: (v: R.Unit): LigneDuFormulaire => R.inj("InvestissementEnCorse", v, 17),
-  Recherche: (v: R.Unit): LigneDuFormulaire => R.inj("Recherche", v, 18),
-  RechercheCollaborative: (v: R.Unit): LigneDuFormulaire => R.inj("RechercheCollaborative", v, 19),
-  PretATauxZeroMobilite: (v: R.Unit): LigneDuFormulaire => R.inj("PretATauxZeroMobilite", v, 20),
-  Famille: (v: R.Unit): LigneDuFormulaire => R.inj("Famille", v, 21),
-  AgricultureBiologique: (v: R.Unit): LigneDuFormulaire => R.inj("AgricultureBiologique", v, 22),
-  OEuvresPhonographiques: (v: R.Unit): LigneDuFormulaire => R.inj("OEuvresPhonographiques", v, 23),
-  MetiersDArt: (v: R.Unit): LigneDuFormulaire => R.inj("MetiersDArt", v, 24),
-  JeuxVideo: (v: R.Unit): LigneDuFormulaire => R.inj("JeuxVideo", v, 25),
-  OEuvresMusicales: (v: R.Unit): LigneDuFormulaire => R.inj("OEuvresMusicales", v, 26),
-  EcoPtz: (v: R.Unit): LigneDuFormulaire => R.inj("EcoPtz", v, 27),
-  PretATauxZeroRenforce: (v: R.Unit): LigneDuFormulaire => R.inj("PretATauxZeroRenforce", v, 28),
-  RemplacementAgricole: (v: R.Unit): LigneDuFormulaire => R.inj("RemplacementAgricole", v, 29),
-  OutreMerSecteurProductif: (v: R.Unit): LigneDuFormulaire => R.inj("OutreMerSecteurProductif", v, 30),
-  OutreMerLogementSocial: (v: R.Unit): LigneDuFormulaire => R.inj("OutreMerLogementSocial", v, 31),
-} as const
-
-export type Categorie =
-  | R.Enum<"NonReportableNonRestituable", R.Unit>
-  | R.Enum<"Reportable", R.Unit>
-  | R.Enum<"ReportableNonRestituable", R.Unit>
-  | R.Enum<"NonReportableRestituable", R.Unit>;
-export const Categorie = {
-  NonReportableNonRestituable: (v: R.Unit): Categorie => R.inj("NonReportableNonRestituable", v, 0),
-  Reportable: (v: R.Unit): Categorie => R.inj("Reportable", v, 1),
-  ReportableNonRestituable: (v: R.Unit): Categorie => R.inj("ReportableNonRestituable", v, 2),
-  NonReportableRestituable: (v: R.Unit): Categorie => R.inj("NonReportableRestituable", v, 3),
-} as const
+const $P0 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 49, 12, 49, 17, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P1 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 50, 12, 50, 21, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P2 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 51, 12, 51, 32, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P3 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 52, 12, 52, 34, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P4 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 88, 12, 88, 19, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P5 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 89, 12, 89, 34, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P6 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 90, 12, 90, 35, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P7 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 91, 12, 91, 41, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P8 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 92, 12, 92, 36, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P9 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 93, 12, 93, 35, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P10 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 94, 12, 94, 28, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P11 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 95, 12, 95, 22, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P12 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 96, 12, 96, 20, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P13 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 97, 12, 97, 17, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P14 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 103, 5, 120, 25, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P15 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 123, 42, 123, 51, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P16 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 125, 5, 136, 48, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P17 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 143, 5, 161, 28, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P18 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 166, 39, 171, 4, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P19 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 172, 29, 172, 67, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P20 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 172, 40, 172, 57, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P21 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 177, 5, 177, 66, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P22 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 183, 5, 184, 79, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P23 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 184, 50, 184, 63, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P24 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 186, 51, 186, 83, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P25 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 187, 46, 187, 73, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P26 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 188, 45, 188, 71, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P27 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 189, 38, 189, 57, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P28 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 192, 5, 198, 34, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P29 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 197, 71, 197, 86, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P30 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 201, 5, 213, 17, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P31 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 205, 15, 206, 28, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P32 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 215, 5, 216, 82, ["Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P33 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 519, 12, 519, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P34 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 526, 23, 544, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P35 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 545, 3, 545, 32, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P36 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 546, 3, 546, 37, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P37 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 547, 3, 547, 49, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P38 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 548, 3, 548, 46, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P39 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 549, 3, 549, 48, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P40 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 550, 3, 550, 61, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P41 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 551, 3, 551, 31, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P42 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 552, 3, 552, 54, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P43 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 556, 12, 556, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P44 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 562, 23, 575, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P45 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 576, 3, 576, 49, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P46 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 577, 3, 577, 28, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P47 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 578, 3, 578, 41, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P48 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 579, 3, 579, 31, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P49 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 583, 12, 583, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P50 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 586, 23, 599, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P51 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 600, 3, 600, 52, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P52 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 602, 3, 602, 41, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P53 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 603, 3, 603, 32, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P54 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 604, 3, 604, 69, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P55 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 605, 3, 605, 35, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P56 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 609, 12, 609, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P57 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 614, 23, 627, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P58 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 628, 3, 628, 28, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P59 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 632, 12, 632, 21, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P60 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 633, 12, 633, 17, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P61 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 634, 12, 634, 20, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P62 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 637, 31, 637, 87, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P63 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 638, 27, 638, 87, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P64 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 639, 30, 639, 98, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P65 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 640, 3, 640, 32, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P66 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 641, 3, 641, 43, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P67 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 642, 3, 642, 45, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P68 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 642, 13, 642, 45, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P69 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 643, 3, 643, 49, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P70 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 644, 3, 644, 28, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P71 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 645, 3, 645, 43, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P72 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 646, 3, 646, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P73 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 646, 13, 646, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P74 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 647, 3, 647, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
+const $P75 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_credits.catala_fr", 647, 13, 647, 58, ["Tests", "Formulaire n° 2069-RCI-SD 2026, cadres I et II : Réductions et crédits d'impôt"])
 
 export interface ClasseDeLaLigne {
   readonly cadre: R.Integer;
-  readonly categorie: Categorie;
+  readonly categorie: rci2069CreditsTypes.Categorie;
   readonly declarationSpeciale: boolean;
   readonly transparenceDesAides: boolean;
-}
-
-export interface Montant {
-  readonly ligne: LigneDuFormulaire;
-  readonly montant: R.Money;
 }
 
 export interface Recapitulatif {
@@ -196,8 +112,8 @@ export interface Recapitulatif {
   readonly dontFederationsArrondi: R.Money;
   readonly dontPrefinanceArrondi: R.Money;
   readonly dontDomArrondi: R.Money;
-  readonly montantDe: ((a0: LigneDuFormulaire) => R.Money);
-  readonly totalDe: ((a0: Categorie) => R.Money);
+  readonly montantDe: ((a0: rci2069CreditsTypes.LigneDuFormulaire) => R.Money);
+  readonly totalDe: ((a0: rci2069CreditsTypes.Categorie) => R.Money);
   readonly total: R.Money;
 }
 
@@ -224,12 +140,12 @@ export interface TestClasses {
 }
 
 export interface ClasseDeLaLigneIn {
-  readonly ligneIn: LigneDuFormulaire;
+  readonly ligneIn: rci2069CreditsTypes.LigneDuFormulaire;
 }
 
 export interface RecapitulatifIn {
   readonly dateClotureIn: R.CDate;
-  readonly montantsIn: readonly (Montant)[];
+  readonly montantsIn: readonly (rci2069CreditsTypes.Montant)[];
   readonly donsEtVersementsIn: R.Money;
   readonly versementsAideAuxPersonnesIn: R.Money;
   readonly chiffreDAffairesIn: R.Money;
@@ -260,14 +176,14 @@ export interface TestClassesIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75];
 
 export function classeDeLaLigne(classeDeLaLigneIn: ClasseDeLaLigneIn): ClasseDeLaLigne {
-  let ligne!: LigneDuFormulaire;
+  let ligne!: rci2069CreditsTypes.LigneDuFormulaire;
   let cadre!: R.Integer;
   let cadre__1!: R.Integer;
   let cadre__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let arg!: any;
-  let categorie!: Categorie;
-  let categorie__1!: Categorie;
-  let categorie__2!: R.Option<readonly [Categorie, R.SourcePosition]>;
+  let categorie!: rci2069CreditsTypes.Categorie;
+  let categorie__1!: rci2069CreditsTypes.Categorie;
+  let categorie__2!: R.Option<readonly [rci2069CreditsTypes.Categorie, R.SourcePosition]>;
   let declarationSpeciale!: boolean;
   let declarationSpeciale__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let transparenceDesAides!: boolean;
@@ -599,7 +515,7 @@ export function classeDeLaLigne(classeDeLaLigneIn: ClasseDeLaLigneIn): ClasseDeL
 
 export function recapitulatif(recapitulatifIn: RecapitulatifIn): Recapitulatif {
   let dateCloture!: R.CDate;
-  let montants!: readonly (Montant)[];
+  let montants!: readonly (rci2069CreditsTypes.Montant)[];
   let donsEtVersements!: R.Money;
   let versementsAideAuxPersonnes!: R.Money;
   let chiffreDAffaires!: R.Money;
@@ -629,8 +545,8 @@ export function recapitulatif(recapitulatifIn: RecapitulatifIn): Recapitulatif {
   let dontPrefinanceArrondi__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let dontDomArrondi!: R.Money;
   let dontDomArrondi__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let montantDe!: ((a0: LigneDuFormulaire) => R.Money);
-  let totalDe!: ((a0: Categorie) => R.Money);
+  let montantDe!: ((a0: rci2069CreditsTypes.LigneDuFormulaire) => R.Money);
+  let totalDe!: ((a0: rci2069CreditsTypes.Categorie) => R.Money);
   let total!: R.Money;
   let total__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   dateCloture = recapitulatifIn.dateClotureIn;
@@ -711,17 +627,17 @@ export function recapitulatif(recapitulatifIn: RecapitulatifIn): Recapitulatif {
     arg = dontDomArrondi__1.value;
     dontDomArrondi = arg[0];
   }
-  montantDe = (ligne: LigneDuFormulaire): R.Money => {
+  montantDe = (ligne: rci2069CreditsTypes.LigneDuFormulaire): R.Money => {
                 let montantDe__1!: R.Money;
-                let montantDe1!: ((a0: Montant) => R.Money);
-                let montantDe1__1!: ((a0: Montant) => boolean);
+                let montantDe1!: ((a0: rci2069CreditsTypes.Montant) => R.Money);
+                let montantDe1__1!: ((a0: rci2069CreditsTypes.Montant) => boolean);
                 let montantDe__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
                 let arg!: readonly [R.Money, R.SourcePosition];
                 if (ligne.tag === "FlotteDeVelos") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
@@ -733,262 +649,262 @@ export function recapitulatif(recapitulatifIn: RecapitulatifIn): Recapitulatif {
                   montantDe__1 = competitiviteEtEmploi;
                 }
                 else if (ligne.tag === "OutreMerEtNouvelleCaledonie") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "LogementLocatifIntermediaire") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "RachatDuCapital") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "ProductionDeleguee") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "ProductionAudiovisuelle") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "ProductionExecutive") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "SpectaclesVivants") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "RepresentationsTheatrales") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "RenovationEnergetique") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "HauteValeurEnvironnementale") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "IndustrieVerte") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "PretAvanceMutation") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "CarburantsDAviationDurables") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "ValeursMobilieres") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "InvestissementEnCorse") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "Recherche") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "RechercheCollaborative") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "PretATauxZeroMobilite") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "Famille") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "AgricultureBiologique") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "OEuvresPhonographiques") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "MetiersDArt") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "JeuxVideo") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "OEuvresMusicales") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "EcoPtz") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "PretATauxZeroRenforce") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "RemplacementAgricole") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "OutreMerSecteurProductif") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
                 }
                 else if (ligne.tag === "OutreMerLogementSocial") {
-                  montantDe1 = (m: Montant): R.Money => {
+                  montantDe1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                                  return R.roundMoney(m.montant);
                   };
-                  montantDe1__1 = (m__1: Montant): boolean => {
+                  montantDe1__1 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                                     return R.eq(loc[29], m__1.ligne, ligne);
                   };
                   montantDe__1 = moneyFr.somme(R.map(montantDe1, R.filter(montantDe1__1, montants)));
@@ -1002,24 +918,24 @@ export function recapitulatif(recapitulatifIn: RecapitulatifIn): Recapitulatif {
                   return arg[0];
                 }
   };
-  totalDe = (categorie: Categorie): R.Money => {
+  totalDe = (categorie: rci2069CreditsTypes.Categorie): R.Money => {
               let autres!: R.Money;
-              let autres__1!: ((a0: Montant) => R.Money);
-              let autres__2!: ((a0: Montant) => boolean);
+              let autres__1!: ((a0: rci2069CreditsTypes.Montant) => R.Money);
+              let autres__2!: ((a0: rci2069CreditsTypes.Montant) => boolean);
               let totalDe__1!: R.Money;
               let totalDe1!: boolean;
               let totalDe__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
               let arg!: readonly [R.Money, R.SourcePosition];
-              autres__1 = (m: Montant): R.Money => {
+              autres__1 = (m: rci2069CreditsTypes.Montant): R.Money => {
                             return R.roundMoney(m.montant);
               };
-              autres__2 = (m__1: Montant): boolean => {
+              autres__2 = (m__1: rci2069CreditsTypes.Montant): boolean => {
                             let result__1!: ClasseDeLaLigne;
                             let result1__1!: ClasseDeLaLigne;
                             let autres2!: boolean;
-                            let autres2__1!: LigneDuFormulaire;
+                            let autres2__1!: rci2069CreditsTypes.LigneDuFormulaire;
                             let autres2__2!: boolean;
-                            let autres22!: LigneDuFormulaire;
+                            let autres22!: rci2069CreditsTypes.LigneDuFormulaire;
                             result__1 = classeDeLaLigne({ ligneIn: m__1.ligne });
                             result1__1 = { cadre: result__1.cadre, categorie: result__1.categorie, declarationSpeciale: result__1.declarationSpeciale, transparenceDesAides: result__1.transparenceDesAides };
                             autres2__1 = m__1.ligne;
@@ -1260,15 +1176,15 @@ export function testMecenatEtRecherche(testMecenatEtRechercheIn: TestMecenatEtRe
   let r!: Recapitulatif;
   let result!: Recapitulatif;
   let result1!: Recapitulatif;
-  let result1__1!: ((a0: LigneDuFormulaire) => R.Money);
-  let result1__2!: ((a0: Categorie) => R.Money);
+  let result1__1!: ((a0: rci2069CreditsTypes.LigneDuFormulaire) => R.Money);
+  let result1__2!: ((a0: rci2069CreditsTypes.Categorie) => R.Money);
   let r__1!: R.Option<readonly [Recapitulatif, R.SourcePosition]>;
   let arg!: readonly [Recapitulatif, R.SourcePosition];
   result = recapitulatif({ dateClotureIn: R.date(2026, 12, 31), montantsIn: [{ ligne: R.inj("Recherche", R.UNIT, 18), montant: BigInt(2000060) }, { ligne: R.inj("Recherche", R.UNIT, 18), montant: BigInt(500000) }, { ligne: R.inj("Famille", R.UNIT, 21), montant: BigInt(100000) }, { ligne: R.inj("Mecenat", R.UNIT, 1), montant: BigInt(9900) }], donsEtVersementsIn: BigInt(1200000), versementsAideAuxPersonnesIn: BigInt(0), chiffreDAffairesIn: BigInt(80000000), dontUnionEuropeenneIn: BigInt(200040), dontFederationsIn: BigInt(0), ciceLigne1In: BigInt(0), ciceLigne2In: BigInt(0), ciceLigne3In: BigInt(0), dontPrefinanceIn: BigInt(0), dontDomIn: BigInt(0) });
-  result1__1 = (param0: LigneDuFormulaire): R.Money => {
+  result1__1 = (param0: rci2069CreditsTypes.LigneDuFormulaire): R.Money => {
                  return result.montantDe(param0);
   };
-  result1__2 = (param0__1: Categorie): R.Money => {
+  result1__2 = (param0__1: rci2069CreditsTypes.Categorie): R.Money => {
                  return result.totalDe(param0__1);
   };
   result1 = { mecenat: result.mecenat, annexeMecenatRequise: result.annexeMecenatRequise, competitiviteEtEmploi: result.competitiviteEtEmploi, dontUnionEuropeenneArrondi: result.dontUnionEuropeenneArrondi, dontFederationsArrondi: result.dontFederationsArrondi, dontPrefinanceArrondi: result.dontPrefinanceArrondi, dontDomArrondi: result.dontDomArrondi, montantDe: result1__1, totalDe: result1__2, total: result.total };
@@ -1319,15 +1235,15 @@ export function testCompetitivite(testCompetitiviteIn: TestCompetitiviteIn): Tes
   let r!: Recapitulatif;
   let result!: Recapitulatif;
   let result1!: Recapitulatif;
-  let result1__1!: ((a0: LigneDuFormulaire) => R.Money);
-  let result1__2!: ((a0: Categorie) => R.Money);
+  let result1__1!: ((a0: rci2069CreditsTypes.LigneDuFormulaire) => R.Money);
+  let result1__2!: ((a0: rci2069CreditsTypes.Categorie) => R.Money);
   let r__1!: R.Option<readonly [Recapitulatif, R.SourcePosition]>;
   let arg!: readonly [Recapitulatif, R.SourcePosition];
   result = recapitulatif({ dateClotureIn: R.date(2026, 12, 31), montantsIn: [], donsEtVersementsIn: BigInt(0), versementsAideAuxPersonnesIn: BigInt(0), chiffreDAffairesIn: BigInt(0), dontUnionEuropeenneIn: BigInt(0), dontFederationsIn: BigInt(0), ciceLigne1In: BigInt(100000000), ciceLigne2In: BigInt(9000000), ciceLigne3In: BigInt(50000), dontPrefinanceIn: BigInt(1000000), dontDomIn: BigInt(0) });
-  result1__1 = (param0: LigneDuFormulaire): R.Money => {
+  result1__1 = (param0: rci2069CreditsTypes.LigneDuFormulaire): R.Money => {
                  return result.montantDe(param0);
   };
-  result1__2 = (param0__1: Categorie): R.Money => {
+  result1__2 = (param0__1: rci2069CreditsTypes.Categorie): R.Money => {
                  return result.totalDe(param0__1);
   };
   result1 = { mecenat: result.mecenat, annexeMecenatRequise: result.annexeMecenatRequise, competitiviteEtEmploi: result.competitiviteEtEmploi, dontUnionEuropeenneArrondi: result.dontUnionEuropeenneArrondi, dontFederationsArrondi: result.dontFederationsArrondi, dontPrefinanceArrondi: result.dontPrefinanceArrondi, dontDomArrondi: result.dontDomArrondi, montantDe: result1__1, totalDe: result1__2, total: result.total };
@@ -1362,15 +1278,15 @@ export function testGrandsMontants(testGrandsMontantsIn: TestGrandsMontantsIn): 
   let r!: Recapitulatif;
   let result!: Recapitulatif;
   let result1!: Recapitulatif;
-  let result1__1!: ((a0: LigneDuFormulaire) => R.Money);
-  let result1__2!: ((a0: Categorie) => R.Money);
+  let result1__1!: ((a0: rci2069CreditsTypes.LigneDuFormulaire) => R.Money);
+  let result1__2!: ((a0: rci2069CreditsTypes.Categorie) => R.Money);
   let r__1!: R.Option<readonly [Recapitulatif, R.SourcePosition]>;
   let arg!: readonly [Recapitulatif, R.SourcePosition];
   result = recapitulatif({ dateClotureIn: R.date(2026, 12, 31), montantsIn: [{ ligne: R.inj("ValeursMobilieres", R.UNIT, 16), montant: BigInt(2500000000) }], donsEtVersementsIn: BigInt(1000000), versementsAideAuxPersonnesIn: BigInt(0), chiffreDAffairesIn: BigInt(100000000), dontUnionEuropeenneIn: BigInt(0), dontFederationsIn: BigInt(0), ciceLigne1In: BigInt(3000000000), ciceLigne2In: BigInt(0), ciceLigne3In: BigInt(0), dontPrefinanceIn: BigInt(0), dontDomIn: BigInt(0) });
-  result1__1 = (param0: LigneDuFormulaire): R.Money => {
+  result1__1 = (param0: rci2069CreditsTypes.LigneDuFormulaire): R.Money => {
                  return result.montantDe(param0);
   };
-  result1__2 = (param0__1: Categorie): R.Money => {
+  result1__2 = (param0__1: rci2069CreditsTypes.Categorie): R.Money => {
                  return result.totalDe(param0__1);
   };
   result1 = { mecenat: result.mecenat, annexeMecenatRequise: result.annexeMecenatRequise, competitiviteEtEmploi: result.competitiviteEtEmploi, dontUnionEuropeenneArrondi: result.dontUnionEuropeenneArrondi, dontFederationsArrondi: result.dontFederationsArrondi, dontPrefinanceArrondi: result.dontPrefinanceArrondi, dontDomArrondi: result.dontDomArrondi, montantDe: result1__1, totalDe: result1__2, total: result.total };
@@ -1409,15 +1325,15 @@ export function testMecenatAvantArticle(testMecenatAvantArticleIn: TestMecenatAv
   let r!: Recapitulatif;
   let result!: Recapitulatif;
   let result1!: Recapitulatif;
-  let result1__1!: ((a0: LigneDuFormulaire) => R.Money);
-  let result1__2!: ((a0: Categorie) => R.Money);
+  let result1__1!: ((a0: rci2069CreditsTypes.LigneDuFormulaire) => R.Money);
+  let result1__2!: ((a0: rci2069CreditsTypes.Categorie) => R.Money);
   let r__1!: R.Option<readonly [Recapitulatif, R.SourcePosition]>;
   let arg!: readonly [Recapitulatif, R.SourcePosition];
   result = recapitulatif({ dateClotureIn: R.date(2018, 6, 30), montantsIn: [], donsEtVersementsIn: BigInt(500000), versementsAideAuxPersonnesIn: BigInt(0), chiffreDAffairesIn: BigInt(80000000), dontUnionEuropeenneIn: BigInt(0), dontFederationsIn: BigInt(0), ciceLigne1In: BigInt(0), ciceLigne2In: BigInt(0), ciceLigne3In: BigInt(0), dontPrefinanceIn: BigInt(0), dontDomIn: BigInt(0) });
-  result1__1 = (param0: LigneDuFormulaire): R.Money => {
+  result1__1 = (param0: rci2069CreditsTypes.LigneDuFormulaire): R.Money => {
                  return result.montantDe(param0);
   };
-  result1__2 = (param0__1: Categorie): R.Money => {
+  result1__2 = (param0__1: rci2069CreditsTypes.Categorie): R.Money => {
                  return result.totalDe(param0__1);
   };
   result1 = { mecenat: result.mecenat, annexeMecenatRequise: result.annexeMecenatRequise, competitiviteEtEmploi: result.competitiviteEtEmploi, dontUnionEuropeenneArrondi: result.dontUnionEuropeenneArrondi, dontFederationsArrondi: result.dontFederationsArrondi, dontPrefinanceArrondi: result.dontPrefinanceArrondi, dontDomArrondi: result.dontDomArrondi, montantDe: result1__1, totalDe: result1__2, total: result.total };
@@ -1730,3 +1646,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Rci2069_credits_types.js'

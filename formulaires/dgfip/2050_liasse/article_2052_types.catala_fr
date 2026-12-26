@@ -133,4 +133,10 @@ déclaration structure RubriqueDuCompte:
   donnée rubrique contenu RubriqueDesVentes
   donnée en_déduction contenu booléen
   donnée sous_condition contenu booléen
+
+# Rubrique des travaux vendus (compte 704), du champ ClassementDesTravaux
+# que seul le module du millésime 2026 a.
+déclaration énumération RubriqueDesTravaux:
+  -- ProductionVendueDeBiens
+  -- ProductionVendueDeServices
 ```

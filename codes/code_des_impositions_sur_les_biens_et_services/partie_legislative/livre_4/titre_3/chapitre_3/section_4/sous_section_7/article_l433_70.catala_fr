@@ -1,5 +1,9 @@
 > Module Cibs_l433_70
 
+> Usage de Cibs_d161_27
+
+> Usage de Cibs_a161_28
+
 ## Code des impositions sur les biens et services, article L433-70
 
 _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : ENVIRONNEMENT ; Chapitre III : Sûreté et déchets ; Section 4 : Taxe sur les déchets mis en décharge ; Sous-section 7 : Paiement de la taxe_
@@ -8,6 +12,13 @@ _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre III : 
 `Paiement` dit que la taxe est acquittée au moyen d'acomptes, à compter du 1er
 mars 2026 ; avant, AucunTexte et aucun acompte. Le nombre, les dates et le
 montant des acomptes ne sont pas dans l'article.
+
+Le champ Calendrier ajoute à l'article la période et l'échéance de la
+déclaration de la taxe, qui ne sont pas dans l'article : la période
+déclarative du régime déclaratif du redevable (article D. 161-27, module
+Cibs_d161_27 ; la taxe n'a pas de période propre) et le dernier jour pour
+déclarer (article A. 161-28, module Cibs_a161_28) ; absentes quand l'article
+ne tient pas de règle ce jour, ou que ces articles n'en donnent pas.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -23,6 +34,24 @@ déclaration champ d'application Paiement:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
   résultat par_acomptes contenu booléen
+
+déclaration champ d'application Calendrier:
+  entrée date_appréciation contenu date
+  entrée régime contenu Cibs_d161_27.Régime
+  # Dernier jour de la période déclarative.
+  entrée fin_période contenu date
+  # Clôture de l'exercice en cours à la fin de la période (régimes agricole
+  # et simplifié).
+  entrée clôture_exercice contenu date
+  # Le jour, du 15 au 24, des articles A. 161-29 et A. 161-30 (régime
+  # mensuel ou trimestriel, mois civil du régime agricole).
+  entrée jour_a161_29 contenu entier
+  interne paiement contenu Paiement
+  interne période_déclarative contenu Cibs_d161_27.PériodeDéclarative
+  résultat texte contenu Texte
+  résultat par_acomptes contenu booléen
+  résultat période contenu optionnel de Cibs_d161_27.Période
+  résultat échéance contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -50,6 +79,47 @@ champ d'application Paiement:
 
 La taxe est acquittée au moyen d'acomptes.
 
+### Calendrier, par les articles D. 161-27 et A. 161-28
+
+```catala
+champ d'application Calendrier:
+  définition paiement égal à résultat de Paiement avec {
+    -- date_appréciation: date_appréciation
+  }
+  définition texte égal à paiement.texte
+  définition par_acomptes égal à paiement.par_acomptes
+  définition période_déclarative égal à résultat de Cibs_d161_27.PériodeDéclarative avec {
+    -- date_appréciation: date_appréciation
+    -- régime: régime
+    -- période_propre: faux
+  }
+  définition période égal à
+    si texte sous forme AucunTexte alors Absent
+    sinon période_déclarative.période
+  définition échéance égal à
+    selon période sous forme
+    -- Absent: Absent
+    -- Présent contenu p:
+      (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+        -- date_appréciation: date_appréciation
+        -- régime: (selon régime sous forme
+          -- Cibs_d161_27.Régime.Mensuel: Cibs_a161_28.Régime.MensuelOuTrimestriel
+          -- Cibs_d161_27.Régime.Trimestriel: Cibs_a161_28.Régime.MensuelOuTrimestriel
+          -- Cibs_d161_27.Régime.Agricole: Cibs_a161_28.Régime.Agricole
+          -- Cibs_d161_27.Régime.Simplifié: Cibs_a161_28.Régime.Simplifié
+          -- Cibs_d161_27.Régime.Annuel: Cibs_a161_28.Régime.Annuel)
+        -- période: (selon p sous forme
+          -- Cibs_d161_27.Période.MoisCivil: Cibs_a161_28.Période.MoisCivil
+          -- Cibs_d161_27.Période.TrimestreCivil: Cibs_a161_28.Période.TrimestreCivil
+          -- Cibs_d161_27.Période.AnnéeCivile: Cibs_a161_28.Période.AnnéeCivile
+          -- Cibs_d161_27.Période.ExerciceComptable: Cibs_a161_28.Période.AutrePériode
+          -- Cibs_d161_27.Période.PériodePropre: Cibs_a161_28.Période.AutrePériode)
+        -- fin_période: fin_période
+        -- clôture_exercice: clôture_exercice
+        -- jour_a161_29: jour_a161_29
+      }).échéance
+```
+
 ### Tests
 
 ```catala
@@ -75,4 +145,41 @@ champ d'application TestPaiement:
     { -- date_appréciation: |2026-03-01| }
   assertion non avant.par_acomptes
   assertion depuis.par_acomptes et depuis.texte sous forme Cibsl43370_2026_03_01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCalendrier:
+  résultat avant contenu Calendrier
+  résultat mensuel contenu Calendrier
+  résultat simplifié contenu Calendrier
+  résultat a161_28 contenu Cibs_a161_28.ÉchéanceDéclarative
+
+champ d'application TestCalendrier:
+  définition avant égal à résultat de Calendrier avec {
+    -- date_appréciation: |2026-02-28| -- régime: Cibs_d161_27.Régime.Mensuel
+    -- fin_période: |2026-02-28| -- clôture_exercice: |2026-12-31|
+    -- jour_a161_29: 19 }
+  assertion avant.période sous forme Absent
+  assertion avant.échéance sous forme Absent
+  # Cas courant : régime mensuel, jour 19, décembre 2026 : le 19 janvier 2027.
+  définition mensuel égal à résultat de Calendrier avec {
+    -- date_appréciation: |2026-12-31| -- régime: Cibs_d161_27.Régime.Mensuel
+    -- fin_période: |2026-12-31| -- clôture_exercice: |2026-12-31|
+    -- jour_a161_29: 19 }
+  assertion mensuel.par_acomptes
+  assertion mensuel.texte sous forme Cibsl43370_2026_03_01
+  assertion mensuel.période = Présent contenu Cibs_d161_27.Période.MoisCivil
+  assertion mensuel.échéance = Présent contenu |2027-01-19|
+  # Régime simplifié, exercice clos le 31 décembre 2026 : l'exercice.
+  définition simplifié égal à résultat de Calendrier avec {
+    -- date_appréciation: |2026-12-31| -- régime: Cibs_d161_27.Régime.Simplifié
+    -- fin_période: |2026-12-31| -- clôture_exercice: |2026-12-31|
+    -- jour_a161_29: 15 }
+  définition a161_28 égal à résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-12-31| -- régime: Cibs_a161_28.Régime.Simplifié
+    -- période: Cibs_a161_28.Période.AutrePériode -- fin_période: |2026-12-31|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 15 }
+  assertion simplifié.période = Présent contenu Cibs_d161_27.Période.ExerciceComptable
+  assertion simplifié.échéance = a161_28.échéance
 ```

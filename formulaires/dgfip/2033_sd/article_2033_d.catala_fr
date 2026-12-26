@@ -407,6 +407,117 @@ champ d'application LignesDuCompte:
       -- Absent: impossible
 ```
 
+RevenuBrutSocial (cadre IV) : le millésime 2026 seul l'imprime ;
+CotisationsObligatoires (ligne 380 et 326 du cadre III) : le millésime 2025
+seul. Chacun est pris au module du millésime qui le tient, pour un millésime
+que MillésimesDe<champ> donne ; un autre millésime est une erreur.
+
+```catala-metadata
+déclaration champ d'application MillésimesDeRevenuBrutSocial:
+  résultat millésimes contenu liste de entier
+
+déclaration champ d'application RevenuBrutSocial:
+  entrée millésime contenu entier
+  entrée ligne_312 contenu argent
+  entrée ligne_314 contenu argent
+  entrée ligne_380 contenu argent
+  entrée ligne_348 contenu argent
+  entrée ligne_316 contenu argent
+  entrée ligne_318 contenu argent
+  entrée ligne_322 contenu argent
+  entrée ligne_324 contenu argent
+  entrée ligne_330 contenu argent
+  entrée ligne_251 contenu argent
+  entrée ligne_350 contenu argent
+  entrée déductions_exceptionnelles contenu liste de argent
+  entrée ligne_690 contenu argent
+  entrée ligne_691 contenu argent
+  entrée gérant_ou_associé_de_société contenu booléen
+  entrée ligne_247 contenu argent
+  interne champ_2026 contenu optionnel de F2033_2026_2033_d.RevenuBrutSocial
+  résultat montant contenu argent
+  résultat ligne_692 contenu argent
+  résultat ligne_693 contenu argent
+```
+
+```catala
+champ d'application MillésimesDeRevenuBrutSocial:
+  définition millésimes égal à [2026]
+
+champ d'application RevenuBrutSocial:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_d.RevenuBrutSocial avec {
+      -- ligne_312: ligne_312
+      -- ligne_314: ligne_314
+      -- ligne_380: ligne_380
+      -- ligne_348: ligne_348
+      -- ligne_316: ligne_316
+      -- ligne_318: ligne_318
+      -- ligne_322: ligne_322
+      -- ligne_324: ligne_324
+      -- ligne_330: ligne_330
+      -- ligne_251: ligne_251
+      -- ligne_350: ligne_350
+      -- déductions_exceptionnelles: déductions_exceptionnelles
+      -- ligne_690: ligne_690
+      -- ligne_691: ligne_691
+      -- gérant_ou_associé_de_société: gérant_ou_associé_de_société
+      -- ligne_247: ligne_247
+    }) sinon Absent
+  définition montant égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.montant
+    -- Absent: impossible
+  définition ligne_692 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_692
+    -- Absent: impossible
+  définition ligne_693 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_693
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application MillésimesDeCotisationsObligatoires:
+  résultat millésimes contenu liste de entier
+
+déclaration champ d'application CotisationsObligatoires:
+  entrée millésime contenu entier
+  entrée cotisations_obligatoires contenu argent
+  entrée dont_déductibles contenu argent
+  interne champ_2025 contenu optionnel de F2033_2025_2033_d.CotisationsObligatoires
+  résultat ligne_380 contenu argent
+  résultat ligne_326 contenu argent
+  résultat dont_compris contenu booléen
+```
+
+```catala
+champ d'application MillésimesDeCotisationsObligatoires:
+  définition millésimes égal à [2025]
+
+champ d'application CotisationsObligatoires:
+  assertion millésime = 2025
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_d.CotisationsObligatoires avec {
+      -- cotisations_obligatoires: cotisations_obligatoires
+      -- dont_déductibles: dont_déductibles
+    }) sinon Absent
+  définition ligne_380 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_380
+    -- Absent: impossible
+  définition ligne_326 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_326
+    -- Absent: impossible
+  définition dont_compris égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.dont_compris
+    -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -709,4 +820,96 @@ champ d'application TestLignesDuCompte:
     -- solde_débiteur: vrai
   }
   assertion d_2026.lignes = m_2026.lignes
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDeRevenuBrutSocial:
+  résultat r contenu MillésimesDeRevenuBrutSocial
+
+champ d'application TestMillésimesDeRevenuBrutSocial:
+  définition r égal à résultat de MillésimesDeRevenuBrutSocial
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRevenuBrutSocial:
+  résultat d_2026 contenu RevenuBrutSocial
+  résultat m_2026 contenu F2033_2026_2033_d.RevenuBrutSocial
+
+champ d'application TestRevenuBrutSocial:
+  définition d_2026 égal à résultat de RevenuBrutSocial avec {
+    -- millésime: 2026
+    -- ligne_312: 30 000 000 €
+    -- ligne_314: 0 €
+    -- ligne_380: 10 000 €
+    -- ligne_348: 0 €
+    -- ligne_316: 0 €
+    -- ligne_318: 0 €
+    -- ligne_322: 0 €
+    -- ligne_324: 0 €
+    -- ligne_330: 0 €
+    -- ligne_251: 0 €
+    -- ligne_350: 1 000 €
+    -- déductions_exceptionnelles: [500 €]
+    -- ligne_690: 0 €
+    -- ligne_691: 2 000 €
+    -- gérant_ou_associé_de_société: faux
+    -- ligne_247: 0 €
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_d.RevenuBrutSocial avec {
+    -- ligne_312: 30 000 000 €
+    -- ligne_314: 0 €
+    -- ligne_380: 10 000 €
+    -- ligne_348: 0 €
+    -- ligne_316: 0 €
+    -- ligne_318: 0 €
+    -- ligne_322: 0 €
+    -- ligne_324: 0 €
+    -- ligne_330: 0 €
+    -- ligne_251: 0 €
+    -- ligne_350: 1 000 €
+    -- déductions_exceptionnelles: [500 €]
+    -- ligne_690: 0 €
+    -- ligne_691: 2 000 €
+    -- gérant_ou_associé_de_société: faux
+    -- ligne_247: 0 €
+  }
+  assertion d_2026.montant = m_2026.montant
+  assertion d_2026.ligne_692 = m_2026.ligne_692
+  assertion d_2026.ligne_693 = m_2026.ligne_693
+  assertion d_2026.ligne_693 = 30 007 500 €
+  assertion d_2026.ligne_692 = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDeCotisationsObligatoires:
+  résultat r contenu MillésimesDeCotisationsObligatoires
+
+champ d'application TestMillésimesDeCotisationsObligatoires:
+  définition r égal à résultat de MillésimesDeCotisationsObligatoires
+  assertion r.millésimes = [2025]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCotisationsObligatoires:
+  résultat d_2025 contenu CotisationsObligatoires
+  résultat m_2025 contenu F2033_2025_2033_d.CotisationsObligatoires
+
+champ d'application TestCotisationsObligatoires:
+  définition d_2025 égal à résultat de CotisationsObligatoires avec {
+    -- millésime: 2025
+    -- cotisations_obligatoires: 30 000 000,40 €
+    -- dont_déductibles: 1 000 €
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_d.CotisationsObligatoires avec {
+    -- cotisations_obligatoires: 30 000 000,40 €
+    -- dont_déductibles: 1 000 €
+  }
+  assertion d_2025.ligne_380 = m_2025.ligne_380
+  assertion d_2025.ligne_326 = m_2025.ligne_326
+  assertion d_2025.dont_compris = m_2025.dont_compris
 ```

@@ -5,13 +5,15 @@ export {
   releveDeFraisGeneraux,
 } from '../generated/Releve2067_2026_releve.js'
 export type {
-  Ligne,
   LigneDuReleve,
   LigneDuReleveIn,
-  Personne,
   ReleveDeFraisGeneraux,
   ReleveDeFraisGenerauxIn,
 } from '../generated/Releve2067_2026_releve.js'
+export type {
+  Ligne,
+  Personne,
+} from '../generated/Releve2067_releve_types.js'
 
 /** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */
 export const formulaire = {

@@ -17,461 +17,211 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ifu2561FeuilletTypes from "./Ifu2561_feuillet_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 71, 11, 71, 15, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P1 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 72, 12, 72, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P2 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 73, 12, 73, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P3 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 74, 12, 74, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P4 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 75, 12, 75, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P5 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 76, 12, 76, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P6 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 77, 12, 77, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P7 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 87, 12, 87, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P8 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 88, 12, 88, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P9 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 94, 5, 96, 25, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P10 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 95, 43, 95, 60, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P11 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 101, 24, 101, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P12 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 102, 24, 102, 74, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P13 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 103, 24, 103, 75, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P14 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 107, 5, 108, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P15 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 112, 5, 115, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P16 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 114, 9, 114, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P17 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 117, 5, 120, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P18 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 119, 9, 119, 61, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P19 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 128, 5, 129, 63, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P20 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 131, 5, 132, 58, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P21 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 354, 11, 354, 24, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P22 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 355, 11, 355, 32, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P23 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 356, 11, 356, 18, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P24 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 357, 12, 357, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P25 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 358, 12, 358, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P26 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 359, 12, 359, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P27 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 360, 12, 360, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P28 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 361, 12, 361, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P29 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 362, 12, 362, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P30 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 363, 12, 363, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P31 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 364, 12, 364, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P32 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 365, 12, 365, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P33 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 366, 12, 366, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P34 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 367, 12, 367, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P35 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 368, 12, 368, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P36 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 369, 12, 369, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P37 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 370, 12, 370, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P38 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 371, 12, 371, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P39 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 372, 12, 372, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P40 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 373, 12, 373, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P41 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 374, 12, 374, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P42 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 375, 12, 375, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P43 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 376, 12, 376, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P44 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 377, 12, 377, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P45 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 378, 12, 378, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P46 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 379, 12, 379, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P47 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 380, 12, 380, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P48 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 381, 12, 381, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P49 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 382, 12, 382, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P50 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 383, 12, 383, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P51 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 384, 12, 384, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P52 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 385, 12, 385, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P53 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 386, 12, 386, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P54 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 387, 12, 387, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P55 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 388, 12, 388, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P56 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 389, 12, 389, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P57 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 390, 12, 390, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P58 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 391, 12, 391, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P59 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 392, 12, 392, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P60 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 393, 12, 393, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P61 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 394, 12, 394, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P62 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 395, 12, 395, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P63 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 396, 12, 396, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P64 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 397, 12, 397, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P65 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 398, 12, 398, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P66 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 399, 12, 399, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P67 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 400, 12, 400, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P68 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 401, 12, 401, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P69 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 402, 12, 402, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P70 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 403, 12, 403, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P71 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 404, 12, 404, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P72 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 405, 12, 405, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P73 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 406, 12, 406, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P74 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 407, 12, 407, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P75 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 408, 12, 408, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P76 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 409, 12, 409, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P77 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 410, 12, 410, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P78 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 411, 12, 411, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P79 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 412, 12, 412, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P80 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 417, 27, 418, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P81 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 419, 40, 420, 44, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P82 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 422, 5, 423, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P83 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 423, 42, 423, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P84 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 426, 5, 435, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P85 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 427, 16, 427, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P86 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 428, 16, 428, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P87 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 429, 16, 429, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P88 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 430, 16, 430, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P89 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 431, 16, 431, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P90 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 432, 16, 432, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P91 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 433, 16, 433, 34, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P92 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 434, 16, 434, 34, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P93 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 438, 5, 438, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P94 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 439, 29, 439, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P95 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 440, 29, 440, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P96 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 441, 29, 441, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P97 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 442, 29, 442, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P98 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 443, 29, 443, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P99 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 444, 29, 444, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P100 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 445, 29, 445, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P101 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 446, 29, 446, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P102 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 447, 29, 447, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P103 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 448, 29, 448, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P104 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 449, 29, 449, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P105 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 450, 29, 450, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P106 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 451, 29, 451, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P107 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 452, 29, 452, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P108 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 453, 29, 453, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P109 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 454, 29, 454, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P110 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 455, 29, 455, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P111 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 456, 29, 456, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P112 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 457, 29, 457, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P113 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 458, 29, 458, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P114 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 459, 29, 459, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P115 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 460, 29, 460, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P116 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 461, 29, 461, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P117 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 462, 29, 462, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P118 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 463, 29, 463, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P119 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 464, 29, 464, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P120 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 465, 29, 465, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P121 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 466, 29, 466, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P122 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 467, 29, 467, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P123 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 468, 29, 468, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P124 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 469, 29, 469, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P125 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 470, 29, 470, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P126 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 471, 29, 471, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P127 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 472, 29, 472, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P128 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 473, 29, 473, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P129 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 474, 29, 474, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P130 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 475, 29, 475, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P131 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 476, 29, 476, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P132 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 477, 29, 477, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P133 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 478, 29, 478, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P134 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 479, 29, 479, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P135 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 480, 29, 480, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P136 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 481, 29, 481, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P137 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 482, 29, 482, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P138 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 483, 29, 483, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P139 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 485, 29, 485, 68, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P140 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 486, 29, 486, 45, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P141 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 487, 29, 487, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P142 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 493, 5, 498, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P143 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 497, 10, 497, 67, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P144 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 502, 5, 504, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P145 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 502, 8, 502, 37, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P146 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 505, 29, 505, 49, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P147 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 506, 29, 506, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P148 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 507, 29, 507, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P149 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 508, 29, 508, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P150 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 509, 29, 509, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P151 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 510, 29, 510, 44, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P152 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 516, 12, 516, 13, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P153 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 517, 12, 517, 17, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P154 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 518, 12, 518, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P155 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 523, 23, 539, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P156 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 540, 3, 540, 76, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P157 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 541, 3, 541, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P158 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 542, 3, 542, 56, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P159 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 3, 543, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P160 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 13, 543, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P161 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 30, 543, 47, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P162 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 543, 51, 543, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P163 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 544, 3, 544, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P164 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 544, 13, 544, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P165 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 545, 27, 553, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P166 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 554, 3, 554, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P167 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 554, 13, 554, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P168 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 554, 34, 554, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P169 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 555, 3, 555, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P170 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 555, 13, 555, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P171 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 556, 29, 567, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P172 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 569, 3, 569, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P173 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 570, 3, 570, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P174 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 570, 13, 570, 40, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P175 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 570, 44, 570, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P176 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 571, 3, 571, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P177 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 571, 32, 571, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P178 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1359, 12, 1359, 13, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P179 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1364, 23, 1370, 49, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P180 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1371, 3, 1371, 57, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P181 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1373, 3, 1373, 25, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P182 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1374, 3, 1374, 41, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P183 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1378, 12, 1378, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P184 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1379, 12, 1379, 18, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P185 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1380, 12, 1380, 16, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P186 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1383, 30, 1386, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P187 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1387, 28, 1390, 65, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P188 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1391, 26, 1394, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P189 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1395, 3, 1395, 76, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P190 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1396, 3, 1396, 74, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P191 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1397, 3, 1397, 60, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P192 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1398, 3, 1398, 35, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P193 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1404, 12, 1404, 19, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P194 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1405, 12, 1405, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P195 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1406, 12, 1406, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P196 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1412, 29, 1414, 55, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P197 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1415, 3, 1415, 52, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P198 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1418, 30, 1421, 77, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P199 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1422, 3, 1422, 60, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P200 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1423, 30, 1433, 66, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P201 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1434, 3, 1434, 64, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-const $P202 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1435, 3, 1435, 61, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
-
-export type NatureDuRevenu =
-  | R.Enum<"RevenusDistribuesEligibles", R.Unit>
-  | R.Enum<"RevenusDistribuesNonEligibles", R.Unit>
-  | R.Enum<"ProduitsDePlacementARevenuFixe", R.Unit>;
-export const NatureDuRevenu = {
-  RevenusDistribuesEligibles: (v: R.Unit): NatureDuRevenu => R.inj("RevenusDistribuesEligibles", v, 0),
-  RevenusDistribuesNonEligibles: (v: R.Unit): NatureDuRevenu => R.inj("RevenusDistribuesNonEligibles", v, 1),
-  ProduitsDePlacementARevenuFixe: (v: R.Unit): NatureDuRevenu => R.inj("ProduitsDePlacementARevenuFixe", v, 2),
-} as const
-
-export type PrelevementsSociaux =
-  | R.Enum<"Appliques", R.Unit>
-  | R.Enum<"SeulPrelevementDeSolidarite", R.Unit>
-  | R.Enum<"NonAppliques", R.Unit>;
-export const PrelevementsSociaux = {
-  Appliques: (v: R.Unit): PrelevementsSociaux => R.inj("Appliques", v, 0),
-  SeulPrelevementDeSolidarite: (v: R.Unit): PrelevementsSociaux => R.inj("SeulPrelevementDeSolidarite", v, 1),
-  NonAppliques: (v: R.Unit): PrelevementsSociaux => R.inj("NonAppliques", v, 2),
-} as const
-
-export type ZoneDeMontant =
-  | R.Enum<"ZoneAW", R.Unit>
-  | R.Enum<"ZoneAZ", R.Unit>
-  | R.Enum<"ZoneBA", R.Unit>
-  | R.Enum<"ZoneBW", R.Unit>
-  | R.Enum<"ZoneAY", R.Unit>
-  | R.Enum<"ZoneBJ", R.Unit>
-  | R.Enum<"ZoneBB", R.Unit>
-  | R.Enum<"ZoneBN", R.Unit>
-  | R.Enum<"ZoneBP", R.Unit>
-  | R.Enum<"ZoneBV", R.Unit>
-  | R.Enum<"ZoneBS", R.Unit>
-  | R.Enum<"ZoneDQ", R.Unit>
-  | R.Enum<"ZoneBU", R.Unit>
-  | R.Enum<"ZoneBX", R.Unit>
-  | R.Enum<"ZoneBZ", R.Unit>
-  | R.Enum<"ZoneAV", R.Unit>
-  | R.Enum<"ZoneAX", R.Unit>
-  | R.Enum<"ZoneAT", R.Unit>
-  | R.Enum<"ZoneAP", R.Unit>
-  | R.Enum<"ZoneBG", R.Unit>
-  | R.Enum<"ZoneAM", R.Unit>
-  | R.Enum<"ZoneAL", R.Unit>
-  | R.Enum<"ZoneKB", R.Unit>
-  | R.Enum<"ZoneKC", R.Unit>
-  | R.Enum<"ZoneKA", R.Unit>
-  | R.Enum<"ZoneAR", R.Unit>
-  | R.Enum<"ZoneAS", R.Unit>
-  | R.Enum<"ZoneKR", R.Unit>
-  | R.Enum<"ZoneKS", R.Unit>
-  | R.Enum<"ZoneAN", R.Unit>
-  | R.Enum<"ZoneAK", R.Unit>
-  | R.Enum<"ZoneBC", R.Unit>
-  | R.Enum<"ZoneBQ", R.Unit>
-  | R.Enum<"ZoneBT", R.Unit>
-  | R.Enum<"ZoneBI", R.Unit>
-  | R.Enum<"ZoneBH", R.Unit>
-  | R.Enum<"ZoneBM", R.Unit>
-  | R.Enum<"ZoneCV", R.Unit>
-  | R.Enum<"ZoneCX", R.Unit>
-  | R.Enum<"ZoneJA", R.Unit>
-  | R.Enum<"ZoneJB", R.Unit>
-  | R.Enum<"ZoneAJ", R.Unit>
-  | R.Enum<"ZoneAA", R.Unit>
-  | R.Enum<"ZoneAD", R.Unit>
-  | R.Enum<"ZoneKF", R.Unit>;
-export const ZoneDeMontant = {
-  ZoneAW: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAW", v, 0),
-  ZoneAZ: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAZ", v, 1),
-  ZoneBA: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBA", v, 2),
-  ZoneBW: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBW", v, 3),
-  ZoneAY: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAY", v, 4),
-  ZoneBJ: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBJ", v, 5),
-  ZoneBB: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBB", v, 6),
-  ZoneBN: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBN", v, 7),
-  ZoneBP: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBP", v, 8),
-  ZoneBV: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBV", v, 9),
-  ZoneBS: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBS", v, 10),
-  ZoneDQ: (v: R.Unit): ZoneDeMontant => R.inj("ZoneDQ", v, 11),
-  ZoneBU: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBU", v, 12),
-  ZoneBX: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBX", v, 13),
-  ZoneBZ: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBZ", v, 14),
-  ZoneAV: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAV", v, 15),
-  ZoneAX: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAX", v, 16),
-  ZoneAT: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAT", v, 17),
-  ZoneAP: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAP", v, 18),
-  ZoneBG: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBG", v, 19),
-  ZoneAM: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAM", v, 20),
-  ZoneAL: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAL", v, 21),
-  ZoneKB: (v: R.Unit): ZoneDeMontant => R.inj("ZoneKB", v, 22),
-  ZoneKC: (v: R.Unit): ZoneDeMontant => R.inj("ZoneKC", v, 23),
-  ZoneKA: (v: R.Unit): ZoneDeMontant => R.inj("ZoneKA", v, 24),
-  ZoneAR: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAR", v, 25),
-  ZoneAS: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAS", v, 26),
-  ZoneKR: (v: R.Unit): ZoneDeMontant => R.inj("ZoneKR", v, 27),
-  ZoneKS: (v: R.Unit): ZoneDeMontant => R.inj("ZoneKS", v, 28),
-  ZoneAN: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAN", v, 29),
-  ZoneAK: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAK", v, 30),
-  ZoneBC: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBC", v, 31),
-  ZoneBQ: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBQ", v, 32),
-  ZoneBT: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBT", v, 33),
-  ZoneBI: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBI", v, 34),
-  ZoneBH: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBH", v, 35),
-  ZoneBM: (v: R.Unit): ZoneDeMontant => R.inj("ZoneBM", v, 36),
-  ZoneCV: (v: R.Unit): ZoneDeMontant => R.inj("ZoneCV", v, 37),
-  ZoneCX: (v: R.Unit): ZoneDeMontant => R.inj("ZoneCX", v, 38),
-  ZoneJA: (v: R.Unit): ZoneDeMontant => R.inj("ZoneJA", v, 39),
-  ZoneJB: (v: R.Unit): ZoneDeMontant => R.inj("ZoneJB", v, 40),
-  ZoneAJ: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAJ", v, 41),
-  ZoneAA: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAA", v, 42),
-  ZoneAD: (v: R.Unit): ZoneDeMontant => R.inj("ZoneAD", v, 43),
-  ZoneKF: (v: R.Unit): ZoneDeMontant => R.inj("ZoneKF", v, 44),
-} as const
-
-export type MentionARecopier =
-  | R.Enum<"ZM", R.Unit>
-  | R.Enum<"ZN", R.Unit>
-  | R.Enum<"ZO", R.Unit>
-  | R.Enum<"ZP", R.Unit>
-  | R.Enum<"ZQ", R.Unit>
-  | R.Enum<"ZR", R.Unit>
-  | R.Enum<"CR", R.Unit>
-  | R.Enum<"ZS", R.Unit>
-  | R.Enum<"ZT", R.Unit>
-  | R.Enum<"ZX", R.Unit>
-  | R.Enum<"ZW", R.Unit>
-  | R.Enum<"ZZ", R.Unit>
-  | R.Enum<"ZY", R.Unit>
-  | R.Enum<"BO", R.Unit>
-  | R.Enum<"AG", R.Unit>
-  | R.Enum<"AI", R.Unit>
-  | R.Enum<"ZC", R.Unit>
-  | R.Enum<"ZD", R.Unit>
-  | R.Enum<"ZE", R.Unit>
-  | R.Enum<"ZF", R.Unit>
-  | R.Enum<"ZG", R.Unit>
-  | R.Enum<"ZH", R.Unit>
-  | R.Enum<"ZI", R.Unit>
-  | R.Enum<"CT", R.Unit>
-  | R.Enum<"ZJ", R.Unit>
-  | R.Enum<"AE", R.Unit>
-  | R.Enum<"CU", R.Unit>
-  | R.Enum<"BD", R.Unit>
-  | R.Enum<"BK", R.Unit>;
-export const MentionARecopier = {
-  ZM: (v: R.Unit): MentionARecopier => R.inj("ZM", v, 0),
-  ZN: (v: R.Unit): MentionARecopier => R.inj("ZN", v, 1),
-  ZO: (v: R.Unit): MentionARecopier => R.inj("ZO", v, 2),
-  ZP: (v: R.Unit): MentionARecopier => R.inj("ZP", v, 3),
-  ZQ: (v: R.Unit): MentionARecopier => R.inj("ZQ", v, 4),
-  ZR: (v: R.Unit): MentionARecopier => R.inj("ZR", v, 5),
-  CR: (v: R.Unit): MentionARecopier => R.inj("CR", v, 6),
-  ZS: (v: R.Unit): MentionARecopier => R.inj("ZS", v, 7),
-  ZT: (v: R.Unit): MentionARecopier => R.inj("ZT", v, 8),
-  ZX: (v: R.Unit): MentionARecopier => R.inj("ZX", v, 9),
-  ZW: (v: R.Unit): MentionARecopier => R.inj("ZW", v, 10),
-  ZZ: (v: R.Unit): MentionARecopier => R.inj("ZZ", v, 11),
-  ZY: (v: R.Unit): MentionARecopier => R.inj("ZY", v, 12),
-  BO: (v: R.Unit): MentionARecopier => R.inj("BO", v, 13),
-  AG: (v: R.Unit): MentionARecopier => R.inj("AG", v, 14),
-  AI: (v: R.Unit): MentionARecopier => R.inj("AI", v, 15),
-  ZC: (v: R.Unit): MentionARecopier => R.inj("ZC", v, 16),
-  ZD: (v: R.Unit): MentionARecopier => R.inj("ZD", v, 17),
-  ZE: (v: R.Unit): MentionARecopier => R.inj("ZE", v, 18),
-  ZF: (v: R.Unit): MentionARecopier => R.inj("ZF", v, 19),
-  ZG: (v: R.Unit): MentionARecopier => R.inj("ZG", v, 20),
-  ZH: (v: R.Unit): MentionARecopier => R.inj("ZH", v, 21),
-  ZI: (v: R.Unit): MentionARecopier => R.inj("ZI", v, 22),
-  CT: (v: R.Unit): MentionARecopier => R.inj("CT", v, 23),
-  ZJ: (v: R.Unit): MentionARecopier => R.inj("ZJ", v, 24),
-  AE: (v: R.Unit): MentionARecopier => R.inj("AE", v, 25),
-  CU: (v: R.Unit): MentionARecopier => R.inj("CU", v, 26),
-  BD: (v: R.Unit): MentionARecopier => R.inj("BD", v, 27),
-  BK: (v: R.Unit): MentionARecopier => R.inj("BK", v, 28),
-} as const
-
-export type CodeBeneficiaire =
-  | R.Enum<"B", R.Unit>
-  | R.Enum<"T", R.Unit>;
-export const CodeBeneficiaire = {
-  B: (v: R.Unit): CodeBeneficiaire => R.inj("B", v, 0),
-  T: (v: R.Unit): CodeBeneficiaire => R.inj("T", v, 1),
-} as const
-
-export type NatureDuCompte =
-  | R.Enum<"NonIndiquee", R.Unit>
-  | R.Enum<"CompteBancaire", R.Unit>
-  | R.Enum<"ContratDAssurance", R.Unit>
-  | R.Enum<"AutreNature", R.Unit>;
-export const NatureDuCompte = {
-  NonIndiquee: (v: R.Unit): NatureDuCompte => R.inj("NonIndiquee", v, 0),
-  CompteBancaire: (v: R.Unit): NatureDuCompte => R.inj("CompteBancaire", v, 1),
-  ContratDAssurance: (v: R.Unit): NatureDuCompte => R.inj("ContratDAssurance", v, 2),
-  AutreNature: (v: R.Unit): NatureDuCompte => R.inj("AutreNature", v, 3),
-} as const
-
-export type TypeDeCompte =
-  | R.Enum<"NonIndique", R.Unit>
-  | R.Enum<"CompteSimple", R.Unit>
-  | R.Enum<"CompteJointEntreEpouxOuPartenairesDePacs", R.Unit>
-  | R.Enum<"CompteCollectif", R.Unit>
-  | R.Enum<"Indivision", R.Unit>
-  | R.Enum<"Succession", R.Unit>
-  | R.Enum<"AutreType", R.Unit>;
-export const TypeDeCompte = {
-  NonIndique: (v: R.Unit): TypeDeCompte => R.inj("NonIndique", v, 0),
-  CompteSimple: (v: R.Unit): TypeDeCompte => R.inj("CompteSimple", v, 1),
-  CompteJointEntreEpouxOuPartenairesDePacs: (v: R.Unit): TypeDeCompte => R.inj("CompteJointEntreEpouxOuPartenairesDePacs", v, 2),
-  CompteCollectif: (v: R.Unit): TypeDeCompte => R.inj("CompteCollectif", v, 3),
-  Indivision: (v: R.Unit): TypeDeCompte => R.inj("Indivision", v, 4),
-  Succession: (v: R.Unit): TypeDeCompte => R.inj("Succession", v, 5),
-  AutreType: (v: R.Unit): TypeDeCompte => R.inj("AutreType", v, 6),
-} as const
-
-export type Beneficiaire =
-  | R.Enum<"PersonnePhysiqueHomme", R.Unit>
-  | R.Enum<"PersonnePhysiqueFemme", R.Unit>
-  | R.Enum<"PersonneMorale", R.Unit>;
-export const Beneficiaire = {
-  PersonnePhysiqueHomme: (v: R.Unit): Beneficiaire => R.inj("PersonnePhysiqueHomme", v, 0),
-  PersonnePhysiqueFemme: (v: R.Unit): Beneficiaire => R.inj("PersonnePhysiqueFemme", v, 1),
-  PersonneMorale: (v: R.Unit): Beneficiaire => R.inj("PersonneMorale", v, 2),
-} as const
-
-export type CodeSexe =
-  | R.Enum<"AucunCode", R.Unit>
-  | R.Enum<"Case1", R.Unit>
-  | R.Enum<"Case2", R.Unit>;
-export const CodeSexe = {
-  AucunCode: (v: R.Unit): CodeSexe => R.inj("AucunCode", v, 0),
-  Case1: (v: R.Unit): CodeSexe => R.inj("Case1", v, 1),
-  Case2: (v: R.Unit): CodeSexe => R.inj("Case2", v, 2),
-} as const
-
-export type DepartementDeNaissance =
-  | R.Enum<"SansObjet", R.Unit>
-  | R.Enum<"CodeDuDepartement", R.Unit>
-  | R.Enum<"Code99", R.Unit>;
-export const DepartementDeNaissance = {
-  SansObjet: (v: R.Unit): DepartementDeNaissance => R.inj("SansObjet", v, 0),
-  CodeDuDepartement: (v: R.Unit): DepartementDeNaissance => R.inj("CodeDuDepartement", v, 1),
-  Code99: (v: R.Unit): DepartementDeNaissance => R.inj("Code99", v, 2),
-} as const
-
-export interface Paiement {
-  readonly nature: NatureDuRevenu;
-  readonly montantBrut: R.Money;
-  readonly prelevement: R.Money;
-  readonly prelevementsSociaux: PrelevementsSociaux;
-}
+const $P0 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 53, 11, 53, 15, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P1 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 54, 12, 54, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P2 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 55, 12, 55, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P3 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 56, 12, 56, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P4 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 57, 12, 57, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P5 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 58, 12, 58, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P6 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 59, 12, 59, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P7 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 62, 12, 62, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P8 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 63, 12, 63, 14, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P9 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 69, 5, 71, 25, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P10 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 70, 43, 70, 60, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P11 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 76, 24, 76, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P12 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 77, 24, 77, 74, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P13 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 78, 24, 78, 75, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P14 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 82, 5, 83, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P15 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 87, 5, 90, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P16 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 89, 9, 89, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P17 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 92, 5, 95, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P18 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 94, 9, 94, 61, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P19 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 103, 5, 104, 63, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P20 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 106, 5, 107, 58, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P21 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 147, 11, 147, 24, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P22 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 148, 11, 148, 32, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P23 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 149, 11, 149, 18, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P24 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 150, 12, 150, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P25 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 151, 12, 151, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P26 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 152, 12, 152, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P27 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 153, 12, 153, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P28 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 154, 12, 154, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P29 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 155, 12, 155, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P30 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 156, 12, 156, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P31 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 157, 12, 157, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P32 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 158, 12, 158, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P33 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 159, 12, 159, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P34 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 160, 12, 160, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P35 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 161, 12, 161, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P36 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 162, 12, 162, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P37 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 163, 12, 163, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P38 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 164, 12, 164, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P39 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 165, 12, 165, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P40 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 166, 12, 166, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P41 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 167, 12, 167, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P42 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 168, 12, 168, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P43 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 169, 12, 169, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P44 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 170, 12, 170, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P45 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 171, 12, 171, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P46 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 172, 12, 172, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P47 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 173, 12, 173, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P48 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 174, 12, 174, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P49 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 175, 12, 175, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P50 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 176, 12, 176, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P51 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 177, 12, 177, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P52 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 178, 12, 178, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P53 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 179, 12, 179, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P54 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 180, 12, 180, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P55 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 181, 12, 181, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P56 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 182, 12, 182, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P57 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 183, 12, 183, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P58 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 184, 12, 184, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P59 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 185, 12, 185, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P60 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 186, 12, 186, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P61 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 187, 12, 187, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P62 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 188, 12, 188, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P63 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 189, 12, 189, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P64 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 190, 12, 190, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P65 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 191, 12, 191, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P66 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 192, 12, 192, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P67 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 193, 12, 193, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P68 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 194, 12, 194, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P69 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 195, 12, 195, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P70 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 196, 12, 196, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P71 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 197, 12, 197, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P72 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 198, 12, 198, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P73 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 199, 12, 199, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P74 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 200, 12, 200, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P75 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 201, 12, 201, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P76 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 202, 12, 202, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P77 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 203, 12, 203, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P78 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 204, 12, 204, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P79 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 205, 12, 205, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P80 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 210, 27, 211, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P81 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 212, 40, 213, 44, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P82 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 215, 5, 216, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P83 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 216, 42, 216, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P84 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 219, 5, 228, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P85 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 220, 16, 220, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P86 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 221, 16, 221, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P87 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 222, 16, 222, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P88 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 223, 16, 223, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P89 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 224, 16, 224, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P90 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 225, 16, 225, 21, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P91 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 226, 16, 226, 34, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P92 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 227, 16, 227, 34, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P93 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 231, 5, 231, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P94 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 232, 29, 232, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P95 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 233, 29, 233, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P96 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 234, 29, 234, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P97 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 235, 29, 235, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P98 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 236, 29, 236, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P99 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 237, 29, 237, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P100 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 238, 29, 238, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P101 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 239, 29, 239, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P102 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 240, 29, 240, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P103 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 241, 29, 241, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P104 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 242, 29, 242, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P105 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 243, 29, 243, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P106 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 244, 29, 244, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P107 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 245, 29, 245, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P108 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 246, 29, 246, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P109 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 247, 29, 247, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P110 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 248, 29, 248, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P111 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 249, 29, 249, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P112 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 250, 29, 250, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P113 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 251, 29, 251, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P114 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 252, 29, 252, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P115 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 253, 29, 253, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P116 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 254, 29, 254, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P117 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 255, 29, 255, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P118 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 256, 29, 256, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P119 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 257, 29, 257, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P120 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 258, 29, 258, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P121 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 259, 29, 259, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P122 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 260, 29, 260, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P123 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 261, 29, 261, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P124 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 262, 29, 262, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P125 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 263, 29, 263, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P126 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 264, 29, 264, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P127 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 265, 29, 265, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P128 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 266, 29, 266, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P129 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 267, 29, 267, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P130 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 268, 29, 268, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P131 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 269, 29, 269, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P132 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 270, 29, 270, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P133 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 271, 29, 271, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P134 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 272, 29, 272, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P135 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 273, 29, 273, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P136 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 274, 29, 274, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P137 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 275, 29, 275, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P138 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 276, 29, 276, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P139 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 278, 29, 278, 68, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P140 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 279, 29, 279, 45, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P141 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 280, 29, 280, 43, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P142 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 286, 5, 291, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P143 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 290, 10, 290, 67, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P144 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 295, 5, 297, 28, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P145 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 295, 8, 295, 37, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P146 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 298, 29, 298, 49, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P147 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 299, 29, 299, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P148 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 300, 29, 300, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P149 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 301, 29, 301, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P150 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 302, 29, 302, 52, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P151 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 303, 29, 303, 44, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P152 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 309, 12, 309, 13, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P153 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 310, 12, 310, 17, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P154 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 311, 12, 311, 19, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P155 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 316, 23, 332, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P156 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 333, 3, 333, 76, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P157 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 334, 3, 334, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P158 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 335, 3, 335, 56, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P159 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 336, 3, 336, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P160 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 336, 13, 336, 26, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P161 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 336, 30, 336, 47, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P162 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 336, 51, 336, 69, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P163 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 337, 3, 337, 70, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P164 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 337, 13, 337, 53, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P165 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 338, 27, 346, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P166 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 347, 3, 347, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P167 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 347, 13, 347, 30, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P168 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 347, 34, 347, 55, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P169 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 348, 3, 348, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P170 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 348, 13, 348, 46, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P171 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 349, 29, 360, 66, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P172 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 362, 3, 362, 62, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P173 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 363, 3, 363, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P174 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 363, 13, 363, 40, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P175 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 363, 44, 363, 71, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P176 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 364, 3, 364, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P177 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 364, 32, 364, 78, ["Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P178 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1152, 12, 1152, 13, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P179 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1157, 23, 1163, 49, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P180 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1164, 3, 1164, 57, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P181 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1166, 3, 1166, 25, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P182 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1167, 3, 1167, 41, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P183 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1171, 12, 1171, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P184 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1172, 12, 1172, 18, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P185 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1173, 12, 1173, 16, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P186 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1176, 30, 1179, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P187 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1180, 28, 1183, 65, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P188 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1184, 26, 1187, 47, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P189 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1188, 3, 1188, 76, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P190 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1189, 3, 1189, 74, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P191 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1190, 3, 1190, 60, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P192 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1191, 3, 1191, 35, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P193 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1197, 12, 1197, 19, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P194 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1198, 12, 1198, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P195 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1199, 12, 1199, 20, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P196 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1205, 29, 1207, 55, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P197 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1208, 3, 1208, 52, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P198 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1211, 30, 1214, 100, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P199 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1215, 3, 1215, 60, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P200 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1216, 30, 1226, 66, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P201 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1227, 3, 1227, 64, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
+const $P202 = R.pos("formulaires/dgfip/2561/2026/article_feuillet.catala_fr", 1228, 3, 1228, 61, ["Tests", "Formulaire n° 2561 2026, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire"])
 
 export interface ZonesDuBeneficiaire {
   readonly ay: R.Money;
@@ -482,19 +232,9 @@ export interface ZonesDuBeneficiaire {
   readonly bx: R.Money;
 }
 
-export interface PaiementAUnNonResident {
-  readonly montantBrut: R.Money;
-  readonly retenue: R.Money;
-}
-
 export interface ZonesDuNonResident {
   readonly bn: R.Money;
   readonly bp: R.Money;
-}
-
-export interface MontantDeZone {
-  readonly zone: ZoneDeMontant;
-  readonly montant: R.Money;
 }
 
 export interface Feuillet {
@@ -543,11 +283,11 @@ export interface Feuillet {
   readonly zoneAa: R.Money;
   readonly zoneAd: R.Money;
   readonly zoneKf: R.Money;
-  readonly zoneAb: CodeBeneficiaire;
-  readonly zoneAh: NatureDuCompte;
-  readonly zoneBr: TypeDeCompte;
-  readonly zoneAo: CodeSexe;
-  readonly zoneAf: DepartementDeNaissance;
+  readonly zoneAb: ifu2561FeuilletTypes.CodeBeneficiaire;
+  readonly zoneAh: ifu2561FeuilletTypes.NatureDuCompte;
+  readonly zoneBr: ifu2561FeuilletTypes.TypeDeCompte;
+  readonly zoneAo: ifu2561FeuilletTypes.CodeSexe;
+  readonly zoneAf: ifu2561FeuilletTypes.DepartementDeNaissance;
   readonly zoneAq: R.Option<R.CDate>;
   readonly zoneAc: R.Option<R.CDate>;
   readonly zoneBe: R.Option<R.CDate>;
@@ -579,22 +319,22 @@ export interface TestNonResident {
 }
 
 export interface ZonesDuBeneficiaireIn {
-  readonly paiementsIn: readonly (Paiement)[];
+  readonly paiementsIn: readonly (ifu2561FeuilletTypes.Paiement)[];
 }
 
 export interface ZonesDuNonResidentIn {
-  readonly paiementsIn: readonly (PaiementAUnNonResident)[];
+  readonly paiementsIn: readonly (ifu2561FeuilletTypes.PaiementAUnNonResident)[];
 }
 
 export interface FeuilletIn {
-  readonly paiementsIn: readonly (Paiement)[];
-  readonly paiementsNonResidentsIn: readonly (PaiementAUnNonResident)[];
-  readonly montantsIn: readonly (MontantDeZone)[];
+  readonly paiementsIn: readonly (ifu2561FeuilletTypes.Paiement)[];
+  readonly paiementsNonResidentsIn: readonly (ifu2561FeuilletTypes.PaiementAUnNonResident)[];
+  readonly montantsIn: readonly (ifu2561FeuilletTypes.MontantDeZone)[];
   readonly pourCompteDeTiersIn: boolean;
-  readonly beneficiaireIn: Beneficiaire;
+  readonly beneficiaireIn: ifu2561FeuilletTypes.Beneficiaire;
   readonly neALEtrangerIn: boolean;
-  readonly natureDuCompteIn: NatureDuCompte;
-  readonly typeDeCompteIn: TypeDeCompte;
+  readonly natureDuCompteIn: ifu2561FeuilletTypes.NatureDuCompte;
+  readonly typeDeCompteIn: ifu2561FeuilletTypes.TypeDeCompte;
   readonly periodeDeReferenceIn: R.Option<R.CDate>;
   readonly dateDeNaissanceIn: R.Option<R.CDate>;
   readonly dateDOuvertureDuPlanIn: R.Option<R.CDate>;
@@ -618,8 +358,8 @@ export interface TestNonResidentIn {
 export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202];
 
 export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn): ZonesDuBeneficiaire {
-  let paiements!: readonly (Paiement)[];
-  let brut!: ((a0: NatureDuRevenu) => R.Money);
+  let paiements!: readonly (ifu2561FeuilletTypes.Paiement)[];
+  let brut!: ((a0: ifu2561FeuilletTypes.NatureDuRevenu) => R.Money);
   let ay!: R.Money;
   let ay__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
@@ -628,26 +368,26 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
   let ar!: R.Money;
   let ar__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let ad!: R.Money;
-  let ad__1!: ((a0: Paiement) => R.Money);
+  let ad__1!: ((a0: ifu2561FeuilletTypes.Paiement) => R.Money);
   let ad__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let dq!: R.Money;
-  let dq__1!: ((a0: Paiement) => R.Money);
-  let dq__2!: ((a0: Paiement) => boolean);
+  let dq__1!: ((a0: ifu2561FeuilletTypes.Paiement) => R.Money);
+  let dq__2!: ((a0: ifu2561FeuilletTypes.Paiement) => boolean);
   let dq__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let bx!: R.Money;
-  let bx__1!: ((a0: Paiement) => R.Money);
-  let bx__2!: ((a0: Paiement) => boolean);
+  let bx__1!: ((a0: ifu2561FeuilletTypes.Paiement) => R.Money);
+  let bx__2!: ((a0: ifu2561FeuilletTypes.Paiement) => boolean);
   let bx__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   paiements = zonesDuBeneficiaireIn.paiementsIn;
-  brut = (nature: NatureDuRevenu): R.Money => {
-           let brut__1!: ((a0: Paiement) => R.Money);
-           let brut__2!: ((a0: Paiement) => boolean);
+  brut = (nature: ifu2561FeuilletTypes.NatureDuRevenu): R.Money => {
+           let brut__1!: ((a0: ifu2561FeuilletTypes.Paiement) => R.Money);
+           let brut__2!: ((a0: ifu2561FeuilletTypes.Paiement) => boolean);
            let brut__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
            let arg!: readonly [R.Money, R.SourcePosition];
-           brut__1 = (p: Paiement): R.Money => {
+           brut__1 = (p: ifu2561FeuilletTypes.Paiement): R.Money => {
                        return p.montantBrut;
            };
-           brut__2 = (p__1: Paiement): boolean => {
+           brut__2 = (p__1: ifu2561FeuilletTypes.Paiement): boolean => {
                        return R.eq(loc[10], p__1.nature, nature);
            };
            brut__3 = R.present([moneyFr.somme(R.map(brut__1, R.filter(brut__2, paiements))), loc[9]] as const);
@@ -683,7 +423,7 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
     arg = ar__1.value;
     ar = arg[0];
   }
-  ad__1 = (p__2: Paiement): R.Money => {
+  ad__1 = (p__2: ifu2561FeuilletTypes.Paiement): R.Money => {
             return p__2.prelevement;
   };
   ad__2 = R.present([R.roundMoney(moneyFr.somme(R.map(ad__1, paiements))), loc[14]] as const);
@@ -694,10 +434,10 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
     arg = ad__2.value;
     ad = arg[0];
   }
-  dq__1 = (p__3: Paiement): R.Money => {
+  dq__1 = (p__3: ifu2561FeuilletTypes.Paiement): R.Money => {
             return p__3.montantBrut;
   };
-  dq__2 = (p__4: Paiement): boolean => {
+  dq__2 = (p__4: ifu2561FeuilletTypes.Paiement): boolean => {
             return R.eq(loc[16], p__4.prelevementsSociaux, R.inj("Appliques", R.UNIT, 0));
   };
   dq__3 = R.present([R.roundMoney(moneyFr.somme(R.map(dq__1, R.filter(dq__2, paiements)))), loc[15]] as const);
@@ -708,10 +448,10 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
     arg = dq__3.value;
     dq = arg[0];
   }
-  bx__1 = (p__5: Paiement): R.Money => {
+  bx__1 = (p__5: ifu2561FeuilletTypes.Paiement): R.Money => {
             return p__5.montantBrut;
   };
-  bx__2 = (p__6: Paiement): boolean => {
+  bx__2 = (p__6: ifu2561FeuilletTypes.Paiement): boolean => {
             return R.eq(loc[18], p__6.prelevementsSociaux, R.inj("SeulPrelevementDeSolidarite", R.UNIT, 1));
   };
   bx__3 = R.present([R.roundMoney(moneyFr.somme(R.map(bx__1, R.filter(bx__2, paiements)))), loc[17]] as const);
@@ -726,16 +466,16 @@ export function zonesDuBeneficiaire(zonesDuBeneficiaireIn: ZonesDuBeneficiaireIn
 }
 
 export function zonesDuNonResident(zonesDuNonResidentIn: ZonesDuNonResidentIn): ZonesDuNonResident {
-  let paiements!: readonly (PaiementAUnNonResident)[];
+  let paiements!: readonly (ifu2561FeuilletTypes.PaiementAUnNonResident)[];
   let bn!: R.Money;
-  let bn__1!: ((a0: PaiementAUnNonResident) => R.Money);
+  let bn__1!: ((a0: ifu2561FeuilletTypes.PaiementAUnNonResident) => R.Money);
   let bn__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   let bp!: R.Money;
-  let bp__1!: ((a0: PaiementAUnNonResident) => R.Money);
+  let bp__1!: ((a0: ifu2561FeuilletTypes.PaiementAUnNonResident) => R.Money);
   let bp__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   paiements = zonesDuNonResidentIn.paiementsIn;
-  bn__1 = (p: PaiementAUnNonResident): R.Money => {
+  bn__1 = (p: ifu2561FeuilletTypes.PaiementAUnNonResident): R.Money => {
             return p.montantBrut;
   };
   bn__2 = R.present([R.roundMoney(moneyFr.somme(R.map(bn__1, paiements))), loc[19]] as const);
@@ -746,7 +486,7 @@ export function zonesDuNonResident(zonesDuNonResidentIn: ZonesDuNonResidentIn): 
     arg = bn__2.value;
     bn = arg[0];
   }
-  bp__1 = (p__1: PaiementAUnNonResident): R.Money => {
+  bp__1 = (p__1: ifu2561FeuilletTypes.PaiementAUnNonResident): R.Money => {
             return p__1.retenue;
   };
   bp__2 = R.present([R.roundMoney(moneyFr.somme(R.map(bp__1, paiements))), loc[20]] as const);
@@ -761,14 +501,14 @@ export function zonesDuNonResident(zonesDuNonResidentIn: ZonesDuNonResidentIn): 
 }
 
 export function feuillet(feuilletIn: FeuilletIn): Feuillet {
-  let paiements!: readonly (Paiement)[];
-  let paiementsNonResidents!: readonly (PaiementAUnNonResident)[];
-  let montants!: readonly (MontantDeZone)[];
+  let paiements!: readonly (ifu2561FeuilletTypes.Paiement)[];
+  let paiementsNonResidents!: readonly (ifu2561FeuilletTypes.PaiementAUnNonResident)[];
+  let montants!: readonly (ifu2561FeuilletTypes.MontantDeZone)[];
   let pourCompteDeTiers!: boolean;
-  let beneficiaire!: Beneficiaire;
+  let beneficiaire!: ifu2561FeuilletTypes.Beneficiaire;
   let neALEtranger!: boolean;
-  let natureDuCompte!: NatureDuCompte;
-  let typeDeCompte!: TypeDeCompte;
+  let natureDuCompte!: ifu2561FeuilletTypes.NatureDuCompte;
+  let typeDeCompte!: ifu2561FeuilletTypes.TypeDeCompte;
   let periodeDeReference!: R.Option<R.CDate>;
   let dateDeNaissance!: R.Option<R.CDate>;
   let dateDOuvertureDuPlan!: R.Option<R.CDate>;
@@ -781,9 +521,9 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   let zonesNonResident!: R.Option<readonly [ZonesDuNonResident, R.SourcePosition]>;
   let result__1!: ZonesDuNonResident;
   let result1__1!: ZonesDuNonResident;
-  let montantPorte!: ((a0: ZoneDeMontant) => R.Money);
-  let montantDesPaiements!: ((a0: ZoneDeMontant) => R.Money);
-  let montant!: ((a0: ZoneDeMontant) => R.Money);
+  let montantPorte!: ((a0: ifu2561FeuilletTypes.ZoneDeMontant) => R.Money);
+  let montantDesPaiements!: ((a0: ifu2561FeuilletTypes.ZoneDeMontant) => R.Money);
+  let montant!: ((a0: ifu2561FeuilletTypes.ZoneDeMontant) => R.Money);
   let zoneAw!: R.Money;
   let zoneAw__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: any;
@@ -875,19 +615,19 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   let zoneAd__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let zoneKf!: R.Money;
   let zoneKf__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let zoneAb!: CodeBeneficiaire;
-  let zoneAb__1!: CodeBeneficiaire;
-  let zoneAb__2!: R.Option<readonly [CodeBeneficiaire, R.SourcePosition]>;
-  let zoneAh!: NatureDuCompte;
-  let zoneAh__1!: R.Option<readonly [NatureDuCompte, R.SourcePosition]>;
-  let zoneBr!: TypeDeCompte;
-  let zoneBr__1!: R.Option<readonly [TypeDeCompte, R.SourcePosition]>;
-  let zoneAo!: CodeSexe;
-  let zoneAo__1!: CodeSexe;
-  let zoneAo__2!: R.Option<readonly [CodeSexe, R.SourcePosition]>;
-  let zoneAf!: DepartementDeNaissance;
-  let zoneAf__1!: DepartementDeNaissance;
-  let zoneAf__2!: R.Option<readonly [DepartementDeNaissance, R.SourcePosition]>;
+  let zoneAb!: ifu2561FeuilletTypes.CodeBeneficiaire;
+  let zoneAb__1!: ifu2561FeuilletTypes.CodeBeneficiaire;
+  let zoneAb__2!: R.Option<readonly [ifu2561FeuilletTypes.CodeBeneficiaire, R.SourcePosition]>;
+  let zoneAh!: ifu2561FeuilletTypes.NatureDuCompte;
+  let zoneAh__1!: R.Option<readonly [ifu2561FeuilletTypes.NatureDuCompte, R.SourcePosition]>;
+  let zoneBr!: ifu2561FeuilletTypes.TypeDeCompte;
+  let zoneBr__1!: R.Option<readonly [ifu2561FeuilletTypes.TypeDeCompte, R.SourcePosition]>;
+  let zoneAo!: ifu2561FeuilletTypes.CodeSexe;
+  let zoneAo__1!: ifu2561FeuilletTypes.CodeSexe;
+  let zoneAo__2!: R.Option<readonly [ifu2561FeuilletTypes.CodeSexe, R.SourcePosition]>;
+  let zoneAf!: ifu2561FeuilletTypes.DepartementDeNaissance;
+  let zoneAf__1!: ifu2561FeuilletTypes.DepartementDeNaissance;
+  let zoneAf__2!: R.Option<readonly [ifu2561FeuilletTypes.DepartementDeNaissance, R.SourcePosition]>;
   let zoneAq!: R.Option<R.CDate>;
   let zoneAq__1!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
   let zoneAc!: R.Option<R.CDate>;
@@ -920,15 +660,15 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
   result__1 = zonesDuNonResident({ paiementsIn: paiementsNonResidents });
   result1__1 = { bn: result__1.bn, bp: result__1.bp };
   zonesNonResident = R.present([result1__1, loc[81]] as const);
-  montantPorte = (zone: ZoneDeMontant): R.Money => {
-                   let montantPorte__1!: ((a0: MontantDeZone) => R.Money);
-                   let montantPorte__2!: ((a0: MontantDeZone) => boolean);
+  montantPorte = (zone: ifu2561FeuilletTypes.ZoneDeMontant): R.Money => {
+                   let montantPorte__1!: ((a0: ifu2561FeuilletTypes.MontantDeZone) => R.Money);
+                   let montantPorte__2!: ((a0: ifu2561FeuilletTypes.MontantDeZone) => boolean);
                    let montantPorte__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                    let arg!: readonly [R.Money, R.SourcePosition];
-                   montantPorte__1 = (m: MontantDeZone): R.Money => {
+                   montantPorte__1 = (m: ifu2561FeuilletTypes.MontantDeZone): R.Money => {
                                        return m.montant;
                    };
-                   montantPorte__2 = (m__1: MontantDeZone): boolean => {
+                   montantPorte__2 = (m__1: ifu2561FeuilletTypes.MontantDeZone): boolean => {
                                        return R.eq(loc[83], m__1.zone, zone);
                    };
                    montantPorte__3 = R.present([moneyFr.somme(R.map(montantPorte__1, R.filter(montantPorte__2, montants))), loc[82]] as const);
@@ -940,7 +680,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                      return arg[0];
                    }
   };
-  montantDesPaiements = (zone__1: ZoneDeMontant): R.Money => {
+  montantDesPaiements = (zone__1: ifu2561FeuilletTypes.ZoneDeMontant): R.Money => {
                           let montantDesPaiements__1!: R.Money;
                           let montantDesPaiements1!: any;
                           let arg!: any;
@@ -1145,7 +885,7 @@ export function feuillet(feuilletIn: FeuilletIn): Feuillet {
                             return arg[0];
                           }
   };
-  montant = (zone__2: ZoneDeMontant): R.Money => {
+  montant = (zone__2: ifu2561FeuilletTypes.ZoneDeMontant): R.Money => {
               let montant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
               let arg!: readonly [R.Money, R.SourcePosition];
               montant__1 = R.present([(montantDesPaiements(zone__2) + R.roundMoney(montantPorte(zone__2))), loc[93]] as const);
@@ -2919,3 +2659,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Ifu2561_feuillet_types.js'

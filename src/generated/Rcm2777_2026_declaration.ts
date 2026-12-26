@@ -17,6 +17,7 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as rcm2777DeclarationTypes from "./Rcm2777_declaration_types.js"
 import * as cgi242Quater from "./Cgi_242_quater.js"
 import * as cgi1671C from "./Cgi_1671_c.js"
 import * as cgi117Quater from "./Cgi_117_quater.js"
@@ -29,741 +30,538 @@ import * as cgi1678Quater from "./Cgi_1678_quater.js"
 import * as securiteSocialeL136_8 from "./Securite_sociale_l136_8.js"
 import * as ordonnance96_50_19 from "./Ordonnance_96_50_19.js"
 
-const $P0 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 331, 11, 331, 28, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P1 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 333, 11, 333, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P2 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 335, 11, 335, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P3 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 337, 11, 337, 24, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P4 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 338, 11, 338, 15, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P5 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 349, 11, 349, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P6 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 350, 11, 350, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P7 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 351, 11, 351, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P8 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 355, 12, 355, 33, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P9 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 356, 12, 356, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P10 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 357, 12, 357, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P11 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 358, 12, 358, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P12 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 359, 12, 359, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P13 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 360, 12, 360, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P14 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 361, 12, 361, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P15 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 362, 12, 362, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P16 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 363, 12, 363, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P17 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 364, 12, 364, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P18 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 365, 12, 365, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P19 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 366, 12, 366, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P20 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 367, 12, 367, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P21 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 368, 12, 368, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P22 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 369, 12, 369, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P23 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 370, 12, 370, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P24 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 371, 12, 371, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P25 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 372, 12, 372, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P26 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 373, 12, 373, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P27 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 374, 12, 374, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P28 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 375, 12, 375, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P29 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 376, 12, 376, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P30 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 377, 12, 377, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P31 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 378, 12, 378, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P32 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 379, 12, 379, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P33 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 380, 12, 380, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P34 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 381, 12, 381, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P35 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 382, 12, 382, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P36 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 383, 12, 383, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P37 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 384, 12, 384, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P38 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 385, 12, 385, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P39 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 386, 12, 386, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P40 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 387, 12, 387, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P41 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 388, 12, 388, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P42 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 389, 12, 389, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P43 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 390, 12, 390, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P44 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 391, 12, 391, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P45 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 392, 12, 392, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P46 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 393, 12, 393, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P47 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 394, 12, 394, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P48 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 395, 12, 395, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P49 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 396, 12, 396, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P50 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 397, 12, 397, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P51 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 398, 12, 398, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P52 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 399, 12, 399, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P53 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 400, 12, 400, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P54 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 401, 12, 401, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P55 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 402, 12, 402, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P56 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 403, 12, 403, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P57 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 404, 12, 404, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P58 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 405, 12, 405, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P59 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 406, 12, 406, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P60 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 407, 12, 407, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P61 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 408, 12, 408, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P62 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 409, 12, 409, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P63 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 410, 12, 410, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P64 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 411, 12, 411, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P65 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 412, 12, 412, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P66 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 413, 12, 413, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P67 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 414, 12, 414, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P68 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 415, 12, 415, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P69 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 416, 12, 416, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P70 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 417, 12, 417, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P71 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 418, 12, 418, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P72 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 419, 12, 419, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P73 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 420, 12, 420, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P74 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 421, 12, 421, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P75 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 422, 12, 422, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P76 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 423, 12, 423, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P77 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 424, 12, 424, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P78 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 425, 12, 425, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P79 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 426, 12, 426, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P80 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 427, 12, 427, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P81 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 428, 12, 428, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P82 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 429, 12, 429, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P83 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 430, 12, 430, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P84 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 431, 12, 431, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P85 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 432, 12, 432, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P86 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 433, 12, 433, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P87 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 434, 12, 434, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P88 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 435, 12, 435, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P89 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 436, 12, 436, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P90 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 437, 12, 437, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P91 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 438, 12, 438, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P92 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 439, 12, 439, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P93 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 440, 12, 440, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P94 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 441, 12, 441, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P95 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 442, 12, 442, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P96 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 443, 12, 443, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P97 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 444, 12, 444, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P98 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 445, 12, 445, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P99 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 446, 12, 446, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P100 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 447, 12, 447, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P101 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 448, 12, 448, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P102 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 449, 12, 449, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P103 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 450, 12, 450, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P104 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 451, 12, 451, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P105 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 452, 12, 452, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P106 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 453, 12, 453, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P107 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 454, 12, 454, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P108 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 455, 12, 455, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P109 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 456, 12, 456, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P110 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 457, 12, 457, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P111 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 459, 12, 459, 47, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P112 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 460, 12, 460, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P113 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 461, 12, 461, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P114 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 462, 12, 462, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P115 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 463, 12, 463, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P116 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 464, 12, 464, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P117 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 465, 12, 465, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P118 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 466, 12, 466, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P119 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 468, 12, 468, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P120 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 469, 12, 469, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P121 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 470, 12, 470, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P122 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 471, 12, 471, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P123 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 472, 12, 472, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P124 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 473, 12, 473, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P125 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 474, 12, 474, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P126 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 475, 12, 475, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P127 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 476, 12, 476, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P128 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 477, 12, 477, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P129 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 478, 12, 478, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P130 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 479, 12, 479, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P131 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 480, 12, 480, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P132 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 481, 12, 481, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P133 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 482, 12, 482, 28, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P134 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 483, 12, 483, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P135 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 484, 12, 484, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P136 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 485, 12, 485, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P137 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 486, 12, 486, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P138 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 487, 12, 487, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P139 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 488, 12, 488, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P140 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 489, 12, 489, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P141 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 490, 12, 490, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P142 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 491, 12, 491, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P143 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 492, 12, 492, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P144 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 493, 12, 493, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P145 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 494, 12, 494, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P146 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 495, 12, 495, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P147 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 496, 12, 496, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P148 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 497, 12, 497, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P149 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 498, 12, 498, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P150 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 501, 12, 501, 18, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P151 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 502, 12, 502, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P152 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 503, 12, 503, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P153 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 504, 12, 504, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P154 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 510, 5, 510, 48, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P155 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 515, 5, 519, 62, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P156 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 521, 5, 527, 62, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P157 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 529, 5, 534, 42, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P158 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 536, 5, 541, 42, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P159 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 543, 5, 548, 42, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P160 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 550, 5, 552, 79, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P161 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 554, 5, 556, 79, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P162 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 558, 5, 561, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P163 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 563, 5, 564, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P164 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 567, 5, 569, 56, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P165 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 572, 5, 666, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P166 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 574, 12, 574, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P167 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 602, 12, 602, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P168 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 608, 12, 608, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P169 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 610, 12, 610, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P170 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 612, 12, 612, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P171 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 614, 12, 614, 37, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P172 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 618, 12, 618, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P173 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 628, 12, 628, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P174 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 630, 12, 630, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P175 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 648, 12, 648, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P176 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 650, 13, 650, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P177 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 652, 13, 652, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P178 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 654, 13, 654, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P179 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 656, 13, 656, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P180 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 658, 13, 658, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P181 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 660, 13, 660, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P182 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 662, 13, 662, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P183 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 664, 13, 664, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P184 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 666, 13, 666, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P185 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 669, 5, 671, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P186 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 670, 43, 670, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P187 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 673, 5, 675, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P188 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 674, 43, 674, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P189 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 678, 5, 682, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P190 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 684, 5, 686, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P191 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 688, 5, 689, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P192 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 689, 39, 689, 54, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P193 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 693, 29, 693, 93, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P194 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 694, 30, 694, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P195 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 695, 29, 695, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P196 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 696, 30, 696, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P197 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 697, 29, 697, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P198 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 698, 30, 698, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P199 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 699, 29, 699, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P200 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 700, 30, 700, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P201 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 701, 29, 701, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P202 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 702, 30, 702, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P203 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 703, 29, 703, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P204 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 704, 30, 704, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P205 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 705, 29, 705, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P206 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 706, 30, 706, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P207 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 707, 29, 707, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P208 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 708, 30, 708, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P209 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 709, 29, 709, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P210 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 710, 30, 710, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P211 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 711, 29, 711, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P212 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 712, 30, 712, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P213 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 713, 29, 713, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P214 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 714, 30, 714, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P215 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 715, 29, 715, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P216 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 716, 30, 716, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P217 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 717, 29, 717, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P218 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 718, 30, 718, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P219 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 719, 29, 719, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P220 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 720, 30, 720, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P221 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 721, 29, 721, 102, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P222 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 722, 30, 722, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P223 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 723, 29, 723, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P224 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 724, 30, 724, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P225 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 725, 29, 725, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P226 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 726, 30, 726, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P227 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 727, 29, 727, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P228 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 728, 30, 728, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P229 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 729, 29, 729, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P230 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 730, 30, 730, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P231 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 731, 29, 731, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P232 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 732, 30, 732, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P233 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 733, 29, 733, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P234 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 734, 30, 734, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P235 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 735, 29, 735, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P236 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 736, 30, 736, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P237 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 737, 29, 737, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P238 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 738, 30, 738, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P239 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 739, 29, 739, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P240 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 740, 30, 740, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P241 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 741, 29, 741, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P242 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 742, 30, 742, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P243 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 743, 29, 743, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P244 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 744, 30, 744, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P245 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 745, 29, 745, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P246 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 746, 30, 746, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P247 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 747, 29, 747, 81, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P248 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 748, 30, 748, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P249 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 749, 29, 749, 81, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P250 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 750, 30, 750, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P251 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 751, 29, 751, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P252 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 752, 30, 752, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P253 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 753, 29, 753, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P254 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 754, 30, 754, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P255 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 755, 29, 755, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P256 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 756, 30, 756, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P257 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 757, 29, 757, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P258 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 758, 30, 758, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P259 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 759, 29, 759, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P260 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 760, 30, 760, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P261 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 761, 29, 761, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P262 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 762, 30, 762, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P263 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 763, 29, 763, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P264 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 764, 30, 764, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P265 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 765, 29, 765, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P266 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 766, 30, 766, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P267 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 767, 29, 767, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P268 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 767, 63, 767, 79, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P269 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 768, 30, 768, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P270 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 769, 30, 769, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P271 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 770, 31, 770, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P272 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 771, 30, 771, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P273 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 772, 31, 772, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P274 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 773, 30, 773, 106, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P275 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 774, 31, 774, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P276 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 775, 30, 775, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P277 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 776, 31, 776, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P278 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 777, 30, 777, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P279 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 778, 31, 778, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P280 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 779, 30, 779, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P281 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 780, 31, 780, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P282 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 781, 30, 781, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P283 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 782, 31, 782, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P284 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 783, 30, 783, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P285 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 784, 31, 784, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P286 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 785, 30, 785, 97, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P287 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 786, 31, 786, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P288 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 790, 5, 792, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P289 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 791, 41, 791, 56, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P290 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 798, 5, 804, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P291 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 799, 12, 799, 37, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P292 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 800, 12, 800, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P293 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 803, 43, 803, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P294 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 805, 29, 805, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P295 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 806, 30, 806, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P296 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 807, 29, 807, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P297 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 808, 30, 808, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P298 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 809, 29, 809, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P299 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 810, 30, 810, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P300 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 811, 29, 811, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P301 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 812, 30, 812, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P302 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 816, 5, 817, 47, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P303 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 819, 5, 822, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P304 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 828, 30, 828, 88, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P305 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 829, 30, 829, 99, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P306 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 830, 30, 830, 49, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P307 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 833, 30, 833, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P308 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 834, 30, 834, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P309 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 839, 5, 841, 103, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P310 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 844, 30, 844, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P311 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 846, 5, 847, 48, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P312 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 852, 5, 853, 32, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P313 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 855, 5, 856, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P314 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 857, 30, 857, 49, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P315 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 858, 30, 858, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P316 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 859, 30, 859, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P317 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 860, 30, 860, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P318 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 862, 30, 862, 95, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P319 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 867, 30, 867, 93, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P320 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 868, 30, 868, 82, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P321 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 869, 30, 869, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P322 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 870, 30, 870, 135, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P323 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 875, 40, 875, 53, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P324 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 875, 40, 875, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P325 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 875, 56, 875, 71, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P326 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 875, 74, 875, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P327 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 876, 41, 876, 54, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P328 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 876, 41, 876, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P329 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 876, 57, 876, 72, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P330 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 876, 75, 876, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P331 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 878, 38, 878, 56, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P332 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 879, 30, 879, 87, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P333 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 879, 61, 879, 86, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P334 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 880, 39, 880, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P335 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 881, 31, 881, 89, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P336 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 882, 39, 882, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P337 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 883, 31, 883, 89, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P338 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 884, 39, 884, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P339 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 885, 31, 885, 90, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P340 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 886, 39, 886, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P341 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 887, 31, 887, 90, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P342 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 895, 5, 897, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P343 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 896, 42, 896, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P344 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 896, 43, 896, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P345 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 897, 44, 897, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P346 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 897, 45, 897, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P347 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 899, 5, 903, 75, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P348 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 901, 23, 901, 73, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P349 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 901, 25, 901, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P350 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 901, 41, 901, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P351 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 903, 23, 903, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P352 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 903, 25, 903, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P353 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 903, 41, 903, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P354 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 908, 5, 912, 75, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P355 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 910, 23, 910, 73, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P356 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 910, 25, 910, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P357 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 910, 41, 910, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P358 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 912, 23, 912, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P359 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 912, 25, 912, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P360 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 912, 41, 912, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P361 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 913, 30, 913, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P362 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 916, 30, 916, 49, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P363 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 918, 5, 920, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P364 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 919, 42, 919, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P365 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 919, 43, 919, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P366 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 920, 44, 920, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P367 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 920, 45, 920, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P368 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 925, 5, 927, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P369 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 931, 5, 935, 41, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P370 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 932, 19, 932, 35, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P371 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 933, 29, 933, 45, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P372 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 944, 5, 947, 94, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P373 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 949, 5, 949, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P374 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 951, 5, 951, 75, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P375 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 953, 5, 953, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P376 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 965, 12, 965, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P377 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 966, 12, 966, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P378 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 967, 12, 967, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P379 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 968, 12, 968, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P380 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 969, 12, 969, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P381 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 970, 12, 970, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P382 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 971, 12, 971, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P383 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 972, 12, 972, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P384 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 973, 12, 973, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P385 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 974, 12, 974, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P386 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 975, 12, 975, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P387 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 976, 12, 976, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P388 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 977, 12, 977, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P389 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 978, 12, 978, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P390 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 979, 12, 979, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P391 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 980, 12, 980, 15, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P392 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 981, 12, 981, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P393 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 982, 12, 982, 15, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P394 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 983, 12, 983, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P395 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 984, 12, 984, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P396 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 985, 12, 985, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P397 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 986, 12, 986, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P398 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 991, 23, 1002, 32, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P399 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1003, 29, 1003, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P400 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1003, 29, 1003, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P401 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1004, 24, 1004, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P402 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1004, 24, 1004, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P403 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1005, 29, 1005, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P404 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1005, 29, 1005, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P405 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1006, 24, 1006, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P406 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1006, 24, 1006, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P407 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1007, 24, 1007, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P408 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1007, 24, 1007, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P409 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1008, 24, 1008, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P410 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1008, 24, 1008, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P411 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1009, 29, 1009, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P412 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1009, 29, 1009, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P413 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1010, 24, 1010, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P414 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1010, 24, 1010, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P415 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1011, 29, 1011, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P416 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1011, 29, 1011, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P417 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1012, 24, 1012, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P418 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1012, 24, 1012, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P419 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1013, 24, 1013, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P420 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1013, 24, 1013, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P421 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1014, 29, 1014, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P422 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1014, 29, 1014, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P423 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1015, 24, 1015, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P424 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1015, 24, 1015, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P425 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1016, 24, 1016, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P426 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1016, 24, 1016, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P427 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1017, 30, 1017, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P428 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1017, 30, 1017, 40, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P429 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1018, 25, 1018, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P430 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1018, 25, 1018, 36, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P431 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1019, 30, 1019, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P432 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1019, 30, 1019, 40, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P433 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1020, 25, 1020, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P434 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1020, 25, 1020, 36, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P435 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1021, 24, 1021, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P436 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1021, 24, 1021, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P437 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1022, 24, 1022, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P438 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1022, 24, 1022, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P439 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1023, 24, 1023, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P440 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1023, 24, 1023, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P441 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1024, 24, 1024, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P442 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 1024, 24, 1024, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P443 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3115, 12, 3115, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P444 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3119, 23, 3122, 74, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P445 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3123, 3, 3123, 63, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P446 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3124, 3, 3124, 65, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P447 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3125, 3, 3125, 56, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P448 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3126, 3, 3126, 27, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P449 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3130, 12, 3130, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P450 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3135, 23, 3142, 76, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P451 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3143, 3, 3143, 42, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P452 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3145, 3, 3145, 45, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P453 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3147, 3, 3147, 62, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P454 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3148, 3, 3148, 48, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P455 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3150, 3, 3150, 39, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P456 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3151, 3, 3151, 46, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P457 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3155, 12, 3155, 17, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P458 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3156, 12, 3156, 16, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P459 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3159, 27, 3162, 72, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P460 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3163, 26, 3166, 82, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P461 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3167, 3, 3167, 65, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P462 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3168, 3, 3168, 28, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P463 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3169, 3, 3169, 59, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P464 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3170, 3, 3170, 58, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P465 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3171, 3, 3171, 34, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P466 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3177, 12, 3177, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P467 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3182, 23, 3254, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P468 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3255, 3, 3255, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P469 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3256, 3, 3256, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P470 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3257, 3, 3257, 95, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P471 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3258, 3, 3258, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P472 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3259, 3, 3259, 97, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P473 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3260, 3, 3260, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P474 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3261, 3, 3261, 93, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P475 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3262, 3, 3262, 94, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P476 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3263, 3, 3263, 92, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P477 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3264, 3, 3264, 93, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P478 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3265, 3, 3265, 93, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P479 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3266, 3, 3266, 72, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P480 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3267, 3, 3267, 79, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P481 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3268, 3, 3268, 57, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P482 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3269, 3, 3269, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P483 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3270, 3, 3270, 82, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P484 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3274, 12, 3274, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P485 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3279, 23, 3311, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P486 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3312, 3, 3312, 58, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P487 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3313, 3, 3313, 55, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P488 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3314, 3, 3314, 70, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P489 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3315, 3, 3315, 67, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P490 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3315, 13, 3315, 67, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P491 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3316, 3, 3316, 75, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P492 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3317, 3, 3317, 54, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P493 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3318, 3, 3318, 53, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P494 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3318, 13, 3318, 53, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P495 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3319, 3, 3319, 74, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P496 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3320, 3, 3320, 59, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P497 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3324, 12, 3324, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P498 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3329, 23, 3354, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P499 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3355, 3, 3355, 36, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P500 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3356, 3, 3356, 76, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P501 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3357, 3, 3357, 83, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P502 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3358, 3, 3358, 55, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P503 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3359, 3, 3359, 71, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P504 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3363, 12, 3363, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P505 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3369, 23, 3394, 25, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P506 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3395, 3, 3395, 100, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P507 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3396, 3, 3396, 51, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P508 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3397, 3, 3397, 43, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P509 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3398, 3, 3398, 55, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P510 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3399, 3, 3399, 92, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P511 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3403, 12, 3403, 18, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P512 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3404, 12, 3404, 25, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P513 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3408, 28, 3433, 25, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P514 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3434, 35, 3459, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P515 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3460, 3, 3460, 66, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P516 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3461, 3, 3461, 94, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P517 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3462, 3, 3462, 89, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P518 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3463, 3, 3463, 45, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P519 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3467, 12, 3467, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P520 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3471, 23, 3496, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P521 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3497, 3, 3497, 52, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P522 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3498, 3, 3498, 71, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P523 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3502, 12, 3502, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P524 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3507, 23, 3532, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P525 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3533, 3, 3533, 89, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P526 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3534, 3, 3534, 30, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P527 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3538, 12, 3538, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P528 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3541, 23, 3566, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P529 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3567, 3, 3567, 65, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P530 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3568, 3, 3568, 66, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-const $P531 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3569, 3, 3569, 38, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
-
-export type NatureDuPaiement =
-  | R.Enum<"RevenusDistribues", R.Unit>
-  | R.Enum<"Interets", R.Unit>;
-export const NatureDuPaiement = {
-  RevenusDistribues: (v: R.Unit): NatureDuPaiement => R.inj("RevenusDistribues", v, 0),
-  Interets: (v: R.Unit): NatureDuPaiement => R.inj("Interets", v, 1),
-} as const
-
-export type LigneATaux =
-  | R.Enum<"AB", R.Unit>
-  | R.Enum<"CO", R.Unit>
-  | R.Enum<"DC", R.Unit>
-  | R.Enum<"DE", R.Unit>
-  | R.Enum<"DF", R.Unit>
-  | R.Enum<"DK", R.Unit>
-  | R.Enum<"DG", R.Unit>
-  | R.Enum<"DH", R.Unit>
-  | R.Enum<"DI", R.Unit>
-  | R.Enum<"DL", R.Unit>
-  | R.Enum<"DP", R.Unit>
-  | R.Enum<"DQ", R.Unit>
-  | R.Enum<"DD", R.Unit>
-  | R.Enum<"DO", R.Unit>
-  | R.Enum<"EA", R.Unit>
-  | R.Enum<"CL", R.Unit>
-  | R.Enum<"GH", R.Unit>
-  | R.Enum<"GI", R.Unit>
-  | R.Enum<"HA", R.Unit>
-  | R.Enum<"HF", R.Unit>
-  | R.Enum<"HK", R.Unit>
-  | R.Enum<"HD", R.Unit>
-  | R.Enum<"HE", R.Unit>
-  | R.Enum<"PP", R.Unit>
-  | R.Enum<"PW", R.Unit>
-  | R.Enum<"PN", R.Unit>
-  | R.Enum<"QE", R.Unit>
-  | R.Enum<"QG", R.Unit>
-  | R.Enum<"QI", R.Unit>
-  | R.Enum<"PY", R.Unit>
-  | R.Enum<"QA", R.Unit>
-  | R.Enum<"QB", R.Unit>
-  | R.Enum<"QC", R.Unit>
-  | R.Enum<"QD", R.Unit>
-  | R.Enum<"PR", R.Unit>
-  | R.Enum<"PF", R.Unit>
-  | R.Enum<"QF", R.Unit>
-  | R.Enum<"QH", R.Unit>
-  | R.Enum<"AAA", R.Unit>
-  | R.Enum<"AAB", R.Unit>
-  | R.Enum<"AAC", R.Unit>
-  | R.Enum<"AAD", R.Unit>
-  | R.Enum<"AAE", R.Unit>
-  | R.Enum<"AAF", R.Unit>
-  | R.Enum<"AAG", R.Unit>
-  | R.Enum<"AAH", R.Unit>
-  | R.Enum<"AAI", R.Unit>;
-export const LigneATaux = {
-  AB: (v: R.Unit): LigneATaux => R.inj("AB", v, 0),
-  CO: (v: R.Unit): LigneATaux => R.inj("CO", v, 1),
-  DC: (v: R.Unit): LigneATaux => R.inj("DC", v, 2),
-  DE: (v: R.Unit): LigneATaux => R.inj("DE", v, 3),
-  DF: (v: R.Unit): LigneATaux => R.inj("DF", v, 4),
-  DK: (v: R.Unit): LigneATaux => R.inj("DK", v, 5),
-  DG: (v: R.Unit): LigneATaux => R.inj("DG", v, 6),
-  DH: (v: R.Unit): LigneATaux => R.inj("DH", v, 7),
-  DI: (v: R.Unit): LigneATaux => R.inj("DI", v, 8),
-  DL: (v: R.Unit): LigneATaux => R.inj("DL", v, 9),
-  DP: (v: R.Unit): LigneATaux => R.inj("DP", v, 10),
-  DQ: (v: R.Unit): LigneATaux => R.inj("DQ", v, 11),
-  DD: (v: R.Unit): LigneATaux => R.inj("DD", v, 12),
-  DO: (v: R.Unit): LigneATaux => R.inj("DO", v, 13),
-  EA: (v: R.Unit): LigneATaux => R.inj("EA", v, 14),
-  CL: (v: R.Unit): LigneATaux => R.inj("CL", v, 15),
-  GH: (v: R.Unit): LigneATaux => R.inj("GH", v, 16),
-  GI: (v: R.Unit): LigneATaux => R.inj("GI", v, 17),
-  HA: (v: R.Unit): LigneATaux => R.inj("HA", v, 18),
-  HF: (v: R.Unit): LigneATaux => R.inj("HF", v, 19),
-  HK: (v: R.Unit): LigneATaux => R.inj("HK", v, 20),
-  HD: (v: R.Unit): LigneATaux => R.inj("HD", v, 21),
-  HE: (v: R.Unit): LigneATaux => R.inj("HE", v, 22),
-  PP: (v: R.Unit): LigneATaux => R.inj("PP", v, 23),
-  PW: (v: R.Unit): LigneATaux => R.inj("PW", v, 24),
-  PN: (v: R.Unit): LigneATaux => R.inj("PN", v, 25),
-  QE: (v: R.Unit): LigneATaux => R.inj("QE", v, 26),
-  QG: (v: R.Unit): LigneATaux => R.inj("QG", v, 27),
-  QI: (v: R.Unit): LigneATaux => R.inj("QI", v, 28),
-  PY: (v: R.Unit): LigneATaux => R.inj("PY", v, 29),
-  QA: (v: R.Unit): LigneATaux => R.inj("QA", v, 30),
-  QB: (v: R.Unit): LigneATaux => R.inj("QB", v, 31),
-  QC: (v: R.Unit): LigneATaux => R.inj("QC", v, 32),
-  QD: (v: R.Unit): LigneATaux => R.inj("QD", v, 33),
-  PR: (v: R.Unit): LigneATaux => R.inj("PR", v, 34),
-  PF: (v: R.Unit): LigneATaux => R.inj("PF", v, 35),
-  QF: (v: R.Unit): LigneATaux => R.inj("QF", v, 36),
-  QH: (v: R.Unit): LigneATaux => R.inj("QH", v, 37),
-  AAA: (v: R.Unit): LigneATaux => R.inj("AAA", v, 38),
-  AAB: (v: R.Unit): LigneATaux => R.inj("AAB", v, 39),
-  AAC: (v: R.Unit): LigneATaux => R.inj("AAC", v, 40),
-  AAD: (v: R.Unit): LigneATaux => R.inj("AAD", v, 41),
-  AAE: (v: R.Unit): LigneATaux => R.inj("AAE", v, 42),
-  AAF: (v: R.Unit): LigneATaux => R.inj("AAF", v, 43),
-  AAG: (v: R.Unit): LigneATaux => R.inj("AAG", v, 44),
-  AAH: (v: R.Unit): LigneATaux => R.inj("AAH", v, 45),
-  AAI: (v: R.Unit): LigneATaux => R.inj("AAI", v, 46),
-} as const
-
-export type LigneDuCadre5 =
-  | R.Enum<"CQ", R.Unit>
-  | R.Enum<"CZ", R.Unit>
-  | R.Enum<"CC", R.Unit>
-  | R.Enum<"CY", R.Unit>;
-export const LigneDuCadre5 = {
-  CQ: (v: R.Unit): LigneDuCadre5 => R.inj("CQ", v, 0),
-  CZ: (v: R.Unit): LigneDuCadre5 => R.inj("CZ", v, 1),
-  CC: (v: R.Unit): LigneDuCadre5 => R.inj("CC", v, 2),
-  CY: (v: R.Unit): LigneDuCadre5 => R.inj("CY", v, 3),
-} as const
-
-export type Declaration2777 =
-  | R.Enum<"Mensuelle", R.Unit>
-  | R.Enum<"DeclarationDAcompte", R.Unit>
-  | R.Enum<"RegularisationDeJanvier", R.Unit>
-  | R.Enum<"RegularisationDeFevrier", R.Unit>;
-export const Declaration2777 = {
-  Mensuelle: (v: R.Unit): Declaration2777 => R.inj("Mensuelle", v, 0),
-  DeclarationDAcompte: (v: R.Unit): Declaration2777 => R.inj("DeclarationDAcompte", v, 1),
-  RegularisationDeJanvier: (v: R.Unit): Declaration2777 => R.inj("RegularisationDeJanvier", v, 2),
-  RegularisationDeFevrier: (v: R.Unit): Declaration2777 => R.inj("RegularisationDeFevrier", v, 3),
-} as const
-
-export type DemandeSurCredit =
-  | R.Enum<"AucuneDemande", R.Unit>
-  | R.Enum<"Report", R.Unit>
-  | R.Enum<"Remboursement", R.Unit>;
-export const DemandeSurCredit = {
-  AucuneDemande: (v: R.Unit): DemandeSurCredit => R.inj("AucuneDemande", v, 0),
-  Report: (v: R.Unit): DemandeSurCredit => R.inj("Report", v, 1),
-  Remboursement: (v: R.Unit): DemandeSurCredit => R.inj("Remboursement", v, 2),
-} as const
-
-export type MentionARecopier =
-  | R.Enum<"Denomination", R.Unit>
-  | R.Enum<"AdresseDuSiegeSocial", R.Unit>
-  | R.Enum<"AdresseDuPrincipalEtablissement", R.Unit>
-  | R.Enum<"NomDuDestinataireEtAdresseDeCorrespondance", R.Unit>
-  | R.Enum<"Telephone", R.Unit>
-  | R.Enum<"Siren", R.Unit>
-  | R.Enum<"AdresseCourriel", R.Unit>
-  | R.Enum<"NomDuDemandeur", R.Unit>
-  | R.Enum<"Bic", R.Unit>
-  | R.Enum<"Iban", R.Unit>
-  | R.Enum<"TitulaireDuCompte", R.Unit>
-  | R.Enum<"DateDeLaDemande", R.Unit>
-  | R.Enum<"Signature", R.Unit>;
-export const MentionARecopier = {
-  Denomination: (v: R.Unit): MentionARecopier => R.inj("Denomination", v, 0),
-  AdresseDuSiegeSocial: (v: R.Unit): MentionARecopier => R.inj("AdresseDuSiegeSocial", v, 1),
-  AdresseDuPrincipalEtablissement: (v: R.Unit): MentionARecopier => R.inj("AdresseDuPrincipalEtablissement", v, 2),
-  NomDuDestinataireEtAdresseDeCorrespondance: (v: R.Unit): MentionARecopier => R.inj("NomDuDestinataireEtAdresseDeCorrespondance", v, 3),
-  Telephone: (v: R.Unit): MentionARecopier => R.inj("Telephone", v, 4),
-  Siren: (v: R.Unit): MentionARecopier => R.inj("Siren", v, 5),
-  AdresseCourriel: (v: R.Unit): MentionARecopier => R.inj("AdresseCourriel", v, 6),
-  NomDuDemandeur: (v: R.Unit): MentionARecopier => R.inj("NomDuDemandeur", v, 7),
-  Bic: (v: R.Unit): MentionARecopier => R.inj("Bic", v, 8),
-  Iban: (v: R.Unit): MentionARecopier => R.inj("Iban", v, 9),
-  TitulaireDuCompte: (v: R.Unit): MentionARecopier => R.inj("TitulaireDuCompte", v, 10),
-  DateDeLaDemande: (v: R.Unit): MentionARecopier => R.inj("DateDeLaDemande", v, 11),
-  Signature: (v: R.Unit): MentionARecopier => R.inj("Signature", v, 12),
-} as const
-
-export interface Paiement {
-  readonly nature: NatureDuPaiement;
-  readonly datePaiement: R.CDate;
-  readonly basePrelevement: R.Money;
-  readonly baseContributions: R.Money;
-}
-
-export interface BaseDeLigne {
-  readonly ligne: LigneATaux;
-  readonly base: R.Money;
-}
-
-export interface BeneficesDeSocieteEtrangere {
-  readonly ligne: LigneDuCadre5;
-  readonly a: R.Money;
-  readonly b: R.Money;
-  readonly c: R.Money;
-  readonly d: R.Money;
-  readonly tauxConventionnel: R.Decimal;
-}
-
-export interface RetenueConventionnelle {
-  readonly personnePhysique: boolean;
-  readonly taux: R.Decimal;
-  readonly base: R.Money;
-}
-
-export interface RegularisationAuTitreDesFormulaires5000 {
-  readonly moisDeVersement: R.CDate;
-  readonly horsPfu: R.Money;
-  readonly pfu: R.Money;
-}
+const $P0 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 123, 11, 123, 28, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P1 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 125, 11, 125, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P2 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 127, 11, 127, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P3 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 129, 11, 129, 24, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P4 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 130, 11, 130, 15, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P5 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 141, 11, 141, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P6 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 142, 11, 142, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P7 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 143, 11, 143, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P8 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 147, 12, 147, 33, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P9 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 148, 12, 148, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P10 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 149, 12, 149, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P11 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 150, 12, 150, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P12 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 151, 12, 151, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P13 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 152, 12, 152, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P14 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 153, 12, 153, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P15 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 154, 12, 154, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P16 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 155, 12, 155, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P17 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 156, 12, 156, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P18 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 157, 12, 157, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P19 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 158, 12, 158, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P20 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 159, 12, 159, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P21 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 160, 12, 160, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P22 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 161, 12, 161, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P23 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 162, 12, 162, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P24 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 163, 12, 163, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P25 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 164, 12, 164, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P26 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 165, 12, 165, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P27 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 166, 12, 166, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P28 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 167, 12, 167, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P29 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 168, 12, 168, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P30 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 169, 12, 169, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P31 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 170, 12, 170, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P32 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 171, 12, 171, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P33 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 172, 12, 172, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P34 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 173, 12, 173, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P35 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 174, 12, 174, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P36 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 175, 12, 175, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P37 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 176, 12, 176, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P38 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 177, 12, 177, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P39 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 178, 12, 178, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P40 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 179, 12, 179, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P41 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 180, 12, 180, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P42 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 181, 12, 181, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P43 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 182, 12, 182, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P44 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 183, 12, 183, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P45 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 184, 12, 184, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P46 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 185, 12, 185, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P47 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 186, 12, 186, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P48 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 187, 12, 187, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P49 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 188, 12, 188, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P50 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 189, 12, 189, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P51 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 190, 12, 190, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P52 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 191, 12, 191, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P53 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 192, 12, 192, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P54 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 193, 12, 193, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P55 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 194, 12, 194, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P56 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 195, 12, 195, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P57 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 196, 12, 196, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P58 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 197, 12, 197, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P59 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 198, 12, 198, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P60 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 199, 12, 199, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P61 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 200, 12, 200, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P62 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 201, 12, 201, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P63 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 202, 12, 202, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P64 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 203, 12, 203, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P65 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 204, 12, 204, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P66 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 205, 12, 205, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P67 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 206, 12, 206, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P68 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 207, 12, 207, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P69 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 208, 12, 208, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P70 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 209, 12, 209, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P71 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 210, 12, 210, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P72 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 211, 12, 211, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P73 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 212, 12, 212, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P74 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 213, 12, 213, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P75 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 214, 12, 214, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P76 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 215, 12, 215, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P77 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 216, 12, 216, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P78 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 217, 12, 217, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P79 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 218, 12, 218, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P80 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 219, 12, 219, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P81 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 220, 12, 220, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P82 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 221, 12, 221, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P83 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 222, 12, 222, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P84 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 223, 12, 223, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P85 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 224, 12, 224, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P86 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 225, 12, 225, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P87 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 226, 12, 226, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P88 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 227, 12, 227, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P89 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 228, 12, 228, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P90 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 229, 12, 229, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P91 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 230, 12, 230, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P92 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 231, 12, 231, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P93 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 232, 12, 232, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P94 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 233, 12, 233, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P95 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 234, 12, 234, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P96 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 235, 12, 235, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P97 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 236, 12, 236, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P98 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 237, 12, 237, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P99 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 238, 12, 238, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P100 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 239, 12, 239, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P101 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 240, 12, 240, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P102 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 241, 12, 241, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P103 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 242, 12, 242, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P104 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 243, 12, 243, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P105 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 244, 12, 244, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P106 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 245, 12, 245, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P107 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 246, 12, 246, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P108 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 247, 12, 247, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P109 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 248, 12, 248, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P110 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 249, 12, 249, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P111 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 251, 12, 251, 47, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P112 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 252, 12, 252, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P113 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 253, 12, 253, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P114 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 254, 12, 254, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P115 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 255, 12, 255, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P116 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 256, 12, 256, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P117 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 257, 12, 257, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P118 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 258, 12, 258, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P119 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 260, 12, 260, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P120 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 261, 12, 261, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P121 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 262, 12, 262, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P122 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 263, 12, 263, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P123 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 264, 12, 264, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P124 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 265, 12, 265, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P125 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 266, 12, 266, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P126 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 267, 12, 267, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P127 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 268, 12, 268, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P128 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 269, 12, 269, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P129 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 270, 12, 270, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P130 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 271, 12, 271, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P131 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 272, 12, 272, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P132 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 273, 12, 273, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P133 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 274, 12, 274, 28, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P134 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 275, 12, 275, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P135 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 276, 12, 276, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P136 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 277, 12, 277, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P137 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 278, 12, 278, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P138 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 279, 12, 279, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P139 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 280, 12, 280, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P140 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 281, 12, 281, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P141 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 282, 12, 282, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P142 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 283, 12, 283, 21, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P143 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 284, 12, 284, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P144 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 285, 12, 285, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P145 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 286, 12, 286, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P146 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 287, 12, 287, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P147 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 288, 12, 288, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P148 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 289, 12, 289, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P149 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 290, 12, 290, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P150 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 293, 12, 293, 18, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P151 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 294, 12, 294, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P152 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 295, 12, 295, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P153 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 296, 12, 296, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P154 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 302, 5, 302, 48, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P155 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 307, 5, 311, 62, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P156 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 313, 5, 319, 62, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P157 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 321, 5, 326, 42, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P158 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 328, 5, 333, 42, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P159 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 335, 5, 340, 42, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P160 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 342, 5, 344, 79, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P161 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 346, 5, 348, 79, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P162 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 350, 5, 353, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P163 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 355, 5, 356, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P164 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 359, 5, 361, 56, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P165 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 364, 5, 458, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P166 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 366, 12, 366, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P167 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 394, 12, 394, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P168 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 400, 12, 400, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P169 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 402, 12, 402, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P170 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 404, 12, 404, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P171 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 406, 12, 406, 37, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P172 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 410, 12, 410, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P173 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 420, 12, 420, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P174 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 422, 12, 422, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P175 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 440, 12, 440, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P176 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 442, 13, 442, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P177 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 444, 13, 444, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P178 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 446, 13, 446, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P179 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 448, 13, 448, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P180 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 450, 13, 450, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P181 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 452, 13, 452, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P182 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 454, 13, 454, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P183 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 456, 13, 456, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P184 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 458, 13, 458, 22, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P185 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 461, 5, 463, 29, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P186 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 462, 43, 462, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P187 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 465, 5, 467, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P188 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 466, 43, 466, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P189 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 470, 5, 474, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P190 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 476, 5, 478, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P191 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 480, 5, 481, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P192 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 481, 39, 481, 54, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P193 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 485, 29, 485, 93, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P194 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 486, 30, 486, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P195 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 487, 29, 487, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P196 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 488, 30, 488, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P197 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 489, 29, 489, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P198 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 490, 30, 490, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P199 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 491, 29, 491, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P200 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 492, 30, 492, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P201 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 493, 29, 493, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P202 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 494, 30, 494, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P203 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 495, 29, 495, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P204 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 496, 30, 496, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P205 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 497, 29, 497, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P206 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 498, 30, 498, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P207 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 499, 29, 499, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P208 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 500, 30, 500, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P209 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 501, 29, 501, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P210 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 502, 30, 502, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P211 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 503, 29, 503, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P212 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 504, 30, 504, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P213 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 505, 29, 505, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P214 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 506, 30, 506, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P215 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 507, 29, 507, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P216 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 508, 30, 508, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P217 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 509, 29, 509, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P218 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 510, 30, 510, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P219 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 511, 29, 511, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P220 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 512, 30, 512, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P221 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 513, 29, 513, 102, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P222 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 514, 30, 514, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P223 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 515, 29, 515, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P224 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 516, 30, 516, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P225 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 517, 29, 517, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P226 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 518, 30, 518, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P227 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 519, 29, 519, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P228 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 520, 30, 520, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P229 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 521, 29, 521, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P230 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 522, 30, 522, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P231 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 523, 29, 523, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P232 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 524, 30, 524, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P233 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 525, 29, 525, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P234 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 526, 30, 526, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P235 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 527, 29, 527, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P236 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 528, 30, 528, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P237 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 529, 29, 529, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P238 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 530, 30, 530, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P239 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 531, 29, 531, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P240 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 532, 30, 532, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P241 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 533, 29, 533, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P242 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 534, 30, 534, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P243 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 535, 29, 535, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P244 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 536, 30, 536, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P245 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 537, 29, 537, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P246 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 538, 30, 538, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P247 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 539, 29, 539, 81, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P248 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 540, 30, 540, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P249 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 541, 29, 541, 81, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P250 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 542, 30, 542, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P251 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 543, 29, 543, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P252 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 544, 30, 544, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P253 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 545, 29, 545, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P254 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 546, 30, 546, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P255 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 547, 29, 547, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P256 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 548, 30, 548, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P257 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 549, 29, 549, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P258 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 550, 30, 550, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P259 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 551, 29, 551, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P260 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 552, 30, 552, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P261 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 553, 29, 553, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P262 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 554, 30, 554, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P263 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 555, 29, 555, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P264 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 556, 30, 556, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P265 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 557, 29, 557, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P266 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 558, 30, 558, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P267 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 559, 29, 559, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P268 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 559, 63, 559, 79, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P269 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 560, 30, 560, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P270 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 561, 30, 561, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P271 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 562, 31, 562, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P272 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 563, 30, 563, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P273 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 564, 31, 564, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P274 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 565, 30, 565, 106, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P275 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 566, 31, 566, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P276 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 567, 30, 567, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P277 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 568, 31, 568, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P278 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 569, 30, 569, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P279 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 570, 31, 570, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P280 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 571, 30, 571, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P281 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 572, 31, 572, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P282 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 573, 30, 573, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P283 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 574, 31, 574, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P284 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 575, 30, 575, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P285 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 576, 31, 576, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P286 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 577, 30, 577, 97, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P287 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 578, 31, 578, 66, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P288 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 582, 5, 584, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P289 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 583, 41, 583, 56, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P290 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 590, 5, 596, 61, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P291 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 591, 12, 591, 37, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P292 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 592, 12, 592, 39, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P293 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 595, 43, 595, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P294 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 597, 29, 597, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P295 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 598, 30, 598, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P296 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 599, 29, 599, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P297 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 600, 30, 600, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P298 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 601, 29, 601, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P299 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 602, 30, 602, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P300 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 603, 29, 603, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P301 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 604, 30, 604, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P302 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 608, 5, 609, 47, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P303 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 611, 5, 614, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P304 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 620, 30, 620, 88, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P305 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 621, 30, 621, 99, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P306 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 622, 30, 622, 49, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P307 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 625, 30, 625, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P308 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 626, 30, 626, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P309 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 631, 5, 633, 103, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P310 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 636, 30, 636, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P311 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 638, 5, 639, 48, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P312 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 644, 5, 645, 32, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P313 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 647, 5, 648, 27, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P314 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 649, 30, 649, 49, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P315 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 650, 30, 650, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P316 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 651, 30, 651, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P317 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 652, 30, 652, 51, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P318 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 654, 30, 654, 95, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P319 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 659, 30, 659, 93, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P320 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 660, 30, 660, 82, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P321 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 661, 30, 661, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P322 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 662, 30, 662, 135, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P323 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 667, 40, 667, 53, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P324 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 667, 40, 667, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P325 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 667, 56, 667, 71, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P326 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 667, 74, 667, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P327 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 668, 41, 668, 54, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P328 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 668, 41, 668, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P329 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 668, 57, 668, 72, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P330 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 668, 75, 668, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P331 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 670, 38, 670, 56, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P332 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 671, 30, 671, 87, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P333 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 671, 61, 671, 86, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P334 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 672, 39, 672, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P335 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 673, 31, 673, 89, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P336 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 674, 39, 674, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P337 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 675, 31, 675, 89, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P338 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 676, 39, 676, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P339 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 677, 31, 677, 90, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P340 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 678, 39, 678, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P341 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 679, 31, 679, 90, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P342 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 687, 5, 689, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P343 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 688, 42, 688, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P344 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 688, 43, 688, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P345 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 689, 44, 689, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P346 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 689, 45, 689, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P347 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 691, 5, 695, 75, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P348 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 693, 23, 693, 73, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P349 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 693, 25, 693, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P350 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 693, 41, 693, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P351 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 695, 23, 695, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P352 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 695, 25, 695, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P353 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 695, 41, 695, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P354 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 700, 5, 704, 75, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P355 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 702, 23, 702, 73, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P356 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 702, 25, 702, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P357 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 702, 41, 702, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P358 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 704, 23, 704, 74, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P359 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 704, 25, 704, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P360 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 704, 41, 704, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P361 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 705, 30, 705, 50, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P362 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 708, 30, 708, 49, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P363 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 710, 5, 712, 84, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P364 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 711, 42, 711, 80, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P365 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 711, 43, 711, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P366 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 712, 44, 712, 83, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P367 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 712, 45, 712, 60, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P368 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 717, 5, 719, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P369 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 723, 5, 727, 41, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P370 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 724, 19, 724, 35, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P371 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 725, 29, 725, 45, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P372 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 736, 5, 739, 94, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P373 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 741, 5, 741, 58, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P374 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 743, 5, 743, 75, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P375 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 745, 5, 745, 63, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P376 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 757, 12, 757, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P377 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 758, 12, 758, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P378 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 759, 12, 759, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P379 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 760, 12, 760, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P380 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 761, 12, 761, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P381 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 762, 12, 762, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P382 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 763, 12, 763, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P383 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 764, 12, 764, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P384 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 765, 12, 765, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P385 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 766, 12, 766, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P386 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 767, 12, 767, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P387 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 768, 12, 768, 19, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P388 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 769, 12, 769, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P389 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 770, 12, 770, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P390 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 771, 12, 771, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P391 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 772, 12, 772, 15, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P392 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 773, 12, 773, 20, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P393 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 774, 12, 774, 15, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P394 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 775, 12, 775, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P395 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 776, 12, 776, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P396 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 777, 12, 777, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P397 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 778, 12, 778, 14, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P398 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 783, 23, 794, 32, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P399 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 795, 29, 795, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P400 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 795, 29, 795, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P401 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 796, 24, 796, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P402 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 796, 24, 796, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P403 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 797, 29, 797, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P404 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 797, 29, 797, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P405 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 798, 24, 798, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P406 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 798, 24, 798, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P407 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 799, 24, 799, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P408 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 799, 24, 799, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P409 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 800, 24, 800, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P410 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 800, 24, 800, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P411 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 801, 29, 801, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P412 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 801, 29, 801, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P413 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 802, 24, 802, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P414 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 802, 24, 802, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P415 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 803, 29, 803, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P416 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 803, 29, 803, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P417 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 804, 24, 804, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P418 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 804, 24, 804, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P419 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 805, 24, 805, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P420 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 805, 24, 805, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P421 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 806, 29, 806, 30, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P422 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 806, 29, 806, 38, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P423 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 807, 24, 807, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P424 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 807, 24, 807, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P425 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 808, 24, 808, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P426 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 808, 24, 808, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P427 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 809, 30, 809, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P428 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 809, 30, 809, 40, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P429 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 810, 25, 810, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P430 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 810, 25, 810, 36, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P431 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 811, 30, 811, 31, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P432 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 811, 30, 811, 40, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P433 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 812, 25, 812, 26, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P434 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 812, 25, 812, 36, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P435 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 813, 24, 813, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P436 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 813, 24, 813, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P437 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 814, 24, 814, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P438 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 814, 24, 814, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P439 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 815, 24, 815, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P440 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 815, 24, 815, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P441 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 816, 24, 816, 25, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P442 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 816, 24, 816, 34, ["Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P443 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2907, 12, 2907, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P444 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2911, 23, 2914, 74, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P445 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2915, 3, 2915, 63, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P446 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2916, 3, 2916, 65, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P447 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2917, 3, 2917, 56, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P448 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2918, 3, 2918, 27, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P449 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2922, 12, 2922, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P450 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2927, 23, 2934, 76, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P451 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2935, 3, 2935, 42, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P452 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2937, 3, 2937, 45, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P453 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2939, 3, 2939, 62, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P454 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2940, 3, 2940, 48, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P455 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2942, 3, 2942, 39, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P456 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2943, 3, 2943, 46, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P457 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2947, 12, 2947, 17, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P458 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2948, 12, 2948, 16, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P459 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2951, 27, 2954, 72, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P460 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2955, 26, 2958, 82, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P461 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2959, 3, 2959, 65, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P462 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2960, 3, 2960, 28, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P463 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2961, 3, 2961, 59, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P464 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2962, 3, 2962, 58, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P465 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2963, 3, 2963, 34, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P466 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2969, 12, 2969, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P467 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 2974, 23, 3046, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P468 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3047, 3, 3047, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P469 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3048, 3, 3048, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P470 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3049, 3, 3049, 95, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P471 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3050, 3, 3050, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P472 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3051, 3, 3051, 97, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P473 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3052, 3, 3052, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P474 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3053, 3, 3053, 93, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P475 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3054, 3, 3054, 94, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P476 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3055, 3, 3055, 92, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P477 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3056, 3, 3056, 93, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P478 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3057, 3, 3057, 93, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P479 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3058, 3, 3058, 72, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P480 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3059, 3, 3059, 79, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P481 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3060, 3, 3060, 57, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P482 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3061, 3, 3061, 96, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P483 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3062, 3, 3062, 82, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P484 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3066, 12, 3066, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P485 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3071, 23, 3103, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P486 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3104, 3, 3104, 58, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P487 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3105, 3, 3105, 55, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P488 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3106, 3, 3106, 70, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P489 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3107, 3, 3107, 67, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P490 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3107, 13, 3107, 67, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P491 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3108, 3, 3108, 75, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P492 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3109, 3, 3109, 54, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P493 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3110, 3, 3110, 53, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P494 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3110, 13, 3110, 53, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P495 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3111, 3, 3111, 74, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P496 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3112, 3, 3112, 59, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P497 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3116, 12, 3116, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P498 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3121, 23, 3146, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P499 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3147, 3, 3147, 36, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P500 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3148, 3, 3148, 76, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P501 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3149, 3, 3149, 83, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P502 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3150, 3, 3150, 55, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P503 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3151, 3, 3151, 71, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P504 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3155, 12, 3155, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P505 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3161, 23, 3186, 25, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P506 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3187, 3, 3187, 100, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P507 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3188, 3, 3188, 51, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P508 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3189, 3, 3189, 43, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P509 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3190, 3, 3190, 55, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P510 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3191, 3, 3191, 92, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P511 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3195, 12, 3195, 18, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P512 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3196, 12, 3196, 25, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P513 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3200, 28, 3225, 25, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P514 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3226, 35, 3251, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P515 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3252, 3, 3252, 66, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P516 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3253, 3, 3253, 94, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P517 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3254, 3, 3254, 89, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P518 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3255, 3, 3255, 45, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P519 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3259, 12, 3259, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P520 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3263, 23, 3288, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P521 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3289, 3, 3289, 52, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P522 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3290, 3, 3290, 71, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P523 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3294, 12, 3294, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P524 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3299, 23, 3324, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P525 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3325, 3, 3325, 89, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P526 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3326, 3, 3326, 30, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P527 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3330, 12, 3330, 13, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P528 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3333, 23, 3358, 32, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P529 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3359, 3, 3359, 65, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P530 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3360, 3, 3360, 66, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
+const $P531 = R.pos("formulaires/dgfip/2777_sd/2026/article_declaration.catala_fr", 3361, 3, 3361, 38, ["Tests", "Formulaire n° 2777-SD 2026, déclaration : Déclaration mensuelle des prélèvements et contributions"])
 
 export interface Declaration {
   readonly acompteAu15Octobre: boolean;
@@ -987,15 +785,15 @@ export interface TestGrosMontants {
 
 export interface DeclarationIn {
   readonly moisDeclareIn: R.CDate;
-  readonly ligneServieIn: Declaration2777;
-  readonly paiementsIn: readonly (Paiement)[];
-  readonly basesIn: readonly (BaseDeLigne)[];
-  readonly cadre5In: readonly (BeneficesDeSocieteEtrangere)[];
-  readonly retenuesConventionnellesIn: readonly (RetenueConventionnelle)[];
+  readonly ligneServieIn: rcm2777DeclarationTypes.Declaration2777;
+  readonly paiementsIn: readonly (rcm2777DeclarationTypes.Paiement)[];
+  readonly basesIn: readonly (rcm2777DeclarationTypes.BaseDeLigne)[];
+  readonly cadre5In: readonly (rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere)[];
+  readonly retenuesConventionnellesIn: readonly (rcm2777DeclarationTypes.RetenueConventionnelle)[];
   readonly montantHlIn: R.Money;
   readonly montantHjIn: R.Money;
   readonly montantJkIn: R.Money;
-  readonly regularisations5000In: readonly (RegularisationAuTitreDesFormulaires5000)[];
+  readonly regularisations5000In: readonly (rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000)[];
   readonly montantMmIn: R.Money;
   readonly montantNpIn: R.Money;
   readonly montantNqIn: R.Money;
@@ -1010,11 +808,11 @@ export interface DeclarationIn {
   readonly verseAbcIn: R.Money;
   readonly verseAbdIn: R.Money;
   readonly creditTcIn: R.Money;
-  readonly demandeIn: DemandeSurCredit;
+  readonly demandeIn: rcm2777DeclarationTypes.DemandeSurCredit;
 }
 
 export interface DeclarationMensuelleIn {
-  readonly paiementsIn: readonly (Paiement)[];
+  readonly paiementsIn: readonly (rcm2777DeclarationTypes.Paiement)[];
 }
 
 export interface TestDividendeSasuIn {
@@ -1054,15 +852,15 @@ export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5,
 
 export function declaration(declarationIn: DeclarationIn): Declaration {
   let moisDeclare!: R.CDate;
-  let ligneServie!: Declaration2777;
-  let paiements!: readonly (Paiement)[];
-  let bases!: readonly (BaseDeLigne)[];
-  let cadre5!: readonly (BeneficesDeSocieteEtrangere)[];
-  let retenuesConventionnelles!: readonly (RetenueConventionnelle)[];
+  let ligneServie!: rcm2777DeclarationTypes.Declaration2777;
+  let paiements!: readonly (rcm2777DeclarationTypes.Paiement)[];
+  let bases!: readonly (rcm2777DeclarationTypes.BaseDeLigne)[];
+  let cadre5!: readonly (rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere)[];
+  let retenuesConventionnelles!: readonly (rcm2777DeclarationTypes.RetenueConventionnelle)[];
   let montantHl!: R.Money;
   let montantHj!: R.Money;
   let montantJk!: R.Money;
-  let regularisations5000!: readonly (RegularisationAuTitreDesFormulaires5000)[];
+  let regularisations5000!: readonly (rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000)[];
   let montantMm!: R.Money;
   let montantNp!: R.Money;
   let montantNq!: R.Money;
@@ -1077,14 +875,14 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let verseAbc!: R.Money;
   let verseAbd!: R.Money;
   let creditTc!: R.Money;
-  let demande!: DemandeSurCredit;
-  let sommePrelevement!: ((a0: NatureDuPaiement) => R.Money);
-  let sommeContributions!: ((a0: NatureDuPaiement) => R.Money);
+  let demande!: rcm2777DeclarationTypes.DemandeSurCredit;
+  let sommePrelevement!: ((a0: rcm2777DeclarationTypes.NatureDuPaiement) => R.Money);
+  let sommeContributions!: ((a0: rcm2777DeclarationTypes.NatureDuPaiement) => R.Money);
   let sommeCsg!: ((a0: boolean) => R.Money);
   let sommeSolidarite!: R.Option<readonly [R.Money, R.SourcePosition]>;
-  let sommeSolidarite__1!: ((a0: Paiement) => R.Money);
-  let sommeSolidarite__2!: ((a0: Paiement) => boolean);
-  let baseDeclaree!: ((a0: LigneATaux) => R.Money);
+  let sommeSolidarite__1!: ((a0: rcm2777DeclarationTypes.Paiement) => R.Money);
+  let sommeSolidarite__2!: ((a0: rcm2777DeclarationTypes.Paiement) => boolean);
+  let baseDeclaree!: ((a0: rcm2777DeclarationTypes.LigneATaux) => R.Money);
   let taux125A!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let result!: cgi125A.PrelevementInterets;
   let result1!: cgi125A.PrelevementInterets;
@@ -1112,12 +910,12 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let tauxCrds!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let result__8!: ordonnance96_50_19.ContributionRemboursementDetteSociale;
   let result1__8!: ordonnance96_50_19.ContributionRemboursementDetteSociale;
-  let taux!: ((a0: LigneATaux) => R.Decimal);
+  let taux!: ((a0: rcm2777DeclarationTypes.LigneATaux) => R.Decimal);
   let tauxAcomptePrelevements!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let result__9!: cgi1678Quater.Versement;
   let result1__9!: cgi1678Quater.Versement;
-  let baseDuCadre5!: ((a0: LigneDuCadre5) => R.Money);
-  let tauxDuCadre5!: ((a0: LigneDuCadre5) => R.Decimal);
+  let baseDuCadre5!: ((a0: rcm2777DeclarationTypes.LigneDuCadre5) => R.Money);
+  let tauxDuCadre5!: ((a0: rcm2777DeclarationTypes.LigneDuCadre5) => R.Decimal);
   let retenuesConventionnellesDe!: ((a0: boolean) => R.Money);
   let acompteAu15Octobre!: boolean;
   let acompteAu15Octobre__1!: boolean;
@@ -1329,7 +1127,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let ligneCy!: R.Money;
   let ligneCy__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let retenuesConventionnellesCalculees!: readonly (R.Money)[];
-  let retenuesConventionnellesCalculees__1!: ((a0: RetenueConventionnelle) => R.Money);
+  let retenuesConventionnellesCalculees__1!: ((a0: rcm2777DeclarationTypes.RetenueConventionnelle) => R.Money);
   let retenuesConventionnellesCalculees__2!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
   let ligneHg!: R.Money;
   let ligneHg__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -1346,13 +1144,13 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   let ligneJk!: R.Money;
   let ligneJk__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let regularisations5000C!: readonly (R.Money)[];
-  let regularisations5000C__1!: ((a0: RegularisationAuTitreDesFormulaires5000) => R.Money);
+  let regularisations5000C__1!: ((a0: rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000) => R.Money);
   let regularisations5000C__2!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
   let ligneKy!: R.Money;
-  let ligneKy__1!: ((a0: RegularisationAuTitreDesFormulaires5000) => R.Money);
+  let ligneKy__1!: ((a0: rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000) => R.Money);
   let ligneKy__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let ligneKx!: R.Money;
-  let ligneKx__1!: ((a0: RegularisationAuTitreDesFormulaires5000) => R.Money);
+  let ligneKx__1!: ((a0: rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000) => R.Money);
   let ligneKx__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let ligneLm!: R.Money;
   let ligneLm__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -1472,15 +1270,15 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   verseAbd = declarationIn.verseAbdIn;
   creditTc = declarationIn.creditTcIn;
   demande = declarationIn.demandeIn;
-  sommePrelevement = (nature: NatureDuPaiement): R.Money => {
-                       let sommePrelevement__1!: ((a0: Paiement) => R.Money);
-                       let sommePrelevement__2!: ((a0: Paiement) => boolean);
+  sommePrelevement = (nature: rcm2777DeclarationTypes.NatureDuPaiement): R.Money => {
+                       let sommePrelevement__1!: ((a0: rcm2777DeclarationTypes.Paiement) => R.Money);
+                       let sommePrelevement__2!: ((a0: rcm2777DeclarationTypes.Paiement) => boolean);
                        let sommePrelevement__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                        let arg!: readonly [R.Money, R.SourcePosition];
-                       sommePrelevement__1 = (p: Paiement): R.Money => {
+                       sommePrelevement__1 = (p: rcm2777DeclarationTypes.Paiement): R.Money => {
                                                return p.basePrelevement;
                        };
-                       sommePrelevement__2 = (p__1: Paiement): boolean => {
+                       sommePrelevement__2 = (p__1: rcm2777DeclarationTypes.Paiement): boolean => {
                                                return R.eq(loc[186], p__1.nature, nature);
                        };
                        sommePrelevement__3 = R.present([moneyFr.somme(R.map(sommePrelevement__1, R.filter(sommePrelevement__2, paiements))), loc[185]] as const);
@@ -1492,15 +1290,15 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
                          return arg[0];
                        }
   };
-  sommeContributions = (nature__1: NatureDuPaiement): R.Money => {
-                         let sommeContributions__1!: ((a0: Paiement) => R.Money);
-                         let sommeContributions__2!: ((a0: Paiement) => boolean);
+  sommeContributions = (nature__1: rcm2777DeclarationTypes.NatureDuPaiement): R.Money => {
+                         let sommeContributions__1!: ((a0: rcm2777DeclarationTypes.Paiement) => R.Money);
+                         let sommeContributions__2!: ((a0: rcm2777DeclarationTypes.Paiement) => boolean);
                          let sommeContributions__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                          let arg!: readonly [R.Money, R.SourcePosition];
-                         sommeContributions__1 = (p__2: Paiement): R.Money => {
+                         sommeContributions__1 = (p__2: rcm2777DeclarationTypes.Paiement): R.Money => {
                                                    return p__2.baseContributions;
                          };
-                         sommeContributions__2 = (p__3: Paiement): boolean => {
+                         sommeContributions__2 = (p__3: rcm2777DeclarationTypes.Paiement): boolean => {
                                                    return R.eq(loc[188], p__3.nature, nature__1);
                          };
                          sommeContributions__3 = R.present([moneyFr.somme(R.map(sommeContributions__1, R.filter(sommeContributions__2, paiements))), loc[187]] as const);
@@ -1513,14 +1311,14 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
                          }
   };
   sommeCsg = (depuis2026: boolean): R.Money => {
-               let sommeCsg__1!: ((a0: Paiement) => R.Money);
-               let sommeCsg__2!: ((a0: Paiement) => boolean);
+               let sommeCsg__1!: ((a0: rcm2777DeclarationTypes.Paiement) => R.Money);
+               let sommeCsg__2!: ((a0: rcm2777DeclarationTypes.Paiement) => boolean);
                let sommeCsg__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                let arg!: readonly [R.Money, R.SourcePosition];
-               sommeCsg__1 = (p__4: Paiement): R.Money => {
+               sommeCsg__1 = (p__4: rcm2777DeclarationTypes.Paiement): R.Money => {
                                return p__4.baseContributions;
                };
-               sommeCsg__2 = (p__5: Paiement): boolean => {
+               sommeCsg__2 = (p__5: rcm2777DeclarationTypes.Paiement): boolean => {
                                return ((R.compareDate(p__5.datePaiement, R.date(2019, 1, 1)) >= 0) && ((R.compareDate(p__5.datePaiement, R.date(2026, 1, 1)) >= 0) === depuis2026));
                };
                sommeCsg__3 = R.present([moneyFr.somme(R.map(sommeCsg__1, R.filter(sommeCsg__2, paiements))), loc[189]] as const);
@@ -1532,22 +1330,22 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
                  return arg[0];
                }
   };
-  sommeSolidarite__1 = (p__6: Paiement): R.Money => {
+  sommeSolidarite__1 = (p__6: rcm2777DeclarationTypes.Paiement): R.Money => {
                          return p__6.baseContributions;
   };
-  sommeSolidarite__2 = (p__7: Paiement): boolean => {
+  sommeSolidarite__2 = (p__7: rcm2777DeclarationTypes.Paiement): boolean => {
                          return (R.compareDate(p__7.datePaiement, R.date(2019, 1, 1)) >= 0);
   };
   sommeSolidarite = R.present([moneyFr.somme(R.map(sommeSolidarite__1, R.filter(sommeSolidarite__2, paiements))), loc[190]] as const);
-  baseDeclaree = (ligne: LigneATaux): R.Money => {
-                   let baseDeclaree__1!: ((a0: BaseDeLigne) => R.Money);
-                   let baseDeclaree__2!: ((a0: BaseDeLigne) => boolean);
+  baseDeclaree = (ligne: rcm2777DeclarationTypes.LigneATaux): R.Money => {
+                   let baseDeclaree__1!: ((a0: rcm2777DeclarationTypes.BaseDeLigne) => R.Money);
+                   let baseDeclaree__2!: ((a0: rcm2777DeclarationTypes.BaseDeLigne) => boolean);
                    let baseDeclaree__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                    let arg!: readonly [R.Money, R.SourcePosition];
-                   baseDeclaree__1 = (b: BaseDeLigne): R.Money => {
+                   baseDeclaree__1 = (b: rcm2777DeclarationTypes.BaseDeLigne): R.Money => {
                                        return b.base;
                    };
-                   baseDeclaree__2 = (b__1: BaseDeLigne): boolean => {
+                   baseDeclaree__2 = (b__1: rcm2777DeclarationTypes.BaseDeLigne): boolean => {
                                        return R.eq(loc[192], b__1.ligne, ligne);
                    };
                    baseDeclaree__3 = R.present([moneyFr.somme(R.map(baseDeclaree__1, R.filter(baseDeclaree__2, bases))), loc[191]] as const);
@@ -1586,7 +1384,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   result__8 = ordonnance96_50_19.contributionRemboursementDetteSociale({ dateAppreciationIn: moisDeclare, assietteIn: BigInt(0) });
   result1__8 = { applicable: result__8.applicable, taux: result__8.taux, contribution: result__8.contribution };
   tauxCrds = R.present([result1__8.taux, loc[163]] as const);
-  taux = (ligne__1: LigneATaux): R.Decimal => {
+  taux = (ligne__1: rcm2777DeclarationTypes.LigneATaux): R.Decimal => {
            let taux__1!: R.Decimal;
            let arg!: readonly [R.Decimal, R.SourcePosition];
            let taux__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
@@ -1857,15 +1655,15 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
   result__9 = cgi1678Quater.versement({ dateAppreciationIn: moisDeclare, compteCourantDAssocieIn: false });
   result1__9 = { applicable: result__9.applicable, dateLimite: result__9.dateLimite, dansLAcompteDOctobre: result__9.dansLAcompteDOctobre, tauxAcompte: result__9.tauxAcompte };
   tauxAcomptePrelevements = R.present([result1__9.tauxAcompte, loc[164]] as const);
-  baseDuCadre5 = (ligne__2: LigneDuCadre5): R.Money => {
-                   let baseDuCadre5__1!: ((a0: BeneficesDeSocieteEtrangere) => R.Money);
-                   let baseDuCadre5__2!: ((a0: BeneficesDeSocieteEtrangere) => boolean);
+  baseDuCadre5 = (ligne__2: rcm2777DeclarationTypes.LigneDuCadre5): R.Money => {
+                   let baseDuCadre5__1!: ((a0: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere) => R.Money);
+                   let baseDuCadre5__2!: ((a0: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere) => boolean);
                    let baseDuCadre5__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                    let arg!: readonly [R.Money, R.SourcePosition];
-                   baseDuCadre5__1 = (l: BeneficesDeSocieteEtrangere): R.Money => {
+                   baseDuCadre5__1 = (l: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere): R.Money => {
                                        return ((R.roundMoney(l.a) + R.roundMoney(l.b)) - (R.roundMoney(l.c) + R.roundMoney(l.d)));
                    };
-                   baseDuCadre5__2 = (l__1: BeneficesDeSocieteEtrangere): boolean => {
+                   baseDuCadre5__2 = (l__1: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere): boolean => {
                                        return R.eq(loc[289], l__1.ligne, ligne__2);
                    };
                    baseDuCadre5__3 = R.present([moneyFr.somme(R.map(baseDuCadre5__1, R.filter(baseDuCadre5__2, cadre5))), loc[288]] as const);
@@ -1877,12 +1675,12 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
                      return arg[0];
                    }
   };
-  tauxDuCadre5 = (ligne__3: LigneDuCadre5): R.Decimal => {
+  tauxDuCadre5 = (ligne__3: rcm2777DeclarationTypes.LigneDuCadre5): R.Decimal => {
                    let tauxDuCadre5__1!: R.Decimal;
                    let arg!: readonly [R.Decimal, R.SourcePosition];
                    let tauxDuCadre51!: ((a0: R.Decimal, a1: R.Decimal) => R.Decimal);
-                   let tauxDuCadre51__1!: ((a0: BeneficesDeSocieteEtrangere) => R.Decimal);
-                   let tauxDuCadre51__2!: ((a0: BeneficesDeSocieteEtrangere) => boolean);
+                   let tauxDuCadre51__1!: ((a0: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere) => R.Decimal);
+                   let tauxDuCadre51__2!: ((a0: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere) => boolean);
                    let tauxDuCadre51__3!: R.Option<R.Decimal>;
                    let x__2!: R.Decimal;
                    let tauxDuCadre5__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
@@ -1903,10 +1701,10 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
                                           return y;
                                        }
                      };
-                     tauxDuCadre51__1 = (l__2: BeneficesDeSocieteEtrangere): R.Decimal => {
+                     tauxDuCadre51__1 = (l__2: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere): R.Decimal => {
                                           return l__2.tauxConventionnel;
                      };
-                     tauxDuCadre51__2 = (l__3: BeneficesDeSocieteEtrangere): boolean => {
+                     tauxDuCadre51__2 = (l__3: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere): boolean => {
                                           return R.eq(loc[293], l__3.ligne, ligne__3);
                      };
                      tauxDuCadre51__3 = R.reduce(tauxDuCadre51, R.map(tauxDuCadre51__1, R.filter(tauxDuCadre51__2, cadre5)));
@@ -1935,10 +1733,10 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
                                           return y;
                                        }
                      };
-                     tauxDuCadre51__1 = (l__2: BeneficesDeSocieteEtrangere): R.Decimal => {
+                     tauxDuCadre51__1 = (l__2: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere): R.Decimal => {
                                           return l__2.tauxConventionnel;
                      };
-                     tauxDuCadre51__2 = (l__3: BeneficesDeSocieteEtrangere): boolean => {
+                     tauxDuCadre51__2 = (l__3: rcm2777DeclarationTypes.BeneficesDeSocieteEtrangere): boolean => {
                                           return R.eq(loc[293], l__3.ligne, ligne__3);
                      };
                      tauxDuCadre51__3 = R.reduce(tauxDuCadre51, R.map(tauxDuCadre51__1, R.filter(tauxDuCadre51__2, cadre5)));
@@ -1960,14 +1758,14 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
                    }
   };
   retenuesConventionnellesDe = (personnePhysique: boolean): R.Money => {
-                                 let retenuesConventionnellesDe__1!: ((a0: RetenueConventionnelle) => R.Money);
-                                 let retenuesConventionnellesDe__2!: ((a0: RetenueConventionnelle) => boolean);
+                                 let retenuesConventionnellesDe__1!: ((a0: rcm2777DeclarationTypes.RetenueConventionnelle) => R.Money);
+                                 let retenuesConventionnellesDe__2!: ((a0: rcm2777DeclarationTypes.RetenueConventionnelle) => boolean);
                                  let retenuesConventionnellesDe__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
                                  let arg!: readonly [R.Money, R.SourcePosition];
-                                 retenuesConventionnellesDe__1 = (r: RetenueConventionnelle): R.Money => {
+                                 retenuesConventionnellesDe__1 = (r: rcm2777DeclarationTypes.RetenueConventionnelle): R.Money => {
                                                                    return R.roundMoney(R.multMonRat(R.roundMoney(r.base), r.taux));
                                  };
-                                 retenuesConventionnellesDe__2 = (r__1: RetenueConventionnelle): boolean => {
+                                 retenuesConventionnellesDe__2 = (r__1: rcm2777DeclarationTypes.RetenueConventionnelle): boolean => {
                                                                    return (r__1.personnePhysique === personnePhysique);
                                  };
                                  retenuesConventionnellesDe__3 = R.present([moneyFr.somme(R.map(retenuesConventionnellesDe__1, R.filter(retenuesConventionnellesDe__2, retenuesConventionnelles))), loc[303]] as const);
@@ -2822,7 +2620,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
     arg = ligneCy__1.value;
     ligneCy = arg[0];
   }
-  retenuesConventionnellesCalculees__1 = (r__2: RetenueConventionnelle): R.Money => {
+  retenuesConventionnellesCalculees__1 = (r__2: rcm2777DeclarationTypes.RetenueConventionnelle): R.Money => {
                                            return R.roundMoney(R.multMonRat(R.roundMoney(r__2.base), r__2.taux));
   };
   retenuesConventionnellesCalculees__2 = R.present([R.map(retenuesConventionnellesCalculees__1, retenuesConventionnelles), loc[302]] as const);
@@ -2889,7 +2687,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
     arg = ligneJk__1.value;
     ligneJk = arg[0];
   }
-  regularisations5000C__1 = (r__3: RegularisationAuTitreDesFormulaires5000): R.Money => {
+  regularisations5000C__1 = (r__3: rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000): R.Money => {
                               return (R.roundMoney(r__3.horsPfu) + R.roundMoney(r__3.pfu));
   };
   regularisations5000C__2 = R.present([R.map(regularisations5000C__1, regularisations5000), loc[311]] as const);
@@ -2900,7 +2698,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
     arg = regularisations5000C__2.value;
     regularisations5000C = arg[0];
   }
-  ligneKy__1 = (r__4: RegularisationAuTitreDesFormulaires5000): R.Money => {
+  ligneKy__1 = (r__4: rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000): R.Money => {
                  return R.roundMoney(r__4.horsPfu);
   };
   ligneKy__2 = R.present([moneyFr.somme(R.map(ligneKy__1, regularisations5000)), loc[312]] as const);
@@ -2911,7 +2709,7 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
     arg = ligneKy__2.value;
     ligneKy = arg[0];
   }
-  ligneKx__1 = (r__5: RegularisationAuTitreDesFormulaires5000): R.Money => {
+  ligneKx__1 = (r__5: rcm2777DeclarationTypes.RegularisationAuTitreDesFormulaires5000): R.Money => {
                  return R.roundMoney(r__5.pfu);
   };
   ligneKx__2 = R.present([moneyFr.somme(R.map(ligneKx__1, regularisations5000)), loc[313]] as const);
@@ -3398,12 +3196,12 @@ export function declaration(declarationIn: DeclarationIn): Declaration {
 }
 
 export function declarationMensuelle(declarationMensuelleIn: DeclarationMensuelleIn): DeclarationMensuelle {
-  let paiements!: readonly (Paiement)[];
+  let paiements!: readonly (rcm2777DeclarationTypes.Paiement)[];
   let d!: R.Option<readonly [Declaration, R.SourcePosition]>;
   let result!: Declaration;
   let result__1!: R.CDate;
   let result1!: ((a0: R.CDate, a1: R.CDate) => R.CDate);
-  let result1__1!: ((a0: Paiement) => R.CDate);
+  let result1__1!: ((a0: rcm2777DeclarationTypes.Paiement) => R.CDate);
   let result1__2!: R.Option<R.CDate>;
   let x__1!: R.CDate;
   let result1__3!: Declaration;
@@ -3482,7 +3280,7 @@ export function declarationMensuelle(declarationMensuelleIn: DeclarationMensuell
                  return y;
               }
   };
-  result1__1 = (p: Paiement): R.CDate => {
+  result1__1 = (p: rcm2777DeclarationTypes.Paiement): R.CDate => {
                  return p.datePaiement;
   };
   result1__2 = R.reduce(result1, R.map(result1__1, paiements));
@@ -9999,3 +9797,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Rcm2777_declaration_types.js'

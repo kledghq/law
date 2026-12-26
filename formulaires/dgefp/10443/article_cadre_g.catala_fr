@@ -1,0 +1,91 @@
+> Module Bpf_cadre_g
+
+> Usage de Bpf_cadre_g_types
+
+> Usage de Bpf_2026_cadre_g
+
+## Formulaire n° 10443 (BPF), cadre G : Bilan pédagogique : stagiaires dont la formation a été confiée à votre organisme par un autre organisme de formation, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Bpf_2026_cadre_g). Un autre millésime est une erreur. MillésimesDisponibles
+donne les millésimes tenus ; un millésime suivant s'ajoute ici, son module
+prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Bpf_cadre_g_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application CadreG:
+  entrée millésime contenu entier
+  entrée formations_confiées contenu Bpf_cadre_g_types.Ligne
+  entrée produits_ligne_10 contenu argent
+  interne champ_2026 contenu optionnel de Bpf_2026_cadre_g.CadreG
+  résultat ligne_5 contenu Bpf_cadre_g_types.Ligne
+  résultat stagiaires_requis contenu booléen
+  résultat cohérent_avec_ligne_10 contenu booléen
+```
+
+```catala
+champ d'application CadreG:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Bpf_2026_cadre_g.CadreG avec {
+      -- formations_confiées: formations_confiées
+      -- produits_ligne_10: produits_ligne_10
+    }) sinon Absent
+  définition ligne_5 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_5
+    -- Absent: impossible
+  définition stagiaires_requis égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.stagiaires_requis
+    -- Absent: impossible
+  définition cohérent_avec_ligne_10 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.cohérent_avec_ligne_10
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCadreG:
+  résultat d_2026 contenu CadreG
+  résultat m_2026 contenu Bpf_2026_cadre_g.CadreG
+
+champ d'application TestCadreG:
+  définition d_2026 égal à résultat de CadreG avec {
+    -- millésime: 2026
+    -- formations_confiées: Bpf_cadre_g_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- produits_ligne_10: 30 000 000 €
+  }
+  définition m_2026 égal à résultat de Bpf_2026_cadre_g.CadreG avec {
+    -- formations_confiées: Bpf_cadre_g_types.Ligne { -- stagiaires: 2 -- heures: 0,5 }
+    -- produits_ligne_10: 30 000 000 €
+  }
+  assertion d_2026.ligne_5 = m_2026.ligne_5
+  assertion d_2026.stagiaires_requis = m_2026.stagiaires_requis
+  assertion d_2026.cohérent_avec_ligne_10 = m_2026.cohérent_avec_ligne_10
+```
