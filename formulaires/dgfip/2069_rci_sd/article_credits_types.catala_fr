@@ -1,0 +1,124 @@
+> Module Rci2069_credits_types
+
+## Formulaire n° 2069-RCI-SD, cadres I et II : Réductions et crédits d'impôt, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Rci2069_2026_credits) les prend
+ici, de sorte qu'un champ d'application qui choisit le millésime (module de la
+partie, à côté de celui-ci) les donne, et qu'un millésime suivant les prenne
+aussi.
+
+```catala-metadata
+déclaration énumération LigneDuFormulaire:
+  # I, créances non reportables et non restituables : « Réduction d'impôt
+  # pour mise à disposition d'une flotte de vélos (article 220 undecies A du
+  # CGI) ».
+  -- FlotteDeVélos
+  # I, créances reportables : « Réduction d'impôt en faveur du mécénat
+  # (article 238 bis du CGI) », calculée par le récapitulatif.
+  -- Mécénat
+  # « Crédit d'impôt pour la compétitivité et l'emploi » (article 244 quater
+  # C), calculé par le récapitulatif.
+  -- CompétitivitéEtEmploi
+  # « Réduction d'impôt au titre des investissements dans les collectivités
+  # d'outre-mer et en Nouvelle-Calédonie (article 244 quater Y du CGI) ».
+  -- OutreMerEtNouvelleCalédonie
+  # « Créance d'impôt sur les sociétés en faveur du logement locatif
+  # intermédiaire (article 220 Z septies du CGI) ».
+  -- LogementLocatifIntermédiaire
+  # I, créances non reportables et restituables au titre de l'exercice ou de
+  # l'année : « Crédit d'impôt pour le rachat du capital d'une société par
+  # ses salariés (article 220 nonies du CGI) ».
+  -- RachatDuCapital
+  # « Crédit d'impôt pour dépenses de production déléguée d'œuvres
+  # cinématographiques ou audiovisuelles (article 220 sexies du CGI) ».
+  -- ProductionDéléguée
+  # « Crédit d'impôt pour dépenses de production d'œuvres audiovisuelles
+  # (article 220 sexies du CGI) ».
+  -- ProductionAudiovisuelle
+  # « Crédit d'impôt pour dépenses de production exécutive d'œuvres
+  # cinématographiques ou audiovisuelles étrangers (article 220 quaterdecies
+  # du CGI) ».
+  -- ProductionExécutive
+  # « Crédit d'impôt pour dépenses de production de spectacles vivants
+  # (article 220 quindecies du CGI) ».
+  -- SpectaclesVivants
+  # « Crédit d'impôt en faveur des représentations théâtrales d'œuvres
+  # dramatiques ou de cirque (article 220 sexdecies du CGI) ».
+  -- ReprésentationsThéâtrales
+  # « Crédit d'impôt en faveur des PME pour rénovation énergétique des
+  # bâtiments à usage tertiaire » (dépenses engagées jusqu'au 31 décembre
+  # 2024, renvoi 5).
+  -- RénovationÉnergétique
+  # « Crédit d'impôt en faveur des entreprises agricoles disposant d'une
+  # certification d'exploitation à haute valeur environnementale « HVE » ».
+  -- HauteValeurEnvironnementale
+  # « Crédit d'impôt au titre des investissements dans l'industrie verte
+  # « C3IV » (article 244 quater I du CGI) ».
+  -- IndustrieVerte
+  # « Crédit d'impôt prêt avance mutation à taux zéro « PAM TZ » (article
+  # 244 quater T du CGI) » : le prêt avance mutation.
+  -- PrêtAvanceMutation
+  # « Crédit d'impôt au titre des dépenses d'achat de carburants d'aviation
+  # durables (article 220 decies du CGI) ».
+  -- CarburantsDAviationDurables
+  # II, créances non reportables et non restituables : « Crédits d'impôt
+  # afférents aux valeurs mobilières (article 136 du CGI) ».
+  -- ValeursMobilières
+  # II, créances reportables : « Crédit d'impôt pour investissement en
+  # Corse (article 244 quater E du CGI) » (n° 2069-D-SD).
+  -- InvestissementEnCorse
+  # « Crédit d'impôt recherche (pour dépenses de recherche, de collection
+  # et d'innovation) (article 244 quater B du CGI) » (n° 2069-A-SD).
+  -- Recherche
+  # « Crédit d'impôt en faveur de la recherche collaborative « CRC »
+  # (article 244 quater B bis du CGI) » (n° 2069-A-SD).
+  -- RechercheCollaborative
+  # II, créances reportables et non restituables : « Réduction d'impôt prêt
+  # à taux zéro mobilité » (n° 2078-G-SD).
+  -- PrêtÀTauxZéroMobilité
+  # II, créances non reportables et restituables : « Crédit d'impôt famille
+  # (article 244 quater F du CGI) » (n° 2069-FA-SD).
+  -- Famille
+  # « Crédit d'impôt en faveur de l'agriculture biologique (article 244
+  # quater L du CGI) » (n° 2079-BIO-SD).
+  -- AgricultureBiologique
+  # « Crédit d'impôt pour dépenses de production d'œuvres phonographiques
+  # (article 220 octies du CGI) » (n° 2079-DIS-SD).
+  -- ŒuvresPhonographiques
+  # « Crédit d'impôt en faveur des métiers d'art (article 244 quater O du
+  # CGI) » (n° 2079-ART-SD).
+  -- MétiersDArt
+  # « Crédit d'impôt en faveur des créateurs de jeux vidéo (article 220
+  # terdecies du CGI) » (n° 2079-VIDEO-SD).
+  -- JeuxVidéo
+  # « Crédit d'impôt pour dépenses d'édition d'œuvres musicales (article
+  # 220 septdecies du CGI) ».
+  -- ŒuvresMusicales
+  # « Crédit d'impôt au titre des avances remboursables pour travaux
+  # d'amélioration de la performance énergétique - « Éco-PTZ » (article 244
+  # quater U du CGI) » (n° 2078-B-SD).
+  -- ÉcoPtz
+  # « Crédit d'impôt prêt à taux zéro renforcé (article 244 quater V du
+  # CGI) » (n° 2078-F-SD).
+  -- PrêtÀTauxZéroRenforcé
+  # « Crédit d'impôt en faveur du remplacement temporaire de l'exploitant
+  # agricole (article 200 undecies du CGI) » (n° 2079-RTA-SD).
+  -- RemplacementAgricole
+  # « Crédit d'impôt pour investissements outre-mer dans le secteur
+  # productif (article 244 quater W du CGI) » (n° 2079-CIOP-SD).
+  -- OutreMerSecteurProductif
+  # « Crédit d'impôt pour investissements outre-mer dans le secteur du
+  # logement social (article 244 quater X du CGI) » (n° 2079-CIOL-SD).
+  -- OutreMerLogementSocial
+
+déclaration énumération Catégorie:
+  -- NonReportableNonRestituable
+  -- Reportable
+  -- ReportableNonRestituable
+  -- NonReportableRestituable
+
+déclaration structure Montant:
+  donnée ligne contenu LigneDuFormulaire
+  donnée montant contenu argent
+```

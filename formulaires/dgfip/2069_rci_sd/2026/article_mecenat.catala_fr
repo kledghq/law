@@ -1,5 +1,7 @@
 > Module Rci2069_2026_mecenat
 
+> Usage de Rci2069_mecenat_types
+
 ## Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux
 
 _Cerfa n° 15252*12, notice n° 2069-RCI-SD, page 3 du formulaire, impots.gouv.fr, retrieved 2026-12-14: 2069-rci-sd_5302.pdf, page 4._
@@ -21,24 +23,10 @@ identification de l'intermédiaire (l'organisme qui collecte les fonds, ou
 le fonds de dotation) ; la date de versement de chaque don.
 
 ```catala-metadata
-# Une ligne du tableau III. Nom du bénéficiaire, adresse du bénéficiaire,
-# identification du bénéficiaire : l'organisme bénéficiaire final ; nom de
-# l'intermédiaire, adresse de l'intermédiaire, identification de
-# l'intermédiaire : l'organisme qui n'intervient qu'à titre de simple
-# collecteur de fonds, ou le fonds de dotation (renvoi 8).
-déclaration structure Don:
-  # Montant des dons versés à ce bénéficiaire.
-  donnée montant contenu argent
-  # Date de versement.
-  donnée date_de_versement contenu date
-  # Valeur de la contrepartie : « Valeur des biens et services reçus
-  # directement ou indirectement en contrepartie » (renvoi 9).
-  donnée contrepartie contenu argent
-
 déclaration champ d'application ListeDesBénéficiaires:
   # Dons et versements de l'exercice ouvrant droit à la réduction.
   entrée dons_et_versements contenu argent
-  entrée dons contenu liste de Don
+  entrée dons contenu liste de Rci2069_mecenat_types.Don
   résultat tableau_requis contenu booléen
   résultat total_des_dons contenu argent
   résultat total_des_contreparties contenu argent
@@ -113,8 +101,8 @@ champ d'application TestListe:
   définition r égal à résultat de ListeDesBénéficiaires avec {
     -- dons_et_versements: 10 000,01 €
     -- dons: [
-      Don { -- montant: 6 000,40 € -- date_de_versement: |2026-03-01| -- contrepartie: 0 € };
-      Don { -- montant: 25 000 000 € -- date_de_versement: |2026-09-01| -- contrepartie: 1 200,50 € }
+      Rci2069_mecenat_types.Don { -- montant: 6 000,40 € -- date_de_versement: |2026-03-01| -- contrepartie: 0 € };
+      Rci2069_mecenat_types.Don { -- montant: 25 000 000 € -- date_de_versement: |2026-09-01| -- contrepartie: 1 200,50 € }
     ]
   }
   assertion r.tableau_requis

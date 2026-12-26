@@ -1,0 +1,91 @@
+> Module Rci2069_mecenat
+
+> Usage de Rci2069_mecenat_types
+
+> Usage de Rci2069_2026_mecenat
+
+## Formulaire n° 2069-RCI-SD, annexe, cadre III : Mécénat, liste des bénéficiaires finaux, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Rci2069_2026_mecenat). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Rci2069_mecenat_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application ListeDesBénéficiaires:
+  entrée millésime contenu entier
+  entrée dons_et_versements contenu argent
+  entrée dons contenu liste de Rci2069_mecenat_types.Don
+  interne champ_2026 contenu optionnel de Rci2069_2026_mecenat.ListeDesBénéficiaires
+  résultat tableau_requis contenu booléen
+  résultat total_des_dons contenu argent
+  résultat total_des_contreparties contenu argent
+```
+
+```catala
+champ d'application ListeDesBénéficiaires:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Rci2069_2026_mecenat.ListeDesBénéficiaires avec {
+      -- dons_et_versements: dons_et_versements
+      -- dons: dons
+    }) sinon Absent
+  définition tableau_requis égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.tableau_requis
+    -- Absent: impossible
+  définition total_des_dons égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_dons
+    -- Absent: impossible
+  définition total_des_contreparties égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_contreparties
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestListeDesBénéficiaires:
+  résultat d_2026 contenu ListeDesBénéficiaires
+  résultat m_2026 contenu Rci2069_2026_mecenat.ListeDesBénéficiaires
+
+champ d'application TestListeDesBénéficiaires:
+  définition d_2026 égal à résultat de ListeDesBénéficiaires avec {
+    -- millésime: 2026
+    -- dons_et_versements: 30 000 000 €
+    -- dons: [Rci2069_mecenat_types.Don { -- montant: 30 000 000 € -- date_de_versement: |2026-06-30| -- contrepartie: 30 000 000 € }]
+  }
+  définition m_2026 égal à résultat de Rci2069_2026_mecenat.ListeDesBénéficiaires avec {
+    -- dons_et_versements: 30 000 000 €
+    -- dons: [Rci2069_mecenat_types.Don { -- montant: 30 000 000 € -- date_de_versement: |2026-06-30| -- contrepartie: 30 000 000 € }]
+  }
+  assertion d_2026.tableau_requis = m_2026.tableau_requis
+  assertion d_2026.total_des_dons = m_2026.total_des_dons
+  assertion d_2026.total_des_contreparties = m_2026.total_des_contreparties
+```

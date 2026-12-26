@@ -17,28 +17,23 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as rci2069MecenatTypes from "./Rci2069_mecenat_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 42, 12, 42, 26, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P1 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 43, 12, 43, 26, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P2 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 44, 12, 44, 35, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P3 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 52, 36, 52, 65, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P4 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 54, 5, 54, 77, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P5 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 56, 5, 56, 82, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P6 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 110, 12, 110, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P7 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 113, 23, 119, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P8 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 120, 3, 120, 29, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P9 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 121, 3, 121, 44, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P10 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 122, 3, 122, 48, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P11 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 126, 12, 126, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P12 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 129, 23, 132, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P13 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 133, 3, 133, 33, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-const $P14 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 134, 3, 134, 35, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
-
-export interface Don {
-  readonly montant: R.Money;
-  readonly dateDeVersement: R.CDate;
-  readonly contrepartie: R.Money;
-}
+const $P0 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 30, 12, 30, 26, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P1 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 31, 12, 31, 26, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P2 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 32, 12, 32, 35, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P3 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 40, 36, 40, 65, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P4 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 42, 5, 42, 77, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P5 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 44, 5, 44, 82, ["Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P6 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 98, 12, 98, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P7 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 101, 23, 107, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P8 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 108, 3, 108, 29, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P9 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 109, 3, 109, 44, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P10 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 110, 3, 110, 48, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P11 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 114, 12, 114, 13, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P12 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 117, 23, 120, 4, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P13 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 121, 3, 121, 33, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
+const $P14 = R.pos("formulaires/dgfip/2069_rci_sd/2026/article_mecenat.catala_fr", 122, 3, 122, 35, ["Tests", "Formulaire n° 2069-RCI-SD 2026, annexe, cadre III : Mécénat, liste des bénéficiaires finaux"])
 
 export interface ListeDesBeneficiaires {
   readonly tableauRequis: boolean;
@@ -56,7 +51,7 @@ export interface TestSeuil {
 
 export interface ListeDesBeneficiairesIn {
   readonly donsEtVersementsIn: R.Money;
-  readonly donsIn: readonly (Don)[];
+  readonly donsIn: readonly (rci2069MecenatTypes.Don)[];
 }
 
 export interface TestListeIn {
@@ -69,15 +64,15 @@ export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5,
 
 export function listeDesBeneficiaires(listeDesBeneficiairesIn: ListeDesBeneficiairesIn): ListeDesBeneficiaires {
   let donsEtVersements!: R.Money;
-  let dons!: readonly (Don)[];
+  let dons!: readonly (rci2069MecenatTypes.Don)[];
   let tableauRequis!: boolean;
   let tableauRequis__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let arg!: any;
   let totalDesDons!: R.Money;
-  let totalDesDons__1!: ((a0: Don) => R.Money);
+  let totalDesDons__1!: ((a0: rci2069MecenatTypes.Don) => R.Money);
   let totalDesDons__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalDesContreparties!: R.Money;
-  let totalDesContreparties__1!: ((a0: Don) => R.Money);
+  let totalDesContreparties__1!: ((a0: rci2069MecenatTypes.Don) => R.Money);
   let totalDesContreparties__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   donsEtVersements = listeDesBeneficiairesIn.donsEtVersementsIn;
   dons = listeDesBeneficiairesIn.donsIn;
@@ -89,7 +84,7 @@ export function listeDesBeneficiaires(listeDesBeneficiairesIn: ListeDesBeneficia
     arg = tableauRequis__1.value;
     tableauRequis = arg[0];
   }
-  totalDesDons__1 = (d: Don): R.Money => {
+  totalDesDons__1 = (d: rci2069MecenatTypes.Don): R.Money => {
                       return R.roundMoney(d.montant);
   };
   totalDesDons__2 = R.present([moneyFr.somme(R.map(totalDesDons__1, dons)), loc[4]] as const);
@@ -100,7 +95,7 @@ export function listeDesBeneficiaires(listeDesBeneficiairesIn: ListeDesBeneficia
     arg = totalDesDons__2.value;
     totalDesDons = arg[0];
   }
-  totalDesContreparties__1 = (d__1: Don): R.Money => {
+  totalDesContreparties__1 = (d__1: rci2069MecenatTypes.Don): R.Money => {
                                return R.roundMoney(d__1.contrepartie);
   };
   totalDesContreparties__2 = R.present([moneyFr.somme(R.map(totalDesContreparties__1, dons)), loc[5]] as const);
@@ -214,3 +209,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Rci2069_mecenat_types.js'

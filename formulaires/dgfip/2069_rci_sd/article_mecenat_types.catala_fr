@@ -1,0 +1,25 @@
+> Module Rci2069_mecenat_types
+
+## Formulaire n° 2069-RCI-SD, annexe, cadre III : Mécénat, liste des bénéficiaires finaux, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Rci2069_2026_mecenat) les prend
+ici, de sorte qu'un champ d'application qui choisit le millésime (module de la
+partie, à côté de celui-ci) les donne, et qu'un millésime suivant les prenne
+aussi.
+
+```catala-metadata
+# Une ligne du tableau III. Nom du bénéficiaire, adresse du bénéficiaire,
+# identification du bénéficiaire : l'organisme bénéficiaire final ; nom de
+# l'intermédiaire, adresse de l'intermédiaire, identification de
+# l'intermédiaire : l'organisme qui n'intervient qu'à titre de simple
+# collecteur de fonds, ou le fonds de dotation (renvoi 8).
+déclaration structure Don:
+  # Montant des dons versés à ce bénéficiaire.
+  donnée montant contenu argent
+  # Date de versement.
+  donnée date_de_versement contenu date
+  # Valeur de la contrepartie : « Valeur des biens et services reçus
+  # directement ou indirectement en contrepartie » (renvoi 9).
+  donnée contrepartie contenu argent
+```
