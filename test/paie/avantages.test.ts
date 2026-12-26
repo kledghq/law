@@ -4,7 +4,7 @@ import * as Housing from '../../src/modules/Arrete_2025_02_25_254024_2.js'
 import * as Vehicle from '../../src/modules/Arrete_2025_02_25_254024_3.js'
 import * as Ntic from '../../src/modules/Arrete_2025_02_25_254024_5.js'
 import * as Pass2025 from '../../src/modules/Arrete_2024_12_19_854392_1.js'
-import { cents, date, decimal, integer, money, textInForce } from '../../src/valeurs.js'
+import { CatalaError, cents, date, decimal, integer, money, textInForce } from '../../src/valeurs.js'
 
 const on = (day: string) => ({ dateAppreciationIn: date(day) })
 const noRevaluation = { tauxRevalorisationIn: [] }
@@ -58,5 +58,26 @@ describe('benefits in kind (arrêté du 25 février 2025)', () => {
 
   it('values NTIC tools (art. 5)', () => {
     expect(cents(Ntic.avantageOutilsNtic({ ...on('2025-06-30'), forfaitIn: true, coutIn: money(89900), depensesReellesIn: 0n }).annuel)).toBe(8990)
+  })
+
+  it('values the meals of a month, the contribution deducted (art. 1, AvantageNourritureDuMois)', () => {
+    const month = (day: string, count: number, contribution: number, canteen: boolean, rates: number[] = []) =>
+      Meal.avantageNourritureDuMois({ ...on(day), tauxRevalorisationIn: rates.map((r) => decimal(r)), nombreRepasIn: integer(count), participationParRepasIn: money(contribution), cantineIn: canteen })
+    // What the payslip computed before: 20 meals at 5,45 € less 2 € paid, 69 €.
+    const r = month('2025-06-15', 20, 200, false)
+    expect([r.applicable, cents(r.parRepas), cents(r.avantageParRepas), cents(r.mensuel)]).toEqual([true, 545, 345, 6900])
+    // In a canteen, 2,73 € paid is half the forfait or more: disregarded; 2,72 € is not.
+    expect(cents(month('2025-06-15', 20, 273, true).mensuel)).toBe(0)
+    expect(cents(month('2025-06-15', 20, 272, true).mensuel)).toBe(5460)
+    expect(month('2025-01-31', 20, 0, false).applicable).toBe(false)
+    // A negative count or contribution fails the module's assertions.
+    expect(() => month('2025-06-15', -1, 0, false)).toThrow(CatalaError)
+    expect(() => month('2025-06-15', 20, -1, false)).toThrow(CatalaError)
+  })
+
+  it('gives the monthly twelfth of a vehicle and NTIC tools (art. 3 and 5)', () => {
+    const n = Ntic.avantageOutilsNtic({ ...on('2025-06-30'), forfaitIn: true, coutIn: money(89900), depensesReellesIn: money(0) })
+    // Math.round(8990 / 12) = 749, as the payslip computed it.
+    expect([cents(n.annuel), cents(n.mensuel)]).toEqual([8990, 749])
   })
 })

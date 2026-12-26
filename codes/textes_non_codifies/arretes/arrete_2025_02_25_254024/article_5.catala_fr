@@ -12,7 +12,8 @@ salarié : au choix de l'employeur, les dépenses réellement engagées ou un
 forfait de 10 % du coût d'achat ou, le cas échéant, de l'abonnement, toutes
 taxes comprises, arrondi à la dizaine de centimes (article 8, module
 Arrete_2025_02_25_254024_8). Avant le 1er février 2025 (article 10), pas de
-règle ici.
+règle ici. Le montant du mois (mensuel) est le douzième du forfait annuel,
+arrondi au centime (lecture retenue : le texte évalue à l'année).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -35,6 +36,8 @@ déclaration champ d'application AvantageOutilsNtic:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat annuel contenu argent
+  # Douzième de l'évaluation annuelle, pour le mois.
+  résultat mensuel contenu argent
 ```
 
 ### Texte applicable
@@ -85,6 +88,9 @@ champ d'application AvantageOutilsNtic:
         -- forfait: coût * 10%
       }).forfait_arrondi
     sinon dépenses_réelles
+
+  # Lecture retenue : le douzième du montant annuel, au centime.
+  définition mensuel égal à annuel * (1,0 / 12,0)
 ```
 
 ### Tests
@@ -107,6 +113,7 @@ déclaration champ d'application TestOutils:
   résultat avant contenu AvantageOutilsNtic
   résultat téléphone contenu AvantageOutilsNtic
   résultat réel contenu AvantageOutilsNtic
+  résultat grand contenu AvantageOutilsNtic
 
 champ d'application TestOutils:
   définition avant égal à résultat de AvantageOutilsNtic avec {
@@ -129,7 +136,19 @@ champ d'application TestOutils:
     -- dépenses_réelles: 42,37€
   }
   assertion non avant.applicable
+  # Plus de 2^31 centimes : 30 000 000 € par an.
+  définition grand égal à résultat de AvantageOutilsNtic avec {
+    -- date_appréciation: |2025-06-30|
+    -- forfait: vrai
+    -- coût: 300 000 000€
+    -- dépenses_réelles: 0€
+  }
   assertion avant.annuel = 0€
+  assertion avant.mensuel = 0€
   assertion téléphone.annuel = 89,90€
+  # 89,90 € / 12 = 7,4916... : 7,49 €.
+  assertion téléphone.mensuel = 7,49€
   assertion réel.annuel = 42,37€
+  assertion réel.mensuel = 3,53€
+  assertion grand.mensuel = 2 500 000€
 ```
