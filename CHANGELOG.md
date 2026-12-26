@@ -8,6 +8,8 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.56.0 - 2026-12-26
+
 ### Removed
 
 - Breaking (a minor release before 1.0.0): the hand-written API is gone,
