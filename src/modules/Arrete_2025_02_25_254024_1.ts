@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  avantageNourritureDuMois,
   forfaitNourriture,
   texteApplicable,
 } from '../generated/Arrete_2025_02_25_254024_1.js'
 export type {
+  AvantageNourritureDuMois,
+  AvantageNourritureDuMoisIn,
   ForfaitNourriture,
   ForfaitNourritureIn,
   TexteApplicable,

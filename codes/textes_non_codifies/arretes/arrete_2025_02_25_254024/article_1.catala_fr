@@ -12,11 +12,20 @@ montants de 2025 revalorisés chaque 1er janvier par l'article 8 (module
 Arrete_2025_02_25_254024_8). Avant le 1er février 2025 (article 10), pas de
 règle ici.
 
+AvantageNourritureDuMois donne l'avantage des repas fournis dans le mois :
+le forfait d'un repas, diminué de la participation du salarié à ce repas
+(jamais en dessous de zéro), multiplié par le nombre de repas. Lectures
+retenues, qui ne sont pas dans ce texte mais dans la doctrine de
+l'administration (Bulletin officiel de la sécurité sociale, avantages en
+nature) : la participation du salarié se déduit du forfait, l'avantage étant
+ce que l'employeur fournit sans contrepartie ; dans une cantine ou un
+restaurant d'entreprise, l'avantage est négligé quand la participation du
+salarié est au moins égale à la moitié du forfait d'un repas. Le nombre de
+repas et la participation ne peuvent être négatifs.
+
 Ne sont pas calculés : l'évaluation des deuxième et troisième alinéas
 (hôtels, cafés, restaurants et autres conventions citées, par renvoi à
-l'article D. 3231-10 du code du travail ; régime agricole), la participation
-du salarié et le cas de la cantine d'entreprise, qui ne sont pas dans ce
-texte : l'appelant les applique.
+l'article D. 3231-10 du code du travail ; régime agricole).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -36,6 +45,23 @@ déclaration champ d'application ForfaitNourriture:
   résultat applicable contenu booléen
   résultat par_journée contenu argent
   résultat par_repas contenu argent
+
+déclaration champ d'application AvantageNourritureDuMois:
+  entrée date_appréciation contenu date
+  # Taux de revalorisation des années 2026 à celle de la date (article 8).
+  entrée taux_revalorisation contenu liste de décimal
+  # Repas fournis dans le mois, hors déplacement professionnel.
+  entrée nombre_repas contenu entier
+  # Ce que le salarié paie pour un repas.
+  entrée participation_par_repas contenu argent
+  # Repas pris dans une cantine ou un restaurant d'entreprise.
+  entrée cantine contenu booléen
+  interne forfait contenu ForfaitNourriture
+  résultat applicable contenu booléen
+  résultat par_repas contenu argent
+  # Avantage d'un repas, participation déduite.
+  résultat avantage_par_repas contenu argent
+  résultat mensuel contenu argent
 ```
 
 ### Texte applicable
@@ -108,6 +134,26 @@ champ d'application ForfaitNourriture:
 
   # « ou, pour un seul repas, à la moitié de cette somme ».
   définition par_repas égal à par_journée * 0,5
+
+champ d'application AvantageNourritureDuMois:
+  assertion nombre_repas >= 0
+  assertion participation_par_repas >= 0€
+  définition forfait égal à
+    résultat de ForfaitNourriture avec {
+      -- date_appréciation: date_appréciation
+      -- taux_revalorisation: taux_revalorisation
+    }
+  définition applicable égal à forfait.applicable
+  définition par_repas égal à forfait.par_repas
+  # Lecture retenue (doctrine, non dans ce texte) : la participation du
+  # salarié est déduite ; en cantine, l'avantage est négligé quand elle
+  # atteint la moitié du forfait.
+  définition avantage_par_repas égal à
+    si non applicable alors 0€
+    sinon si cantine et participation_par_repas * 2,0 >= par_repas alors 0€
+    sinon si participation_par_repas >= par_repas alors 0€
+    sinon par_repas - participation_par_repas
+  définition mensuel égal à avantage_par_repas * (décimal de nombre_repas)
 ```
 
 ### Tests
@@ -151,4 +197,62 @@ champ d'application TestNourriture:
   assertion r2025.par_repas = 5,45€
   assertion r2026.par_journée = 11,00€
   assertion r2026.par_repas = 5,50€
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNourritureDuMois:
+  résultat avant contenu AvantageNourritureDuMois
+  résultat sans_participation contenu AvantageNourritureDuMois
+  résultat participation contenu AvantageNourritureDuMois
+  résultat participation_haute contenu AvantageNourritureDuMois
+  résultat cantine_negligee contenu AvantageNourritureDuMois
+  résultat cantine_sous_moitie contenu AvantageNourritureDuMois
+  résultat r2026 contenu AvantageNourritureDuMois
+  résultat grand contenu AvantageNourritureDuMois
+
+champ d'application TestNourritureDuMois:
+  définition avant égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2025-01-31| -- taux_revalorisation: []
+    -- nombre_repas: 20 -- participation_par_repas: 0€ -- cantine: faux }
+  # 20 repas à 5,45 € : 109 €.
+  définition sans_participation égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2025-02-01| -- taux_revalorisation: []
+    -- nombre_repas: 20 -- participation_par_repas: 0€ -- cantine: faux }
+  # 2 € payés par repas : 3,45 € par repas, 69 € pour 20.
+  définition participation égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2025-06-15| -- taux_revalorisation: []
+    -- nombre_repas: 20 -- participation_par_repas: 2€ -- cantine: faux }
+  définition participation_haute égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2025-06-15| -- taux_revalorisation: []
+    -- nombre_repas: 20 -- participation_par_repas: 6€ -- cantine: faux }
+  # En cantine, 2,73 € payés : au moins la moitié de 5,45 €, négligé.
+  définition cantine_negligee égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2025-06-15| -- taux_revalorisation: []
+    -- nombre_repas: 20 -- participation_par_repas: 2,73€ -- cantine: vrai }
+  # En cantine, 2,72 € payés : 2,73 € par repas, 54,60 € pour 20.
+  définition cantine_sous_moitie égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2025-06-15| -- taux_revalorisation: []
+    -- nombre_repas: 20 -- participation_par_repas: 2,72€ -- cantine: vrai }
+  # Taux fictif de 1,3 % : 5,50 € par repas.
+  définition r2026 égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2026-01-01| -- taux_revalorisation: [0,013]
+    -- nombre_repas: 22 -- participation_par_repas: 1€ -- cantine: faux }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de AvantageNourritureDuMois avec {
+    -- date_appréciation: |2025-06-15| -- taux_revalorisation: []
+    -- nombre_repas: 1000000000 -- participation_par_repas: 0€ -- cantine: faux }
+  assertion non avant.applicable
+  assertion avant.mensuel = 0€
+  assertion sans_participation.avantage_par_repas = 5,45€
+  assertion sans_participation.mensuel = 109€
+  assertion participation.avantage_par_repas = 3,45€
+  assertion participation.mensuel = 69€
+  assertion participation_haute.mensuel = 0€
+  assertion cantine_negligee.mensuel = 0€
+  assertion cantine_sous_moitie.avantage_par_repas = 2,73€
+  assertion cantine_sous_moitie.mensuel = 54,60€
+  assertion r2026.avantage_par_repas = 4,50€
+  assertion r2026.mensuel = 99€
+  assertion grand.mensuel = 5 450 000 000€
 ```
