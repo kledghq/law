@@ -17,6 +17,13 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as agircArrco32 from "./Agirc_arrco_32.js"
+import * as agircArrco35 from "./Agirc_arrco_35.js"
+import * as agircArrco36 from "./Agirc_arrco_36.js"
+import * as agircArrco37 from "./Agirc_arrco_37.js"
+import * as agircArrco38 from "./Agirc_arrco_38.js"
+import * as agircArrcoApec from "./Agirc_arrco_apec.js"
+import * as agircArrcoCirculaireFiche4 from "./Agirc_arrco_circulaire_fiche_4.js"
 import * as securiteSocialeD241_7 from "./Securite_sociale_d241_7.js"
 
 const $P0 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_1/section_4/sous_section_4/article_d241_10.catala_fr", 34, 12, 34, 17, ["Code de la sécurité sociale, article D241-10"])

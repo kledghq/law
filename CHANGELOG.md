@@ -8,6 +8,19 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.56.1 - 2026-12-26
+
+### Fixed
+
+- `Securite_sociale_l136_7.prelevementsSociauxALaSource`: a person who
+  belongs to the social security scheme of another State (I ter) owes no
+  CSG and no CRDS but still owes the prélèvement de solidarité, which CGI
+  art. 235 ter, III collects "sans qu'il soit fait application du I ter":
+  the module gave 0 € instead of 7.5 % of the gross amount.
+- The publish workflow checked that the package loads through the removed
+  API (`maxPaymentDueDate`), so 0.56.0 was tagged but not published; it
+  now calls `Ccom_l441_10`. 0.56.1 is the first release without the API.
+
 ## 0.56.0 - 2026-12-26
 
 ### Removed

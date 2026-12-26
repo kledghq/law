@@ -17,6 +17,12 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi231BisD from "./Cgi_231_bis_d.js"
+import * as cgi231BisN from "./Cgi_231_bis_n.js"
+import * as cgi231BisR from "./Cgi_231_bis_r.js"
+import * as cgi231BisS from "./Cgi_231_bis_s.js"
+import * as cgi231BisU from "./Cgi_231_bis_u.js"
+import * as cgi231BisV from "./Cgi_231_bis_v.js"
 import * as cgi231 from "./Cgi_231.js"
 
 const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_3/section_1/article_142.catala_fr", 33, 12, 33, 17, ["Code général des impôts, annexe II, article 142"])

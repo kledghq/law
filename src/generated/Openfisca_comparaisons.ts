@@ -22,6 +22,33 @@ import * as cgi219 from "./Cgi_219.js"
 import * as openfiscaTaxationSocietes from "./Openfisca_taxation_societes.js"
 import * as openfiscaPsPss from "./Openfisca_ps_pss.js"
 import * as openfiscaPsCotisationsSecuriteSocialeRegimeGeneral from "./Openfisca_ps_cotisations_securite_sociale_regime_general.js"
+import * as arrete2005_12_02_636240_1 from "./Arrete_2005_12_02_636240_1.js"
+import * as arrete2006_11_15_616003_1 from "./Arrete_2006_11_15_616003_1.js"
+import * as arrete2007_10_30_651144_1 from "./Arrete_2007_10_30_651144_1.js"
+import * as arrete2009_11_18_334833_1 from "./Arrete_2009_11_18_334833_1.js"
+import * as arrete2010_11_26_140577_1 from "./Arrete_2010_11_26_140577_1.js"
+import * as arrete2011_12_30_060928_1 from "./Arrete_2011_12_30_060928_1.js"
+import * as arrete2011_12_30_060928_2 from "./Arrete_2011_12_30_060928_2.js"
+import * as arrete2012_12_12_805244_1 from "./Arrete_2012_12_12_805244_1.js"
+import * as arrete2013_11_07_214098_1 from "./Arrete_2013_11_07_214098_1.js"
+import * as arrete2014_11_26_862934_1 from "./Arrete_2014_11_26_862934_1.js"
+import * as arrete2015_12_17_680291_1 from "./Arrete_2015_12_17_680291_1.js"
+import * as arrete2016_12_05_578230_1 from "./Arrete_2016_12_05_578230_1.js"
+import * as arrete2017_12_05_171732_1 from "./Arrete_2017_12_05_171732_1.js"
+import * as arrete2018_12_11_814803_1 from "./Arrete_2018_12_11_814803_1.js"
+import * as arrete2019_12_02_440180_1 from "./Arrete_2019_12_02_440180_1.js"
+import * as arrete2020_12_22_748904_1 from "./Arrete_2020_12_22_748904_1.js"
+import * as arrete2021_12_15_514684_1 from "./Arrete_2021_12_15_514684_1.js"
+import * as arrete2022_12_09_745084_1 from "./Arrete_2022_12_09_745084_1.js"
+import * as arrete2023_12_19_708693_1 from "./Arrete_2023_12_19_708693_1.js"
+import * as arrete2024_12_19_854392_1 from "./Arrete_2024_12_19_854392_1.js"
+import * as arrete2025_12_22_143451_1 from "./Arrete_2025_12_22_143451_1.js"
+import * as arrete2026_11_18_159295_1 from "./Arrete_2026_11_18_159295_1.js"
+import * as decret2001_1069_1 from "./Decret_2001_1069_1.js"
+import * as decret2002_1374_2 from "./Decret_2002_1374_2.js"
+import * as decret2003_1159_1 from "./Decret_2003_1159_1.js"
+import * as decret2004_1292_1 from "./Decret_2004_1292_1.js"
+import * as decret2008_1394_1 from "./Decret_2008_1394_1.js"
 import * as securiteSocialeD242_19 from "./Securite_sociale_d242_19.js"
 import * as securiteSocialeD242_4 from "./Securite_sociale_d242_4.js"
 import * as securiteSocialeD242_3 from "./Securite_sociale_d242_3.js"
@@ -33,26 +60,22 @@ import * as securiteSocialeL137_16 from "./Securite_sociale_l137_16.js"
 import * as cgi154Quinquies from "./Cgi_154_quinquies.js"
 import * as ordonnance96_50_19 from "./Ordonnance_96_50_19.js"
 import * as constructionEtDeLHabitationL813_5 from "./Construction_et_de_l_habitation_l813_5.js"
+import * as securiteSocialeR130_1 from "./Securite_sociale_r130_1.js"
+import * as securiteSocialeL130_1 from "./Securite_sociale_l130_1.js"
 import * as generalDesCollectivitesTerritorialesL2333_64 from "./General_des_collectivites_territoriales_l2333_64.js"
 import * as openfiscaPsContributionsSociales from "./Openfisca_ps_contributions_sociales.js"
 import * as openfiscaPsContributionsAssisesSpecifiquementAccessoiresSalaire from "./Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire.js"
 import * as openfiscaPsAutresTaxesParticipationsAssisesSalaires from "./Openfisca_ps_autres_taxes_participations_assises_salaires.js"
 import * as openfiscaPsReductionsCotisationsSociales from "./Openfisca_ps_reductions_cotisations_sociales.js"
+import * as agircArrco32 from "./Agirc_arrco_32.js"
+import * as agircArrco35 from "./Agirc_arrco_35.js"
+import * as agircArrco36 from "./Agirc_arrco_36.js"
+import * as agircArrco37 from "./Agirc_arrco_37.js"
+import * as agircArrco38 from "./Agirc_arrco_38.js"
+import * as agircArrcoApec from "./Agirc_arrco_apec.js"
+import * as agircArrcoCirculaireFiche4 from "./Agirc_arrco_circulaire_fiche_4.js"
 import * as securiteSocialeD241_7 from "./Securite_sociale_d241_7.js"
 import * as securiteSocialeL241_13 from "./Securite_sociale_l241_13.js"
-import * as decret2001_1069_1 from "./Decret_2001_1069_1.js"
-import * as decret2002_1374_2 from "./Decret_2002_1374_2.js"
-import * as decret2003_1159_1 from "./Decret_2003_1159_1.js"
-import * as decret2004_1292_1 from "./Decret_2004_1292_1.js"
-import * as arrete2005_12_02_636240_1 from "./Arrete_2005_12_02_636240_1.js"
-import * as arrete2006_11_15_616003_1 from "./Arrete_2006_11_15_616003_1.js"
-import * as arrete2007_10_30_651144_1 from "./Arrete_2007_10_30_651144_1.js"
-import * as decret2008_1394_1 from "./Decret_2008_1394_1.js"
-import * as arrete2009_11_18_334833_1 from "./Arrete_2009_11_18_334833_1.js"
-import * as arrete2010_11_26_140577_1 from "./Arrete_2010_11_26_140577_1.js"
-import * as arrete2011_12_30_060928_1 from "./Arrete_2011_12_30_060928_1.js"
-import * as arrete2011_12_30_060928_2 from "./Arrete_2011_12_30_060928_2.js"
-import * as arrete2012_12_12_805244_1 from "./Arrete_2012_12_12_805244_1.js"
 import * as openfiscaPsCotisationsRegimeAssuranceChomage from "./Openfisca_ps_cotisations_regime_assurance_chomage.js"
 import * as unedic2017_4 from "./Unedic_2017_4.js"
 import * as reglementChomage2019_50_1 from "./Reglement_chomage_2019_50_1.js"
@@ -60,13 +83,7 @@ import * as unedic2024Convention11 from "./Unedic_2024_convention_11.js"
 import * as unedic2024Reglement50_1 from "./Unedic_2024_reglement_50_1.js"
 import * as agsTaux from "./Ags_taux.js"
 import * as openfiscaPsRegimesComplementairesRetraiteSecteurPrive from "./Openfisca_ps_regimes_complementaires_retraite_secteur_prive.js"
-import * as agircArrco35 from "./Agirc_arrco_35.js"
-import * as agircArrco36 from "./Agirc_arrco_36.js"
-import * as agircArrco37 from "./Agirc_arrco_37.js"
-import * as agircArrco38 from "./Agirc_arrco_38.js"
-import * as agircArrcoCirculaireFiche4 from "./Agirc_arrco_circulaire_fiche_4.js"
 import * as prevoyanceCadres1er from "./Prevoyance_cadres_1er.js"
-import * as agircArrcoApec from "./Agirc_arrco_apec.js"
 
 const $P0 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 40, 12, 40, 22, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
 const $P1 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 41, 12, 41, 16, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
@@ -74,9 +91,9 @@ const $P2 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 
 const $P3 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 43, 12, 43, 24, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
 const $P4 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 44, 12, 44, 28, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
 const $P5 = R.pos("accords/agirc_arrco_parametres_apec/article_apec.catala_fr", 45, 12, 45, 20, ["Cotisation Apec recouvrée par les institutions Agirc-Arrco, circulaires Agirc-Arrco des paramètres de l'année, article apec"])
-const $P6 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 36, 10, 36, 19, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P7 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 37, 10, 37, 17, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
-const $P8 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 44, 12, 44, 22, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P6 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 49, 10, 49, 19, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P7 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 50, 10, 50, 17, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
+const $P8 = R.pos("accords/agirc_arrco_circulaire_2019_1_drj/article_fiche_4.catala_fr", 57, 12, 57, 22, ["Circulaire Agirc-Arrco 2019-1-DRJ du 9 janvier 2019, réglementation applicable aux entreprises, article fiche 4"])
 const $P9 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 30, 12, 30, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
 const $P10 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 32, 12, 32, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
 const $P11 = R.pos("codes/textes_non_codifies/arretes/arrete_2005_12_02_636240/article_1.catala_fr", 34, 12, 34, 22, ["Arrêté du 2 décembre 2005 portant fixation du plafond de la sécurité sociale pour 2006, article 1"])
@@ -161,12 +178,12 @@ const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapi
 const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 222, 12, 222, 29, ["Code général des impôts, article 219"])
 const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 223, 12, 223, 29, ["Code général des impôts, article 219"])
 const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 224, 12, 224, 17, ["Code général des impôts, article 219"])
-const $P93 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 47, 12, 47, 22, ["Code de la construction et de l'habitation, article L813-5"])
-const $P94 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 49, 12, 49, 26, ["Code de la construction et de l'habitation, article L813-5"])
-const $P95 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 21, ["Code de la construction et de l'habitation, article L813-5"])
-const $P96 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 52, 12, 52, 16, ["Code de la construction et de l'habitation, article L813-5"])
-const $P97 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 20, ["Code de la construction et de l'habitation, article L813-5"])
-const $P98 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 54, 12, 54, 24, ["Code de la construction et de l'habitation, article L813-5"])
+const $P93 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 51, 12, 51, 22, ["Code de la construction et de l'habitation, article L813-5"])
+const $P94 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 53, 12, 53, 26, ["Code de la construction et de l'habitation, article L813-5"])
+const $P95 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 55, 12, 55, 21, ["Code de la construction et de l'habitation, article L813-5"])
+const $P96 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 56, 12, 56, 16, ["Code de la construction et de l'habitation, article L813-5"])
+const $P97 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 57, 12, 57, 20, ["Code de la construction et de l'habitation, article L813-5"])
+const $P98 = R.pos("codes/code_de_la_construction_et_de_l_habitation/partie_legislative/livre_8/titre_1/chapitre_3/section_2/article_l813_5.catala_fr", 58, 12, 58, 24, ["Code de la construction et de l'habitation, article L813-5"])
 const $P99 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 32, 12, 32, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
 const $P100 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 34, 12, 34, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
 const $P101 = R.pos("codes/textes_non_codifies/decrets/decret_2001_1069/article_1.catala_fr", 36, 12, 36, 22, ["Décret n°2001-1069 du 16 novembre 2001 portant fixation du plafond de la sécurité sociale pour 2002, article 1"])
@@ -239,12 +256,12 @@ const $P167 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decr
 const $P168 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 48, 12, 48, 40, ["Code de la sécurité sociale, article D242-4"])
 const $P169 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 49, 12, 49, 44, ["Code de la sécurité sociale, article D242-4"])
 const $P170 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_1/sous_section_2/paragraphe_2/article_d242_4.catala_fr", 50, 12, 50, 42, ["Code de la sécurité sociale, article D242-4"])
-const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 45, 12, 45, 22, ["Code de la sécurité sociale, article D242-19"])
-const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 46, 12, 46, 26, ["Code de la sécurité sociale, article D242-19"])
-const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 47, 12, 47, 31, ["Code de la sécurité sociale, article D242-19"])
-const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 48, 12, 48, 28, ["Code de la sécurité sociale, article D242-19"])
-const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 49, 12, 49, 32, ["Code de la sécurité sociale, article D242-19"])
-const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 50, 12, 50, 27, ["Code de la sécurité sociale, article D242-19"])
+const $P171 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 82, 12, 82, 22, ["Code de la sécurité sociale, article D242-19"])
+const $P172 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 83, 12, 83, 26, ["Code de la sécurité sociale, article D242-19"])
+const $P173 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 84, 12, 84, 31, ["Code de la sécurité sociale, article D242-19"])
+const $P174 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 85, 12, 85, 28, ["Code de la sécurité sociale, article D242-19"])
+const $P175 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 86, 12, 86, 32, ["Code de la sécurité sociale, article D242-19"])
+const $P176 = R.pos("codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_2/titre_4/chapitre_2/section_7/article_d242_19.catala_fr", 87, 12, 87, 27, ["Code de la sécurité sociale, article D242-19"])
 const $P177 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 87, 12, 87, 22, ["Code de la sécurité sociale, article L136-2"])
 const $P178 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 89, 12, 89, 24, ["Code de la sécurité sociale, article L136-2"])
 const $P179 = R.pos("codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr", 90, 12, 90, 21, ["Code de la sécurité sociale, article L136-2"])
