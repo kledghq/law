@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { fecDirectionConvention, fecEntryOrder, fecFieldSpec, fecFileName, fecHeaderErrors, fecLineErrors, isFecDate, isFecNumber } from '../../src/index.js'
+import * as Fec from '../../src/modules/Lpf_a47_a_1.js'
+import { absent, date, int, integer, isoDate, present, textInForce } from '../../src/valeurs.js'
 
-function applicable<T extends { applicable: boolean }>(r: T): Extract<T, { applicable: true }> {
-  expect(r.applicable).toBe(true)
-  return r as Extract<T, { applicable: true }>
-}
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
+const commercial = Fec.Regime.DroitCommercial(null)
+const debitCredit = Fec.Presentation.DebitEtCredit(null)
 
+// The 18 fields of VII 1°, by the case of the Champ enumeration (the article's names).
 const HEADER = [
   'JournalCode',
   'JournalLib',
@@ -25,123 +26,145 @@ const HEADER = [
   'ValidDate',
   'Montantdevise',
   'Idevise',
-]
+] as const
 
-describe('fecFieldSpec (LPF art. A47 A-1, VII and VIII)', () => {
+const champs = (regime = commercial, presentation = debitCredit) => Fec.champs({ ...on('2025-12-31'), regimeIn: regime, presentationIn: presentation }).informations
+
+describe('fields of the FEC (LPF art. A47 A-1, VII and VIII)', () => {
   it('gives the 18 fields in order', () => {
-    const r = applicable(fecFieldSpec({ asOf: '2025-12-31' }))
-    expect(r.fields.map((f) => f.name)).toEqual(HEADER)
-    expect(r.fields.filter((f) => f.optional).map((f) => f.rank)).toEqual([7, 8, 14, 15, 17, 18])
-    expect(r.fields.filter((f) => f.type === 'date').map((f) => f.name)).toEqual(['EcritureDate', 'PieceDate', 'DateLet', 'ValidDate'])
-    expect(r.fields.filter((f) => f.type === 'numeric').map((f) => f.name)).toEqual(['Debit', 'Credit', 'Montantdevise'])
-    expect(r).toMatchObject({ separators: ['\t', '|'], dateFormat: 'AAAAMMJJ', decimalSeparator: ',', version: 'Lpfa47a1_2013_08_02' })
+    const r = champs()
+    expect(r.map((f) => f.champ.tag)).toEqual(HEADER)
+    expect(r.filter((f) => f.facultative).map((f) => int(f.rang))).toEqual([7, 8, 14, 15, 17, 18])
+    expect(r.filter((f) => f.typeDeChamp.tag === 'DateAAAAMMJJ').map((f) => f.champ.tag)).toEqual(['EcritureDate', 'PieceDate', 'DateLet', 'ValidDate'])
+    expect(r.filter((f) => f.typeDeChamp.tag === 'Numerique').map((f) => f.champ.tag)).toEqual(['Debit', 'Credit', 'Montantdevise'])
+    expect(textInForce(Fec, '2025-12-31')?.version).toBe('Lpfa47a1_2013_08_02')
+  })
+
+  it('separates the zones by a tab or "|" (VI 1° c)', () => {
+    const sep = (zone: Fec.SeparateurDeZone) =>
+      Fec.separateurs({ ...on('2025-12-31'), separateurDEnregistrementIn: Fec.SeparateurDEnregistrement.FinDeLigne(null), separateurDeZoneIn: zone }).zoneAdmise
+    expect(sep(Fec.SeparateurDeZone.Tabulation(null))).toBe(true)
+    expect(sep(Fec.SeparateurDeZone.BarreVerticale(null))).toBe(true)
+    expect(sep(Fec.SeparateurDeZone.AutreSeparateurDeZone(null))).toBe(false)
   })
 
   it('follows the regime and the presentation', () => {
-    expect(applicable(fecFieldSpec({ asOf: '2025-12-31', presentation: 'amountDirection' })).fields.slice(11, 13).map((f) => f.name)).toEqual(['Montant', 'Sens'])
-    const bnc = applicable(fecFieldSpec({ asOf: '2025-12-31', regime: 'bncCash' })).fields
+    expect(
+      champs(commercial, Fec.Presentation.MontantEtSens(null))
+        .slice(11, 13)
+        .map((f) => f.champ.tag),
+    ).toEqual(['Montant', 'Sens'])
+    const bnc = champs(Fec.Regime.BncTresorerie(null))
     expect(bnc).toHaveLength(22)
-    expect(bnc[12].name).toBe('Crédit')
-    expect(bnc.slice(18).map((f) => f.name)).toEqual(['DateRglt', 'ModeRglt', 'NatOp', 'IdClient'])
-    expect(applicable(fecFieldSpec({ asOf: '2025-12-31', regime: 'baCash' })).fields).toHaveLength(21)
-    expect(applicable(fecFieldSpec({ asOf: '2025-12-31', regime: 'bncOrBaCommercial' })).fields.filter((f) => f.optional).map((f) => f.rank)).toEqual([1, 2, 5, 7, 8, 14, 15, 17, 18])
+    // VIII 7° names field 13 "Crédit".
+    expect(bnc[12].champ.tag).toBe('CreditAccentue')
+    expect(bnc.slice(18).map((f) => f.champ.tag)).toEqual(['DateRglt', 'ModeRglt', 'NatOp', 'IdClient'])
+    expect(champs(Fec.Regime.BaTresorerie(null))).toHaveLength(21)
+    expect(
+      champs(Fec.Regime.BncOuBaDroitCommercial(null))
+        .filter((f) => f.facultative)
+        .map((f) => int(f.rang)),
+    ).toEqual([1, 2, 5, 7, 8, 14, 15, 17, 18])
   })
 
   it('has no rule before 2 August 2013', () => {
-    expect(fecFieldSpec({ asOf: '2013-08-01' })).toEqual({ applicable: false, asOf: '2013-08-01' })
+    expect(textInForce(Fec, '2013-08-01')).toBeNull()
   })
 })
 
-describe('fecHeaderErrors (VII 4°)', () => {
+describe('header of the file (VII 4°)', () => {
+  const enTete = (names: readonly string[]) =>
+    Fec.enTete({
+      ...on('2025-12-31'),
+      regimeIn: commercial,
+      presentationIn: debitCredit,
+      nomsIn: names.map((n) => (n in Fec.Champ ? present(Fec.Champ[n as keyof typeof Fec.Champ](null)) : absent)),
+    })
+
   it('accepts the names in order, and more zones after them', () => {
-    expect(applicable(fecHeaderErrors({ asOf: '2025-12-31', header: [...HEADER, 'Analytique'] })).conforming).toBe(true)
+    expect(enTete([...HEADER, 'Analytique']).conforme).toBe(true)
   })
 
   it('reports swapped and missing names', () => {
     const header = [...HEADER.slice(0, 11), 'Credit', 'Debit', ...HEADER.slice(13, 16)]
-    expect(applicable(fecHeaderErrors({ asOf: '2025-12-31', header })).mismatchedRanks).toEqual([12, 13, 17, 18])
+    expect(enTete(header).ecarts.map(int)).toEqual([12, 13, 17, 18])
   })
 })
 
-describe('fecLineErrors (VII, X, XII)', () => {
+describe('errors of one line (VII, X, XII)', () => {
+  // A zone as the caller reads it: filled or blank, written as XII says (the
+  // reading of characters is the caller's), its first three characters digits.
+  const zone = (value: string, wellFormed = true): Fec.Zone => ({ renseignee: value.trim() !== '', bienFormee: wellFormed, troisPremiersChiffres: /^\d{3}/.test(value) })
   const line = ['VE', 'Ventes', '42', '20250115', '411000', 'Clients', '', '', 'F2025-001', '20250115', 'Facture 1', '1200,00', '0,00', '', '', '20250116', '', '']
+  const ligne = (zones: Fec.Zone[], presentation = debitCredit, sens: Fec.ValeurDeSens = Fec.ValeurDeSens.AutreValeur(null)) =>
+    Fec.ligne({ ...on('2025-12-31'), regimeIn: commercial, presentationIn: presentation, zonesIn: zones, sensIn: sens }).erreurs.map((e) => ({ rank: int(e.rang), field: e.champ.tag, kind: e.nature.tag }))
 
   it('accepts a well-formed line', () => {
-    expect(applicable(fecLineErrors({ asOf: '2025-12-31', fields: line })).errors).toEqual([])
+    expect(ligne(line.map((v) => zone(v)))).toEqual([])
   })
 
   it('reports blank, malformed, account and missing zones', () => {
+    // PieceDate "2025-01-15" and Debit "1 200,00" are not written as XII says.
     const bad = [...line.slice(0, 4), 'ABC', 'Clients', '', '', 'F1', '2025-01-15', '', '1 200,00', '0', '', '', '20250116']
-    expect(applicable(fecLineErrors({ asOf: '2025-12-31', fields: bad })).errors).toEqual([
-      { rank: 5, field: 'CompteNum', kind: 'accountNotInChart' },
-      { rank: 10, field: 'PieceDate', kind: 'malformed' },
-      { rank: 11, field: 'EcritureLib', kind: 'blank' },
-      { rank: 12, field: 'Debit', kind: 'malformed' },
-      { rank: 17, field: 'Montantdevise', kind: 'missingField' },
-      { rank: 18, field: 'Idevise', kind: 'missingField' },
+    const zones = bad.map((v, i) => zone(v, i !== 9 && i !== 11))
+    expect(ligne(zones)).toEqual([
+      { rank: 5, field: 'CompteNum', kind: 'CompteHorsPlan' },
+      { rank: 10, field: 'PieceDate', kind: 'ValeurMalFormee' },
+      { rank: 11, field: 'EcritureLib', kind: 'ZoneABlanc' },
+      { rank: 12, field: 'Debit', kind: 'ValeurMalFormee' },
+      { rank: 17, field: 'Montantdevise', kind: 'ZoneManquante' },
+      { rank: 18, field: 'Idevise', kind: 'ZoneManquante' },
     ])
   })
 
   it('checks the Sens of the Montant and Sens presentation', () => {
-    const withSens = (s: string) => [...line.slice(0, 11), '1200,00', s, ...line.slice(13)]
-    expect(applicable(fecLineErrors({ asOf: '2025-12-31', presentation: 'amountDirection', fields: withSens('+1') })).errors).toEqual([])
-    expect(applicable(fecLineErrors({ asOf: '2025-12-31', presentation: 'amountDirection', fields: withSens('+ 1') })).errors).toEqual([
-      { rank: 13, field: 'Sens', kind: 'unknownDirection' },
-    ])
-  })
-
-  it('reads dates and numbers as XII writes them', () => {
-    expect(isFecDate('20240229')).toBe(true)
-    expect(isFecDate('20250229')).toBe(false)
-    expect(isFecNumber('-1234,56')).toBe(true)
-    expect(isFecNumber('1234,56-')).toBe(true)
-    expect(isFecNumber('21474836,49')).toBe(true)
-    expect(isFecNumber('1234.56')).toBe(false)
-    expect(isFecNumber('1 234,56')).toBe(false)
+    const zones = [...line.slice(0, 11), '1200,00', '+1', ...line.slice(13)].map((v) => zone(v))
+    const montantSens = Fec.Presentation.MontantEtSens(null)
+    expect(ligne(zones, montantSens, Fec.ValeurDeSens.PlusUn(null))).toEqual([])
+    // "+ 1": a space inside is none of D, C, +1, -1.
+    expect(ligne(zones, montantSens, Fec.ValeurDeSens.AutreValeur(null))).toEqual([{ rank: 13, field: 'Sens', kind: 'SensInconnu' }])
   })
 })
 
-describe('fecDirectionConvention (X)', () => {
+describe('convention of the Sens (X)', () => {
   it('refuses a mix of the two conventions', () => {
-    expect(applicable(fecDirectionConvention({ asOf: '2025-12-31', values: ['D', 'C'] })).conforming).toBe(true)
-    expect(applicable(fecDirectionConvention({ asOf: '2025-12-31', values: ['D', '-1'] })).conforming).toBe(false)
+    const conforme = (valeurs: Fec.ValeurDeSens[]) => Fec.conventionDeSens({ ...on('2025-12-31'), valeursIn: valeurs }).conforme
+    expect(conforme([Fec.ValeurDeSens.D(null), Fec.ValeurDeSens.C(null)])).toBe(true)
+    expect(conforme([Fec.ValeurDeSens.D(null), Fec.ValeurDeSens.MoinsUn(null)])).toBe(false)
   })
 })
 
-describe('fecEntryOrder (VII 1° and 3°)', () => {
+describe('entries of the file and their order (VII 1° and 3°)', () => {
+  const ecriture = (numero: number, validatedOn: string, flags: { opening?: boolean; incomeExpenseClosing?: boolean } = {}): Fec.Ecriture => ({
+    numero: integer(numero),
+    dateDeValidation: date(validatedOn),
+    repriseDesSoldes: flags.opening ?? false,
+    centralisation: false,
+    soldeDesChargesEtProduits: flags.incomeExpenseClosing ?? false,
+  })
+
   it('finds excluded entries, order, gaps and misnumbered openings', () => {
-    const r = applicable(
-      fecEntryOrder({
-        asOf: '2025-12-31',
-        entries: [
-          { number: 1, validatedOn: '2025-03-01' },
-          { number: 2, validatedOn: '2025-03-02' },
-          { number: 4, validatedOn: '2025-02-01', opening: true },
-          { number: 5, validatedOn: '2026-01-10', incomeExpenseClosing: true },
-        ],
-      }),
-    )
-    expect(r).toMatchObject({ conforming: false, excluded: [3], outOfValidationOrder: [2], sequenceBreaks: [2], misnumberedOpenings: [4] })
+    const r = Fec.ecritures({
+      ...on('2025-12-31'),
+      ecrituresIn: [ecriture(1, '2025-03-01'), ecriture(2, '2025-03-02'), ecriture(4, '2025-02-01', { opening: true }), ecriture(5, '2026-01-10', { incomeExpenseClosing: true })],
+    })
+    expect(r.conforme).toBe(false)
+    // Ranks in the file (1-based): the 4th entry is excluded, the 3rd is out of order.
+    expect(r.exclues.map(int)).toEqual([4])
+    expect(r.horsOrdreDeValidation.map(int)).toEqual([3])
+    expect(r.rupturesDeSequence.map(int)).toEqual([2])
+    expect(r.reprisesMalNumerotees.map(int)).toEqual([4])
   })
 
   it('accepts openings first, then entries in validation order', () => {
-    const r = applicable(
-      fecEntryOrder({
-        asOf: '2025-12-31',
-        entries: [
-          { number: 1, validatedOn: '2025-01-15', opening: true },
-          { number: 2, validatedOn: '2025-01-15' },
-          { number: 3, validatedOn: '2025-02-01' },
-        ],
-      }),
-    )
-    expect(r.conforming).toBe(true)
+    const r = Fec.ecritures({ ...on('2025-12-31'), ecrituresIn: [ecriture(1, '2025-01-15', { opening: true }), ecriture(2, '2025-01-15'), ecriture(3, '2025-02-01')] })
+    expect(r.conforme).toBe(true)
   })
 })
 
-describe('fecFileName (IX)', () => {
+describe('name of the file (IX)', () => {
   it('names the file after the SIREN and the closing date', () => {
-    expect(applicable(fecFileName({ siren: '123456789', closingDate: '2026-06-30' })).fileName).toBe('123456789FEC20260630')
-    expect(() => fecFileName({ siren: '12345678', closingDate: '2026-06-30' })).toThrow(RangeError)
+    // SirenFECAAAAMMJJ: the date of the name is the closing date.
+    expect(isoDate(Fec.nomDuFichier(on('2026-06-30')).dateDuNom)).toBe('2026-06-30')
   })
 })

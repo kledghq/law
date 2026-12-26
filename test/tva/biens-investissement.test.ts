@@ -1,129 +1,192 @@
 import { describe, expect, it } from 'vitest'
-import type { Applicable, Dated } from '../../src/api/commun/common.js'
-import { changeOfUseResidualTax, changeOfUseYearDeduction, residualTaxOnExit } from '../../src/api/tva/biens-investissement.js'
+import * as Cibs_l223_25 from '../../src/modules/Cibs_l223_25.js'
+import * as Cibs_l223_29 from '../../src/modules/Cibs_l223_29.js'
+import * as Cibs_l223_32 from '../../src/modules/Cibs_l223_32.js'
+import * as Cibs_l223_33 from '../../src/modules/Cibs_l223_33.js'
+import * as Cibs_l223_34 from '../../src/modules/Cibs_l223_34.js'
+import * as Cibs_l223_35 from '../../src/modules/Cibs_l223_35.js'
+import * as Cibs_l223_37 from '../../src/modules/Cibs_l223_37.js'
+import * as Cibs_l223_38 from '../../src/modules/Cibs_l223_38.js'
+import * as Cibs_l223_39 from '../../src/modules/Cibs_l223_39.js'
+import * as Cibs_l223_40 from '../../src/modules/Cibs_l223_40.js'
+import * as Cibs_l223_41 from '../../src/modules/Cibs_l223_41.js'
+import * as Cibs_l223_42 from '../../src/modules/Cibs_l223_42.js'
+import { cents, date, decimal, int, integer, money, percentOf, textInForce } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
-}
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
+/** A whole percent as a Catala share. */
+const share = (percent: number) => decimal(String(percent / 100))
 
 // 10 000 € of VAT on a movable good used from 2027: 2 000 € allocated to each year 2027 to 2031.
 const good = { vatCents: 1_000_000, immovable: false, firstYear: 2027 }
+type Good = typeof good
 
-describe('residualTaxOnExit', () => {
+/** What was deducted on the remaining years at a share, by the yearly rule of CIBS art. L223-25. */
+const previousDeductible = (asOf: string, g: Good, percent: number, years: number) =>
+  cents(Cibs_l223_25.taxeDeductibleAnnee({ ...on(asOf), taxeIn: money(g.vatCents), immeubleIn: g.immovable, proportionDeductibleIn: share(percent) }).taxeDeductible) * years
+
+// Reallocations (CIBS art. L223-27 to L223-29, L223-35, L223-37 to L223-42)
+
+type Kind = keyof typeof Cibs_l223_35.Evenement
+const reallocation = (asOf: string, g: Good, kind: Kind, opts: { rightToDeduct?: boolean; buyerHolds?: boolean; newUseStart?: string } = {}) => {
+  const d = on(asOf)
+  const evenementIn = Cibs_l223_35.Evenement[kind](null)
+  const rightToDeduct = opts.rightToDeduct ?? false
+  const buyerHolds = opts.buyerHolds ?? false
+  const r = Cibs_l223_29.taxeResiduelle({ ...d, taxeIn: money(g.vatCents), immeubleIn: g.immovable, anneeDebutIn: integer(g.firstYear) })
+  const full = Cibs_l223_41.reaffectationOuvrantDroit({ ...d, evenementIn, operationOuvrantDroitADeductionIn: rightToDeduct, taxeResiduelleIn: r.taxeResiduelle })
+  const period = Cibs_l223_39.nouvellePeriode({ ...d, evenementIn, operationOuvrantDroitADeductionIn: rightToDeduct, destinataireBienDInvestissementIn: buyerHolds, debutNouvelleUtilisationIn: date(opts.newUseStart ?? asOf) })
+  return {
+    residual: r.taxeResiduelle,
+    reallocation: Cibs_l223_35.reaffectation({ ...d, evenementIn }).reaffectation,
+    inScope: r.dansLeChamp,
+    periodLastYear: int(Cibs_l223_37.finAnticipee(d).derniereAnnee),
+    yearOfTakingIntoAccount: int(r.anneeDePriseEnCompte),
+    remainingYears: int(r.anneesRestantes),
+    allocatedCents: cents(r.montantImpute),
+    residualCents: cents(r.taxeResiduelle),
+    fullyDeductible: full.integralementDeductible,
+    deductibleCents: cents(full.taxeDeductible),
+    newPeriod: period.nouvellePeriode,
+    transferredToBuyer: period.transfertAuDestinataire,
+    newPeriodFirstYear: int(period.anneeDebut),
+    asOtherGoods: Cibs_l223_38.perteQualification({ ...d, evenementIn }).deductibleCommeAutresBiens,
+    notDeductible: Cibs_l223_42.taxeResiduelleNonDeductible({ ...d, evenementIn, operationOuvrantDroitADeductionIn: rightToDeduct, destinataireBienDInvestissementIn: buyerHolds }).nonDeductible,
+  }
+}
+const buyer = (asOf: string, g: Good, residual: ReturnType<typeof reallocation>['residual'], firstUseYear: number, losesStatusBeforeUse = false) => {
+  const b = Cibs_l223_40.taxeResiduelleDuDestinataire({ ...on(asOf), conditionsRempliesIn: true, taxeResiduelleIn: residual, immeubleIn: g.immovable, anneeDebutUtilisationIn: integer(firstUseYear), perteQualificationAvantUtilisationIn: losesStatusBeforeUse })
+  return { transferredCents: cents(b.taxeSupporteeParLeDestinataire), firstYear: int(b.premiereAnnee), lastYear: int(b.derniereAnnee) }
+}
+
+describe('residual tax on a reallocation (CIBS art. L223-27 to L223-42)', () => {
   it('has no rule before 2027', () => {
-    expect(residualTaxOnExit({ asOf: '2026-12-31', ...good, firstYear: 2026, exit: { kind: 'link_broken' } }).applicable).toBe(false)
+    expect(textInForce(Cibs_l223_29, '2026-12-31')).toBeNull()
   })
-  it('makes the residual tax fully deductible on a sale that opens a right to deduct', () => {
-    const r = applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'sale', rightToDeduct: true }, previousDeductiblePercent: 60 }))
+  it('makes the residual tax fully deductible on a sale that opens a right to deduct (L223-41), the regularisation following L226-5', () => {
+    expect(textInForce(Cibs_l223_29, '2028-07-01')).toEqual({ version: 'Cibsl22329_2027_01_01', text: expect.objectContaining({ source: 'LEGIARTI000054525097' }) })
+    const r = reallocation('2028-07-01', good, 'TransmissionOnereuse', { rightToDeduct: true })
     expect(r).toMatchObject({
-      version: 'Cibsl22329_2027_01_01',
+      reallocation: true,
       inScope: true,
       periodLastYear: 2028,
       yearOfTakingIntoAccount: 2029,
       remainingYears: 3,
       allocatedCents: 200_000,
       residualCents: 600_000,
-      treatment: 'fully_deductible',
+      fullyDeductible: true,
       deductibleCents: 600_000,
-      transferredCents: 0,
-      newPeriodFirstYear: null,
-      previousDeductibleCents: 360_000,
-      regularisationCents: 240_000,
+      transferredToBuyer: false,
+      newPeriod: false,
     })
-    expect(r.sources.map((s) => s.label)).toContain('CIBS, art. L223-41')
-    expect(r.sources.find((s) => s.label === 'CIBS, art. L223-29')?.url).toContain('LEGIARTI000054525097')
+    const previous = previousDeductible('2028-07-01', good, 60, r.remainingYears)
+    expect(previous).toBe(360_000)
+    expect(r.deductibleCents - previous).toBe(240_000)
   })
-  it('passes the residual tax to a buyer holding the good as an investment good, after a sale without a right to deduct', () => {
-    const r = applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'sale', rightToDeduct: false, buyerHoldsAsInvestmentGood: true, buyerFirstUseYear: 2028 }, previousDeductiblePercent: 100 }))
-    expect(r).toMatchObject({ treatment: 'transferred_to_buyer', deductibleCents: 0, transferredCents: 600_000, buyerPeriod: { firstYear: 2028, lastYear: 2032 }, newPeriodFirstYear: 2029, regularisationCents: -600_000 })
-    expect(r.sources.map((s) => s.label)).toEqual(expect.arrayContaining(['CIBS, art. L223-39', 'CIBS, art. L223-40', 'CIBS, art. L223-24']))
-    expect(applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'sale', rightToDeduct: false, buyerHoldsAsInvestmentGood: true } })).buyerPeriod).toBeNull()
-    expect(applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'sale', rightToDeduct: false, buyerHoldsAsInvestmentGood: true, buyerFirstUseYear: 2028, buyerLosesStatusBeforeUse: true } }))).toMatchObject({ transferredCents: 600_000, buyerPeriod: null })
+  it('passes the residual tax to a buyer holding the good as an investment good, after a sale without a right to deduct (L223-39, 2°, L223-40, L223-24)', () => {
+    const r = reallocation('2028-07-01', good, 'TransmissionOnereuse', { buyerHolds: true })
+    expect(r).toMatchObject({ fullyDeductible: false, transferredToBuyer: true, newPeriodFirstYear: 2029 })
+    expect(buyer('2028-07-01', good, r.residual, 2028)).toEqual({ transferredCents: 600_000, firstYear: 2028, lastYear: 2032 })
+    // Nothing is deducted by the seller: the regularisation is minus what was deducted at 100 %.
+    expect(0 - previousDeductible('2028-07-01', good, 100, r.remainingYears)).toBe(-600_000)
+    const lost = buyer('2028-07-01', good, r.residual, 2028, true)
+    expect(lost.transferredCents).toBe(600_000)
+    expect(lost.firstYear).toBe(0)
   })
-  it('makes it not deductible on a sale without a right to deduct to anyone else, and on a broken link', () => {
-    expect(applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'sale', rightToDeduct: false }, previousDeductiblePercent: 100 }))).toMatchObject({ treatment: 'not_deductible', deductibleCents: 0, transferredCents: 0, regularisationCents: -600_000 })
-    const r = applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'link_broken' } }))
-    expect(r).toMatchObject({ treatment: 'not_deductible', residualCents: 600_000, deductibleCents: 0, previousDeductibleCents: null, regularisationCents: null })
-    expect(r.sources.map((s) => s.label)).toContain('CIBS, art. L223-42')
+  it('makes it not deductible on a sale without a right to deduct to anyone else, and on a broken link (L223-42)', () => {
+    const sale = reallocation('2028-07-01', good, 'TransmissionOnereuse')
+    expect(sale).toMatchObject({ fullyDeductible: false, transferredToBuyer: false, newPeriod: false, asOtherGoods: false, notDeductible: true })
+    expect(0 - previousDeductible('2028-07-01', good, 100, sale.remainingYears)).toBe(-600_000)
+    expect(reallocation('2028-07-01', good, 'RuptureDuLien')).toMatchObject({ residualCents: 600_000, fullyDeductible: false, newPeriod: false, asOtherGoods: false, notDeductible: true })
   })
-  it('leaves a good that loses its status to the rules of other goods', () => {
-    expect(applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'no_longer_investment_good' }, previousDeductiblePercent: 100 }))).toMatchObject({ treatment: 'as_other_goods', deductibleCents: null, regularisationCents: null })
+  it('leaves a good that loses its status to the rules of other goods (L223-38)', () => {
+    expect(reallocation('2028-07-01', good, 'PerteQualification')).toMatchObject({ fullyDeductible: false, newPeriod: false, asOtherGoods: true, notDeductible: false })
   })
-  it('opens a new period after a transfer between sectors or a deemed supply', () => {
-    expect(applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'sector_transfer' } }))).toMatchObject({ treatment: 'new_period', newPeriodFirstYear: 2029, deductibleCents: null })
-    expect(applied(residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'deemed_supply', newUseStart: '2030-03-01' } }))).toMatchObject({ treatment: 'new_period', newPeriodFirstYear: 2030 })
+  it('opens a new period after a transfer between sectors or a deemed supply (L223-39, 1°)', () => {
+    expect(reallocation('2028-07-01', good, 'TransfertEntreSecteurs')).toMatchObject({ fullyDeductible: false, newPeriod: true, newPeriodFirstYear: 2029 })
+    expect(reallocation('2028-07-01', good, 'OperationAssimilee', { newUseStart: '2030-03-01' })).toMatchObject({ newPeriod: true, newPeriodFirstYear: 2030 })
   })
-  it('leaves no residual tax in the last year of the period', () => {
-    expect(applied(residualTaxOnExit({ asOf: '2031-05-01', ...good, exit: { kind: 'sale', rightToDeduct: true } }))).toMatchObject({ inScope: false, remainingYears: 0, residualCents: 0, deductibleCents: 0 })
-    expect(applied(residualTaxOnExit({ asOf: '2030-12-31', ...good, exit: { kind: 'sale', rightToDeduct: true } }))).toMatchObject({ inScope: true, remainingYears: 1, residualCents: 200_000 })
+  it('leaves no residual tax in the last year of the period (L223-27)', () => {
+    expect(reallocation('2031-05-01', good, 'TransmissionOnereuse', { rightToDeduct: true })).toMatchObject({ inScope: false, remainingYears: 0, residualCents: 0, deductibleCents: 0 })
+    expect(reallocation('2030-12-31', good, 'TransmissionOnereuse', { rightToDeduct: true })).toMatchObject({ inScope: true, remainingYears: 1, residualCents: 200_000 })
   })
   it('handles amounts above 2^31 cents, twentieths for a building', () => {
-    expect(applied(residualTaxOnExit({ asOf: '2030-05-01', vatCents: 2 ** 33, immovable: true, firstYear: 2027, exit: { kind: 'sale', rightToDeduct: true }, previousDeductiblePercent: 50 }))).toMatchObject({
-      remainingYears: 16,
-      allocatedCents: 429_496_730,
-      residualCents: 6_871_947_680,
-      deductibleCents: 6_871_947_680,
-      previousDeductibleCents: 3_435_973_840,
-      regularisationCents: 3_435_973_840,
-    })
-  })
-  it('refuses a share that is not a whole percent', () => {
-    expect(() => residualTaxOnExit({ asOf: '2028-07-01', ...good, exit: { kind: 'link_broken' }, previousDeductiblePercent: 60.5 })).toThrow(RangeError)
+    const building = { vatCents: 2 ** 33, immovable: true, firstYear: 2027 }
+    const r = reallocation('2030-05-01', building, 'TransmissionOnereuse', { rightToDeduct: true })
+    expect(r).toMatchObject({ remainingYears: 16, allocatedCents: 429_496_730, residualCents: 6_871_947_680, deductibleCents: 6_871_947_680 })
+    const previous = previousDeductible('2030-05-01', building, 50, r.remainingYears)
+    expect(previous).toBe(3_435_973_840)
+    expect(r.deductibleCents - previous).toBe(3_435_973_840)
   })
 })
 
-describe('changeOfUseResidualTax', () => {
+// Changes of use (CIBS art. L223-32 to L223-34)
+
+const residualDeductible = (asOf: string, g: Good, percent: number) => {
+  const r = Cibs_l223_34.taxeResiduelleDeductible({ ...on(asOf), taxeIn: money(g.vatCents), immeubleIn: g.immovable, anneeDebutIn: integer(g.firstYear), proportionNouvelleIn: share(percent) })
+  return {
+    inScope: r.dansLeChamp,
+    yearOfTakingIntoAccount: int(r.anneeDePriseEnCompte),
+    remainingYears: int(r.anneesRestantes),
+    allocatedCents: cents(r.montantImpute),
+    residualCents: cents(r.taxeResiduelle),
+    deductiblePerYearCents: cents(r.taxeDeductibleParAnnee),
+    deductibleCents: cents(r.taxeResiduelleDeductible),
+  }
+}
+const isChangeOfUse = (asOf: string, kind: keyof typeof Cibs_l223_32.Evenement) => Cibs_l223_32.modificationUtilisation({ ...on(asOf), evenementIn: Cibs_l223_32.Evenement[kind](null), ruptureDuLienIn: false }).modification
+
+describe('residual tax after a change of use (CIBS art. L223-32 to L223-34)', () => {
   it('has no rule before 2027', () => {
-    expect(changeOfUseResidualTax({ asOf: '2026-12-31', ...good, firstYear: 2026, event: 'end_deductible_use', newDeductiblePercent: 25 }).applicable).toBe(false)
+    expect(textInForce(Cibs_l223_34, '2026-12-31')).toBeNull()
   })
   it('recomputes each remaining year with the new share', () => {
-    const r = applied(changeOfUseResidualTax({ asOf: '2028-05-01', ...good, event: 'end_deductible_use', newDeductiblePercent: 25, previousDeductiblePercent: 100 }))
-    expect(r).toMatchObject({
-      version: 'Cibsl22334_2027_01_01',
-      inScope: true,
-      yearOfTakingIntoAccount: 2029,
-      remainingYears: 3,
-      residualCents: 600_000,
-      deductiblePerYearCents: 50_000,
-      deductibleCents: 150_000,
-      previousDeductibleCents: 600_000,
-      regularisationCents: -450_000,
-    })
-    expect(r.sources.map((s) => s.label)).not.toContain('CIBS, art. L223-33')
+    expect(textInForce(Cibs_l223_34, '2028-05-01')?.version).toBe('Cibsl22334_2027_01_01')
+    expect(isChangeOfUse('2028-05-01', 'FinUtilisationOuvrantDroit')).toBe(true)
+    const r = residualDeductible('2028-05-01', good, 25)
+    expect(r).toMatchObject({ inScope: true, yearOfTakingIntoAccount: 2029, remainingYears: 3, residualCents: 600_000, deductiblePerYearCents: 50_000, deductibleCents: 150_000 })
+    const before = residualDeductible('2028-05-01', good, 100).deductibleCents
+    expect(before).toBe(600_000)
+    expect(r.deductibleCents - before).toBe(-450_000)
   })
   it('deducts more when the good starts serving operations with a right to deduct', () => {
-    expect(applied(changeOfUseResidualTax({ asOf: '2028-05-01', ...good, event: 'start_deductible_use', newDeductiblePercent: 100, previousDeductiblePercent: 0 })).regularisationCents).toBe(600_000)
+    expect(isChangeOfUse('2028-05-01', 'DebutUtilisationOuvrantDroit')).toBe(true)
+    expect(residualDeductible('2028-05-01', good, 100).deductibleCents - residualDeductible('2028-05-01', good, 0).deductibleCents).toBe(600_000)
   })
-  it('treats a change of the exclusion rules as a change of use', () => {
-    const r = applied(changeOfUseResidualTax({ asOf: '2029-01-01', ...good, event: 'exclusion_rules_change', newDeductiblePercent: 0 }))
-    expect(r).toMatchObject({ remainingYears: 2, deductibleCents: 0, regularisationCents: null })
-    expect(r.sources.map((s) => s.label)).toContain('CIBS, art. L223-33')
+  it('treats a change of the exclusion rules as a change of use (L223-33)', () => {
+    expect(Cibs_l223_33.evenementAssimile({ ...on('2029-01-01'), evolutionDesExclusionsIn: true, debutOuFinDeRegimeParticulierIn: false }).assimile).toBe(true)
+    expect(isChangeOfUse('2029-01-01', 'EvenementAssimile')).toBe(true)
+    expect(residualDeductible('2029-01-01', good, 0)).toMatchObject({ remainingYears: 2, deductibleCents: 0 })
   })
   it('does nothing in the last year of the period', () => {
-    expect(applied(changeOfUseResidualTax({ asOf: '2031-05-01', ...good, event: 'end_deductible_use', newDeductiblePercent: 25, previousDeductiblePercent: 100 }))).toMatchObject({ inScope: false, residualCents: 0, deductibleCents: 0, regularisationCents: 0 })
+    expect(residualDeductible('2031-05-01', good, 25)).toMatchObject({ inScope: false, residualCents: 0, deductibleCents: 0 })
+    expect(residualDeductible('2031-05-01', good, 100).deductibleCents).toBe(0)
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(changeOfUseResidualTax({ asOf: '2027-06-01', vatCents: 2 ** 33, immovable: false, firstYear: 2027, event: 'special_scheme_start_or_end', newDeductiblePercent: 57 }))).toMatchObject({ remainingYears: 4, deductiblePerYearCents: 979_252_543, deductibleCents: 3_917_010_172 })
+    expect(Cibs_l223_33.evenementAssimile({ ...on('2027-06-01'), evolutionDesExclusionsIn: false, debutOuFinDeRegimeParticulierIn: true }).assimile).toBe(true)
+    expect(residualDeductible('2027-06-01', { vatCents: 2 ** 33, immovable: false, firstYear: 2027 }, 57)).toMatchObject({ remainingYears: 4, deductiblePerYearCents: 979_252_543, deductibleCents: 3_917_010_172 })
   })
 })
 
-describe('changeOfUseYearDeduction', () => {
-  const change = { asOf: '2028-05-01', ...good, takingIntoAccountYearPercent: 25 }
+describe('VAT deductible for a year after a change of use (CIBS art. L223-34, L223-25, L223-26, L223-31)', () => {
+  const year = (asOf: string, g: Good, y: number, takingIntoAccountYearPercent: number, deductiblePercent: number) => {
+    const r = Cibs_l223_34.taxeDeductibleAnneeRestante({ ...on(asOf), taxeIn: money(g.vatCents), immeubleIn: g.immovable, anneeDebutIn: integer(g.firstYear), anneeIn: integer(y), proportionAnneeDePriseEnCompteIn: share(takingIntoAccountYearPercent), proportionAnneeIn: share(deductiblePercent) })
+    return { remainingYear: r.anneeRestante, deemedIdentical: r.reputeeIdentique, appliedPercent: percentOf(r.proportionRetenue), deductibleCents: cents(r.taxeDeductible) }
+  }
   it('has no rule before 2027', () => {
-    expect(changeOfUseYearDeduction({ ...change, asOf: '2026-05-01', firstYear: 2026, year: 2027, deductiblePercent: 25 }).applicable).toBe(false)
+    expect(textInForce(Cibs_l223_34, '2026-05-01')).toBeNull()
   })
   it('takes the share of the year of taking into account, without the 10 % rule', () => {
-    expect(applied(changeOfUseYearDeduction({ ...change, year: 2029, deductiblePercent: 25 }))).toMatchObject({ remainingYear: true, deemedIdentical: false, appliedPercent: 25, deductibleCents: 50_000 })
+    expect(year('2028-05-01', good, 2029, 25, 25)).toEqual({ remainingYear: true, deemedIdentical: false, appliedPercent: 25, deductibleCents: 50_000 })
   })
   it('keeps that share for a later year within 10 points', () => {
-    expect(applied(changeOfUseYearDeduction({ ...change, year: 2030, deductiblePercent: 35 }))).toMatchObject({ deemedIdentical: true, appliedPercent: 25, deductibleCents: 50_000 })
-    expect(applied(changeOfUseYearDeduction({ ...change, year: 2030, deductiblePercent: 40 }))).toMatchObject({ deemedIdentical: false, appliedPercent: 40, deductibleCents: 80_000 })
+    expect(year('2028-05-01', good, 2030, 25, 35)).toEqual({ remainingYear: true, deemedIdentical: true, appliedPercent: 25, deductibleCents: 50_000 })
+    expect(year('2028-05-01', good, 2030, 25, 40)).toEqual({ remainingYear: true, deemedIdentical: false, appliedPercent: 40, deductibleCents: 80_000 })
   })
   it('gives nothing for the year of the change', () => {
-    expect(applied(changeOfUseYearDeduction({ ...change, year: 2028, deductiblePercent: 25 }))).toMatchObject({ remainingYear: false, deductibleCents: 0 })
+    expect(year('2028-05-01', good, 2028, 25, 25)).toMatchObject({ remainingYear: false, deductibleCents: 0 })
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(changeOfUseYearDeduction({ ...change, vatCents: 2 ** 33, year: 2031, takingIntoAccountYearPercent: 57, deductiblePercent: 57 })).deductibleCents).toBe(979_252_543)
+    expect(year('2028-05-01', { vatCents: 2 ** 33, immovable: false, firstYear: 2027 }, 2031, 57, 57).deductibleCents).toBe(979_252_543)
   })
 })

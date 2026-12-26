@@ -1,31 +1,34 @@
 import { describe, expect, it } from 'vitest'
-import type { Applicable, Dated } from '../../src/api/commun/common.js'
-import { corporateTaxReturnDue } from '../../src/index.js'
+import * as Cgi_223 from '../../src/modules/Cgi_223.js'
+import { date, int, isoDate, textInForce } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
+const dueDate = (closing: string) => isoDate(Cgi_223.delaiDeclaration({ dateAppreciationIn: date(closing) }).dateLimite)
+const version = (closing: string) => textInForce(Cgi_223, closing)?.version
+/** The delays of the wording in force on the closing: months after it, and the rank of the working day after 1 May (0 when there is no 1 May rule). */
+function delays(closing: string) {
+  const p = Cgi_223.parametresDelai({ dateAppreciationIn: date(closing) })
+  return { monthsAfterClosing: int(p.delaiMois), workingDayAfterMay1: p.regleDu1erMai ? int(p.rangJourOuvre) : 0 }
 }
-const eur = (n: number) => Math.round(n * 100)
-const TWO_POW_31 = 2 ** 31
 
-describe('corporateTaxReturnDue before 2009 (CGI art. 223, 1)', () => {
+describe('return of the IS due before 2009 (CGI art. 223, 1)', () => {
   it('gives three months after the closing, 31 March for 31 December', () => {
-    expect(applied(corporateTaxReturnDue('2008-12-31'))).toMatchObject({ dueDate: '2009-03-31', version: 'Cgi223_1999_03_31' })
-    expect(applied(corporateTaxReturnDue('2005-06-30')).dueDate).toBe('2005-09-30')
-    expect(applied(corporateTaxReturnDue('1999-03-30')).version).toBe('Cgi223_1983_12_30')
-    expect(applied(corporateTaxReturnDue('1999-03-31')).version).toBe('Cgi223_1999_03_31')
+    expect(dueDate('2008-12-31')).toBe('2009-03-31')
+    expect(version('2008-12-31')).toBe('Cgi223_1999_03_31')
+    expect(dueDate('2005-06-30')).toBe('2005-09-30')
+    expect(version('1999-03-30')).toBe('Cgi223_1983_12_30')
+    expect(version('1999-03-31')).toBe('Cgi223_1999_03_31')
   })
   it('switches to the second working day of May from closings of 2009', () => {
-    expect(applied(corporateTaxReturnDue('2009-12-31')).version).toBe('Cgi223_2009_01_01')
+    expect(version('2009-12-31')).toBe('Cgi223_2009_01_01')
   })
   it('gives the delays as values: three months, second working day after 1 May from 2009', () => {
-    expect(applied(corporateTaxReturnDue('2008-12-31'))).toMatchObject({ monthsAfterClosing: 3, workingDayAfterMay1: 0 })
-    expect(applied(corporateTaxReturnDue('2009-01-01'))).toMatchObject({ monthsAfterClosing: 3, workingDayAfterMay1: 2 })
-    expect(applied(corporateTaxReturnDue('2026-12-13'))).toMatchObject({ monthsAfterClosing: 3, workingDayAfterMay1: 2, dueDate: '2027-03-13' })
+    expect(delays('2008-12-31')).toEqual({ monthsAfterClosing: 3, workingDayAfterMay1: 0 })
+    expect(delays('2009-01-01')).toEqual({ monthsAfterClosing: 3, workingDayAfterMay1: 2 })
+    expect(delays('2026-12-13')).toEqual({ monthsAfterClosing: 3, workingDayAfterMay1: 2 })
+    expect(dueDate('2026-12-13')).toBe('2027-03-13')
   })
   it('has no rule before 30 December 1983', () => {
-    expect(corporateTaxReturnDue('1983-12-29')).toEqual({ applicable: false, asOf: '1983-12-29' })
-    expect(applied(corporateTaxReturnDue('1983-12-30')).dueDate).toBe('1984-03-30')
+    expect(textInForce(Cgi_223, '1983-12-29')).toBeNull()
+    expect(dueDate('1983-12-30')).toBe('1984-03-30')
   })
 })

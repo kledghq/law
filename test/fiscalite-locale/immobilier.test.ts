@@ -1,239 +1,392 @@
 import { describe, expect, it } from 'vitest'
-import type { Applicable, Dated } from '../../src/api/commun/common.js'
-import {
-  housingOccupancyDeclaration,
-  housingOccupancyFine,
-  idfOfficeTax,
-  propertyChangeDeclaration,
-  propertyDeclarationFine,
-  propertyTaxLiability,
-  realEstateTax3Percent,
-  rollTaxLatePayment,
-  secondHomeTaxScope,
-  vacantDwellingTax,
-} from '../../src/index.js'
+import * as Cgi_1400 from '../../src/modules/Cgi_1400.js'
+import * as Cgi_1406 from '../../src/modules/Cgi_1406.js'
+import * as Cgi_1407 from '../../src/modules/Cgi_1407.js'
+import * as Cgi_1415 from '../../src/modules/Cgi_1415.js'
+import * as Cgi_1418 from '../../src/modules/Cgi_1418.js'
+import * as Cgi_1729_c from '../../src/modules/Cgi_1729_c.js'
+import * as Cgi_1730 from '../../src/modules/Cgi_1730.js'
+import * as Cgi_1770_terdecies from '../../src/modules/Cgi_1770_terdecies.js'
+import * as Cgi_231_ter from '../../src/modules/Cgi_231_ter.js'
+import * as Cgi_232 from '../../src/modules/Cgi_232.js'
+import * as Cgi_990_d from '../../src/modules/Cgi_990_d.js'
+import * as Cgi_990_e from '../../src/modules/Cgi_990_e.js'
+import * as Cgi_990_f from '../../src/modules/Cgi_990_f.js'
+import * as Pcg_1214_44 from '../../src/modules/Pcg_1214_44.js'
+import { UNIT, cents, date, decimal, decimalOf, int, integer, isoDate, money, percentOf, textInForce } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
-}
 const TWO_POW_31 = 2 ** 31
 
-describe('propertyTaxLiability (CGI art. 1400, 1415)', () => {
+describe('taxes foncieres: who owes them (CGI art. 1400, 1415)', () => {
+  const liability = (year: number, situation: Cgi_1400.Situation, heldFrom: string, heldUntil?: string) =>
+    Cgi_1415.redevableDeLAnnee({
+      dateAppreciationIn: date(`${year}-01-01`), debutDetentionIn: date(heldFrom), detentionTermineeIn: heldUntil !== undefined,
+      finDetentionIn: date(heldUntil ?? heldFrom), situationIn: situation,
+    })
+  const owner = Cgi_1400.Situation.Proprietaire(UNIT)
+  // The company is liable when it is taxed for the whole year (1415) and its right makes it the debtor (1400).
+  const liable = (r: Cgi_1415.RedevableDeLAnnee) => r.imposePourLAnneeEntiere && r.redevable
+
   it('has no rule before the version of 1400 held (2017-03-02)', () => {
-    expect(propertyTaxLiability({ year: 2017, right: 'owner', heldFrom: '2010-01-01' })).toEqual({ applicable: false, asOf: '2017-01-01' })
+    expect(textInForce(Cgi_1400, '2017-01-01')).toBeNull()
   })
-  it('charges the owner on 1 January for the whole year, on 63512 by 447', () => {
-    const r = applied(propertyTaxLiability({ year: 2026, right: 'owner', heldFrom: '2020-05-01', heldUntil: '2026-03-01' }))
-    expect(r).toMatchObject({ factsOn: '2026-01-01', heldOnJanuary1: true, liable: true, forItsShare: false, version: 'Cgi1400_2017_03_02' })
-    expect(r.chargeAccount.number).toBe('63512')
-    expect(r.creditAccount.number).toBe('447')
-    expect(r.sources.map((s) => s.url).join(' ')).toContain('LEGIARTI000034110958')
-    expect(r.sources.map((s) => s.url).join(' ')).toContain('LEGIARTI000051219169')
+  it('charges the owner on 1 January for the whole year, on 63512 by 447 (PCG art. 1214-44)', () => {
+    const d = date('2026-01-01')
+    const f = Cgi_1415.faitsAuPremierJanvier({ dateAppreciationIn: d, debutDetentionIn: date('2020-05-01'), detentionTermineeIn: true, finDetentionIn: date('2026-03-01') })
+    expect(isoDate(f.dateDesFaits)).toBe('2026-01-01')
+    expect(f.detenuAuPremierJanvier).toBe(true)
+    const r = liability(2026, owner, '2020-05-01', '2026-03-01')
+    expect(liable(r)).toBe(true)
+    expect(r.pourSaPart).toBe(false)
+    expect(textInForce(Cgi_1400, '2026-01-01')?.version).toBe('Cgi1400_2017_03_02')
+    expect(textInForce(Cgi_1400, '2026-01-01')?.text?.source).toBe('LEGIARTI000034110958')
+    expect(textInForce(Cgi_1415, '2026-01-01')?.text?.source).toBe('LEGIARTI000051219169')
+    const accounts = Pcg_1214_44.autresImpots({ impotIn: Pcg_1214_44.AutreImpot.TaxesFoncieres(UNIT) })
+    expect(int(accounts.compteDeCharge)).toBe(63512)
+    expect(int(accounts.compteCredite)).toBe(447)
   })
   it('is the buyer on 1 January, not a buyer of 2 January nor a seller of 1 January', () => {
-    expect(applied(propertyTaxLiability({ year: 2026, right: 'owner', heldFrom: '2026-01-01' })).liable).toBe(true)
-    expect(applied(propertyTaxLiability({ year: 2026, right: 'owner', heldFrom: '2026-01-02' })).liable).toBe(false)
-    expect(applied(propertyTaxLiability({ year: 2026, right: 'owner', heldFrom: '2020-01-01', heldUntil: '2026-01-01' })).liable).toBe(false)
+    expect(liable(liability(2026, owner, '2026-01-01'))).toBe(true)
+    expect(liable(liability(2026, owner, '2026-01-02'))).toBe(false)
+    expect(liable(liability(2026, owner, '2020-01-01', '2026-01-01'))).toBe(false)
   })
-  it('follows the right: usufruct, real-right leases, fiducie, copropriété', () => {
-    const at = (right: Parameters<typeof propertyTaxLiability>[0]['right']) => applied(propertyTaxLiability({ year: 2026, right, heldFrom: '2020-01-01' }))
-    expect(at('bareOwner').liable).toBe(false)
-    expect(at('usufructuary').liable).toBe(true)
-    expect(at('lessorUnderRealRightLease').liable).toBe(false)
-    expect(at('lesseeUnderRealRightLease').liable).toBe(true)
-    expect(at('trustSettlor').liable).toBe(false)
-    expect(at('trustee').liable).toBe(true)
-    expect(at('coownershipCompany').liable).toBe(false)
-    expect(at('coownershipCompanyMember')).toMatchObject({ liable: true, forItsShare: true })
+  it('follows the right: usufruct, real-right leases, fiducie, copropriete', () => {
+    const at = (s: Cgi_1400.Situation) => liability(2026, s, '2020-01-01')
+    const S = Cgi_1400.Situation
+    expect(liable(at(S.NuProprietaire(UNIT)))).toBe(false)
+    expect(liable(at(S.Usufruitier(UNIT)))).toBe(true)
+    expect(liable(at(S.ProprietaireBailleurDroitReel(UNIT)))).toBe(false)
+    expect(liable(at(S.PreneurOuTitulaireDroitReel(UNIT)))).toBe(true)
+    expect(liable(at(S.ConstituantFiducie(UNIT)))).toBe(false)
+    expect(liable(at(S.Fiduciaire(UNIT)))).toBe(true)
+    expect(liable(at(S.SocieteCopropriete(UNIT)))).toBe(false)
+    const member = at(S.MembreSocieteCopropriete(UNIT))
+    expect(liable(member)).toBe(true)
+    expect(member.pourSaPart).toBe(true)
   })
 })
 
-describe('rollTaxLatePayment (CGI art. 1730)', () => {
+describe('late payment of a tax assessed by roll (CGI art. 1730)', () => {
+  const I = Cgi_1730.Impot
+  const late = (impot: Cgi_1730.Impot, year: number, assessedOn: string, unpaidCents = 0, paidOn?: string, alreadySurcharged = false) =>
+    Cgi_1730.majoration({
+      dateAppreciationIn: date(assessedOn), impotIn: impot, anneeImpositionIn: integer(year), sommeImpayeeIn: money(unpaidCents),
+      datePaiementIn: date(paidOn ?? assessedOn), dejaMajoree1729GIn: alreadySurcharged,
+    })
   it('has no rule before 2019', () => {
-    expect(rollTaxLatePayment({ tax: 'propertyTax', year: 2018, assessedOn: '2018-12-31' })).toEqual({ applicable: false, asOf: '2018-12-31' })
+    expect(textInForce(Cgi_1730, '2018-12-31')).toBeNull()
   })
   it('gives 15 October for a roll of 31 August, and 10 % after it', () => {
-    const r = applied(rollTaxLatePayment({ tax: 'propertyTax', year: 2026, assessedOn: '2026-08-31', unpaidCents: 123_456, paidOn: '2026-10-16' }))
-    expect(r).toMatchObject({ concerned: true, lastDayWithoutSurcharge: '2026-10-15', ratePercent: 10, surchargeCents: 12_346, version: 'Cgi1730_2025_02_16' })
-    expect(applied(rollTaxLatePayment({ tax: 'propertyTax', year: 2026, assessedOn: '2026-08-31', unpaidCents: 123_456, paidOn: '2026-10-15' })).surchargeCents).toBe(0)
+    const r = late(I.TaxesFoncieres(UNIT), 2026, '2026-08-31', 123_456, '2026-10-16')
+    expect(r.concerne).toBe(true)
+    expect(isoDate(r.dernierJourSansMajoration)).toBe('2026-10-15')
+    expect(percentOf(r.taux)).toBe(10)
+    expect(cents(r.majoration)).toBe(12_346)
+    expect(textInForce(Cgi_1730, '2026-08-31')?.version).toBe('Cgi1730_2025_02_16')
+    expect(cents(late(I.TaxesFoncieres(UNIT), 2026, '2026-08-31', 123_456, '2026-10-15').majoration)).toBe(0)
   })
   it('never surcharges before 15 September for a tax of the year of the roll', () => {
-    expect(applied(rollTaxLatePayment({ tax: 'housingTax', year: 2026, assessedOn: '2026-06-30' })).lastDayWithoutSurcharge).toBe('2026-09-14')
-    expect(applied(rollTaxLatePayment({ tax: 'propertyTax', year: 2025, assessedOn: '2026-06-30' })).lastDayWithoutSurcharge).toBe('2026-08-14')
+    expect(isoDate(late(I.TaxeHabitation(UNIT), 2026, '2026-06-30').dernierJourSansMajoration)).toBe('2026-09-14')
+    expect(isoDate(late(I.TaxesFoncieres(UNIT), 2025, '2026-06-30').dernierJourSansMajoration)).toBe('2026-08-14')
   })
   it('switches version on 2023-01-01 and 2025-02-16', () => {
-    expect(applied(rollTaxLatePayment({ tax: 'propertyTax', year: 2022, assessedOn: '2022-12-31' })).version).toBe('Cgi1730_2019_01_01')
-    expect(applied(rollTaxLatePayment({ tax: 'propertyTax', year: 2023, assessedOn: '2023-01-01' })).version).toBe('Cgi1730_2023_01_01')
-    expect(applied(rollTaxLatePayment({ tax: 'propertyTax', year: 2025, assessedOn: '2025-02-16' })).version).toBe('Cgi1730_2025_02_16')
+    expect(textInForce(Cgi_1730, '2022-12-31')?.version).toBe('Cgi1730_2019_01_01')
+    expect(textInForce(Cgi_1730, '2023-01-01')?.version).toBe('Cgi1730_2023_01_01')
+    expect(textInForce(Cgi_1730, '2025-02-16')?.version).toBe('Cgi1730_2025_02_16')
   })
   it('does not apply to other taxes nor to sums surcharged under 1729 G', () => {
-    expect(applied(rollTaxLatePayment({ tax: 'other', year: 2026, assessedOn: '2026-08-31', unpaidCents: 10_000, paidOn: '2026-12-01' }))).toMatchObject({ concerned: false, surchargeCents: 0 })
-    expect(applied(rollTaxLatePayment({ tax: 'propertyTax', year: 2026, assessedOn: '2026-08-31', unpaidCents: 10_000, paidOn: '2026-12-01', alreadySurcharged: true })).surchargeCents).toBe(0)
+    const other = late(I.AutreImpot(UNIT), 2026, '2026-08-31', 10_000, '2026-12-01')
+    expect(other.concerne).toBe(false)
+    expect(cents(other.majoration)).toBe(0)
+    expect(cents(late(I.TaxesFoncieres(UNIT), 2026, '2026-08-31', 10_000, '2026-12-01', true).majoration)).toBe(0)
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(rollTaxLatePayment({ tax: 'assimilated', year: 2026, assessedOn: '2026-08-31', unpaidCents: 3_000_000_010, paidOn: '2026-12-01' })).surchargeCents).toBe(300_000_001)
+    expect(cents(late(I.ImpositionRecouvreeCommeLesPrecedentes(UNIT), 2026, '2026-08-31', 3_000_000_010, '2026-12-01').majoration)).toBe(300_000_001)
   })
 })
 
-describe('housingOccupancyDeclaration and housingOccupancyFine (CGI art. 1418, 1770 terdecies)', () => {
+describe('occupation of dwellings and its fine (CGI art. 1418, 1770 terdecies)', () => {
+  // The declaration of a year is read on 30 June, its last day.
+  const declaration = (year: number, owns: boolean, declaredBefore: boolean, changed: boolean, delegated = false) =>
+    Cgi_1418.declaration({
+      dateAppreciationIn: date(`${year}-06-30`), proprietaireDeLocauxDHabitationIn: owns, declarationAnterieureIn: declaredBefore,
+      changementDepuisDerniereDeclarationIn: changed, miseAJourDelegueeIn: delegated,
+    })
+  const fine = (day: string, undeclared: number, inaccurate = 0, higher = false) =>
+    Cgi_1770_terdecies.amende({ dateAppreciationIn: date(day), locauxNonDeclaresIn: integer(undeclared), locauxAvecOmissionIn: integer(inaccurate), autreSanctionPlusEleveeIn: higher })
   it('has no rule before 2023', () => {
-    expect(housingOccupancyDeclaration({ year: 2022, ownsDwellings: true, declaredBefore: false, changedSinceLastDeclaration: true })).toEqual({ applicable: false, asOf: '2022-06-30' })
-    expect(housingOccupancyFine({ asOf: '2022-12-31', undeclaredPremises: 1 })).toEqual({ applicable: false, asOf: '2022-12-31' })
+    expect(textInForce(Cgi_1418, '2022-06-30')).toBeNull()
+    expect(textInForce(Cgi_1770_terdecies, '2022-12-31')).toBeNull()
   })
   it('is due by 30 June unless nothing changed since the last declaration', () => {
-    const first = applied(housingOccupancyDeclaration({ year: 2023, ownsDwellings: true, declaredBefore: false, changedSinceLastDeclaration: false }))
-    expect(first).toMatchObject({ due: true, dueDate: '2023-06-30', managerDeclares: false, finePerPremisesCents: 15_000, version: 'Cgi1418_2023_01_01' })
-    expect(applied(housingOccupancyDeclaration({ year: 2026, ownsDwellings: true, declaredBefore: true, changedSinceLastDeclaration: false })).due).toBe(false)
-    expect(applied(housingOccupancyDeclaration({ year: 2026, ownsDwellings: true, declaredBefore: true, changedSinceLastDeclaration: true })).due).toBe(true)
-    expect(applied(housingOccupancyDeclaration({ year: 2026, ownsDwellings: false, declaredBefore: false, changedSinceLastDeclaration: true })).due).toBe(false)
+    const first = declaration(2023, true, false, false)
+    expect(first.declarationDue).toBe(true)
+    expect(isoDate(first.dateLimite)).toBe('2023-06-30')
+    expect(first.declarantGestionnaire).toBe(false)
+    expect(cents(fine('2023-06-30', 1).amendeParLocal)).toBe(15_000)
+    expect(textInForce(Cgi_1418, '2023-06-30')?.version).toBe('Cgi1418_2023_01_01')
+    expect(declaration(2026, true, true, false).declarationDue).toBe(false)
+    expect(declaration(2026, true, true, true).declarationDue).toBe(true)
+    expect(declaration(2026, false, false, true).declarationDue).toBe(false)
   })
   it('lets the manager declare from 2026-02-21', () => {
-    expect(applied(housingOccupancyDeclaration({ year: 2025, ownsDwellings: true, declaredBefore: true, changedSinceLastDeclaration: true, delegatedToManager: true }))).toMatchObject({ managerDeclares: false, version: 'Cgi1418_2025_02_16' })
-    const r = applied(housingOccupancyDeclaration({ year: 2026, ownsDwellings: true, declaredBefore: true, changedSinceLastDeclaration: true, delegatedToManager: true }))
-    expect(r).toMatchObject({ managerDeclares: true, version: 'Cgi1418_2026_02_21' })
-    expect(r.sources[0].url).toContain('LEGIARTI000053546060')
+    expect(declaration(2025, true, true, true, true).declarantGestionnaire).toBe(false)
+    expect(textInForce(Cgi_1418, '2025-06-30')?.version).toBe('Cgi1418_2025_02_16')
+    expect(declaration(2026, true, true, true, true).declarantGestionnaire).toBe(true)
+    expect(textInForce(Cgi_1418, '2026-06-30')?.version).toBe('Cgi1418_2026_02_21')
+    expect(textInForce(Cgi_1418, '2026-06-30')?.text?.source).toBe('LEGIARTI000053546060')
   })
-  it('fines 150 € per local, none when a higher sanction applies, above 2^31 cents', () => {
-    expect(applied(housingOccupancyFine({ asOf: '2025-02-15', undeclaredPremises: 2, inaccuratePremises: 1 }))).toMatchObject({ fineCents: 45_000, version: 'Cgi1770terdecies2023_01_01' })
-    expect(applied(housingOccupancyFine({ asOf: '2025-02-16', undeclaredPremises: 1 })).version).toBe('Cgi1770terdecies2025_02_16')
-    expect(applied(housingOccupancyFine({ asOf: '2026-07-01', undeclaredPremises: 2, higherSanctionApplies: true })).fineCents).toBe(0)
-    expect(applied(housingOccupancyFine({ asOf: '2026-07-01', undeclaredPremises: 20_000_000 })).fineCents).toBe(300_000_000_000)
-    expect(applied(housingOccupancyFine({ asOf: '2026-07-01', undeclaredPremises: 20_000_000 })).fineCents).toBeGreaterThan(TWO_POW_31)
+  it('fines 150 euros per local, none when a higher sanction applies, above 2^31 cents', () => {
+    expect(cents(fine('2025-02-15', 2, 1).amende)).toBe(45_000)
+    expect(textInForce(Cgi_1770_terdecies, '2025-02-15')?.version).toBe('Cgi1770terdecies2023_01_01')
+    expect(textInForce(Cgi_1770_terdecies, '2025-02-16')?.version).toBe('Cgi1770terdecies2025_02_16')
+    expect(cents(fine('2026-07-01', 2, 0, true).amende)).toBe(0)
+    const big = cents(fine('2026-07-01', 20_000_000).amende)
+    expect(big).toBe(300_000_000_000)
+    expect(big).toBeGreaterThan(TWO_POW_31)
   })
 })
 
-describe('propertyChangeDeclaration and propertyDeclarationFine (CGI art. 1406, 1729 C)', () => {
+describe('new constructions and changes, and the fine (CGI art. 1406, 1729 C)', () => {
+  const declaration = (completedOn: string, filedOn?: string) =>
+    Cgi_1406.declaration({ dateAppreciationIn: date(completedOn), deposeeIn: filedOn !== undefined, dateDepotIn: date(filedOn ?? completedOn) })
+  const fine = (day: string, notFiled: boolean, omissions = 0) =>
+    Cgi_1729_c.amende({ dateAppreciationIn: date(day), defautDeProductionIn: notFiled, omissionsIn: integer(omissions) })
   it('has no rule before 2020', () => {
-    expect(propertyChangeDeclaration({ completedOn: '2019-12-31' })).toEqual({ applicable: false, asOf: '2019-12-31' })
-    expect(propertyDeclarationFine({ asOf: '2020-12-30', notFiledInTime: true })).toEqual({ applicable: false, asOf: '2020-12-30' })
+    expect(textInForce(Cgi_1406, '2019-12-31')).toBeNull()
+    expect(textInForce(Cgi_1729_c, '2020-12-30')).toBeNull()
   })
   it('is due ninety days after completion', () => {
-    const r = applied(propertyChangeDeclaration({ completedOn: '2026-03-15' }))
-    expect(r).toMatchObject({ dueDate: '2026-06-13', late: false, exemptionResumesOn: null, lateFilingFineCents: 15_000, version: 'Cgi1406_2020_01_01' })
-    expect(applied(propertyChangeDeclaration({ completedOn: '2026-03-15', filedOn: '2026-06-13' })).late).toBe(false)
+    const r = declaration('2026-03-15')
+    expect(isoDate(r.dateLimite)).toBe('2026-06-13')
+    expect(r.horsDelai).toBe(false)
+    // The fine of a declaration not filed in time, on its last day.
+    expect(cents(fine('2026-06-13', true).amende)).toBe(15_000)
+    expect(textInForce(Cgi_1406, '2026-03-15')?.version).toBe('Cgi1406_2020_01_01')
+    expect(declaration('2026-03-15', '2026-06-13').horsDelai).toBe(false)
   })
   it('limits the temporary exemption when filed late', () => {
-    expect(applied(propertyChangeDeclaration({ completedOn: '2026-03-15', filedOn: '2026-06-14' }))).toMatchObject({ late: true, exemptionResumesOn: '2028-01-01' })
+    const r = declaration('2026-03-15', '2026-06-14')
+    expect(r.horsDelai).toBe(true)
+    expect(isoDate(r.exonerationACompterDu)).toBe('2028-01-01')
     // A first version without the 1729 C fine held (before 2020-12-31).
-    expect(applied(propertyChangeDeclaration({ completedOn: '2020-01-01' }))).toMatchObject({ dueDate: '2020-03-31', lateFilingFineCents: null })
+    expect(isoDate(declaration('2020-01-01').dateLimite)).toBe('2020-03-31')
+    expect(textInForce(Cgi_1729_c, '2020-03-31')).toBeNull()
   })
-  it('fines 150 €, 15 € per omission between 60 € and 150 €', () => {
-    expect(applied(propertyDeclarationFine({ asOf: '2020-12-31', notFiledInTime: true })).fineCents).toBe(15_000)
-    expect(applied(propertyDeclarationFine({ asOf: '2026-01-01', omissions: 1 })).fineCents).toBe(6_000)
-    expect(applied(propertyDeclarationFine({ asOf: '2026-01-01', omissions: 5 })).fineCents).toBe(7_500)
-    expect(applied(propertyDeclarationFine({ asOf: '2026-01-01', omissions: 200_000_000 })).fineCents).toBe(15_000)
-    expect(applied(propertyDeclarationFine({ asOf: '2026-01-01' })).fineCents).toBe(0)
+  it('fines 150 euros, 15 euros per omission between 60 euros and 150 euros', () => {
+    expect(cents(fine('2020-12-31', true).amende)).toBe(15_000)
+    expect(cents(fine('2026-01-01', false, 1).amende)).toBe(6_000)
+    expect(cents(fine('2026-01-01', false, 5).amende)).toBe(7_500)
+    expect(cents(fine('2026-01-01', false, 200_000_000).amende)).toBe(15_000)
+    expect(cents(fine('2026-01-01', false).amende)).toBe(0)
   })
 })
 
-describe('idfOfficeTax (CGI art. 231 ter)', () => {
+describe('tax on offices in Ile-de-France (CGI art. 231 ter)', () => {
+  const C = Cgi_231_ter.Categorie
+  const D = Cgi_231_ter.Circonscription
+  const tax = (year: number, categorie: Cgi_231_ter.Categorie, district: Cgi_231_ter.Circonscription, surface: number, dsuAndFsrif = false, reducedOfficeRate = false) =>
+    Cgi_231_ter.taxe({
+      dateAppreciationIn: date(`${year}-01-01`), categorieIn: categorie, circonscriptionIn: district, communeDsuEtFsrifIn: dsuAndFsrif,
+      tarifReduitBureauxIn: reducedOfficeRate, superficieIn: decimal(surface), autreExonerationIn: false,
+    })
   it('has no rule for 2024 (first version held from 2024-06-02)', () => {
-    expect(idfOfficeTax({ year: 2024, category: 'offices', district: 1, surfaceSquareMeters: 1000 })).toEqual({ applicable: false, asOf: '2024-01-01' })
+    expect(textInForce(Cgi_231_ter, '2024-01-01')).toBeNull()
   })
   it('takes the tariffs the text sets for the year', () => {
-    const r2025 = applied(idfOfficeTax({ year: 2025, category: 'offices', district: 1, surfaceSquareMeters: 1000 }))
-    expect(r2025).toMatchObject({ tariffsYear: 2025, tariffsSet: true, rateCents: 2577, taxCents: 2_577_000, returnDueDate: '2025-02-28', deductible: false, version: 'Cgi231ter2024_06_02' })
-    expect(r2025.sources.map((s) => s.url).join(' ')).toContain('LEGIARTI000051764940')
-    const r2026 = applied(idfOfficeTax({ year: 2026, category: 'offices', district: 1, surfaceSquareMeters: 1000 }))
-    expect(r2026).toMatchObject({ rateCents: 2611, taxCents: 2_611_000, version: 'Cgi231ter2026_01_01' })
+    const r2025 = tax(2025, C.Bureaux(UNIT), D.Premiere(UNIT), 1000)
+    expect(int(r2025.anneeDesTarifs)).toBe(2025)
+    expect(r2025.tarifsFixes).toBe(true)
+    expect(cents(r2025.tarif)).toBe(2577)
+    expect(cents(r2025.montant)).toBe(2_577_000)
+    expect(isoDate(r2025.dateLimiteDeclaration)).toBe('2025-02-28')
+    expect(r2025.deductible).toBe(false)
+    expect(textInForce(Cgi_231_ter, '2025-01-01')?.version).toBe('Cgi231ter2024_06_02')
+    // The tariffs of 2025 are those of the version in force on 31 December 2025.
+    expect(textInForce(Cgi_231_ter, '2025-12-31')?.text?.source).toBe('LEGIARTI000051764940')
+    const r2026 = tax(2026, C.Bureaux(UNIT), D.Premiere(UNIT), 1000)
+    expect(cents(r2026.tarif)).toBe(2611)
+    expect(cents(r2026.montant)).toBe(2_611_000)
+    expect(textInForce(Cgi_231_ter, '2026-01-01')?.version).toBe('Cgi231ter2026_01_01')
   })
   it('gives no amount for a year whose tariffs the text does not set yet', () => {
-    expect(applied(idfOfficeTax({ year: 2027, category: 'offices', district: 1, surfaceSquareMeters: 1000 }))).toMatchObject({ tariffsSet: false, tariffsYear: 2026, rateCents: null, taxCents: null, returnDueDate: '2027-02-28' })
+    const r = tax(2027, C.Bureaux(UNIT), D.Premiere(UNIT), 1000)
+    expect(r.tarifsFixes).toBe(false)
+    expect(int(r.anneeDesTarifs)).toBe(2026)
+    expect(isoDate(r.dateLimiteDeclaration)).toBe('2027-02-28')
   })
   it('exempts under the surface thresholds', () => {
-    expect(applied(idfOfficeTax({ year: 2026, category: 'offices', district: 1, surfaceSquareMeters: 99.9 }))).toMatchObject({ exempt: true, taxCents: 0, exemptBelowSquareMeters: 100 })
-    expect(applied(idfOfficeTax({ year: 2026, category: 'offices', district: 1, surfaceSquareMeters: 100 }))).toMatchObject({ exempt: false, taxCents: 261_100 })
-    expect(applied(idfOfficeTax({ year: 2026, category: 'shops', district: 2, surfaceSquareMeters: 2499 })).exempt).toBe(true)
-    expect(applied(idfOfficeTax({ year: 2026, category: 'storage', district: 3, surfaceSquareMeters: 4999 })).exempt).toBe(true)
-    expect(applied(idfOfficeTax({ year: 2026, category: 'parking', district: 4, surfaceSquareMeters: 499 })).exempt).toBe(true)
+    const below = tax(2026, C.Bureaux(UNIT), D.Premiere(UNIT), 99.9)
+    expect(below.exonere).toBe(true)
+    expect(cents(below.montant)).toBe(0)
+    expect(decimalOf(below.seuilSuperficie)).toBe(100)
+    const at = tax(2026, C.Bureaux(UNIT), D.Premiere(UNIT), 100)
+    expect(at.exonere).toBe(false)
+    expect(cents(at.montant)).toBe(261_100)
+    expect(tax(2026, C.LocauxCommerciaux(UNIT), D.Deuxieme(UNIT), 2499).exonere).toBe(true)
+    expect(tax(2026, C.LocauxDeStockage(UNIT), D.Troisieme(UNIT), 4999).exonere).toBe(true)
+    expect(tax(2026, C.SurfacesDeStationnement(UNIT), D.Quatrieme(UNIT), 499).exonere).toBe(true)
   })
   it('moves a third-district commune eligible to DSU-CS and FSRIF to the fourth, cuts 10 % in the second', () => {
-    expect(applied(idfOfficeTax({ year: 2026, category: 'shops', district: 3, dsuAndFsrif: true, surfaceSquareMeters: 3000 }))).toMatchObject({ tariffDistrict: 4, rateCents: 239, taxCents: 717_000 })
-    expect(applied(idfOfficeTax({ year: 2026, category: 'offices', district: 2, dsuAndFsrif: true, surfaceSquareMeters: 1000 }))).toMatchObject({ tariffDistrict: 2, rateCents: 1980 })
-    expect(applied(idfOfficeTax({ year: 2026, category: 'offices', district: 2, dsuAndFsrif: true, reducedOfficeRate: true, surfaceSquareMeters: 1000 })).rateCents).toBe(985)
+    const third = tax(2026, C.LocauxCommerciaux(UNIT), D.Troisieme(UNIT), 3000, true)
+    expect(third.circonscriptionTarifaire.tag).toBe('Quatrieme')
+    expect(cents(third.tarif)).toBe(239)
+    expect(cents(third.montant)).toBe(717_000)
+    const second = tax(2026, C.Bureaux(UNIT), D.Deuxieme(UNIT), 1000, true)
+    expect(second.circonscriptionTarifaire.tag).toBe('Deuxieme')
+    expect(cents(second.tarif)).toBe(1980)
+    expect(cents(tax(2026, C.Bureaux(UNIT), D.Deuxieme(UNIT), 1000, true, true).tarif)).toBe(985)
   })
   it('handles amounts above 2^31 cents', () => {
-    const r = applied(idfOfficeTax({ year: 2026, category: 'offices', district: 1, surfaceSquareMeters: 1_000_000 }))
-    expect(r.taxCents).toBe(2_611_000_000)
-    expect(r.taxCents).toBeGreaterThan(TWO_POW_31)
+    const amount = cents(tax(2026, C.Bureaux(UNIT), D.Premiere(UNIT), 1_000_000).montant)
+    expect(amount).toBe(2_611_000_000)
+    expect(amount).toBeGreaterThan(TWO_POW_31)
   })
 })
 
-describe('vacantDwellingTax (CGI art. 232)', () => {
-  const base = { instituted: true, vacantSince: '2024-06-01', occupiedOver90ConsecutiveDays: false, heldSinceVacancyStart: true, firstYearOfImposition: true, rentalValueCents: 400_000 }
+describe('tax on vacant dwellings (CGI art. 232)', () => {
+  const base = { instituted: true, vacantSince: '2024-06-01', occupied: false, held: true, firstYear: true, rentalValueCents: 400_000, involuntary: false }
+  const tax = (year: number, o: Partial<typeof base> = {}) => {
+    const i = { ...base, ...o }
+    return Cgi_232.taxe({
+      dateAppreciationIn: date(`${year}-01-01`), communeOuLaTaxeEstInstitueeIn: i.instituted, debutVacanceIn: date(i.vacantSince),
+      occupePlusDe90JoursConsecutifsIn: i.occupied, logementSocialIn: false, disposeDepuisLeDebutDeLaVacanceIn: i.held,
+      vacanceInvolontaireIn: i.involuntary, premiereAnneeDImpositionIn: i.firstYear, valeurLocativeIn: money(i.rentalValueCents),
+    })
+  }
   it('has no rule before 2023 nor from 2027', () => {
-    expect(vacantDwellingTax({ ...base, year: 2022 })).toEqual({ applicable: false, asOf: '2022-01-01' })
-    expect(vacantDwellingTax({ ...base, year: 2027 })).toEqual({ applicable: false, asOf: '2027-01-01' })
+    expect(textInForce(Cgi_232, '2022-01-01')).toBeNull()
+    expect(textInForce(Cgi_232, '2027-01-01')).toBeNull()
   })
   it('taxes 17 % then 34 % of the rental value', () => {
-    expect(applied(vacantDwellingTax({ ...base, year: 2026 }))).toMatchObject({ due: true, ratePercent: 17, taxCents: 68_000, version: 'Cgi232_2023_01_01' })
-    expect(applied(vacantDwellingTax({ ...base, year: 2026, firstYearOfImposition: false }))).toMatchObject({ ratePercent: 34, taxCents: 136_000 })
+    const first = tax(2026)
+    expect(first.taxeDue).toBe(true)
+    expect(percentOf(first.taux)).toBe(17)
+    expect(cents(first.montant)).toBe(68_000)
+    expect(textInForce(Cgi_232, '2026-01-01')?.version).toBe('Cgi232_2023_01_01')
+    const later = tax(2026, { firstYear: false })
+    expect(percentOf(later.taux)).toBe(34)
+    expect(cents(later.montant)).toBe(136_000)
   })
   it('needs a vacancy of at least one year on 1 January', () => {
-    expect(applied(vacantDwellingTax({ ...base, year: 2026, vacantSince: '2025-01-01' })).due).toBe(true)
-    expect(applied(vacantDwellingTax({ ...base, year: 2026, vacantSince: '2025-01-02' })).due).toBe(false)
-    expect(applied(vacantDwellingTax({ ...base, year: 2026, occupiedOver90ConsecutiveDays: true })).vacant).toBe(false)
-    expect(applied(vacantDwellingTax({ ...base, year: 2026, involuntary: true })).due).toBe(false)
-    expect(applied(vacantDwellingTax({ ...base, year: 2026, heldSinceVacancyStart: false })).due).toBe(false)
-    expect(applied(vacantDwellingTax({ ...base, year: 2026, instituted: false })).due).toBe(false)
+    expect(tax(2026, { vacantSince: '2025-01-01' }).taxeDue).toBe(true)
+    expect(tax(2026, { vacantSince: '2025-01-02' }).taxeDue).toBe(false)
+    expect(tax(2026, { occupied: true }).vacant).toBe(false)
+    expect(tax(2026, { involuntary: true }).taxeDue).toBe(false)
+    expect(tax(2026, { held: false }).taxeDue).toBe(false)
+    expect(tax(2026, { instituted: false }).taxeDue).toBe(false)
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(vacantDwellingTax({ ...base, year: 2023, vacantSince: '2020-01-01', firstYearOfImposition: false, rentalValueCents: 10_000_000_000 })).taxCents).toBe(3_400_000_000)
+    expect(cents(tax(2023, { vacantSince: '2020-01-01', firstYear: false, rentalValueCents: 10_000_000_000 }).montant)).toBe(3_400_000_000)
   })
 })
 
-describe('secondHomeTaxScope (CGI art. 1407)', () => {
+describe('taxe d habitation on secondary residences (CGI art. 1407)', () => {
+  const scope = (year: number, notMainResidence: boolean, o: { privateUse?: boolean; cfe?: boolean; professional?: boolean } = {}) =>
+    Cgi_1407.assujettissement({
+      dateAppreciationIn: date(`${year}-01-01`), meubleDHabitationNonPrincipaleIn: notMainResidence, meubleOccupeATitrePrivatifIn: o.privateUse ?? false,
+      passibleCfeIn: o.cfe ?? false, usageExclusivementProfessionnelIn: o.professional ?? false, excluOuExonereIn: false,
+    }).dansLeChamp
   it('has no rule before 2023', () => {
-    expect(secondHomeTaxScope({ year: 2022, furnishedDwellingNotMainResidence: true })).toEqual({ applicable: false, asOf: '2022-01-01' })
+    expect(textInForce(Cgi_1407, '2022-01-01')).toBeNull()
   })
   it('taxes a furnished flat kept for the director', () => {
-    expect(applied(secondHomeTaxScope({ year: 2024, furnishedDwellingNotMainResidence: true }))).toMatchObject({ inScope: true, factsOn: '2024-01-01', version: 'Cgi1407_2023_01_01' })
-    expect(applied(secondHomeTaxScope({ year: 2027, furnishedDwellingNotMainResidence: true }))).toMatchObject({ inScope: true, version: 'Cgi1407_2026_02_21' })
+    expect(scope(2024, true)).toBe(true)
+    expect(textInForce(Cgi_1407, '2024-01-01')?.version).toBe('Cgi1407_2023_01_01')
+    expect(scope(2027, true)).toBe(true)
+    expect(textInForce(Cgi_1407, '2027-01-01')?.version).toBe('Cgi1407_2026_02_21')
   })
   it('leaves out CFE premises until 2025, then only premises used exclusively for the business', () => {
-    expect(applied(secondHomeTaxScope({ year: 2025, furnishedDwellingNotMainResidence: true, cfeLiable: true }))).toMatchObject({ inScope: false, version: 'Cgi1407_2025_01_01' })
-    expect(applied(secondHomeTaxScope({ year: 2026, furnishedDwellingNotMainResidence: true, cfeLiable: true }))).toMatchObject({ inScope: true, version: 'Cgi1407_2025_02_16' })
-    expect(applied(secondHomeTaxScope({ year: 2026, furnishedDwellingNotMainResidence: true, exclusivelyProfessional: true })).inScope).toBe(false)
-    expect(applied(secondHomeTaxScope({ year: 2024, furnishedDwellingNotMainResidence: false, furnishedPrivateUse: true })).inScope).toBe(true)
-    expect(applied(secondHomeTaxScope({ year: 2026, furnishedDwellingNotMainResidence: false, furnishedPrivateUse: true })).inScope).toBe(false)
+    expect(scope(2025, true, { cfe: true })).toBe(false)
+    expect(textInForce(Cgi_1407, '2025-01-01')?.version).toBe('Cgi1407_2025_01_01')
+    expect(scope(2026, true, { cfe: true })).toBe(true)
+    expect(textInForce(Cgi_1407, '2026-01-01')?.version).toBe('Cgi1407_2025_02_16')
+    expect(scope(2026, true, { professional: true })).toBe(false)
+    expect(scope(2024, false, { privateUse: true })).toBe(true)
+    expect(scope(2026, false, { privateUse: true })).toBe(false)
   })
 })
 
-describe('realEstateTax3Percent (CGI art. 990 D to 990 G)', () => {
-  const sasu = { ownsFrenchRealEstate: true, marketValueCents: 90_000_000, qualifyingSeat: true, frenchRealEstateAssetsCents: 90_000_000, frenchAssetsCents: 100_000_000 }
+describe('3 % tax on real estate (CGI art. 990 D to 990 G)', () => {
+  const sasu = {
+    ownsFrenchRealEstate: true, marketValueCents: 90_000_000, frenchRealEstateAssetsCents: 90_000_000, frenchAssetsCents: 100_000_000,
+    dealerStock: false, filesAnnualReturn: false, commitment: false, filesProrata: false, declaredShare: 0,
+  }
+  const tax = (year: number, o: Partial<typeof sasu> = {}) => {
+    const i = { ...sasu, ...o }
+    return Cgi_990_d.taxeDeTroisPourCent({
+      dateAppreciationIn: date(`${year}-01-01`), valeurVenaleIn: money(i.marketValueCents), possedeAuPremierJanvierIn: i.ownsFrenchRealEstate,
+      stockDeMarchandDeBiensIn: i.dealerStock, etatOuOrganisationInternationaleIn: false, actifsImmobiliersEnFranceIn: money(i.frenchRealEstateAssetsCents),
+      actifsFrancaisIn: money(i.frenchAssetsCents), coteeIn: false, siegeQualifieIn: true, quotePartDesImmeublesIn: money(i.marketValueCents),
+      valeurVenaleDesImmeublesIn: money(i.marketValueCents), retraiteOuInteretGeneralIn: false, placementImmobilierIn: false,
+      declareChaqueAnneeIn: i.filesAnnualReturn, engagementPrisEtRespecteIn: i.commitment, declareAuProrataIn: i.filesProrata, partDesDroitsDeclaresIn: decimal(i.declaredShare),
+    })
+  }
+  const M = Cgi_990_e.Motif
   it('has no rule before 2015 (990 F held from 2015-01-01)', () => {
-    expect(realEstateTax3Percent({ ...sasu, year: 2014 })).toEqual({ applicable: false, asOf: '2014-01-01' })
+    expect(textInForce(Cgi_990_f, '2014-01-01')).toBeNull()
   })
   it('taxes 3 % of the market value when no exemption applies, by 15 May', () => {
-    const r = applied(realEstateTax3Percent({ ...sasu, year: 2026 }))
-    expect(r).toMatchObject({ exemption: 'none', liable: true, ratePercent: 3, taxCents: 2_700_000, returnDue: true, returnDueDate: '2026-05-15', deductible: false, version: 'Cgi990e2014_01_04' })
-    expect(r.sources.map((s) => s.url).join(' ')).toContain('LEGIARTI000018014411')
+    const r = tax(2026)
+    expect(r.motif.tag).toBe(M.AucuneExoneration(UNIT).tag)
+    expect(r.redevable).toBe(true)
+    expect(percentOf(r.taux)).toBe(3)
+    expect(cents(r.montant)).toBe(2_700_000)
+    expect(r.declarationDue).toBe(true)
+    expect(isoDate(r.dateLimite)).toBe('2026-05-15')
+    expect(r.deductible).toBe(false)
+    expect(textInForce(Cgi_990_e, '2026-01-01')?.version).toBe('Cgi990e2014_01_04')
+    expect(textInForce(Cgi_990_d, '2026-01-01')?.text?.source).toBe('LEGIARTI000018014411')
   })
   it('exempts a company whose own office is its only real estate', () => {
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2026, frenchRealEstateAssetsCents: 0 }))).toMatchObject({ exemption: 'minorRealEstateAssets', exempt: true, liable: false, taxCents: 0, returnDue: false })
+    const r = tax(2026, { frenchRealEstateAssetsCents: 0 })
+    expect(r.motif.tag).toBe('ActifsImmobiliersMinoritaires')
+    expect(r.exoneree).toBe(true)
+    expect(r.redevable).toBe(false)
+    expect(cents(r.montant)).toBe(0)
+    expect(r.declarationDue).toBe(false)
   })
-  it('exempts a share under 100 000 € or under 5 %', () => {
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2026, marketValueCents: 9_999_999, frenchRealEstateAssetsCents: 9_999_999, frenchAssetsCents: 9_999_999 })).exemption).toBe('smallShare')
+  it('exempts a share under 100 000 euros or under 5 %', () => {
+    expect(tax(2026, { marketValueCents: 9_999_999, frenchRealEstateAssetsCents: 9_999_999, frenchAssetsCents: 9_999_999 }).motif.tag).toBe('QuotePartFaible')
   })
   it('exempts by the annual 2746, and requires that return from 2027', () => {
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2026, filesAnnualReturn: true }))).toMatchObject({ exemption: 'annualReturn', exempt: true, returnDue: false })
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2027, filesAnnualReturn: true }))).toMatchObject({ exemption: 'annualReturn', exempt: true, returnDue: true, returnDueDate: '2027-05-15', version: 'Cgi990e2026_06_27' })
+    const r2026 = tax(2026, { filesAnnualReturn: true })
+    expect(r2026.motif.tag).toBe('DeclarationAnnuelle')
+    expect(r2026.exoneree).toBe(true)
+    expect(r2026.declarationDue).toBe(false)
+    const r2027 = tax(2027, { filesAnnualReturn: true })
+    expect(r2027.motif.tag).toBe('DeclarationAnnuelle')
+    expect(r2027.exoneree).toBe(true)
+    expect(r2027.declarationDue).toBe(true)
+    expect(isoDate(r2027.dateLimite)).toBe('2027-05-15')
+    expect(textInForce(Cgi_990_e, '2027-01-01')?.version).toBe('Cgi990e2026_06_27')
   })
   it('accepts the commitment until 2026 only', () => {
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2026, commitment: true })).exemption).toBe('commitment')
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2027, commitment: true })).exemption).toBe('none')
+    expect(tax(2026, { commitment: true }).motif.tag).toBe('EngagementDeCommuniquer')
+    expect(tax(2027, { commitment: true }).motif.tag).toBe('AucuneExoneration')
   })
-  it('taxes the undeclared share under 3°, e', () => {
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2026, filesProrata: true, declaredShare: 0.75 }))).toMatchObject({ exemption: 'prorata', exempt: false, taxableShare: 0.25, taxCents: 675_000, returnDue: true })
+  it('taxes the undeclared share under 3, e', () => {
+    const r = tax(2026, { filesProrata: true, declaredShare: 0.75 })
+    expect(r.motif.tag).toBe('DeclarationAuProrata')
+    expect(r.exoneree).toBe(false)
+    expect(decimalOf(r.partImposable)).toBe(0.25)
+    expect(cents(r.montant)).toBe(675_000)
+    expect(r.declarationDue).toBe(true)
   })
   it('does not tax a dealer stock nor a company with no French real estate', () => {
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2026, dealerStock: true }))).toMatchObject({ inScope: false, taxCents: 0, returnDue: false })
-    expect(applied(realEstateTax3Percent({ ...sasu, year: 2026, ownsFrenchRealEstate: false }))).toMatchObject({ liable: false, taxCents: 0 })
+    const stock = tax(2026, { dealerStock: true })
+    expect(cents(stock.montant)).toBe(0)
+    expect(stock.declarationDue).toBe(false)
+    const f = Cgi_990_f.declaration({ dateAppreciationIn: date('2026-01-01'), possedeAuPremierJanvierIn: true, stockDeMarchandDeBiensIn: true, exonereeIn: false, exonereeParDOuEIn: false })
+    expect(f.imposable).toBe(false)
+    const none = tax(2026, { ownsFrenchRealEstate: false })
+    expect(none.redevable).toBe(false)
+    expect(cents(none.montant)).toBe(0)
   })
   it('handles amounts above 2^31 cents', () => {
-    const r = applied(realEstateTax3Percent({ ...sasu, year: 2026, marketValueCents: 123_456_789_010, frenchRealEstateAssetsCents: 123_456_789_010, frenchAssetsCents: 123_456_789_010 }))
-    expect(r.taxCents).toBe(3_703_703_670)
-    expect(r.taxCents).toBeGreaterThan(TWO_POW_31)
+    const v = 123_456_789_010
+    const amount = cents(tax(2026, { marketValueCents: v, frenchRealEstateAssetsCents: v, frenchAssetsCents: v }).montant)
+    expect(amount).toBe(3_703_703_670)
+    expect(amount).toBeGreaterThan(TWO_POW_31)
   })
 })

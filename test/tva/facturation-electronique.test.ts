@@ -1,68 +1,94 @@
 import { describe, expect, it } from 'vitest'
-import { apprenticeshipTax, eInvoicingCalendar, reformMentions, eReportingPaymentData, eReportingSchedule, eReportingTransactionData, feesReturnAmounts } from '../../src/index.js'
+import * as Cgi_240 from '../../src/modules/Cgi_240.js'
+import * as Cgian2_242_nonies_a from '../../src/modules/Cgian2_242_nonies_a.js'
+import * as Cgian2_242_nonies_m from '../../src/modules/Cgian2_242_nonies_m.js'
+import * as Cgian2_242_nonies_o from '../../src/modules/Cgian2_242_nonies_o.js'
+import * as Cgian2_242_nonies_p from '../../src/modules/Cgian2_242_nonies_p.js'
+import * as Decret_2022_1299_3 from '../../src/modules/Decret_2022_1299_3.js'
+import * as Travail_l6241_1_1 from '../../src/modules/Travail_l6241_1_1.js'
+import * as Travail_l6241_2 from '../../src/modules/Travail_l6241_2.js'
+import { date, int, isoDate, money, percentOf } from '../../src/valeurs.js'
 
-describe('eInvoicingCalendar (décret n° 2022-1299, art. 3)', () => {
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
+type Category = keyof typeof Decret_2022_1299_3.CategorieDEntreprise
+const calendar = (day: string, category: Category, singleTaxableMember = false) => {
+  const r = Decret_2022_1299_3.datesDApplication({ ...on(day), categorieIn: Decret_2022_1299_3.CategorieDEntreprise[category](null), membreDUnAssujettiUniqueIn: singleTaxableMember })
+  return { applicable: r.applicable, issuanceFrom: isoDate(r.facturesACompterDu), eReportingFrom: isoDate(r.donneesACompterDu), issuanceApplies: r.facturesElectroniquesApplicables, eReportingApplies: r.transmissionDesDonneesApplicable }
+}
+const tags = (xs: readonly { tag: string }[]) => xs.map((x) => x.tag)
+
+describe('e-invoicing calendar (décret n° 2022-1299, art. 3)', () => {
   it('2027-09-01 for a micro company or a PME, 2026-09-01 otherwise', () => {
-    expect(eInvoicingCalendar({ asOf: '2026-12-14', category: 'micro' })).toMatchObject({ issuanceFrom: '2027-09-01', eReportingFrom: '2027-09-01', issuanceApplies: false, eReportingApplies: false })
-    expect(eInvoicingCalendar({ asOf: '2027-09-01', category: 'pme' })).toMatchObject({ issuanceApplies: true, eReportingApplies: true })
-    expect(eInvoicingCalendar({ asOf: '2026-12-14', category: 'pme', singleTaxableMember: true })).toMatchObject({ issuanceFrom: '2026-09-01', issuanceApplies: true })
-    expect(eInvoicingCalendar({ asOf: '2026-08-31', category: 'eti' })).toMatchObject({ issuanceFrom: '2026-09-01', issuanceApplies: false })
+    expect(calendar('2026-12-14', 'Microentreprise')).toEqual({ applicable: true, issuanceFrom: '2027-09-01', eReportingFrom: '2027-09-01', issuanceApplies: false, eReportingApplies: false })
+    expect(calendar('2027-09-01', 'PetiteEtMoyenneEntreprise')).toMatchObject({ issuanceApplies: true, eReportingApplies: true })
+    expect(calendar('2026-12-14', 'PetiteEtMoyenneEntreprise', true)).toMatchObject({ issuanceFrom: '2026-09-01', issuanceApplies: true })
+    expect(calendar('2026-08-31', 'EntrepriseDeTailleIntermediaire')).toMatchObject({ issuanceFrom: '2026-09-01', issuanceApplies: false })
   })
   it('has no rule before the version held', () => {
-    expect(eInvoicingCalendar({ asOf: '2024-03-27', category: 'ge' })).toEqual({ applicable: false, asOf: '2024-03-27' })
+    expect(calendar('2024-03-27', 'GrandeEntreprise').applicable).toBe(false)
   })
 })
 
 describe('e-reporting (CGI ann. II 242 nonies M, O, P)', () => {
-  it('four categories and the data of I', () => {
-    const r = eReportingTransactionData({ asOf: '2027-09-01' })
-    expect(r.applicable && r.categories.map((c) => c.id)).toEqual(['goods', 'services', 'notLocatedInFrance', 'margin'])
-    expect(r.applicable && r.fields).toEqual(['identification', 'period', 'category', 'baseAndTaxByRate', 'taxDueInFrance', 'currency', 'date'])
-    expect(eReportingTransactionData({ asOf: '2027-09-01', debitsOption: true })).toMatchObject({ fields: ['identification', 'period', 'debitsOption', 'category', 'baseAndTaxByRate', 'taxDueInFrance', 'currency', 'date'] })
+  it('four categories and the data of I (242 nonies M)', () => {
+    expect(tags(Cgian2_242_nonies_m.categoriesDeTransaction(on('2027-09-01')).categories)).toEqual(['LivraisonsDeBiensSoumises', 'PrestationsDeServicesSoumises', 'OperationsNonSitueesEnFrance', 'RegimesDeLaMarge'])
+    const data = (debits: boolean) => tags(Cgian2_242_nonies_m.donneesAttendues({ ...on('2027-09-01'), optionPourLesDebitsIn: debits }).donnees)
+    expect(data(false)).toEqual(['NumeroDIdentification', 'Periode', 'CategorieDeTransaction', 'BaseEtTaxeParTaux', 'TaxeDueEnFranceEnEuros', 'Devise', 'DateDesTransactions'])
+    expect(data(true)).toEqual(['NumeroDIdentification', 'Periode', 'OptionPourLesDebits', 'CategorieDeTransaction', 'BaseEtTaxeParTaux', 'TaxeDueEnFranceEnEuros', 'Devise', 'DateDesTransactions'])
   })
-  it('periodicity by regime', () => {
-    expect(eReportingSchedule({ asOf: '2027-09-01', regime: 'normal-monthly' })).toMatchObject({ transactions: 'decade', payments: 'month', transactionsPerYear: 36, paymentsPerYear: 12 })
-    expect(eReportingSchedule({ asOf: '2027-09-01', regime: 'normal-quarterly' })).toMatchObject({ transactions: 'month', payments: 'month' })
-    expect(eReportingSchedule({ asOf: '2027-09-01', regime: 'simplified' })).toMatchObject({ transactions: 'month', payments: 'month', transactionsPerYear: 12 })
-    expect(eReportingSchedule({ asOf: '2027-09-01', regime: 'franchise' })).toMatchObject({ transactions: 'bimester', payments: 'bimester', paymentsPerYear: 6 })
-    expect(eReportingSchedule({ asOf: '2026-07-28', regime: 'simplified' })).toEqual({ applicable: false, asOf: '2026-07-28' })
+  it('periodicity by regime (242 nonies O and P, III)', () => {
+    type Regime = keyof typeof Cgian2_242_nonies_o.RegimeDImposition
+    const schedule = (day: string, regime: Regime) => {
+      const o = Cgian2_242_nonies_o.periodicite({ ...on(day), regimeIn: Cgian2_242_nonies_o.RegimeDImposition[regime](null), transactionsDansLaPeriodeIn: true })
+      const p = Cgian2_242_nonies_p.periodicite({ ...on(day), regimeIn: Cgian2_242_nonies_p.RegimeDImposition[regime](null) })
+      return { applicable: o.applicable && p.applicable, transactions: o.frequence.tag, payments: p.frequence.tag, transactionsPerYear: int(o.transmissionsParAn), paymentsPerYear: int(p.transmissionsParAn) }
+    }
+    expect(schedule('2027-09-01', 'ReelNormalMensuel')).toMatchObject({ transactions: 'TroisParMois', payments: 'UneParMois', transactionsPerYear: 36, paymentsPerYear: 12 })
+    expect(schedule('2027-09-01', 'ReelNormalTrimestriel')).toMatchObject({ transactions: 'UneParMois', payments: 'UneParMois' })
+    expect(schedule('2027-09-01', 'RegimeSimplifie')).toMatchObject({ transactions: 'UneParMois', payments: 'UneParMois', transactionsPerYear: 12 })
+    expect(schedule('2027-09-01', 'FranchiseEnBase')).toMatchObject({ transactions: 'UneParBimestreCivil', payments: 'UneParBimestreCivil', paymentsPerYear: 6 })
+    expect(schedule('2026-07-28', 'RegimeSimplifie').applicable).toBe(false)
   })
-  it('payment data', () => {
-    expect(eReportingPaymentData({ asOf: '2027-09-01', eInvoice: true })).toMatchObject({ fields: ['identification', 'invoiceDate', 'collectionDate', 'amountByRate', 'invoiceNumber'] })
-    expect(eReportingPaymentData({ asOf: '2027-09-01', eInvoice: false })).toMatchObject({ fields: ['identification', 'period', 'collectionDate', 'amountByRate'] })
+  it('payment data (242 nonies P, I)', () => {
+    const data = (eInvoice: boolean) => tags(Cgian2_242_nonies_p.donneesDePaiement({ ...on('2027-09-01'), factureElectroniqueIn: eInvoice, operationDonnantLieuAFactureIn: eInvoice }).donnees)
+    expect(data(true)).toEqual(['NumeroDIdentification', 'DateDeLaFacture', 'DateDEncaissementEffectif', 'MontantEncaisseEnEurosParTaux', 'NumeroDeFacture'])
+    expect(data(false)).toEqual(['NumeroDIdentification', 'Periode', 'DateDEncaissementEffectif', 'MontantEncaisseEnEurosParTaux'])
   })
 })
 
-describe('feesReturnAmounts (CGI 240, 1 and 1 bis)', () => {
+describe('fees return (CGI 240, 1 and 1 bis)', () => {
   it('the natures of 1 and the separate amounts of 1 bis', () => {
-    const r = feesReturnAmounts({ asOf: '2026-12-14' })
-    expect(r.applicable && r.natures.map((n) => n.id)).toEqual(['commissions', 'brokerage', 'rebates', 'attendanceFees', 'fees', 'bonuses', 'other'])
-    expect(r.applicable && r.separate.map((n) => n.id)).toEqual(['allowances', 'benefitsInKind'])
-    expect(feesReturnAmounts({ asOf: '2016-01-31' })).toEqual({ applicable: false, asOf: '2016-01-31' })
+    const r = Cgi_240.montantsDistincts(on('2026-12-14'))
+    expect(tags(r.naturesDesSommes)).toEqual(['Commissions', 'Courtages', 'RistournesCommercialesOuAutres', 'Vacations', 'Honoraires', 'Gratifications', 'AutresRemunerations'])
+    expect(tags(r.montantsDistincts)).toEqual(['IndemnitesOuRemboursementsPourFrais', 'AvantagesEnNature'])
+    expect(Cgi_240.montantsDistincts(on('2016-01-31')).applicable).toBe(false)
   })
 })
 
-describe('apprenticeshipTax rates (C. trav. L6241-2)', () => {
+describe('apprenticeship tax rates (C. trav. L6241-1-1 and L6241-2)', () => {
   it('0,59 % and 0,09 % from 2022', () => {
-    expect(apprenticeshipTax({ asOf: '2026-03-31', payCents: 25_000_000, underEleven: true })).toMatchObject({ mainPartRatePercent: 0.59, balanceRatePercent: 0.09 })
-    expect(apprenticeshipTax({ asOf: '2026-03-31', payCents: 25_000_000, underEleven: true, alsaceMoselle: true })).toMatchObject({ mainPartRatePercent: null, balanceRatePercent: null })
+    const t = Travail_l6241_1_1.taxe({ ...on('2026-03-31'), revenuActiviteIn: money(25_000_000), remunerationsApprentisIn: money(0), moinsDeOnzeSalariesIn: true, mutuelleIn: false, alsaceMoselleIn: false })
+    const p = Travail_l6241_2.parts({ ...on('2026-03-31'), assietteIn: t.assiette, taxeIn: t.montant })
+    expect(percentOf(p.tauxPartPrincipale)).toBe(0.59)
+    expect(percentOf(p.tauxSolde)).toBe(0.09)
   })
 })
 
-describe('reformMentions (CGI ann. II 242 nonies A, I; décret n° 2022-1299, art. 3)', () => {
+describe('mentions added by the reform (CGI ann. II 242 nonies A, I; décret n° 2022-1299, art. 3)', () => {
+  const mentions = (day: string, goods: boolean, services: boolean, more: { deliveryAddressDiffers?: boolean; debitsOption?: boolean } = {}) => {
+    const r = Cgian2_242_nonies_a.mentionsAjoutees({ ...on(day), livraisonsDeBiensIn: goods, prestationsDeServicesIn: services, adresseDeLivraisonDifferenteIn: more.deliveryAddressDiffers ?? false, optionPourLesDebitsIn: more.debitsOption ?? false })
+    return { nature: r.nature.tag, mentions: tags(r.mentions) }
+  }
   it('due from 2027-09-01 for a micro company', () => {
-    expect(reformMentions({ issueDate: '2027-08-31', category: 'micro', goods: false, services: true })).toMatchObject({
-      applicable: true,
-      required: false,
-      issuanceFrom: '2027-09-01',
-      operationCategory: 'services',
+    expect(calendar('2027-08-31', 'Microentreprise')).toMatchObject({ issuanceApplies: false, issuanceFrom: '2027-09-01' })
+    expect(mentions('2027-08-31', false, true).nature).toBe('ExclusivementDesPrestationsDeServices')
+    expect(calendar('2027-09-01', 'Microentreprise').issuanceApplies).toBe(true)
+    expect(mentions('2027-09-01', true, true, { deliveryAddressDiffers: true, debitsOption: true })).toEqual({
+      nature: 'LesDeuxCategories',
+      mentions: ['NumeroDIdentificationDuClient', 'AdresseDeLivraison', 'NatureDesOperationsMentionnee', 'OptionPourLesDebits'],
     })
-    const r = reformMentions({ issueDate: '2027-09-01', category: 'micro', goods: true, services: true, deliveryAddressDiffers: true, debitsOption: true })
-    expect(r).toMatchObject({ required: true, operationCategory: 'both' })
-    expect(r.applicable && r.mentions.map((m) => m.id)).toEqual(['customerSiren', 'deliveryAddress', 'operationCategory', 'debitsOption'])
   })
-  it('no delivery address for services only', () => {
-    const r = reformMentions({ issueDate: '2027-09-01', category: 'pme', goods: false, services: true, deliveryAddressDiffers: true })
-    expect(r.applicable && r.mentions.map((m) => m.paragraph)).toEqual(['1°', '8° bis'])
+  it('no delivery address (7° bis) for services only: 1° and 8° bis', () => {
+    expect(mentions('2027-09-01', false, true, { deliveryAddressDiffers: true }).mentions).toEqual(['NumeroDIdentificationDuClient', 'NatureDesOperationsMentionnee'])
   })
 })

@@ -1,141 +1,178 @@
 import { describe, expect, it } from 'vitest'
-import {
-  corporateTaxAtCeiling,
-  cfeDeclarationsDue,
-  cvaeDeclarationDue,
-  cvaeInstalments,
-  deficitRollForward,
-  franchiseEligibility,
-  instalmentRegularisation,
-  monthlySummaryEntry,
-  nextEntryNumber,
-  patronageReductionImputation,
-  purchaseInvoiceSides,
-  salesInvoiceSides,
-  simplifiedReturnMayWorkingDayRank,
-  type Applicable,
-  type Dated,
-} from '../../src/index.js'
+import * as Cgi_1477 from '../../src/modules/Cgi_1477.js'
+import * as Cgi_1586_octies from '../../src/modules/Cgi_1586_octies.js'
+import * as Cgi_1679_septies from '../../src/modules/Cgi_1679_septies.js'
+import * as Cgi_209 from '../../src/modules/Cgi_209.js'
+import * as Cgi_219 from '../../src/modules/Cgi_219.js'
+import * as Cgi_220_e from '../../src/modules/Cgi_220_e.js'
+import * as Cgi_293_b from '../../src/modules/Cgi_293_b.js'
+import * as Cgian3_359 from '../../src/modules/Cgian3_359.js'
+import * as Cibs_a161_28 from '../../src/modules/Cibs_a161_28.js'
+import * as Cibs_l233_3 from '../../src/modules/Cibs_l233_3.js'
+import * as Lpf_a47_a_1 from '../../src/modules/Lpf_a47_a_1.js'
+import * as Pcg_1031_2 from '../../src/modules/Pcg_1031_2.js'
+import * as Pcg_1214_40 from '../../src/modules/Pcg_1214_40.js'
+import * as Pcg_1214_41 from '../../src/modules/Pcg_1214_41.js'
+import { absent, cents, date, int, integer, isoDate, money, optional, present, textInForce, type Option } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
-}
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
 const eur = (n: number) => n * 100
+const side = (o: Option<{ tag: string }>) => optional(o)?.tag ?? null
 
-describe('instalmentRegularisation', () => {
+describe('regularisation of the first acompte (CGI ann. III art. 359, 1, third paragraph, LEGIARTI000006299811)', () => {
+  const regularisation = (asOf: string, regular: number, firstPaid: number, rank: number) => {
+    const r = Cgian3_359.regularisationPremierAcompte({ ...on(asOf), acompteRegulierIn: money(regular), premierAcompteVerseIn: money(firstPaid), rangIn: integer(rank) })
+    return { regularisation: cents(r.regularisation), rank: cents(r.partDuRang), due: cents(r.acompteDu), excessLeft: cents(r.excedentRestant) }
+  }
+
   it('adds the shortfall of the first acompte to the second', () => {
-    const r = applied(instalmentRegularisation({ asOf: '2026-06-15', regularInstalmentCents: eur(5188), firstInstalmentPaidCents: eur(4000), rank: 2 }))
-    expect(r).toMatchObject({ regularisationCents: eur(1188), rankAdjustmentCents: eur(1188), dueCents: eur(6376), excessLeftCents: 0 })
-    expect(r.sources[0].url).toContain('LEGIARTI000006299811')
+    expect(textInForce(Cgian3_359, '2026-06-15')?.text?.source).toBe('LEGIARTI000006299811')
+    expect(regularisation('2026-06-15', eur(5188), eur(4000), 2)).toEqual({ regularisation: eur(1188), rank: eur(1188), due: eur(6376), excessLeft: 0 })
   })
 
   it('takes an excess off the next acomptes, each within its amount', () => {
-    const at = (rank: number) => applied(instalmentRegularisation({ asOf: '2026-06-15', regularInstalmentCents: eur(2000), firstInstalmentPaidCents: eur(9000), rank }))
-    expect(at(2)).toMatchObject({ regularisationCents: -eur(7000), rankAdjustmentCents: -eur(2000), dueCents: 0, excessLeftCents: eur(5000) })
-    expect(at(3)).toMatchObject({ rankAdjustmentCents: -eur(2000), excessLeftCents: eur(3000) })
-    expect(at(4)).toMatchObject({ rankAdjustmentCents: -eur(2000), excessLeftCents: eur(1000) })
+    expect(regularisation('2026-06-15', eur(2000), eur(9000), 2)).toEqual({ regularisation: -eur(7000), rank: -eur(2000), due: 0, excessLeft: eur(5000) })
+    expect(regularisation('2026-06-15', eur(2000), eur(9000), 3)).toMatchObject({ rank: -eur(2000), excessLeft: eur(3000) })
+    expect(regularisation('2026-06-15', eur(2000), eur(9000), 4)).toMatchObject({ rank: -eur(2000), excessLeft: eur(1000) })
   })
 
   it('handles amounts above 2^31 cents and has no rule before 2007', () => {
-    expect(applied(instalmentRegularisation({ asOf: '2026-06-15', regularInstalmentCents: eur(30_000_000), firstInstalmentPaidCents: eur(21_474_837), rank: 2 })).dueCents).toBe(eur(38_525_163))
-    expect(instalmentRegularisation({ asOf: '2006-12-15', regularInstalmentCents: eur(1000), firstInstalmentPaidCents: 0, rank: 2 }).applicable).toBe(false)
+    expect(regularisation('2026-06-15', eur(30_000_000), eur(21_474_837), 2).due).toBe(eur(38_525_163))
+    expect(textInForce(Cgian3_359, '2006-12-15')).toBeNull()
   })
 })
 
-describe('deficitRollForward', () => {
+describe('deficits carried forward (CGI art. 209, I and II)', () => {
   it('rolls the deficits to the closing', () => {
-    const r = applied(deficitRollForward({ asOf: '2025-12-31', openingDeficitsCents: eur(50_000), transferredDeficitsCents: eur(10_000), imputedDeficitsCents: 0, taxResultCents: -eur(30_000), carriedBackCents: eur(12_000) }))
-    expect(r).toMatchObject({ earlierDeficitsLeftCents: eur(60_000), deficitOfExerciceCents: eur(18_000), closingDeficitsCents: eur(78_000) })
-    expect(applied(deficitRollForward({ asOf: '2026-12-31', openingDeficitsCents: eur(30_000_000), imputedDeficitsCents: eur(1_000_000), taxResultCents: eur(1_500_000) })).closingDeficitsCents).toBe(eur(29_000_000))
-    expect(deficitRollForward({ asOf: '2012-12-31', openingDeficitsCents: 0, imputedDeficitsCents: 0, taxResultCents: 0 }).applicable).toBe(false)
+    const roll = (asOf: string, opening: number, transferred: number, imputed: number, result: number, carriedBack: number) =>
+      Cgi_209.suiviDesDeficits({ ...on(asOf), deficitsALOuvertureIn: money(opening), deficitsTransferesIn: money(transferred), deficitsImputesIn: money(imputed), resultatFiscalIn: money(result), deficitReporteEnArriereIn: money(carriedBack) })
+    const r = roll('2025-12-31', eur(50_000), eur(10_000), 0, -eur(30_000), eur(12_000))
+    expect([cents(r.deficitsAnterieursRestants), cents(r.deficitDeLExercice), cents(r.deficitsALaCloture)]).toEqual([eur(60_000), eur(18_000), eur(78_000)])
+    expect(cents(roll('2026-12-31', eur(30_000_000), 0, eur(1_000_000), eur(1_500_000), 0).deficitsALaCloture)).toBe(eur(29_000_000))
+    expect(textInForce(Cgi_209, '2012-12-31')).toBeNull()
   })
 })
 
-describe('corporateTaxAtCeiling', () => {
+describe('IS with the reduced rate up to a ceiling (CGI art. 219, I)', () => {
+  const tax = (asOf: string, profit: number, reduced: boolean, ceiling: number) =>
+    Cgi_219.impotAuPlafond({ ...on(asOf), beneficeImposableIn: money(profit), tauxReduitApplicableIn: reduced, plafondTauxReduitIn: money(ceiling) })
   it('applies the reduced rate up to the ceiling given', () => {
-    const r = applied(corporateTaxAtCeiling({ asOf: '2026-12-31', taxableProfitCents: 5_000_049, reducedRate: true, reducedRateCeilingCents: eur(30_000) }))
-    expect(r).toMatchObject({ roundedProfitCents: eur(50_000), reducedBaseCents: eur(30_000), normalBaseCents: eur(20_000), reducedTaxCents: eur(4500), normalTaxCents: eur(5000), taxCents: eur(9500) })
-    expect(applied(corporateTaxAtCeiling({ asOf: '2023-01-01', taxableProfitCents: eur(50_000), reducedRate: false, reducedRateCeilingCents: eur(42_500) })).taxCents).toBe(eur(12_500))
-    expect(applied(corporateTaxAtCeiling({ asOf: '2026-12-31', taxableProfitCents: eur(21_474_837), reducedRate: true, reducedRateCeilingCents: eur(42_500) })).taxCents).toBe(eur(5_364_459))
+    const r = tax('2026-12-31', 5_000_049, true, eur(30_000))
+    expect([r.beneficeArrondi, r.baseTauxReduit, r.baseTauxNormal, r.impotTauxReduit, r.impotTauxNormal, r.impot].map(cents)).toEqual([eur(50_000), eur(30_000), eur(20_000), eur(4500), eur(5000), eur(9500)])
+    expect(cents(tax('2023-01-01', eur(50_000), false, eur(42_500)).impot)).toBe(eur(12_500))
+    expect(cents(tax('2026-12-31', eur(21_474_837), true, eur(42_500)).impot)).toBe(eur(5_364_459))
   })
 })
 
-describe('patronageReductionImputation', () => {
+describe('imputation of the mecenat reduction (CGI art. 220 E, LEGIARTI000006303551)', () => {
+  const imputation = (asOf: string, tax: number, reduction: number, excesses: [number, number][]) =>
+    Cgi_220_e.imputation({ ...on(asOf), impotIn: money(tax), reductionDeLExerciceIn: money(reduction), excedentsAnterieursIn: excesses.map(([elapsed, amount]) => ({ exercicesEcoules: integer(elapsed), montant: money(amount) })) })
+
   it('imputes the reduction of the exercice, then the oldest excesses', () => {
-    const r = applied(patronageReductionImputation({
-      asOf: '2026-12-31',
-      taxCents: eur(10_000),
-      reductionCents: eur(4000),
-      earlierExcesses: [{ exercicesElapsed: 2, amountCents: eur(5000) }, { exercicesElapsed: 5, amountCents: eur(3000) }, { exercicesElapsed: 6, amountCents: eur(1000) }],
-    }))
-    expect(r).toMatchObject({ reductionImputedCents: eur(4000), totalImputedCents: eur(10_000), taxLeftCents: 0, carriedForwardCents: eur(2000), lostCents: eur(1000), exercicesOfUse: 5 })
-    expect(r.sources[0].url).toContain('LEGIARTI000006303551')
+    expect(textInForce(Cgi_220_e, '2026-12-31')?.text?.source).toBe('LEGIARTI000006303551')
+    const r = imputation('2026-12-31', eur(10_000), eur(4000), [[2, eur(5000)], [5, eur(3000)], [6, eur(1000)]])
+    expect([r.reductionImputee, r.totalImpute, r.impotRestant, r.reporte, r.perdu].map(cents)).toEqual([eur(4000), eur(10_000), 0, eur(2000), eur(1000)])
+    expect(int(r.exercicesDUtilisation)).toBe(5)
   })
 
   it('carries the excess of the exercice', () => {
-    const r = applied(patronageReductionImputation({ asOf: '2003-08-31', taxCents: eur(1000), reductionCents: eur(2500), earlierExcesses: [{ exercicesElapsed: 5, amountCents: eur(500) }] }))
-    expect(r).toMatchObject({ excessOfExerciceCents: eur(1500), carriedForwardCents: eur(1500), lostCents: eur(500) })
-    expect(applied(patronageReductionImputation({ asOf: '2026-12-31', taxCents: eur(30_000_000), reductionCents: eur(25_000_000), earlierExcesses: [{ exercicesElapsed: 1, amountCents: eur(10_000_000) }] })).carriedForwardCents).toBe(eur(5_000_000))
-    expect(patronageReductionImputation({ asOf: '2003-08-30', taxCents: 0, reductionCents: 0 }).applicable).toBe(false)
+    const r = imputation('2003-08-31', eur(1000), eur(2500), [[5, eur(500)]])
+    expect([r.excedentDeLExercice, r.reporte, r.perdu].map(cents)).toEqual([eur(1500), eur(1500), eur(500)])
+    expect(cents(imputation('2026-12-31', eur(30_000_000), eur(25_000_000), [[1, eur(10_000_000)]]).reporte)).toBe(eur(5_000_000))
+    expect(textInForce(Cgi_220_e, '2003-08-30')).toBeNull()
   })
 })
 
-describe('nextEntryNumber', () => {
+describe('next entry number (LPF art. A47 A-1, VII and VIII)', () => {
   it('follows the highest number', () => {
-    expect(applied(nextEntryNumber({ asOf: '2026-12-31', numbers: [] })).number).toBe(1)
-    expect(applied(nextEntryNumber({ asOf: '2026-12-31', numbers: [1, 3, 2] })).number).toBe(4)
-    expect(applied(nextEntryNumber({ asOf: '2026-12-31', numbers: [1, 2], openingNumbers: [1], openingBalance: true })).openingBalanceNumbersFirst).toBe(false)
-    expect(applied(nextEntryNumber({ asOf: '2026-12-31', numbers: [1], openingNumbers: [1], openingBalance: true })).openingBalanceNumbersFirst).toBe(true)
+    const next = (numbers: number[], opening: number[] = [], openingBalance = false) =>
+      Lpf_a47_a_1.prochainNumero({ ...on('2026-12-31'), numerosIn: numbers.map((n) => integer(n)), numerosDeRepriseIn: opening.map((n) => integer(n)), repriseDesSoldesIn: openingBalance })
+    expect(int(next([]).numero)).toBe(1)
+    expect(int(next([1, 3, 2]).numero)).toBe(4)
+    expect(next([1, 2], [1], true).repriseParmiLesPremiers).toBe(false)
+    expect(next([1], [1], true).repriseParmiLesPremiers).toBe(true)
   })
 })
 
-describe('monthlySummaryEntry', () => {
+describe('monthly summary entry (PCG art. 1031-2)', () => {
   it('allows a summary of one calendar month with the documents kept', () => {
-    expect(monthlySummaryEntry({ operationDates: ['2026-03-02', '2026-03-31'], documentsKept: true })).toMatchObject({ allowed: true, month: '2026-03-01' })
-    expect(monthlySummaryEntry({ operationDates: ['2026-03-31', '2026-04-01'], documentsKept: true })).toMatchObject({ allowed: false, month: null })
-    expect(monthlySummaryEntry({ operationDates: ['2026-03-02'], documentsKept: false }).allowed).toBe(false)
+    const summary = (dates: string[], kept: boolean) => Pcg_1031_2.recapitulation({ datesDesOperationsIn: dates.map((d) => date(d)), documentsConservesIn: kept })
+    const r = summary(['2026-03-02', '2026-03-31'], true)
+    expect(r.recapitulationPermise).toBe(true)
+    expect(isoDate(optional(r.moisRecapitule)!)).toBe('2026-03-01')
+    const across = summary(['2026-03-31', '2026-04-01'], true)
+    expect(across.recapitulationPermise).toBe(false)
+    expect(optional(across.moisRecapitule)).toBeNull()
+    expect(summary(['2026-03-02'], false).recapitulationPermise).toBe(false)
   })
 })
 
-describe('invoice sides', () => {
+describe('invoice sides (PCG art. 1214-40 and 1214-41)', () => {
   it('gives the sides of purchase and sales invoices and credit notes', () => {
-    expect(purchaseInvoiceSides({ nature: 'tangibleAsset', creditNote: false })).toMatchObject({ supplier: 'credit', counterpart: 'debit', recoverableTaxes: 'debit' })
-    expect(purchaseInvoiceSides({ nature: 'goodsOrServices', creditNote: true })).toMatchObject({ supplier: 'debit', counterpart: 'credit', recoverableTaxes: null })
-    expect(purchaseInvoiceSides({ nature: 'intangibleAsset', creditNote: true }).supplier).toBeNull()
-    expect(salesInvoiceSides({ creditNote: false })).toMatchObject({ customer: 'debit', sales: 'credit', collectedTaxes: 'credit' })
-    expect(salesInvoiceSides({ creditNote: true })).toMatchObject({ customer: 'credit', sales: 'debit', collectedTaxes: null })
+    const purchase = (nature: Pcg_1214_40.NatureDeLAchat, creditNote: boolean) => {
+      const r = Pcg_1214_40.sensDesLignes({ natureIn: nature, avoirIn: creditNote })
+      return { supplier: side(r.sensDuCompteFournisseur), counterpart: side(r.sensDeLaContrepartie), recoverableTaxes: side(r.sensDesTaxesRecuperables) }
+    }
+    const sales = (creditNote: boolean) => {
+      const r = Pcg_1214_41.sensDesLignes({ avoirIn: creditNote })
+      return { customer: r.sensDuCompteClient.tag, sales: r.sensDesVentes.tag, collectedTaxes: side(r.sensDesTaxesCollectees) }
+    }
+    expect(purchase(Pcg_1214_40.NatureDeLAchat.ImmobilisationCorporelle(null), false)).toEqual({ supplier: 'Credit', counterpart: 'Debit', recoverableTaxes: 'Debit' })
+    expect(purchase(Pcg_1214_40.NatureDeLAchat.BiensOuServices(null), true)).toEqual({ supplier: 'Debit', counterpart: 'Credit', recoverableTaxes: null })
+    expect(purchase(Pcg_1214_40.NatureDeLAchat.ImmobilisationIncorporelle(null), true).supplier).toBeNull()
+    expect(sales(false)).toEqual({ customer: 'Debit', sales: 'Credit', collectedTaxes: 'Credit' })
+    expect(sales(true)).toEqual({ customer: 'Credit', sales: 'Debit', collectedTaxes: null })
   })
 })
 
 describe('second working day of May', () => {
-  it('gives the rank with the due days', () => {
-    expect(applied(simplifiedReturnMayWorkingDayRank({ asOf: '2026-05-05' })).rank).toBe(2)
-    expect(applied(cvaeDeclarationDue({ year: 2025 })).workingDayRank).toBe(2)
-    expect(applied(cfeDeclarationsDue({ year: 2026 })).changesWorkingDayRank).toBe(2)
-    expect(applied(cvaeInstalments({ year: 2026, previousYearCvaeCents: 0, referenceCvaeCents: 0 })).settlementWorkingDayRank).toBe(2)
+  it('gives the rank with the due days (CIBS A161-28, CGI 1586 octies, 1477, 1679 septies)', () => {
+    const ca12 = Cibs_a161_28.echeanceDeclarative({
+      ...on('2026-05-05'),
+      regimeIn: Cibs_a161_28.Regime.Simplifie(null),
+      periodeIn: Cibs_a161_28.Periode.AnneeCivile(null),
+      finPeriodeIn: date('2026-05-05'),
+      clotureExerciceIn: date('2026-05-05'),
+      jourA161_29In: integer(15),
+    })
+    expect(int(ca12.rangJourOuvreDeMai)).toBe(2)
+    expect(int(Cgi_1586_octies.declarationValeurAjoutee(on('2025-01-01')).rangJourOuvre)).toBe(2)
+    expect(int(Cgi_1477.declarationsCfe(on('2026-01-01')).rangJourOuvre)).toBe(2)
+    expect(int(Cgi_1679_septies.acomptesCvae({ ...on('2026-01-01'), cotisationAnneePrecedenteIn: money(0), cotisationDeReferenceIn: money(0) }).rangJourOuvre)).toBe(2)
   })
 })
 
 describe('franchise in the year the activity starts', () => {
-  const base = { activity: 'general' as const }
+  const turnover = (all: number, services = 0) => ({ toutesOperations: money(all), prestationsDeServices: money(services), operationsMetiers: money(0), autresOperations: money(0) })
+  const input = (asOf: string, start: string, previous: number, current: number) => ({
+    ...on(asOf),
+    territoireIn: true,
+    renonciationIn: false,
+    chiffreAffairesAnneePrecedenteIn: turnover(previous),
+    chiffreAffairesAnneeEnCoursIn: turnover(current),
+    debutActiviteIn: start ? present(date(start)) : absent,
+  })
+  const cgi = (asOf: string, start: string, previous: number, current: number) =>
+    Cgi_293_b.entrepriseFranchisee({ ...input(asOf, start, previous, current), activiteIn: Cgi_293_b.Activite.Generale(null) })
+  const ceiling = (p: { anneeCivilePrecedente: bigint; anneeEnCours: bigint }) => ({ previousYear: cents(p.anneeCivilePrecedente), currentYear: cents(p.anneeEnCours) })
+
   it('adjusts the ceilings of the year of the start (CGI 293 D, III)', () => {
-    const r = applied(franchiseEligibility({ ...base, asOf: '2026-12-31', activityStart: '2026-07-01', previousYear: { allCents: 0, servicesCents: 0 }, currentYear: { allCents: eur(50_000), servicesCents: 0 } }))
-    expect(r.mainCeiling).toEqual({ previousYearCents: eur(85_000), currentYearCents: 4_713_425 })
-    expect(r.secondaryCeiling.currentYearCents).toBe(2_079_452)
-    expect(r.eligible).toBe(false)
-    expect(r.sources.some((s) => s.label.includes('293 D'))).toBe(true)
+    const r = cgi('2026-12-31', '2026-07-01', 0, eur(50_000))
+    expect(ceiling(r.plafondPrincipal)).toEqual({ previousYear: eur(85_000), currentYear: 4_713_425 })
+    expect(cents(r.plafondSecondaire.anneeEnCours)).toBe(2_079_452)
+    expect(r.franchisee).toBe(false)
   })
 
   it('adjusts the previous-year ceilings the year after', () => {
-    const r = applied(franchiseEligibility({ ...base, asOf: '2026-03-31', activityStart: '2025-07-01', previousYear: { allCents: eur(45_000), servicesCents: 0 }, currentYear: { allCents: eur(10_000), servicesCents: 0 } }))
-    expect(r.mainCeiling).toEqual({ previousYearCents: 4_284_932, currentYearCents: eur(93_500) })
-    expect(r.exceededPreviousYear).toBe(true)
+    const r = cgi('2026-03-31', '2025-07-01', eur(45_000), eur(10_000))
+    expect(ceiling(r.plafondPrincipal)).toEqual({ previousYear: 4_284_932, currentYear: eur(93_500) })
+    expect(r.depassementAnneePrecedente).toBe(true)
   })
 
   it('does the same under CIBS L233-13 from 2027', () => {
-    const r = applied(franchiseEligibility({ ...base, asOf: '2027-12-31', activityStart: '2027-07-01', previousYear: { allCents: 0, servicesCents: 0 }, currentYear: { allCents: eur(30_000), servicesCents: 0 } }))
-    expect(r.mainCeiling.currentYearCents).toBe(4_713_425)
-    expect(r.eligible).toBe(true)
+    expect(textInForce(Cibs_l233_3, '2027-12-31')?.version).toBe('Cibs')
+    const r = Cibs_l233_3.entrepriseFranchisee({ ...input('2027-12-31', '2027-07-01', 0, eur(30_000)), activiteIn: Cibs_l233_3.Activite.Generale(null) })
+    expect(cents(r.plafondPrincipal.anneeEnCours)).toBe(4_713_425)
+    expect(r.franchisee).toBe(true)
   })
 })

@@ -1,13 +1,64 @@
 import { describe, expect, it } from 'vitest'
-import { article219IVRate, fixedAssetCorrectionAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../../src/index.js'
+import * as Cgi_219 from '../../src/modules/Cgi_219.js'
+import * as Cgi_39_quindecies from '../../src/modules/Cgi_39_quindecies.js'
+import * as A33_25 from '../../src/modules/F2033_2025_2033_a.js'
+import * as B33_25 from '../../src/modules/F2033_2025_2033_b.js'
+import * as D33_25 from '../../src/modules/F2033_2025_2033_d.js'
+import * as G33_25 from '../../src/modules/F2033_2025_2033_g.js'
+import * as A33 from '../../src/modules/F2033_2026_2033_a.js'
+import * as B33 from '../../src/modules/F2033_2026_2033_b.js'
+import * as D33 from '../../src/modules/F2033_2026_2033_d.js'
+import * as G33 from '../../src/modules/F2033_2026_2033_g.js'
+import * as T2050_25 from '../../src/modules/F2050_2025_2050.js'
+import * as T2051_25 from '../../src/modules/F2050_2025_2051.js'
+import * as T2052_25 from '../../src/modules/F2050_2025_2052.js'
+import * as T2053_25 from '../../src/modules/F2050_2025_2053.js'
+import * as T2055_25 from '../../src/modules/F2050_2025_2055.js'
+import * as T2056_25 from '../../src/modules/F2050_2025_2056.js'
+import * as T2057_25 from '../../src/modules/F2050_2025_2057.js'
+import * as C58_25 from '../../src/modules/F2050_2025_2058_c.js'
+import * as G59_25 from '../../src/modules/F2050_2025_2059_g.js'
+import * as T2050 from '../../src/modules/F2050_2026_2050.js'
+import * as T2051 from '../../src/modules/F2050_2026_2051.js'
+import * as T2052 from '../../src/modules/F2050_2026_2052.js'
+import * as T2053 from '../../src/modules/F2050_2026_2053.js'
+import * as T2055 from '../../src/modules/F2050_2026_2055.js'
+import * as T2056 from '../../src/modules/F2050_2026_2056.js'
+import * as T2057 from '../../src/modules/F2050_2026_2057.js'
+import * as C58 from '../../src/modules/F2050_2026_2058_c.js'
+import * as G59 from '../../src/modules/F2050_2026_2059_g.js'
+import * as Pcg_1121_1 from '../../src/modules/Pcg_1121_1.js'
+import * as Pcg2019_932_1 from '../../src/modules/Pcg2019_932_1.js'
+import * as Pcg_821_1 from '../../src/modules/Pcg_821_1.js'
+import { PCG_ACCOUNT_LIST } from '../../src/plan-comptable.js'
+import { cents, date, int, percentOf, textInForce } from '../../src/valeurs.js'
+
+type Millesime = 2025 | 2026
+const pick = <A, B>(millesime: Millesime, m2025: A, m2026: B): A | B => (millesime === 2025 ? m2025 : m2026)
+const code = (c: { tag: string }) => c.tag.replace(/^Case/, '')
+/** The beginnings of an account number, as the rules read it: 2154 is [2, 21, 215, 2154]. */
+const starts = (account: string) => Array.from({ length: account.length }, (_, k) => BigInt(account.slice(0, k + 1)))
+
+interface Box { caseDuTableau: { tag: string }; role: { tag: string; value: unknown }; colonne: { tag: string } }
+interface Formula { caseDuTableau: { tag: string }; termes: readonly { caseDuTableau: { tag: string }; retranche: boolean }[] }
+interface Boxes { cases: readonly Box[]; formules: readonly Formula[]; resultatDeLExercice: { tag: string; value: unknown } }
+type Table = '2050' | '2051' | '2052' | '2053' | '2033-A' | '2033-B'
+const TABLES: Record<Table, [() => Boxes, () => Boxes]> = {
+  '2050': [() => T2050_25.casesDuTableau({}), () => T2050.casesDuTableau({})],
+  '2051': [() => T2051_25.casesDuTableau({}), () => T2051.casesDuTableau({})],
+  '2052': [() => T2052_25.casesDuTableau({}), () => T2052.casesDuTableau({})],
+  '2053': [() => T2053_25.casesDuTableau({}), () => T2053.casesDuTableau({})],
+  '2033-A': [() => A33_25.casesDuTableau({}), () => A33.casesDuTableau({})],
+  '2033-B': [() => B33_25.casesDuTableau({}), () => B33.casesDuTableau({})],
+}
+const boxesOf = (millesime: Millesime, table: Table) => pick(millesime, ...TABLES[table])()
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
-    for (const millesime of [2025, 2026]) {
-      const year = (table: Parameters<typeof formBoxes>[0]['table']) => {
-        const r = formBoxes({ millesime, table })
-        if (!r.available) throw new Error('not available')
-        return r.resultOfTheYear
+    for (const millesime of [2025, 2026] as const) {
+      const year = (table: Table) => {
+        const r = boxesOf(millesime, table).resultatDeLExercice
+        return r.tag === 'Present' ? code(r.value as { tag: string }) : null
       }
       expect(year('2051')).toBe('DI')
       expect(year('2033-A')).toBe('136')
@@ -19,44 +70,39 @@ describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', (
   })
 
   it('gives the result boxes with the boxes their line names', () => {
-    const r = formBoxes({ millesime: 2026, table: '2052' })
-    if (!r.available) throw new Error('not available')
-    expect(r.results).toEqual([
+    const results = (table: Table) =>
+      boxesOf(2026, table).formules.map((f) => ({
+        box: code(f.caseDuTableau),
+        plus: f.termes.filter((t) => !t.retranche).map((t) => code(t.caseDuTableau)),
+        minus: f.termes.filter((t) => t.retranche).map((t) => code(t.caseDuTableau)),
+      }))
+    expect(results('2052')).toEqual([
       { box: 'GG', plus: ['FR'], minus: ['GF'] },
       { box: 'GV', plus: ['GP'], minus: ['GU'] },
       { box: 'GW', plus: ['FR', 'GH', 'GP'], minus: ['GF', 'GI', 'GU'] },
     ])
-    const b = formBoxes({ millesime: 2026, table: '2033-B' })
-    if (!b.available) throw new Error('not available')
-    expect(b.results).toEqual([
+    expect(results('2033-B')).toEqual([
       { box: '270', plus: ['232'], minus: ['264'] },
       { box: '310', plus: ['232', '280', '290'], minus: ['264', '294', '300', '306'] },
     ])
-    const e = formBoxes({ millesime: 2026, table: '2053' })
-    if (!e.available) throw new Error('not available')
-    expect(e.results).toEqual([
+    expect(results('2053')).toEqual([
       { box: 'HI', plus: ['HD'], minus: ['HH'] },
       { box: 'HN', plus: ['HL'], minus: ['HM'] },
     ])
   })
 
   it('marks the "dont" boxes with the box they are part of', () => {
-    const p = formBoxes({ millesime: 2026, table: '2051' })
-    if (!p.available) throw new Error('not available')
-    expect(p.boxes.find((b) => b.box === 'EK')).toEqual({ box: 'EK', role: 'of', of: 'DC', column: 'liabilities' })
-    expect(p.boxes.filter((b) => b.role === 'of').map((b) => b.box)).toEqual(['EK', 'B1', 'EJ', 'EI'])
-    const a = formBoxes({ millesime: 2026, table: '2033-A' })
-    if (!a.available) throw new Error('not available')
-    expect(a.boxes.filter((b) => b.role === 'of').map((b) => [b.box, b.of])).toEqual([['131', '132'], ['169', '172']])
-    expect(a.boxes.find((b) => b.box === '012')).toMatchObject({ role: 'amount', column: 'depreciation' })
+    const dont = (table: Table) => boxesOf(2026, table).cases.filter((b) => b.role.tag === 'Dont')
+    const ek = boxesOf(2026, '2051').cases.find((b) => code(b.caseDuTableau) === 'EK')!
+    expect([ek.role.tag, code(ek.role.value as { tag: string }), ek.colonne.tag]).toEqual(['Dont', 'DC', 'Passif'])
+    expect(dont('2051').map((b) => code(b.caseDuTableau))).toEqual(['EK', 'B1', 'EJ', 'EI'])
+    expect(dont('2033-A').map((b) => [code(b.caseDuTableau), code(b.role.value as { tag: string })])).toEqual([['131', '132'], ['169', '172']])
+    const b012 = boxesOf(2026, '2033-A').cases.find((b) => code(b.caseDuTableau) === '012')!
+    expect([b012.role.tag, b012.colonne.tag]).toEqual(['Montant', 'AmortissementsEtDepreciations'])
   })
 
   it('follows the boxes of each millésime', () => {
-    const boxes = (millesime: number, table: Parameters<typeof formBoxes>[0]['table']) => {
-      const r = formBoxes({ millesime, table })
-      if (!r.available) throw new Error('not available')
-      return r.boxes.map((b) => b.box)
-    }
+    const boxes = (millesime: Millesime, table: Table) => boxesOf(millesime, table).cases.map((b) => code(b.caseDuTableau))
     expect(boxes(2025, '2053')).toContain('HA')
     expect(boxes(2026, '2053')).not.toContain('HA')
     expect(boxes(2026, '2051')).toContain('D1')
@@ -67,65 +113,89 @@ describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', (
     expect(boxes(2026, '2052')).toContain('G3')
     expect(boxes(2026, '2033-B')).toContain('380')
     expect(boxes(2025, '2033-B')).not.toContain('380')
-    expect(formBoxes({ millesime: 2024, table: '2051' }).available).toBe(false)
   })
 })
 
 describe('2052-SD, sales line of an account', () => {
-  const lines = (account: string, millesime = 2026) => {
-    const r = form2052SalesLine({ millesime, account })
-    if (!r.available) throw new Error('not available')
-    return r.placements
-  }
+  // The rubrique of the rules: Marchandises (FA, FB, FC), Biens (FD, FE, FF), Services (FG, FH, FI).
+  const lines = (account: string, millesime: Millesime = 2026) =>
+    pick(millesime, T2052_25, T2052)
+      .rubriquesDesVentes({ debutsDuNumeroIn: starts(account) })
+      .rubriques.map((x) => ({ line: x.rubrique.tag, deducted: x.enDeduction, conditional: x.sousCondition }))
   it('splits production sold into goods and services', () => {
-    for (const millesime of [2025, 2026]) {
-      expect(lines('707', millesime)).toEqual([{ line: 'goodsForResale', boxes: { france: 'FA', exports: 'FB', total: 'FC' }, deducted: false, conditional: false }])
-      expect(lines('7011', millesime)).toEqual([{ line: 'producedGoods', boxes: { france: 'FD', exports: 'FE', total: 'FF' }, deducted: false, conditional: false }])
-      expect(lines('706', millesime)).toEqual([{ line: 'services', boxes: { france: 'FG', exports: 'FH', total: 'FI' }, deducted: false, conditional: false }])
+    for (const millesime of [2025, 2026] as const) {
+      expect(lines('707', millesime)).toEqual([{ line: 'Marchandises', deducted: false, conditional: false }])
+      expect(lines('7011', millesime)).toEqual([{ line: 'Biens', deducted: false, conditional: false }])
+      expect(lines('706', millesime)).toEqual([{ line: 'Services', deducted: false, conditional: false }])
     }
-    expect(lines('703').map((p) => p.line)).toEqual(['producedGoods'])
-    expect(lines('7083').map((p) => p.line)).toEqual(['services'])
+    expect(lines('703').map((p) => p.line)).toEqual(['Biens'])
+    expect(lines('7083').map((p) => p.line)).toEqual(['Services'])
   })
   it('subtracts the rebates on their line and leaves works to the preparer', () => {
-    expect(lines('7097')).toEqual([{ line: 'goodsForResale', boxes: { france: 'FA', exports: 'FB', total: 'FC' }, deducted: true, conditional: false }])
-    expect(lines('7092').map((p) => [p.line, p.deducted])).toEqual([['producedGoods', true]])
-    expect(lines('704').map((p) => [p.line, p.conditional])).toEqual([['producedGoods', true], ['services', true]])
-    expect(lines('7088').map((p) => [p.line, p.conditional])).toEqual([['services', true]])
+    expect(lines('7097')).toEqual([{ line: 'Marchandises', deducted: true, conditional: false }])
+    expect(lines('7092').map((p) => [p.line, p.deducted])).toEqual([['Biens', true]])
+    expect(lines('704').map((p) => [p.line, p.conditional])).toEqual([['Biens', true], ['Services', true]])
+    expect(lines('7088').map((p) => [p.line, p.conditional])).toEqual([['Services', true]])
   })
-  it('gives no line to other accounts and none before 2025', () => {
+  it('gives no line to other accounts', () => {
     expect(lines('7093')).toEqual([])
     expect(lines('758')).toEqual([])
-    expect(form2052SalesLine({ millesime: 2024, account: '707' }).available).toBe(false)
   })
 })
 
-describe('accounts of the list by what they record (provisions, State)', () => {
-  const number = (role: Parameters<typeof listedAccountFor>[0], asOf: string) => {
-    const r = listedAccountFor(role, asOf)
-    if (!r.applicable) throw new Error('not applicable')
-    return r.account
+type Role = 'regulatedProvisions' | 'derogatoryDepreciation' | 'operatingProvisionAllowances' | 'fixedAssetImpairmentReversals' | 'regulatedProvisionAllowancesStocks' | 'exceptionalImpairmentReversals' | 'corporateIncomeTaxState' | 'turnoverTaxesState'
+const ROLES_2026: Record<Role, () => Pcg_1121_1.Role> = {
+  regulatedProvisions: () => Pcg_1121_1.Role.ProvisionsReglementees(null),
+  derogatoryDepreciation: () => Pcg_1121_1.Role.AmortissementsDerogatoires(null),
+  operatingProvisionAllowances: () => Pcg_1121_1.Role.DotationsAuxProvisionsDExploitation(null),
+  fixedAssetImpairmentReversals: () => Pcg_1121_1.Role.ReprisesSurDepreciationsDesImmobilisations(null),
+  regulatedProvisionAllowancesStocks: () => Pcg_1121_1.Role.DotationsAuxProvisionsReglementeesStocks(null),
+  exceptionalImpairmentReversals: () => Pcg_1121_1.Role.ReprisesSurDepreciationsExceptionnelles(null),
+  corporateIncomeTaxState: () => Pcg_1121_1.Role.EtatImpotsSurLesBenefices(null),
+  turnoverTaxesState: () => Pcg_1121_1.Role.EtatTaxesSurLeChiffreDAffaires(null),
+}
+const ROLES_2019: Record<Role, () => Pcg2019_932_1.Role> = {
+  regulatedProvisions: () => Pcg2019_932_1.Role.ProvisionsReglementees(null),
+  derogatoryDepreciation: () => Pcg2019_932_1.Role.AmortissementsDerogatoires(null),
+  operatingProvisionAllowances: () => Pcg2019_932_1.Role.DotationsAuxProvisionsDExploitation(null),
+  fixedAssetImpairmentReversals: () => Pcg2019_932_1.Role.ReprisesSurDepreciationsDesImmobilisations(null),
+  regulatedProvisionAllowancesStocks: () => Pcg2019_932_1.Role.DotationsAuxProvisionsReglementeesStocks(null),
+  exceptionalImpairmentReversals: () => Pcg2019_932_1.Role.ReprisesSurDepreciationsExceptionnelles(null),
+  corporateIncomeTaxState: () => Pcg2019_932_1.Role.EtatImpotsSurLesBenefices(null),
+  turnoverTaxesState: () => Pcg2019_932_1.Role.EtatTaxesSurLeChiffreDAffaires(null),
+}
+
+describe('accounts of the list by what they record (provisions, State; PCG art. 1121-1 from 2025, 932-1 from 2019 to 2024)', () => {
+  const number = (role: Role, day: string) => {
+    const r = Pcg_1121_1.compteDuRole({ dateAppreciationIn: date(day), roleIn: ROLES_2026[role]() })
+    if (r.applicable) return String(r.numero)
+    const o = Pcg2019_932_1.compteDuRole({ dateAppreciationIn: date(day), roleIn: ROLES_2019[role]() })
+    if (!o.applicable) return null
+    return String(o.numero)
   }
   it('gives the regulated provisions and the allowances and reversals by nature', () => {
-    for (const asOf of ['2025-01-01', '2026-12-13', '2019-01-01', '2024-12-31']) {
-      expect(number('regulatedProvisions', asOf).number).toBe('14')
-      expect(number('derogatoryDepreciation', asOf).number).toBe('145')
-      expect(number('operatingProvisionAllowances', asOf).number).toBe('6815')
-      expect(number('fixedAssetImpairmentReversals', asOf).number).toBe('7816')
-      expect(number('regulatedProvisionAllowancesStocks', asOf).number).toBe('6873')
-      expect(number('exceptionalImpairmentReversals', asOf).number).toBe('7876')
-      expect(number('corporateIncomeTaxState', asOf).number).toBe('444')
-      expect(number('turnoverTaxesState', asOf).number).toBe('445')
+    for (const day of ['2025-01-01', '2026-12-13', '2019-01-01', '2024-12-31']) {
+      expect(number('regulatedProvisions', day)).toBe('14')
+      expect(number('derogatoryDepreciation', day)).toBe('145')
+      expect(number('operatingProvisionAllowances', day)).toBe('6815')
+      expect(number('fixedAssetImpairmentReversals', day)).toBe('7816')
+      expect(number('regulatedProvisionAllowancesStocks', day)).toBe('6873')
+      expect(number('exceptionalImpairmentReversals', day)).toBe('7876')
+      expect(number('corporateIncomeTaxState', day)).toBe('444')
+      expect(number('turnoverTaxesState', day)).toBe('445')
     }
-    expect(number('regulatedProvisions', '2026-01-01')).toEqual({ number: '14', label: 'Provisions réglementées' })
-    expect(listedAccountFor('regulatedProvisions', '2018-12-31').applicable).toBe(false)
+    expect(Pcg_1121_1.compteDuRole({ dateAppreciationIn: date('2024-12-31'), roleIn: ROLES_2026.regulatedProvisions() }).applicable).toBe(false)
+    expect(new Map(PCG_ACCOUNT_LIST).get(number('regulatedProvisions', '2026-01-01')!)).toBe('Provisions réglementées')
+    expect(number('regulatedProvisions', '2018-12-31')).toBeNull()
   })
 })
 
 describe('depreciation and impairment accounts of a fixed asset (PCG 821-1 IR4, 1121-1)', () => {
+  const correction = (account: string, day = '2026-01-01') => Pcg_821_1.comptesDeCorrection({ dateAppreciationIn: date(day), debutsDuNumeroIn: starts(account) })
   const of = (account: string) => {
-    const r = fixedAssetCorrectionAccounts({ asOf: '2026-01-01', account })
-    if (!r.applicable) throw new Error('not applicable')
-    return [r.depreciation.map((a) => a.number), r.impairment.map((a) => a.number)]
+    const r = correction(account)
+    expect(r.applicable).toBe(true)
+    return [r.amortissements.map(String), r.depreciations.map(String)]
   }
   it('repeats the digits of the asset account after 28 and 29', () => {
     expect(of('2154')).toEqual([['2815'], ['2915']])
@@ -134,29 +204,49 @@ describe('depreciation and impairment accounts of a fixed asset (PCG 821-1 IR4, 
     expect(of('211')).toEqual([[], ['2911']])
     expect(of('2183')).toEqual([['2818'], ['2918']])
     expect(of('512')).toEqual([[], []])
-    const r = fixedAssetCorrectionAccounts({ asOf: '2026-01-01', account: '2154' })
-    expect(r.applicable && r.impairment[0]).toEqual({ number: '2915', label: 'Installations techniques, matériels et outillages industriels' })
-    expect(fixedAssetCorrectionAccounts({ asOf: '2024-12-31', account: '2154' }).applicable).toBe(false)
+    expect(new Map(PCG_ACCOUNT_LIST).get(String(correction('2154').depreciations[0]))).toBe('Installations techniques, matériels et outillages industriels')
+    expect(correction('2154', '2024-12-31').applicable).toBe(false)
   })
 })
 
+interface Line {
+  ligne: { tag: string }
+  cadre: { tag: string }
+  cases: readonly { tag: string }[]
+  role: { tag: string; value: unknown }
+  comptes: readonly bigint[]
+  sauf: readonly bigint[]
+  solde: { tag: string }
+  sousCondition: boolean
+}
+type LinesTable = '2033-D' | '2055' | '2056' | '2057' | '2058-C'
+interface LinesModule {
+  lignesDuTableau(i: Record<string, never>): { lignes: readonly Line[] }
+  lignesDuCompte(i: { debutsDuNumeroIn: readonly bigint[]; soldeDebiteurIn: boolean }): { lignes: readonly Line[] }
+}
+const LINES: Record<LinesTable, [LinesModule, LinesModule]> = {
+  '2033-D': [D33_25, D33],
+  '2055': [T2055_25, T2055],
+  '2056': [T2056_25, T2056],
+  '2057': [T2057_25, T2057],
+  '2058-C': [C58_25, C58],
+}
+
 describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
-  const linesOf = (table: Parameters<typeof liasseTableLines>[0]['table'], millesime = 2026) => {
-    const r = liasseTableLines({ millesime, table })
-    if (!r.available) throw new Error('not available')
-    return r.lines
-  }
-  const of = (table: Parameters<typeof liasseTableLines>[0]['table'], account: string, balance: 'debit' | 'credit' = 'credit', millesime = 2026) => {
-    const r = liasseLinesOfAccount({ millesime, table, account, balance })
-    if (!r.available) throw new Error('not available')
-    return r.lines.map((l) => [l.line, l.boxes[0]])
-  }
+  const linesOf = (table: LinesTable, millesime: Millesime = 2026) => pick(millesime, ...LINES[table]).lignesDuTableau({}).lignes
+  const boxesOfLine = (l: Line) => l.cases.map(code)
+  const of = (table: LinesTable, account: string, balance: 'debit' | 'credit' = 'credit', millesime: Millesime = 2026) =>
+    pick(millesime, ...LINES[table])
+      .lignesDuCompte({ debutsDuNumeroIn: starts(account), soldeDebiteurIn: balance === 'debit' })
+      .lignes.map((l) => [l.ligne.tag, code(l.cases[0]!)])
   it('gives the boxes of cadre I of the 2033-D-SD', () => {
-    for (const millesime of [2025, 2026]) {
+    for (const millesime of [2025, 2026] as const) {
       const lines = linesOf('2033-D', millesime)
-      expect(lines.filter((l) => l.section === 'A').map((l) => l.boxes[0])).toEqual(['600', '601', '610', '620', '630', '640', '650', '660', '680'])
-      expect(lines[0]).toEqual({ line: 'AmortissementsDerogatoires', label: 'Amortissements dérogatoires', section: 'A', boxes: ['600', '602', '604', '606'], role: 'amount', of: null, accounts: ['145'], excluded: [], balance: 'any', conditional: false, byWhatItRelatesTo: [] })
-      expect(lines[1]).toMatchObject({ role: 'of', of: 'AmortissementsDerogatoires' })
+      expect(lines.filter((l) => l.cadre.tag === 'CadreA').map((l) => code(l.cases[0]!))).toEqual(['600', '601', '610', '620', '630', '640', '650', '660', '680'])
+      const first = lines[0]!
+      expect({ line: first.ligne.tag, section: first.cadre.tag, boxes: boxesOfLine(first), role: first.role.tag, accounts: first.comptes.map(String), excluded: first.sauf.map(String), balance: first.solde.tag, conditional: first.sousCondition })
+        .toEqual({ line: 'AmortissementsDerogatoires', section: 'CadreA', boxes: ['600', '602', '604', '606'], role: 'Montant', accounts: ['145'], excluded: [], balance: 'TousSoldes', conditional: false })
+      expect([lines[1]!.role.tag, (lines[1]!.role.value as { tag: string }).tag]).toEqual(['Dont', 'AmortissementsDerogatoires'])
     }
     expect(of('2033-D', '1451')[0]).toEqual(['AmortissementsDerogatoires', '600'])
     expect(of('2033-D', '143')).toEqual([['AutresProvisionsReglementees', '610']])
@@ -170,9 +260,10 @@ describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
     expect(of('2056', '2932')).toEqual([['DepreciationIncorporelles', '6A']])
     expect(of('2056', '2962')).toEqual([['TitresMisEnEquivalence', '02']])
     expect(of('2056', '2974')).toEqual([['AutresImmobilisationsFinancieres', '06']])
-    expect(linesOf('2056', 2025).map((l) => l.boxes[0])).toContain('4J')
-    expect(linesOf('2056', 2026).map((l) => l.boxes[0])).not.toContain('4J')
-    expect(linesOf('2056').find((l) => l.role === 'total' && l.line === 'TotalGeneral')).toMatchObject({ boxes: ['7C', 'UB', 'UC', 'UD'] })
+    expect(linesOf('2056', 2025).map((l) => code(l.cases[0]!))).toContain('4J')
+    expect(linesOf('2056', 2026).map((l) => code(l.cases[0]!))).not.toContain('4J')
+    const total = linesOf('2056').find((l) => l.role.tag === 'Total' && l.ligne.tag === 'TotalGeneral')!
+    expect(boxesOfLine(total)).toEqual(['7C', 'UB', 'UC', 'UD'])
   })
   it('places receivables and debts on the 2057-SD by the sense of their balance', () => {
     expect(of('2057', '4456', 'debit')).toEqual([['TaxeSurLaValeurAjoutee', 'VB']])
@@ -186,14 +277,13 @@ describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
     expect(of('2057', '4011', 'credit')).toEqual([['Fournisseurs', '8B']])
     expect(of('2057', '279', 'credit')).toEqual([['DettesSurImmobilisations', '8J']])
     expect(of('2057', '486', 'debit')).toEqual([['ChargesConstateesDAvance', 'VS']])
-    expect(linesOf('2057').filter((l) => l.role === 'total').map((l) => l.boxes)).toEqual([['VT', 'VU', 'VV'], ['VY', 'VZ']])
-    expect(liasseTableLines({ millesime: 2024, table: '2057' }).available).toBe(false)
+    expect(linesOf('2057').filter((l) => l.role.tag === 'Total').map(boxesOfLine)).toEqual([['VT', 'VU', 'VV'], ['VY', 'VZ']])
   })
   it('gives the accounts of cadre C of the 2055-SD and of the details of the 2058-C-SD', () => {
-    for (const millesime of [2025, 2026]) {
+    for (const millesime of [2025, 2026] as const) {
       expect(of('2055', '481', 'debit', millesime)).toEqual([['FraisDEmissionDEmprunt', 'Z9']])
       expect(of('2055', '169', 'debit', millesime)).toEqual([['PrimesDeRemboursement', 'SP']])
-      expect(linesOf('2055', millesime).map((l) => l.boxes)).toEqual([['Z9', 'Z8'], ['SP', 'SR']])
+      expect(linesOf('2055', millesime).map(boxesOfLine)).toEqual([['Z9', 'Z8'], ['SP', 'SR']])
     }
     expect(of('2058-C', '6110', 'debit')).toEqual([['SousTraitance', 'YT']])
     expect(of('2058-C', '6132', 'debit')).toEqual([['Locations', 'XQ']])
@@ -204,42 +294,50 @@ describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
     expect(of('2058-C', '6333', 'debit')).toEqual([['AutresImpots', '9Z']])
     expect(of('2058-C', '80161', 'debit')).toEqual([['CreditBailMobilier', 'YQ']])
     expect(of('2058-C', '641', 'debit')).toEqual([])
-    expect(linesOf('2058-C').find((l) => l.line === 'Retrocessions')).toMatchObject({ boxes: ['YV'], accounts: [] })
+    const retro = linesOf('2058-C').find((l) => l.ligne.tag === 'Retrocessions')!
+    expect([boxesOfLine(retro), retro.comptes]).toEqual([['YV'], []])
   })
 })
 
 describe('2033-G-SD and 2059-G-SD listing threshold', () => {
-  it('is 10 % in 2025 and 2026, not before', () => {
-    for (const millesime of [2025, 2026]) {
-      expect(form2033GListingThreshold({ millesime })).toMatchObject({ available: true, thresholdPercent: 10 })
-      expect(form2059GListingThreshold({ millesime })).toMatchObject({ available: true, thresholdPercent: 10 })
+  it('is 10 % in 2025 and 2026', () => {
+    for (const millesime of [2025, 2026] as const) {
+      expect(percentOf(pick(millesime, G33_25, G33).filialesEtParticipations({ detentionsIn: [] }).seuilDetention)).toBe(10)
+      expect(percentOf(pick(millesime, G59_25, G59).filialesEtParticipations({ detentionsIn: [] }).seuilDetention)).toBe(10)
     }
-    expect(form2033GListingThreshold({ millesime: 2024 }).available).toBe(false)
   })
 })
 
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
+
 describe('CGI 219, I, a sexies-0: cost price of the shares leaving the long-term regime', () => {
   it('is 22 800 000 € from 2023, not before the first version', () => {
-    expect(highCostSharesThreshold({ asOf: '2023-01-01' })).toMatchObject({ applicable: true, costPriceCents: 2_280_000_000 })
-    expect(highCostSharesThreshold({ asOf: '2026-12-31' })).toMatchObject({ applicable: true, version: 'Cgi219_2026', costPriceCents: 2_280_000_000 })
-    expect(highCostSharesThreshold({ asOf: '2022-12-31' }).applicable).toBe(false)
+    const price = (day: string) => cents(Cgi_219.tauxPlusValueLongTerme({ ...on(day), natureIn: Cgi_219.NatureGain.TitresPrixDeRevientEleve(null) }).prixDeRevientTitres)
+    expect(price('2023-01-01')).toBe(2_280_000_000)
+    expect(textInForce(Cgi_219, '2026-12-31')?.version).toBe('Cgi219_2026')
+    expect(price('2026-12-31')).toBe(2_280_000_000)
+    expect(textInForce(Cgi_219, '2022-12-31')).toBeNull()
   })
 })
 
 describe('CGI 39 quindecies, I, 2: carry-forward of long-term losses', () => {
   it('is ten exercices from 1979-07-01', () => {
-    expect(longTermLossCarryForward({ asOf: '1979-06-30' }).applicable).toBe(false)
-    expect(longTermLossCarryForward({ asOf: '1979-07-01' })).toMatchObject({ applicable: true, exercices: 10 })
-    const now = longTermLossCarryForward({ asOf: '2026-12-31' })
-    expect(now).toMatchObject({ applicable: true, version: 'Cgi39quindecies2018_01_01', exercices: 10 })
-    if (now.applicable) expect(now.sources[0].url).toContain('LEGIARTI000036428314')
+    expect(Cgi_39_quindecies.reportDesMoinsValues(on('1979-06-30')).applicable).toBe(false)
+    expect(textInForce(Cgi_39_quindecies, '1979-06-30')).toBeNull()
+    const first = Cgi_39_quindecies.reportDesMoinsValues(on('1979-07-01'))
+    expect([first.applicable, int(first.exercicesDeReport)]).toEqual([true, 10])
+    const now = Cgi_39_quindecies.reportDesMoinsValues(on('2026-12-31'))
+    expect([now.applicable, int(now.exercicesDeReport)]).toEqual([true, 10])
+    expect(textInForce(Cgi_39_quindecies, '2026-12-31')?.version).toBe('Cgi39quindecies2018_01_01')
+    expect(textInForce(Cgi_39_quindecies, '2026-12-31')?.text?.source).toBe('LEGIARTI000036428314')
   })
 })
 
 describe('CGI 219, IV', () => {
   it('is 19 % from 2023', () => {
-    expect(article219IVRate({ asOf: '2023-01-01' })).toMatchObject({ applicable: true, rateBp: 1900 })
-    expect(article219IVRate({ asOf: '2026-12-31' })).toMatchObject({ applicable: true, rateBp: 1900 })
-    expect(article219IVRate({ asOf: '2022-12-31' }).applicable).toBe(false)
+    const rate = (day: string) => percentOf(Cgi_219.tauxPlusValueLongTerme({ ...on(day), natureIn: Cgi_219.NatureGain.AutreElementActif(null) }).tauxDuIv)
+    expect(rate('2023-01-01')).toBe(19)
+    expect(rate('2026-12-31')).toBe(19)
+    expect(textInForce(Cgi_219, '2022-12-31')).toBeNull()
   })
 })

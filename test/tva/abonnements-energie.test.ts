@@ -1,31 +1,38 @@
 import { describe, expect, it } from 'vitest'
-import { energySubscriptionVatRate, type Applicable, type Dated } from '../../src/index.js'
+import * as Cgi_278 from '../../src/modules/Cgi_278.js'
+import * as Cgi_278_0_bis from '../../src/modules/Cgi_278_0_bis.js'
+import * as Cibs_l213_151 from '../../src/modules/Cibs_l213_151.js'
+import { date, decimal, percentOf, textInForce } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
-}
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
+const E = Cgi_278_0_bis.Energie
+const abonnement = (day: string, energieIn: Cgi_278_0_bis.Energie) => Cgi_278_0_bis.abonnement({ ...on(day), energieIn })
+const electricite = (kva: number) => E.Electricite(decimal(kva))
 
-describe('energySubscriptionVatRate (CGI art. 278-0 bis, B; loi n° 2025-127, art. 20)', () => {
+describe('energy subscriptions (CGI art. 278-0 bis, B; loi n° 2025-127, art. 20)', () => {
   it('takes electricity of 36 kVA at most and natural gas subscriptions at 5,5 % until 31 July 2025', () => {
-    expect(applied(energySubscriptionVatRate({ asOf: '2025-07-31', subscription: { energy: 'electricity', powerKva: 36 } }))).toMatchObject({ reducedRate: true, rateBasisPoints: 550, version: 'Cgi2780bis2025_03_01' })
-    expect(applied(energySubscriptionVatRate({ asOf: '2025-07-31', subscription: { energy: 'electricity', powerKva: 36.5 } }))).toMatchObject({ reducedRate: false, rateBasisPoints: 2000 })
-    expect(applied(energySubscriptionVatRate({ asOf: '2025-07-31', subscription: { energy: 'natural_gas' } })).reducedRate).toBe(true)
+    expect(textInForce(Cgi_278_0_bis, '2025-07-31')?.version).toBe('Cgi2780bis2025_03_01')
+    expect(abonnement('2025-07-31', electricite(36)).tauxReduit).toBe(true)
+    expect(percentOf(Cgi_278_0_bis.taux(on('2025-07-31')).taux)).toBe(5.5)
+    // Above 36 kVA: the normal rate of CGI art. 278.
+    expect(abonnement('2025-07-31', electricite(36.5)).tauxReduit).toBe(false)
+    expect(percentOf(Cgi_278.taux(on('2025-07-31')).taux)).toBe(20)
+    expect(abonnement('2025-07-31', E.GazNaturel(null)).tauxReduit).toBe(true)
   })
 
-  it('takes them at the normal rate from 1 August 2025, heat networks staying at 5,5 %', () => {
-    for (const asOf of ['2025-08-01', '2026-12-13']) {
-      const e = applied(energySubscriptionVatRate({ asOf, subscription: { energy: 'electricity', powerKva: 6 } }))
-      expect(e).toMatchObject({ reducedRate: false, rateBasisPoints: 2000 })
-      expect(e.sources.map((s) => s.label)).toEqual(['CGI, art. 278-0 bis', 'CGI, art. 278'])
-      expect(applied(energySubscriptionVatRate({ asOf, subscription: { energy: 'natural_gas' } })).reducedRate).toBe(false)
-      expect(applied(energySubscriptionVatRate({ asOf, subscription: { energy: 'heat' } }))).toMatchObject({ reducedRate: true, rateBasisPoints: 550 })
+  it('takes them at the normal rate (CGI art. 278) from 1 August 2025, heat networks staying at 5,5 %', () => {
+    for (const day of ['2025-08-01', '2026-12-13']) {
+      expect(abonnement(day, electricite(6)).tauxReduit).toBe(false)
+      expect(percentOf(Cgi_278.taux(on(day)).taux)).toBe(20)
+      expect(abonnement(day, E.GazNaturel(null)).tauxReduit).toBe(false)
+      expect(abonnement(day, E.EnergieCalorifique(null)).tauxReduit).toBe(true)
+      expect(percentOf(Cgi_278_0_bis.taux(on(day)).taux)).toBe(5.5)
     }
   })
 
   it('has no rule before 2014 nor from 2027 (CIBS)', () => {
-    expect(energySubscriptionVatRate({ asOf: '2013-12-31', subscription: { energy: 'natural_gas' } }).applicable).toBe(false)
-    expect(energySubscriptionVatRate({ asOf: '2027-01-01', subscription: { energy: 'heat' } }).applicable).toBe(false)
-    expect(() => energySubscriptionVatRate({ asOf: '2026-12-13', subscription: { energy: 'electricity', powerKva: -1 } })).toThrow(RangeError)
+    expect(textInForce(Cgi_278_0_bis, '2013-12-31')).toBeNull()
+    expect(textInForce(Cibs_l213_151, '2026-12-31')).toBeNull()
+    expect(textInForce(Cibs_l213_151, '2027-01-01')).not.toBeNull()
   })
 })

@@ -1,268 +1,366 @@
 import { describe, expect, it } from 'vitest'
-import {
-  bankBalances,
-  badDebtAccount,
-  conversionDifferenceAccount,
-  depreciationAllowanceAccounts,
-  disposalEntryAccounts,
-  disposedAssetBookValue,
-  dividendsPayableAccounts,
-  otherOperatingIncomeAccount,
-  pcgAccount,
-  pcgAccountBefore2025,
-  pcgAccountNumbers,
-  purchaseInvoiceAccounts,
-  resultAllocationAccounts,
-  reversalAccounts,
-  salesInvoiceAccounts,
-  vatAccountsFor,
-  vatSettlementAccounts,
-  type VatAccountKind,
-} from '../../src/api/comptabilite/pcg-comptes.js'
+import * as Pcg_1121_1 from '../../src/modules/Pcg_1121_1.js'
+import * as Pcg_1131_1 from '../../src/modules/Pcg_1131_1.js'
+import * as Pcg_1211_10 from '../../src/modules/Pcg_1211_10.js'
+import * as Pcg_1211_12 from '../../src/modules/Pcg_1211_12.js'
+import * as Pcg_1212_28 from '../../src/modules/Pcg_1212_28.js'
+import * as Pcg_1214_40 from '../../src/modules/Pcg_1214_40.js'
+import * as Pcg_1214_41 from '../../src/modules/Pcg_1214_41.js'
+import * as Pcg_1214_44 from '../../src/modules/Pcg_1214_44.js'
+import * as Pcg_1214_45 from '../../src/modules/Pcg_1214_45.js'
+import * as Pcg_1214_46 from '../../src/modules/Pcg_1214_46.js'
+import * as Pcg_1215_51 from '../../src/modules/Pcg_1215_51.js'
+import * as Pcg_1221_65 from '../../src/modules/Pcg_1221_65.js'
+import * as Pcg_1221_68 from '../../src/modules/Pcg_1221_68.js'
+import * as Pcg_1222_75 from '../../src/modules/Pcg_1222_75.js'
+import * as Pcg_1222_78 from '../../src/modules/Pcg_1222_78.js'
+import * as Pcg_420_8 from '../../src/modules/Pcg_420_8.js'
+import * as Pcg2019_932_1 from '../../src/modules/Pcg2019_932_1.js'
+import * as Pcg2019_944_40 from '../../src/modules/Pcg2019_944_40.js'
+import * as Pcg2019_944_41 from '../../src/modules/Pcg2019_944_41.js'
 import { PCG_ACCOUNT_LIST, PCG_CLASSES } from '../../src/plan-comptable.js'
+import { cents, date, int, money, optional, textInForce, type Option } from '../../src/valeurs.js'
 
 const TWO_POW_31 = 2 ** 31
+const LABELS = new Map(PCG_ACCOUNT_LIST)
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
+/** An optional account number as a string, or null. */
+const opt = (o: Option<bigint>) => {
+  const v = optional(o)
+  return v === null ? null : String(v)
+}
+/** An optional side (Debit, Credit) as its tag, or null. */
+const side = (o: Option<{ tag: string }>) => optional(o)?.tag ?? null
+
+/**
+ * An account number under art. 1131-1: in the list, the account it
+ * subdivides (the longest of its leading digits in the list), and whether
+ * the entity may open it. The number and its leading digits are the input.
+ */
+function compte(number: string, day = '2026-01-01') {
+  const digits = /^\d*/.exec(number)?.[0] ?? ''
+  const numeric = /^[1-9]\d*$/.test(number)
+  const starts: bigint[] = []
+  for (let k = numeric ? digits.length - 1 : digits.length; k >= 2; k--) if (digits[0] !== '0') starts.push(BigInt(digits.slice(0, k)))
+  const r = Pcg_1131_1.compteDivisionnaire({ ...on(day), numeroIn: numeric ? BigInt(number) : -1n, debutsDuNumeroIn: starts })
+  return { applicable: r.applicable, inList: r.dansLaListe, parent: opt(r.compteSubdivise), subdivisionAllowed: r.subdivisionAdmise }
+}
 
 describe('list of accounts (PCG art. 1121-1)', () => {
   it('holds the same numbers in Catala and in the labels, in the order of the text', () => {
-    expect(pcgAccountNumbers('2026-01-01')).toEqual(PCG_ACCOUNT_LIST.map(([n]) => n))
+    expect(Pcg_1121_1.planDeComptes(on('2026-01-01')).comptes.map(String)).toEqual(PCG_ACCOUNT_LIST.map(([n]) => n))
     expect(PCG_ACCOUNT_LIST).toHaveLength(831)
     expect([...PCG_CLASSES.keys()]).toEqual([1, 2, 3, 4, 5, 6, 7])
   })
 
   it('applies from fiscal years opened on 1 January 2025 (règlement ANC 2022-06, art. 27)', () => {
-    expect(pcgAccountNumbers('2024-12-31')).toEqual([])
-    expect(pcgAccount('512', '2024-12-31')).toEqual({ applicable: false, asOf: '2024-12-31' })
-    expect(pcgAccount('512', '2025-01-01').applicable).toBe(true)
+    expect(Pcg_1121_1.planDeComptes(on('2024-12-31')).comptes).toEqual([])
+    expect(compte('512', '2024-12-31').applicable).toBe(false)
+    expect(compte('512', '2025-01-01').applicable).toBe(true)
+    expect(textInForce(Pcg_1121_1, '2025-01-01')?.version).toBe('Consolidation2026')
   })
 
   it('gives the label, class and parent of an account of the list', () => {
-    const a = pcgAccount('44566', '2026-01-01')
-    if (!a.applicable) throw new Error('applicable')
-    expect(a).toMatchObject({
-      inList: true,
-      label: 'TVA sur autres biens et services',
-      accountClass: 4,
-      classLabel: 'COMPTES DE TIERS',
-      parent: { number: '4456', label: "Taxes sur le chiffre d'affaires déductibles" },
-      subdivisionAllowed: false,
-      version: 'Consolidation2026',
-    })
-    expect(a.sources[0].label).toBe('PCG, art. 1121-1')
+    expect(compte('44566')).toEqual({ applicable: true, inList: true, parent: '4456', subdivisionAllowed: false })
+    expect(LABELS.get('44566')).toBe('TVA sur autres biens et services')
+    expect(LABELS.get('4456')).toBe("Taxes sur le chiffre d'affaires déductibles")
+    expect(PCG_CLASSES.get(4)).toBe('COMPTES DE TIERS')
   })
 
   it('reads labels split by the page layout and ranges of the text', () => {
-    const at = (n: string) => {
-      const a = pcgAccount(n, '2026-01-01')
-      return a.applicable ? a.label : null
-    }
-    expect(at('512')).toBe('Banques')
-    expect(at('781')).toBe("Reprises sur amortissements, dépréciations et provisions (à inscrire dans les produits d'exploitation)")
-    expect(at('472')).toBe("Comptes d'attente")
-    expect(at('6037')).toBe('Variation des stocks de marchandises')
+    expect(LABELS.get('512')).toBe('Banques')
+    expect(LABELS.get('781')).toBe("Reprises sur amortissements, dépréciations et provisions (à inscrire dans les produits d'exploitation)")
+    expect(LABELS.get('472')).toBe("Comptes d'attente")
+    expect(LABELS.get('6037')).toBe('Variation des stocks de marchandises')
   })
 
   it('tells a subdivision the entity may open from a number outside the list (art. 1131-1)', () => {
-    const pending = pcgAccount('44588', '2026-01-01')
-    expect(pending).toMatchObject({ inList: false, label: null, parent: { number: '4458' }, subdivisionAllowed: true })
-    expect(pcgAccount('44574', '2026-01-01')).toMatchObject({ inList: false, parent: { number: '4457' }, subdivisionAllowed: true })
-    expect(pcgAccount('512001', '2026-01-01')).toMatchObject({ parent: { number: '512' }, subdivisionAllowed: true })
-    expect(pcgAccount('401ACME', '2026-01-01')).toMatchObject({ inList: false, parent: { number: '401' }, subdivisionAllowed: true })
-    expect(pcgAccount('9999', '2026-01-01')).toMatchObject({ inList: false, accountClass: null, parent: null, subdivisionAllowed: false })
-    expect(pcgAccount('10', '2026-01-01')).toMatchObject({ inList: true, parent: null })
-    expect(pcgAccount('88', '2026-01-01')).toMatchObject({ inList: false, accountClass: null })
+    expect(compte('44588')).toMatchObject({ inList: false, parent: '4458', subdivisionAllowed: true })
+    expect(compte('44574')).toMatchObject({ inList: false, parent: '4457', subdivisionAllowed: true })
+    expect(compte('512001')).toMatchObject({ parent: '512', subdivisionAllowed: true })
+    expect(compte('401ACME')).toMatchObject({ inList: false, parent: '401', subdivisionAllowed: true })
+    expect(compte('9999')).toMatchObject({ inList: false, parent: null, subdivisionAllowed: false })
+    expect(PCG_CLASSES.get(9)).toBeUndefined()
+    expect(compte('10')).toMatchObject({ inList: true, parent: null })
+    expect(compte('88').inList).toBe(false)
+    expect(PCG_CLASSES.get(8)).toBeUndefined()
   })
 
   it('knows the accounts Kledg posts to', () => {
-    const inList = (n: string) => {
-      const a = pcgAccount(n, '2026-01-01')
-      return a.applicable && a.inList
-    }
     for (const n of ['401', '404', '411', '4191', '4091', '238', '4452', '44551', '44562', '44566', '44567', '44571', '44583', '44581', '462', '657', '757', '6671', '7671', '6811', '658', '758', '1061', '1063', '1068', '110', '119', '120', '129', '1209', '457']) {
-      expect(inList(n), n).toBe(true)
+      expect(compte(n).inList, n).toBe(true)
     }
-    for (const n of ['44574', '44588', '44579', '44526']) expect(inList(n), n).toBe(false)
+    for (const n of ['44574', '44588', '44579', '44526']) expect(compte(n).inList, n).toBe(false)
   })
 })
 
-describe('salesNature: goods or services by the labels of 70 (PCG art. 1121-1, 932-1)', () => {
+describe('nature of the sales: goods or services by the labels of 70 (PCG art. 1121-1, 932-1)', () => {
+  // The root (three digits) and the subdivision (four digits, 0 when none) of the number.
+  const nature = (racine: bigint, subdivision = 0n, day = '2026-12-13') => {
+    const r = Pcg_1121_1.natureDesVentes({ ...on(day), racineIn: racine, subdivisionIn: subdivision })
+    return [r.nature.tag, r.rabaisRemisesRistournes]
+  }
+
   it('reads goods in 701 to 703 and 707, services in 704 to 706, 708 by operation, 709 by its subdivision', () => {
-    const nature = (n: string) => {
-      const a = pcgAccount(n, '2026-12-13')
-      return a.applicable ? [a.salesNature, a.salesRebate] : null
-    }
-    expect(nature('701')).toEqual(['goods', false])
-    expect(nature('7071')).toEqual(['goods', false])
-    expect(nature('704')).toEqual(['services', false])
-    expect(nature('705')).toEqual(['services', false])
-    expect(nature('706100')).toEqual(['services', false])
-    expect(nature('7083')).toEqual(['byOperation', false])
-    expect(nature('70')).toEqual(['byOperation', false])
-    expect(nature('7097')).toEqual(['goods', true])
-    expect(nature('7096')).toEqual(['services', true])
-    expect(nature('7098')).toEqual(['byOperation', true])
-    expect(nature('512')).toEqual([null, false])
-    expect(nature('6061')).toEqual([null, false])
+    expect(nature(701n)).toEqual(['VenteDeBiens', false])
+    expect(nature(707n, 7071n)).toEqual(['VenteDeBiens', false])
+    expect(nature(704n)).toEqual(['PrestationDeServices', false])
+    expect(nature(705n)).toEqual(['PrestationDeServices', false])
+    // 706100
+    expect(nature(706n, 7061n)).toEqual(['PrestationDeServices', false])
+    expect(nature(708n, 7083n)).toEqual(['SelonLOperation', false])
+    // 70 alone, the heading, is read as 700.
+    expect(nature(700n)).toEqual(['SelonLOperation', false])
+    expect(nature(709n, 7097n)).toEqual(['VenteDeBiens', true])
+    expect(nature(709n, 7096n)).toEqual(['PrestationDeServices', true])
+    expect(nature(709n, 7098n)).toEqual(['SelonLOperation', true])
+    expect(nature(512n)).toEqual(['HorsDuCompte70', false])
+    expect(nature(606n, 6061n)).toEqual(['HorsDuCompte70', false])
   })
 
   it('reads the list of art. 932-1 for fiscal years opened from 2019 to 2024, nothing before', () => {
-    expect(pcgAccount('706', '2025-01-01')).toMatchObject({ applicable: true, salesNature: 'services' })
-    expect(pcgAccount('706', '2024-12-31').applicable).toBe(false)
-    expect(pcgAccountBefore2025('707', '2024-12-31')).toMatchObject({ applicable: true, salesNature: 'goods', salesRebate: false })
-    expect(pcgAccountBefore2025('7092', '2019-01-01')).toMatchObject({ applicable: true, salesNature: 'goods', salesRebate: true })
-    expect(pcgAccountBefore2025('706', '2018-12-31').applicable).toBe(false)
+    const r = Pcg_1121_1.natureDesVentes({ ...on('2025-01-01'), racineIn: 706n, subdivisionIn: 0n })
+    expect(r.applicable).toBe(true)
+    expect(r.nature.tag).toBe('PrestationDeServices')
+    expect(Pcg_1121_1.natureDesVentes({ ...on('2024-12-31'), racineIn: 706n, subdivisionIn: 0n }).applicable).toBe(false)
+    const before = (racine: bigint, subdivision: bigint, day: string) => Pcg2019_932_1.natureDesVentes({ ...on(day), racineIn: racine, subdivisionIn: subdivision })
+    expect(before(707n, 0n, '2024-12-31')).toMatchObject({ applicable: true, nature: { tag: 'VenteDeBiens' }, rabaisRemisesRistournes: false })
+    expect(before(709n, 7092n, '2019-01-01')).toMatchObject({ applicable: true, nature: { tag: 'VenteDeBiens' }, rabaisRemisesRistournes: true })
+    expect(before(706n, 0n, '2018-12-31').applicable).toBe(false)
   })
 })
 
-describe('vatAccountsFor (PCG art. 1214-44)', () => {
+describe('VAT accounts (PCG art. 1214-44)', () => {
+  const vat = (taxe: Pcg_1214_44.Taxe) => {
+    const r = Pcg_1214_44.compteDeTaxe({ taxeIn: taxe })
+    return { account: String(r.compte), side: r.sens.tag, subdivision: opt(r.subdivision), subdivisionFromList: r.subdivisionDeLaListe, subAccountToOpen: r.sousCompteAOuvrir }
+  }
+  const T = Pcg_1214_44.Taxe
+
   it('gives 44563, VAT transferred by other entities, under 4456 on the debit side (list of art. 1121-1)', () => {
-    expect(vatAccountsFor('transferredByOtherEntities')).toMatchObject({ account: { number: '4456' }, side: 'debit', subdivision: { number: '44563', label: 'TVA transférée par d\'autres entités' }, subdivisionFromList: true, subAccountToOpen: false })
+    expect(vat(T.TransfereeParDAutresEntites(null))).toEqual({ account: '4456', side: 'Debit', subdivision: '44563', subdivisionFromList: true, subAccountToOpen: false })
+    expect(LABELS.get('44563')).toBe("TVA transférée par d'autres entités")
   })
 
   it('gives the account, side and subdivision of each kind', () => {
-    expect(vatAccountsFor('collected')).toMatchObject({ account: { number: '4457' }, side: 'credit', subdivision: { number: '44571' }, subdivisionFromList: true })
-    expect(vatAccountsFor('deductibleFixedAssets')).toMatchObject({ account: { number: '4456' }, side: 'debit', subdivision: { number: '44562' }, subdivisionFromList: false })
-    expect(vatAccountsFor('deductibleGoodsAndServices').subdivision?.number).toBe('44566')
-    expect(vatAccountsFor('intraCommunityDue')).toMatchObject({ account: { number: '4452' }, side: 'credit', subdivision: null })
-    expect(vatAccountsFor('toPay')).toMatchObject({ account: { number: '4455' }, subdivision: { number: '44551' } })
-    expect(vatAccountsFor('creditCarriedForward').subdivision?.number).toBe('44567')
+    expect(vat(T.Collectee(null))).toMatchObject({ account: '4457', side: 'Credit', subdivision: '44571', subdivisionFromList: true })
+    expect(vat(T.DeductibleSurImmobilisations(null))).toMatchObject({ account: '4456', side: 'Debit', subdivision: '44562', subdivisionFromList: false })
+    expect(vat(T.DeductibleSurAutresBiensEtServices(null)).subdivision).toBe('44566')
+    expect(vat(T.DueIntracommunautaire(null))).toMatchObject({ account: '4452', side: 'Credit', subdivision: null })
+    expect(vat(T.ADecaisser(null))).toMatchObject({ account: '4455', subdivision: '44551' })
+    expect(vat(T.CreditAReporter(null)).subdivision).toBe('44567')
   })
 
   it('puts self-assessed VAT in sub-accounts of 4457 and 4456, not 4452', () => {
-    expect(vatAccountsFor('reverseChargePayable')).toMatchObject({ account: { number: '4457' }, side: 'credit', subAccountToOpen: true })
-    expect(vatAccountsFor('reverseChargeDeductible')).toMatchObject({ account: { number: '4456' }, side: 'debit', subAccountToOpen: true })
+    expect(vat(T.AutoliquideeAPayer(null))).toMatchObject({ account: '4457', side: 'Credit', subAccountToOpen: true })
+    expect(vat(T.AutoliquideeARecuperer(null))).toMatchObject({ account: '4456', side: 'Debit', subAccountToOpen: true })
   })
 
   it('has no account of the list for VAT on receipts: 4458, a subdivision to open', () => {
-    expect(vatAccountsFor('pending')).toMatchObject({ account: { number: '4458', label: "Taxes sur le chiffre d'affaires à régulariser ou en attente" }, side: null, subdivision: null })
+    expect(vat(T.ARegulariserOuEnAttente(null))).toMatchObject({ account: '4458', side: 'NonPrecise', subdivision: null })
+    expect(LABELS.get('4458')).toBe("Taxes sur le chiffre d'affaires à régulariser ou en attente")
   })
 
   it('names an account of the list for every kind', () => {
-    const kinds: VatAccountKind[] = ['collected', 'collectedOtherTaxes', 'deductibleFixedAssets', 'deductibleGoodsAndServices', 'deductibleOtherTaxes', 'intraCommunityDue', 'reverseChargePayable', 'reverseChargeDeductible', 'transferredByOtherEntities', 'toPay', 'creditCarriedForward', 'pending', 'simplifiedRegimeInstalments', 'refundRequested']
-    for (const k of kinds) expect(() => vatAccountsFor(k)).not.toThrow()
+    for (const k of Object.keys(T) as (keyof typeof T)[]) {
+      const r = Pcg_1214_44.compteDeTaxe({ taxeIn: T[k](null) })
+      expect(LABELS.has(String(r.compte)), k).toBe(true)
+      const sub = opt(r.subdivision)
+      if (sub !== null) expect(LABELS.has(sub), k).toBe(true)
+    }
   })
 
   it('settles the period: debit 4457, credit 4456, credit 4455', () => {
-    expect(vatSettlementAccounts()).toMatchObject({ debit: { number: '4457' }, credit: { number: '4456' }, toPay: { number: '4455' } })
+    const r = Pcg_1214_44.liquidation({})
+    expect([r.compteDebite, r.compteCredite, r.compteDeLaTaxeAVerser].map(int)).toEqual([4457, 4456, 4455])
   })
 })
 
-describe('purchaseInvoiceAccounts and salesInvoiceAccounts (PCG art. 1214-40, 1214-41)', () => {
+describe('purchase and sales invoices (PCG art. 1214-40, 1214-41)', () => {
+  const N = Pcg_1214_40.NatureDeLAchat
+  const purchase = (nature: Pcg_1214_40.NatureDeLAchat) => Pcg_1214_40.factureDAchat({ natureIn: nature })
+
   it('uses 401 for goods and services, 404 for fixed assets', () => {
-    expect(purchaseInvoiceAccounts('goodsOrServices')).toMatchObject({ supplier: { number: '401' }, counterpart: 'class6', recoverableTaxes: { number: '4456' }, advancesAtYearEnd: null })
-    expect(purchaseInvoiceAccounts('tangibleAsset')).toMatchObject({ supplier: { number: '404' }, counterpart: 'fixedAssets', advancesPaid: { number: '4091' }, advancesAtYearEnd: { number: '238' } })
-    expect(purchaseInvoiceAccounts('intangibleAsset').advancesAtYearEnd?.number).toBe('237')
+    const g = purchase(N.BiensOuServices(null))
+    expect(int(g.compteFournisseur)).toBe(401)
+    expect(g.contrepartieHorsTaxes.tag).toBe('ComptesDeLaClasse6')
+    expect(int(g.compteDesTaxesRecuperables)).toBe(4456)
+    expect(opt(g.compteDesAvancesEnFinDExercice)).toBeNull()
+    const t = purchase(N.ImmobilisationCorporelle(null))
+    expect(int(t.compteFournisseur)).toBe(404)
+    expect(t.contrepartieHorsTaxes.tag).toBe('ComptesDImmobilisations')
+    expect(int(t.compteDesAvancesVersees)).toBe(4091)
+    expect(opt(t.compteDesAvancesEnFinDExercice)).toBe('238')
+    expect(opt(purchase(N.ImmobilisationIncorporelle(null)).compteDesAvancesEnFinDExercice)).toBe('237')
   })
 
   it('debits 411 and credits 70 and 4457 on a sale', () => {
-    expect(salesInvoiceAccounts()).toMatchObject({ customer: { number: '411' }, sales: { number: '70' }, collectedTaxes: { number: '4457' }, advancesReceived: { number: '4191' }, notYetInvoiced: { number: '418' } })
+    const r = Pcg_1214_41.factureDeVente({})
+    expect([r.compteClient, r.compteDesVentes, r.compteDesTaxesCollectees, r.compteDesAvancesRecues, r.compteDesProduitsNonFactures].map(int)).toEqual([411, 70, 4457, 4191, 418])
   })
 
   it('gives the sides of an invoice and, where the text says them, of a credit note', () => {
-    const invoice = { supplier: 'credit', counterpart: 'debit', recoverableTaxes: 'debit' }
-    expect(purchaseInvoiceAccounts('goodsOrServices').sides).toEqual({ invoice, creditNote: { supplier: 'debit', counterpart: 'credit', recoverableTaxes: null } })
-    expect(purchaseInvoiceAccounts('tangibleAsset', { fiscalYearStart: '2026-12-13' })).toMatchObject({ version: 'Consolidation2026', sides: { invoice, creditNote: { supplier: null, counterpart: null, recoverableTaxes: null } } })
-    expect(salesInvoiceAccounts({ fiscalYearStart: '2026-12-13' }).sides).toEqual({
-      invoice: { customer: 'debit', sales: 'credit', collectedTaxes: 'credit' },
-      creditNote: { customer: 'credit', sales: 'debit', collectedTaxes: null },
-    })
-    expect(purchaseInvoiceAccounts('tangibleAsset', { fiscalYearStart: '2024-12-31' }).sides?.creditNote).toEqual({ supplier: null, counterpart: null, recoverableTaxes: null })
-    expect(salesInvoiceAccounts({ fiscalYearStart: '2024-12-31' }).sides?.creditNote.collectedTaxes).toBeNull()
+    const purchaseSides = (nature: Pcg_1214_40.NatureDeLAchat, avoir: boolean) => {
+      const r = Pcg_1214_40.sensDesLignes({ natureIn: nature, avoirIn: avoir })
+      return { supplier: side(r.sensDuCompteFournisseur), counterpart: side(r.sensDeLaContrepartie), recoverableTaxes: side(r.sensDesTaxesRecuperables) }
+    }
+    const invoice = { supplier: 'Credit', counterpart: 'Debit', recoverableTaxes: 'Debit' }
+    expect(purchaseSides(N.BiensOuServices(null), false)).toEqual(invoice)
+    expect(purchaseSides(N.BiensOuServices(null), true)).toEqual({ supplier: 'Debit', counterpart: 'Credit', recoverableTaxes: null })
+    expect(purchaseSides(N.ImmobilisationCorporelle(null), false)).toEqual(invoice)
+    expect(purchaseSides(N.ImmobilisationCorporelle(null), true)).toEqual({ supplier: null, counterpart: null, recoverableTaxes: null })
+    const salesSides = (avoir: boolean) => {
+      const r = Pcg_1214_41.sensDesLignes({ avoirIn: avoir })
+      return { customer: r.sensDuCompteClient.tag, sales: r.sensDesVentes.tag, collectedTaxes: side(r.sensDesTaxesCollectees) }
+    }
+    expect(salesSides(false)).toEqual({ customer: 'Debit', sales: 'Credit', collectedTaxes: 'Credit' })
+    expect(salesSides(true)).toEqual({ customer: 'Credit', sales: 'Debit', collectedTaxes: null })
+    // Fiscal years opened from 2019 to 2024 (art. 944-40, 944-41 of the 2019 consolidation).
+    const p2019 = (day: string, nature: Pcg2019_944_40.NatureDeLAchat, avoir: boolean) =>
+      Pcg2019_944_40.sensDesEcritures({ ...on(day), natureIn: nature, pieceIn: avoir ? Pcg2019_944_40.Piece.Avoir(null) : Pcg2019_944_40.Piece.Facture(null) })
+    const tangible2024 = p2019('2024-12-31', Pcg2019_944_40.NatureDeLAchat.ImmobilisationCorporelle(null), true)
+    expect([side(tangible2024.sensDuCompteFournisseur), side(tangible2024.sensDeLaContrepartie), side(tangible2024.sensDesTaxesRecuperables)]).toEqual([null, null, null])
+    const s2024 = Pcg2019_944_41.sensDesEcritures({ ...on('2024-12-31'), pieceIn: Pcg2019_944_41.Piece.Avoir(null) })
+    expect(side(s2024.sensDesTaxesCollectees)).toBeNull()
   })
 
   it('reads art. 944-40 and 944-41 for fiscal years opened from 2019 to 2024, nothing before', () => {
-    expect(purchaseInvoiceAccounts('goodsOrServices', { fiscalYearStart: '2025-01-01' }).version).toBe('Consolidation2026')
-    const y2024 = purchaseInvoiceAccounts('goodsOrServices', { fiscalYearStart: '2024-12-31' })
-    expect(y2024).toMatchObject({ version: 'Consolidation2019', sides: { invoice: { supplier: 'credit' }, creditNote: { supplier: 'debit' } } })
-    expect(y2024.sources.map((s) => s.label)).toContain('PCG, art. 944-40 (consolidation of 1 January 2019)')
-    expect(salesInvoiceAccounts({ fiscalYearStart: '2019-01-01' })).toMatchObject({ version: 'Consolidation2019', sides: { creditNote: { customer: 'credit', sales: 'debit' } } })
-    expect(purchaseInvoiceAccounts('goodsOrServices', { fiscalYearStart: '2018-12-31' })).toMatchObject({ version: null, sides: null })
-    expect(salesInvoiceAccounts({ fiscalYearStart: '2018-12-31' }).sides).toBeNull()
+    expect(textInForce(Pcg2019_944_40, '2025-01-01')).toBeNull()
+    expect(textInForce(Pcg_1121_1, '2025-01-01')?.version).toBe('Consolidation2026')
+    expect(textInForce(Pcg2019_944_40, '2024-12-31')?.version).toBe('Consolidation2019')
+    const goods = (avoir: boolean) =>
+      Pcg2019_944_40.sensDesEcritures({ ...on('2024-12-31'), natureIn: Pcg2019_944_40.NatureDeLAchat.BiensOuServices(null), pieceIn: avoir ? Pcg2019_944_40.Piece.Avoir(null) : Pcg2019_944_40.Piece.Facture(null) })
+    expect(side(goods(false).sensDuCompteFournisseur)).toBe('Credit')
+    expect(side(goods(true).sensDuCompteFournisseur)).toBe('Debit')
+    expect(textInForce(Pcg2019_944_41, '2019-01-01')?.version).toBe('Consolidation2019')
+    const s2019 = Pcg2019_944_41.sensDesEcritures({ ...on('2019-01-01'), pieceIn: Pcg2019_944_41.Piece.Avoir(null) })
+    expect([s2019.sensDuCompteClient.tag, s2019.sensDesVentes.tag]).toEqual(['Credit', 'Debit'])
+    expect(textInForce(Pcg2019_944_40, '2018-12-31')).toBeNull()
+    expect(textInForce(Pcg2019_944_41, '2018-12-31')).toBeNull()
+    expect(textInForce(Pcg_1121_1, '2018-12-31')).toBeNull()
   })
 })
 
 describe('disposal (PCG art. 1214-46, 1221-65, 1222-75)', () => {
+  const A = Pcg_1214_46.ActifCede
+  const cession = (actif: Pcg_1214_46.ActifCede, profit = false) => {
+    const r = Pcg_1214_46.cession({ actifIn: actif, profitIn: profit })
+    return { receivable: String(r.compteDeCreance), price: String(r.compteDuPrix), exit: String(r.compteDeLaSortie), asset: opt(r.compteDActif), depreciationDeducted: r.amortissementsDeduits, net: r.resultatNet }
+  }
+
   it('books an intangible or tangible asset through 462, 757 and 657', () => {
-    expect(disposalEntryAccounts({ asset: 'intangibleOrTangible' })).toMatchObject({ receivable: { number: '462' }, price: { number: '757' }, exit: { number: '657' }, asset: null, depreciationDeducted: true, net: false })
-    expect(disposalEntryAccounts({ asset: 'financial' })).toMatchObject({ price: { number: '7671' }, exit: { number: '6671' }, depreciationDeducted: false })
+    expect(cession(A.ImmobilisationIncorporelleOuCorporelle(null))).toEqual({ receivable: '462', price: '757', exit: '657', asset: null, depreciationDeducted: true, net: false })
+    expect(cession(A.ImmobilisationFinanciere(null))).toMatchObject({ price: '7671', exit: '6671', depreciationDeducted: false })
   })
 
   it('books portfolio and marketable securities net, by gain or loss', () => {
-    expect(disposalEntryAccounts({ asset: 'portfolioSecurities', gain: true })).toMatchObject({ price: { number: '7672' }, exit: { number: '7672' }, asset: { number: '273' }, net: true })
-    expect(disposalEntryAccounts({ asset: 'marketableSecurities', gain: false })).toMatchObject({ receivable: { number: '465' }, price: { number: '6673' }, asset: { number: '50' } })
+    expect(cession(A.TitresDeLActiviteDePortefeuille(null), true)).toMatchObject({ price: '7672', exit: '7672', asset: '273', net: true })
+    expect(cession(A.ValeursMobilieresDePlacement(null), false)).toMatchObject({ receivable: '465', price: '6673', asset: '50' })
   })
 
   it('debits 657 with the gross value less depreciation, above 2^31 cents', () => {
-    expect(disposedAssetBookValue({ grossCents: 3 * TWO_POW_31, depreciationCents: TWO_POW_31 })).toMatchObject({ account: { number: '657' }, bookValueCents: 2 * TWO_POW_31, assetCreditCents: 3 * TWO_POW_31 })
+    const r = Pcg_1221_65.valeurComptableCedee({ valeurBruteIn: money(3 * TWO_POW_31), amortissementsIn: money(TWO_POW_31) })
+    expect(int(r.compte)).toBe(657)
+    expect(cents(r.montant)).toBe(2 * TWO_POW_31)
+    expect(cents(r.compteDActifCrediteDe)).toBe(3 * TWO_POW_31)
   })
 
   it('puts an insurance indemnity for total destruction or theft in 757', () => {
-    expect(otherOperatingIncomeAccount('insuranceTotalLossOrTheft').account.number).toBe('757')
-    expect(otherOperatingIncomeAccount('insuranceOtherClaim').account.number).toBe('7587')
-    expect(otherOperatingIncomeAccount('disposalPrice').counterpart?.number).toBe('462')
+    const P = Pcg_1222_75.Produit
+    expect(int(Pcg_1222_75.produitDeGestion({ produitIn: P.IndemniteDestructionTotaleOuVol(null) }).compte)).toBe(757)
+    expect(int(Pcg_1222_75.produitDeGestion({ produitIn: P.IndemniteDAssuranceDeSinistre(null) }).compte)).toBe(7587)
+    expect(opt(Pcg_1222_75.produitDeGestion({ produitIn: P.PrixDeCessionDImmobilisation(null) }).contrepartie)).toBe('462')
   })
 
   it('books habitual bad debts in 6541 or 6544', () => {
-    expect(badDebtAccount({ habitual: true, currentYear: true }).account?.number).toBe('6541')
-    expect(badDebtAccount({ habitual: true, currentYear: false }).account?.number).toBe('6544')
-    expect(badDebtAccount({ habitual: false, currentYear: true }).account).toBeNull()
+    const loss = (habitual: boolean, currentYear: boolean) => opt(Pcg_1221_65.perteSurCreance({ caractereHabituelIn: habitual, creanceDeLExerciceIn: currentYear }).subdivision)
+    expect(loss(true, true)).toBe('6541')
+    expect(loss(true, false)).toBe('6544')
+    expect(loss(false, true)).toBeNull()
   })
 })
 
 describe('depreciation allowances and reversals (PCG art. 1212-28, 1221-68, 1222-78)', () => {
+  const E = Pcg_1221_68.Element
+  const R = Pcg_1212_28.Rubrique
+  const dotation = (element: Pcg_1221_68.Element, rubrique: Pcg_1212_28.Rubrique) => {
+    const r = Pcg_1221_68.dotation({ elementIn: element, rubriqueIn: rubrique })
+    return { debit: String(r.compteDebite), debitSubdivision: opt(r.subdivisionDebitee), credit: opt(r.compteCredite) }
+  }
+  const reprise = (element: Pcg_1221_68.Element, rubrique: Pcg_1212_28.Rubrique) => {
+    const r = Pcg_1222_78.reprise({ elementIn: element, rubriqueIn: rubrique })
+    return { credit: String(r.compteCredite), creditSubdivision: opt(r.subdivisionCreditee), debit: opt(r.compteDebite) }
+  }
+
   it('debits 6811 and credits 28 for operating depreciation', () => {
-    expect(depreciationAllowanceAccounts({ element: 'depreciation', level: 'operating' })).toMatchObject({ debit: { number: '681' }, debitSubdivision: { number: '6811' }, credit: { number: '28' } })
-    expect(depreciationAllowanceAccounts({ element: 'depreciation', level: 'exceptional' })).toMatchObject({ debit: { number: '687' }, debitSubdivision: { number: '6871' } })
+    expect(dotation(E.Amortissement(null), R.Exploitation(null))).toEqual({ debit: '681', debitSubdivision: '6811', credit: '28' })
+    expect(dotation(E.Amortissement(null), R.Exceptionnelle(null))).toMatchObject({ debit: '687', debitSubdivision: '6871' })
   })
 
   it('books derogatory depreciation through 6872 and 145, reversed by 7872', () => {
-    expect(depreciationAllowanceAccounts({ element: 'derogatoryDepreciation', level: 'exceptional' })).toMatchObject({ debit: { number: '6872' }, debitSubdivision: { number: '68725' }, credit: { number: '145' } })
-    expect(reversalAccounts({ element: 'derogatoryDepreciation', level: 'exceptional' })).toMatchObject({ credit: { number: '7872' }, creditSubdivision: { number: '78725' }, debit: { number: '145' } })
+    expect(dotation(E.AmortissementDerogatoire(null), R.Exceptionnelle(null))).toEqual({ debit: '6872', debitSubdivision: '68725', credit: '145' })
+    expect(reprise(E.AmortissementDerogatoire(null), R.Exceptionnelle(null))).toEqual({ credit: '7872', creditSubdivision: '78725', debit: '145' })
   })
 
   it('leaves the credited account of an impairment to the item', () => {
-    expect(depreciationAllowanceAccounts({ element: 'impairment', level: 'financial' })).toMatchObject({ debit: { number: '686' }, credit: null })
-    expect(reversalAccounts({ element: 'provision', level: 'operating' })).toMatchObject({ credit: { number: '781' }, debit: null })
+    expect(dotation(E.Depreciation(null), R.Financiere(null))).toMatchObject({ debit: '686', credit: null })
+    expect(reprise(E.Provision(null), R.Exploitation(null))).toMatchObject({ credit: '781', debit: null })
   })
 })
 
-describe('bankBalances (PCG art. 1215-51)', () => {
+describe('bank balances (PCG art. 1215-51)', () => {
   it('does not offset debit and credit balances', () => {
-    expect(bankBalances([3 * TWO_POW_31, -150_000, 0, 25_000])).toMatchObject({ account: { number: '512' }, debitBalancesCents: 3 * TWO_POW_31 + 25_000, creditBalancesCents: 150_000 })
+    const r = Pcg_1215_51.soldesBancaires({ soldesIn: [3 * TWO_POW_31, -150_000, 0, 25_000].map((c) => money(c)) })
+    expect(int(r.compte)).toBe(512)
+    expect(cents(r.soldesDebiteurs)).toBe(3 * TWO_POW_31 + 25_000)
+    expect(cents(r.soldesCrediteurs)).toBe(150_000)
   })
 })
 
-describe('resultAllocationAccounts (PCG art. 1211-10 to 1211-12, 1214-45)', () => {
+describe('allocation of the result (PCG art. 1211-10 to 1211-12, 1214-45)', () => {
+  const F = Pcg_1211_12.FormeDeLEntite
+  const solde = (forme: Pcg_1211_12.FormeDeLEntite, benefice: boolean, comptes120Et129 = true, comptes110Et119 = true) =>
+    Pcg_1211_12.soldeDuResultat({ formeIn: forme, beneficeIn: benefice, comptes120Et129In: comptes120Et129, comptes110Et119In: comptes110Et119 })
+  const dividends = (origine: Pcg_1214_45.Origine, interdite = false) => Pcg_1214_45.dividendesAPayer({ origineIn: origine, distributionInterditeIn: interdite })
+  const reserve = (nature: Pcg_1211_10.NatureDeReserve) => int(Pcg_1211_10.reserve({ reserveIn: nature }).subdivision)
+
   it('gives the accounts of a company allocating a profit', () => {
-    const r = resultAllocationAccounts({ form: 'company', profit: true })
-    expect(r.result.number).toBe('120')
-    expect(r.unallocated.number).toBe('110')
-    expect(r.reserves.legal.number).toBe('1061')
-    expect(r.reserves.statutory.number).toBe('1063')
-    expect(r.reserves.other.number).toBe('1068')
-    expect(r.dividendsPayable.number).toBe('457')
-    expect(r.dividendsFromRetainedEarnings.number).toBe('11')
-    expect(r.dividendsFromReserves.number).toBe('106')
-    expect(r.interimDividends.number).toBe('1209')
-    expect(r.resultPendingAllocation).toBe('88')
+    const r = solde(F.Societe(null), true)
+    expect(int(r.compteDuResultat)).toBe(120)
+    expect(int(r.compteDuSoldeNonAffecte)).toBe(110)
+    expect(reserve(Pcg_1211_10.NatureDeReserve.ReserveLegale(null))).toBe(1061)
+    expect(reserve(Pcg_1211_10.NatureDeReserve.ReservesStatutairesOuContractuelles(null))).toBe(1063)
+    expect(reserve(Pcg_1211_10.NatureDeReserve.AutresReserves(null))).toBe(1068)
+    expect(int(dividends(Pcg_1214_45.Origine.ResultatDeLExercice(null)).compteCredite)).toBe(457)
+    expect(int(dividends(Pcg_1214_45.Origine.ReportANouveau(null)).compteDebite)).toBe(11)
+    expect(int(dividends(Pcg_1214_45.Origine.Reserves(null)).compteDebite)).toBe(106)
+    expect(int(r.compteDesAcomptesSurDividendes)).toBe(1209)
+    expect(int(r.compteDuResultatEnInstance)).toBe(88)
   })
 
   it('sends a loss to 119, or to 11 when not subdivided, and a sole proprietor to 101', () => {
-    expect(resultAllocationAccounts({ form: 'company', profit: false }).unallocated.number).toBe('119')
-    expect(resultAllocationAccounts({ form: 'company', profit: false, uses120And129: false, retainedEarningsSplit: false })).toMatchObject({ result: { number: '12' }, unallocated: { number: '11' } })
-    expect(resultAllocationAccounts({ form: 'soleProprietorship', profit: true }).unallocated.number).toBe('101')
+    expect(int(solde(F.Societe(null), false).compteDuSoldeNonAffecte)).toBe(119)
+    const notSplit = solde(F.Societe(null), false, false, false)
+    expect([int(notSplit.compteDuResultat), int(notSplit.compteDuSoldeNonAffecte)]).toEqual([12, 11])
+    expect(int(solde(F.EntrepriseIndividuelle(null), true).compteDuSoldeNonAffecte)).toBe(101)
   })
 
   it('refuses dividends from reserves whose distribution is forbidden', () => {
-    expect(dividendsPayableAccounts({ from: 'reserves', distributionForbidden: true }).allowed).toBe(false)
-    expect(dividendsPayableAccounts({ from: 'reserves' })).toMatchObject({ allowed: true, credit: { number: '457' }, debit: { number: '106' } })
+    expect(dividends(Pcg_1214_45.Origine.Reserves(null), true).admis).toBe(false)
+    const r = dividends(Pcg_1214_45.Origine.Reserves(null))
+    expect(r.admis).toBe(true)
+    expect([int(r.compteCredite), int(r.compteDebite)]).toEqual([457, 106])
   })
 })
 
-describe('conversionDifferenceAccount (PCG art. 420-8)', () => {
+describe('conversion differences (PCG art. 420-8)', () => {
   it('puts unrealised losses in 476 and gains in 477, never cash', () => {
-    expect(conversionDifferenceAccount({ item: 'receivable', increase: false })).toMatchObject({ account: { number: '476' }, subdivision: { number: '4761' } })
-    expect(conversionDifferenceAccount({ item: 'debt', increase: false })).toMatchObject({ account: { number: '477' }, subdivision: { number: '4772' } })
-    expect(conversionDifferenceAccount({ item: 'cash', increase: true })).toMatchObject({ conversionDifference: false, account: null })
+    const ecart = (element: Pcg_420_8.ElementEnDevises, augmentation: boolean) => {
+      const r = Pcg_420_8.ecartDeConversion({ elementIn: element, augmentationIn: augmentation })
+      return { conversionDifference: r.ecartDeConversion, account: opt(r.compte), subdivision: opt(r.subdivision) }
+    }
+    expect(ecart(Pcg_420_8.ElementEnDevises.Creance(null), false)).toMatchObject({ account: '476', subdivision: '4761' })
+    expect(ecart(Pcg_420_8.ElementEnDevises.Dette(null), false)).toMatchObject({ account: '477', subdivision: '4772' })
+    expect(ecart(Pcg_420_8.ElementEnDevises.Liquidites(null), true)).toMatchObject({ conversionDifference: false, account: null })
   })
 })

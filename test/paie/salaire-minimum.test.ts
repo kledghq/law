@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest'
-import { minimumWage, type Applicable, type Dated } from '../../src/index.js'
+import * as Travail_l3242_1 from '../../src/modules/Travail_l3242_1.js'
+import * as Decret_2024_951_1 from '../../src/modules/Decret_2024_951_1.js'
+import { cents, date, decimalOf, isoDate } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
+// The SMIC of the day: the latest décret or arrêté in effect (Code du travail
+// L3231-5 to L3231-11), and the monthly amount for 35 hours a week (L3242-1).
+const smic = (day: string, mayotte = false) => Travail_l3242_1.salaireMinimumDuJour({ dateAppreciationIn: date(day), mayotteIn: mayotte })
+
+function hourly(day: string, mayotte = false): number {
+  const r = smic(day, mayotte)
+  if (!r.applicable) throw new Error(`no SMIC on ${day}`)
+  return cents(r.montantHoraire)
 }
-
-const hourly = (asOf: string, mayotte = false) => applied(minimumWage({ asOf, mayotte })).hourlyCents
 
 describe('minimumWage', () => {
   it('gives the hourly SMIC of each revaluation since 2014', () => {
@@ -39,24 +44,36 @@ describe('minimumWage', () => {
     expect(hourly('2026-11-30')).toBe(1_231)
     expect(hourly('2026-12-01')).toBe(1_251)
   })
-  it('gives the monthly SMIC for 35 hours a week and names the text', () => {
-    const r = applied(minimumWage({ asOf: '2025-03-01' }))
-    expect(r).toMatchObject({ hourlyCents: 1_188, monthlyCents: 180_180, effectiveFrom: '2024-11-01', version: 'Decret_2024_951_1' })
-    expect(r.monthlyHours).toBeCloseTo(151.6667, 4)
-    expect(r.sources[0].url).toContain('LEGIARTI000050393533')
-    expect(applied(minimumWage({ asOf: '2026-01-15' })).monthlyCents).toBe(182_303)
+  it('gives the monthly SMIC for 35 hours a week and names the text (Décret n° 2024-951, art. 1)', () => {
+    const r = smic('2025-03-01')
+    expect(r.applicable).toBe(true)
+    expect(cents(r.montantHoraire)).toBe(1_188)
+    expect(r.mensuelConnu).toBe(true)
+    expect(cents(r.montantMensuel)).toBe(180_180)
+    expect(isoDate(r.dateEffet)).toBe('2024-11-01')
+    expect(r.texteDuSmic.tag).toBe('Decret2024_951')
+    expect(decimalOf(r.heuresMensuelles)).toBeCloseTo(151.6667, 4)
+    expect(Decret_2024_951_1.salaireMinimum({ dateAppreciationIn: date('2025-03-01'), mayotteIn: false }).enVigueur).toBe(true)
+    expect(Decret_2024_951_1.versions.Decret20249511_2024_10_25.source).toBe('LEGIARTI000050393533')
+    expect(cents(smic('2026-01-15').montantMensuel)).toBe(182_303)
   })
   it('gives no monthly amount before the legal working time held (L3121-27, 10 August 2016)', () => {
-    expect(applied(minimumWage({ asOf: '2016-08-09' }))).toMatchObject({ hourlyCents: 967, monthlyCents: null, monthlyHours: null })
-    expect(applied(minimumWage({ asOf: '2016-08-10' })).monthlyCents).toBe(146_662)
+    const before = smic('2016-08-09')
+    expect(before.applicable).toBe(true)
+    expect(cents(before.montantHoraire)).toBe(967)
+    expect(before.mensuelConnu).toBe(false)
+    const after = smic('2016-08-10')
+    expect(after.mensuelConnu).toBe(true)
+    expect(cents(after.montantMensuel)).toBe(146_662)
   })
   it('gives the amount of Mayotte from 2018', () => {
     expect(hourly('2018-01-01', true)).toBe(746)
     expect(hourly('2026-01-01', true)).toBe(933)
     expect(hourly('2026-12-01', true)).toBe(971)
-    expect(minimumWage({ asOf: '2017-06-30', mayotte: true }).applicable).toBe(false)
+    expect(smic('2017-06-30', true).applicable).toBe(false)
   })
   it('has no rule before 2014', () => {
-    expect(minimumWage({ asOf: '2013-12-31' }).applicable).toBe(false)
+    expect(smic('2013-12-31').applicable).toBe(false)
+    expect(smic('2013-12-31').texteDuSmic.tag).toBe('AucunSmic')
   })
 })

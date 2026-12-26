@@ -1,55 +1,65 @@
 import { describe, expect, it } from 'vitest'
-import { das2AmountToDeclare, das2BeneficiaryListed, das2Columns } from '../../src/index.js'
+import * as Das2 from '../../src/modules/Das2_etat.js'
+import { Nature, Zone } from '../../src/modules/Das2_etat_types.js'
+import { CatalaError, cents, int, integer, money, UNIT } from '../../src/valeurs.js'
 
-describe('das2Columns (form DAS2-T-SD)', () => {
+const m = (y: number) => ({ millesimeIn: integer(y) })
+
+describe('das2 columns (form DAS2-T-SD)', () => {
   it('lists the natures of the case Nat., then zones 6 to 9', () => {
-    const r = das2Columns({ millesime: 2026 })
-    if (!r.available) throw new Error('2026 held')
-    expect(r.paymentYear).toBe(2026)
-    expect(r.columns.map((c) => c.natureCode ?? c.zones[0])).toEqual(['H', 'C', 'CO', 'R', 'JP', 'DA', 'DI', 'AR', 6, 7, 8, 9])
-    expect(r.sources[0].url).toContain('das2_5607.pdf')
+    const r = Das2.colonnesDeLEtat(m(2026))
+    expect(int(r.anneeDeVersement)).toBe(2026)
+    const codes = r.natures.map((n) => Das2.caseNat({ ...m(2026), natureIn: n }).code.tag)
+    expect(codes).toEqual(['CodeH', 'CodeC', 'CodeCO', 'CodeR', 'CodeJP', 'CodeDA', 'CodeDI', 'CodeAR'])
+    expect(r.natures.map((n) => n.tag)).toEqual([
+      'HonorairesEtVacations', 'Commissions', 'Courtages', 'Ristournes', 'JetonsDePresence', 'DroitsDAuteur', 'DroitsDInventeur', 'AutresRemunerations',
+    ])
+    expect(r.zones.map((z) => z.tag)).toEqual([
+      'Zone4Montant', 'Zone5Montant', 'Zone6AvantagesEnNature', 'Zone7IndemnitesEtRemboursements', 'Zone8TvaNetteSurDroitsDAuteur', 'Zone9RetenueALaSource',
+    ])
   })
-  it('puts honoraires and vacations in one column, gratifications under AR', () => {
-    const r = das2Columns({ millesime: 2026 })
-    if (!r.available) throw new Error('2026 held')
-    const by = Object.fromEntries(r.columns.map((c) => [c.id, c]))
-    expect(by.fees).toMatchObject({ label: 'Honoraires et vacations', zones: [4, 5], textNatures: ['fees', 'attendanceFees'], basis: 'paidTaxIncludedAfterWithholding', totalled: true })
-    expect(by.other.textNatures).toEqual(['bonuses', 'other'])
-    expect(by.directorsFees.textNatures).toEqual([])
-    expect(by.allowances).toMatchObject({ zones: [7], textNatures: ['allowances'], basis: 'paidTaxIncludedAfterWithholding', totalled: true })
-    expect(by.benefitsInKind).toMatchObject({ zones: [6], textNatures: ['benefitsInKind'] })
-    expect(by.authorRightsNetVat).toMatchObject({ zones: [8], basis: 'netVatPaidToTreasury', totalled: false })
-    expect(by.withholding).toMatchObject({ zones: [9], basis: 'withholding', totalled: true })
+  it('puts honoraires and vacations in one nature, and gives each zone what it receives and whether it is totalled', () => {
+    const zone = (z: Zone) => Das2.zoneDeLEtat({ ...m(2026), zoneIn: z })
+    expect(Das2.caseNat({ ...m(2026), natureIn: Nature.HonorairesEtVacations(UNIT) }).code.tag).toBe('CodeH')
+    expect(Das2.caseNat({ ...m(2026), natureIn: Nature.AutresRemunerations(UNIT) }).code.tag).toBe('CodeAR')
+    for (const z of [Zone.Zone4Montant(UNIT), Zone.Zone5Montant(UNIT), Zone.Zone6AvantagesEnNature(UNIT), Zone.Zone7IndemnitesEtRemboursements(UNIT)]) {
+      expect(zone(z)).toMatchObject({ assiette: { tag: 'SommesVerseesToutesTaxesComprises' }, totalisee: true })
+    }
+    expect(zone(Zone.Zone8TvaNetteSurDroitsDAuteur(UNIT))).toMatchObject({ assiette: { tag: 'TvaNetteVerseeAuTresor' }, totalisee: false })
+    expect(zone(Zone.Zone9RetenueALaSource(UNIT))).toMatchObject({ assiette: { tag: 'MontantDeLaRetenue' }, totalisee: true })
   })
-  it('names no account', () => {
-    const r = das2Columns({ millesime: 2025 })
-    if (!r.available) throw new Error('2025 held')
-    expect(r.paymentYear).toBe(2025)
-    expect(r.columns.every((c) => c.accounts.length === 0)).toBe(true)
+  it('gives the year of payment of millésime 2025', () => {
+    expect(int(Das2.colonnesDeLEtat(m(2025)).anneeDeVersement)).toBe(2025)
   })
   it('holds no other millésime', () => {
-    expect(das2Columns({ millesime: 2024 })).toEqual({ available: false, millesime: 2024 })
-    expect(das2Columns({ millesime: 2027 })).toEqual({ available: false, millesime: 2027 })
+    expect(Das2.millesimesDisponibles({}).millesimes.map(int)).toEqual([2025, 2026])
+    expect(() => Das2.colonnesDeLEtat(m(2024))).toThrow(CatalaError)
+    expect(() => Das2.colonnesDeLEtat(m(2027))).toThrow(CatalaError)
   })
 })
 
-describe('das2AmountToDeclare', () => {
+describe('das2 amount to declare (remarks, zones 4 to 7)', () => {
+  const amount = (y: number, taxIncluded: number, withholding = 0) =>
+    cents(Das2.montantADeclarer({ ...m(y), sommesToutesTaxesComprisesIn: money(taxIncluded), retenueALaSourceIn: money(withholding) }).montant)
   it('declares the sums VAT included, after the withholding', () => {
-    expect(das2AmountToDeclare({ millesime: 2026, taxIncludedCents: 300_000 })).toMatchObject({ amountCents: 300_000 })
-    expect(das2AmountToDeclare({ millesime: 2025, taxIncludedCents: 1_000_000, withholdingCents: 150_000 })).toMatchObject({ amountCents: 850_000 })
+    expect(amount(2026, 300_000)).toBe(300_000)
+    expect(amount(2025, 1_000_000, 150_000)).toBe(850_000)
   })
   it('takes amounts above 2^31 cents', () => {
-    expect(das2AmountToDeclare({ millesime: 2026, taxIncludedCents: 3_000_000_000, withholdingCents: 1 })).toMatchObject({ amountCents: 2_999_999_999 })
+    expect(amount(2026, 3_000_000_000, 1)).toBe(2_999_999_999)
   })
   it('is not available outside the millésimes held', () => {
-    expect(das2AmountToDeclare({ millesime: 2024, taxIncludedCents: 1 })).toEqual({ available: false, millesime: 2024 })
+    expect(() => amount(2024, 1)).toThrow(CatalaError)
   })
 })
 
-describe('das2BeneficiaryListed', () => {
-  it('lists sums above 2 400 € a year', () => {
-    expect(das2BeneficiaryListed({ millesime: 2026, yearCents: 240_000 })).toMatchObject({ thresholdCents: 240_000, listed: false })
-    expect(das2BeneficiaryListed({ millesime: 2026, yearCents: 240_001 })).toMatchObject({ listed: true })
-    expect(das2BeneficiaryListed({ millesime: 2025, yearCents: 3_000_000_000 })).toMatchObject({ listed: true })
+describe('das2 beneficiary listed (sums above 2 400 euros a year)', () => {
+  const listed = (y: number, yearCents: number) => Das2.sommesAIndiquer({ ...m(y), sommesDeLAnneeIn: money(yearCents) })
+  it('lists sums above 2 400 euros a year', () => {
+    const r = listed(2026, 240_000)
+    expect(cents(r.seuil)).toBe(240_000)
+    expect(r.aIndiquer).toBe(false)
+    expect(listed(2026, 240_001).aIndiquer).toBe(true)
+    expect(listed(2025, 3_000_000_000).aIndiquer).toBe(true)
   })
 })

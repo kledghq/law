@@ -1,160 +1,217 @@
 import { describe, expect, it } from 'vitest'
-import {
-  ca12BoxCodes,
-  ca12ImportLine,
-  ca12Totals,
-  ca3Totals,
-  ca12RateLine,
-  ca12RegularisationLine,
-  ca3BoxCodes,
-  ca3RateLine,
-  ca3RegularisationLine,
-  isInstalmentCreditLine,
-  touristVehicleTaxLine,
-} from '../../src/index.js'
+import * as A3310 from '../../src/modules/A3310_taxes.js'
+import { TaxeSurLesVehiculesDeTourisme as A3310Taxe } from '../../src/modules/A3310_taxes_types.js'
+import * as Acompte2571 from '../../src/modules/Acompte2571_releve.js'
+import { Imputation } from '../../src/modules/Acompte2571_releve_types.js'
+import * as Ca12_2025_IV from '../../src/modules/Ca12_2025_cadre_iv.js'
+import * as Ca12_2026_III from '../../src/modules/Ca12_2026_cadre_iii.js'
+import * as Ca12I from '../../src/modules/Ca12_cadre_i.js'
+import { Lieu as Ca12Lieu, LigneDuCadreI } from '../../src/modules/Ca12_cadre_i_types.js'
+import * as Ca12II from '../../src/modules/Ca12_cadre_ii.js'
+import { LigneDuCadreII, Regularisation as Ca12Regularisation } from '../../src/modules/Ca12_cadre_ii_types.js'
+import * as Ca12IV from '../../src/modules/Ca12_cadre_iv.js'
+import { TaxeSurLesVehiculesDeTourisme as Ca12Taxe } from '../../src/modules/Ca12_cadre_iv_types.js'
+import * as Ca12VI from '../../src/modules/Ca12_cadre_vi.js'
+import { LigneDuCadreVI } from '../../src/modules/Ca12_cadre_vi_types.js'
+import * as Ca12VII from '../../src/modules/Ca12_cadre_vii.js'
+import * as Ca12Imports from '../../src/modules/Ca12_importations.js'
+import * as Ca3A from '../../src/modules/Ca3_cadre_a.js'
+import { LigneDuCadreA } from '../../src/modules/Ca3_cadre_a_types.js'
+import * as Ca3B from '../../src/modules/Ca3_cadre_b.js'
+import { Lieu as Ca3Lieu, LigneDuCadreB, Regularisation as Ca3Regularisation } from '../../src/modules/Ca3_cadre_b_types.js'
+import { CatalaError, cents, date, decimal, int, integer, money, optional, UNIT } from '../../src/valeurs.js'
 
-function held<T extends { available: boolean }>(r: T): Extract<T, { available: true }> {
-  expect(r.available).toBe(true)
-  return r as Extract<T, { available: true }>
+const m = (y: number) => ({ millesimeIn: integer(y) })
+/** A line as the form prints it ('A1', '08', '9B'), from the tag of its enumeration case. */
+const lineName = (l: { tag: string }) => l.tag.replace(/^Ligne/, '').replace(/^L(?=[0-9A-Z])/, '')
+
+/** The code of every line of an enumeration, without leading zeros, keyed by the line as printed. */
+function codesOf<E extends { tag: string }>(lines: Record<string, (v: null) => E>, codeOf: (line: E) => bigint): Record<string, number> {
+  return Object.fromEntries(Object.values(lines).map((ctor) => {
+    const line = ctor(UNIT)
+    return [lineName(line), int(codeOf(line))]
+  }))
 }
 
+const ca3Codes = (y: number) => ({
+  ...codesOf(LigneDuCadreA, (l) => Ca3A.codeDeCase({ ...m(y), ligneIn: l }).code),
+  ...codesOf(LigneDuCadreB, (l) => Ca3B.codeDeCase({ ...m(y), ligneIn: l }).code),
+})
+
+const ca12Codes = (y: number) => ({
+  ...codesOf(LigneDuCadreI, (l) => Ca12I.codeDeCase({ ...m(y), ligneIn: l }).code),
+  ...codesOf(LigneDuCadreII, (l) => Ca12II.codeDeCase({ ...m(y), ligneIn: l }).code),
+  // Millésime 2025: the cadre III codes are not printed; the page of cadre IV prints the codes of the net result lines.
+  ...(y === 2025
+    ? codesOf(Ca12_2025_IV.LigneDuResultatNet, (l) => Ca12_2025_IV.codeDuResultatNet({ ligneIn: l }).code)
+    : codesOf(Ca12_2026_III.LigneDuCadreIII, (l) => Ca12_2026_III.codeDeCase({ ligneIn: l }).code)),
+  ...codesOf(LigneDuCadreVI, (l) => Ca12VI.codeDeCase({ ...m(y), ligneIn: l }).code),
+})
+
 describe('CA3 box codes and lines (3310-CA3-SD)', () => {
-  it.each([2025, 2026])('gives the codes of cadres A and B, millésime %i', (m) => {
-    const { codes } = held(ca3BoxCodes(m))
-    expect(codes).toMatchObject({ A1: 979, A2: 981, F9: 61, I1: 210, I6: 215, '15': 600, '21': 59, '22': 8001, TD: 8900, '32': 9992 })
+  it.each([2025, 2026])('gives the codes of cadres A and B, millésime %i', (y) => {
+    expect(ca3Codes(y)).toMatchObject({ A1: 979, A2: 981, F9: 61, I1: 210, I6: 215, '15': 600, '21': 59, '22': 8001, TD: 8900, '32': 9992 })
   })
 
   it('holds no other millésime', () => {
-    expect(ca3BoxCodes(2024)).toEqual({ available: false, millesime: 2024 })
-    expect(ca3RateLine({ millesime: 2027, place: 'mainland', ratePercent: 20 }).available).toBe(false)
+    expect(Ca3B.millesimesDisponibles({}).millesimes.map(int)).toEqual([2025, 2026])
+    expect(() => Ca3B.codeDeCase({ ...m(2024), ligneIn: LigneDuCadreB.Ligne08(UNIT) })).toThrow(CatalaError)
+    expect(() => Ca3B.ligneDuTaux({ ...m(2027), lieuIn: Ca3Lieu.FranceContinentale(UNIT), tauxIn: decimal(20) })).toThrow(CatalaError)
   })
 
   it('finds the gross VAT line of a rate', () => {
-    const line = (place: Parameters<typeof ca3RateLine>[0]['place'], ratePercent: number) => held(ca3RateLine({ millesime: 2026, place, ratePercent })).line
-    expect(line('mainland', 20)).toBe('08')
-    expect(line('mainland', 5.5)).toBe('09')
-    expect(line('mainland', 10)).toBe('9B')
-    expect(line('mainland', 2.1)).toBe('T6')
-    expect(line('overseas', 8.5)).toBe('10')
-    expect(line('overseas', 2.1)).toBe('11')
-    expect(line('corsica', 13)).toBe('TC')
-    expect(line('corsica', 0.9)).toBe('T5')
-    expect(line('mainland', 7)).toBeNull()
+    const line = (lieu: Ca3Lieu, rate: number) => {
+      const l = optional(Ca3B.ligneDuTaux({ ...m(2026), lieuIn: lieu, tauxIn: decimal(rate) }).ligne)
+      return l === null ? null : lineName(l)
+    }
+    expect(line(Ca3Lieu.FranceContinentale(UNIT), 20)).toBe('08')
+    expect(line(Ca3Lieu.FranceContinentale(UNIT), 5.5)).toBe('09')
+    expect(line(Ca3Lieu.FranceContinentale(UNIT), 10)).toBe('9B')
+    expect(line(Ca3Lieu.FranceContinentale(UNIT), 2.1)).toBe('T6')
+    expect(line(Ca3Lieu.Dom(UNIT), 8.5)).toBe('10')
+    expect(line(Ca3Lieu.Dom(UNIT), 2.1)).toBe('11')
+    expect(line(Ca3Lieu.Corse(UNIT), 13)).toBe('TC')
+    expect(line(Ca3Lieu.Corse(UNIT), 0.9)).toBe('T5')
+    expect(line(Ca3Lieu.FranceContinentale(UNIT), 7)).toBeNull()
   })
 
   it('sends regularisations to 15, 21 or the frame of 22A', () => {
-    expect(held(ca3RegularisationLine({ millesime: 2026, regularisation: 'deductedVatToRepay' }))).toMatchObject({ line: '15', frame22A: false })
-    expect(held(ca3RegularisationLine({ millesime: 2026, regularisation: 'collectedVatToRecover' }))).toMatchObject({ line: '21', collectedVat: true })
-    expect(held(ca3RegularisationLine({ millesime: 2025, regularisation: 'additionalDeduction' }))).toMatchObject({ line: '21', collectedVat: false })
-    expect(held(ca3RegularisationLine({ millesime: 2026, regularisation: 'flatRateCoefficient' }))).toMatchObject({ line: null, frame22A: true })
+    const reg = (y: number, r: Ca3Regularisation) => {
+      const o = Ca3B.ligneDeRegularisation({ ...m(y), regularisationIn: r })
+      const l = optional(o.ligne)
+      return { line: l === null ? null : lineName(l), frame22A: o.cadre22a, collectedVat: o.dontTvaCollectee }
+    }
+    expect(reg(2026, Ca3Regularisation.ReversementDeTaxeDeduite(UNIT))).toMatchObject({ line: '15', frame22A: false })
+    expect(reg(2026, Ca3Regularisation.TaxeCollecteeARecuperer(UNIT))).toMatchObject({ line: '21', collectedVat: true })
+    expect(reg(2025, Ca3Regularisation.ComplementDeDeduction(UNIT))).toMatchObject({ line: '21', collectedVat: false })
+    expect(reg(2026, Ca3Regularisation.CoefficientDeTaxationForfaitaire(UNIT))).toMatchObject({ line: null, frame22A: true })
   })
 })
 
 describe('CA12 box codes and lines (3517-S-SD)', () => {
   it('gives the codes of cadres I, II, III and VI', () => {
-    const c26 = held(ca12BoxCodes(2026)).codes
+    const c26 = ca12Codes(2026)
     expect(c26).toMatchObject({ '01': 37, '5A': 207, '09': 950, AD: 602, '20': 702, '25': 59, '28': 8900, '35': 20, X5: 8103, '56': 9992 })
-    const c25 = held(ca12BoxCodes(2025)).codes
+    const c25 = ca12Codes(2025)
     expect(c25['01']).toBe(37)
     // Millésime 2025: the cadre III codes are not printed; the page of cadre IV prints the codes of the net result lines 28, 29, 30 and 35.
     expect(c25).toMatchObject({ '28': 8900, '29': 705, '30': 18, '35': 20 })
   })
 
   it('finds the line of a rate and of a regularisation', () => {
-    expect(held(ca12RateLine({ millesime: 2026, place: 'metropolitan', ratePercent: 20 })).line).not.toBeNull()
-    expect(held(ca12RateLine({ millesime: 2026, place: 'metropolitan', ratePercent: 7 })).line).toBeNull()
-    expect(held(ca12RegularisationLine({ millesime: 2026, regularisation: 'deductedVatToRepay' })).line).toBe('18')
-    expect(held(ca12RegularisationLine({ millesime: 2025, regularisation: 'collectedVatToRecover' })).line).toBe('25')
-    expect(held(ca12RegularisationLine({ millesime: 2026, regularisation: 'flatRateCoefficient' })).line).toBe('25A')
+    const rate = (r: number) => optional(Ca12I.ligneDuTaux({ ...m(2026), lieuIn: Ca12Lieu.FranceMetropolitaine(UNIT), corseIn: false, tauxIn: decimal(r) }).ligne)
+    expect(rate(20)).not.toBeNull()
+    expect(rate(7)).toBeNull()
+    const reg = (y: number, r: Ca12Regularisation) => Ca12II.ligneDeLaRegularisation({ ...m(y), regularisationIn: r }).ligne.tag
+    expect(reg(2026, Ca12Regularisation.ReversementDeTaxeDeduite(UNIT))).toBe('Ligne18DuCadreI')
+    expect(reg(2025, Ca12Regularisation.TaxeCollecteeARecuperer(UNIT))).toBe('Ligne25DuCadreII')
+    expect(reg(2026, Ca12Regularisation.CoefficientDeTaxationForfaitaire(UNIT))).toBe('CadreDeLaLigne25A')
   })
 })
 
 describe('tourist vehicle taxes and 2571 credits', () => {
-  it.each([2025, 2026])('gives lines 117/118 and 70B/70C with codes 4323 and 4313, millésime %i', (m) => {
-    expect(held(touristVehicleTaxLine({ form: '3310-A', millesime: m, tax: 'co2' }))).toMatchObject({ line: '117', code: 4323 })
-    expect(held(touristVehicleTaxLine({ form: '3310-A', millesime: m, tax: 'pollutants' }))).toMatchObject({ line: '118', code: 4313 })
-    expect(held(touristVehicleTaxLine({ form: '3517-S', millesime: m, tax: 'co2' }))).toMatchObject({ line: '70B', code: 4323 })
-    expect(held(touristVehicleTaxLine({ form: '3517-S', millesime: m, tax: 'pollutants' }))).toMatchObject({ line: '70C', code: 4313 })
+  it.each([2025, 2026])('gives lines 117/118 and 70B/70C with codes 4323 and 4313, millésime %i', (y) => {
+    const a = (t: A3310Taxe) => {
+      const r = A3310.ligneDeTaxeSurLesVehicules({ ...m(y), taxeIn: t })
+      return { line: lineName(r.ligne), code: int(r.code) }
+    }
+    const c = (t: Ca12Taxe) => {
+      const r = Ca12IV.ligneDeTaxeSurLesVehicules({ ...m(y), taxeIn: t })
+      return { line: lineName(r.ligne), code: int(r.code) }
+    }
+    expect(a(A3310Taxe.EmissionsDeDioxydeDeCarbone(UNIT))).toEqual({ line: '117', code: 4323 })
+    expect(a(A3310Taxe.EmissionsDePolluantsAtmospheriques(UNIT))).toEqual({ line: '118', code: 4313 })
+    expect(c(Ca12Taxe.EmissionsDeDioxydeDeCarbone(UNIT))).toEqual({ line: '70B', code: 4323 })
+    expect(c(Ca12Taxe.EmissionsDePolluantsAtmospheriques(UNIT))).toEqual({ line: '70C', code: 4313 })
   })
 
   it('gives the 2571 line of a credit', () => {
-    expect(held(isInstalmentCreditLine({ millesime: 2026, credit: 'research' }))).toMatchObject({ line: 'A10', code: 23 })
-    expect(held(isInstalmentCreditLine({ millesime: 2025, credit: 'previousYearSurplus' }))).toMatchObject({ line: 'A16', code: 25 })
-    expect(isInstalmentCreditLine({ millesime: 2024, credit: 'cice' }).available).toBe(false)
+    const credit = (y: number, i: Imputation) => {
+      const r = Acompte2571.ligneDImputation({ ...m(y), imputationIn: i })
+      return { line: lineName(r.ligne), code: int(r.code) }
+    }
+    expect(credit(2026, Imputation.CreditDImpotRecherche(UNIT))).toEqual({ line: 'A10', code: 23 })
+    expect(credit(2025, Imputation.ExcedentDuPrecedentExercice(UNIT))).toEqual({ line: 'A16', code: 25 })
+    expect(() => credit(2024, Imputation.CreditDImpotCompetitiviteEmploi(UNIT))).toThrow(CatalaError)
   })
 })
 
-describe('where the CA3 and the CA12 put the refund, the excise and the assimilated taxes (OùSeDéclarent)', () => {
-  it.each([2025, 2026])('CA3 %i: refund on line 26, form 3519, at most line 25, carried on 27 then 22, in euros', (m) => {
-    const r = held(ca3BoxCodes(m))
-    expect(r.refund).toEqual({ line: '26', form: '3519', cadre: null, creditLine: '25', statementLine: '25', carriedLine: '27', nextReturnLine: '22', unit: 'euro' })
-    expect(r.excise).toEqual({ creditTotalLine: 'X4', imputedLine: 'X5', remainderTotalLine: 'Y4', dueTotalLine: 'Z4', dueLine: 'Z5' })
-    expect(r.assimilatedTaxes).toEqual({ line: '29', annex: '3310 A' })
-    expect(r.instalmentBaseLine).toBeNull()
-    expect(r.labels['26']).toBe('Remboursement de crédit de TVA demandé sur formulaire n°3519')
-    expect(r.labels['29']).toBe('Taxes assimilées calculées sur l’annexe n° 3310 A')
+describe('where the CA3 and the CA12 put the refund, the excise and the assimilated taxes (OuSeDeclarent)', () => {
+  it.each([2025, 2026])('CA3 %i: refund on line 26, form 3519, at most line 25, carried on 27 then 22, in euros', (y) => {
+    const w = Ca3B.ouSeDeclarent(m(y))
+    expect({
+      line: lineName(w.ligneDuRemboursement), form: w.formulaireDeLaDemande.tag, creditLine: lineName(w.ligneDuCredit),
+      carriedLine: lineName(w.ligneDuCreditReporte), nextReturnLine: lineName(w.ligneDuReportSuivant), unit: w.unite.tag,
+    }).toEqual({ line: '26', form: 'Formulaire3519', creditLine: '25', carriedLine: '27', nextReturnLine: '22', unit: 'Euro' })
+    expect([w.totalDuCreditDAccise, w.ligneDuCreditDAcciseImpute, w.totalDuReliquatDAccise, w.totalDeLAcciseDue, w.ligneDeLAcciseDue].map(lineName))
+      .toEqual(['X4', 'X5', 'Y4', 'Z4', 'Z5'])
+    expect(lineName(w.ligneDesTaxesAssimilees)).toBe('29')
+    expect(w.annexeDesTaxesAssimilees.tag).toBe('Annexe3310A')
   })
 
-  it('CA3: the labels of X4 follow the millésime', () => {
-    expect(held(ca3BoxCodes(2025)).labels.X4).toBe('TOTAL (X1 + X2 + X3 + M1 + M2 + M3 + XA) à reporter ligne X5')
-    expect(held(ca3BoxCodes(2026)).labels.X4).toBe('TOTAL (X1 + X2 + X3 + XA + M1 + M2 + M3) à reporter ligne X5')
-  })
-
-  it.each([2025, 2026])('CA12 %i: refund on line 50 in cadre VII, at most line 49 (report of 35), carried on 51 then 24', (m) => {
-    const r = held(ca12BoxCodes(m))
-    expect(r.refund).toEqual({ line: '50', form: null, cadre: 'VII', creditLine: '49', statementLine: '35', carriedLine: '51', nextReturnLine: '24', unit: 'euro' })
-    expect(r.excise).toEqual({ creditTotalLine: 'X4', imputedLine: 'X5', remainderTotalLine: 'Y4', dueTotalLine: 'Z4', dueLine: 'Z5' })
-    expect(r.assimilatedTaxes).toEqual({ line: '55', annex: null })
-    expect(r.instalmentBaseLine).toBe('57')
-    expect(r.labels['50']).toBe('Remboursement de crédit de TVA demandé au cadre VII')
+  it.each([2025, 2026])('CA12 %i: refund on line 50 in cadre VII, at most line 49 (report of 35), carried on 51 then 24', (y) => {
+    const w = Ca12VI.ouSeDeclarent(m(y))
+    expect({
+      line: lineName(w.ligneDuRemboursement), cadre: w.cadreDeLaDemande.tag, creditLine: lineName(w.ligneDuSoldeExcedentaire),
+      statementLine: lineName(w.ligneDuDecompte), carriedLine: lineName(w.ligneDuCreditReporte), nextReturnLine: lineName(w.ligneDuReportSuivant), unit: w.unite.tag,
+    }).toEqual({ line: '50', cadre: 'CadreVII', creditLine: '49', statementLine: '35', carriedLine: '51', nextReturnLine: '24', unit: 'Euro' })
+    expect([w.totalDuCreditDAccise, w.ligneDuCreditDAcciseImpute, w.totalDuReliquatDAccise, w.totalDeLAcciseDue, w.ligneDeLAcciseDue].map(lineName))
+      .toEqual(['X4', 'X5', 'Y4', 'Z4', 'Z5'])
+    expect(lineName(w.ligneDesTaxesAssimilees)).toBe('55')
+    expect(lineName(w.ligneDeLaBaseDesAcomptes)).toBe('57')
   })
 
   it('holds 2025 and 2026 only', () => {
-    expect(ca3BoxCodes(2024).available).toBe(false)
-    expect(ca12BoxCodes(2027).available).toBe(false)
+    expect(() => Ca3B.ouSeDeclarent(m(2024))).toThrow(CatalaError)
+    expect(() => Ca12VI.ouSeDeclarent(m(2027))).toThrow(CatalaError)
   })
 })
 
 describe('the request a CA3 makes (CGI ann. II art. 242-0 C, notice of line 26)', () => {
-  it.each([2025, 2026])('annual in December or the fourth quarter, periodic otherwise (%i)', (m) => {
-    const ca3 = (yearEnd: boolean) => held(ca3Totals({ millesime: m, grossVatCents: [], deductibleVatCents: [100_000], yearEnd }))
-    expect(ca3(true).refundRequest).toBe('annual')
-    expect(ca3(false).refundRequest).toBe('periodic')
+  it.each([2025, 2026])('annual in December or the fourth quarter, periodic otherwise (%i)', (y) => {
+    expect(Ca3B.demandeDeRemboursement({ ...m(y), finDAnneeIn: true }).demande.tag).toBe('Annuelle')
+    expect(Ca3B.demandeDeRemboursement({ ...m(y), finDAnneeIn: false }).demande.tag).toBe('RegimeNormal')
   })
 })
 
 describe('admissibility of a CA12 refund request (cadre VII and CGI ann. II art. 242-0 C)', () => {
-  const ca12 = (asOf: string | undefined, line29Cents: number, line34Cents: number, refundCents: number) =>
-    held(ca12Totals({
-      millesime: 2026,
-      taxDueCents: [],
-      invoiceDeductionsCents: line29Cents,
-      instalmentsPaidCents: line34Cents,
-      refundRequestedCents: refundCents,
-      asOf,
-    }))
+  /** The CA12 chained (CadresDeLaDeclaration), then the admissibility of cadre VII on `asOf`. */
+  const ca12 = (asOf: string, line29Cents: number, line34Cents: number, refundCents: number) => {
+    const d = Ca12VI.cadresDeLaDeclaration({
+      ...m(2026), taxesLignes5aA13In: [], remboursementsProvisionnelsIn: money(0), tvaAReverserIn: money(0), sommesAAjouterIn: money(0),
+      deductionsSurFacturesIn: money(line29Cents), deductionsForfaitairesIn: money(0), tvaSurImmobilisationsIn: money(0), creditAnterieurIn: money(0),
+      complementsDeDeductionsIn: money(0), sommesAImputerIn: money(0), acomptesPayesIn: money(line34Cents), acomptesRestantAPayerIn: money(0),
+      remboursementDemandeIn: money(refundCents), cessionDecesOuEntreeDansUnGroupeIn: false, ligne11In: money(0), ligne12In: money(0),
+      creditAImputerSurAcomptesIn: money(0), creditAcciseConstateIn: money(0), acciseDueIn: money(0), taxesAssimileesIn: money(0),
+    })
+    const r = Ca12VII.recevabiliteDeLaDemande({
+      ...m(2026), dateAppreciationIn: date(asOf), ligne29In: d.cadreIii.ligne29, ligne34In: d.cadreIii.ligne34,
+      remboursementDemandeIn: money(refundCents), cessionDecesOuEntreeDansUnGroupeIn: false,
+    })
+    return { ...r, boxB: cents(d.cadreVii.caseB) / 100, minimum: cents(r.montantMinimal) / 100 }
+  }
 
-  it('needs 150 € beyond the overpayment, within box c', () => {
-    expect(ca12('2026-12-13', 100_000, 0, 15_000)).toMatchObject({ refundAdmissible: true, refundUnderMinimum: false, refundAboveMaximum: false, refundMinimum: 150 })
-    expect(ca12('2026-12-13', 100_000, 0, 14_900)).toMatchObject({ refundAdmissible: false, refundUnderMinimum: true })
-    expect(ca12('2026-12-13', 14_900, 6_000, 6_000)).toMatchObject({ boxB: 60, refundAdmissible: true })
-    expect(ca12('2026-12-13', 14_900, 6_000, 6_100)).toMatchObject({ refundAdmissible: false, refundAboveMaximum: true })
-    expect(ca12('2026-12-13', 3_000_000_000, 0, 2_500_000_000).refundAdmissible).toBe(true)
+  it('needs 150 euros beyond the overpayment, within box c', () => {
+    expect(ca12('2026-12-13', 100_000, 0, 15_000)).toMatchObject({ applicable: true, recevable: true, sousLeMinimum: false, auDelaDuMaximum: false, minimum: 150 })
+    expect(ca12('2026-12-13', 100_000, 0, 14_900)).toMatchObject({ recevable: false, sousLeMinimum: true })
+    expect(ca12('2026-12-13', 14_900, 6_000, 6_000)).toMatchObject({ boxB: 60, recevable: true })
+    expect(ca12('2026-12-13', 14_900, 6_000, 6_100)).toMatchObject({ recevable: false, auDelaDuMaximum: true })
+    expect(ca12('2026-12-13', 3_000_000_000, 0, 2_500_000_000).recevable).toBe(true)
   })
 
-  it('applies art. 242-0 C from 7 June 2013, and only with a date', () => {
-    expect(ca12('2013-06-07', 100_000, 0, 50_000).refundAdmissible).toBe(true)
-    expect(ca12('2013-06-06', 100_000, 0, 50_000)).toMatchObject({ refundAdmissible: null, refundMinimum: null, refundAboveMaximum: false })
-    expect(ca12(undefined, 100_000, 0, 50_000)).toMatchObject({ refundAdmissible: null, refundAboveMaximum: null })
+  it('applies art. 242-0 C from 7 June 2013', () => {
+    expect(ca12('2013-06-07', 100_000, 0, 50_000)).toMatchObject({ applicable: true, recevable: true })
+    expect(ca12('2013-06-06', 100_000, 0, 50_000)).toMatchObject({ applicable: false, auDelaDuMaximum: false })
   })
 })
 
-describe('ca12ImportLine (notice of the 3517-S-SD)', () => {
-  it.each([2025, 2026])('sends imports to the CA3, millésime %i', (millesime) => {
-    const r = ca12ImportLine(millesime)
-    expect(r).toMatchObject({ available: true, line: null, form: '3310-CA3-SD' })
+describe('the importations of a CA12 filer (notice of the 3517-S-SD)', () => {
+  it.each([2025, 2026])('sends imports to the CA3, millésime %i', (y) => {
+    const r = Ca12Imports.declarationDesImportations(m(y))
+    expect(r.ligneDeLaCa12).toBe(false)
+    expect(r.formulaire.tag).toBe('DeclarationDuRegimeReelNormal')
   })
   it('holds no other millésime', () => {
-    expect(ca12ImportLine(2024)).toEqual({ available: false, millesime: 2024 })
+    expect(() => Ca12Imports.declarationDesImportations(m(2024))).toThrow(CatalaError)
   })
 })

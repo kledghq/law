@@ -1,16 +1,47 @@
 import { describe, expect, it } from 'vitest'
-import type { FormHeld, ForMillesime } from '../../src/api/formulaires/formulaires.js'
-import { form2067Lines, form2069RciLines, form2573Lines } from '../../src/index.js'
+import * as F2067 from '../../src/modules/Releve2067_2026_releve.js'
+import * as F2573 from '../../src/modules/Remb2573_2026_demande.js'
+import * as F2069 from '../../src/modules/Rci2069_2026_credits.js'
+import * as F2069Annexe from '../../src/modules/Rci2069_2026_mecenat.js'
+import { cents, date, decimal, int, integer, isoDate, money, UNIT, type Money } from '../../src/valeurs.js'
 
-function held<T>(r: ForMillesime<T>): FormHeld & T {
-  if (!r.available) throw new Error(`millésime ${r.millesime} not held`)
-  return r
-}
+const euros = (m: Money) => cents(m) / 100
 
-describe('form2067Lines', () => {
+interface Person { payCents?: number; benefitsInKindCents?: number; travelCents?: number }
+
+/** Relevé de frais généraux 2067-SD (millésime 2026), with the inputs the test leaves out at zero and 12-month exercices. */
+const releve2067 = (i: {
+  closingDate: string; employees: number; persons: Person[]; giftsCents?: number; receptionCents?: number
+  taxableResultCents: number; disposalGainsCents?: number; priorDeficitsSetOffCents?: number
+}) => F2067.releveDeFraisGeneraux({
+  dateClotureIn: date(i.closingDate),
+  entrepriseConcerneeIn: true,
+  effectifIn: integer(i.employees),
+  personnesIn: i.persons.map((p, k) => ({
+    ordre: integer(k),
+    remunerations: money(p.payCents ?? 0),
+    indemnites: money(0),
+    avantagesEnNature: money(p.benefitsInKindCents ?? 0),
+    remboursements: money(0),
+    fraisDeVoyage: money(p.travelCents ?? 0),
+    vehicules: money(0),
+    immeubles: money(0),
+  })),
+  cadeauxIn: money(i.giftsCents ?? 0),
+  fraisDeReceptionIn: money(i.receptionCents ?? 0),
+  resultatFiscalIn: money(i.taxableResultCents),
+  plusValuesDeCessionIn: money(i.disposalGainsCents ?? 0),
+  moinsValuesDeCessionIn: money(0),
+  deficitsAnterieursImputesIn: money(i.priorDeficitsSetOffCents ?? 0),
+  depensesExercicePrecedentIn: money(0),
+  beneficeExercicePrecedentIn: money(0),
+  dureeExerciceIn: integer(12),
+  dureeExercicePrecedentIn: integer(12),
+})
+
+describe('form 2067-SD (relevé de frais généraux, CGI ann. IV art. 4 J)', () => {
   it('ranks persons by column 5, totals the columns and fills cadre C', () => {
-    const r = held(form2067Lines({
-      millesime: 2026,
+    const r = releve2067({
       closingDate: '2026-12-31',
       employees: 3,
       persons: [
@@ -22,90 +53,121 @@ describe('form2067Lines', () => {
       taxableResultCents: 10_000_000,
       disposalGainsCents: 1_000_000,
       priorDeficitsSetOffCents: 500_000,
-    }))
-    expect(r.required).toBe(true)
-    expect(r.persons).toBe(5)
-    expect(r.lines.map((l) => l.person)).toEqual([0, 1])
-    expect(r.lines[0]).toMatchObject({ column1: 60_000, column3: 1_201, column5: 61_201, column6: 3_000, column9: 64_201 })
-    expect(r.totals[4]).toBe(91_201)
-    expect(r.column10).toBe(750)
-    expect(r.expenses).toBe(94_951)
-    expect(r.taxableProfit).toBe(95_000)
+    })
+    expect(r.releveRequis).toBe(true)
+    expect(int(r.nombreDePersonnes)).toBe(5)
+    expect(r.lignes.map((l) => int(l.ordre))).toEqual([0, 1])
+    const l0 = r.lignes[0]!
+    expect([l0.colonne1, l0.colonne3, l0.colonne5, l0.colonne6, l0.colonne9].map(euros)).toEqual([60_000, 1_201, 61_201, 3_000, 64_201])
+    expect(euros(r.totalColonne5)).toBe(91_201)
+    expect(euros(r.colonne10)).toBe(750)
+    expect(euros(r.totalDesDepensesDeLExercice)).toBe(94_951)
+    expect(euros(r.beneficesImposablesDeLExercice)).toBe(95_000)
   })
 
-  it('handles amounts above 2^31 cents and an unheld millésime', () => {
-    const r = held(form2067Lines({ millesime: 2026, closingDate: '2026-12-31', employees: 1, persons: [{ payCents: 3_000_000_000 }], taxableResultCents: 0 }))
-    expect(r.totals[0]).toBe(30_000_000)
-    expect(form2067Lines({ millesime: 2025, closingDate: '2025-12-31', employees: 1, persons: [], taxableResultCents: 0 }).available).toBe(false)
+  it('handles amounts above 2^31 cents; only the 2026 form is held', () => {
+    const r = releve2067({ closingDate: '2026-12-31', employees: 1, persons: [{ payCents: 3_000_000_000 }], taxableResultCents: 0 })
+    expect(euros(r.totalColonne1)).toBe(30_000_000)
+    expect(F2067.formulaire.millesime).toBe(2026)
   })
 })
 
-describe('form2573Lines', () => {
+describe('form 2573-SD (demande de remboursement de créances)', () => {
+  const claim = (c: {
+    nature: F2573.NatureDeLaCreance; originYear: number; reason?: F2573.Motif; procedure?: F2573.Procedure; procedureDate?: string
+    amountCents: number; requestDate: string; optionClosingDate?: string; legalInterestRate?: number
+  }): F2573.Creance => ({
+    nature: c.nature,
+    anneeDOrigine: integer(c.originYear),
+    periodeDImputationEchue: false,
+    motif: c.reason ?? F2573.Motif.AucunMotif(UNIT),
+    procedure: c.procedure ?? F2573.Procedure.AucuneProcedure(UNIT),
+    dateDOuvertureDeLaProcedure: date(c.procedureDate ?? c.requestDate),
+    montant: money(c.amountCents),
+    dateDeLaDemande: date(c.requestDate),
+    clotureDeLExerciceDeLOption: date(c.optionClosingDate ?? `${c.originYear}-12-31`),
+    tauxDeLInteretLegal: decimal(c.legalInterestRate ?? 0),
+  })
+
   it('refunds a carry-back in receivership with legal interest', () => {
-    const r = held(form2573Lines({
-      millesime: 2026,
-      claims: [{
-        nature: 'ReportEnArriereDesDeficits', originYear: 2023, procedure: 'receivership', procedureDate: '2026-02-01',
-        amountCents: 10_000_000, requestDate: '2026-03-15', optionClosingDate: '2023-12-31', legalInterestRate: 0.03,
-      }],
-    }))
-    expect(r.lines[0]).toMatchObject({
-      case: 'immediateRefundInDifficulty', interestFrom: '2026-04-01', interestTo: '2028-12-31',
-      interestDays: 1006, legalInterest: 8_268, refund: 91_732, procedureToFill: true,
+    const d = F2573.demande({
+      creancesIn: [claim({
+        nature: F2573.NatureDeLaCreance.ReportEnArriereDesDeficits(UNIT), originYear: 2023, procedure: F2573.Procedure.RedressementJudiciaire(UNIT),
+        procedureDate: '2026-02-01', amountCents: 10_000_000, requestDate: '2026-03-15', optionClosingDate: '2023-12-31', legalInterestRate: 0.03,
+      })],
+      imputationsIn: [],
     })
-    expect(r.totalRefund).toBe(91_732)
+    const l = d.lignes[0]!
+    expect(l.cas.tag).toBe('RestitutionImmediateEntrepriseEnDifficulte')
+    expect(isoDate(l.debutDesInterets)).toBe('2026-04-01')
+    expect(isoDate(l.finDesInterets)).toBe('2028-12-31')
+    expect(int(l.joursDInterets)).toBe(1006)
+    expect(euros(l.interetLegal)).toBe(8_268)
+    expect(euros(l.remboursementDemande)).toBe(91_732)
+    expect(l.procedureAServir).toBe(true)
+    expect(euros(d.totalDesRemboursementsDemandes)).toBe(91_732)
   })
 
   it('refunds an SME research credit, not a carry-back still running, and totals cadres II to IV', () => {
-    const r = held(form2573Lines({
-      millesime: 2026,
-      claims: [
-        { nature: 'CreditDImpotRecherche', originYear: 2025, reason: 'sme', amountCents: 4_200_050, requestDate: '2026-05-15' },
-        { nature: 'ReportEnArriereDesDeficits', originYear: 2024, reason: 'sme', amountCents: 1_000_000, requestDate: '2026-05-15' },
+    const sme = F2573.Motif.PetiteOuMoyenneEntreprise(UNIT)
+    const d = F2573.demande({
+      creancesIn: [
+        claim({ nature: F2573.NatureDeLaCreance.CreditDImpotRecherche(UNIT), originYear: 2025, reason: sme, amountCents: 4_200_050, requestDate: '2026-05-15' }),
+        claim({ nature: F2573.NatureDeLaCreance.ReportEnArriereDesDeficits(UNIT), originYear: 2024, reason: sme, amountCents: 1_000_000, requestDate: '2026-05-15' }),
       ],
-      imputations: [{ amountCents: 150_000, dueDate: '2026-06-15' }],
-      sales: [{ nature: 'ReportEnArriereDesDeficits', closingDate: '2025-12-31', saleDate: '2026-01-01', amountCents: 2_500_000_000 }],
-      repayments: [{ nature: 'Famille', closingDate: '2025-12-31', transferDate: '2026-06-30', amountCents: 80_000, lateInterestCents: 1_200 }],
-    }))
-    expect(r.lines.map((l) => l.case)).toEqual(['immediateRefund', 'notRefundable'])
-    expect(r.totalRefund).toBe(42_001)
-    expect(r.totalImputed).toBe(1_500)
-    expect(r.notRefundable).toBe(1)
-    expect(r.salesAllowed).toBe(true)
-    expect(r.totalSales).toBe(25_000_000)
-    expect(r.totalRepayments).toBe(800)
-    expect(r.totalLateInterest).toBe(12)
+      imputationsIn: [{ montantAUtiliser: money(150_000), dateDeLEcheance: date('2026-06-15') }],
+    })
+    const sales = F2573.cession({
+      lignesIn: [{ nature: F2573.NatureDeLaCreance.ReportEnArriereDesDeficits(UNIT), dateDeCloture: date('2025-12-31'), dateDeCession: date('2026-01-01'), montant: money(2_500_000_000) }],
+    })
+    const repayments = F2573.reversements({
+      lignesIn: [{ nature: F2573.NatureDeLaCreance.Famille(UNIT), dateDeCloture: date('2025-12-31'), dateDuTransfert: date('2026-06-30'), montant: money(80_000), interetDeRetard: money(1_200) }],
+    })
+    expect(d.lignes.map((l) => l.cas.tag)).toEqual(['RestitutionImmediateEntreprise', 'NonRemboursable'])
+    expect(euros(d.totalDesRemboursementsDemandes)).toBe(42_001)
+    expect(euros(d.totalAUtiliser)).toBe(1_500)
+    expect(int(d.creancesNonRemboursables)).toBe(1)
+    expect(sales.cessionPossible).toBe(true)
+    expect(euros(sales.totalDesCessions)).toBe(25_000_000)
+    expect(euros(repayments.totalDesReversements)).toBe(800)
+    expect(euros(repayments.totalDesInteretsDeRetard)).toBe(12)
   })
 })
 
-describe('form2069RciLines', () => {
+describe('form 2069-RCI-SD and its annexe III (CGI art. 238 bis, CICE)', () => {
   it('computes patronage and CICE, classes the lines and totals them', () => {
-    const r = held(form2069RciLines({
-      millesime: 2026,
-      closingDate: '2026-12-31',
-      amounts: [{ line: 'Recherche', amountCents: 2_500_060 }, { line: 'Famille', amountCents: 100_000 }],
-      donationsCents: 1_200_000,
-      turnoverCents: 80_000_000,
-      ciceLine1Cents: 100_000_000,
-      ciceLine2Cents: 9_000_000,
-      ciceLine3Cents: 50_000,
-      beneficiaries: [{ amountCents: 1_200_000, paymentDate: '2026-03-01' }],
-    }))
-    expect(r.patronage).toBe(7_200)
-    expect(r.cice).toBe(91_400)
-    expect(r.lines.map((l) => [l.line, l.amount, l.frame, l.category])).toEqual([
-      ['Mecenat', 7_200, 1, 'reportable'],
-      ['CompetitiviteEtEmploi', 91_400, 1, 'reportable'],
-      ['Recherche', 25_001, 2, 'reportable'],
-      ['Famille', 1_000, 2, 'nonReportableRefundable'],
-    ])
-    expect(r.totals.reportable).toBe(123_601)
-    expect(r.total).toBe(124_601)
-    expect(r.annexRequired).toBe(true)
-    expect(r.annexTotalDonations).toBe(12_000)
-  })
-
-  it('rejects an unknown line', () => {
-    expect(() => form2069RciLines({ millesime: 2026, closingDate: '2026-12-31', amounts: [{ line: 'Nope' as never, amountCents: 1 }] })).toThrow(RangeError)
+    const L = F2069.LigneDuFormulaire
+    const r = F2069.recapitulatif({
+      dateClotureIn: date('2026-12-31'),
+      montantsIn: [{ ligne: L.Recherche(UNIT), montant: money(2_500_060) }, { ligne: L.Famille(UNIT), montant: money(100_000) }],
+      donsEtVersementsIn: money(1_200_000),
+      versementsAideAuxPersonnesIn: money(0),
+      chiffreDAffairesIn: money(80_000_000),
+      dontUnionEuropeenneIn: money(0),
+      dontFederationsIn: money(0),
+      ciceLigne1In: money(100_000_000),
+      ciceLigne2In: money(9_000_000),
+      ciceLigne3In: money(50_000),
+      dontPrefinanceIn: money(0),
+      dontDomIn: money(0),
+    })
+    const annex = F2069Annexe.listeDesBeneficiaires({
+      donsEtVersementsIn: money(1_200_000),
+      donsIn: [{ montant: money(1_200_000), dateDeVersement: date('2026-03-01'), contrepartie: money(0) }],
+    })
+    expect(euros(r.mecenat)).toBe(7_200)
+    expect(euros(r.competitiviteEtEmploi)).toBe(91_400)
+    const line = (l: F2069.LigneDuFormulaire) => {
+      const c = F2069.classeDeLaLigne({ ligneIn: l })
+      return [euros(r.montantDe(l)), int(c.cadre), c.categorie.tag]
+    }
+    expect(line(L.Mecenat(UNIT))).toEqual([7_200, 1, 'Reportable'])
+    expect(line(L.CompetitiviteEtEmploi(UNIT))).toEqual([91_400, 1, 'Reportable'])
+    expect(line(L.Recherche(UNIT))).toEqual([25_001, 2, 'Reportable'])
+    expect(line(L.Famille(UNIT))).toEqual([1_000, 2, 'NonReportableRestituable'])
+    expect(euros(r.totalDe(F2069.Categorie.Reportable(UNIT)))).toBe(123_601)
+    expect(euros(r.total)).toBe(124_601)
+    expect(annex.tableauRequis).toBe(true)
+    expect(euros(annex.totalDesDons)).toBe(12_000)
   })
 })

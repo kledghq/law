@@ -1,240 +1,320 @@
 import { describe, expect, it } from 'vitest'
-import type { Applicable, Dated } from '../../src/api/commun/common.js'
-import {
-  apprenticeExemption,
-  generalReduction,
-  generalReductionAllocation,
-  generalReductionSplit,
-  generalReductionLimit,
-  generalReductionMaximum,
-  generalReductionMinimumWage,
-  generalReductionMonthly,
-  generalReductionRegularisation,
-  homeHelpExemptionConditions,
-  overtimeEligiblePay,
-  overtimeEmployeeReduction,
-  overtimeEmployeeReductionRate,
-  overtimeEmployerDeduction,
-  overtimeTaxExemption,
-} from '../../src/api/paie/reductions.js'
+import * as Cgi_81_quater from '../../src/modules/Cgi_81_quater.js'
+import * as D241_5 from '../../src/modules/Securite_sociale_d241_5.js'
+import * as D241_7 from '../../src/modules/Securite_sociale_d241_7.js'
+import * as D241_8 from '../../src/modules/Securite_sociale_d241_8.js'
+import * as D241_9 from '../../src/modules/Securite_sociale_d241_9.js'
+import * as D241_10 from '../../src/modules/Securite_sociale_d241_10.js'
+import * as D241_11 from '../../src/modules/Securite_sociale_d241_11.js'
+import * as D241_21 from '../../src/modules/Securite_sociale_d241_21.js'
+import * as L241_13 from '../../src/modules/Securite_sociale_l241_13.js'
+import * as L241_17 from '../../src/modules/Securite_sociale_l241_17.js'
+import * as L241_18 from '../../src/modules/Securite_sociale_l241_18.js'
+import * as L241_18_1 from '../../src/modules/Securite_sociale_l241_18_1.js'
+import * as D6243_5 from '../../src/modules/Travail_d6243_5.js'
+import * as L6243_2 from '../../src/modules/Travail_l6243_2.js'
+import { absent, cents, date, decimal, decimalOf, int, percentOf, integer, money, present, textInForce, type Decimal } from '../../src/valeurs.js'
 
-function applied<T>(r: Dated<T>): Applicable & T {
-  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
-  return r
-}
+const on = (day: string) => ({ dateAppreciationIn: date(day) })
 
 const SMIC_2024 = 2_120_300 // 11,65 € × 1 820
 const SMIC_2026 = 2_187_640 // 12,02 € × 1 820
 
-describe('generalReductionMaximum', () => {
+/** FNAL rate of the employer: 1° (reduced, 0,10 %) or 2° (full, 0,50 %) of CCH L813-5. */
+type Fnal = 'reduced' | 'full'
+const fnal = (f: Fnal) => (f === 'reduced' ? D241_7.TauxFnal.FnalPremier(null) : D241_7.TauxFnal.FnalSecond(null))
+
+const maximum = (day: string, f: Fnal) => D241_7.valeurMaximale({ ...on(day), fnalIn: fnal(f), sommeTauxEffectifsIn: absent })
+
+/** D241-7, II (IV from 2026): SMIC of reference of the general reduction. */
+function minimumWage(day: string, input: { period: 'year' | 'month'; workingTimeShare?: number; dayAgreementDays?: number; absence?: { due: number; without: number }; overtimeHours?: number }): number {
+  return cents(
+    D241_7.salaireMinimum({
+      ...on(day),
+      periodeIn: input.period === 'year' ? D241_7.Periode.Annee(null) : D241_7.Periode.Mois(null),
+      smicHoraireIn: money(1_202),
+      quotiteIn: decimal(input.workingTimeShare ?? 1),
+      joursForfaitIn: input.dayAgreementDays === undefined ? absent : present(integer(input.dayAgreementDays)),
+      remunerationDueIn: money(input.absence?.due ?? 0),
+      remunerationSansAbsenceIn: money(input.absence?.without ?? 0),
+      heuresSupplementairesIn: decimal(input.overtimeHours ?? 0),
+    }).salaireMinimum,
+  )
+}
+
+/**
+ * Réduction générale of a year: the coefficient of D241-7 (or D241-10 for its
+ * categories), then the amount of L241-13, III.
+ */
+function generalReduction(day: string, f: Fnal, smic: number, pay: number, category?: D241_10.Categorie, equivalentDurationShare = 1) {
+  const common = { ...on(day), fnalIn: fnal(f), sommeTauxEffectifsIn: absent, salaireMinimumIn: money(smic), remunerationIn: money(pay) }
+  const coefficient: Decimal =
+    category === undefined
+      ? D241_7.coefficient({ ...common, facteurAIn: decimal(1) }).coefficient
+      : D241_10.coefficientCorrige({ ...common, categorieIn: category, proportionDureeEquivalenteIn: decimal(equivalentDurationShare) }).coefficient
+  const r = L241_13.reduction({ ...on(day), remunerationIn: money(pay), salaireMinimumIn: money(smic), coefficientIn: coefficient })
+  return { smicMultiple: decimalOf(r.multiple), eligible: r.eligible, coefficientPercent: percentOf(coefficient), amountCents: cents(r.montant) }
+}
+
+describe('D241-7, I: maximal value of the coefficient', () => {
   it('gives T by FNAL rate and period of employment', () => {
-    expect(applied(generalReductionMaximum({ asOf: '2019-09-30', fnal: 'reduced' })).maximum).toBe(0.2809)
-    expect(applied(generalReductionMaximum({ asOf: '2019-10-01', fnal: 'full' })).maximum).toBe(0.3254)
-    expect(applied(generalReductionMaximum({ asOf: '2024-06-30', fnal: 'reduced' })).maximum).toBe(0.3194)
-    expect(applied(generalReductionMaximum({ asOf: '2025-04-30', fnal: 'full' })).maximum).toBe(0.3234)
-    expect(applied(generalReductionMaximum({ asOf: '2025-05-01', fnal: 'full' })).maximum).toBe(0.3233)
+    expect(percentOf(maximum('2019-09-30', 'reduced').valeurMaximale)).toBe(28.09)
+    expect(percentOf(maximum('2019-10-01', 'full').valeurMaximale)).toBe(32.54)
+    expect(percentOf(maximum('2024-06-30', 'reduced').valeurMaximale)).toBe(31.94)
+    expect(percentOf(maximum('2025-04-30', 'full').valeurMaximale)).toBe(32.34)
+    expect(percentOf(maximum('2025-05-01', 'full').valeurMaximale)).toBe(32.33)
   })
   it('gives Tmin and Tdelta from 2026', () => {
-    expect(applied(generalReductionMaximum({ asOf: '2026-01-01', fnal: 'reduced' }))).toMatchObject({ tMin: 0.02, tDelta: 0.3781, maximum: 0.3981, version: 'Securitesocialed2417_2026_01_01' })
-    expect(applied(generalReductionMaximum({ asOf: '2026-12-12', fnal: 'full' })).maximum).toBe(0.4021)
+    const r = maximum('2026-01-01', 'reduced')
+    expect(textInForce(D241_7, '2026-01-01')?.version).toBe('Securitesocialed2417_2026_01_01')
+    expect(percentOf(r.tMin)).toBe(2)
+    expect(percentOf(r.tDelta)).toBe(37.81)
+    expect(percentOf(r.valeurMaximale)).toBe(39.81)
+    expect(percentOf(maximum('2026-12-12', 'full').valeurMaximale)).toBe(40.21)
   })
   it('has no rule before 2019', () => {
-    expect(generalReductionMaximum({ asOf: '2018-12-31', fnal: 'reduced' }).applicable).toBe(false)
-  })
-  it('rejects a malformed day', () => {
-    expect(() => generalReductionMaximum({ asOf: '2026-02-30', fnal: 'reduced' })).toThrow(RangeError)
+    expect(textInForce(D241_7, '2018-12-31')).toBeNull()
   })
 })
 
-describe('generalReductionMinimumWage', () => {
-  const base = { asOf: '2026-12-12', hourlySmicCents: 1_202 }
+describe('D241-7, II and IV: SMIC of reference', () => {
+  const day = '2026-12-12'
   it('is 1 820 hours a year, a twelfth a month', () => {
-    expect(applied(generalReductionMinimumWage({ ...base, period: 'year' })).minimumWageCents).toBe(SMIC_2026)
-    expect(applied(generalReductionMinimumWage({ ...base, period: 'month' })).minimumWageCents).toBe(182_303)
+    expect(minimumWage(day, { period: 'year' })).toBe(SMIC_2026)
+    expect(minimumWage(day, { period: 'month' })).toBe(182_303)
   })
   it('prorates part time and adds complementary hours', () => {
-    expect(applied(generalReductionMinimumWage({ ...base, period: 'year', workingTimeShare: 0.8, overtimeHours: 10 })).minimumWageCents).toBe(1_762_132)
+    expect(minimumWage(day, { period: 'year', workingTimeShare: 0.8, overtimeHours: 10 })).toBe(1_762_132)
   })
   it('prorates a day agreement under 218 days and an absence', () => {
-    expect(applied(generalReductionMinimumWage({ ...base, period: 'year', dayAgreementDays: 200 })).minimumWageCents).toBe(2_007_009)
-    expect(applied(generalReductionMinimumWage({ ...base, period: 'month', absence: { payDueCents: 100_000, payWithoutAbsenceCents: 200_000 } })).minimumWageCents).toBe(91_152)
+    expect(minimumWage(day, { period: 'year', dayAgreementDays: 200 })).toBe(2_007_009)
+    expect(minimumWage(day, { period: 'month', absence: { due: 100_000, without: 200_000 } })).toBe(91_152)
   })
 })
 
-describe('generalReduction', () => {
+describe('L241-13, III and D241-7: réduction générale', () => {
   it('is T times the pay at the SMIC until 2025', () => {
-    expect(applied(generalReduction({ asOf: '2024-06-30', fnal: 'reduced', minimumWageCents: SMIC_2024, remunerationCents: SMIC_2024 }))).toMatchObject({
-      smicMultiple: 1.6,
-      eligible: true,
-      coefficient: 0.3194,
-      amountCents: 677_224,
-      version: 'Securitesocialel24113_2021_01_01',
-    })
+    expect(textInForce(L241_13, '2024-06-30')?.version).toBe('Securitesocialel24113_2021_01_01')
+    expect(generalReduction('2024-06-30', 'reduced', SMIC_2024, SMIC_2024)).toEqual({ smicMultiple: 1.6, eligible: true, coefficientPercent: 31.94, amountCents: 677_224 })
   })
   it('is nil from 1,6 SMIC until 2025', () => {
-    expect(applied(generalReduction({ asOf: '2024-06-30', fnal: 'reduced', minimumWageCents: SMIC_2024, remunerationCents: 2 * SMIC_2024 }))).toMatchObject({ eligible: false, coefficient: 0, amountCents: 0 })
+    expect(generalReduction('2024-06-30', 'reduced', SMIC_2024, 2 * SMIC_2024)).toMatchObject({ eligible: false, coefficientPercent: 0, amountCents: 0 })
   })
   it('follows the 2026 formula up to 3 SMIC', () => {
-    expect(applied(generalReduction({ asOf: '2026-12-12', fnal: 'reduced', minimumWageCents: SMIC_2026, remunerationCents: SMIC_2026 }))).toMatchObject({ smicMultiple: 3, coefficient: 0.3981, amountCents: 870_899 })
-    const twice = applied(generalReduction({ asOf: '2026-12-12', fnal: 'reduced', minimumWageCents: SMIC_2026, remunerationCents: 2 * SMIC_2026 }))
+    expect(generalReduction('2026-12-12', 'reduced', SMIC_2026, SMIC_2026)).toMatchObject({ smicMultiple: 3, coefficientPercent: 39.81, amountCents: 870_899 })
+    const twice = generalReduction('2026-12-12', 'reduced', SMIC_2026, 2 * SMIC_2026)
     expect(twice.eligible).toBe(true)
-    expect(twice.coefficient).toBeGreaterThan(0.02)
-    expect(applied(generalReduction({ asOf: '2026-12-12', fnal: 'reduced', minimumWageCents: SMIC_2026, remunerationCents: 3 * SMIC_2026 })).amountCents).toBe(0)
+    expect(twice.coefficientPercent).toBeGreaterThan(2)
+    expect(generalReduction('2026-12-12', 'reduced', SMIC_2026, 3 * SMIC_2026).amountCents).toBe(0)
   })
   it('applies the factors of article D241-10', () => {
-    const at = { asOf: '2024-06-30', fnal: 'reduced' as const, minimumWageCents: SMIC_2024 }
-    expect(applied(generalReduction({ ...at, remunerationCents: SMIC_2024, category: 'temporary_work' })).coefficient).toBe(0.3513)
-    expect(applied(generalReduction({ ...at, remunerationCents: SMIC_2024, category: 'paid_leave_fund' }))).toMatchObject({ coefficient: 0.3549, amountCents: 752_494 })
-    expect(applied(generalReduction({ ...at, remunerationCents: 2_756_390, category: 'equivalence_45' })).coefficient).toBe(0.31)
-    expect(applied(generalReduction({ ...at, remunerationCents: 2_756_390, category: 'equivalence_40', equivalentDurationShare: 0.95 })).coefficient).toBe(0.179)
-    expect(applied(generalReduction({ asOf: '2026-12-12', fnal: 'reduced', minimumWageCents: SMIC_2026, remunerationCents: 3_281_460, category: 'temporary_work' })).coefficient).toBe(0.1457)
+    const C = D241_10.Categorie
+    expect(generalReduction('2024-06-30', 'reduced', SMIC_2024, SMIC_2024, C.IndemniteCompensatriceDeConge(null)).coefficientPercent).toBe(35.13)
+    expect(generalReduction('2024-06-30', 'reduced', SMIC_2024, SMIC_2024, C.CaisseDeConges(null))).toMatchObject({ coefficientPercent: 35.49, amountCents: 752_494 })
+    expect(generalReduction('2024-06-30', 'reduced', SMIC_2024, 2_756_390, C.EquivalencePremier(null)).coefficientPercent).toBe(31)
+    expect(generalReduction('2024-06-30', 'reduced', SMIC_2024, 2_756_390, C.EquivalenceSecond(null), 0.95).coefficientPercent).toBe(17.9)
+    expect(generalReduction('2026-12-12', 'reduced', SMIC_2026, 3_281_460, C.IndemniteCompensatriceDeConge(null)).coefficientPercent).toBe(14.57)
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(generalReduction({ asOf: '2026-12-12', fnal: 'reduced', minimumWageCents: 2_500_000_000, remunerationCents: 3_000_000_000, category: 'temporary_work' }))).toMatchObject({ coefficient: 0.2734, amountCents: 820_200_000 })
+    expect(generalReduction('2026-12-12', 'reduced', 2_500_000_000, 3_000_000_000, D241_10.Categorie.IndemniteCompensatriceDeConge(null))).toMatchObject({ coefficientPercent: 27.34, amountCents: 820_200_000 })
   })
   it('has no rule before 2019', () => {
-    expect(generalReduction({ asOf: '2018-12-31', fnal: 'reduced', minimumWageCents: 1, remunerationCents: 1 }).applicable).toBe(false)
+    expect(textInForce(L241_13, '2018-12-31')).toBeNull()
+    expect(textInForce(D241_7, '2018-12-31')).toBeNull()
   })
 })
 
-describe('generalReductionMonthly and regularisation', () => {
+describe('D241-8 (month) and D241-9 (regularisation)', () => {
   it('computes the month with the same formula', () => {
-    expect(applied(generalReductionMonthly({ asOf: '2026-12-12', fnal: 'reduced', minimumWageCents: 182_303, remunerationCents: 182_303 }))).toMatchObject({ coefficient: 0.3981, amountCents: 72_575 })
+    const r = D241_8.reductionMensuelle({ ...on('2026-12-12'), fnalIn: fnal('reduced'), sommeTauxEffectifsIn: absent, salaireMinimumDuMoisIn: money(182_303), remunerationDuMoisIn: money(182_303) })
+    expect(percentOf(r.coefficient)).toBe(39.81)
+    expect(cents(r.montant)).toBe(72_575)
   })
   it('gives the difference to apply or to pay back', () => {
-    expect(applied(generalReductionRegularisation({ asOf: '2026-12-31', computedCents: 100_000, appliedCents: 120_000 })).differenceCents).toBe(-20_000)
-    expect(applied(generalReductionRegularisation({ asOf: '2026-12-31', computedCents: 120_000, appliedCents: 100_000 })).differenceCents).toBe(20_000)
+    const diff = (computed: number, applied: number) => cents(D241_9.regularisation({ ...on('2026-12-31'), reductionCalculeeIn: money(computed), reductionsAppliqueesIn: money(applied) }).differentiel)
+    expect(diff(100_000, 120_000)).toBe(-20_000)
+    expect(diff(120_000, 100_000)).toBe(20_000)
   })
 })
 
-describe('generalReductionLimit', () => {
+describe('D241-11: limit of the general reduction', () => {
+  const limit = (day: string, i: { reduction: number; inScope: number; factorB?: Decimal; employerDue: number; reducedUnemploymentRate?: boolean }) =>
+    D241_11.plafonnement({
+      ...on(day),
+      reductionIn: money(i.reduction),
+      cotisationsDansLeChampIn: money(i.inScope),
+      facteurBIn: i.factorB ?? decimal(1),
+      cotisationsPatronalesDuesIn: money(i.employerDue),
+      tauxChomageMinoreIn: i.reducedUnemploymentRate ?? false,
+    })
   it('bounds the reduction by the contributions in its scope', () => {
-    expect(applied(generalReductionLimit({ asOf: '2026-12-12', reductionCents: 870_899, contributionsInScopeCents: 860_000, employerContributionsDueCents: 950_000 })).reductionCents).toBe(860_000)
+    expect(cents(limit('2026-12-12', { reduction: 870_899, inScope: 860_000, employerDue: 950_000 }).reductionRetenue)).toBe(860_000)
   })
   it('raises the limit by factor b, within the employer contributions since 2023', () => {
-    const input = { reductionCents: 752_494, contributionsInScopeCents: 677_224, factorB: 100 / 90, employerContributionsDueCents: 740_000 }
-    expect(applied(generalReductionLimit({ asOf: '2020-12-31', ...input })).limitCents).toBe(752_471)
-    expect(applied(generalReductionLimit({ asOf: '2024-12-31', ...input })).limitCents).toBe(740_000)
+    // Factor b of the paid-leave funds, 100/90 exactly.
+    const input = { reduction: 752_494, inScope: 677_224, factorB: decimal('100/90'), employerDue: 740_000 }
+    expect(cents(limit('2020-12-31', input).limite)).toBe(752_471)
+    expect(cents(limit('2024-12-31', input).limite)).toBe(740_000)
   })
   it('keeps only the employer contributions with a reduced unemployment rate', () => {
-    expect(applied(generalReductionLimit({ asOf: '2026-12-12', reductionCents: 870_899, contributionsInScopeCents: 860_000, employerContributionsDueCents: 950_000, reducedUnemploymentRate: true })).reductionCents).toBe(870_899)
+    expect(cents(limit('2026-12-12', { reduction: 870_899, inScope: 860_000, employerDue: 950_000, reducedUnemploymentRate: true }).reductionRetenue)).toBe(870_899)
   })
 })
 
-describe('generalReductionAllocation', () => {
+describe('D241-7: split between the URSSAF and supplementary pension', () => {
   it('splits the whole reduction', () => {
-    const r = applied(generalReductionAllocation({ asOf: '2026-12-12', reductionCents: 870_899, urssafRatesSum: 0.338, maximum: 0.3981 }))
-    expect(r.urssafCents + r.supplementaryPensionCents).toBe(870_899)
-    expect(r.urssafCents).toBeGreaterThan(r.supplementaryPensionCents)
+    const r = D241_7.imputation({ ...on('2026-12-12'), reductionIn: money(870_899), tauxRecouvrementIn: decimal(0.338), valeurMaximaleIn: decimal(0.3981) })
+    expect(cents(r.partRecouvrement) + cents(r.partRetraiteComplementaire)).toBe(870_899)
+    expect(cents(r.partRecouvrement)).toBeGreaterThan(cents(r.partRetraiteComplementaire))
   })
 })
 
-describe('overtime, employee side', () => {
+describe('L241-17 and D241-21: overtime, employee side', () => {
+  const rate = (day: string, oldAge: number) => D241_21.taux({ ...on(day), sommeTauxVieillesseIn: decimal(oldAge) })
   it('caps the rate at 11,31 %', () => {
-    expect(applied(overtimeEmployeeReductionRate({ asOf: '2026-12-12', oldAgeRatesSum: 0.1131 })).rate).toBe(0.1131)
-    expect(applied(overtimeEmployeeReductionRate({ asOf: '2026-12-12', oldAgeRatesSum: 0.125 }))).toMatchObject({ maximumRate: 0.1131, rate: 0.1131 })
-    expect(applied(overtimeEmployeeReductionRate({ asOf: '2026-12-12', oldAgeRatesSum: 0.1 })).rate).toBe(0.1)
-    expect(overtimeEmployeeReductionRate({ asOf: '2018-12-31', oldAgeRatesSum: 0.1131 }).applicable).toBe(false)
+    expect(percentOf(rate('2026-12-12', 0.1131).taux)).toBe(11.31)
+    expect(percentOf(rate('2026-12-12', 0.125).tauxMaximal)).toBe(11.31)
+    expect(percentOf(rate('2026-12-12', 0.125).taux)).toBe(11.31)
+    expect(percentOf(rate('2026-12-12', 0.1).taux)).toBe(10)
+    expect(textInForce(D241_21, '2018-12-31')).toBeNull()
   })
   it('retains the increase within the conventional or legal rate', () => {
-    expect(applied(overtimeEligiblePay({ asOf: '2026-12-12', basePayCents: 15_000, increaseRate: 0.4, increaseRateLimit: 0.25 }))).toMatchObject({ increaseCents: 3_750, payCents: 18_750 })
+    const r = L241_17.remunerationRetenue({ ...on('2026-12-12'), remunerationDeBaseIn: money(15_000), tauxMajorationIn: decimal(0.4), tauxMajorationLimiteIn: decimal(0.25) })
+    expect(cents(r.majorationRetenue)).toBe(3_750)
+    expect(cents(r.remuneration)).toBe(18_750)
   })
+  const reduction = (pay: number, onOvertime: number, oldAgeDue: number) =>
+    cents(L241_17.reductionSalariale({ ...on('2026-12-12'), remunerationHeuresIn: money(pay), sommeTauxVieillesseIn: decimal(0.1131), cotisationsSurHeuresIn: money(onOvertime), cotisationsVieillesseDuesIn: money(oldAgeDue) }).montant)
   it('reduces by the rate, within the contributions due', () => {
-    const input = { asOf: '2026-12-12', overtimePayCents: 18_750, oldAgeRatesSum: 0.1131 }
-    expect(applied(overtimeEmployeeReduction({ ...input, contributionsOnOvertimeCents: 4_000, oldAgeContributionsDueCents: 30_000 })).amountCents).toBe(2_121)
-    expect(applied(overtimeEmployeeReduction({ ...input, contributionsOnOvertimeCents: 4_000, oldAgeContributionsDueCents: 1_500 })).amountCents).toBe(1_500)
-    expect(applied(overtimeEmployeeReduction({ ...input, contributionsOnOvertimeCents: 0, oldAgeContributionsDueCents: 0 })).amountCents).toBe(0)
+    expect(reduction(18_750, 4_000, 30_000)).toBe(2_121)
+    expect(reduction(18_750, 4_000, 1_500)).toBe(1_500)
+    expect(reduction(18_750, 0, 0)).toBe(0)
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(overtimeEmployeeReduction({ asOf: '2026-12-12', overtimePayCents: 3_000_000_000, oldAgeRatesSum: 0.1131, contributionsOnOvertimeCents: 600_000_000, oldAgeContributionsDueCents: 600_000_000 })).amountCents).toBe(339_300_000)
+    expect(reduction(3_000_000_000, 600_000_000, 600_000_000)).toBe(339_300_000)
   })
 })
 
-describe('overtimeEmployerDeduction', () => {
-  const ten = { overtimeHours: 10, contributionsDueCents: 50_000 }
-  it('is 1,50 € an hour under 20 employees', () => {
-    expect(applied(overtimeEmployerDeduction({ asOf: '2026-12-12', headcount: 19, ...ten }))).toMatchObject({ article: 'L241-18', eligible: true, perHourCents: 150, deductionCents: 1_500 })
+describe('L241-18, L241-18-1 and D241-24: employer flat deduction on overtime', () => {
+  const input = (day: string, staff: number, hours = 10, due = 50_000, restDays = 0) => ({
+    ...on(day),
+    effectifIn: integer(staff),
+    heuresSupplementairesIn: decimal(hours),
+    joursDeReposRenoncesIn: decimal(restDays),
+    cotisationsRestantDuesIn: money(due),
   })
-  it('is 0,50 € an hour from 20 employees', () => {
-    expect(applied(overtimeEmployerDeduction({ asOf: '2026-12-12', headcount: 20, ...ten }))).toMatchObject({ article: 'L241-18-1', eligible: true, perHourCents: 50, deductionCents: 500 })
-    expect(applied(overtimeEmployerDeduction({ asOf: '2023-06-30', headcount: 249, ...ten })).deductionCents).toBe(500)
+  const small = (day: string, staff: number, kept = false, hours = 10, due = 50_000, restDays = 0) => L241_18.deductionForfaitaire({ ...input(day, staff, hours, due, restDays), maintienApresFranchissementIn: kept })
+  const large = (day: string, staff: number) => L241_18_1.deductionForfaitaire(input(day, staff))
+  it('is 1,50 € an hour under 20 employees (L241-18)', () => {
+    const r = small('2026-12-12', 19)
+    expect(r.eligible).toBe(true)
+    expect(cents(r.montantParHeure)).toBe(150)
+    expect(cents(r.deduction)).toBe(1_500)
+  })
+  it('is 0,50 € an hour from 20 employees (L241-18-1)', () => {
+    const r = large('2026-12-12', 20)
+    expect(r.eligible).toBe(true)
+    expect(cents(r.montantParHeure)).toBe(50)
+    expect(cents(r.deduction)).toBe(500)
+    expect(cents(large('2023-06-30', 249).deduction)).toBe(500)
   })
   it('stops at 250 employees for periods before 2026 only', () => {
-    expect(applied(overtimeEmployerDeduction({ asOf: '2025-12-31', headcount: 250, ...ten }))).toMatchObject({ eligible: false, deductionCents: 0 })
-    expect(applied(overtimeEmployerDeduction({ asOf: '2026-01-01', headcount: 250, ...ten })).deductionCents).toBe(500)
+    const r = large('2025-12-31', 250)
+    expect(r.eligible).toBe(false)
+    expect(cents(r.deduction)).toBe(0)
+    expect(cents(large('2026-01-01', 250).deduction)).toBe(500)
   })
   it('has no rule from 20 employees before 25 December 2022', () => {
-    expect(overtimeEmployerDeduction({ asOf: '2022-12-24', headcount: 50, ...ten }).applicable).toBe(false)
+    expect(textInForce(L241_18_1, '2022-12-24')).toBeNull()
   })
-  it('keeps the 1,50 € after the threshold in 2019 only', () => {
-    expect(applied(overtimeEmployerDeduction({ asOf: '2019-12-31', headcount: 22, keptAfterThreshold: true, ...ten }))).toMatchObject({ article: 'L241-18', deductionCents: 1_500 })
-    expect(applied(overtimeEmployerDeduction({ asOf: '2023-06-30', headcount: 22, keptAfterThreshold: true, ...ten }))).toMatchObject({ article: 'L241-18-1', deductionCents: 500 })
+  it('keeps the 1,50 € after the threshold in 2019 only (L241-18, V bis)', () => {
+    expect(cents(small('2019-12-31', 22, true).deduction)).toBe(1_500)
+    // Later, the employer of 22 falls under L241-18-1.
+    expect(small('2023-06-30', 22, true).eligible).toBe(false)
+    expect(cents(large('2023-06-30', 22).deduction)).toBe(500)
   })
   it('counts seven hours a rest day and stays within the contributions due', () => {
-    expect(applied(overtimeEmployerDeduction({ asOf: '2026-12-12', headcount: 5, overtimeHours: 0, restDaysGivenUp: 2, contributionsDueCents: 50_000 })).deductionCents).toBe(2_100)
-    expect(applied(overtimeEmployerDeduction({ asOf: '2026-12-12', headcount: 5, overtimeHours: 10, contributionsDueCents: 900 }))).toMatchObject({ computedCents: 1_500, deductionCents: 900 })
+    expect(cents(small('2026-12-12', 5, false, 0, 50_000, 2).deduction)).toBe(2_100)
+    const r = small('2026-12-12', 5, false, 10, 900)
+    expect(cents(r.deductionCalculee)).toBe(1_500)
+    expect(cents(r.deduction)).toBe(900)
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(overtimeEmployerDeduction({ asOf: '2026-12-12', headcount: 19, overtimeHours: 20_000_000, contributionsDueCents: 8_589_934_592 })).deductionCents).toBe(3_000_000_000)
+    expect(cents(small('2026-12-12', 19, false, 20_000_000, 8_589_934_592).deduction)).toBe(3_000_000_000)
   })
 })
 
-describe('overtimeTaxExemption', () => {
+describe('CGI 81 quater: income tax exemption of overtime', () => {
+  const exemption = (day: string, pay: number, healthEmergency = 0) => {
+    const r = Cgi_81_quater.exoneration({ ...on(day), remunerationsIn: money(pay), remunerationsEtatDUrgenceIn: money(healthEmergency) })
+    return { limitCents: cents(r.limite), exemptCents: cents(r.montantExonere), taxableCents: cents(r.montantImposable) }
+  }
   it('is limited to 5 000 € for 2019', () => {
-    expect(applied(overtimeTaxExemption({ asOf: '2019-12-31', overtimePayCents: 600_000 }))).toMatchObject({ limitCents: 500_000, exemptCents: 500_000, taxableCents: 100_000 })
+    expect(exemption('2019-12-31', 600_000)).toEqual({ limitCents: 500_000, exemptCents: 500_000, taxableCents: 100_000 })
   })
   it('goes to 7 500 € with the hours of the health emergency', () => {
-    expect(applied(overtimeTaxExemption({ asOf: '2020-12-31', overtimePayCents: 800_000 })).exemptCents).toBe(500_000)
-    expect(applied(overtimeTaxExemption({ asOf: '2020-12-31', overtimePayCents: 300_000, healthEmergencyOvertimePayCents: 600_000 }))).toMatchObject({ limitCents: 750_000, exemptCents: 750_000, taxableCents: 150_000 })
-    expect(applied(overtimeTaxExemption({ asOf: '2021-05-31', overtimePayCents: 600_000, healthEmergencyOvertimePayCents: 100_000 })).exemptCents).toBe(600_000)
+    expect(exemption('2020-12-31', 800_000).exemptCents).toBe(500_000)
+    expect(exemption('2020-12-31', 300_000, 600_000)).toEqual({ limitCents: 750_000, exemptCents: 750_000, taxableCents: 150_000 })
+    expect(exemption('2021-05-31', 600_000, 100_000).exemptCents).toBe(600_000)
   })
   it('is limited to 7 500 € for hours from 1 January 2022', () => {
-    expect(applied(overtimeTaxExemption({ asOf: '2022-01-01', overtimePayCents: 800_000 })).exemptCents).toBe(750_000)
-    expect(applied(overtimeTaxExemption({ asOf: '2026-12-12', overtimePayCents: 8_589_934_592 })).taxableCents).toBe(8_589_184_592)
+    expect(exemption('2022-01-01', 800_000).exemptCents).toBe(750_000)
+    expect(exemption('2026-12-12', 8_589_934_592).taxableCents).toBe(8_589_184_592)
   })
   it('has no rule before 2019', () => {
-    expect(overtimeTaxExemption({ asOf: '2018-12-31', overtimePayCents: 1 }).applicable).toBe(false)
+    expect(textInForce(Cgi_81_quater, '2018-12-31')).toBeNull()
   })
 })
 
-describe('apprenticeExemption', () => {
+describe('Code du travail L6243-2 and D6243-5: apprentice exemption', () => {
   const smic = 180_180
+  const exemption = (day: string, contract: string, pay: number, monthlySmic = smic) => {
+    const c = { ...on(day), dateDeConclusionDuContratIn: date(contract), salaireMinimumDuMoisIn: money(monthlySmic) }
+    const r = L6243_2.exonerationApprenti({ ...c, remunerationIn: money(pay) })
+    return { smicSharePercent: percentOf(D6243_5.plafond(c).partDuSalaireMinimum), ceilingCents: cents(r.plafond), exemptCents: cents(r.partExoneree), subjectCents: cents(r.partSoumise) }
+  }
   it('exempts up to 79 % of the SMIC for contracts before March 2025', () => {
-    expect(applied(apprenticeExemption({ asOf: '2026-12-12', contractDate: '2024-09-01', remunerationCents: 160_000, monthlyMinimumWageCents: smic }))).toMatchObject({ smicShare: 0.79, ceilingCents: 142_342, exemptCents: 142_342, subjectCents: 17_658 })
-    expect(applied(apprenticeExemption({ asOf: '2025-04-30', contractDate: '2025-02-28', remunerationCents: 95_495, monthlyMinimumWageCents: smic })).subjectCents).toBe(0)
+    expect(exemption('2026-12-12', '2024-09-01', 160_000)).toEqual({ smicSharePercent: 79, ceilingCents: 142_342, exemptCents: 142_342, subjectCents: 17_658 })
+    expect(exemption('2025-04-30', '2025-02-28', 95_495).subjectCents).toBe(0)
   })
   it('exempts up to 50 % for contracts from 1 March 2025', () => {
-    expect(applied(apprenticeExemption({ asOf: '2025-03-15', contractDate: '2025-03-01', remunerationCents: 95_495, monthlyMinimumWageCents: smic }))).toMatchObject({ smicShare: 0.5, ceilingCents: 90_090, exemptCents: 90_090, subjectCents: 5_405 })
+    expect(exemption('2025-03-15', '2025-03-01', 95_495)).toEqual({ smicSharePercent: 50, ceilingCents: 90_090, exemptCents: 90_090, subjectCents: 5_405 })
   })
   it('handles amounts above 2^31 cents', () => {
-    expect(applied(apprenticeExemption({ asOf: '2026-12-12', contractDate: '2025-09-01', remunerationCents: 8_589_934_592, monthlyMinimumWageCents: 182_303 }))).toMatchObject({ exemptCents: 91_152, subjectCents: 8_589_843_440 })
+    expect(exemption('2026-12-12', '2025-09-01', 8_589_934_592, 182_303)).toMatchObject({ exemptCents: 91_152, subjectCents: 8_589_843_440 })
   })
 })
 
-describe('homeHelpExemptionConditions', () => {
+describe('D241-5: home-help exemption conditions', () => {
   it('requires 70 years, 80 from 11 April 2026', () => {
-    expect(applied(homeHelpExemptionConditions({ asOf: '2026-04-10', age: 75, hourlySmicCents: 1_202 }))).toMatchObject({ requiredAge: 70, ageConditionMet: true })
-    expect(applied(homeHelpExemptionConditions({ asOf: '2026-04-11', age: 75, hourlySmicCents: 1_202 }))).toMatchObject({ requiredAge: 80, ageConditionMet: false, monthlyCeilingCents: 78_130 })
+    const before = D241_5.aideADomicile({ ...on('2026-04-10'), ageIn: integer(75), smicHoraireIn: money(1_202) })
+    expect(int(before.ageRequis)).toBe(70)
+    expect(before.conditionDAgeRemplie).toBe(true)
+    const after = D241_5.aideADomicile({ ...on('2026-04-11'), ageIn: integer(75), smicHoraireIn: money(1_202) })
+    expect(int(after.ageRequis)).toBe(80)
+    expect(after.conditionDAgeRemplie).toBe(false)
+    expect(cents(after.plafondMensuel)).toBe(78_130)
   })
 })
 
-describe('generalReductionSplit', () => {
-  it('splits with the AGIRC-ARRCO rate of the day (pension and CEG of tranche 1, 6,01 %)', () => {
-    const max = applied(generalReductionMaximum({ asOf: '2026-03-31', fnal: 'reduced' })).maximum
-    const r = applied(generalReductionSplit({ asOf: '2026-03-31', reductionCents: 42_975, fnal: 'reduced' }))
-    expect(r.supplementaryPensionRate).toBe(0.0601)
-    expect(r.maximum).toBe(max)
-    expect(r.urssafRatesSum).toBeCloseTo(max - 0.0601, 6)
-    expect(r.urssafCents + r.supplementaryPensionCents).toBe(42_975)
-    const direct = applied(generalReductionAllocation({ asOf: '2026-03-31', reductionCents: 42_975, urssafRatesSum: r.urssafRatesSum, maximum: max }))
-    expect(r.urssafCents).toBe(direct.urssafCents)
-    expect(r.sources.some((s) => s.label.includes('AGIRC-ARRCO'))).toBe(true)
+describe('D241-7: split with the AGIRC-ARRCO rate of the day', () => {
+  const split = (day: string, reduction: number, f: Fnal) => D241_7.reductionRepartie({ ...on(day), fnalIn: fnal(f), sommeTauxEffectifsIn: absent, reductionIn: money(reduction) })
+  it('takes the pension and CEG of tranche 1 (6,01 %)', () => {
+    const max = maximum('2026-03-31', 'reduced').valeurMaximale
+    const r = split('2026-03-31', 42_975, 'reduced')
+    expect(r.applicable).toBe(true)
+    expect(percentOf(r.tauxRetraiteComplementaire)).toBe(6.01)
+    expect(percentOf(r.valeurMaximale)).toBe(percentOf(max))
+    expect(percentOf(r.tauxRecouvrement)).toBeCloseTo(percentOf(max) - 6.01, 9)
+    expect(cents(r.partRecouvrement) + cents(r.partRetraiteComplementaire)).toBe(42_975)
+    const direct = D241_7.imputation({ ...on('2026-03-31'), reductionIn: money(42_975), tauxRecouvrementIn: r.tauxRecouvrement, valeurMaximaleIn: max })
+    expect(cents(r.partRecouvrement)).toBe(cents(direct.partRecouvrement))
   })
   it('keeps amounts above 2^31 cents exact', () => {
-    const r = applied(generalReductionSplit({ asOf: '2026-03-31', reductionCents: 2 ** 33, fnal: 'full' }))
-    expect(r.urssafCents + r.supplementaryPensionCents).toBe(2 ** 33)
+    const r = split('2026-03-31', 2 ** 33, 'full')
+    expect(cents(r.partRecouvrement) + cents(r.partRetraiteComplementaire)).toBe(2 ** 33)
   })
   it('has no rule before the AGIRC-ARRCO rates held (2019)', () => {
-    expect(generalReductionSplit({ asOf: '2018-12-31', reductionCents: 1_000, fnal: 'reduced' }).applicable).toBe(false)
+    expect(split('2018-12-31', 1_000, 'reduced').applicable).toBe(false)
   })
 })
