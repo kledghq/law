@@ -2,10 +2,13 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  calendrier,
   paiement,
   texteApplicable,
 } from '../generated/Cibs_l433_70.js'
 export type {
+  Calendrier,
+  CalendrierIn,
   Paiement,
   PaiementIn,
   TexteApplicable,
