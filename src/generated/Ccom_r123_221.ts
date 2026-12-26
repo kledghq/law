@@ -18,69 +18,111 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 27, 12, 27, 17, ["Code de commerce, article R123-221"])
-const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 40, 12, 40, 26, ["Code de commerce, article R123-221"])
-const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 41, 12, 41, 26, ["Code de commerce, article R123-221"])
-const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 48, 12, 48, 26, ["Code de commerce, article R123-221"])
-const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 49, 12, 49, 39, ["Code de commerce, article R123-221"])
-const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 50, 12, 50, 39, ["Code de commerce, article R123-221"])
-const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 58, 27, 58, 37, ["Texte applicable", "Code de commerce, article R123-221"])
-const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 63, 22, 63, 44, ["Texte applicable", "Code de commerce, article R123-221"])
-const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 68, 22, 68, 44, ["Texte applicable", "Code de commerce, article R123-221"])
-const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 83, 5, 84, 57, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 88, 5, 88, 10, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 89, 22, 89, 70, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 93, 5, 93, 10, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 95, 5, 96, 66, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 100, 5, 101, 57, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 103, 5, 103, 51, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 103, 8, 103, 13, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 104, 49, 104, 50, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 105, 49, 105, 50, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 109, 18, 109, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 110, 22, 110, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 113, 18, 113, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P22 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 114, 22, 114, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
-const $P23 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 131, 5, 131, 10, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P24 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 132, 22, 132, 70, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P25 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 137, 5, 137, 10, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P26 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 139, 5, 140, 34, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P27 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 146, 18, 146, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P28 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 147, 22, 147, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P29 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 150, 18, 150, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P30 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 151, 22, 151, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
-const $P31 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 159, 12, 159, 17, ["Tests", "Code de commerce, article R123-221"])
-const $P32 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 163, 5, 164, 52, ["Tests", "Code de commerce, article R123-221"])
-const $P33 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 165, 3, 165, 40, ["Tests", "Code de commerce, article R123-221"])
-const $P34 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 169, 12, 169, 23, ["Tests", "Code de commerce, article R123-221"])
-const $P35 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 170, 12, 170, 23, ["Tests", "Code de commerce, article R123-221"])
-const $P36 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 173, 33, 176, 78, ["Tests", "Code de commerce, article R123-221"])
-const $P37 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 177, 33, 180, 78, ["Tests", "Code de commerce, article R123-221"])
-const $P38 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 181, 3, 181, 39, ["Tests", "Code de commerce, article R123-221"])
-const $P39 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 182, 3, 182, 39, ["Tests", "Code de commerce, article R123-221"])
-const $P40 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 183, 3, 183, 43, ["Tests", "Code de commerce, article R123-221"])
-const $P41 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 187, 12, 187, 23, ["Tests", "Code de commerce, article R123-221"])
-const $P42 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 188, 12, 188, 17, ["Tests", "Code de commerce, article R123-221"])
-const $P43 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 189, 12, 189, 19, ["Tests", "Code de commerce, article R123-221"])
-const $P44 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 192, 33, 195, 78, ["Tests", "Code de commerce, article R123-221"])
-const $P45 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 196, 27, 199, 78, ["Tests", "Code de commerce, article R123-221"])
-const $P46 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 200, 29, 203, 78, ["Tests", "Code de commerce, article R123-221"])
-const $P47 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 204, 3, 204, 39, ["Tests", "Code de commerce, article R123-221"])
-const $P48 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 205, 3, 205, 43, ["Tests", "Code de commerce, article R123-221"])
-const $P49 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 206, 3, 206, 33, ["Tests", "Code de commerce, article R123-221"])
-const $P50 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 207, 3, 207, 39, ["Tests", "Code de commerce, article R123-221"])
-const $P51 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 213, 12, 213, 17, ["Tests", "Code de commerce, article R123-221"])
-const $P52 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 214, 12, 214, 17, ["Tests", "Code de commerce, article R123-221"])
-const $P53 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 215, 12, 215, 17, ["Tests", "Code de commerce, article R123-221"])
-const $P54 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 218, 27, 219, 43, ["Tests", "Code de commerce, article R123-221"])
-const $P55 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 220, 27, 221, 43, ["Tests", "Code de commerce, article R123-221"])
-const $P56 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 222, 27, 223, 43, ["Tests", "Code de commerce, article R123-221"])
-const $P57 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 224, 3, 224, 37, ["Tests", "Code de commerce, article R123-221"])
-const $P58 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 225, 3, 225, 50, ["Tests", "Code de commerce, article R123-221"])
-const $P59 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 226, 3, 226, 50, ["Tests", "Code de commerce, article R123-221"])
-const $P60 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 227, 3, 227, 50, ["Tests", "Code de commerce, article R123-221"])
-const $P61 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 228, 3, 228, 50, ["Tests", "Code de commerce, article R123-221"])
-const $P62 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 229, 3, 229, 37, ["Tests", "Code de commerce, article R123-221"])
+const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 31, 12, 31, 17, ["Code de commerce, article R123-221"])
+const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 44, 12, 44, 26, ["Code de commerce, article R123-221"])
+const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 45, 12, 45, 26, ["Code de commerce, article R123-221"])
+const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 59, 12, 59, 22, ["Code de commerce, article R123-221"])
+const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 62, 12, 62, 29, ["Code de commerce, article R123-221"])
+const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 65, 12, 65, 33, ["Code de commerce, article R123-221"])
+const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 72, 12, 72, 26, ["Code de commerce, article R123-221"])
+const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 73, 12, 73, 39, ["Code de commerce, article R123-221"])
+const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 74, 12, 74, 39, ["Code de commerce, article R123-221"])
+const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 82, 27, 82, 37, ["Texte applicable", "Code de commerce, article R123-221"])
+const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 87, 22, 87, 44, ["Texte applicable", "Code de commerce, article R123-221"])
+const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 92, 22, 92, 44, ["Texte applicable", "Code de commerce, article R123-221"])
+const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 107, 5, 108, 57, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 112, 5, 112, 10, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 113, 22, 113, 70, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 117, 5, 117, 10, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 119, 5, 120, 66, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 124, 5, 125, 57, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 127, 5, 127, 51, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 127, 8, 127, 13, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 128, 49, 128, 50, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 129, 49, 129, 50, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P22 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 133, 18, 133, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P23 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 134, 22, 134, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P24 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 137, 18, 137, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P25 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 138, 22, 138, 23, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P26 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 146, 5, 147, 57, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P27 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 148, 32, 148, 65, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P28 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 148, 37, 148, 42, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P29 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 150, 5, 150, 41, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P30 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 152, 5, 155, 56, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P31 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 152, 8, 152, 30, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P32 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 154, 49, 154, 71, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P33 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 157, 5, 161, 77, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P34 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 158, 8, 158, 30, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P35 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 160, 54, 160, 72, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P36 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 161, 59, 161, 77, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P37 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 163, 5, 165, 12, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P38 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 164, 56, 164, 74, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P39 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 167, 3, 167, 37, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P40 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 168, 3, 168, 38, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P41 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 169, 3, 169, 50, ["Version du 2007-03-27 au 2023-01-01", "Code de commerce, article R123-221"])
+const $P42 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 186, 5, 186, 10, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P43 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 187, 22, 187, 70, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P44 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 192, 5, 192, 10, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P45 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 194, 5, 195, 34, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P46 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 201, 18, 201, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P47 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 202, 22, 202, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P48 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 205, 18, 205, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P49 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 206, 22, 206, 23, ["Version à compter du 2023-01-01", "Code de commerce, article R123-221"])
+const $P50 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 214, 12, 214, 17, ["Tests", "Code de commerce, article R123-221"])
+const $P51 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 218, 5, 219, 52, ["Tests", "Code de commerce, article R123-221"])
+const $P52 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 220, 3, 220, 40, ["Tests", "Code de commerce, article R123-221"])
+const $P53 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 224, 12, 224, 23, ["Tests", "Code de commerce, article R123-221"])
+const $P54 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 225, 12, 225, 23, ["Tests", "Code de commerce, article R123-221"])
+const $P55 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 228, 33, 231, 78, ["Tests", "Code de commerce, article R123-221"])
+const $P56 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 232, 33, 235, 78, ["Tests", "Code de commerce, article R123-221"])
+const $P57 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 236, 3, 236, 39, ["Tests", "Code de commerce, article R123-221"])
+const $P58 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 237, 3, 237, 39, ["Tests", "Code de commerce, article R123-221"])
+const $P59 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 238, 3, 238, 43, ["Tests", "Code de commerce, article R123-221"])
+const $P60 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 242, 12, 242, 23, ["Tests", "Code de commerce, article R123-221"])
+const $P61 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 243, 12, 243, 17, ["Tests", "Code de commerce, article R123-221"])
+const $P62 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 244, 12, 244, 19, ["Tests", "Code de commerce, article R123-221"])
+const $P63 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 247, 33, 250, 78, ["Tests", "Code de commerce, article R123-221"])
+const $P64 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 251, 27, 254, 78, ["Tests", "Code de commerce, article R123-221"])
+const $P65 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 255, 29, 258, 78, ["Tests", "Code de commerce, article R123-221"])
+const $P66 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 259, 3, 259, 39, ["Tests", "Code de commerce, article R123-221"])
+const $P67 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 260, 3, 260, 43, ["Tests", "Code de commerce, article R123-221"])
+const $P68 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 261, 3, 261, 33, ["Tests", "Code de commerce, article R123-221"])
+const $P69 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 262, 3, 262, 39, ["Tests", "Code de commerce, article R123-221"])
+const $P70 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 268, 12, 268, 17, ["Tests", "Code de commerce, article R123-221"])
+const $P71 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 269, 12, 269, 17, ["Tests", "Code de commerce, article R123-221"])
+const $P72 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 270, 12, 270, 17, ["Tests", "Code de commerce, article R123-221"])
+const $P73 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 273, 27, 274, 43, ["Tests", "Code de commerce, article R123-221"])
+const $P74 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 275, 27, 276, 43, ["Tests", "Code de commerce, article R123-221"])
+const $P75 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 277, 27, 278, 43, ["Tests", "Code de commerce, article R123-221"])
+const $P76 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 279, 3, 279, 37, ["Tests", "Code de commerce, article R123-221"])
+const $P77 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 280, 3, 280, 50, ["Tests", "Code de commerce, article R123-221"])
+const $P78 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 281, 3, 281, 50, ["Tests", "Code de commerce, article R123-221"])
+const $P79 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 282, 3, 282, 50, ["Tests", "Code de commerce, article R123-221"])
+const $P80 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 283, 3, 283, 50, ["Tests", "Code de commerce, article R123-221"])
+const $P81 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 284, 3, 284, 37, ["Tests", "Code de commerce, article R123-221"])
+const $P82 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 290, 12, 290, 17, ["Tests", "Code de commerce, article R123-221"])
+const $P83 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 291, 12, 291, 23, ["Tests", "Code de commerce, article R123-221"])
+const $P84 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 292, 12, 292, 25, ["Tests", "Code de commerce, article R123-221"])
+const $P85 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 293, 12, 293, 22, ["Tests", "Code de commerce, article R123-221"])
+const $P86 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 294, 12, 294, 22, ["Tests", "Code de commerce, article R123-221"])
+const $P87 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 295, 12, 295, 17, ["Tests", "Code de commerce, article R123-221"])
+const $P88 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 299, 27, 303, 46, ["Tests", "Code de commerce, article R123-221"])
+const $P89 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 304, 3, 304, 36, ["Tests", "Code de commerce, article R123-221"])
+const $P90 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 305, 3, 305, 45, ["Tests", "Code de commerce, article R123-221"])
+const $P91 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 307, 33, 311, 46, ["Tests", "Code de commerce, article R123-221"])
+const $P92 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 312, 3, 312, 46, ["Tests", "Code de commerce, article R123-221"])
+const $P93 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 313, 3, 313, 50, ["Tests", "Code de commerce, article R123-221"])
+const $P94 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 315, 35, 319, 46, ["Tests", "Code de commerce, article R123-221"])
+const $P95 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 320, 3, 320, 44, ["Tests", "Code de commerce, article R123-221"])
+const $P96 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 321, 3, 321, 53, ["Tests", "Code de commerce, article R123-221"])
+const $P97 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 323, 32, 327, 46, ["Tests", "Code de commerce, article R123-221"])
+const $P98 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 328, 3, 328, 41, ["Tests", "Code de commerce, article R123-221"])
+const $P99 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 329, 3, 329, 50, ["Tests", "Code de commerce, article R123-221"])
+const $P100 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 331, 32, 335, 45, ["Tests", "Code de commerce, article R123-221"])
+const $P101 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 336, 3, 336, 45, ["Tests", "Code de commerce, article R123-221"])
+const $P102 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 337, 27, 341, 46, ["Tests", "Code de commerce, article R123-221"])
+const $P103 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 342, 3, 342, 33, ["Tests", "Code de commerce, article R123-221"])
+const $P104 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_3/sous_section_2/article_r123_221.catala_fr", 343, 3, 343, 40, ["Tests", "Code de commerce, article R123-221"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -99,6 +141,12 @@ export interface TexteApplicable {
 export interface FormeDuNumero {
   readonly sirenConforme: boolean;
   readonly siretConforme: boolean;
+}
+
+export interface NumeroDeLEtablissement {
+  readonly applicable: boolean;
+  readonly deLUniteLegale: boolean;
+  readonly numeroComplementaire: R.Integer;
 }
 
 export interface ParametresNumero {
@@ -128,6 +176,15 @@ export interface TestParametresNumero {
   readonly avant: ParametresNumero;
 }
 
+export interface TestNumeroDeLEtablissement {
+  readonly siege: NumeroDeLEtablissement;
+  readonly autreUnite: NumeroDeLEtablissement;
+  readonly zerosDeTete: NumeroDeLEtablissement;
+  readonly court2022: NumeroDeLEtablissement;
+  readonly sirenSeul: NumeroDeLEtablissement;
+  readonly avant: NumeroDeLEtablissement;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -138,6 +195,13 @@ export interface FormeDuNumeroIn {
   readonly nombreDeChiffresIn: R.Integer;
   readonly complementSeulementDesChiffresIn: boolean;
   readonly chiffresDuComplementIn: R.Integer;
+}
+
+export interface NumeroDeLEtablissementIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly numeroUniteLegaleIn: R.Integer;
+  readonly numeroEtablissementIn: R.Integer;
+  readonly chiffresDuNumeroEtablissementIn: R.Integer;
 }
 
 export interface ParametresNumeroIn {
@@ -156,7 +220,10 @@ export interface TestDepuis2023In {
 export interface TestParametresNumeroIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62];
+export interface TestNumeroDeLEtablissementIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -168,13 +235,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2023, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Ccomr123221_2023_01_01", R.UNIT, 2), loc[8]] as const);
+    texte1__1 = R.present([R.inj("Ccomr123221_2023_01_01", R.UNIT, 2), loc[11]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2007, 3, 27)) >= 0)) {
-      texte1 = R.present([R.inj("Ccomr123221_2007_03_27", R.UNIT, 1), loc[7]] as const);
+      texte1 = R.present([R.inj("Ccomr123221_2007_03_27", R.UNIT, 1), loc[10]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -184,7 +251,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -233,9 +300,9 @@ export function formeDuNumero(formeDuNumeroIn: FormeDuNumeroIn): FormeDuNumero {
   chiffresDuComplement = formeDuNumeroIn.chiffresDuComplementIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[12]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[42]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -251,13 +318,13 @@ export function formeDuNumero(formeDuNumeroIn: FormeDuNumeroIn): FormeDuNumero {
     sirenConforme1__1 = true;
   }
   if (sirenConforme1__1) {
-    sirenConforme1 = R.present([(seulementDesChiffres && (nombreDeChiffres === BigInt(9))), loc[24]] as const);
+    sirenConforme1 = R.present([(seulementDesChiffres && (nombreDeChiffres === BigInt(9))), loc[43]] as const);
   } else {
      sirenConforme1 = R.absent;
   }
   if (sirenConforme1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[10]);
+      R.error("NoValue", loc[13]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -273,7 +340,7 @@ export function formeDuNumero(formeDuNumeroIn: FormeDuNumeroIn): FormeDuNumero {
       sirenConforme1__2 = false;
     }
     if (sirenConforme1__2) {
-      sirenConforme__1 = R.present([(seulementDesChiffres && (nombreDeChiffres === BigInt(9))), loc[11]] as const);
+      sirenConforme__1 = R.present([(seulementDesChiffres && (nombreDeChiffres === BigInt(9))), loc[14]] as const);
     } else {
        sirenConforme__1 = R.absent;
     }
@@ -290,7 +357,7 @@ export function formeDuNumero(formeDuNumeroIn: FormeDuNumeroIn): FormeDuNumero {
     sirenConforme = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -306,12 +373,12 @@ export function formeDuNumero(formeDuNumeroIn: FormeDuNumeroIn): FormeDuNumero {
     siretConforme1 = false;
   }
   if (siretConforme1) {
-    siretConforme__1 = R.present([(sirenConforme && (complementSeulementDesChiffres && ((chiffresDuComplement >= BigInt(2)) && (chiffresDuComplement <= BigInt(5))))), loc[13]] as const);
+    siretConforme__1 = R.present([(sirenConforme && (complementSeulementDesChiffres && ((chiffresDuComplement >= BigInt(2)) && (chiffresDuComplement <= BigInt(5))))), loc[16]] as const);
   } else {
      siretConforme__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[44]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -327,7 +394,7 @@ export function formeDuNumero(formeDuNumeroIn: FormeDuNumeroIn): FormeDuNumero {
     siretConforme2 = true;
   }
   if (siretConforme2) {
-    siretConforme__2 = R.present([(sirenConforme && (complementSeulementDesChiffres && (chiffresDuComplement === BigInt(5)))), loc[26]] as const);
+    siretConforme__2 = R.present([(sirenConforme && (complementSeulementDesChiffres && (chiffresDuComplement === BigInt(5)))), loc[45]] as const);
   } else {
      siretConforme__2 = R.absent;
   }
@@ -340,6 +407,153 @@ export function formeDuNumero(formeDuNumeroIn: FormeDuNumeroIn): FormeDuNumero {
     siretConforme = arg[0];
   }
   return { sirenConforme: sirenConforme, siretConforme: siretConforme };
+}
+
+export function numeroDeLEtablissement(numeroDeLEtablissementIn: NumeroDeLEtablissementIn): NumeroDeLEtablissement {
+  let dateAppreciation!: R.CDate;
+  let numeroUniteLegale!: R.Integer;
+  let numeroEtablissement!: R.Integer;
+  let chiffresDuNumeroEtablissement!: R.Integer;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let chiffresDuComplement!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let rangDuComplement!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let rangDuComplement__1!: R.Integer;
+  let rangDuComplement1!: R.Integer;
+  let arg!: any;
+  let rangDuComplement1__1!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
+  let rangDuComplement1__2!: R.Integer;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let deLUniteLegale!: boolean;
+  let deLUniteLegale__1!: R.Integer;
+  let deLUniteLegale__2!: R.Integer;
+  let deLUniteLegale__3!: R.Integer;
+  let deLUniteLegale__4!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let numeroComplementaire!: R.Integer;
+  let numeroComplementaire__1!: R.Integer;
+  let numeroComplementaire1!: R.Integer;
+  let numeroComplementaire__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  dateAppreciation = numeroDeLEtablissementIn.dateAppreciationIn;
+  numeroUniteLegale = numeroDeLEtablissementIn.numeroUniteLegaleIn;
+  numeroEtablissement = numeroDeLEtablissementIn.numeroEtablissementIn;
+  chiffresDuNumeroEtablissement = numeroDeLEtablissementIn.chiffresDuNumeroEtablissementIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[26]] as const);
+  chiffresDuComplement = R.present([(chiffresDuNumeroEtablissement - BigInt(9)), loc[29]] as const);
+  if (chiffresDuComplement.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (chiffresDuComplement.tag === "Present") {
+    arg = chiffresDuComplement.value;
+    rangDuComplement1 = arg[0];
+  }
+  if ((rangDuComplement1 <= BigInt(0))) {
+    rangDuComplement__1 = BigInt(1);
+  } else {
+     rangDuComplement1__1 = (puissance: R.Integer, i: R.Integer): R.Integer => {
+                              return (puissance * BigInt(10));
+     };
+     if (chiffresDuComplement.tag === "Absent") {
+       R.error("NoValue", loc[32]);
+     }
+     else if (chiffresDuComplement.tag === "Present") {
+       arg = chiffresDuComplement.value;
+       rangDuComplement1__2 = arg[0];
+     }
+     rangDuComplement__1 = R.fold(rangDuComplement1__1, BigInt(1), listFr.sequence(BigInt(1), rangDuComplement1__2));
+  }
+  rangDuComplement = R.present([rangDuComplement__1, loc[30]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Ccomr123221_2007_03_27") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Ccomr123221_2023_01_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[27]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (chiffresDuComplement.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (chiffresDuComplement.tag === "Present") {
+    arg = chiffresDuComplement.value;
+    deLUniteLegale__1 = arg[0];
+  }
+  if (rangDuComplement.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (rangDuComplement.tag === "Present") {
+    arg = rangDuComplement.value;
+    deLUniteLegale__2 = arg[0];
+  }
+  if (rangDuComplement.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (rangDuComplement.tag === "Present") {
+    arg = rangDuComplement.value;
+    deLUniteLegale__3 = arg[0];
+  }
+  deLUniteLegale__4 = R.present([(applicable && ((deLUniteLegale__1 >= BigInt(1)) && ((numeroUniteLegale < BigInt(1000000000)) && ((numeroEtablissement >= (numeroUniteLegale * deLUniteLegale__2)) && (numeroEtablissement < ((numeroUniteLegale + BigInt(1)) * deLUniteLegale__3)))))), loc[33]] as const);
+  if (deLUniteLegale__4.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (deLUniteLegale__4.tag === "Present") {
+    arg = deLUniteLegale__4.value;
+    deLUniteLegale = arg[0];
+  }
+  if (deLUniteLegale) {
+    if (rangDuComplement.tag === "Absent") {
+      R.error("NoValue", loc[38]);
+    }
+    else if (rangDuComplement.tag === "Present") {
+      arg = rangDuComplement.value;
+      numeroComplementaire1 = arg[0];
+    }
+    numeroComplementaire__1 = (numeroEtablissement - (numeroUniteLegale * numeroComplementaire1));
+  } else {
+     numeroComplementaire__1 = BigInt(0);
+  }
+  numeroComplementaire__2 = R.present([numeroComplementaire__1, loc[37]] as const);
+  if (numeroComplementaire__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (numeroComplementaire__2.tag === "Present") {
+    arg = numeroComplementaire__2.value;
+    numeroComplementaire = arg[0];
+  }
+  if ((!(numeroUniteLegale >= BigInt(0)))) {
+    numeroUniteLegale;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!(numeroEtablissement >= BigInt(0)))) {
+    numeroEtablissement;
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!(chiffresDuNumeroEtablissement >= BigInt(0)))) {
+    chiffresDuNumeroEtablissement;
+    R.error("AssertionFailed", loc[41]);
+  }
+  return { applicable: applicable, deLUniteLegale: deLUniteLegale, numeroComplementaire: numeroComplementaire };
 }
 
 export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): ParametresNumero {
@@ -374,9 +588,9 @@ export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): Parame
   dateAppreciation = parametresNumeroIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[14]] as const);
+  texte = R.present([result1.texte, loc[17]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[19]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -396,16 +610,16 @@ export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): Parame
   } else {
      chiffresSiren__1 = BigInt(9);
   }
-  chiffresSiren__2 = R.present([chiffresSiren__1, loc[15]] as const);
+  chiffresSiren__2 = R.present([chiffresSiren__1, loc[18]] as const);
   if (chiffresSiren__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[6]);
   }
   else if (chiffresSiren__2.tag === "Present") {
     arg = chiffresSiren__2.value;
     chiffresSiren = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -421,12 +635,12 @@ export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): Parame
     chiffresComplementMinimum1__1 = false;
   }
   if (chiffresComplementMinimum1__1) {
-    chiffresComplementMinimum1 = R.present([BigInt(2), loc[20]] as const);
+    chiffresComplementMinimum1 = R.present([BigInt(2), loc[23]] as const);
   } else {
      chiffresComplementMinimum1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[46]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -442,27 +656,27 @@ export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): Parame
     chiffresComplementMinimum12 = true;
   }
   if (chiffresComplementMinimum12) {
-    chiffresComplementMinimum1__2 = R.present([BigInt(5), loc[28]] as const);
+    chiffresComplementMinimum1__2 = R.present([BigInt(5), loc[47]] as const);
   } else {
      chiffresComplementMinimum1__2 = R.absent;
   }
   chiffresComplementMinimum1__3 = R.handleExceptions([chiffresComplementMinimum1, chiffresComplementMinimum1__2]);
   if (chiffresComplementMinimum1__3.tag === "Absent") {
-    chiffresComplementMinimum__1 = R.present([BigInt(0), loc[17]] as const);
+    chiffresComplementMinimum__1 = R.present([BigInt(0), loc[20]] as const);
   }
   else if (chiffresComplementMinimum1__3.tag === "Present") {
     x = chiffresComplementMinimum1__3.value;
     chiffresComplementMinimum__1 = R.present(x);
   }
   if (chiffresComplementMinimum__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[7]);
   }
   else if (chiffresComplementMinimum__1.tag === "Present") {
     arg = chiffresComplementMinimum__1.value;
     chiffresComplementMinimum = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[48]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -478,13 +692,13 @@ export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): Parame
     chiffresComplementMaximum11 = true;
   }
   if (chiffresComplementMaximum11) {
-    chiffresComplementMaximum1__1 = R.present([BigInt(5), loc[30]] as const);
+    chiffresComplementMaximum1__1 = R.present([BigInt(5), loc[49]] as const);
   } else {
      chiffresComplementMaximum1__1 = R.absent;
   }
   if (chiffresComplementMaximum1__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[21]);
+      R.error("NoValue", loc[24]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -500,7 +714,7 @@ export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): Parame
       chiffresComplementMaximum1__2 = false;
     }
     if (chiffresComplementMaximum1__2) {
-      chiffresComplementMaximum1 = R.present([BigInt(5), loc[22]] as const);
+      chiffresComplementMaximum1 = R.present([BigInt(5), loc[25]] as const);
     } else {
        chiffresComplementMaximum1 = R.absent;
     }
@@ -510,14 +724,14 @@ export function parametresNumero(parametresNumeroIn: ParametresNumeroIn): Parame
     chiffresComplementMaximum1 = R.present(x);
   }
   if (chiffresComplementMaximum1.tag === "Absent") {
-    chiffresComplementMaximum__1 = R.present([BigInt(0), loc[18]] as const);
+    chiffresComplementMaximum__1 = R.present([BigInt(0), loc[21]] as const);
   }
   else if (chiffresComplementMaximum1.tag === "Present") {
     x = chiffresComplementMaximum1.value;
     chiffresComplementMaximum__1 = R.present(x);
   }
   if (chiffresComplementMaximum__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[8]);
   }
   else if (chiffresComplementMaximum__1.tag === "Present") {
     arg = chiffresComplementMaximum__1.value;
@@ -535,9 +749,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2007, 3, 26) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[32]] as const);
+  texte__1 = R.present([result1.texte, loc[51]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[50]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -554,7 +768,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { texte: texte };
 }
@@ -571,9 +785,9 @@ export function testAvant2023(testAvant2023In: TestAvant2023In): TestAvant2023 {
   let sirenCourt__1!: R.Option<readonly [FormeDuNumero, R.SourcePosition]>;
   result = formeDuNumero({ dateAppreciationIn: R.date(2022, 12, 31), seulementDesChiffresIn: true, nombreDeChiffresIn: BigInt(9), complementSeulementDesChiffresIn: true, chiffresDuComplementIn: BigInt(3) });
   result1 = { sirenConforme: result.sirenConforme, siretConforme: result.siretConforme };
-  siretCourt__1 = R.present([result1, loc[36]] as const);
+  siretCourt__1 = R.present([result1, loc[55]] as const);
   if (siretCourt__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[53]);
   }
   else if (siretCourt__1.tag === "Present") {
     arg = siretCourt__1.value;
@@ -581,9 +795,9 @@ export function testAvant2023(testAvant2023In: TestAvant2023In): TestAvant2023 {
   }
   result__1 = formeDuNumero({ dateAppreciationIn: R.date(2007, 3, 27), seulementDesChiffresIn: true, nombreDeChiffresIn: BigInt(8), complementSeulementDesChiffresIn: true, chiffresDuComplementIn: BigInt(0) });
   result1__1 = { sirenConforme: result__1.sirenConforme, siretConforme: result__1.siretConforme };
-  sirenCourt__1 = R.present([result1__1, loc[37]] as const);
+  sirenCourt__1 = R.present([result1__1, loc[56]] as const);
   if (sirenCourt__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[54]);
   }
   else if (sirenCourt__1.tag === "Present") {
     arg = sirenCourt__1.value;
@@ -591,15 +805,15 @@ export function testAvant2023(testAvant2023In: TestAvant2023In): TestAvant2023 {
   }
   if ((!siretCourt.sirenConforme)) {
     siretCourt;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!siretCourt.siretConforme)) {
     siretCourt;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(!sirenCourt.sirenConforme))) {
     sirenCourt;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { siretCourt: siretCourt, sirenCourt: sirenCourt };
 }
@@ -620,9 +834,9 @@ export function testDepuis2023(testDepuis2023In: TestDepuis2023In): TestDepuis20
   let lettres__1!: R.Option<readonly [FormeDuNumero, R.SourcePosition]>;
   result = formeDuNumero({ dateAppreciationIn: R.date(2023, 1, 1), seulementDesChiffresIn: true, nombreDeChiffresIn: BigInt(9), complementSeulementDesChiffresIn: true, chiffresDuComplementIn: BigInt(3) });
   result1 = { sirenConforme: result.sirenConforme, siretConforme: result.siretConforme };
-  siretCourt__1 = R.present([result1, loc[44]] as const);
+  siretCourt__1 = R.present([result1, loc[63]] as const);
   if (siretCourt__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[60]);
   }
   else if (siretCourt__1.tag === "Present") {
     arg = siretCourt__1.value;
@@ -630,9 +844,9 @@ export function testDepuis2023(testDepuis2023In: TestDepuis2023In): TestDepuis20
   }
   result__1 = formeDuNumero({ dateAppreciationIn: R.date(2026, 12, 31), seulementDesChiffresIn: true, nombreDeChiffresIn: BigInt(9), complementSeulementDesChiffresIn: true, chiffresDuComplementIn: BigInt(5) });
   result1__1 = { sirenConforme: result__1.sirenConforme, siretConforme: result__1.siretConforme };
-  siret__1 = R.present([result1__1, loc[45]] as const);
+  siret__1 = R.present([result1__1, loc[64]] as const);
   if (siret__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[61]);
   }
   else if (siret__1.tag === "Present") {
     arg = siret__1.value;
@@ -640,9 +854,9 @@ export function testDepuis2023(testDepuis2023In: TestDepuis2023In): TestDepuis20
   }
   result__2 = formeDuNumero({ dateAppreciationIn: R.date(2026, 12, 31), seulementDesChiffresIn: false, nombreDeChiffresIn: BigInt(9), complementSeulementDesChiffresIn: true, chiffresDuComplementIn: BigInt(0) });
   result1__2 = { sirenConforme: result__2.sirenConforme, siretConforme: result__2.siretConforme };
-  lettres__1 = R.present([result1__2, loc[46]] as const);
+  lettres__1 = R.present([result1__2, loc[65]] as const);
   if (lettres__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[62]);
   }
   else if (lettres__1.tag === "Present") {
     arg = lettres__1.value;
@@ -650,19 +864,19 @@ export function testDepuis2023(testDepuis2023In: TestDepuis2023In): TestDepuis20
   }
   if ((!siretCourt.sirenConforme)) {
     siretCourt;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(!siretCourt.siretConforme))) {
     siretCourt;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[67]);
   }
   if ((!siret.siretConforme)) {
     siret;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[68]);
   }
   if ((!(!lettres.sirenConforme))) {
     lettres;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[69]);
   }
   return { siretCourt: siretCourt, siret: siret, lettres: lettres };
 }
@@ -683,9 +897,9 @@ export function testParametresNumero(testParametresNumeroIn: TestParametresNumer
   let avant__1!: R.Option<readonly [ParametresNumero, R.SourcePosition]>;
   result = parametresNumero({ dateAppreciationIn: R.date(2022, 12, 31) });
   result1 = { chiffresSiren: result.chiffresSiren, chiffresComplementMinimum: result.chiffresComplementMinimum, chiffresComplementMaximum: result.chiffresComplementMaximum };
-  r2022__1 = R.present([result1, loc[54]] as const);
+  r2022__1 = R.present([result1, loc[73]] as const);
   if (r2022__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[70]);
   }
   else if (r2022__1.tag === "Present") {
     arg = r2022__1.value;
@@ -693,9 +907,9 @@ export function testParametresNumero(testParametresNumeroIn: TestParametresNumer
   }
   result__1 = parametresNumero({ dateAppreciationIn: R.date(2023, 1, 1) });
   result1__1 = { chiffresSiren: result__1.chiffresSiren, chiffresComplementMinimum: result__1.chiffresComplementMinimum, chiffresComplementMaximum: result__1.chiffresComplementMaximum };
-  r2023__1 = R.present([result1__1, loc[55]] as const);
+  r2023__1 = R.present([result1__1, loc[74]] as const);
   if (r2023__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[71]);
   }
   else if (r2023__1.tag === "Present") {
     arg = r2023__1.value;
@@ -703,9 +917,9 @@ export function testParametresNumero(testParametresNumeroIn: TestParametresNumer
   }
   result__2 = parametresNumero({ dateAppreciationIn: R.date(2007, 3, 26) });
   result1__2 = { chiffresSiren: result__2.chiffresSiren, chiffresComplementMinimum: result__2.chiffresComplementMinimum, chiffresComplementMaximum: result__2.chiffresComplementMaximum };
-  avant__1 = R.present([result1__2, loc[56]] as const);
+  avant__1 = R.present([result1__2, loc[75]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[72]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -713,29 +927,162 @@ export function testParametresNumero(testParametresNumeroIn: TestParametresNumer
   }
   if ((!(r2022.chiffresSiren === BigInt(9)))) {
     r2022;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(r2022.chiffresComplementMinimum === BigInt(2)))) {
     r2022;
-    R.error("AssertionFailed", loc[58]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(r2022.chiffresComplementMaximum === BigInt(5)))) {
     r2022;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(r2023.chiffresComplementMinimum === BigInt(5)))) {
     r2023;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!(r2023.chiffresComplementMaximum === BigInt(5)))) {
     r2023;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(avant.chiffresSiren === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[81]);
   }
   return { r2022: r2022, r2023: r2023, avant: avant };
+}
+
+export function testNumeroDeLEtablissement(testNumeroDeLEtablissementIn: TestNumeroDeLEtablissementIn): TestNumeroDeLEtablissement {
+  let siege!: NumeroDeLEtablissement;
+  let result!: NumeroDeLEtablissement;
+  let result1!: NumeroDeLEtablissement;
+  let siege__1!: R.Option<readonly [NumeroDeLEtablissement, R.SourcePosition]>;
+  let arg!: readonly [NumeroDeLEtablissement, R.SourcePosition];
+  let autreUnite!: NumeroDeLEtablissement;
+  let result__1!: NumeroDeLEtablissement;
+  let result1__1!: NumeroDeLEtablissement;
+  let autreUnite__1!: R.Option<readonly [NumeroDeLEtablissement, R.SourcePosition]>;
+  let zerosDeTete!: NumeroDeLEtablissement;
+  let result__2!: NumeroDeLEtablissement;
+  let result1__2!: NumeroDeLEtablissement;
+  let zerosDeTete__1!: R.Option<readonly [NumeroDeLEtablissement, R.SourcePosition]>;
+  let court2022!: NumeroDeLEtablissement;
+  let result__3!: NumeroDeLEtablissement;
+  let result1__3!: NumeroDeLEtablissement;
+  let court2022__1!: R.Option<readonly [NumeroDeLEtablissement, R.SourcePosition]>;
+  let sirenSeul!: NumeroDeLEtablissement;
+  let result__4!: NumeroDeLEtablissement;
+  let result1__4!: NumeroDeLEtablissement;
+  let sirenSeul__1!: R.Option<readonly [NumeroDeLEtablissement, R.SourcePosition]>;
+  let avant!: NumeroDeLEtablissement;
+  let result__5!: NumeroDeLEtablissement;
+  let result1__5!: NumeroDeLEtablissement;
+  let avant__1!: R.Option<readonly [NumeroDeLEtablissement, R.SourcePosition]>;
+  result = numeroDeLEtablissement({ dateAppreciationIn: R.date(2023, 1, 1), numeroUniteLegaleIn: BigInt(732829320), numeroEtablissementIn: BigInt(73282932000074), chiffresDuNumeroEtablissementIn: BigInt(14) });
+  result1 = { applicable: result.applicable, deLUniteLegale: result.deLUniteLegale, numeroComplementaire: result.numeroComplementaire };
+  siege__1 = R.present([result1, loc[88]] as const);
+  if (siege__1.tag === "Absent") {
+    R.error("NoValue", loc[82]);
+  }
+  else if (siege__1.tag === "Present") {
+    arg = siege__1.value;
+    siege = arg[0];
+  }
+  result__1 = numeroDeLEtablissement({ dateAppreciationIn: R.date(2026, 12, 31), numeroUniteLegaleIn: BigInt(732829321), numeroEtablissementIn: BigInt(73282932000074), chiffresDuNumeroEtablissementIn: BigInt(14) });
+  result1__1 = { applicable: result__1.applicable, deLUniteLegale: result__1.deLUniteLegale, numeroComplementaire: result__1.numeroComplementaire };
+  autreUnite__1 = R.present([result1__1, loc[91]] as const);
+  if (autreUnite__1.tag === "Absent") {
+    R.error("NoValue", loc[83]);
+  }
+  else if (autreUnite__1.tag === "Present") {
+    arg = autreUnite__1.value;
+    autreUnite = arg[0];
+  }
+  result__2 = numeroDeLEtablissement({ dateAppreciationIn: R.date(2026, 12, 31), numeroUniteLegaleIn: BigInt(5420120), numeroEtablissementIn: BigInt(542012000014), chiffresDuNumeroEtablissementIn: BigInt(14) });
+  result1__2 = { applicable: result__2.applicable, deLUniteLegale: result__2.deLUniteLegale, numeroComplementaire: result__2.numeroComplementaire };
+  zerosDeTete__1 = R.present([result1__2, loc[94]] as const);
+  if (zerosDeTete__1.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (zerosDeTete__1.tag === "Present") {
+    arg = zerosDeTete__1.value;
+    zerosDeTete = arg[0];
+  }
+  result__3 = numeroDeLEtablissement({ dateAppreciationIn: R.date(2022, 12, 31), numeroUniteLegaleIn: BigInt(732829320), numeroEtablissementIn: BigInt(73282932012), chiffresDuNumeroEtablissementIn: BigInt(11) });
+  result1__3 = { applicable: result__3.applicable, deLUniteLegale: result__3.deLUniteLegale, numeroComplementaire: result__3.numeroComplementaire };
+  court2022__1 = R.present([result1__3, loc[97]] as const);
+  if (court2022__1.tag === "Absent") {
+    R.error("NoValue", loc[85]);
+  }
+  else if (court2022__1.tag === "Present") {
+    arg = court2022__1.value;
+    court2022 = arg[0];
+  }
+  result__4 = numeroDeLEtablissement({ dateAppreciationIn: R.date(2026, 12, 31), numeroUniteLegaleIn: BigInt(732829320), numeroEtablissementIn: BigInt(732829320), chiffresDuNumeroEtablissementIn: BigInt(9) });
+  result1__4 = { applicable: result__4.applicable, deLUniteLegale: result__4.deLUniteLegale, numeroComplementaire: result__4.numeroComplementaire };
+  sirenSeul__1 = R.present([result1__4, loc[100]] as const);
+  if (sirenSeul__1.tag === "Absent") {
+    R.error("NoValue", loc[86]);
+  }
+  else if (sirenSeul__1.tag === "Present") {
+    arg = sirenSeul__1.value;
+    sirenSeul = arg[0];
+  }
+  result__5 = numeroDeLEtablissement({ dateAppreciationIn: R.date(2007, 3, 26), numeroUniteLegaleIn: BigInt(732829320), numeroEtablissementIn: BigInt(73282932000074), chiffresDuNumeroEtablissementIn: BigInt(14) });
+  result1__5 = { applicable: result__5.applicable, deLUniteLegale: result__5.deLUniteLegale, numeroComplementaire: result__5.numeroComplementaire };
+  avant__1 = R.present([result1__5, loc[102]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[87]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!siege.deLUniteLegale)) {
+    siege;
+    R.error("AssertionFailed", loc[89]);
+  }
+  if ((!(siege.numeroComplementaire === BigInt(74)))) {
+    siege;
+    R.error("AssertionFailed", loc[90]);
+  }
+  if ((!(!autreUnite.deLUniteLegale))) {
+    autreUnite;
+    R.error("AssertionFailed", loc[92]);
+  }
+  if ((!(autreUnite.numeroComplementaire === BigInt(0)))) {
+    autreUnite;
+    R.error("AssertionFailed", loc[93]);
+  }
+  if ((!zerosDeTete.deLUniteLegale)) {
+    zerosDeTete;
+    R.error("AssertionFailed", loc[95]);
+  }
+  if ((!(zerosDeTete.numeroComplementaire === BigInt(14)))) {
+    zerosDeTete;
+    R.error("AssertionFailed", loc[96]);
+  }
+  if ((!court2022.deLUniteLegale)) {
+    court2022;
+    R.error("AssertionFailed", loc[98]);
+  }
+  if ((!(court2022.numeroComplementaire === BigInt(12)))) {
+    court2022;
+    R.error("AssertionFailed", loc[99]);
+  }
+  if ((!(!sirenSeul.deLUniteLegale))) {
+    sirenSeul;
+    R.error("AssertionFailed", loc[101]);
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[103]);
+  }
+  if ((!(!avant.deLUniteLegale))) {
+    avant;
+    R.error("AssertionFailed", loc[104]);
+  }
+  return { siege: siege, autreUnite: autreUnite, zerosDeTete: zerosDeTete, court2022: court2022, sirenSeul: sirenSeul, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -744,9 +1091,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[31], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[50], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[31], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[50], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -811,42 +1158,121 @@ export const __tests: Record<string, () => unknown> = {
     testParametresNumero1 = testParametresNumero({  });
     if ((!(testParametresNumero1.r2022.chiffresSiren === BigInt(9)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[3], "Automatic test for chiffres_siren: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for chiffres_siren: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.r2022.chiffresComplementMinimum === BigInt(2)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[4], "Automatic test for chiffres_complément_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for chiffres_complément_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.r2022.chiffresComplementMaximum === BigInt(5)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[5], "Automatic test for chiffres_complément_maximum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for chiffres_complément_maximum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.r2023.chiffresSiren === BigInt(9)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[3], "Automatic test for chiffres_siren: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for chiffres_siren: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.r2023.chiffresComplementMinimum === BigInt(5)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[4], "Automatic test for chiffres_complément_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for chiffres_complément_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.r2023.chiffresComplementMaximum === BigInt(5)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[5], "Automatic test for chiffres_complément_maximum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for chiffres_complément_maximum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.avant.chiffresSiren === BigInt(0)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[3], "Automatic test for chiffres_siren: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for chiffres_siren: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.avant.chiffresComplementMinimum === BigInt(0)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[4], "Automatic test for chiffres_complément_minimum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for chiffres_complément_minimum: inconsistency between interpreter and runtime detected");
     }
     if ((!(testParametresNumero1.avant.chiffresComplementMaximum === BigInt(0)))) {
       testParametresNumero1;
-      R.error("AssertionFailed", loc[5], "Automatic test for chiffres_complément_maximum: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for chiffres_complément_maximum: inconsistency between interpreter and runtime detected");
     }
     testParametresNumeroTest = testParametresNumero1;
     return testParametresNumeroTest;
+  },
+  "TestNuméroDeLÉtablissement": () => {
+    let testNumeroDeLEtablissement1!: TestNumeroDeLEtablissement;
+    let testNumeroDeLEtablissementTest!: TestNumeroDeLEtablissement;
+    testNumeroDeLEtablissement1 = testNumeroDeLEtablissement({  });
+    if ((!(testNumeroDeLEtablissement1.siege.applicable === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.siege.deLUniteLegale === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for de_l_unité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.siege.numeroComplementaire === BigInt(74)))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for numéro_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.autreUnite.applicable === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.autreUnite.deLUniteLegale === false))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for de_l_unité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.autreUnite.numeroComplementaire === BigInt(0)))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for numéro_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.zerosDeTete.applicable === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.zerosDeTete.deLUniteLegale === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for de_l_unité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.zerosDeTete.numeroComplementaire === BigInt(14)))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for numéro_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.court2022.applicable === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.court2022.deLUniteLegale === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for de_l_unité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.court2022.numeroComplementaire === BigInt(12)))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for numéro_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.sirenSeul.applicable === true))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.sirenSeul.deLUniteLegale === false))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for de_l_unité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.sirenSeul.numeroComplementaire === BigInt(0)))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for numéro_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.avant.applicable === false))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.avant.deLUniteLegale === false))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for de_l_unité_légale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testNumeroDeLEtablissement1.avant.numeroComplementaire === BigInt(0)))) {
+      testNumeroDeLEtablissement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for numéro_complémentaire: inconsistency between interpreter and runtime detected");
+    }
+    testNumeroDeLEtablissementTest = testNumeroDeLEtablissement1;
+    return testNumeroDeLEtablissementTest;
   },
 }
 

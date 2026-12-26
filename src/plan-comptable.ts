@@ -895,6 +895,41 @@ export const PCG_OPTIONAL_ACCOUNTS: ReadonlySet<string> = new Set<string>([
 ])
 
 /**
+ * Class 8, which the list does not hold: its name in the cadre comptable
+ * (article 1111-1), and the accounts articles 1231-80, 1231-88 and 1231-89
+ * name, each number with its label as the article gives it, in the order of
+ * the texts (fiscal years opened from 1 January 2025). Modules Pcg_1111_1,
+ * Pcg_1231_80, Pcg_1231_88 and Pcg_1231_89 hold the same numbers.
+ */
+export const PCG_CLASS_8_NAME: string = 'COMPTES SPECIAUX'
+
+/** Number and label of each account of class 8 the articles name. */
+export const PCG_CLASS_8_ACCOUNTS: ReadonlyArray<readonly [string, string]> = [
+  ['80', 'Engagements'],
+  ['801', 'Engagements donnés par l\'entité'],
+  ['8011', 'Avals, cautions, garanties'],
+  ['8014', 'Effets circulant sous l\'endos de l\'entité'],
+  ['8016', 'Redevances crédit-bail restant à courir'],
+  ['80161', 'Crédit-bail mobilier'],
+  ['80165', 'Crédit-bail immobilier'],
+  ['8018', 'Autres engagements donnés'],
+  ['802', 'Engagements reçus par l\'entité'],
+  ['8021', 'Avals, cautions, garanties'],
+  ['8024', 'Créances escomptées non échues'],
+  ['8026', 'Engagements reçus pour utilisation en crédit-bail'],
+  ['80261', 'Crédit-bail mobilier'],
+  ['80265', 'Crédit-bail immobilier'],
+  ['8028', 'Autres engagements reçus'],
+  ['809', 'Contrepartie des engagements'],
+  ['8091', 'Contrepartie 801'],
+  ['8092', 'Contrepartie 802'],
+  ['88', 'Résultat en instance d\'affectation'],
+  ['89', 'Bilan'],
+  ['890', 'Bilan d\'ouverture'],
+  ['891', 'Bilan de clôture'],
+]
+
+/**
  * The list before règlement ANC n° 2022-06 (fiscal years opened from 1
  * January 2019 to 31 December 2024): PCG article 932-1, ANC consolidation
  * of 1 January 2019, with the three accounts règlement ANC n° 2020-05

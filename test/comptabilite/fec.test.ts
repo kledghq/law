@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import * as Fec from '../../src/modules/Lpf_a47_a_1.js'
-import { absent, date, int, integer, isoDate, present, textInForce } from '../../src/valeurs.js'
+import { absent, CatalaError, date, int, integer, isoDate, optional, present, textInForce } from '../../src/valeurs.js'
 
 const on = (day: string) => ({ dateAppreciationIn: date(day) })
 const commercial = Fec.Regime.DroitCommercial(null)
@@ -168,3 +168,35 @@ describe('name of the file (IX)', () => {
     expect(isoDate(Fec.nomDuFichier(on('2026-06-30')).dateDuNom)).toBe('2026-06-30')
   })
 })
+
+describe('numbers and dates of the zones (XII 2° and 4°)', () => {
+  const amount = (day: string, negative: boolean, whole: bigint, decimals: string) =>
+    Fec.valeurNumerique({ ...on(day), negatifIn: negative, partieEntiereIn: whole, chiffresDecimauxIn: BigInt(decimals || '0'), nombreDeDecimalesIn: BigInt(decimals.length) })
+  const day = (d: string, yyyymmdd: string) =>
+    Fec.dateAAAAMMJJ({ ...on(d), aaaaIn: BigInt(yyyymmdd.slice(0, 4)), mmIn: BigInt(yyyymmdd.slice(4, 6)), jjIn: BigInt(yyyymmdd.slice(6, 8)) })
+
+  it('gives the amount of a number that falls on the cent', () => {
+    // « 1234,56 »: 123 456 cents, as a caller computes them from the value.
+    expect(optional(amount('2026-12-31', false, 1234n, '56').montantAuCentime)).toBe(123_456n)
+    expect(optional(amount('2026-12-31', true, 1234n, '56').montantAuCentime)).toBe(-123_456n)
+    // Beyond 2^31 cents.
+    expect(optional(amount('2026-12-31', false, 30_000_000n, '12').montantAuCentime)).toBe(3_000_000_012n)
+    expect(optional(amount('2026-12-31', false, 12n, '500').montantAuCentime)).toBe(1_250n)
+    // Three significant decimals: no amount in cents (the text sets no number of decimals).
+    expect(optional(amount('2026-12-31', false, 12n, '505').montantAuCentime)).toBeNull()
+    expect(optional(amount('2013-08-01', false, 1n, '').montantAuCentime)).toBeNull()
+  })
+
+  it('refuses a negative whole part (the sign is given apart)', () => {
+    expect(() => amount('2026-12-31', false, -1n, '')).toThrow(CatalaError)
+  })
+
+  it('tells a calendar day from eight digits that are not one', () => {
+    expect(isoDate(optional(day('2026-12-31', '20251231').jourDesigne)!)).toBe('2025-12-31')
+    expect(day('2026-12-31', '20240229').jourDuCalendrier).toBe(true)
+    // « 20250230 », a PieceDate a caller refuses.
+    for (const d of ['20250230', '20250229', '21000229', '20260431', '20261301', '20260100', '00000101']) expect(day('2026-12-31', d).jourDuCalendrier, d).toBe(false)
+    expect(day('2013-08-01', '20130801')).toMatchObject({ applicable: false, jourDuCalendrier: false })
+  })
+})
+

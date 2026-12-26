@@ -113,7 +113,7 @@ describe('equityBelowHalfCapital (C. com. L223-42, L225-248)', () => {
   it('gives four months after the approval, day to day, and the close of the second following year', () => {
     const r = sarl({ day: '2026-06-30', ...base })
     expect(r.articleApplicable).toBe(true)
-    // Kledg's addMonthsEom gives 2026-10-31 here (30 June is a month end).
+    // Day to day, not month end to month end: 2026-10-30, not 2026-10-31 (30 June is a month end).
     expect(isoDate(r.dateLimiteDecision)).toBe('2026-10-30')
     expect(isoDate(r.dateLimiteRegularisation)).toBe('2028-12-31')
     expect(textInForce(Ccom_l223_42, '2026-06-30')?.version).toBe('Ccoml22342_2023_03_11')
@@ -243,7 +243,7 @@ describe('legalReserve (C. com. L232-10)', () => {
   it('rounds the twentieth and the tenth up to the cent', () => {
     const r = reserve({ ...input, profitCents: 10_001, priorLossesCents: 0, legalReserveCents: 10_000, shareCapitalCents: 100_001 })
     expect(r.twentiethCents).toBe(501)
-    // Kledg's Math.round(capital / 10) gives a tenth of 10 000 cents here, already reached: no allocation.
+    // The tenth is rounded up: 10 001 cents, not 10 000 (a rounding to the nearest cent would find it reached).
     expect(r.missingToTenthCents).toBe(1)
     expect(r.minimumAllocationCents).toBe(1)
   })
@@ -334,7 +334,7 @@ describe('accountsFiling (C. com. L232-21, L232-22, L232-23)', () => {
   })
 
   it('counts day to day at month ends', () => {
-    // Kledg's addMonthsEom gives 2026-07-31 and 2026-08-31 for an approval on 30 June.
+    // Day to day, not month end to month end: 2026-07-30 and 2026-08-30 for an approval on 30 June.
     expect(isoDate(sarl('2026-06-30', false).dateLimite)).toBe('2026-07-30')
     expect(isoDate(sa('2026-06-30', true).dateLimite)).toBe('2026-08-30')
     expect(isoDate(sarl('2025-01-31', false).dateLimite)).toBe('2025-02-28')
@@ -383,7 +383,7 @@ describe('accountsConfidentiality (C. com. L232-25)', () => {
   })
 
   it('excludes holdings from the micro option and group members from the two others', () => {
-    // Kledg reserves the income statement option to the category "small": this micro holding gets none there.
+    // The income statement option is open to a micro holding too, not only to the category "small".
     expect(confidentiality('micro', { holdsSecurities: true })).toMatchObject({ annualAccounts: false, incomeStatement: true })
     expect(confidentiality('small', { groupMember: true })).toMatchObject({ incomeStatement: false, simplifiedPresentation: false })
     expect(confidentiality('micro', { groupMember: true }).annualAccounts).toBe(true)

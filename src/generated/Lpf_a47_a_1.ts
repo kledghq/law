@@ -18,210 +18,330 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 85, 12, 85, 17, ["Livre des procédures fiscales, article A47 A-1"])
-const $P1 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 150, 12, 150, 24, ["Livre des procédures fiscales, article A47 A-1"])
-const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 151, 12, 151, 33, ["Livre des procédures fiscales, article A47 A-1"])
-const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 161, 12, 161, 18, ["Livre des procédures fiscales, article A47 A-1"])
-const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 162, 12, 162, 20, ["Livre des procédures fiscales, article A47 A-1"])
-const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 201, 12, 201, 19, ["Livre des procédures fiscales, article A47 A-1"])
-const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 202, 12, 202, 20, ["Livre des procédures fiscales, article A47 A-1"])
-const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 208, 12, 208, 19, ["Livre des procédures fiscales, article A47 A-1"])
-const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 209, 12, 209, 20, ["Livre des procédures fiscales, article A47 A-1"])
-const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 210, 12, 210, 20, ["Livre des procédures fiscales, article A47 A-1"])
-const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 228, 12, 228, 19, ["Livre des procédures fiscales, article A47 A-1"])
-const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 230, 12, 230, 36, ["Livre des procédures fiscales, article A47 A-1"])
-const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 232, 12, 232, 32, ["Livre des procédures fiscales, article A47 A-1"])
-const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 234, 12, 234, 35, ["Livre des procédures fiscales, article A47 A-1"])
-const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 235, 12, 235, 20, ["Livre des procédures fiscales, article A47 A-1"])
-const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 246, 12, 246, 22, ["Livre des procédures fiscales, article A47 A-1"])
-const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 247, 12, 247, 18, ["Livre des procédures fiscales, article A47 A-1"])
-const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 248, 12, 248, 38, ["Livre des procédures fiscales, article A47 A-1"])
-const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 254, 12, 254, 23, ["Livre des procédures fiscales, article A47 A-1"])
-const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 268, 12, 268, 17, ["Livre des procédures fiscales, article A47 A-1"])
-const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 299, 12, 299, 32, ["Livre des procédures fiscales, article A47 A-1"])
-const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 300, 12, 300, 23, ["Livre des procédures fiscales, article A47 A-1"])
-const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 310, 12, 310, 16, ["Livre des procédures fiscales, article A47 A-1"])
-const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 323, 12, 323, 22, ["Livre des procédures fiscales, article A47 A-1"])
-const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 324, 12, 324, 18, ["Livre des procédures fiscales, article A47 A-1"])
-const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 332, 12, 332, 24, ["Livre des procédures fiscales, article A47 A-1"])
-const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 333, 12, 333, 20, ["Livre des procédures fiscales, article A47 A-1"])
-const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 341, 27, 341, 37, ["Texte applicable", "Livre des procédures fiscales, article A47 A-1"])
-const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 346, 22, 346, 41, ["Texte applicable", "Livre des procédures fiscales, article A47 A-1"])
-const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1159, 5, 1160, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1164, 37, 1164, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1166, 5, 1220, 6, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1186, 13, 1186, 62, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P33 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1222, 34, 1222, 41, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P34 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1223, 43, 1223, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P35 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1223, 53, 1223, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P36 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1227, 5, 1231, 20, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P37 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1236, 5, 1244, 26, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P38 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1236, 41, 1236, 53, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P39 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1243, 45, 1243, 47, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P40 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1246, 30, 1246, 50, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P41 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1250, 5, 1254, 20, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P42 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1257, 5, 1293, 21, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P43 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1258, 43, 1258, 55, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P44 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1277, 22, 1277, 51, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P45 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1285, 22, 1285, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P46 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1295, 30, 1295, 51, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P47 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1299, 5, 1300, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P48 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1303, 37, 1303, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P49 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1305, 5, 1305, 70, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P50 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1307, 38, 1307, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P51 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1309, 5, 1310, 52, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P52 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1312, 38, 1312, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P53 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1314, 5, 1315, 69, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P54 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1319, 5, 1320, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P55 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1324, 37, 1324, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P56 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1326, 5, 1329, 14, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P57 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1327, 13, 1327, 68, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P58 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1333, 5, 1333, 10, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P59 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1335, 5, 1340, 14, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P60 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1336, 13, 1338, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P61 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1343, 5, 1344, 24, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P62 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1348, 5, 1348, 10, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P63 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1350, 5, 1354, 11, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P64 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1351, 13, 1352, 62, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P65 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1351, 47, 1351, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P66 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1352, 47, 1352, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P67 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1360, 5, 1360, 10, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P68 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1362, 5, 1368, 18, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P69 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1370, 38, 1370, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P70 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1372, 5, 1375, 45, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P71 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1379, 5, 1380, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P72 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1381, 32, 1381, 65, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P73 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1381, 37, 1381, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P74 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1386, 5, 1387, 35, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P75 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1387, 11, 1387, 31, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P76 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1393, 5, 1394, 80, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P77 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1398, 5, 1399, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P78 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1402, 41, 1402, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P79 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1403, 22, 1403, 39, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P80 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1407, 5, 1408, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P81 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1414, 35, 1414, 40, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P82 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1416, 5, 1420, 28, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P83 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1424, 5, 1425, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P84 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1431, 42, 1431, 47, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P85 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1433, 5, 1444, 34, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P86 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1446, 38, 1446, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P87 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1447, 22, 1447, 48, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P88 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1451, 5, 1452, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P89 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1456, 50, 1456, 55, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P90 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1458, 5, 1460, 28, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P91 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1461, 50, 1461, 55, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P92 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1462, 22, 1462, 26, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P93 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1466, 41, 1466, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P94 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1468, 5, 1470, 28, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P95 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1471, 41, 1471, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P96 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1472, 22, 1472, 26, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P97 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1476, 5, 1477, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P98 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1483, 5, 1489, 27, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P99 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1483, 8, 1483, 13, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P100 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1493, 5, 1494, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P101 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1495, 32, 1495, 65, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P102 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1495, 37, 1495, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P103 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1501, 5, 1511, 51, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P104 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1509, 38, 1509, 77, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
-const $P105 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1519, 12, 1519, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P106 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1523, 5, 1524, 52, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P107 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1525, 3, 1525, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P108 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1529, 12, 1529, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P109 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1532, 23, 1536, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P110 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1537, 3, 1537, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P111 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1538, 3, 1541, 77, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P112 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1538, 13, 1541, 77, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P113 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1542, 3, 1543, 73, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P114 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1542, 13, 1543, 73, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P115 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1544, 3, 1546, 30, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P116 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1544, 13, 1546, 30, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P117 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1547, 3, 1549, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P118 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1547, 13, 1549, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P119 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1553, 12, 1553, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P120 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1556, 23, 1560, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P121 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1561, 3, 1561, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P122 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1562, 3, 1563, 80, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P123 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1562, 13, 1563, 80, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P124 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1564, 3, 1566, 46, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P125 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1564, 13, 1566, 46, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P126 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1570, 12, 1570, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P127 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1573, 23, 1577, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P128 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1578, 3, 1578, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P129 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1579, 3, 1581, 38, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P130 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1579, 13, 1581, 38, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P131 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1582, 3, 1584, 52, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P132 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1582, 13, 1584, 52, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P133 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1588, 12, 1588, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P134 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1591, 23, 1595, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P135 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1596, 3, 1596, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P136 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1600, 12, 1600, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P137 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1604, 23, 1618, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P138 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1619, 3, 1619, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P139 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1623, 12, 1623, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P140 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1627, 23, 1639, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P141 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1640, 3, 1640, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P142 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1640, 13, 1640, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P143 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1644, 12, 1644, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P144 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1648, 23, 1661, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P145 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1662, 3, 1662, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P146 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1666, 12, 1666, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P147 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1671, 23, 1684, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P148 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1685, 3, 1686, 24, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P149 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1685, 13, 1686, 24, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P150 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1687, 3, 1689, 20, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P151 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1687, 13, 1689, 20, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P152 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1693, 12, 1693, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P153 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1698, 23, 1710, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P154 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1711, 3, 1711, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P155 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1715, 12, 1715, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P156 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1718, 23, 1730, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P157 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1731, 3, 1731, 78, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P158 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1731, 13, 1731, 78, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P159 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1732, 3, 1732, 70, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P160 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1732, 13, 1732, 70, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P161 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1736, 12, 1736, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P162 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1739, 23, 1742, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P163 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1743, 3, 1743, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P164 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1747, 12, 1747, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P165 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1750, 23, 1753, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P166 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1754, 3, 1754, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P167 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1758, 12, 1758, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P168 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1762, 23, 1775, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P169 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1776, 3, 1776, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P170 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1780, 12, 1780, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P171 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1786, 23, 1802, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P172 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1803, 3, 1803, 28, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P173 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1803, 13, 1803, 28, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P174 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1804, 3, 1804, 45, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P175 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1804, 13, 1804, 45, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P176 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1805, 3, 1805, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P177 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1805, 13, 1805, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P178 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1806, 3, 1806, 44, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P179 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1806, 13, 1806, 44, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P180 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1807, 3, 1807, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P181 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1811, 12, 1811, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P182 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1814, 23, 1816, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P183 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1817, 3, 1817, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
-const $P184 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1945, 12, 1945, 19, ["[test]"])
-const $P185 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1946, 12, 1946, 19, ["[test]"])
-const $P186 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1947, 12, 1947, 27, ["[test]"])
-const $P187 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1948, 12, 1948, 30, ["[test]"])
-const $P188 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1949, 12, 1949, 17, ["[test]"])
-const $P189 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1952, 29, 1956, 34, ["[test]"])
-const $P190 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1957, 3, 1957, 31, ["[test]"])
-const $P191 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1958, 3, 1958, 31, ["[test]"])
-const $P192 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1959, 3, 1959, 47, ["[test]"])
-const $P193 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1960, 29, 1964, 34, ["[test]"])
-const $P194 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1965, 3, 1965, 31, ["[test]"])
-const $P195 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1966, 3, 1966, 47, ["[test]"])
-const $P196 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1967, 37, 1971, 34, ["[test]"])
-const $P197 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1972, 3, 1972, 39, ["[test]"])
-const $P198 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1973, 3, 1973, 59, ["[test]"])
-const $P199 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1974, 40, 1978, 34, ["[test]"])
-const $P200 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1979, 3, 1979, 42, ["[test]"])
-const $P201 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1980, 3, 1980, 58, ["[test]"])
-const $P202 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1981, 27, 1985, 34, ["[test]"])
-const $P203 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1986, 3, 1986, 33, ["[test]"])
+const $P0 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 92, 12, 92, 17, ["Livre des procédures fiscales, article A47 A-1"])
+const $P1 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 157, 12, 157, 24, ["Livre des procédures fiscales, article A47 A-1"])
+const $P2 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 158, 12, 158, 33, ["Livre des procédures fiscales, article A47 A-1"])
+const $P3 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 168, 12, 168, 18, ["Livre des procédures fiscales, article A47 A-1"])
+const $P4 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 169, 12, 169, 20, ["Livre des procédures fiscales, article A47 A-1"])
+const $P5 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 208, 12, 208, 19, ["Livre des procédures fiscales, article A47 A-1"])
+const $P6 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 209, 12, 209, 20, ["Livre des procédures fiscales, article A47 A-1"])
+const $P7 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 215, 12, 215, 19, ["Livre des procédures fiscales, article A47 A-1"])
+const $P8 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 216, 12, 216, 20, ["Livre des procédures fiscales, article A47 A-1"])
+const $P9 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 217, 12, 217, 20, ["Livre des procédures fiscales, article A47 A-1"])
+const $P10 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 235, 12, 235, 19, ["Livre des procédures fiscales, article A47 A-1"])
+const $P11 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 237, 12, 237, 36, ["Livre des procédures fiscales, article A47 A-1"])
+const $P12 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 239, 12, 239, 32, ["Livre des procédures fiscales, article A47 A-1"])
+const $P13 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 241, 12, 241, 35, ["Livre des procédures fiscales, article A47 A-1"])
+const $P14 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 242, 12, 242, 20, ["Livre des procédures fiscales, article A47 A-1"])
+const $P15 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 253, 12, 253, 22, ["Livre des procédures fiscales, article A47 A-1"])
+const $P16 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 254, 12, 254, 18, ["Livre des procédures fiscales, article A47 A-1"])
+const $P17 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 255, 12, 255, 38, ["Livre des procédures fiscales, article A47 A-1"])
+const $P18 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 261, 12, 261, 23, ["Livre des procédures fiscales, article A47 A-1"])
+const $P19 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 275, 12, 275, 17, ["Livre des procédures fiscales, article A47 A-1"])
+const $P20 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 306, 12, 306, 32, ["Livre des procédures fiscales, article A47 A-1"])
+const $P21 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 307, 12, 307, 23, ["Livre des procédures fiscales, article A47 A-1"])
+const $P22 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 317, 12, 317, 16, ["Livre des procédures fiscales, article A47 A-1"])
+const $P23 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 330, 12, 330, 22, ["Livre des procédures fiscales, article A47 A-1"])
+const $P24 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 331, 12, 331, 18, ["Livre des procédures fiscales, article A47 A-1"])
+const $P25 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 334, 12, 334, 30, ["Livre des procédures fiscales, article A47 A-1"])
+const $P26 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 343, 12, 343, 22, ["Livre des procédures fiscales, article A47 A-1"])
+const $P27 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 344, 12, 344, 30, ["Livre des procédures fiscales, article A47 A-1"])
+const $P28 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 345, 12, 345, 24, ["Livre des procédures fiscales, article A47 A-1"])
+const $P29 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 353, 12, 353, 24, ["Livre des procédures fiscales, article A47 A-1"])
+const $P30 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 354, 12, 354, 20, ["Livre des procédures fiscales, article A47 A-1"])
+const $P31 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 362, 27, 362, 37, ["Texte applicable", "Livre des procédures fiscales, article A47 A-1"])
+const $P32 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 367, 22, 367, 41, ["Texte applicable", "Livre des procédures fiscales, article A47 A-1"])
+const $P33 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1180, 5, 1181, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P34 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1185, 37, 1185, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P35 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1187, 5, 1241, 6, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P36 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1207, 13, 1207, 62, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P37 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1243, 34, 1243, 41, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P38 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1244, 43, 1244, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P39 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1244, 53, 1244, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P40 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1248, 5, 1252, 20, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P41 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1257, 5, 1265, 26, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P42 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1257, 41, 1257, 53, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P43 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1264, 45, 1264, 47, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P44 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1267, 30, 1267, 50, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P45 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1271, 5, 1275, 20, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P46 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1278, 5, 1314, 21, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P47 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1279, 43, 1279, 55, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P48 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1298, 22, 1298, 51, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P49 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1306, 22, 1306, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P50 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1316, 30, 1316, 51, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P51 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1320, 5, 1321, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P52 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1324, 37, 1324, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P53 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1326, 5, 1326, 70, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P54 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1328, 38, 1328, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P55 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1330, 5, 1331, 52, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P56 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1333, 38, 1333, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P57 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1335, 5, 1336, 69, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P58 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1340, 5, 1341, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P59 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1345, 37, 1345, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P60 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1347, 5, 1350, 14, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P61 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1348, 13, 1348, 68, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P62 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1354, 5, 1354, 10, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P63 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1356, 5, 1361, 14, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P64 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1357, 13, 1359, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P65 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1364, 5, 1365, 24, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P66 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1369, 5, 1369, 10, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P67 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1371, 5, 1375, 11, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P68 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1372, 13, 1373, 62, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P69 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1372, 47, 1372, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P70 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1373, 47, 1373, 60, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P71 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1381, 5, 1381, 10, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P72 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1383, 5, 1389, 18, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P73 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1391, 38, 1391, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P74 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1393, 5, 1396, 45, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P75 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1400, 5, 1401, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P76 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1402, 32, 1402, 65, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P77 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1402, 37, 1402, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P78 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1407, 5, 1408, 35, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P79 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1408, 11, 1408, 31, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P80 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1414, 5, 1415, 80, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P81 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1419, 5, 1420, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P82 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1423, 41, 1423, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P83 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1424, 22, 1424, 39, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P84 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1428, 5, 1429, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P85 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1435, 35, 1435, 40, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P86 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1437, 5, 1441, 28, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P87 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1445, 5, 1446, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P88 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1452, 42, 1452, 47, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P89 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1454, 5, 1465, 34, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P90 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1467, 38, 1467, 43, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P91 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1468, 22, 1468, 48, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P92 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1472, 5, 1473, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P93 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1477, 50, 1477, 55, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P94 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1479, 5, 1481, 28, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P95 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1482, 50, 1482, 55, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P96 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1483, 22, 1483, 26, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P97 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1487, 41, 1487, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P98 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1489, 5, 1491, 28, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P99 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1492, 41, 1492, 46, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P100 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1493, 22, 1493, 26, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P101 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1497, 5, 1498, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P102 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1504, 5, 1510, 27, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P103 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1504, 8, 1504, 13, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P104 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1514, 5, 1515, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P105 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1516, 32, 1516, 65, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P106 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1516, 37, 1516, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P107 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1522, 5, 1532, 51, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P108 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1530, 38, 1530, 77, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P109 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1537, 5, 1540, 17, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P110 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1542, 3, 1542, 32, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P111 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1543, 3, 1543, 35, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P112 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1544, 3, 1544, 37, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P113 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1548, 5, 1549, 57, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P114 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1550, 32, 1550, 65, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P115 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1550, 37, 1550, 42, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P116 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1556, 5, 1563, 15, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P117 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1562, 14, 1562, 41, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P118 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1566, 5, 1568, 17, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P119 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1567, 28, 1567, 55, ["Version à compter du 2013-08-02", "Livre des procédures fiscales, article A47 A-1"])
+const $P120 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1576, 12, 1576, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P121 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1580, 5, 1581, 52, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P122 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1582, 3, 1582, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P123 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1586, 12, 1586, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P124 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1589, 23, 1593, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P125 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1594, 3, 1594, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P126 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1595, 3, 1598, 77, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P127 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1595, 13, 1598, 77, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P128 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1599, 3, 1600, 73, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P129 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1599, 13, 1600, 73, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P130 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1601, 3, 1603, 30, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P131 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1601, 13, 1603, 30, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P132 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1604, 3, 1606, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P133 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1604, 13, 1606, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P134 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1610, 12, 1610, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P135 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1613, 23, 1617, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P136 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1618, 3, 1618, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P137 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1619, 3, 1620, 80, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P138 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1619, 13, 1620, 80, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P139 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1621, 3, 1623, 46, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P140 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1621, 13, 1623, 46, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P141 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1627, 12, 1627, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P142 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1630, 23, 1634, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P143 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1635, 3, 1635, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P144 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1636, 3, 1638, 38, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P145 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1636, 13, 1638, 38, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P146 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1639, 3, 1641, 52, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P147 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1639, 13, 1641, 52, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P148 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1645, 12, 1645, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P149 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1648, 23, 1652, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P150 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1653, 3, 1653, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P151 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1657, 12, 1657, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P152 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1661, 23, 1675, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P153 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1676, 3, 1676, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P154 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1680, 12, 1680, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P155 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1684, 23, 1696, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P156 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1697, 3, 1697, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P157 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1697, 13, 1697, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P158 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1701, 12, 1701, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P159 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1705, 23, 1718, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P160 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1719, 3, 1719, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P161 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1723, 12, 1723, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P162 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1728, 23, 1741, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P163 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1742, 3, 1743, 24, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P164 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1742, 13, 1743, 24, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P165 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1744, 3, 1746, 20, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P166 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1744, 13, 1746, 20, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P167 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1750, 12, 1750, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P168 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1755, 23, 1767, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P169 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1768, 3, 1768, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P170 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1772, 12, 1772, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P171 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1775, 23, 1787, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P172 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1788, 3, 1788, 78, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P173 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1788, 13, 1788, 78, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P174 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1789, 3, 1789, 70, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P175 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1789, 13, 1789, 70, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P176 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1793, 12, 1793, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P177 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1796, 23, 1799, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P178 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1800, 3, 1800, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P179 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1804, 12, 1804, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P180 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1807, 23, 1810, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P181 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1811, 3, 1811, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P182 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1815, 12, 1815, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P183 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1819, 23, 1832, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P184 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1833, 3, 1833, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P185 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1837, 12, 1837, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P186 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1843, 23, 1859, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P187 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1860, 3, 1860, 28, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P188 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1860, 13, 1860, 28, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P189 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1861, 3, 1861, 45, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P190 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1861, 13, 1861, 45, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P191 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1862, 3, 1862, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P192 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1862, 13, 1862, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P193 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1863, 3, 1863, 44, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P194 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1863, 13, 1863, 44, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P195 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1864, 3, 1864, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P196 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1868, 12, 1868, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P197 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1871, 23, 1873, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P198 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1874, 3, 1874, 41, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P199 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1880, 12, 1880, 16, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P200 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1881, 12, 1881, 15, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P201 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1882, 12, 1882, 18, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P202 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1883, 12, 1883, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P203 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1886, 26, 1889, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P204 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1890, 25, 1893, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P205 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1894, 28, 1897, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P206 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1898, 27, 1901, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P207 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1902, 3, 1902, 23, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P208 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1903, 3, 1903, 22, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P209 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1904, 3, 1904, 29, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P210 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1905, 3, 1905, 24, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P211 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1909, 12, 1909, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P212 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1910, 12, 1910, 18, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P213 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1913, 27, 1919, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P214 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1920, 28, 1926, 4, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P215 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1927, 3, 1927, 56, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P216 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1927, 13, 1927, 56, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P217 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1928, 3, 1928, 31, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P218 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1929, 3, 1929, 28, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P219 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1933, 12, 1933, 16, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P220 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1934, 12, 1934, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P221 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1935, 12, 1935, 18, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P222 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1938, 26, 1941, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P223 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1942, 3, 1942, 58, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P224 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1943, 27, 1946, 51, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P225 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1947, 3, 1947, 68, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P226 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1948, 28, 1951, 44, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P227 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1952, 3, 1952, 44, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P228 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1956, 12, 1956, 13, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P229 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1957, 12, 1957, 20, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P230 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1958, 12, 1958, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P231 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1959, 12, 1959, 18, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P232 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1962, 23, 1963, 54, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P233 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1964, 3, 1964, 45, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P234 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1964, 13, 1964, 45, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P235 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1965, 30, 1966, 60, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P236 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1967, 3, 1967, 53, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P237 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1967, 13, 1967, 53, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P238 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1968, 27, 1969, 64, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P239 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1970, 3, 1970, 32, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P240 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1970, 13, 1970, 32, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P241 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1971, 28, 1972, 54, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P242 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1973, 3, 1973, 33, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P243 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1973, 13, 1973, 33, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P244 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1977, 12, 1977, 19, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P245 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1978, 12, 1978, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P246 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1979, 12, 1979, 18, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P247 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1983, 29, 1986, 57, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P248 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1987, 3, 1987, 38, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P249 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1989, 27, 1992, 58, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P250 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1993, 3, 1993, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P251 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1994, 28, 1997, 56, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P252 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1998, 3, 1998, 34, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P253 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1999, 3, 1999, 69, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P254 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 1999, 13, 1999, 69, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P255 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2001, 3, 2001, 46, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P256 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2001, 13, 2001, 46, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P257 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2002, 3, 2002, 47, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P258 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2002, 13, 2002, 47, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P259 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2006, 12, 2006, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P260 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2007, 12, 2007, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P261 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2008, 12, 2008, 24, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P262 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2012, 27, 2015, 57, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P263 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2016, 3, 2016, 71, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P264 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2016, 13, 2016, 71, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P265 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2018, 27, 2021, 58, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P266 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2022, 3, 2022, 64, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P267 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2022, 13, 2022, 64, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P268 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2024, 34, 2027, 56, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P269 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2028, 3, 2028, 66, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P270 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2028, 13, 2028, 66, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P271 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2032, 12, 2032, 19, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P272 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2033, 12, 2033, 22, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P273 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2034, 12, 2034, 26, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P274 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2035, 12, 2035, 18, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P275 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2036, 12, 2036, 30, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P276 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2037, 12, 2037, 26, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P277 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2038, 12, 2038, 21, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P278 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2039, 12, 2039, 22, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P279 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2040, 12, 2040, 18, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P280 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2044, 29, 2046, 40, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P281 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2047, 3, 2047, 39, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P282 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2048, 3, 2048, 64, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P283 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2048, 13, 2048, 64, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P284 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2049, 32, 2051, 39, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P285 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2052, 3, 2052, 67, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P286 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2052, 13, 2052, 67, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P287 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2053, 36, 2055, 39, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P288 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2056, 3, 2056, 50, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P289 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2057, 3, 2057, 49, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P290 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2057, 13, 2057, 49, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P291 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2058, 28, 2060, 39, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P292 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2061, 3, 2061, 42, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P293 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2062, 40, 2064, 39, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P294 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2065, 3, 2065, 54, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P295 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2066, 36, 2068, 39, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P296 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2069, 3, 2069, 50, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P297 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2070, 31, 2072, 38, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P298 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2073, 3, 2073, 45, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P299 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2074, 32, 2076, 35, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P300 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2077, 3, 2077, 46, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P301 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2078, 28, 2080, 38, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P302 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2081, 3, 2081, 34, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P303 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2082, 3, 2082, 42, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P304 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2088, 12, 2088, 19, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P305 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2089, 12, 2089, 19, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P306 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2090, 12, 2090, 27, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P307 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2091, 12, 2091, 30, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P308 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2092, 12, 2092, 17, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P309 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2095, 29, 2099, 34, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P310 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2100, 3, 2100, 31, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P311 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2101, 3, 2101, 31, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P312 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2102, 3, 2102, 47, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P313 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2103, 29, 2107, 34, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P314 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2108, 3, 2108, 31, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P315 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2109, 3, 2109, 47, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P316 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2110, 37, 2114, 34, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P317 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2115, 3, 2115, 39, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P318 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2116, 3, 2116, 59, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P319 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2117, 40, 2121, 34, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P320 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2122, 3, 2122, 42, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P321 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2123, 3, 2123, 58, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P322 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2124, 27, 2128, 34, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
+const $P323 = R.pos("codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.catala_fr", 2129, 3, 2129, 33, ["Tests", "Livre des procédures fiscales, article A47 A-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -482,6 +602,13 @@ export interface SensDuMontant {
 export interface ValeurNumerique {
   readonly applicable: boolean;
   readonly valeur: R.Decimal;
+  readonly montantAuCentime: R.Option<R.Money>;
+}
+
+export interface DateAAAAMMJJ {
+  readonly applicable: boolean;
+  readonly jourDuCalendrier: boolean;
+  readonly jourDesigne: R.Option<R.CDate>;
 }
 
 export interface ZonesLiees {
@@ -551,6 +678,55 @@ export interface TestEcrituresFautives {
 
 export interface TestNom {
   readonly r: NomDuFichier;
+}
+
+export interface TestJeuxAdmis {
+  readonly utf8: CodageDesCaracteres;
+  readonly iso: CodageDesCaracteres;
+  readonly ebcdic: CodageDesCaracteres;
+  readonly avant: CodageDesCaracteres;
+}
+
+export interface TestZonesLiees {
+  readonly seule: ZonesLiees;
+  readonly paires: ZonesLiees;
+}
+
+export interface TestSeparateurs {
+  readonly crlf: Separateurs;
+  readonly autre: Separateurs;
+  readonly veille: Separateurs;
+}
+
+export interface TestSensDuMontant {
+  readonly d: SensDuMontant;
+  readonly moinsUn: SensDuMontant;
+  readonly autre: SensDuMontant;
+  readonly veille: SensDuMontant;
+}
+
+export interface TestValeurNumerique {
+  readonly negatif: ValeurNumerique;
+  readonly grand: ValeurNumerique;
+  readonly veille: ValeurNumerique;
+}
+
+export interface TestMontantAuCentime {
+  readonly grand: ValeurNumerique;
+  readonly zeros: ValeurNumerique;
+  readonly sansVirgule: ValeurNumerique;
+}
+
+export interface TestDateAAAAMMJJ {
+  readonly cloture: DateAAAAMMJJ;
+  readonly bissextile: DateAAAAMMJJ;
+  readonly nonBissextile: DateAAAAMMJJ;
+  readonly siecle: DateAAAAMMJJ;
+  readonly trenteEtUnAvril: DateAAAAMMJJ;
+  readonly treiziemeMois: DateAAAAMMJJ;
+  readonly jourZero: DateAAAAMMJJ;
+  readonly anneeZero: DateAAAAMMJJ;
+  readonly veille: DateAAAAMMJJ;
 }
 
 export interface TestProchainNumero {
@@ -631,6 +807,13 @@ export interface ValeurNumeriqueIn {
   readonly nombreDeDecimalesIn: R.Integer;
 }
 
+export interface DateAAAAMMJJIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly aaaaIn: R.Integer;
+  readonly mmIn: R.Integer;
+  readonly jjIn: R.Integer;
+}
+
 export interface ZonesLieesIn {
   readonly dateAppreciationIn: R.CDate;
   readonly zonesIn: ZonesFacultatives;
@@ -684,10 +867,31 @@ export interface TestEcrituresFautivesIn {
 export interface TestNomIn {
 }
 
+export interface TestJeuxAdmisIn {
+}
+
+export interface TestZonesLieesIn {
+}
+
+export interface TestSeparateursIn {
+}
+
+export interface TestSensDuMontantIn {
+}
+
+export interface TestValeurNumeriqueIn {
+}
+
+export interface TestMontantAuCentimeIn {
+}
+
+export interface TestDateAAAAMMJJIn {
+}
+
 export interface TestProchainNumeroIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -698,12 +902,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2013, 8, 2)) >= 0)) {
-    texte1 = R.present([R.inj("Lpfa47a1_2013_08_02", R.UNIT, 1), loc[28]] as const);
+    texte1 = R.present([R.inj("Lpfa47a1_2013_08_02", R.UNIT, 1), loc[32]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[27]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[31]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -746,9 +950,9 @@ export function champs(champsIn: ChampsIn): Champs {
   presentation = champsIn.presentationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[29]] as const);
+  texte = R.present([result1.texte, loc[33]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[34]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -990,18 +1194,18 @@ export function champs(champsIn: ChampsIn): Champs {
     tableau__3 = (champ: Champ, rang: R.Integer): readonly [Champ, R.Integer] => {
                    return [champ, rang] as const;
     };
-    tableau = R.present([R.map(tableau__2, R.map2(loc[32], tableau__3, champs1, listFr.sequence(BigInt(1), R.length(champs1)))), loc[31]] as const);
+    tableau = R.present([R.map(tableau__2, R.map2(loc[36], tableau__3, champs1, listFr.sequence(BigInt(1), R.length(champs1)))), loc[35]] as const);
   } else {
      tableau = R.absent;
   }
   if (tableau.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[37]);
   }
   else if (tableau.tag === "Present") {
     arg = tableau.value;
     informations__1 = arg[0];
   }
-  informations__2 = R.present([informations__1, loc[33]] as const);
+  informations__2 = R.present([informations__1, loc[37]] as const);
   if (informations__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -1010,13 +1214,13 @@ export function champs(champsIn: ChampsIn): Champs {
     informations = arg[0];
   }
   if (tableau.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[39]);
   }
   else if (tableau.tag === "Present") {
     arg = tableau.value;
     nombreDInformations__1 = arg[0];
   }
-  nombreDInformations__2 = R.present([R.length(nombreDInformations__1), loc[34]] as const);
+  nombreDInformations__2 = R.present([R.length(nombreDInformations__1), loc[38]] as const);
   if (nombreDInformations__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -1049,7 +1253,7 @@ export function enTete(enTeteIn: EnTeteIn): EnTete {
   noms = enTeteIn.nomsIn;
   result = champs({ dateAppreciationIn: dateAppreciation, regimeIn: regime, presentationIn: presentation });
   result1 = { informations: result.informations, nombreDInformations: result.nombreDInformations };
-  informations = R.present([result1.informations, loc[36]] as const);
+  informations = R.present([result1.informations, loc[40]] as const);
   ecarts__1 = (information: Information): R.Integer => {
                 return information.rang;
   };
@@ -1068,18 +1272,18 @@ export function enTete(enTeteIn: EnTeteIn): EnTete {
                   }
                   else if (nom.tag === "Present") {
                     champ = nom.value;
-                    return (!R.eq(loc[39], champ, information__1.champ));
+                    return (!R.eq(loc[43], champ, information__1.champ));
                   }
                 }
   };
   if (informations.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[42]);
   }
   else if (informations.tag === "Present") {
     arg = informations.value;
     ecarts__3 = arg[0];
   }
-  ecarts__4 = R.present([R.map(ecarts__1, R.filter(ecarts__2, ecarts__3)), loc[37]] as const);
+  ecarts__4 = R.present([R.map(ecarts__1, R.filter(ecarts__2, ecarts__3)), loc[41]] as const);
   if (ecarts__4.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -1087,7 +1291,7 @@ export function enTete(enTeteIn: EnTeteIn): EnTete {
     arg = ecarts__4.value;
     ecarts = arg[0];
   }
-  conforme__1 = R.present([(R.length(ecarts) === BigInt(0)), loc[40]] as const);
+  conforme__1 = R.present([(R.length(ecarts) === BigInt(0)), loc[44]] as const);
   if (conforme__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -1123,7 +1327,7 @@ export function ligne(ligneIn: LigneIn): Ligne {
   sens = ligneIn.sensIn;
   result = champs({ dateAppreciationIn: dateAppreciation, regimeIn: regime, presentationIn: presentation });
   result1 = { informations: result.informations, nombreDInformations: result.nombreDInformations };
-  informations = R.present([result1.informations, loc[41]] as const);
+  informations = R.present([result1.informations, loc[45]] as const);
   erreursDeZone__1 = (information: Information): readonly (Erreur)[] => {
                        let erreursDeZone1!: R.Option<Zone>;
                        let zone!: Zone;
@@ -1162,7 +1366,7 @@ export function ligne(ligneIn: LigneIn): Ligne {
                             else if (regime.tag === "BncTresorerie") {
                               erreursDeZone12 = false;
                             }
-                            if ((R.eq(loc[44], information.champ, R.inj("CompteNum", R.UNIT, 4)) && erreursDeZone12)) {
+                            if ((R.eq(loc[48], information.champ, R.inj("CompteNum", R.UNIT, 4)) && erreursDeZone12)) {
                               erreursDeZone1__2 = [{ rang: information.rang, champ: information.champ, nature: R.inj("CompteHorsPlan", R.UNIT, 3) }];
                             } else {
                                erreursDeZone1__2 = [];
@@ -1182,7 +1386,7 @@ export function ligne(ligneIn: LigneIn): Ligne {
                             else if (sens.tag === "AutreValeur") {
                               erreursDeZone13 = true;
                             }
-                            if ((R.eq(loc[45], information.champ, R.inj("Sens", R.UNIT, 20)) && erreursDeZone13)) {
+                            if ((R.eq(loc[49], information.champ, R.inj("Sens", R.UNIT, 20)) && erreursDeZone13)) {
                               erreursDeZone1__3 = [{ rang: information.rang, champ: information.champ, nature: R.inj("SensInconnu", R.UNIT, 4) }];
                             } else {
                                erreursDeZone1__3 = [];
@@ -1192,7 +1396,7 @@ export function ligne(ligneIn: LigneIn): Ligne {
                        }
   };
   if (informations.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[47]);
   }
   else if (informations.tag === "Present") {
     arg = informations.value;
@@ -1202,7 +1406,7 @@ export function ligne(ligneIn: LigneIn): Ligne {
   erreurs__1 = (toutes: readonly (Erreur)[], e: readonly (Erreur)[]): readonly (Erreur)[] => {
                  return R.concat(toutes, e);
   };
-  erreurs__2 = R.present([R.fold(erreurs__1, [], erreursDeZone), loc[42]] as const);
+  erreurs__2 = R.present([R.fold(erreurs__1, [], erreursDeZone), loc[46]] as const);
   if (erreurs__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -1210,7 +1414,7 @@ export function ligne(ligneIn: LigneIn): Ligne {
     arg = erreurs__2.value;
     erreurs = arg[0];
   }
-  conforme__1 = R.present([(R.length(erreurs) === BigInt(0)), loc[46]] as const);
+  conforme__1 = R.present([(R.length(erreurs) === BigInt(0)), loc[50]] as const);
   if (conforme__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -1247,9 +1451,9 @@ export function conventionDeSens(conventionDeSensIn: ConventionDeSensIn): Conven
   valeurs = conventionDeSensIn.valeursIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[47]] as const);
+  texte = R.present([result1.texte, loc[51]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[52]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1297,7 +1501,7 @@ export function conventionDeSens(conventionDeSensIn: ConventionDeSensIn): Conven
                     }
                     return (lettres12 || lettres12__1);
     };
-    lettres__1 = R.present([(R.find(lettres1__2, valeurs).tag === "Present"), loc[49]] as const);
+    lettres__1 = R.present([(R.find(lettres1__2, valeurs).tag === "Present"), loc[53]] as const);
   } else {
      lettres__1 = R.absent;
   }
@@ -1309,7 +1513,7 @@ export function conventionDeSens(conventionDeSensIn: ConventionDeSensIn): Conven
     lettres = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[54]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1357,7 +1561,7 @@ export function conventionDeSens(conventionDeSensIn: ConventionDeSensIn): Conven
                      }
                      return (chiffres12 || chiffres12__1);
     };
-    chiffres__1 = R.present([(R.find(chiffres1__2, valeurs).tag === "Present"), loc[51]] as const);
+    chiffres__1 = R.present([(R.find(chiffres1__2, valeurs).tag === "Present"), loc[55]] as const);
   } else {
      chiffres__1 = R.absent;
   }
@@ -1369,7 +1573,7 @@ export function conventionDeSens(conventionDeSensIn: ConventionDeSensIn): Conven
     chiffres = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[56]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1399,7 +1603,7 @@ export function conventionDeSens(conventionDeSensIn: ConventionDeSensIn): Conven
                        return true;
                      }
     };
-    conforme__1 = R.present([((!(lettres && chiffres)) && (!(R.find(conforme1__2, valeurs).tag === "Present"))), loc[53]] as const);
+    conforme__1 = R.present([((!(lettres && chiffres)) && (!(R.find(conforme1__2, valeurs).tag === "Present"))), loc[57]] as const);
   } else {
      conforme__1 = R.absent;
   }
@@ -1461,16 +1665,16 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
   ecritures1 = ecrituresIn.ecrituresIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[54]] as const);
+  texte = R.present([result1.texte, loc[58]] as const);
   numerosTries__1 = (x: R.Integer): R.Integer => {
                       return x;
   };
   numerosTries__2 = (e: Ecriture): R.Integer => {
                       return e.numero;
   };
-  numerosTries = R.present([R.sortAsc(loc[61], numerosTries__1, R.map(numerosTries__2, ecritures1)), loc[61]] as const);
+  numerosTries = R.present([R.sortAsc(loc[65], numerosTries__1, R.map(numerosTries__2, ecritures1)), loc[65]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[59]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1492,7 +1696,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
     exclues1__4 = (e__1: Ecriture, rang: R.Integer): readonly [Ecriture, R.Integer] => {
                     return [e__1, rang] as const;
     };
-    exclues__1 = R.present([R.map(exclues1__2, R.filter(exclues1__3, R.map2(loc[57], exclues1__4, ecritures1, listFr.sequence(BigInt(1), R.length(ecritures1))))), loc[56]] as const);
+    exclues__1 = R.present([R.map(exclues1__2, R.filter(exclues1__3, R.map2(loc[61], exclues1__4, ecritures1, listFr.sequence(BigInt(1), R.length(ecritures1))))), loc[60]] as const);
   } else {
      exclues__1 = R.absent;
   }
@@ -1504,7 +1708,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
     exclues = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[62]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1529,7 +1733,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
     horsOrdreDeValidation1__5 = (suivante: Ecriture, rang: R.Integer): readonly [Ecriture, R.Integer] => {
                                   return [suivante, rang] as const;
     };
-    horsOrdreDeValidation__1 = R.present([R.map(horsOrdreDeValidation1__2, R.filter(horsOrdreDeValidation1__3, R.map2(loc[60], horsOrdreDeValidation1__4, listFr.retireDernierElement(ecritures1), R.map2(loc[60], horsOrdreDeValidation1__5, listFr.retirePremierElement(ecritures1), listFr.sequence(BigInt(2), R.length(ecritures1)))))), loc[59]] as const);
+    horsOrdreDeValidation__1 = R.present([R.map(horsOrdreDeValidation1__2, R.filter(horsOrdreDeValidation1__3, R.map2(loc[64], horsOrdreDeValidation1__4, listFr.retireDernierElement(ecritures1), R.map2(loc[64], horsOrdreDeValidation1__5, listFr.retirePremierElement(ecritures1), listFr.sequence(BigInt(2), R.length(ecritures1)))))), loc[63]] as const);
   } else {
      horsOrdreDeValidation__1 = R.absent;
   }
@@ -1541,7 +1745,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
     horsOrdreDeValidation = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[66]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1564,20 +1768,20 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
                                return [n, suivant] as const;
     };
     if (numerosTries.tag === "Absent") {
-      R.error("NoValue", loc[65]);
+      R.error("NoValue", loc[69]);
     }
     else if (numerosTries.tag === "Present") {
       arg = numerosTries.value;
       rupturesDeSequence1__5 = arg[0];
     }
     if (numerosTries.tag === "Absent") {
-      R.error("NoValue", loc[66]);
+      R.error("NoValue", loc[70]);
     }
     else if (numerosTries.tag === "Present") {
       arg = numerosTries.value;
       rupturesDeSequence1__6 = arg[0];
     }
-    rupturesDeSequence__1 = R.present([R.map(rupturesDeSequence1__2, R.filter(rupturesDeSequence1__3, R.map2(loc[64], rupturesDeSequence1__4, listFr.retireDernierElement(rupturesDeSequence1__5), listFr.retirePremierElement(rupturesDeSequence1__6)))), loc[63]] as const);
+    rupturesDeSequence__1 = R.present([R.map(rupturesDeSequence1__2, R.filter(rupturesDeSequence1__3, R.map2(loc[68], rupturesDeSequence1__4, listFr.retireDernierElement(rupturesDeSequence1__5), listFr.retirePremierElement(rupturesDeSequence1__6)))), loc[67]] as const);
   } else {
      rupturesDeSequence__1 = R.absent;
   }
@@ -1589,7 +1793,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
     rupturesDeSequence = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[71]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1612,7 +1816,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
                                   };
                                   return (e__2.repriseDesSoldes && (R.find(reprisesMalNumerotees13, ecritures1).tag === "Present"));
     };
-    reprisesMalNumerotees__1 = R.present([R.map(reprisesMalNumerotees1__2, R.filter(reprisesMalNumerotees1__3, ecritures1)), loc[68]] as const);
+    reprisesMalNumerotees__1 = R.present([R.map(reprisesMalNumerotees1__2, R.filter(reprisesMalNumerotees1__3, ecritures1)), loc[72]] as const);
   } else {
      reprisesMalNumerotees__1 = R.absent;
   }
@@ -1624,7 +1828,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
     reprisesMalNumerotees = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[73]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1637,7 +1841,7 @@ export function ecritures(ecrituresIn: EcrituresIn): Ecritures {
     conforme1 = true;
   }
   if (conforme1) {
-    conforme__1 = R.present([((R.length(exclues) === BigInt(0)) && ((R.length(horsOrdreDeValidation) === BigInt(0)) && ((R.length(rupturesDeSequence) === BigInt(0)) && (R.length(reprisesMalNumerotees) === BigInt(0))))), loc[70]] as const);
+    conforme__1 = R.present([((R.length(exclues) === BigInt(0)) && ((R.length(horsOrdreDeValidation) === BigInt(0)) && ((R.length(rupturesDeSequence) === BigInt(0)) && (R.length(reprisesMalNumerotees) === BigInt(0))))), loc[74]] as const);
   } else {
      conforme__1 = R.absent;
   }
@@ -1680,9 +1884,9 @@ export function prochainNumero(prochainNumeroIn: ProchainNumeroIn): ProchainNume
   repriseDesSoldes = prochainNumeroIn.repriseDesSoldesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[71]] as const);
+  texte = R.present([result1.texte, loc[75]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[77]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1694,7 +1898,7 @@ export function prochainNumero(prochainNumeroIn: ProchainNumeroIn): ProchainNume
   else if (applicable1.tag === "Lpfa47a1_2013_08_02") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[72]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[76]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[15]);
   }
@@ -1714,7 +1918,7 @@ export function prochainNumero(prochainNumeroIn: ProchainNumeroIn): ProchainNume
      };
      numero1__2 = R.reduce(numero1__1, numeros);
      if (numero1__2.tag === "Absent") {
-       R.error("ListEmpty", loc[75]);
+       R.error("ListEmpty", loc[79]);
      }
      else if (numero1__2.tag === "Present") {
        x__1 = numero1__2.value;
@@ -1722,7 +1926,7 @@ export function prochainNumero(prochainNumeroIn: ProchainNumeroIn): ProchainNume
      }
      numero__1 = (numero1 + BigInt(1));
   }
-  numero__2 = R.present([numero__1, loc[74]] as const);
+  numero__2 = R.present([numero__1, loc[78]] as const);
   if (numero__2.tag === "Absent") {
     R.error("NoValue", loc[16]);
   }
@@ -1737,7 +1941,7 @@ export function prochainNumero(prochainNumeroIn: ProchainNumeroIn): ProchainNume
                                  };
                                  return (!(R.find(repriseParmiLesPremiers1, numerosDeReprise).tag === "Present"));
   };
-  repriseParmiLesPremiers__2 = R.present([((!repriseDesSoldes) || (!(R.find(repriseParmiLesPremiers__1, numeros).tag === "Present"))), loc[76]] as const);
+  repriseParmiLesPremiers__2 = R.present([((!repriseDesSoldes) || (!(R.find(repriseParmiLesPremiers__1, numeros).tag === "Present"))), loc[80]] as const);
   if (repriseParmiLesPremiers__2.tag === "Absent") {
     R.error("NoValue", loc[17]);
   }
@@ -1761,9 +1965,9 @@ export function nomDuFichier(nomDuFichierIn: NomDuFichierIn): NomDuFichier {
   dateAppreciation = nomDuFichierIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[77]] as const);
+  texte = R.present([result1.texte, loc[81]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[82]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1776,7 +1980,7 @@ export function nomDuFichier(nomDuFichierIn: NomDuFichierIn): NomDuFichier {
     dateDuNom1 = true;
   }
   if (dateDuNom1) {
-    dateDuNom__1 = R.present([dateAppreciation, loc[79]] as const);
+    dateDuNom__1 = R.present([dateAppreciation, loc[83]] as const);
   } else {
      dateDuNom__1 = R.absent;
   }
@@ -1806,9 +2010,9 @@ export function codageDesCaracteres(codageDesCaracteresIn: CodageDesCaracteresIn
   jeu = codageDesCaracteresIn.jeuIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[80]] as const);
+  texte = R.present([result1.texte, loc[84]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[85]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1836,7 +2040,7 @@ export function codageDesCaracteres(codageDesCaracteresIn: CodageDesCaracteresIn
     else if (jeu.tag === "AutreJeu") {
       admis1__2 = false;
     }
-    admis__1 = R.present([admis1__2, loc[82]] as const);
+    admis__1 = R.present([admis1__2, loc[86]] as const);
   } else {
      admis__1 = R.absent;
   }
@@ -1881,9 +2085,9 @@ export function separateurs(separateursIn: SeparateursIn): Separateurs {
   separateurDeZone = separateursIn.separateurDeZoneIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[88]] as const);
+  texte = R.present([result1.texte, loc[92]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[93]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1908,12 +2112,12 @@ export function separateurs(separateursIn: SeparateursIn): Separateurs {
     else if (separateurDEnregistrement.tag === "AutreSeparateurDEnregistrement") {
       enregistrementAdmis1__2 = false;
     }
-    enregistrementAdmis__1 = R.present([enregistrementAdmis1__2, loc[90]] as const);
+    enregistrementAdmis__1 = R.present([enregistrementAdmis1__2, loc[94]] as const);
   } else {
      enregistrementAdmis__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[91]);
+    R.error("NoValue", loc[95]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1926,7 +2130,7 @@ export function separateurs(separateursIn: SeparateursIn): Separateurs {
     enregistrementAdmis2 = false;
   }
   if (enregistrementAdmis2) {
-    enregistrementAdmis__2 = R.present([false, loc[92]] as const);
+    enregistrementAdmis__2 = R.present([false, loc[96]] as const);
   } else {
      enregistrementAdmis__2 = R.absent;
   }
@@ -1939,7 +2143,7 @@ export function separateurs(separateursIn: SeparateursIn): Separateurs {
     enregistrementAdmis = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[97]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1961,12 +2165,12 @@ export function separateurs(separateursIn: SeparateursIn): Separateurs {
     else if (separateurDeZone.tag === "AutreSeparateurDeZone") {
       zoneAdmise1__2 = false;
     }
-    zoneAdmise__1 = R.present([zoneAdmise1__2, loc[94]] as const);
+    zoneAdmise__1 = R.present([zoneAdmise1__2, loc[98]] as const);
   } else {
      zoneAdmise__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[99]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1979,7 +2183,7 @@ export function separateurs(separateursIn: SeparateursIn): Separateurs {
     zoneAdmise2 = false;
   }
   if (zoneAdmise2) {
-    zoneAdmise__2 = R.present([false, loc[96]] as const);
+    zoneAdmise__2 = R.present([false, loc[100]] as const);
   } else {
      zoneAdmise__2 = R.absent;
   }
@@ -2010,9 +2214,9 @@ export function sensDuMontant(sensDuMontantIn: SensDuMontantIn): SensDuMontant {
   valeur = sensDuMontantIn.valeurIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[97]] as const);
+  texte = R.present([result1.texte, loc[101]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[99]);
+    R.error("NoValue", loc[103]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2043,7 +2247,7 @@ export function sensDuMontant(sensDuMontantIn: SensDuMontantIn): SensDuMontant {
        cote__1 = R.absent;
      }
   }
-  cote__2 = R.present([cote__1, loc[98]] as const);
+  cote__2 = R.present([cote__1, loc[102]] as const);
   if (cote__2.tag === "Absent") {
     R.error("NoValue", loc[22]);
   }
@@ -2074,6 +2278,10 @@ export function valeurNumerique(valeurNumeriqueIn: ValeurNumeriqueIn): ValeurNum
   let diviseur__1!: ((a0: R.Integer, a1: R.Integer) => R.Integer);
   let absolu!: R.Decimal;
   let valeur__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let montantAuCentime!: R.Option<R.Money>;
+  let centimes!: R.Decimal;
+  let montantAuCentime__1!: R.Option<R.Money>;
+  let montantAuCentime__2!: R.Option<readonly [R.Option<R.Money>, R.SourcePosition]>;
   dateAppreciation = valeurNumeriqueIn.dateAppreciationIn;
   negatif = valeurNumeriqueIn.negatifIn;
   partieEntiere = valeurNumeriqueIn.partieEntiereIn;
@@ -2081,9 +2289,9 @@ export function valeurNumerique(valeurNumeriqueIn: ValeurNumeriqueIn): ValeurNum
   nombreDeDecimales = valeurNumeriqueIn.nombreDeDecimalesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[100]] as const);
+  texte = R.present([result1.texte, loc[104]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[102]);
+    R.error("NoValue", loc[106]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2095,7 +2303,7 @@ export function valeurNumerique(valeurNumeriqueIn: ValeurNumeriqueIn): ValeurNum
   else if (applicable1.tag === "Lpfa47a1_2013_08_02") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[101]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[105]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[23]);
   }
@@ -2110,14 +2318,14 @@ export function valeurNumerique(valeurNumeriqueIn: ValeurNumeriqueIn): ValeurNum
                      return (puissance * BigInt(10));
      };
      diviseur = R.decimalOfInteger(R.fold(diviseur__1, BigInt(1), listFr.sequence(BigInt(1), nombreDeDecimales)));
-     absolu = R.addRat(R.decimalOfInteger(partieEntiere), R.divRatRat(loc[104], R.decimalOfInteger(chiffresDecimaux), diviseur));
+     absolu = R.addRat(R.decimalOfInteger(partieEntiere), R.divRatRat(loc[108], R.decimalOfInteger(chiffresDecimaux), diviseur));
      if (negatif) {
        valeur__1 = R.subRat(R.Decimal.of("0"), absolu);
      } else {
         valeur__1 = absolu;
      }
   }
-  valeur__2 = R.present([valeur__1, loc[103]] as const);
+  valeur__2 = R.present([valeur__1, loc[107]] as const);
   if (valeur__2.tag === "Absent") {
     R.error("NoValue", loc[24]);
   }
@@ -2125,7 +2333,109 @@ export function valeurNumerique(valeurNumeriqueIn: ValeurNumeriqueIn): ValeurNum
     arg = valeur__2.value;
     valeur = arg[0];
   }
-  return { applicable: applicable, valeur: valeur };
+  centimes = R.mulRat(valeur, R.Decimal.of("100"));
+  if ((applicable && (R.compareRat(R.roundDecimal(centimes), centimes) === 0))) {
+    montantAuCentime__1 = R.present(R.moneyOfDecimal(valeur));
+  } else {
+     montantAuCentime__1 = R.absent;
+  }
+  montantAuCentime__2 = R.present([montantAuCentime__1, loc[109]] as const);
+  if (montantAuCentime__2.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (montantAuCentime__2.tag === "Present") {
+    arg = montantAuCentime__2.value;
+    montantAuCentime = arg[0];
+  }
+  if ((!(partieEntiere >= BigInt(0)))) {
+    partieEntiere;
+    R.error("AssertionFailed", loc[110]);
+  }
+  if ((!(chiffresDecimaux >= BigInt(0)))) {
+    chiffresDecimaux;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!(nombreDeDecimales >= BigInt(0)))) {
+    nombreDeDecimales;
+    R.error("AssertionFailed", loc[112]);
+  }
+  return { applicable: applicable, valeur: valeur, montantAuCentime: montantAuCentime };
+}
+
+export function dateAAAAMMJJ(dateAAAAMMJJIn: DateAAAAMMJJIn): DateAAAAMMJJ {
+  let dateAppreciation!: R.CDate;
+  let aaaa!: R.Integer;
+  let mm!: R.Integer;
+  let jj!: R.Integer;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let jourDuCalendrier!: boolean;
+  let jourDuCalendrier__1!: boolean;
+  let jourDuCalendrier__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let jourDesigne!: R.Option<R.CDate>;
+  let jourDesigne__1!: R.Option<R.CDate>;
+  let jourDesigne__2!: R.Option<readonly [R.Option<R.CDate>, R.SourcePosition]>;
+  dateAppreciation = dateAAAAMMJJIn.dateAppreciationIn;
+  aaaa = dateAAAAMMJJIn.aaaaIn;
+  mm = dateAAAAMMJJIn.mmIn;
+  jj = dateAAAAMMJJIn.jjIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[113]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[115]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Lpfa47a1_2013_08_02") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[114]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[26]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if ((applicable && ((aaaa >= BigInt(1)) && ((aaaa <= BigInt(9999)) && ((mm >= BigInt(1)) && ((mm <= BigInt(12)) && (jj >= BigInt(1)))))))) {
+    jourDuCalendrier__1 = (jj <= dateFr.accesJour(dateFr.dernierJourDuMois(dateFr.depuisAnneeMoisJour(loc[117], aaaa, mm, BigInt(1)))));
+  } else {
+     jourDuCalendrier__1 = false;
+  }
+  jourDuCalendrier__2 = R.present([jourDuCalendrier__1, loc[116]] as const);
+  if (jourDuCalendrier__2.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (jourDuCalendrier__2.tag === "Present") {
+    arg = jourDuCalendrier__2.value;
+    jourDuCalendrier = arg[0];
+  }
+  if (jourDuCalendrier) {
+    jourDesigne__1 = R.present(dateFr.depuisAnneeMoisJour(loc[119], aaaa, mm, jj));
+  } else {
+     jourDesigne__1 = R.absent;
+  }
+  jourDesigne__2 = R.present([jourDesigne__1, loc[118]] as const);
+  if (jourDesigne__2.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (jourDesigne__2.tag === "Present") {
+    arg = jourDesigne__2.value;
+    jourDesigne = arg[0];
+  }
+  return { applicable: applicable, jourDuCalendrier: jourDuCalendrier, jourDesigne: jourDesigne };
 }
 
 export function zonesLiees(zonesLieesIn: ZonesLieesIn): ZonesLiees {
@@ -2153,9 +2463,9 @@ export function zonesLiees(zonesLieesIn: ZonesLieesIn): ZonesLiees {
   zones = zonesLieesIn.zonesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[83]] as const);
+  texte = R.present([result1.texte, loc[87]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[84]);
+    R.error("NoValue", loc[88]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2198,19 +2508,19 @@ export function zonesLiees(zonesLieesIn: ZonesLieesIn): ZonesLiees {
     } else {
        zonesSeules1__7 = [];
     }
-    zonesSeules__1 = R.present([R.concat(R.concat(R.concat(R.concat(R.concat(zonesSeules1__2, zonesSeules1__3), zonesSeules1__4), zonesSeules1__5), zonesSeules1__6), zonesSeules1__7), loc[85]] as const);
+    zonesSeules__1 = R.present([R.concat(R.concat(R.concat(R.concat(R.concat(zonesSeules1__2, zonesSeules1__3), zonesSeules1__4), zonesSeules1__5), zonesSeules1__6), zonesSeules1__7), loc[89]] as const);
   } else {
      zonesSeules__1 = R.absent;
   }
   if (zonesSeules__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[29]);
   }
   else if (zonesSeules__1.tag === "Present") {
     arg = zonesSeules__1.value;
     zonesSeules = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[86]);
+    R.error("NoValue", loc[90]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2223,12 +2533,12 @@ export function zonesLiees(zonesLieesIn: ZonesLieesIn): ZonesLiees {
     conforme1 = true;
   }
   if (conforme1) {
-    conforme__1 = R.present([(R.length(zonesSeules) === BigInt(0)), loc[87]] as const);
+    conforme__1 = R.present([(R.length(zonesSeules) === BigInt(0)), loc[91]] as const);
   } else {
      conforme__1 = R.absent;
   }
   if (conforme__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[30]);
   }
   else if (conforme__1.tag === "Present") {
     arg = conforme__1.value;
@@ -2246,9 +2556,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2013, 8, 1) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[106]] as const);
+  texte__1 = R.present([result1.texte, loc[121]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[105]);
+    R.error("NoValue", loc[120]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -2262,7 +2572,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[107]);
+    R.error("AssertionFailed", loc[122]);
   }
   return { texte: texte };
 }
@@ -2282,9 +2592,9 @@ export function testChampsDroitCommercial(testChampsDroitCommercialIn: TestChamp
   let testChampsDroitCommercial__7!: ((a0: Information) => boolean);
   result = champs({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("DroitCommercial", R.UNIT, 0), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0) });
   result1 = { informations: result.informations, nombreDInformations: result.nombreDInformations };
-  r__1 = R.present([result1, loc[109]] as const);
+  r__1 = R.present([result1, loc[124]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[108]);
+    R.error("NoValue", loc[123]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2292,14 +2602,14 @@ export function testChampsDroitCommercial(testChampsDroitCommercialIn: TestChamp
   }
   if ((!(r.nombreDInformations === BigInt(18)))) {
     r;
-    R.error("AssertionFailed", loc[110]);
+    R.error("AssertionFailed", loc[125]);
   }
   testChampsDroitCommercial__1 = (i: Information): Champ => {
                                    return i.champ;
   };
-  if ((!R.eq(loc[112], R.map(testChampsDroitCommercial__1, r.informations), [R.inj("JournalCode", R.UNIT, 0), R.inj("JournalLib", R.UNIT, 1), R.inj("EcritureNum", R.UNIT, 2), R.inj("EcritureDate", R.UNIT, 3), R.inj("CompteNum", R.UNIT, 4), R.inj("CompteLib", R.UNIT, 5), R.inj("CompAuxNum", R.UNIT, 6), R.inj("CompAuxLib", R.UNIT, 7), R.inj("PieceRef", R.UNIT, 8), R.inj("PieceDate", R.UNIT, 9), R.inj("EcritureLib", R.UNIT, 10), R.inj("Debit", R.UNIT, 11), R.inj("Credit", R.UNIT, 12), R.inj("EcritureLet", R.UNIT, 14), R.inj("DateLet", R.UNIT, 15), R.inj("ValidDate", R.UNIT, 16), R.inj("Montantdevise", R.UNIT, 17), R.inj("Idevise", R.UNIT, 18)]))) {
+  if ((!R.eq(loc[127], R.map(testChampsDroitCommercial__1, r.informations), [R.inj("JournalCode", R.UNIT, 0), R.inj("JournalLib", R.UNIT, 1), R.inj("EcritureNum", R.UNIT, 2), R.inj("EcritureDate", R.UNIT, 3), R.inj("CompteNum", R.UNIT, 4), R.inj("CompteLib", R.UNIT, 5), R.inj("CompAuxNum", R.UNIT, 6), R.inj("CompAuxLib", R.UNIT, 7), R.inj("PieceRef", R.UNIT, 8), R.inj("PieceDate", R.UNIT, 9), R.inj("EcritureLib", R.UNIT, 10), R.inj("Debit", R.UNIT, 11), R.inj("Credit", R.UNIT, 12), R.inj("EcritureLet", R.UNIT, 14), R.inj("DateLet", R.UNIT, 15), R.inj("ValidDate", R.UNIT, 16), R.inj("Montantdevise", R.UNIT, 17), R.inj("Idevise", R.UNIT, 18)]))) {
     r;
-    R.error("AssertionFailed", loc[111]);
+    R.error("AssertionFailed", loc[126]);
   }
   testChampsDroitCommercial__2 = (i__1: Information): R.Integer => {
                                    return i__1.rang;
@@ -2307,9 +2617,9 @@ export function testChampsDroitCommercial(testChampsDroitCommercialIn: TestChamp
   testChampsDroitCommercial__3 = (i__2: Information): boolean => {
                                    return i__2.facultative;
   };
-  if ((!R.eq(loc[114], R.map(testChampsDroitCommercial__2, R.filter(testChampsDroitCommercial__3, r.informations)), [BigInt(7), BigInt(8), BigInt(14), BigInt(15), BigInt(17), BigInt(18)]))) {
+  if ((!R.eq(loc[129], R.map(testChampsDroitCommercial__2, R.filter(testChampsDroitCommercial__3, r.informations)), [BigInt(7), BigInt(8), BigInt(14), BigInt(15), BigInt(17), BigInt(18)]))) {
     r;
-    R.error("AssertionFailed", loc[113]);
+    R.error("AssertionFailed", loc[128]);
   }
   testChampsDroitCommercial__4 = (i__3: Information): R.Integer => {
                                    return i__3.rang;
@@ -2327,9 +2637,9 @@ export function testChampsDroitCommercial(testChampsDroitCommercialIn: TestChamp
                                      return false;
                                    }
   };
-  if ((!R.eq(loc[116], R.map(testChampsDroitCommercial__4, R.filter(testChampsDroitCommercial__5, r.informations)), [BigInt(4), BigInt(10), BigInt(15), BigInt(16)]))) {
+  if ((!R.eq(loc[131], R.map(testChampsDroitCommercial__4, R.filter(testChampsDroitCommercial__5, r.informations)), [BigInt(4), BigInt(10), BigInt(15), BigInt(16)]))) {
     r;
-    R.error("AssertionFailed", loc[115]);
+    R.error("AssertionFailed", loc[130]);
   }
   testChampsDroitCommercial__6 = (i__5: Information): R.Integer => {
                                    return i__5.rang;
@@ -2347,9 +2657,9 @@ export function testChampsDroitCommercial(testChampsDroitCommercialIn: TestChamp
                                      return true;
                                    }
   };
-  if ((!R.eq(loc[118], R.map(testChampsDroitCommercial__6, R.filter(testChampsDroitCommercial__7, r.informations)), [BigInt(12), BigInt(13), BigInt(17)]))) {
+  if ((!R.eq(loc[133], R.map(testChampsDroitCommercial__6, R.filter(testChampsDroitCommercial__7, r.informations)), [BigInt(12), BigInt(13), BigInt(17)]))) {
     r;
-    R.error("AssertionFailed", loc[117]);
+    R.error("AssertionFailed", loc[132]);
   }
   return { r: r };
 }
@@ -2366,9 +2676,9 @@ export function testChampsMontantSens(testChampsMontantSensIn: TestChampsMontant
   let testChampsMontantSens__4!: ((a0: Information) => boolean);
   result = champs({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("BncOuBaDroitCommercial", R.UNIT, 1), presentationIn: R.inj("MontantEtSens", R.UNIT, 1) });
   result1 = { informations: result.informations, nombreDInformations: result.nombreDInformations };
-  r__1 = R.present([result1, loc[120]] as const);
+  r__1 = R.present([result1, loc[135]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[119]);
+    R.error("NoValue", loc[134]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2376,7 +2686,7 @@ export function testChampsMontantSens(testChampsMontantSensIn: TestChampsMontant
   }
   if ((!(r.nombreDInformations === BigInt(18)))) {
     r;
-    R.error("AssertionFailed", loc[121]);
+    R.error("AssertionFailed", loc[136]);
   }
   testChampsMontantSens__1 = (i: Information): Champ => {
                                return i.champ;
@@ -2384,9 +2694,9 @@ export function testChampsMontantSens(testChampsMontantSensIn: TestChampsMontant
   testChampsMontantSens__2 = (i__1: Information): boolean => {
                                return ((i__1.rang === BigInt(12)) || (i__1.rang === BigInt(13)));
   };
-  if ((!R.eq(loc[123], R.map(testChampsMontantSens__1, R.filter(testChampsMontantSens__2, r.informations)), [R.inj("Montant", R.UNIT, 19), R.inj("Sens", R.UNIT, 20)]))) {
+  if ((!R.eq(loc[138], R.map(testChampsMontantSens__1, R.filter(testChampsMontantSens__2, r.informations)), [R.inj("Montant", R.UNIT, 19), R.inj("Sens", R.UNIT, 20)]))) {
     r;
-    R.error("AssertionFailed", loc[122]);
+    R.error("AssertionFailed", loc[137]);
   }
   testChampsMontantSens__3 = (i__2: Information): R.Integer => {
                                return i__2.rang;
@@ -2394,9 +2704,9 @@ export function testChampsMontantSens(testChampsMontantSensIn: TestChampsMontant
   testChampsMontantSens__4 = (i__3: Information): boolean => {
                                return i__3.facultative;
   };
-  if ((!R.eq(loc[125], R.map(testChampsMontantSens__3, R.filter(testChampsMontantSens__4, r.informations)), [BigInt(1), BigInt(2), BigInt(5), BigInt(7), BigInt(8), BigInt(14), BigInt(15), BigInt(17), BigInt(18)]))) {
+  if ((!R.eq(loc[140], R.map(testChampsMontantSens__3, R.filter(testChampsMontantSens__4, r.informations)), [BigInt(1), BigInt(2), BigInt(5), BigInt(7), BigInt(8), BigInt(14), BigInt(15), BigInt(17), BigInt(18)]))) {
     r;
-    R.error("AssertionFailed", loc[124]);
+    R.error("AssertionFailed", loc[139]);
   }
   return { r: r };
 }
@@ -2413,9 +2723,9 @@ export function testChampsBncTresorerie(testChampsBncTresorerieIn: TestChampsBnc
   let testChampsBncTresorerie__4!: ((a0: Information) => boolean);
   result = champs({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("BncTresorerie", R.UNIT, 3), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0) });
   result1 = { informations: result.informations, nombreDInformations: result.nombreDInformations };
-  r__1 = R.present([result1, loc[127]] as const);
+  r__1 = R.present([result1, loc[142]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[126]);
+    R.error("NoValue", loc[141]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2423,7 +2733,7 @@ export function testChampsBncTresorerie(testChampsBncTresorerieIn: TestChampsBnc
   }
   if ((!(r.nombreDInformations === BigInt(22)))) {
     r;
-    R.error("AssertionFailed", loc[128]);
+    R.error("AssertionFailed", loc[143]);
   }
   testChampsBncTresorerie__1 = (i: Information): Champ => {
                                  return i.champ;
@@ -2431,9 +2741,9 @@ export function testChampsBncTresorerie(testChampsBncTresorerieIn: TestChampsBnc
   testChampsBncTresorerie__2 = (i__1: Information): boolean => {
                                  return ((i__1.rang >= BigInt(12)) && (i__1.rang <= BigInt(13)));
   };
-  if ((!R.eq(loc[130], R.map(testChampsBncTresorerie__1, R.filter(testChampsBncTresorerie__2, r.informations)), [R.inj("Debit", R.UNIT, 11), R.inj("CreditAccentue", R.UNIT, 13)]))) {
+  if ((!R.eq(loc[145], R.map(testChampsBncTresorerie__1, R.filter(testChampsBncTresorerie__2, r.informations)), [R.inj("Debit", R.UNIT, 11), R.inj("CreditAccentue", R.UNIT, 13)]))) {
     r;
-    R.error("AssertionFailed", loc[129]);
+    R.error("AssertionFailed", loc[144]);
   }
   testChampsBncTresorerie__3 = (i__2: Information): Champ => {
                                  return i__2.champ;
@@ -2441,9 +2751,9 @@ export function testChampsBncTresorerie(testChampsBncTresorerieIn: TestChampsBnc
   testChampsBncTresorerie__4 = (i__3: Information): boolean => {
                                  return (i__3.rang >= BigInt(19));
   };
-  if ((!R.eq(loc[132], R.map(testChampsBncTresorerie__3, R.filter(testChampsBncTresorerie__4, r.informations)), [R.inj("DateRglt", R.UNIT, 21), R.inj("ModeRglt", R.UNIT, 22), R.inj("NatOp", R.UNIT, 23), R.inj("IdClient", R.UNIT, 24)]))) {
+  if ((!R.eq(loc[147], R.map(testChampsBncTresorerie__3, R.filter(testChampsBncTresorerie__4, r.informations)), [R.inj("DateRglt", R.UNIT, 21), R.inj("ModeRglt", R.UNIT, 22), R.inj("NatOp", R.UNIT, 23), R.inj("IdClient", R.UNIT, 24)]))) {
     r;
-    R.error("AssertionFailed", loc[131]);
+    R.error("AssertionFailed", loc[146]);
   }
   return { r: r };
 }
@@ -2456,9 +2766,9 @@ export function testChampsBaTresorerie(testChampsBaTresorerieIn: TestChampsBaTre
   let arg!: readonly [Champs, R.SourcePosition];
   result = champs({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("BaTresorerie", R.UNIT, 2), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0) });
   result1 = { informations: result.informations, nombreDInformations: result.nombreDInformations };
-  r__1 = R.present([result1, loc[134]] as const);
+  r__1 = R.present([result1, loc[149]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[133]);
+    R.error("NoValue", loc[148]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2466,7 +2776,7 @@ export function testChampsBaTresorerie(testChampsBaTresorerieIn: TestChampsBaTre
   }
   if ((!(r.nombreDInformations === BigInt(21)))) {
     r;
-    R.error("AssertionFailed", loc[135]);
+    R.error("AssertionFailed", loc[150]);
   }
   return { r: r };
 }
@@ -2479,9 +2789,9 @@ export function testEnTeteConforme(testEnTeteConformeIn: TestEnTeteConformeIn): 
   let arg!: readonly [EnTete, R.SourcePosition];
   result = enTete({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("DroitCommercial", R.UNIT, 0), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0), nomsIn: [R.present(R.inj("JournalCode", R.UNIT, 0)), R.present(R.inj("JournalLib", R.UNIT, 1)), R.present(R.inj("EcritureNum", R.UNIT, 2)), R.present(R.inj("EcritureDate", R.UNIT, 3)), R.present(R.inj("CompteNum", R.UNIT, 4)), R.present(R.inj("CompteLib", R.UNIT, 5)), R.present(R.inj("CompAuxNum", R.UNIT, 6)), R.present(R.inj("CompAuxLib", R.UNIT, 7)), R.present(R.inj("PieceRef", R.UNIT, 8)), R.present(R.inj("PieceDate", R.UNIT, 9)), R.present(R.inj("EcritureLib", R.UNIT, 10)), R.present(R.inj("Debit", R.UNIT, 11)), R.present(R.inj("Credit", R.UNIT, 12)), R.present(R.inj("EcritureLet", R.UNIT, 14)), R.present(R.inj("DateLet", R.UNIT, 15)), R.present(R.inj("ValidDate", R.UNIT, 16)), R.present(R.inj("Montantdevise", R.UNIT, 17)), R.present(R.inj("Idevise", R.UNIT, 18)), R.absent] });
   result1 = { ecarts: result.ecarts, conforme: result.conforme };
-  r__1 = R.present([result1, loc[137]] as const);
+  r__1 = R.present([result1, loc[152]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[136]);
+    R.error("NoValue", loc[151]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2489,7 +2799,7 @@ export function testEnTeteConforme(testEnTeteConformeIn: TestEnTeteConformeIn): 
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[138]);
+    R.error("AssertionFailed", loc[153]);
   }
   return { r: r };
 }
@@ -2502,17 +2812,17 @@ export function testEnTeteInversee(testEnTeteInverseeIn: TestEnTeteInverseeIn): 
   let arg!: readonly [EnTete, R.SourcePosition];
   result = enTete({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("DroitCommercial", R.UNIT, 0), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0), nomsIn: [R.present(R.inj("JournalCode", R.UNIT, 0)), R.present(R.inj("JournalLib", R.UNIT, 1)), R.present(R.inj("EcritureNum", R.UNIT, 2)), R.present(R.inj("EcritureDate", R.UNIT, 3)), R.present(R.inj("CompteNum", R.UNIT, 4)), R.present(R.inj("CompteLib", R.UNIT, 5)), R.present(R.inj("CompAuxNum", R.UNIT, 6)), R.present(R.inj("CompAuxLib", R.UNIT, 7)), R.present(R.inj("PieceRef", R.UNIT, 8)), R.present(R.inj("PieceDate", R.UNIT, 9)), R.present(R.inj("EcritureLib", R.UNIT, 10)), R.present(R.inj("Credit", R.UNIT, 12)), R.present(R.inj("Debit", R.UNIT, 11)), R.present(R.inj("EcritureLet", R.UNIT, 14)), R.present(R.inj("DateLet", R.UNIT, 15)), R.present(R.inj("ValidDate", R.UNIT, 16))] });
   result1 = { ecarts: result.ecarts, conforme: result.conforme };
-  r__1 = R.present([result1, loc[140]] as const);
+  r__1 = R.present([result1, loc[155]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[139]);
+    R.error("NoValue", loc[154]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[142], r.ecarts, [BigInt(12), BigInt(13), BigInt(17), BigInt(18)]))) {
+  if ((!R.eq(loc[157], r.ecarts, [BigInt(12), BigInt(13), BigInt(17), BigInt(18)]))) {
     r;
-    R.error("AssertionFailed", loc[141]);
+    R.error("AssertionFailed", loc[156]);
   }
   return { r: r };
 }
@@ -2529,9 +2839,9 @@ export function testLigneConforme(testLigneConformeIn: TestLigneConformeIn): Tes
   };
   result = ligne({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("DroitCommercial", R.UNIT, 0), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0), zonesIn: R.map(result__1, listFr.sequence(BigInt(1), BigInt(18))), sensIn: R.inj("AutreValeur", R.UNIT, 4) });
   result1 = { erreurs: result.erreurs, conforme: result.conforme };
-  r__1 = R.present([result1, loc[144]] as const);
+  r__1 = R.present([result1, loc[159]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[143]);
+    R.error("NoValue", loc[158]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2539,7 +2849,7 @@ export function testLigneConforme(testLigneConformeIn: TestLigneConformeIn): Tes
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[145]);
+    R.error("AssertionFailed", loc[160]);
   }
   return { r: r };
 }
@@ -2558,9 +2868,9 @@ export function testLigneErreurs(testLigneErreursIn: TestLigneErreursIn): TestLi
   };
   result = ligne({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("DroitCommercial", R.UNIT, 0), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0), zonesIn: R.map(result__1, listFr.sequence(BigInt(1), BigInt(16))), sensIn: R.inj("AutreValeur", R.UNIT, 4) });
   result1 = { erreurs: result.erreurs, conforme: result.conforme };
-  r__1 = R.present([result1, loc[147]] as const);
+  r__1 = R.present([result1, loc[162]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[146]);
+    R.error("NoValue", loc[161]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2569,16 +2879,16 @@ export function testLigneErreurs(testLigneErreursIn: TestLigneErreursIn): TestLi
   testLigneErreurs__1 = (e: Erreur): R.Integer => {
                           return e.rang;
   };
-  if ((!R.eq(loc[149], R.map(testLigneErreurs__1, r.erreurs), [BigInt(5), BigInt(10), BigInt(11), BigInt(17), BigInt(18)]))) {
+  if ((!R.eq(loc[164], R.map(testLigneErreurs__1, r.erreurs), [BigInt(5), BigInt(10), BigInt(11), BigInt(17), BigInt(18)]))) {
     r;
-    R.error("AssertionFailed", loc[148]);
+    R.error("AssertionFailed", loc[163]);
   }
   testLigneErreurs__2 = (e__1: Erreur): NatureDErreur => {
                           return e__1.nature;
   };
-  if ((!R.eq(loc[151], R.map(testLigneErreurs__2, r.erreurs), [R.inj("CompteHorsPlan", R.UNIT, 3), R.inj("ValeurMalFormee", R.UNIT, 2), R.inj("ZoneABlanc", R.UNIT, 1), R.inj("ZoneManquante", R.UNIT, 0), R.inj("ZoneManquante", R.UNIT, 0)]))) {
+  if ((!R.eq(loc[166], R.map(testLigneErreurs__2, r.erreurs), [R.inj("CompteHorsPlan", R.UNIT, 3), R.inj("ValeurMalFormee", R.UNIT, 2), R.inj("ZoneABlanc", R.UNIT, 1), R.inj("ZoneManquante", R.UNIT, 0), R.inj("ZoneManquante", R.UNIT, 0)]))) {
     r;
-    R.error("AssertionFailed", loc[150]);
+    R.error("AssertionFailed", loc[165]);
   }
   return { r: r };
 }
@@ -2595,9 +2905,9 @@ export function testLigneCompteBnc(testLigneCompteBncIn: TestLigneCompteBncIn): 
   };
   result = ligne({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("BncOuBaDroitCommercial", R.UNIT, 1), presentationIn: R.inj("DebitEtCredit", R.UNIT, 0), zonesIn: R.map(result__1, listFr.sequence(BigInt(1), BigInt(18))), sensIn: R.inj("AutreValeur", R.UNIT, 4) });
   result1 = { erreurs: result.erreurs, conforme: result.conforme };
-  r__1 = R.present([result1, loc[153]] as const);
+  r__1 = R.present([result1, loc[168]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[152]);
+    R.error("NoValue", loc[167]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2605,7 +2915,7 @@ export function testLigneCompteBnc(testLigneCompteBncIn: TestLigneCompteBncIn): 
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[154]);
+    R.error("AssertionFailed", loc[169]);
   }
   return { r: r };
 }
@@ -2624,9 +2934,9 @@ export function testLigneSens(testLigneSensIn: TestLigneSensIn): TestLigneSens {
   };
   result = ligne({ dateAppreciationIn: R.date(2025, 12, 31), regimeIn: R.inj("DroitCommercial", R.UNIT, 0), presentationIn: R.inj("MontantEtSens", R.UNIT, 1), zonesIn: R.map(result__1, listFr.sequence(BigInt(1), BigInt(18))), sensIn: R.inj("AutreValeur", R.UNIT, 4) });
   result1 = { erreurs: result.erreurs, conforme: result.conforme };
-  r__1 = R.present([result1, loc[156]] as const);
+  r__1 = R.present([result1, loc[171]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[155]);
+    R.error("NoValue", loc[170]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2635,16 +2945,16 @@ export function testLigneSens(testLigneSensIn: TestLigneSensIn): TestLigneSens {
   testLigneSens__1 = (e: Erreur): NatureDErreur => {
                        return e.nature;
   };
-  if ((!R.eq(loc[158], R.map(testLigneSens__1, r.erreurs), [R.inj("SensInconnu", R.UNIT, 4)]))) {
+  if ((!R.eq(loc[173], R.map(testLigneSens__1, r.erreurs), [R.inj("SensInconnu", R.UNIT, 4)]))) {
     r;
-    R.error("AssertionFailed", loc[157]);
+    R.error("AssertionFailed", loc[172]);
   }
   testLigneSens__2 = (e__1: Erreur): Champ => {
                        return e__1.champ;
   };
-  if ((!R.eq(loc[160], R.map(testLigneSens__2, r.erreurs), [R.inj("Sens", R.UNIT, 20)]))) {
+  if ((!R.eq(loc[175], R.map(testLigneSens__2, r.erreurs), [R.inj("Sens", R.UNIT, 20)]))) {
     r;
-    R.error("AssertionFailed", loc[159]);
+    R.error("AssertionFailed", loc[174]);
   }
   return { r: r };
 }
@@ -2657,9 +2967,9 @@ export function testConventionMelangee(testConventionMelangeeIn: TestConventionM
   let arg!: readonly [ConventionDeSens, R.SourcePosition];
   result = conventionDeSens({ dateAppreciationIn: R.date(2025, 12, 31), valeursIn: [R.inj("D", R.UNIT, 0), R.inj("C", R.UNIT, 1), R.inj("PlusUn", R.UNIT, 2)] });
   result1 = { lettres: result.lettres, chiffres: result.chiffres, conforme: result.conforme };
-  r__1 = R.present([result1, loc[162]] as const);
+  r__1 = R.present([result1, loc[177]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[161]);
+    R.error("NoValue", loc[176]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2667,7 +2977,7 @@ export function testConventionMelangee(testConventionMelangeeIn: TestConventionM
   }
   if ((!(!r.conforme))) {
     r;
-    R.error("AssertionFailed", loc[163]);
+    R.error("AssertionFailed", loc[178]);
   }
   return { r: r };
 }
@@ -2680,9 +2990,9 @@ export function testConventionChiffres(testConventionChiffresIn: TestConventionC
   let arg!: readonly [ConventionDeSens, R.SourcePosition];
   result = conventionDeSens({ dateAppreciationIn: R.date(2025, 12, 31), valeursIn: [R.inj("PlusUn", R.UNIT, 2), R.inj("MoinsUn", R.UNIT, 3), R.inj("MoinsUn", R.UNIT, 3)] });
   result1 = { lettres: result.lettres, chiffres: result.chiffres, conforme: result.conforme };
-  r__1 = R.present([result1, loc[165]] as const);
+  r__1 = R.present([result1, loc[180]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[164]);
+    R.error("NoValue", loc[179]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2690,7 +3000,7 @@ export function testConventionChiffres(testConventionChiffresIn: TestConventionC
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[166]);
+    R.error("AssertionFailed", loc[181]);
   }
   return { r: r };
 }
@@ -2703,9 +3013,9 @@ export function testEcrituresConformes(testEcrituresConformesIn: TestEcrituresCo
   let arg!: readonly [Ecritures, R.SourcePosition];
   result = ecritures({ dateAppreciationIn: R.date(2025, 12, 31), ecrituresIn: [{ numero: BigInt(1), dateDeValidation: R.date(2025, 1, 15), repriseDesSoldes: true, centralisation: false, soldeDesChargesEtProduits: false }, { numero: BigInt(2), dateDeValidation: R.date(2025, 1, 15), repriseDesSoldes: true, centralisation: false, soldeDesChargesEtProduits: false }, { numero: BigInt(3), dateDeValidation: R.date(2025, 2, 1), repriseDesSoldes: false, centralisation: false, soldeDesChargesEtProduits: false }] });
   result1 = { exclues: result.exclues, horsOrdreDeValidation: result.horsOrdreDeValidation, rupturesDeSequence: result.rupturesDeSequence, reprisesMalNumerotees: result.reprisesMalNumerotees, conforme: result.conforme };
-  r__1 = R.present([result1, loc[168]] as const);
+  r__1 = R.present([result1, loc[183]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[167]);
+    R.error("NoValue", loc[182]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2713,7 +3023,7 @@ export function testEcrituresConformes(testEcrituresConformesIn: TestEcrituresCo
   }
   if ((!r.conforme)) {
     r;
-    R.error("AssertionFailed", loc[169]);
+    R.error("AssertionFailed", loc[184]);
   }
   return { r: r };
 }
@@ -2726,33 +3036,33 @@ export function testEcrituresFautives(testEcrituresFautivesIn: TestEcrituresFaut
   let arg!: readonly [Ecritures, R.SourcePosition];
   result = ecritures({ dateAppreciationIn: R.date(2025, 12, 31), ecrituresIn: [{ numero: BigInt(1), dateDeValidation: R.date(2025, 3, 1), repriseDesSoldes: false, centralisation: false, soldeDesChargesEtProduits: false }, { numero: BigInt(2), dateDeValidation: R.date(2025, 3, 2), repriseDesSoldes: false, centralisation: false, soldeDesChargesEtProduits: false }, { numero: BigInt(4), dateDeValidation: R.date(2025, 2, 1), repriseDesSoldes: true, centralisation: false, soldeDesChargesEtProduits: false }, { numero: BigInt(5), dateDeValidation: R.date(2026, 1, 10), repriseDesSoldes: false, centralisation: false, soldeDesChargesEtProduits: true }] });
   result1 = { exclues: result.exclues, horsOrdreDeValidation: result.horsOrdreDeValidation, rupturesDeSequence: result.rupturesDeSequence, reprisesMalNumerotees: result.reprisesMalNumerotees, conforme: result.conforme };
-  r__1 = R.present([result1, loc[171]] as const);
+  r__1 = R.present([result1, loc[186]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[170]);
+    R.error("NoValue", loc[185]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[173], r.exclues, [BigInt(4)]))) {
+  if ((!R.eq(loc[188], r.exclues, [BigInt(4)]))) {
     r;
-    R.error("AssertionFailed", loc[172]);
+    R.error("AssertionFailed", loc[187]);
   }
-  if ((!R.eq(loc[175], r.horsOrdreDeValidation, [BigInt(3)]))) {
+  if ((!R.eq(loc[190], r.horsOrdreDeValidation, [BigInt(3)]))) {
     r;
-    R.error("AssertionFailed", loc[174]);
+    R.error("AssertionFailed", loc[189]);
   }
-  if ((!R.eq(loc[177], r.rupturesDeSequence, [BigInt(2)]))) {
+  if ((!R.eq(loc[192], r.rupturesDeSequence, [BigInt(2)]))) {
     r;
-    R.error("AssertionFailed", loc[176]);
+    R.error("AssertionFailed", loc[191]);
   }
-  if ((!R.eq(loc[179], r.reprisesMalNumerotees, [BigInt(4)]))) {
+  if ((!R.eq(loc[194], r.reprisesMalNumerotees, [BigInt(4)]))) {
     r;
-    R.error("AssertionFailed", loc[178]);
+    R.error("AssertionFailed", loc[193]);
   }
   if ((!(!r.conforme))) {
     r;
-    R.error("AssertionFailed", loc[180]);
+    R.error("AssertionFailed", loc[195]);
   }
   return { r: r };
 }
@@ -2765,9 +3075,9 @@ export function testNom(testNomIn: TestNomIn): TestNom {
   let arg!: readonly [NomDuFichier, R.SourcePosition];
   result = nomDuFichier({ dateAppreciationIn: R.date(2026, 6, 30) });
   result1 = { dateDuNom: result.dateDuNom };
-  r__1 = R.present([result1, loc[182]] as const);
+  r__1 = R.present([result1, loc[197]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[181]);
+    R.error("NoValue", loc[196]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2775,9 +3085,576 @@ export function testNom(testNomIn: TestNomIn): TestNom {
   }
   if ((!(R.compareDate(r.dateDuNom, R.date(2026, 6, 30)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[183]);
+    R.error("AssertionFailed", loc[198]);
   }
   return { r: r };
+}
+
+export function testJeuxAdmis(testJeuxAdmisIn: TestJeuxAdmisIn): TestJeuxAdmis {
+  let utf8!: CodageDesCaracteres;
+  let result!: CodageDesCaracteres;
+  let result1!: CodageDesCaracteres;
+  let utf8__1!: R.Option<readonly [CodageDesCaracteres, R.SourcePosition]>;
+  let arg!: readonly [CodageDesCaracteres, R.SourcePosition];
+  let iso!: CodageDesCaracteres;
+  let result__1!: CodageDesCaracteres;
+  let result1__1!: CodageDesCaracteres;
+  let iso__1!: R.Option<readonly [CodageDesCaracteres, R.SourcePosition]>;
+  let ebcdic!: CodageDesCaracteres;
+  let result__2!: CodageDesCaracteres;
+  let result1__2!: CodageDesCaracteres;
+  let ebcdic__1!: R.Option<readonly [CodageDesCaracteres, R.SourcePosition]>;
+  let avant!: CodageDesCaracteres;
+  let result__3!: CodageDesCaracteres;
+  let result1__3!: CodageDesCaracteres;
+  let avant__1!: R.Option<readonly [CodageDesCaracteres, R.SourcePosition]>;
+  result = codageDesCaracteres({ dateAppreciationIn: R.date(2025, 12, 31), jeuIn: R.inj("Utf8", R.UNIT, 2) });
+  result1 = { admis: result.admis };
+  utf8__1 = R.present([result1, loc[203]] as const);
+  if (utf8__1.tag === "Absent") {
+    R.error("NoValue", loc[199]);
+  }
+  else if (utf8__1.tag === "Present") {
+    arg = utf8__1.value;
+    utf8 = arg[0];
+  }
+  result__1 = codageDesCaracteres({ dateAppreciationIn: R.date(2025, 12, 31), jeuIn: R.inj("Iso8859_15", R.UNIT, 1) });
+  result1__1 = { admis: result__1.admis };
+  iso__1 = R.present([result1__1, loc[204]] as const);
+  if (iso__1.tag === "Absent") {
+    R.error("NoValue", loc[200]);
+  }
+  else if (iso__1.tag === "Present") {
+    arg = iso__1.value;
+    iso = arg[0];
+  }
+  result__2 = codageDesCaracteres({ dateAppreciationIn: R.date(2025, 12, 31), jeuIn: R.inj("Ebcdic", R.UNIT, 3) });
+  result1__2 = { admis: result__2.admis };
+  ebcdic__1 = R.present([result1__2, loc[205]] as const);
+  if (ebcdic__1.tag === "Absent") {
+    R.error("NoValue", loc[201]);
+  }
+  else if (ebcdic__1.tag === "Present") {
+    arg = ebcdic__1.value;
+    ebcdic = arg[0];
+  }
+  result__3 = codageDesCaracteres({ dateAppreciationIn: R.date(2013, 8, 2), jeuIn: R.inj("Ascii", R.UNIT, 0) });
+  result1__3 = { admis: result__3.admis };
+  avant__1 = R.present([result1__3, loc[206]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[202]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!utf8.admis)) {
+    utf8;
+    R.error("AssertionFailed", loc[207]);
+  }
+  if ((!iso.admis)) {
+    iso;
+    R.error("AssertionFailed", loc[208]);
+  }
+  if ((!(!ebcdic.admis))) {
+    ebcdic;
+    R.error("AssertionFailed", loc[209]);
+  }
+  if ((!avant.admis)) {
+    avant;
+    R.error("AssertionFailed", loc[210]);
+  }
+  return { utf8: utf8, iso: iso, ebcdic: ebcdic, avant: avant };
+}
+
+export function testZonesLiees(testZonesLieesIn: TestZonesLieesIn): TestZonesLiees {
+  let seule!: ZonesLiees;
+  let result!: ZonesLiees;
+  let result1!: ZonesLiees;
+  let seule__1!: R.Option<readonly [ZonesLiees, R.SourcePosition]>;
+  let arg!: readonly [ZonesLiees, R.SourcePosition];
+  let paires!: ZonesLiees;
+  let result__1!: ZonesLiees;
+  let result1__1!: ZonesLiees;
+  let paires__1!: R.Option<readonly [ZonesLiees, R.SourcePosition]>;
+  result = zonesLiees({ dateAppreciationIn: R.date(2025, 12, 31), zonesIn: { compAuxNum: true, compAuxLib: true, ecritureLet: true, dateLet: false, montantdevise: false, idevise: true } });
+  result1 = { zonesSeules: result.zonesSeules, conforme: result.conforme };
+  seule__1 = R.present([result1, loc[213]] as const);
+  if (seule__1.tag === "Absent") {
+    R.error("NoValue", loc[211]);
+  }
+  else if (seule__1.tag === "Present") {
+    arg = seule__1.value;
+    seule = arg[0];
+  }
+  result__1 = zonesLiees({ dateAppreciationIn: R.date(2025, 12, 31), zonesIn: { compAuxNum: true, compAuxLib: true, ecritureLet: false, dateLet: false, montantdevise: true, idevise: true } });
+  result1__1 = { zonesSeules: result__1.zonesSeules, conforme: result__1.conforme };
+  paires__1 = R.present([result1__1, loc[214]] as const);
+  if (paires__1.tag === "Absent") {
+    R.error("NoValue", loc[212]);
+  }
+  else if (paires__1.tag === "Present") {
+    arg = paires__1.value;
+    paires = arg[0];
+  }
+  if ((!R.eq(loc[216], seule.zonesSeules, [R.inj("EcritureLet", R.UNIT, 14), R.inj("Idevise", R.UNIT, 18)]))) {
+    seule;
+    R.error("AssertionFailed", loc[215]);
+  }
+  if ((!(!seule.conforme))) {
+    seule;
+    R.error("AssertionFailed", loc[217]);
+  }
+  if ((!paires.conforme)) {
+    paires;
+    R.error("AssertionFailed", loc[218]);
+  }
+  return { seule: seule, paires: paires };
+}
+
+export function testSeparateurs(testSeparateursIn: TestSeparateursIn): TestSeparateurs {
+  let crlf!: Separateurs;
+  let result!: Separateurs;
+  let result1!: Separateurs;
+  let crlf__1!: R.Option<readonly [Separateurs, R.SourcePosition]>;
+  let arg!: readonly [Separateurs, R.SourcePosition];
+  let autre!: Separateurs;
+  let result__1!: Separateurs;
+  let result1__1!: Separateurs;
+  let autre__1!: R.Option<readonly [Separateurs, R.SourcePosition]>;
+  let veille!: Separateurs;
+  let result__2!: Separateurs;
+  let result1__2!: Separateurs;
+  let veille__1!: R.Option<readonly [Separateurs, R.SourcePosition]>;
+  result = separateurs({ dateAppreciationIn: R.date(2013, 8, 2), separateurDEnregistrementIn: R.inj("RetourChariotEtFinDeLigne", R.UNIT, 2), separateurDeZoneIn: R.inj("Tabulation", R.UNIT, 0) });
+  result1 = { enregistrementAdmis: result.enregistrementAdmis, zoneAdmise: result.zoneAdmise };
+  crlf__1 = R.present([result1, loc[222]] as const);
+  if (crlf__1.tag === "Absent") {
+    R.error("NoValue", loc[219]);
+  }
+  else if (crlf__1.tag === "Present") {
+    arg = crlf__1.value;
+    crlf = arg[0];
+  }
+  result__1 = separateurs({ dateAppreciationIn: R.date(2026, 12, 13), separateurDEnregistrementIn: R.inj("AutreSeparateurDEnregistrement", R.UNIT, 3), separateurDeZoneIn: R.inj("AutreSeparateurDeZone", R.UNIT, 2) });
+  result1__1 = { enregistrementAdmis: result__1.enregistrementAdmis, zoneAdmise: result__1.zoneAdmise };
+  autre__1 = R.present([result1__1, loc[224]] as const);
+  if (autre__1.tag === "Absent") {
+    R.error("NoValue", loc[220]);
+  }
+  else if (autre__1.tag === "Present") {
+    arg = autre__1.value;
+    autre = arg[0];
+  }
+  result__2 = separateurs({ dateAppreciationIn: R.date(2013, 8, 1), separateurDEnregistrementIn: R.inj("FinDeLigne", R.UNIT, 1), separateurDeZoneIn: R.inj("BarreVerticale", R.UNIT, 1) });
+  result1__2 = { enregistrementAdmis: result__2.enregistrementAdmis, zoneAdmise: result__2.zoneAdmise };
+  veille__1 = R.present([result1__2, loc[226]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[221]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  if ((!(crlf.enregistrementAdmis && crlf.zoneAdmise))) {
+    crlf;
+    R.error("AssertionFailed", loc[223]);
+  }
+  if ((!((!autre.enregistrementAdmis) && (!autre.zoneAdmise)))) {
+    autre;
+    R.error("AssertionFailed", loc[225]);
+  }
+  if ((!(!veille.enregistrementAdmis))) {
+    veille;
+    R.error("AssertionFailed", loc[227]);
+  }
+  return { crlf: crlf, autre: autre, veille: veille };
+}
+
+export function testSensDuMontant(testSensDuMontantIn: TestSensDuMontantIn): TestSensDuMontant {
+  let d!: SensDuMontant;
+  let result!: SensDuMontant;
+  let result1!: SensDuMontant;
+  let d__1!: R.Option<readonly [SensDuMontant, R.SourcePosition]>;
+  let arg!: readonly [SensDuMontant, R.SourcePosition];
+  let moinsUn!: SensDuMontant;
+  let result__1!: SensDuMontant;
+  let result1__1!: SensDuMontant;
+  let moinsUn__1!: R.Option<readonly [SensDuMontant, R.SourcePosition]>;
+  let autre!: SensDuMontant;
+  let result__2!: SensDuMontant;
+  let result1__2!: SensDuMontant;
+  let autre__1!: R.Option<readonly [SensDuMontant, R.SourcePosition]>;
+  let veille!: SensDuMontant;
+  let result__3!: SensDuMontant;
+  let result1__3!: SensDuMontant;
+  let veille__1!: R.Option<readonly [SensDuMontant, R.SourcePosition]>;
+  result = sensDuMontant({ dateAppreciationIn: R.date(2013, 8, 2), valeurIn: R.inj("D", R.UNIT, 0) });
+  result1 = { cote: result.cote };
+  d__1 = R.present([result1, loc[232]] as const);
+  if (d__1.tag === "Absent") {
+    R.error("NoValue", loc[228]);
+  }
+  else if (d__1.tag === "Present") {
+    arg = d__1.value;
+    d = arg[0];
+  }
+  result__1 = sensDuMontant({ dateAppreciationIn: R.date(2026, 12, 13), valeurIn: R.inj("MoinsUn", R.UNIT, 3) });
+  result1__1 = { cote: result__1.cote };
+  moinsUn__1 = R.present([result1__1, loc[235]] as const);
+  if (moinsUn__1.tag === "Absent") {
+    R.error("NoValue", loc[229]);
+  }
+  else if (moinsUn__1.tag === "Present") {
+    arg = moinsUn__1.value;
+    moinsUn = arg[0];
+  }
+  result__2 = sensDuMontant({ dateAppreciationIn: R.date(2026, 12, 13), valeurIn: R.inj("AutreValeur", R.UNIT, 4) });
+  result1__2 = { cote: result__2.cote };
+  autre__1 = R.present([result1__2, loc[238]] as const);
+  if (autre__1.tag === "Absent") {
+    R.error("NoValue", loc[230]);
+  }
+  else if (autre__1.tag === "Present") {
+    arg = autre__1.value;
+    autre = arg[0];
+  }
+  result__3 = sensDuMontant({ dateAppreciationIn: R.date(2013, 8, 1), valeurIn: R.inj("C", R.UNIT, 1) });
+  result1__3 = { cote: result__3.cote };
+  veille__1 = R.present([result1__3, loc[241]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[231]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  if ((!R.eq(loc[234], d.cote, R.present(R.inj("AuDebit", R.UNIT, 0))))) {
+    d;
+    R.error("AssertionFailed", loc[233]);
+  }
+  if ((!R.eq(loc[237], moinsUn.cote, R.present(R.inj("AuCredit", R.UNIT, 1))))) {
+    moinsUn;
+    R.error("AssertionFailed", loc[236]);
+  }
+  if ((!R.eq(loc[240], autre.cote, R.absent))) {
+    autre;
+    R.error("AssertionFailed", loc[239]);
+  }
+  if ((!R.eq(loc[243], veille.cote, R.absent))) {
+    veille;
+    R.error("AssertionFailed", loc[242]);
+  }
+  return { d: d, moinsUn: moinsUn, autre: autre, veille: veille };
+}
+
+export function testValeurNumerique(testValeurNumeriqueIn: TestValeurNumeriqueIn): TestValeurNumerique {
+  let negatif!: ValeurNumerique;
+  let result!: ValeurNumerique;
+  let result1!: ValeurNumerique;
+  let negatif__1!: R.Option<readonly [ValeurNumerique, R.SourcePosition]>;
+  let arg!: readonly [ValeurNumerique, R.SourcePosition];
+  let grand!: ValeurNumerique;
+  let result__1!: ValeurNumerique;
+  let result1__1!: ValeurNumerique;
+  let grand__1!: R.Option<readonly [ValeurNumerique, R.SourcePosition]>;
+  let veille!: ValeurNumerique;
+  let result__2!: ValeurNumerique;
+  let result1__2!: ValeurNumerique;
+  let veille__1!: R.Option<readonly [ValeurNumerique, R.SourcePosition]>;
+  result = valeurNumerique({ dateAppreciationIn: R.date(2013, 8, 2), negatifIn: true, partieEntiereIn: BigInt(1234), chiffresDecimauxIn: BigInt(56), nombreDeDecimalesIn: BigInt(2) });
+  result1 = { applicable: result.applicable, valeur: result.valeur, montantAuCentime: result.montantAuCentime };
+  negatif__1 = R.present([result1, loc[247]] as const);
+  if (negatif__1.tag === "Absent") {
+    R.error("NoValue", loc[244]);
+  }
+  else if (negatif__1.tag === "Present") {
+    arg = negatif__1.value;
+    negatif = arg[0];
+  }
+  result__1 = valeurNumerique({ dateAppreciationIn: R.date(2026, 12, 13), negatifIn: false, partieEntiereIn: BigInt(30000000), chiffresDecimauxIn: BigInt(125), nombreDeDecimalesIn: BigInt(3) });
+  result1__1 = { applicable: result__1.applicable, valeur: result__1.valeur, montantAuCentime: result__1.montantAuCentime };
+  grand__1 = R.present([result1__1, loc[249]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[245]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  result__2 = valeurNumerique({ dateAppreciationIn: R.date(2013, 8, 1), negatifIn: false, partieEntiereIn: BigInt(1), chiffresDecimauxIn: BigInt(0), nombreDeDecimalesIn: BigInt(0) });
+  result1__2 = { applicable: result__2.applicable, valeur: result__2.valeur, montantAuCentime: result__2.montantAuCentime };
+  veille__1 = R.present([result1__2, loc[251]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[246]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  if ((!(R.compareRat(negatif.valeur, R.Decimal.of("-30864/25")) === 0))) {
+    negatif;
+    R.error("AssertionFailed", loc[248]);
+  }
+  if ((!(R.compareRat(grand.valeur, R.Decimal.of("240000001/8")) === 0))) {
+    grand;
+    R.error("AssertionFailed", loc[250]);
+  }
+  if ((!(!veille.applicable))) {
+    veille;
+    R.error("AssertionFailed", loc[252]);
+  }
+  if ((!R.eq(loc[254], negatif.montantAuCentime, R.present(BigInt(-123456))))) {
+    negatif;
+    R.error("AssertionFailed", loc[253]);
+  }
+  if ((!R.eq(loc[256], grand.montantAuCentime, R.absent))) {
+    grand;
+    R.error("AssertionFailed", loc[255]);
+  }
+  if ((!R.eq(loc[258], veille.montantAuCentime, R.absent))) {
+    veille;
+    R.error("AssertionFailed", loc[257]);
+  }
+  return { negatif: negatif, grand: grand, veille: veille };
+}
+
+export function testMontantAuCentime(testMontantAuCentimeIn: TestMontantAuCentimeIn): TestMontantAuCentime {
+  let grand!: ValeurNumerique;
+  let result!: ValeurNumerique;
+  let result1!: ValeurNumerique;
+  let grand__1!: R.Option<readonly [ValeurNumerique, R.SourcePosition]>;
+  let arg!: readonly [ValeurNumerique, R.SourcePosition];
+  let zeros!: ValeurNumerique;
+  let result__1!: ValeurNumerique;
+  let result1__1!: ValeurNumerique;
+  let zeros__1!: R.Option<readonly [ValeurNumerique, R.SourcePosition]>;
+  let sansVirgule!: ValeurNumerique;
+  let result__2!: ValeurNumerique;
+  let result1__2!: ValeurNumerique;
+  let sansVirgule__1!: R.Option<readonly [ValeurNumerique, R.SourcePosition]>;
+  result = valeurNumerique({ dateAppreciationIn: R.date(2026, 12, 13), negatifIn: false, partieEntiereIn: BigInt(30000000), chiffresDecimauxIn: BigInt(12), nombreDeDecimalesIn: BigInt(2) });
+  result1 = { applicable: result.applicable, valeur: result.valeur, montantAuCentime: result.montantAuCentime };
+  grand__1 = R.present([result1, loc[262]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[259]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  result__1 = valeurNumerique({ dateAppreciationIn: R.date(2013, 8, 2), negatifIn: true, partieEntiereIn: BigInt(12), chiffresDecimauxIn: BigInt(500), nombreDeDecimalesIn: BigInt(3) });
+  result1__1 = { applicable: result__1.applicable, valeur: result__1.valeur, montantAuCentime: result__1.montantAuCentime };
+  zeros__1 = R.present([result1__1, loc[265]] as const);
+  if (zeros__1.tag === "Absent") {
+    R.error("NoValue", loc[260]);
+  }
+  else if (zeros__1.tag === "Present") {
+    arg = zeros__1.value;
+    zeros = arg[0];
+  }
+  result__2 = valeurNumerique({ dateAppreciationIn: R.date(2026, 12, 31), negatifIn: false, partieEntiereIn: BigInt(7), chiffresDecimauxIn: BigInt(0), nombreDeDecimalesIn: BigInt(0) });
+  result1__2 = { applicable: result__2.applicable, valeur: result__2.valeur, montantAuCentime: result__2.montantAuCentime };
+  sansVirgule__1 = R.present([result1__2, loc[268]] as const);
+  if (sansVirgule__1.tag === "Absent") {
+    R.error("NoValue", loc[261]);
+  }
+  else if (sansVirgule__1.tag === "Present") {
+    arg = sansVirgule__1.value;
+    sansVirgule = arg[0];
+  }
+  if ((!R.eq(loc[264], grand.montantAuCentime, R.present(BigInt(3000000012))))) {
+    grand;
+    R.error("AssertionFailed", loc[263]);
+  }
+  if ((!R.eq(loc[267], zeros.montantAuCentime, R.present(BigInt(-1250))))) {
+    zeros;
+    R.error("AssertionFailed", loc[266]);
+  }
+  if ((!R.eq(loc[270], sansVirgule.montantAuCentime, R.present(BigInt(700))))) {
+    sansVirgule;
+    R.error("AssertionFailed", loc[269]);
+  }
+  return { grand: grand, zeros: zeros, sansVirgule: sansVirgule };
+}
+
+export function testDateAAAAMMJJ(testDateAAAAMMJJIn: TestDateAAAAMMJJIn): TestDateAAAAMMJJ {
+  let cloture!: DateAAAAMMJJ;
+  let result!: DateAAAAMMJJ;
+  let result1!: DateAAAAMMJJ;
+  let cloture__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let arg!: readonly [DateAAAAMMJJ, R.SourcePosition];
+  let bissextile!: DateAAAAMMJJ;
+  let result__1!: DateAAAAMMJJ;
+  let result1__1!: DateAAAAMMJJ;
+  let bissextile__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let nonBissextile!: DateAAAAMMJJ;
+  let result__2!: DateAAAAMMJJ;
+  let result1__2!: DateAAAAMMJJ;
+  let nonBissextile__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let siecle!: DateAAAAMMJJ;
+  let result__3!: DateAAAAMMJJ;
+  let result1__3!: DateAAAAMMJJ;
+  let siecle__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let trenteEtUnAvril!: DateAAAAMMJJ;
+  let result__4!: DateAAAAMMJJ;
+  let result1__4!: DateAAAAMMJJ;
+  let trenteEtUnAvril__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let treiziemeMois!: DateAAAAMMJJ;
+  let result__5!: DateAAAAMMJJ;
+  let result1__5!: DateAAAAMMJJ;
+  let treiziemeMois__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let jourZero!: DateAAAAMMJJ;
+  let result__6!: DateAAAAMMJJ;
+  let result1__6!: DateAAAAMMJJ;
+  let jourZero__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let anneeZero!: DateAAAAMMJJ;
+  let result__7!: DateAAAAMMJJ;
+  let result1__7!: DateAAAAMMJJ;
+  let anneeZero__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  let veille!: DateAAAAMMJJ;
+  let result__8!: DateAAAAMMJJ;
+  let result1__8!: DateAAAAMMJJ;
+  let veille__1!: R.Option<readonly [DateAAAAMMJJ, R.SourcePosition]>;
+  result = dateAAAAMMJJ({ dateAppreciationIn: R.date(2025, 12, 31), aaaaIn: BigInt(2025), mmIn: BigInt(12), jjIn: BigInt(31) });
+  result1 = { applicable: result.applicable, jourDuCalendrier: result.jourDuCalendrier, jourDesigne: result.jourDesigne };
+  cloture__1 = R.present([result1, loc[280]] as const);
+  if (cloture__1.tag === "Absent") {
+    R.error("NoValue", loc[271]);
+  }
+  else if (cloture__1.tag === "Present") {
+    arg = cloture__1.value;
+    cloture = arg[0];
+  }
+  result__1 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2024, 12, 31), aaaaIn: BigInt(2024), mmIn: BigInt(2), jjIn: BigInt(29) });
+  result1__1 = { applicable: result__1.applicable, jourDuCalendrier: result__1.jourDuCalendrier, jourDesigne: result__1.jourDesigne };
+  bissextile__1 = R.present([result1__1, loc[284]] as const);
+  if (bissextile__1.tag === "Absent") {
+    R.error("NoValue", loc[272]);
+  }
+  else if (bissextile__1.tag === "Present") {
+    arg = bissextile__1.value;
+    bissextile = arg[0];
+  }
+  result__2 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2025, 12, 31), aaaaIn: BigInt(2025), mmIn: BigInt(2), jjIn: BigInt(29) });
+  result1__2 = { applicable: result__2.applicable, jourDuCalendrier: result__2.jourDuCalendrier, jourDesigne: result__2.jourDesigne };
+  nonBissextile__1 = R.present([result1__2, loc[287]] as const);
+  if (nonBissextile__1.tag === "Absent") {
+    R.error("NoValue", loc[273]);
+  }
+  else if (nonBissextile__1.tag === "Present") {
+    arg = nonBissextile__1.value;
+    nonBissextile = arg[0];
+  }
+  result__3 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2026, 12, 31), aaaaIn: BigInt(2100), mmIn: BigInt(2), jjIn: BigInt(29) });
+  result1__3 = { applicable: result__3.applicable, jourDuCalendrier: result__3.jourDuCalendrier, jourDesigne: result__3.jourDesigne };
+  siecle__1 = R.present([result1__3, loc[291]] as const);
+  if (siecle__1.tag === "Absent") {
+    R.error("NoValue", loc[274]);
+  }
+  else if (siecle__1.tag === "Present") {
+    arg = siecle__1.value;
+    siecle = arg[0];
+  }
+  result__4 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2026, 12, 31), aaaaIn: BigInt(2026), mmIn: BigInt(4), jjIn: BigInt(31) });
+  result1__4 = { applicable: result__4.applicable, jourDuCalendrier: result__4.jourDuCalendrier, jourDesigne: result__4.jourDesigne };
+  trenteEtUnAvril__1 = R.present([result1__4, loc[293]] as const);
+  if (trenteEtUnAvril__1.tag === "Absent") {
+    R.error("NoValue", loc[275]);
+  }
+  else if (trenteEtUnAvril__1.tag === "Present") {
+    arg = trenteEtUnAvril__1.value;
+    trenteEtUnAvril = arg[0];
+  }
+  result__5 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2026, 12, 31), aaaaIn: BigInt(2026), mmIn: BigInt(13), jjIn: BigInt(1) });
+  result1__5 = { applicable: result__5.applicable, jourDuCalendrier: result__5.jourDuCalendrier, jourDesigne: result__5.jourDesigne };
+  treiziemeMois__1 = R.present([result1__5, loc[295]] as const);
+  if (treiziemeMois__1.tag === "Absent") {
+    R.error("NoValue", loc[276]);
+  }
+  else if (treiziemeMois__1.tag === "Present") {
+    arg = treiziemeMois__1.value;
+    treiziemeMois = arg[0];
+  }
+  result__6 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2026, 12, 31), aaaaIn: BigInt(2026), mmIn: BigInt(1), jjIn: BigInt(0) });
+  result1__6 = { applicable: result__6.applicable, jourDuCalendrier: result__6.jourDuCalendrier, jourDesigne: result__6.jourDesigne };
+  jourZero__1 = R.present([result1__6, loc[297]] as const);
+  if (jourZero__1.tag === "Absent") {
+    R.error("NoValue", loc[277]);
+  }
+  else if (jourZero__1.tag === "Present") {
+    arg = jourZero__1.value;
+    jourZero = arg[0];
+  }
+  result__7 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2026, 12, 31), aaaaIn: BigInt(0), mmIn: BigInt(1), jjIn: BigInt(1) });
+  result1__7 = { applicable: result__7.applicable, jourDuCalendrier: result__7.jourDuCalendrier, jourDesigne: result__7.jourDesigne };
+  anneeZero__1 = R.present([result1__7, loc[299]] as const);
+  if (anneeZero__1.tag === "Absent") {
+    R.error("NoValue", loc[278]);
+  }
+  else if (anneeZero__1.tag === "Present") {
+    arg = anneeZero__1.value;
+    anneeZero = arg[0];
+  }
+  result__8 = dateAAAAMMJJ({ dateAppreciationIn: R.date(2013, 8, 1), aaaaIn: BigInt(2013), mmIn: BigInt(8), jjIn: BigInt(1) });
+  result1__8 = { applicable: result__8.applicable, jourDuCalendrier: result__8.jourDuCalendrier, jourDesigne: result__8.jourDesigne };
+  veille__1 = R.present([result1__8, loc[301]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[279]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  if ((!cloture.jourDuCalendrier)) {
+    cloture;
+    R.error("AssertionFailed", loc[281]);
+  }
+  if ((!R.eq(loc[283], cloture.jourDesigne, R.present(R.date(2025, 12, 31))))) {
+    cloture;
+    R.error("AssertionFailed", loc[282]);
+  }
+  if ((!R.eq(loc[286], bissextile.jourDesigne, R.present(R.date(2024, 2, 29))))) {
+    bissextile;
+    R.error("AssertionFailed", loc[285]);
+  }
+  if ((!(!nonBissextile.jourDuCalendrier))) {
+    nonBissextile;
+    R.error("AssertionFailed", loc[288]);
+  }
+  if ((!R.eq(loc[290], nonBissextile.jourDesigne, R.absent))) {
+    nonBissextile;
+    R.error("AssertionFailed", loc[289]);
+  }
+  if ((!(!siecle.jourDuCalendrier))) {
+    siecle;
+    R.error("AssertionFailed", loc[292]);
+  }
+  if ((!(!trenteEtUnAvril.jourDuCalendrier))) {
+    trenteEtUnAvril;
+    R.error("AssertionFailed", loc[294]);
+  }
+  if ((!(!treiziemeMois.jourDuCalendrier))) {
+    treiziemeMois;
+    R.error("AssertionFailed", loc[296]);
+  }
+  if ((!(!jourZero.jourDuCalendrier))) {
+    jourZero;
+    R.error("AssertionFailed", loc[298]);
+  }
+  if ((!(!anneeZero.jourDuCalendrier))) {
+    anneeZero;
+    R.error("AssertionFailed", loc[300]);
+  }
+  if ((!(!veille.applicable))) {
+    veille;
+    R.error("AssertionFailed", loc[302]);
+  }
+  if ((!(!veille.jourDuCalendrier))) {
+    veille;
+    R.error("AssertionFailed", loc[303]);
+  }
+  return { cloture: cloture, bissextile: bissextile, nonBissextile: nonBissextile, siecle: siecle, trenteEtUnAvril: trenteEtUnAvril, treiziemeMois: treiziemeMois, jourZero: jourZero, anneeZero: anneeZero, veille: veille };
 }
 
 export function testProchainNumero(testProchainNumeroIn: TestProchainNumeroIn): TestProchainNumero {
@@ -2804,9 +3681,9 @@ export function testProchainNumero(testProchainNumeroIn: TestProchainNumeroIn): 
   let avant__1!: R.Option<readonly [ProchainNumero, R.SourcePosition]>;
   result = prochainNumero({ dateAppreciationIn: R.date(2026, 1, 1), numerosIn: [], numerosDeRepriseIn: [], repriseDesSoldesIn: true });
   result1 = { applicable: result.applicable, numero: result.numero, repriseParmiLesPremiers: result.repriseParmiLesPremiers };
-  premier__1 = R.present([result1, loc[189]] as const);
+  premier__1 = R.present([result1, loc[309]] as const);
   if (premier__1.tag === "Absent") {
-    R.error("NoValue", loc[184]);
+    R.error("NoValue", loc[304]);
   }
   else if (premier__1.tag === "Present") {
     arg = premier__1.value;
@@ -2814,9 +3691,9 @@ export function testProchainNumero(testProchainNumeroIn: TestProchainNumeroIn): 
   }
   result__1 = prochainNumero({ dateAppreciationIn: R.date(2026, 3, 1), numerosIn: [BigInt(1), BigInt(2), BigInt(3)], numerosDeRepriseIn: [BigInt(1)], repriseDesSoldesIn: false });
   result1__1 = { applicable: result__1.applicable, numero: result__1.numero, repriseParmiLesPremiers: result__1.repriseParmiLesPremiers };
-  suivant__1 = R.present([result1__1, loc[193]] as const);
+  suivant__1 = R.present([result1__1, loc[313]] as const);
   if (suivant__1.tag === "Absent") {
-    R.error("NoValue", loc[185]);
+    R.error("NoValue", loc[305]);
   }
   else if (suivant__1.tag === "Present") {
     arg = suivant__1.value;
@@ -2824,9 +3701,9 @@ export function testProchainNumero(testProchainNumeroIn: TestProchainNumeroIn): 
   }
   result__2 = prochainNumero({ dateAppreciationIn: R.date(2026, 3, 1), numerosIn: [BigInt(1), BigInt(2), BigInt(3)], numerosDeRepriseIn: [BigInt(1)], repriseDesSoldesIn: true });
   result1__2 = { applicable: result__2.applicable, numero: result__2.numero, repriseParmiLesPremiers: result__2.repriseParmiLesPremiers };
-  repriseTardive__1 = R.present([result1__2, loc[196]] as const);
+  repriseTardive__1 = R.present([result1__2, loc[316]] as const);
   if (repriseTardive__1.tag === "Absent") {
-    R.error("NoValue", loc[186]);
+    R.error("NoValue", loc[306]);
   }
   else if (repriseTardive__1.tag === "Present") {
     arg = repriseTardive__1.value;
@@ -2834,9 +3711,9 @@ export function testProchainNumero(testProchainNumeroIn: TestProchainNumeroIn): 
   }
   result__3 = prochainNumero({ dateAppreciationIn: R.date(2026, 1, 1), numerosIn: [BigInt(1), BigInt(2)], numerosDeRepriseIn: [BigInt(1), BigInt(2)], repriseDesSoldesIn: true });
   result1__3 = { applicable: result__3.applicable, numero: result__3.numero, repriseParmiLesPremiers: result__3.repriseParmiLesPremiers };
-  repriseALaSuite__1 = R.present([result1__3, loc[199]] as const);
+  repriseALaSuite__1 = R.present([result1__3, loc[319]] as const);
   if (repriseALaSuite__1.tag === "Absent") {
-    R.error("NoValue", loc[187]);
+    R.error("NoValue", loc[307]);
   }
   else if (repriseALaSuite__1.tag === "Present") {
     arg = repriseALaSuite__1.value;
@@ -2844,9 +3721,9 @@ export function testProchainNumero(testProchainNumeroIn: TestProchainNumeroIn): 
   }
   result__4 = prochainNumero({ dateAppreciationIn: R.date(2013, 8, 1), numerosIn: [], numerosDeRepriseIn: [], repriseDesSoldesIn: false });
   result1__4 = { applicable: result__4.applicable, numero: result__4.numero, repriseParmiLesPremiers: result__4.repriseParmiLesPremiers };
-  avant__1 = R.present([result1__4, loc[202]] as const);
+  avant__1 = R.present([result1__4, loc[322]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[188]);
+    R.error("NoValue", loc[308]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -2854,43 +3731,43 @@ export function testProchainNumero(testProchainNumeroIn: TestProchainNumeroIn): 
   }
   if ((!premier.applicable)) {
     premier;
-    R.error("AssertionFailed", loc[190]);
+    R.error("AssertionFailed", loc[310]);
   }
   if ((!(premier.numero === BigInt(1)))) {
     premier;
-    R.error("AssertionFailed", loc[191]);
+    R.error("AssertionFailed", loc[311]);
   }
   if ((!premier.repriseParmiLesPremiers)) {
     premier;
-    R.error("AssertionFailed", loc[192]);
+    R.error("AssertionFailed", loc[312]);
   }
   if ((!(suivant.numero === BigInt(4)))) {
     suivant;
-    R.error("AssertionFailed", loc[194]);
+    R.error("AssertionFailed", loc[314]);
   }
   if ((!suivant.repriseParmiLesPremiers)) {
     suivant;
-    R.error("AssertionFailed", loc[195]);
+    R.error("AssertionFailed", loc[315]);
   }
   if ((!(repriseTardive.numero === BigInt(4)))) {
     repriseTardive;
-    R.error("AssertionFailed", loc[197]);
+    R.error("AssertionFailed", loc[317]);
   }
   if ((!(!repriseTardive.repriseParmiLesPremiers))) {
     repriseTardive;
-    R.error("AssertionFailed", loc[198]);
+    R.error("AssertionFailed", loc[318]);
   }
   if ((!(repriseALaSuite.numero === BigInt(3)))) {
     repriseALaSuite;
-    R.error("AssertionFailed", loc[200]);
+    R.error("AssertionFailed", loc[320]);
   }
   if ((!repriseALaSuite.repriseParmiLesPremiers)) {
     repriseALaSuite;
-    R.error("AssertionFailed", loc[201]);
+    R.error("AssertionFailed", loc[321]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[203]);
+    R.error("AssertionFailed", loc[323]);
   }
   return { premier: premier, suivant: suivant, repriseTardive: repriseTardive, repriseALaSuite: repriseALaSuite, avant: avant };
 }
@@ -2901,9 +3778,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[105], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[120], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[105], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[120], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -3160,6 +4037,307 @@ export const __tests: Record<string, () => unknown> = {
     }
     testNomTest = testNom1;
     return testNomTest;
+  },
+  "TestJeuxAdmis": () => {
+    let testJeuxAdmis1!: TestJeuxAdmis;
+    let testJeuxAdmisTest!: TestJeuxAdmis;
+    testJeuxAdmis1 = testJeuxAdmis({  });
+    if ((!(testJeuxAdmis1.utf8.admis === true))) {
+      testJeuxAdmis1;
+      R.error("AssertionFailed", loc[19], "Automatic test for admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testJeuxAdmis1.iso.admis === true))) {
+      testJeuxAdmis1;
+      R.error("AssertionFailed", loc[19], "Automatic test for admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testJeuxAdmis1.ebcdic.admis === false))) {
+      testJeuxAdmis1;
+      R.error("AssertionFailed", loc[19], "Automatic test for admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testJeuxAdmis1.avant.admis === true))) {
+      testJeuxAdmis1;
+      R.error("AssertionFailed", loc[19], "Automatic test for admis: inconsistency between interpreter and runtime detected");
+    }
+    testJeuxAdmisTest = testJeuxAdmis1;
+    return testJeuxAdmisTest;
+  },
+  "TestZonesLiées": () => {
+    let testZonesLiees1!: TestZonesLiees;
+    let testZonesLieesTest!: TestZonesLiees;
+    testZonesLiees1 = testZonesLiees({  });
+    if ((!R.eq(loc[29], testZonesLiees1.seule.zonesSeules, [R.inj("EcritureLet", R.UNIT, 14), R.inj("Idevise", R.UNIT, 18)]))) {
+      testZonesLiees1;
+      R.error("AssertionFailed", loc[29], "Automatic test for zones_seules: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZonesLiees1.seule.conforme === false))) {
+      testZonesLiees1;
+      R.error("AssertionFailed", loc[30], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[29], testZonesLiees1.paires.zonesSeules, []))) {
+      testZonesLiees1;
+      R.error("AssertionFailed", loc[29], "Automatic test for zones_seules: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testZonesLiees1.paires.conforme === true))) {
+      testZonesLiees1;
+      R.error("AssertionFailed", loc[30], "Automatic test for conforme: inconsistency between interpreter and runtime detected");
+    }
+    testZonesLieesTest = testZonesLiees1;
+    return testZonesLieesTest;
+  },
+  "TestSéparateurs": () => {
+    let testSeparateurs1!: TestSeparateurs;
+    let testSeparateursTest!: TestSeparateurs;
+    testSeparateurs1 = testSeparateurs({  });
+    if ((!(testSeparateurs1.crlf.enregistrementAdmis === true))) {
+      testSeparateurs1;
+      R.error("AssertionFailed", loc[20], "Automatic test for enregistrement_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeparateurs1.crlf.zoneAdmise === true))) {
+      testSeparateurs1;
+      R.error("AssertionFailed", loc[21], "Automatic test for zone_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeparateurs1.autre.enregistrementAdmis === false))) {
+      testSeparateurs1;
+      R.error("AssertionFailed", loc[20], "Automatic test for enregistrement_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeparateurs1.autre.zoneAdmise === false))) {
+      testSeparateurs1;
+      R.error("AssertionFailed", loc[21], "Automatic test for zone_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeparateurs1.veille.enregistrementAdmis === false))) {
+      testSeparateurs1;
+      R.error("AssertionFailed", loc[20], "Automatic test for enregistrement_admis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSeparateurs1.veille.zoneAdmise === false))) {
+      testSeparateurs1;
+      R.error("AssertionFailed", loc[21], "Automatic test for zone_admise: inconsistency between interpreter and runtime detected");
+    }
+    testSeparateursTest = testSeparateurs1;
+    return testSeparateursTest;
+  },
+  "TestSensDuMontant": () => {
+    let testSensDuMontant1!: TestSensDuMontant;
+    let testSensDuMontantTest!: TestSensDuMontant;
+    testSensDuMontant1 = testSensDuMontant({  });
+    if ((!R.eq(loc[22], testSensDuMontant1.d.cote, R.present(R.inj("AuDebit", R.UNIT, 0))))) {
+      testSensDuMontant1;
+      R.error("AssertionFailed", loc[22], "Automatic test for côté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[22], testSensDuMontant1.moinsUn.cote, R.present(R.inj("AuCredit", R.UNIT, 1))))) {
+      testSensDuMontant1;
+      R.error("AssertionFailed", loc[22], "Automatic test for côté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[22], testSensDuMontant1.autre.cote, R.absent))) {
+      testSensDuMontant1;
+      R.error("AssertionFailed", loc[22], "Automatic test for côté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[22], testSensDuMontant1.veille.cote, R.absent))) {
+      testSensDuMontant1;
+      R.error("AssertionFailed", loc[22], "Automatic test for côté: inconsistency between interpreter and runtime detected");
+    }
+    testSensDuMontantTest = testSensDuMontant1;
+    return testSensDuMontantTest;
+  },
+  "TestValeurNumérique": () => {
+    let testValeurNumerique1!: TestValeurNumerique;
+    let testValeurNumeriqueTest!: TestValeurNumerique;
+    testValeurNumerique1 = testValeurNumerique({  });
+    if ((!(testValeurNumerique1.negatif.applicable === true))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[23], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testValeurNumerique1.negatif.valeur, R.Decimal.of("-30864/25")) === 0))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[24], "Automatic test for valeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testValeurNumerique1.negatif.montantAuCentime, R.present(BigInt(-123456))))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[25], "Automatic test for montant_au_centime: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testValeurNumerique1.grand.applicable === true))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[23], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testValeurNumerique1.grand.valeur, R.Decimal.of("240000001/8")) === 0))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[24], "Automatic test for valeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testValeurNumerique1.grand.montantAuCentime, R.absent))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[25], "Automatic test for montant_au_centime: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testValeurNumerique1.veille.applicable === false))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[23], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testValeurNumerique1.veille.valeur, R.Decimal.of("0")) === 0))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[24], "Automatic test for valeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testValeurNumerique1.veille.montantAuCentime, R.absent))) {
+      testValeurNumerique1;
+      R.error("AssertionFailed", loc[25], "Automatic test for montant_au_centime: inconsistency between interpreter and runtime detected");
+    }
+    testValeurNumeriqueTest = testValeurNumerique1;
+    return testValeurNumeriqueTest;
+  },
+  "TestMontantAuCentime": () => {
+    let testMontantAuCentime1!: TestMontantAuCentime;
+    let testMontantAuCentimeTest!: TestMontantAuCentime;
+    testMontantAuCentime1 = testMontantAuCentime({  });
+    if ((!(testMontantAuCentime1.grand.applicable === true))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[23], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMontantAuCentime1.grand.valeur, R.Decimal.of("750000003/25")) === 0))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[24], "Automatic test for valeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testMontantAuCentime1.grand.montantAuCentime, R.present(BigInt(3000000012))))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[25], "Automatic test for montant_au_centime: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMontantAuCentime1.zeros.applicable === true))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[23], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMontantAuCentime1.zeros.valeur, R.Decimal.of("-25/2")) === 0))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[24], "Automatic test for valeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testMontantAuCentime1.zeros.montantAuCentime, R.present(BigInt(-1250))))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[25], "Automatic test for montant_au_centime: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testMontantAuCentime1.sansVirgule.applicable === true))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[23], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMontantAuCentime1.sansVirgule.valeur, R.Decimal.of("7")) === 0))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[24], "Automatic test for valeur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[25], testMontantAuCentime1.sansVirgule.montantAuCentime, R.present(BigInt(700))))) {
+      testMontantAuCentime1;
+      R.error("AssertionFailed", loc[25], "Automatic test for montant_au_centime: inconsistency between interpreter and runtime detected");
+    }
+    testMontantAuCentimeTest = testMontantAuCentime1;
+    return testMontantAuCentimeTest;
+  },
+  "TestDateAAAAMMJJ": () => {
+    let testDateAAAAMMJJ1!: TestDateAAAAMMJJ;
+    let testDateAAAAMMJJTest!: TestDateAAAAMMJJ;
+    testDateAAAAMMJJ1 = testDateAAAAMMJJ({  });
+    if ((!(testDateAAAAMMJJ1.cloture.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.cloture.jourDuCalendrier === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.cloture.jourDesigne, R.present(R.date(2025, 12, 31))))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.bissextile.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.bissextile.jourDuCalendrier === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.bissextile.jourDesigne, R.present(R.date(2024, 2, 29))))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.nonBissextile.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.nonBissextile.jourDuCalendrier === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.nonBissextile.jourDesigne, R.absent))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.siecle.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.siecle.jourDuCalendrier === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.siecle.jourDesigne, R.absent))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.trenteEtUnAvril.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.trenteEtUnAvril.jourDuCalendrier === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.trenteEtUnAvril.jourDesigne, R.absent))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.treiziemeMois.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.treiziemeMois.jourDuCalendrier === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.treiziemeMois.jourDesigne, R.absent))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.jourZero.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.jourZero.jourDuCalendrier === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.jourZero.jourDesigne, R.absent))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.anneeZero.applicable === true))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.anneeZero.jourDuCalendrier === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.anneeZero.jourDesigne, R.absent))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.veille.applicable === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[26], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateAAAAMMJJ1.veille.jourDuCalendrier === false))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[27], "Automatic test for jour_du_calendrier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[28], testDateAAAAMMJJ1.veille.jourDesigne, R.absent))) {
+      testDateAAAAMMJJ1;
+      R.error("AssertionFailed", loc[28], "Automatic test for jour_désigné: inconsistency between interpreter and runtime detected");
+    }
+    testDateAAAAMMJJTest = testDateAAAAMMJJ1;
+    return testDateAAAAMMJJTest;
   },
   "TestProchainNuméro": () => {
     let testProchainNumero1!: TestProchainNumero;

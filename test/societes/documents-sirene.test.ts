@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import * as Ccom_r123_221 from '../../src/modules/Ccom_r123_221.js'
 import * as Cgian3_38 from '../../src/modules/Cgian3_38.js'
-import { date, textInForce } from '../../src/valeurs.js'
+import { CatalaError, date, int, textInForce } from '../../src/valeurs.js'
 
 const on = (day: string) => ({ dateAppreciationIn: date(day) })
 
@@ -48,5 +48,28 @@ describe('SIREN and SIRET (Code de commerce art. R123-221)', () => {
     expect(textInForce(Ccom_r123_221, '2022-12-31')?.version).toBe('Ccomr123221_2007_03_27')
     expect(form('2026-01-01', '12345678A').sirenConforme).toBe(false)
     expect(textInForce(Ccom_r123_221, '2007-03-26')).toBeNull()
+  })
+
+  // The SIRET starts with the SIREN of its legal unit, as a caller reads the typed digits.
+  const establishment = (day: string, siren: string, siret: string) =>
+    Ccom_r123_221.numeroDeLEtablissement({
+      ...on(day),
+      numeroUniteLegaleIn: BigInt(siren),
+      numeroEtablissementIn: BigInt(siret),
+      chiffresDuNumeroEtablissementIn: BigInt(siret.length),
+    })
+
+  it('says whether a SIRET is an establishment of the SIREN (« composé des neuf chiffres »)', () => {
+    // What a caller checks today with siret.startsWith(siren), on the same numbers.
+    for (const [siren, siret] of [['732829320', '73282932000074'], ['005420120', '00542012000014'], ['732829321', '73282932000074'], ['732829320', '7328293200007']]) {
+      expect(establishment('2026-12-31', siren, siret).deLUniteLegale, `${siren} ${siret}`).toBe(siret.length > 9 && siret.startsWith(siren))
+    }
+    expect(int(establishment('2026-12-31', '005420120', '00542012000014').numeroComplementaire)).toBe(14)
+    expect(establishment('2022-12-31', '732829320', '73282932012').deLUniteLegale).toBe(true)
+    expect(establishment('2007-03-26', '732829320', '73282932000074')).toMatchObject({ applicable: false, deLUniteLegale: false })
+  })
+
+  it('refuses a negative number', () => {
+    expect(() => establishment('2026-12-31', '-1', '73282932000074')).toThrow(CatalaError)
   })
 })

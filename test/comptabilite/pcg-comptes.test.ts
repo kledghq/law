@@ -86,7 +86,7 @@ describe('list of accounts (PCG art. 1121-1)', () => {
     expect(PCG_CLASSES.get(8)).toBeUndefined()
   })
 
-  it('knows the accounts Kledg posts to', () => {
+  it('knows the accounts an accounting app commonly posts to', () => {
     for (const n of ['401', '404', '411', '4191', '4091', '238', '4452', '44551', '44562', '44566', '44567', '44571', '44583', '44581', '462', '657', '757', '6671', '7671', '6811', '658', '758', '1061', '1063', '1068', '110', '119', '120', '129', '1209', '457']) {
       expect(compte(n).inList, n).toBe(true)
     }
