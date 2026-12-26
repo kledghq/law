@@ -1,0 +1,221 @@
+> Module Rcm2777_declaration_types
+
+## Formulaire n° 2777-SD, déclaration : Déclaration mensuelle des prélèvements et contributions, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Rcm2777_2026_declaration) les
+prend ici, de sorte qu'un champ d'application qui choisit le millésime (module
+de la partie, à côté de celui-ci) les donne, et qu'un millésime suivant les
+prenne aussi.
+
+```catala-metadata
+déclaration énumération NatureDuPaiement:
+  # Revenus distribués (dividendes) : article 117 quater, ligne EA.
+  -- RevenusDistribués
+  # Intérêts, arrérages et produits de toute nature : article 125 A, ligne AB.
+  -- Intérêts
+
+déclaration structure Paiement:
+  donnée nature contenu NatureDuPaiement
+  donnée date_paiement contenu date
+  # Montant brut soumis au prélèvement forfaitaire (0 € si dispensé).
+  donnée base_prélèvement contenu argent
+  # Montant brut soumis aux contributions sociales (0 € si non dues).
+  donnée base_contributions contenu argent
+
+# Les lignes « BASE IMPOSABLE | TAUX | CODE | IMPÔT » dont l'impôt est la
+# base multipliée par un taux : celui que la ligne imprime ou celui de
+# l'article qu'elle applique.
+déclaration énumération LigneÀTaux:
+  # Cadre 1 : « Intérêts, arrérages et produits de toute nature » 12,8 %.
+  -- AB
+  # « Produits versés dans un État ou territoire non coopératif » 75 %.
+  -- CO
+  # « Produits d'épargne solidaire de partage » 5 %.
+  -- DC
+  # Cadre 2, primes versées avant le 27-09-17, bons émis à compter du 01-01-90 « de moins de 4 ans » 35 %.
+  -- DE
+  # « de 4 à moins de 8 ans » 15 %.
+  -- DF
+  # « de 8 ans et plus » 7,5 %.
+  -- DK
+  # bons émis entre le 01-01-83 et le 31-12-89 « de moins de 2 ans » 45 %.
+  -- DG
+  # « de 2 à moins de 4 ans » 25 %.
+  -- DH
+  # « de 4 à moins de 6 ans » 15 %.
+  -- DI
+  # « de 6 ans et plus » 7,5 %.
+  -- DL
+  # primes versées à compter du 27-09-17, bons de 6 ou 8 ans et plus, 7,5 %.
+  -- DP
+  # primes versées à compter du 27-09-17, « autres cas » 12,8 %.
+  -- DQ
+  # « Primes versées à compter du 10-10-19 pour les bons émis avant le 01-01-83 » 7,5 %.
+  -- DD
+  # Produits bénéficiant à des personnes d'un État ou territoire non coopératif, 75 %.
+  -- DO
+  # Cadre 3 : « Revenus distribués » 12,8 %.
+  -- EA
+  # Cadre 4 : « Autres produits soumis à prélèvements » ….. %.
+  -- CL
+  # Cadre 6 : bons de caisse, « bénéficiaires personnes morales » 15 %.
+  -- GH
+  # « bénéficiaires personnes physiques » 12,8 %.
+  -- GI
+  # Cadre 7 : « Personnes morales » 75 %.
+  -- HA
+  # « Personnes physiques » 75 %.
+  -- HF
+  # « Personnes morales » 25 %.
+  -- HK
+  # « Dividendes et autres revenus distribués (taux légaux en France) – Personnes morales » 15 %.
+  -- HD
+  # « – Personnes physiques » 12,8 %.
+  -- HE
+  # Cadre 10, CSG : « entre le 01-01-1997 et le 31-12-1997 » 3,4 %.
+  -- PP
+  # « entre le 01-01-1998 et le 31-12-2004 » 7,5 %.
+  -- PW
+  # « entre le 01-01-2005 et le 31-12-2017 » 8,2 %.
+  -- PN
+  # « entre le 01-01-2018 et le 31-12-2018 » 9,9 %.
+  -- QE
+  # « depuis le 01-01-2019 » 9,2 %.
+  -- QG
+  # « depuis le 01-01-2026 » 10,6 %.
+  -- QI
+  # Prélèvement social : « avant le 01-01-2011 » 2 %.
+  -- PY
+  # « entre le 01-01-2011 et le 30-09-2011 » 2,2 %.
+  -- QA
+  # « entre le 01-10-2011 et le 30-06-2012 » 3,4 %.
+  -- QB
+  # « entre le 01-07-2012 et le 31-12-2012 » 5,4 %.
+  -- QC
+  # « entre le 01-01-2013 et le 31-12-2018 » 4,5 %.
+  -- QD
+  # Contribution additionnelle : « entre le 01-07-2004 et le 31-12-2018 » 0,3 %.
+  -- PR
+  # Contribution additionnelle 1,1 % : « entre le 01-01-2009 et le 31-12-2012 ».
+  -- PF
+  # Prélèvement de solidarité « entre le 01-01-2013 et le 31-12-2018 » 2 %.
+  -- QF
+  # Prélèvement de solidarité « depuis le 01-01-2019 » 7,5 %.
+  -- QH
+  # CRDS 0,5 % : « Intérêts sur livrets ».
+  -- AAA
+  # « Revenus obligataires ».
+  -- AAB
+  # « Revenus distribués entrant dans le champ de l'article 117 quater du CGI ».
+  -- AAC
+  # « Produits des plans et comptes épargne logement (PEL et CEL) ».
+  -- AAD
+  # « Gains sur plans d'épargne en actions (PEA et PEA-PME) ».
+  -- AAE
+  # « Produits de la participation ou de l'épargne salariale (PEE, PEI, Perco) ».
+  -- AAF
+  # « Produits des contrats de capitalisation ou assimilés multi-supports ou en UC ».
+  -- AAG
+  # « Produits des contrats de capitalisation ou assimilés en euros ».
+  -- AAH
+  # « Autres produits ».
+  -- AAI
+
+# Une base portée par le déclarant sur une ligne à taux (elle s'ajoute, pour
+# AB, EA, QG, QI, QH, AAC et AAI, aux bases tirées des paiements).
+déclaration structure BaseDeLigne:
+  donnée ligne contenu LigneÀTaux
+  donnée base contenu argent
+
+# Cadre 5 : les quatre lignes de la retenue sur les bénéfices des sociétés
+# étrangères, CQ (25 %), CZ (taux conventionnel), CC (12,8 %), CY (taux
+# conventionnel).
+déclaration énumération LigneDuCadre5:
+  -- CQ
+  -- CZ
+  -- CC
+  -- CY
+
+déclaration structure BénéficesDeSociétéÉtrangère:
+  donnée ligne contenu LigneDuCadre5
+  # « Bénéfices et plus-values retenus pour l'assiette de l'IS (A) »
+  donnée a contenu argent
+  # « Bénéfices et plus-values de l'exercice, non compris dans la base de
+  # l'IS (B) »
+  donnée b contenu argent
+  # « IS dû pour l'exercice (C) »
+  donnée c contenu argent
+  # « Bénéfices ou plus-values antérieurs, compris dans la base de l'IS (D) »
+  donnée d contenu argent
+  # Le taux conventionnel des lignes CZ et CY (ignoré pour CQ et CC).
+  donnée taux_conventionnel contenu décimal
+
+# Cadre 7 : une ligne « Dividendes et autres revenus distribués supportant
+# une retenue à la source inférieure au taux légal en application des
+# conventions internationales » (5 %, 10 %, 12 %, 12,5 %, 15 %, 20 % ou un
+# taux à indiquer).
+déclaration structure RetenueConventionnelle:
+  donnée personne_physique contenu booléen
+  donnée taux contenu décimal
+  donnée base contenu argent
+
+# Cadre 9 B : une ligne A à E du tableau des régularisations au titre des
+# formulaires 5000 et 5001.
+déclaration structure RégularisationAuTitreDesFormulaires5000:
+  # « Déclaration n° 2777 du mois de versement » (Mois, Année).
+  donnée mois_de_versement contenu date
+  # « A- RÉGULARISATION HORS PFU »
+  donnée hors_pfu contenu argent
+  # « B- RÉGULARISATION PFU »
+  donnée pfu contenu argent
+
+# Cadre « Paiement » : la ligne A, B ou C servie.
+déclaration énumération Déclaration2777:
+  # « A – Déclaration mensuelle (cadres 11, 12 et 13 non servis) »
+  -- Mensuelle
+  # « B – Déclaration d'acompte (cadre 11 servi) », celle de septembre,
+  # déposée au 15 octobre.
+  -- DéclarationDAcompte
+  # « C – Déclaration de régularisation », « Déclaration n° 2777 de janvier
+  # N (au titre de décembre N – 1) ».
+  -- RégularisationDeJanvier
+  # « Déclaration n° 2777 de février N (au titre de janvier N) ».
+  -- RégularisationDeFévrier
+
+# Cadre « Demande de report ou de remboursement ».
+déclaration énumération DemandeSurCrédit:
+  -- AucuneDemande
+  # « demande le report du crédit » (QT).
+  -- Report
+  # « demande le remboursement de la somme de [...] € » (QS).
+  -- Remboursement
+
+# Les zones de texte de la déclaration, que le déclarant recopie : Catala
+# n'a pas de type texte, elles ne sont que nommées ici.
+déclaration énumération MentionÀRecopier:
+  # Identification du redevable : « DÉNOMINATION ».
+  -- Dénomination
+  # « ADRESSE DU SIÈGE SOCIAL ».
+  -- AdresseDuSiègeSocial
+  # « ADRESSE DU PRINCIPAL ÉTABLISSEMENT ».
+  -- AdresseDuPrincipalÉtablissement
+  # « NOM DU DESTINATAIRE ET ADRESSE DE CORRESPONDANCE ».
+  -- NomDuDestinataireEtAdresseDeCorrespondance
+  # « Indiquez votre numéro de téléphone ».
+  -- Téléphone
+  # « N° SIREN DU PRINCIPAL ÉTABLISSEMENT ».
+  -- Siren
+  # « ADRESSE COURRIEL DE CONTACT ».
+  -- AdresseCourriel
+  # Demande de report ou de remboursement : « Nom ou dénomination ou personne
+  # ayant qualité pour agir ».
+  -- NomDuDemandeur
+  # « Compte : BIC », « IBAN », « Titulaire du compte », « Date »,
+  # « Signature ».
+  -- Bic
+  -- Iban
+  -- TitulaireDuCompte
+  -- DateDeLaDemande
+  -- Signature
+```

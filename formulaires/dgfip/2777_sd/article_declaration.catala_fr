@@ -1,0 +1,1205 @@
+> Module Rcm2777_declaration
+
+> Usage de Rcm2777_declaration_types
+
+> Usage de Rcm2777_2026_declaration
+
+## Formulaire n° 2777-SD, déclaration : Déclaration mensuelle des prélèvements et contributions, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Rcm2777_2026_declaration). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Rcm2777_declaration_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application Déclaration:
+  entrée millésime contenu entier
+  entrée mois_déclaré contenu date
+  entrée ligne_servie contenu Rcm2777_declaration_types.Déclaration2777
+  entrée paiements contenu liste de Rcm2777_declaration_types.Paiement
+  entrée bases contenu liste de Rcm2777_declaration_types.BaseDeLigne
+  entrée cadre_5 contenu liste de Rcm2777_declaration_types.BénéficesDeSociétéÉtrangère
+  entrée retenues_conventionnelles contenu liste de Rcm2777_declaration_types.RetenueConventionnelle
+  entrée montant_hl contenu argent
+  entrée montant_hj contenu argent
+  entrée montant_jk contenu argent
+  entrée régularisations_5000 contenu liste de Rcm2777_declaration_types.RégularisationAuTitreDesFormulaires5000
+  entrée montant_mm contenu argent
+  entrée montant_np contenu argent
+  entrée montant_nq contenu argent
+  entrée base_ry contenu argent
+  entrée base_aba contenu argent
+  entrée base_abb contenu argent
+  entrée base_abc contenu argent
+  entrée base_abd contenu argent
+  entrée versé_ry contenu argent
+  entrée versé_aba contenu argent
+  entrée versé_abb contenu argent
+  entrée versé_abc contenu argent
+  entrée versé_abd contenu argent
+  entrée crédit_tc contenu argent
+  entrée demande contenu Rcm2777_declaration_types.DemandeSurCrédit
+  interne champ_2026 contenu optionnel de Rcm2777_2026_declaration.Déclaration
+  résultat acompte_au_15_octobre contenu booléen
+  résultat base_ab contenu argent
+  résultat ligne_ab contenu argent
+  résultat base_co contenu argent
+  résultat ligne_co contenu argent
+  résultat base_dc contenu argent
+  résultat ligne_dc contenu argent
+  résultat base_de contenu argent
+  résultat ligne_de contenu argent
+  résultat base_df contenu argent
+  résultat ligne_df contenu argent
+  résultat base_dk contenu argent
+  résultat ligne_dk contenu argent
+  résultat base_dg contenu argent
+  résultat ligne_dg contenu argent
+  résultat base_dh contenu argent
+  résultat ligne_dh contenu argent
+  résultat base_di contenu argent
+  résultat ligne_di contenu argent
+  résultat base_dl contenu argent
+  résultat ligne_dl contenu argent
+  résultat base_dp contenu argent
+  résultat ligne_dp contenu argent
+  résultat base_dq contenu argent
+  résultat ligne_dq contenu argent
+  résultat base_dd contenu argent
+  résultat ligne_dd contenu argent
+  résultat base_do contenu argent
+  résultat ligne_do contenu argent
+  résultat base_ea contenu argent
+  résultat ligne_ea contenu argent
+  résultat base_cl contenu argent
+  résultat ligne_cl contenu argent
+  résultat base_gh contenu argent
+  résultat ligne_gh contenu argent
+  résultat base_gi contenu argent
+  résultat ligne_gi contenu argent
+  résultat base_ha contenu argent
+  résultat ligne_ha contenu argent
+  résultat base_hf contenu argent
+  résultat ligne_hf contenu argent
+  résultat base_hk contenu argent
+  résultat ligne_hk contenu argent
+  résultat base_hd contenu argent
+  résultat ligne_hd contenu argent
+  résultat base_he contenu argent
+  résultat ligne_he contenu argent
+  résultat base_pp contenu argent
+  résultat ligne_pp contenu argent
+  résultat base_pw contenu argent
+  résultat ligne_pw contenu argent
+  résultat base_pn contenu argent
+  résultat ligne_pn contenu argent
+  résultat base_qe contenu argent
+  résultat ligne_qe contenu argent
+  résultat base_qg contenu argent
+  résultat ligne_qg contenu argent
+  résultat base_qi contenu argent
+  résultat ligne_qi contenu argent
+  résultat base_py contenu argent
+  résultat ligne_py contenu argent
+  résultat base_qa contenu argent
+  résultat ligne_qa contenu argent
+  résultat base_qb contenu argent
+  résultat ligne_qb contenu argent
+  résultat base_qc contenu argent
+  résultat ligne_qc contenu argent
+  résultat base_qd contenu argent
+  résultat ligne_qd contenu argent
+  résultat base_pr contenu argent
+  résultat ligne_pr contenu argent
+  résultat base_pf contenu argent
+  résultat ligne_pf contenu argent
+  résultat base_qf contenu argent
+  résultat ligne_qf contenu argent
+  résultat base_qh contenu argent
+  résultat ligne_qh contenu argent
+  résultat base_aaa contenu argent
+  résultat ligne_aaa contenu argent
+  résultat base_aab contenu argent
+  résultat ligne_aab contenu argent
+  résultat base_aac contenu argent
+  résultat ligne_aac contenu argent
+  résultat base_aad contenu argent
+  résultat ligne_aad contenu argent
+  résultat base_aae contenu argent
+  résultat ligne_aae contenu argent
+  résultat base_aaf contenu argent
+  résultat ligne_aaf contenu argent
+  résultat base_aag contenu argent
+  résultat ligne_aag contenu argent
+  résultat base_aah contenu argent
+  résultat ligne_aah contenu argent
+  résultat base_aai contenu argent
+  résultat ligne_aai contenu argent
+  résultat base_cq contenu argent
+  résultat ligne_cq contenu argent
+  résultat base_cz contenu argent
+  résultat ligne_cz contenu argent
+  résultat base_cc contenu argent
+  résultat ligne_cc contenu argent
+  résultat base_cy contenu argent
+  résultat ligne_cy contenu argent
+  résultat retenues_conventionnelles_calculées contenu liste de argent
+  résultat ligne_hg contenu argent
+  résultat ligne_hh contenu argent
+  résultat ligne_hi contenu argent
+  résultat ligne_hl contenu argent
+  résultat ligne_hj contenu argent
+  résultat ligne_il contenu argent
+  résultat ligne_jk contenu argent
+  résultat régularisations_5000_c contenu liste de argent
+  résultat ligne_ky contenu argent
+  résultat ligne_kx contenu argent
+  résultat ligne_lm contenu argent
+  résultat ligne_mm contenu argent
+  résultat ligne_np contenu argent
+  résultat ligne_nq contenu argent
+  résultat ligne_op contenu argent
+  résultat ligne_pq contenu argent
+  résultat ligne_ps contenu argent
+  résultat ligne_pg contenu argent
+  résultat ligne_pu contenu argent
+  résultat taux_global_ancien contenu décimal
+  résultat taux_global_nouveau contenu décimal
+  résultat base_ry_arrondie contenu argent
+  résultat ligne_ry contenu argent
+  résultat base_aba_arrondie contenu argent
+  résultat ligne_aba contenu argent
+  résultat base_abb_arrondie contenu argent
+  résultat ligne_abb contenu argent
+  résultat base_abc_arrondie contenu argent
+  résultat ligne_abc contenu argent
+  résultat base_abd_arrondie contenu argent
+  résultat ligne_abd contenu argent
+  résultat ligne_se contenu argent
+  résultat ligne_si contenu argent
+  résultat ligne_tj contenu argent
+  résultat ligne_tc contenu argent
+  résultat ligne_sf contenu argent
+  résultat ligne_tg contenu argent
+  résultat ligne_qr contenu argent
+  résultat crédit contenu argent
+  résultat report_possible contenu booléen
+  résultat ligne_qt contenu argent
+  résultat ligne_qs contenu argent
+```
+
+```catala
+champ d'application Déclaration:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Rcm2777_2026_declaration.Déclaration avec {
+      -- mois_déclaré: mois_déclaré
+      -- ligne_servie: ligne_servie
+      -- paiements: paiements
+      -- bases: bases
+      -- cadre_5: cadre_5
+      -- retenues_conventionnelles: retenues_conventionnelles
+      -- montant_hl: montant_hl
+      -- montant_hj: montant_hj
+      -- montant_jk: montant_jk
+      -- régularisations_5000: régularisations_5000
+      -- montant_mm: montant_mm
+      -- montant_np: montant_np
+      -- montant_nq: montant_nq
+      -- base_ry: base_ry
+      -- base_aba: base_aba
+      -- base_abb: base_abb
+      -- base_abc: base_abc
+      -- base_abd: base_abd
+      -- versé_ry: versé_ry
+      -- versé_aba: versé_aba
+      -- versé_abb: versé_abb
+      -- versé_abc: versé_abc
+      -- versé_abd: versé_abd
+      -- crédit_tc: crédit_tc
+      -- demande: demande
+    }) sinon Absent
+  définition acompte_au_15_octobre égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.acompte_au_15_octobre
+    -- Absent: impossible
+  définition base_ab égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_ab
+    -- Absent: impossible
+  définition ligne_ab égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_ab
+    -- Absent: impossible
+  définition base_co égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_co
+    -- Absent: impossible
+  définition ligne_co égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_co
+    -- Absent: impossible
+  définition base_dc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dc
+    -- Absent: impossible
+  définition ligne_dc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dc
+    -- Absent: impossible
+  définition base_de égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_de
+    -- Absent: impossible
+  définition ligne_de égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_de
+    -- Absent: impossible
+  définition base_df égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_df
+    -- Absent: impossible
+  définition ligne_df égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_df
+    -- Absent: impossible
+  définition base_dk égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dk
+    -- Absent: impossible
+  définition ligne_dk égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dk
+    -- Absent: impossible
+  définition base_dg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dg
+    -- Absent: impossible
+  définition ligne_dg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dg
+    -- Absent: impossible
+  définition base_dh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dh
+    -- Absent: impossible
+  définition ligne_dh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dh
+    -- Absent: impossible
+  définition base_di égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_di
+    -- Absent: impossible
+  définition ligne_di égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_di
+    -- Absent: impossible
+  définition base_dl égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dl
+    -- Absent: impossible
+  définition ligne_dl égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dl
+    -- Absent: impossible
+  définition base_dp égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dp
+    -- Absent: impossible
+  définition ligne_dp égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dp
+    -- Absent: impossible
+  définition base_dq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dq
+    -- Absent: impossible
+  définition ligne_dq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dq
+    -- Absent: impossible
+  définition base_dd égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_dd
+    -- Absent: impossible
+  définition ligne_dd égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_dd
+    -- Absent: impossible
+  définition base_do égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_do
+    -- Absent: impossible
+  définition ligne_do égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_do
+    -- Absent: impossible
+  définition base_ea égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_ea
+    -- Absent: impossible
+  définition ligne_ea égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_ea
+    -- Absent: impossible
+  définition base_cl égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_cl
+    -- Absent: impossible
+  définition ligne_cl égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_cl
+    -- Absent: impossible
+  définition base_gh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_gh
+    -- Absent: impossible
+  définition ligne_gh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_gh
+    -- Absent: impossible
+  définition base_gi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_gi
+    -- Absent: impossible
+  définition ligne_gi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_gi
+    -- Absent: impossible
+  définition base_ha égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_ha
+    -- Absent: impossible
+  définition ligne_ha égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_ha
+    -- Absent: impossible
+  définition base_hf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_hf
+    -- Absent: impossible
+  définition ligne_hf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hf
+    -- Absent: impossible
+  définition base_hk égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_hk
+    -- Absent: impossible
+  définition ligne_hk égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hk
+    -- Absent: impossible
+  définition base_hd égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_hd
+    -- Absent: impossible
+  définition ligne_hd égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hd
+    -- Absent: impossible
+  définition base_he égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_he
+    -- Absent: impossible
+  définition ligne_he égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_he
+    -- Absent: impossible
+  définition base_pp égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_pp
+    -- Absent: impossible
+  définition ligne_pp égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pp
+    -- Absent: impossible
+  définition base_pw égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_pw
+    -- Absent: impossible
+  définition ligne_pw égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pw
+    -- Absent: impossible
+  définition base_pn égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_pn
+    -- Absent: impossible
+  définition ligne_pn égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pn
+    -- Absent: impossible
+  définition base_qe égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qe
+    -- Absent: impossible
+  définition ligne_qe égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qe
+    -- Absent: impossible
+  définition base_qg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qg
+    -- Absent: impossible
+  définition ligne_qg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qg
+    -- Absent: impossible
+  définition base_qi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qi
+    -- Absent: impossible
+  définition ligne_qi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qi
+    -- Absent: impossible
+  définition base_py égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_py
+    -- Absent: impossible
+  définition ligne_py égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_py
+    -- Absent: impossible
+  définition base_qa égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qa
+    -- Absent: impossible
+  définition ligne_qa égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qa
+    -- Absent: impossible
+  définition base_qb égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qb
+    -- Absent: impossible
+  définition ligne_qb égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qb
+    -- Absent: impossible
+  définition base_qc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qc
+    -- Absent: impossible
+  définition ligne_qc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qc
+    -- Absent: impossible
+  définition base_qd égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qd
+    -- Absent: impossible
+  définition ligne_qd égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qd
+    -- Absent: impossible
+  définition base_pr égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_pr
+    -- Absent: impossible
+  définition ligne_pr égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pr
+    -- Absent: impossible
+  définition base_pf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_pf
+    -- Absent: impossible
+  définition ligne_pf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pf
+    -- Absent: impossible
+  définition base_qf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qf
+    -- Absent: impossible
+  définition ligne_qf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qf
+    -- Absent: impossible
+  définition base_qh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qh
+    -- Absent: impossible
+  définition ligne_qh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qh
+    -- Absent: impossible
+  définition base_aaa égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aaa
+    -- Absent: impossible
+  définition ligne_aaa égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aaa
+    -- Absent: impossible
+  définition base_aab égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aab
+    -- Absent: impossible
+  définition ligne_aab égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aab
+    -- Absent: impossible
+  définition base_aac égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aac
+    -- Absent: impossible
+  définition ligne_aac égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aac
+    -- Absent: impossible
+  définition base_aad égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aad
+    -- Absent: impossible
+  définition ligne_aad égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aad
+    -- Absent: impossible
+  définition base_aae égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aae
+    -- Absent: impossible
+  définition ligne_aae égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aae
+    -- Absent: impossible
+  définition base_aaf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aaf
+    -- Absent: impossible
+  définition ligne_aaf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aaf
+    -- Absent: impossible
+  définition base_aag égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aag
+    -- Absent: impossible
+  définition ligne_aag égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aag
+    -- Absent: impossible
+  définition base_aah égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aah
+    -- Absent: impossible
+  définition ligne_aah égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aah
+    -- Absent: impossible
+  définition base_aai égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aai
+    -- Absent: impossible
+  définition ligne_aai égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aai
+    -- Absent: impossible
+  définition base_cq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_cq
+    -- Absent: impossible
+  définition ligne_cq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_cq
+    -- Absent: impossible
+  définition base_cz égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_cz
+    -- Absent: impossible
+  définition ligne_cz égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_cz
+    -- Absent: impossible
+  définition base_cc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_cc
+    -- Absent: impossible
+  définition ligne_cc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_cc
+    -- Absent: impossible
+  définition base_cy égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_cy
+    -- Absent: impossible
+  définition ligne_cy égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_cy
+    -- Absent: impossible
+  définition retenues_conventionnelles_calculées égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.retenues_conventionnelles_calculées
+    -- Absent: impossible
+  définition ligne_hg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hg
+    -- Absent: impossible
+  définition ligne_hh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hh
+    -- Absent: impossible
+  définition ligne_hi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hi
+    -- Absent: impossible
+  définition ligne_hl égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hl
+    -- Absent: impossible
+  définition ligne_hj égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_hj
+    -- Absent: impossible
+  définition ligne_il égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_il
+    -- Absent: impossible
+  définition ligne_jk égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_jk
+    -- Absent: impossible
+  définition régularisations_5000_c égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.régularisations_5000_c
+    -- Absent: impossible
+  définition ligne_ky égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_ky
+    -- Absent: impossible
+  définition ligne_kx égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_kx
+    -- Absent: impossible
+  définition ligne_lm égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_lm
+    -- Absent: impossible
+  définition ligne_mm égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_mm
+    -- Absent: impossible
+  définition ligne_np égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_np
+    -- Absent: impossible
+  définition ligne_nq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_nq
+    -- Absent: impossible
+  définition ligne_op égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_op
+    -- Absent: impossible
+  définition ligne_pq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pq
+    -- Absent: impossible
+  définition ligne_ps égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_ps
+    -- Absent: impossible
+  définition ligne_pg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pg
+    -- Absent: impossible
+  définition ligne_pu égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_pu
+    -- Absent: impossible
+  définition taux_global_ancien égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.taux_global_ancien
+    -- Absent: impossible
+  définition taux_global_nouveau égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.taux_global_nouveau
+    -- Absent: impossible
+  définition base_ry_arrondie égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_ry_arrondie
+    -- Absent: impossible
+  définition ligne_ry égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_ry
+    -- Absent: impossible
+  définition base_aba_arrondie égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aba_arrondie
+    -- Absent: impossible
+  définition ligne_aba égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_aba
+    -- Absent: impossible
+  définition base_abb_arrondie égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_abb_arrondie
+    -- Absent: impossible
+  définition ligne_abb égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_abb
+    -- Absent: impossible
+  définition base_abc_arrondie égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_abc_arrondie
+    -- Absent: impossible
+  définition ligne_abc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_abc
+    -- Absent: impossible
+  définition base_abd_arrondie égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_abd_arrondie
+    -- Absent: impossible
+  définition ligne_abd égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_abd
+    -- Absent: impossible
+  définition ligne_se égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_se
+    -- Absent: impossible
+  définition ligne_si égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_si
+    -- Absent: impossible
+  définition ligne_tj égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_tj
+    -- Absent: impossible
+  définition ligne_tc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_tc
+    -- Absent: impossible
+  définition ligne_sf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_sf
+    -- Absent: impossible
+  définition ligne_tg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_tg
+    -- Absent: impossible
+  définition ligne_qr égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qr
+    -- Absent: impossible
+  définition crédit égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.crédit
+    -- Absent: impossible
+  définition report_possible égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.report_possible
+    -- Absent: impossible
+  définition ligne_qt égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qt
+    -- Absent: impossible
+  définition ligne_qs égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne_qs
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application DéclarationMensuelle:
+  entrée millésime contenu entier
+  entrée paiements contenu liste de Rcm2777_declaration_types.Paiement
+  interne champ_2026 contenu optionnel de Rcm2777_2026_declaration.DéclarationMensuelle
+  résultat base_ab contenu argent
+  résultat ab contenu argent
+  résultat base_ea contenu argent
+  résultat ea contenu argent
+  résultat il contenu argent
+  résultat op contenu argent
+  résultat base_qg contenu argent
+  résultat qg contenu argent
+  résultat base_qi contenu argent
+  résultat qi contenu argent
+  résultat pq contenu argent
+  résultat base_qh contenu argent
+  résultat qh contenu argent
+  résultat pg contenu argent
+  résultat base_aac contenu argent
+  résultat aac contenu argent
+  résultat base_aai contenu argent
+  résultat aai contenu argent
+  résultat pu contenu argent
+  résultat ps contenu argent
+  résultat pr contenu argent
+  résultat qr contenu argent
+```
+
+```catala
+champ d'application DéclarationMensuelle:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Rcm2777_2026_declaration.DéclarationMensuelle avec {
+      -- paiements: paiements
+    }) sinon Absent
+  définition base_ab égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_ab
+    -- Absent: impossible
+  définition ab égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ab
+    -- Absent: impossible
+  définition base_ea égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_ea
+    -- Absent: impossible
+  définition ea égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ea
+    -- Absent: impossible
+  définition il égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.il
+    -- Absent: impossible
+  définition op égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.op
+    -- Absent: impossible
+  définition base_qg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qg
+    -- Absent: impossible
+  définition qg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.qg
+    -- Absent: impossible
+  définition base_qi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qi
+    -- Absent: impossible
+  définition qi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.qi
+    -- Absent: impossible
+  définition pq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.pq
+    -- Absent: impossible
+  définition base_qh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_qh
+    -- Absent: impossible
+  définition qh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.qh
+    -- Absent: impossible
+  définition pg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.pg
+    -- Absent: impossible
+  définition base_aac égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aac
+    -- Absent: impossible
+  définition aac égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.aac
+    -- Absent: impossible
+  définition base_aai égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.base_aai
+    -- Absent: impossible
+  définition aai égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.aai
+    -- Absent: impossible
+  définition pu égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.pu
+    -- Absent: impossible
+  définition ps égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ps
+    -- Absent: impossible
+  définition pr égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.pr
+    -- Absent: impossible
+  définition qr égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.qr
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat d_2026 contenu Déclaration
+  résultat m_2026 contenu Rcm2777_2026_declaration.Déclaration
+
+champ d'application TestDéclaration:
+  définition d_2026 égal à résultat de Déclaration avec {
+    -- millésime: 2026
+    -- mois_déclaré: |2026-06-30|
+    -- ligne_servie: Rcm2777_declaration_types.Déclaration2777.Mensuelle
+    -- paiements: [Rcm2777_declaration_types.Paiement { -- nature: Rcm2777_declaration_types.NatureDuPaiement.RevenusDistribués -- date_paiement: |2026-06-30| -- base_prélèvement: 30 000 000 € -- base_contributions: 30 000 000 € }]
+    -- bases: [Rcm2777_declaration_types.BaseDeLigne { -- ligne: Rcm2777_declaration_types.LigneÀTaux.AB -- base: 30 000 000 € }]
+    -- cadre_5: [Rcm2777_declaration_types.BénéficesDeSociétéÉtrangère { -- ligne: Rcm2777_declaration_types.LigneDuCadre5.CQ -- a: 30 000 000 € -- b: 30 000 000 € -- c: 30 000 000 € -- d: 30 000 000 € -- taux_conventionnel: 0,5 }]
+    -- retenues_conventionnelles: [Rcm2777_declaration_types.RetenueConventionnelle { -- personne_physique: vrai -- taux: 0,5 -- base: 30 000 000 € }]
+    -- montant_hl: 30 000 000 €
+    -- montant_hj: 30 000 000 €
+    -- montant_jk: 30 000 000 €
+    -- régularisations_5000: [Rcm2777_declaration_types.RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-06-30| -- hors_pfu: 30 000 000 € -- pfu: 30 000 000 € }]
+    -- montant_mm: 30 000 000 €
+    -- montant_np: 30 000 000 €
+    -- montant_nq: 30 000 000 €
+    -- base_ry: 30 000 000 €
+    -- base_aba: 30 000 000 €
+    -- base_abb: 30 000 000 €
+    -- base_abc: 30 000 000 €
+    -- base_abd: 30 000 000 €
+    -- versé_ry: 30 000 000 €
+    -- versé_aba: 30 000 000 €
+    -- versé_abb: 30 000 000 €
+    -- versé_abc: 30 000 000 €
+    -- versé_abd: 30 000 000 €
+    -- crédit_tc: 30 000 000 €
+    -- demande: Rcm2777_declaration_types.DemandeSurCrédit.AucuneDemande
+  }
+  définition m_2026 égal à résultat de Rcm2777_2026_declaration.Déclaration avec {
+    -- mois_déclaré: |2026-06-30|
+    -- ligne_servie: Rcm2777_declaration_types.Déclaration2777.Mensuelle
+    -- paiements: [Rcm2777_declaration_types.Paiement { -- nature: Rcm2777_declaration_types.NatureDuPaiement.RevenusDistribués -- date_paiement: |2026-06-30| -- base_prélèvement: 30 000 000 € -- base_contributions: 30 000 000 € }]
+    -- bases: [Rcm2777_declaration_types.BaseDeLigne { -- ligne: Rcm2777_declaration_types.LigneÀTaux.AB -- base: 30 000 000 € }]
+    -- cadre_5: [Rcm2777_declaration_types.BénéficesDeSociétéÉtrangère { -- ligne: Rcm2777_declaration_types.LigneDuCadre5.CQ -- a: 30 000 000 € -- b: 30 000 000 € -- c: 30 000 000 € -- d: 30 000 000 € -- taux_conventionnel: 0,5 }]
+    -- retenues_conventionnelles: [Rcm2777_declaration_types.RetenueConventionnelle { -- personne_physique: vrai -- taux: 0,5 -- base: 30 000 000 € }]
+    -- montant_hl: 30 000 000 €
+    -- montant_hj: 30 000 000 €
+    -- montant_jk: 30 000 000 €
+    -- régularisations_5000: [Rcm2777_declaration_types.RégularisationAuTitreDesFormulaires5000 { -- mois_de_versement: |2026-06-30| -- hors_pfu: 30 000 000 € -- pfu: 30 000 000 € }]
+    -- montant_mm: 30 000 000 €
+    -- montant_np: 30 000 000 €
+    -- montant_nq: 30 000 000 €
+    -- base_ry: 30 000 000 €
+    -- base_aba: 30 000 000 €
+    -- base_abb: 30 000 000 €
+    -- base_abc: 30 000 000 €
+    -- base_abd: 30 000 000 €
+    -- versé_ry: 30 000 000 €
+    -- versé_aba: 30 000 000 €
+    -- versé_abb: 30 000 000 €
+    -- versé_abc: 30 000 000 €
+    -- versé_abd: 30 000 000 €
+    -- crédit_tc: 30 000 000 €
+    -- demande: Rcm2777_declaration_types.DemandeSurCrédit.AucuneDemande
+  }
+  assertion d_2026.acompte_au_15_octobre = m_2026.acompte_au_15_octobre
+  assertion d_2026.base_ab = m_2026.base_ab
+  assertion d_2026.ligne_ab = m_2026.ligne_ab
+  assertion d_2026.base_co = m_2026.base_co
+  assertion d_2026.ligne_co = m_2026.ligne_co
+  assertion d_2026.base_dc = m_2026.base_dc
+  assertion d_2026.ligne_dc = m_2026.ligne_dc
+  assertion d_2026.base_de = m_2026.base_de
+  assertion d_2026.ligne_de = m_2026.ligne_de
+  assertion d_2026.base_df = m_2026.base_df
+  assertion d_2026.ligne_df = m_2026.ligne_df
+  assertion d_2026.base_dk = m_2026.base_dk
+  assertion d_2026.ligne_dk = m_2026.ligne_dk
+  assertion d_2026.base_dg = m_2026.base_dg
+  assertion d_2026.ligne_dg = m_2026.ligne_dg
+  assertion d_2026.base_dh = m_2026.base_dh
+  assertion d_2026.ligne_dh = m_2026.ligne_dh
+  assertion d_2026.base_di = m_2026.base_di
+  assertion d_2026.ligne_di = m_2026.ligne_di
+  assertion d_2026.base_dl = m_2026.base_dl
+  assertion d_2026.ligne_dl = m_2026.ligne_dl
+  assertion d_2026.base_dp = m_2026.base_dp
+  assertion d_2026.ligne_dp = m_2026.ligne_dp
+  assertion d_2026.base_dq = m_2026.base_dq
+  assertion d_2026.ligne_dq = m_2026.ligne_dq
+  assertion d_2026.base_dd = m_2026.base_dd
+  assertion d_2026.ligne_dd = m_2026.ligne_dd
+  assertion d_2026.base_do = m_2026.base_do
+  assertion d_2026.ligne_do = m_2026.ligne_do
+  assertion d_2026.base_ea = m_2026.base_ea
+  assertion d_2026.ligne_ea = m_2026.ligne_ea
+  assertion d_2026.base_cl = m_2026.base_cl
+  assertion d_2026.ligne_cl = m_2026.ligne_cl
+  assertion d_2026.base_gh = m_2026.base_gh
+  assertion d_2026.ligne_gh = m_2026.ligne_gh
+  assertion d_2026.base_gi = m_2026.base_gi
+  assertion d_2026.ligne_gi = m_2026.ligne_gi
+  assertion d_2026.base_ha = m_2026.base_ha
+  assertion d_2026.ligne_ha = m_2026.ligne_ha
+  assertion d_2026.base_hf = m_2026.base_hf
+  assertion d_2026.ligne_hf = m_2026.ligne_hf
+  assertion d_2026.base_hk = m_2026.base_hk
+  assertion d_2026.ligne_hk = m_2026.ligne_hk
+  assertion d_2026.base_hd = m_2026.base_hd
+  assertion d_2026.ligne_hd = m_2026.ligne_hd
+  assertion d_2026.base_he = m_2026.base_he
+  assertion d_2026.ligne_he = m_2026.ligne_he
+  assertion d_2026.base_pp = m_2026.base_pp
+  assertion d_2026.ligne_pp = m_2026.ligne_pp
+  assertion d_2026.base_pw = m_2026.base_pw
+  assertion d_2026.ligne_pw = m_2026.ligne_pw
+  assertion d_2026.base_pn = m_2026.base_pn
+  assertion d_2026.ligne_pn = m_2026.ligne_pn
+  assertion d_2026.base_qe = m_2026.base_qe
+  assertion d_2026.ligne_qe = m_2026.ligne_qe
+  assertion d_2026.base_qg = m_2026.base_qg
+  assertion d_2026.ligne_qg = m_2026.ligne_qg
+  assertion d_2026.base_qi = m_2026.base_qi
+  assertion d_2026.ligne_qi = m_2026.ligne_qi
+  assertion d_2026.base_py = m_2026.base_py
+  assertion d_2026.ligne_py = m_2026.ligne_py
+  assertion d_2026.base_qa = m_2026.base_qa
+  assertion d_2026.ligne_qa = m_2026.ligne_qa
+  assertion d_2026.base_qb = m_2026.base_qb
+  assertion d_2026.ligne_qb = m_2026.ligne_qb
+  assertion d_2026.base_qc = m_2026.base_qc
+  assertion d_2026.ligne_qc = m_2026.ligne_qc
+  assertion d_2026.base_qd = m_2026.base_qd
+  assertion d_2026.ligne_qd = m_2026.ligne_qd
+  assertion d_2026.base_pr = m_2026.base_pr
+  assertion d_2026.ligne_pr = m_2026.ligne_pr
+  assertion d_2026.base_pf = m_2026.base_pf
+  assertion d_2026.ligne_pf = m_2026.ligne_pf
+  assertion d_2026.base_qf = m_2026.base_qf
+  assertion d_2026.ligne_qf = m_2026.ligne_qf
+  assertion d_2026.base_qh = m_2026.base_qh
+  assertion d_2026.ligne_qh = m_2026.ligne_qh
+  assertion d_2026.base_aaa = m_2026.base_aaa
+  assertion d_2026.ligne_aaa = m_2026.ligne_aaa
+  assertion d_2026.base_aab = m_2026.base_aab
+  assertion d_2026.ligne_aab = m_2026.ligne_aab
+  assertion d_2026.base_aac = m_2026.base_aac
+  assertion d_2026.ligne_aac = m_2026.ligne_aac
+  assertion d_2026.base_aad = m_2026.base_aad
+  assertion d_2026.ligne_aad = m_2026.ligne_aad
+  assertion d_2026.base_aae = m_2026.base_aae
+  assertion d_2026.ligne_aae = m_2026.ligne_aae
+  assertion d_2026.base_aaf = m_2026.base_aaf
+  assertion d_2026.ligne_aaf = m_2026.ligne_aaf
+  assertion d_2026.base_aag = m_2026.base_aag
+  assertion d_2026.ligne_aag = m_2026.ligne_aag
+  assertion d_2026.base_aah = m_2026.base_aah
+  assertion d_2026.ligne_aah = m_2026.ligne_aah
+  assertion d_2026.base_aai = m_2026.base_aai
+  assertion d_2026.ligne_aai = m_2026.ligne_aai
+  assertion d_2026.base_cq = m_2026.base_cq
+  assertion d_2026.ligne_cq = m_2026.ligne_cq
+  assertion d_2026.base_cz = m_2026.base_cz
+  assertion d_2026.ligne_cz = m_2026.ligne_cz
+  assertion d_2026.base_cc = m_2026.base_cc
+  assertion d_2026.ligne_cc = m_2026.ligne_cc
+  assertion d_2026.base_cy = m_2026.base_cy
+  assertion d_2026.ligne_cy = m_2026.ligne_cy
+  assertion d_2026.retenues_conventionnelles_calculées = m_2026.retenues_conventionnelles_calculées
+  assertion d_2026.ligne_hg = m_2026.ligne_hg
+  assertion d_2026.ligne_hh = m_2026.ligne_hh
+  assertion d_2026.ligne_hi = m_2026.ligne_hi
+  assertion d_2026.ligne_hl = m_2026.ligne_hl
+  assertion d_2026.ligne_hj = m_2026.ligne_hj
+  assertion d_2026.ligne_il = m_2026.ligne_il
+  assertion d_2026.ligne_jk = m_2026.ligne_jk
+  assertion d_2026.régularisations_5000_c = m_2026.régularisations_5000_c
+  assertion d_2026.ligne_ky = m_2026.ligne_ky
+  assertion d_2026.ligne_kx = m_2026.ligne_kx
+  assertion d_2026.ligne_lm = m_2026.ligne_lm
+  assertion d_2026.ligne_mm = m_2026.ligne_mm
+  assertion d_2026.ligne_np = m_2026.ligne_np
+  assertion d_2026.ligne_nq = m_2026.ligne_nq
+  assertion d_2026.ligne_op = m_2026.ligne_op
+  assertion d_2026.ligne_pq = m_2026.ligne_pq
+  assertion d_2026.ligne_ps = m_2026.ligne_ps
+  assertion d_2026.ligne_pg = m_2026.ligne_pg
+  assertion d_2026.ligne_pu = m_2026.ligne_pu
+  assertion d_2026.taux_global_ancien = m_2026.taux_global_ancien
+  assertion d_2026.taux_global_nouveau = m_2026.taux_global_nouveau
+  assertion d_2026.base_ry_arrondie = m_2026.base_ry_arrondie
+  assertion d_2026.ligne_ry = m_2026.ligne_ry
+  assertion d_2026.base_aba_arrondie = m_2026.base_aba_arrondie
+  assertion d_2026.ligne_aba = m_2026.ligne_aba
+  assertion d_2026.base_abb_arrondie = m_2026.base_abb_arrondie
+  assertion d_2026.ligne_abb = m_2026.ligne_abb
+  assertion d_2026.base_abc_arrondie = m_2026.base_abc_arrondie
+  assertion d_2026.ligne_abc = m_2026.ligne_abc
+  assertion d_2026.base_abd_arrondie = m_2026.base_abd_arrondie
+  assertion d_2026.ligne_abd = m_2026.ligne_abd
+  assertion d_2026.ligne_se = m_2026.ligne_se
+  assertion d_2026.ligne_si = m_2026.ligne_si
+  assertion d_2026.ligne_tj = m_2026.ligne_tj
+  assertion d_2026.ligne_tc = m_2026.ligne_tc
+  assertion d_2026.ligne_sf = m_2026.ligne_sf
+  assertion d_2026.ligne_tg = m_2026.ligne_tg
+  assertion d_2026.ligne_qr = m_2026.ligne_qr
+  assertion d_2026.crédit = m_2026.crédit
+  assertion d_2026.report_possible = m_2026.report_possible
+  assertion d_2026.ligne_qt = m_2026.ligne_qt
+  assertion d_2026.ligne_qs = m_2026.ligne_qs
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationMensuelle:
+  résultat d_2026 contenu DéclarationMensuelle
+  résultat m_2026 contenu Rcm2777_2026_declaration.DéclarationMensuelle
+
+champ d'application TestDéclarationMensuelle:
+  définition d_2026 égal à résultat de DéclarationMensuelle avec {
+    -- millésime: 2026
+    -- paiements: [Rcm2777_declaration_types.Paiement { -- nature: Rcm2777_declaration_types.NatureDuPaiement.RevenusDistribués -- date_paiement: |2026-06-30| -- base_prélèvement: 30 000 000 € -- base_contributions: 30 000 000 € }]
+  }
+  définition m_2026 égal à résultat de Rcm2777_2026_declaration.DéclarationMensuelle avec {
+    -- paiements: [Rcm2777_declaration_types.Paiement { -- nature: Rcm2777_declaration_types.NatureDuPaiement.RevenusDistribués -- date_paiement: |2026-06-30| -- base_prélèvement: 30 000 000 € -- base_contributions: 30 000 000 € }]
+  }
+  assertion d_2026.base_ab = m_2026.base_ab
+  assertion d_2026.ab = m_2026.ab
+  assertion d_2026.base_ea = m_2026.base_ea
+  assertion d_2026.ea = m_2026.ea
+  assertion d_2026.il = m_2026.il
+  assertion d_2026.op = m_2026.op
+  assertion d_2026.base_qg = m_2026.base_qg
+  assertion d_2026.qg = m_2026.qg
+  assertion d_2026.base_qi = m_2026.base_qi
+  assertion d_2026.qi = m_2026.qi
+  assertion d_2026.pq = m_2026.pq
+  assertion d_2026.base_qh = m_2026.base_qh
+  assertion d_2026.qh = m_2026.qh
+  assertion d_2026.pg = m_2026.pg
+  assertion d_2026.base_aac = m_2026.base_aac
+  assertion d_2026.aac = m_2026.aac
+  assertion d_2026.base_aai = m_2026.base_aai
+  assertion d_2026.aai = m_2026.aai
+  assertion d_2026.pu = m_2026.pu
+  assertion d_2026.ps = m_2026.ps
+  assertion d_2026.pr = m_2026.pr
+  assertion d_2026.qr = m_2026.qr
+```
