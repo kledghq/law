@@ -1,5 +1,7 @@
 > Module Cgi_298_sexdecies_g
 
+> Usage de Cgian4_41_nonies
+
 ## Code général des impôts, article 298 sexdecies G
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; IX : Services fournis par voie électronique ; B : Régime particulier applicable aux ventes à distance intracommunautaires de biens, aux livraisons de biens effectuées dans un Etat membre par des interfaces électroniques facilitant ces livraisons et aux services fournis par des assujettis établis sur le territoire de l'Union européenne, mais non dans l'Etat membre de consommation_
@@ -21,6 +23,12 @@ champs :
 - ModificationDéclaration (VI, à compter du 1er juillet 2021) : la dernière
   date à laquelle une déclaration ultérieure peut modifier une déclaration
   déposée, trois ans après la date à laquelle celle-ci devait être déposée.
+- DélaiDePaiement : le dernier jour pour acquitter la taxe d'une période,
+  « au plus tard à l'expiration du délai dans lequel la déclaration doit
+  être déposée » (VIII à compter du 1er juillet 2021 ; jusque-là, le V
+  rendait applicable le 7 de l'article 298 sexdecies F, qui disait de même),
+  ce délai étant celui de l'article 41 nonies de l'annexe IV (module
+  Cgian4_41_nonies, champ DélaiDeDépôt).
 
 Lectures retenues. Le délai de dépôt de la déclaration n'est pas dans ce
 texte (article 369 septies de la directive 2006/112/CE, avant la fin du mois
@@ -85,6 +93,13 @@ déclaration champ d'application ModificationDéclaration:
   résultat modification_prévue contenu booléen
   résultat date_limite_modification contenu date
   résultat dans_le_délai contenu booléen
+déclaration champ d'application DélaiDePaiement:
+  # Dernier jour de la période de la déclaration.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Dernier jour du paiement ; Absent quand aucun délai de dépôt n'est tenu.
+  résultat dernier_jour contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -367,6 +382,22 @@ champ d'application ModificationDéclaration:
     modification_prévue et date_appréciation <= date_limite_modification
 ```
 
+```catala
+champ d'application DélaiDePaiement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # VIII : « acquitte la taxe sur la valeur ajoutée [...] au plus tard à
+  # l'expiration du délai dans lequel la déclaration doit être déposée » ;
+  # version de 2015 : V, qui rend applicable le 7 de l'article 298
+  # sexdecies F, dans les mêmes termes.
+  définition dernier_jour égal à
+    si non applicable alors Absent
+    sinon (résultat de Cgian4_41_nonies.DélaiDeDépôt avec
+      { -- date_appréciation: date_appréciation }).dernier_jour
+```
+
 ### Tests
 
 ```catala
@@ -546,4 +577,32 @@ champ d'application TestModificationDéclaration:
   assertion bissextile.dans_le_délai
   assertion non version_2015.modification_prévue
   assertion non version_2015.dans_le_délai
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélaiDePaiement:
+  résultat t4_2026 contenu DélaiDePaiement
+  résultat t1_2027 contenu DélaiDePaiement
+  résultat t1_2021 contenu DélaiDePaiement
+  résultat t3_2021 contenu DélaiDePaiement
+  résultat avant contenu DélaiDePaiement
+
+champ d'application TestDélaiDePaiement:
+  définition t4_2026 égal à résultat de DélaiDePaiement avec
+    { -- date_appréciation: |2026-12-31| }
+  définition t1_2027 égal à résultat de DélaiDePaiement avec
+    { -- date_appréciation: |2027-03-31| }
+  # Version de 2015 : vingt jours après la période.
+  définition t1_2021 égal à résultat de DélaiDePaiement avec
+    { -- date_appréciation: |2021-03-31| }
+  définition t3_2021 égal à résultat de DélaiDePaiement avec
+    { -- date_appréciation: |2021-09-30| }
+  définition avant égal à résultat de DélaiDePaiement avec
+    { -- date_appréciation: |2014-12-31| }
+  assertion t4_2026.dernier_jour = Présent contenu |2027-01-31|
+  assertion t1_2027.dernier_jour = Présent contenu |2027-04-30|
+  assertion t1_2021.dernier_jour = Présent contenu |2021-04-20|
+  assertion t3_2021.dernier_jour = Présent contenu |2021-10-31|
+  assertion non avant.applicable et avant.dernier_jour = Absent
 ```
