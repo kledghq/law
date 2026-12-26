@@ -8,6 +8,53 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.57.0 - 2026-12-26
+
+### Added
+
+- Benefits in kind (arrêté du 25 février 2025): `Arrete_2025_02_25_254024_1.avantageNourritureDuMois`
+  (the meals of a month, the employee's contribution deducted, the canteen
+  rule of the administration's doctrine); a `mensuel` result (the twelfth of
+  the yearly amount) on `AvantageVehicule` and `AvantageOutilsNtic`.
+- `Cgi_299_quater.tgapALaDate`: the TGAP of a list of operations, with each
+  line's amount, the total and the minimum. `Cibs_l433_56` and
+  `Cibs_l433_85.taxeDesOperations`: the waste tax of a list of operations.
+- 2065-bis cadre J: the long-term capital losses rounded to the euro.
+- One-stop shop (OSS) payment deadline: `Ordonnance_2025_1247_49.paiementGuichetUnique`,
+  CGI 298 sexdecies G until 2026-12-31, CIBS L217-3 (new) from 2027-01-01.
+- `indexe` on `Cibs_l162_4`, `Cibs_l162_5` and `Cgi_302_septies_a.seuilsDuRegime`:
+  whether the threshold is a revised value of A162-7.
+- `Cgian4_39.lieuDuCodePostal` and `Cibs_a161_29.lieuDuCodePostal`: Paris
+  and the inner ring from a postal code.
+- `Cgi_260.optionLocationNue` and the case `LocationDeTerrainNonAmenage`
+  of `Ordonnance_2025_1247_49.exoneration`.
+- `moment` and `acompteExigible` on `Ordonnance_2025_1247_49.exigibiliteIntracommunautaire`
+  (CGI 269, 2, d; CIBS L214-3).
+- `Cibs_l223_42.traitementDeLaTaxeResiduelle`: what becomes of the residual
+  tax of a capital good under L223-38 to L223-42.
+- `Ccom_r123_221.numeroDeLEtablissement`: a SIRET is its SIREN followed by
+  the establishment number.
+- `Lpf_a47_a_1.dateAAAAMMJJ` and `valeurNumerique(...).montantAuCentime`
+  (FEC dates and amounts).
+- `@kledg/law/plan-comptable`: `PCG_CLASS_8_NAME` and `PCG_CLASS_8_ACCOUNTS`
+  (PCG art. 1111-1, 1231-80, 1231-88, 1231-89).
+
+### Changed
+
+- New assertions, which throw a `CatalaError` on input the texts exclude:
+  a filing day outside 15 to 24 (`Cibs_a161_28`), negative CO2 emissions or
+  power (`Cibs_l421_120`, `L421_121`, `L421_122`, `L421_125`), a negative
+  amount to round (`Cgi_1724`), a CES rate outside 0 to 41.2 % on the 2572
+  of 2026, a postal code that is not five digits, negative meal counts or
+  contributions, negative FEC number parts.
+- `Cgi_1586_septies` rounds a negative value added by its absolute value
+  (same result as before, now through `Cgi_1724`).
+
+### Fixed
+
+- Six test scopes of `Lpf_a47_a_1` sat outside a code block and never ran;
+  they now run.
+
 ## 0.56.1 - 2026-12-26
 
 ### Fixed
