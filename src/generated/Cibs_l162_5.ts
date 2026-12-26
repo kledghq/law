@@ -19,61 +19,74 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as cibsA162_7 from "./Cibs_a162_7.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 38, 12, 38, 17, ["Code des impositions sur les biens et services, article L162-5"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 57, 12, 57, 23, ["Code des impositions sur les biens et services, article L162-5"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 58, 12, 58, 17, ["Code des impositions sur les biens et services, article L162-5"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 59, 12, 59, 29, ["Code des impositions sur les biens et services, article L162-5"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 67, 27, 67, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 72, 22, 72, 42, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 40, 12, 40, 17, ["Code des impositions sur les biens et services, article L162-5"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 59, 12, 59, 23, ["Code des impositions sur les biens et services, article L162-5"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 60, 12, 60, 17, ["Code des impositions sur les biens et services, article L162-5"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 63, 12, 63, 18, ["Code des impositions sur les biens et services, article L162-5"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 64, 12, 64, 29, ["Code des impositions sur les biens et services, article L162-5"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 72, 27, 72, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
 const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 77, 22, 77, 42, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
 const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 82, 22, 82, 42, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 89, 22, 89, 32, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 155, 5, 156, 57, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 158, 29, 159, 64, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 161, 33, 161, 37, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 162, 27, 162, 30, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 167, 10, 167, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 168, 22, 168, 26, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 172, 10, 172, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 174, 5, 176, 25, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 182, 10, 182, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 182, 59, 182, 66, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 183, 22, 183, 26, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 187, 10, 187, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 187, 59, 187, 66, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 189, 5, 191, 45, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 190, 35, 190, 42, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 191, 16, 191, 23, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 195, 5, 195, 62, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 225, 12, 225, 17, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 229, 5, 230, 52, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 231, 3, 231, 40, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 237, 12, 237, 17, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 241, 5, 242, 52, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 243, 3, 243, 40, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 247, 12, 247, 20, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 248, 12, 248, 21, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 251, 30, 256, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 257, 31, 262, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 263, 3, 263, 63, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 264, 3, 264, 39, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 265, 3, 265, 40, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 266, 3, 266, 44, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 270, 12, 270, 19, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 271, 12, 271, 19, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 272, 12, 272, 17, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 275, 29, 280, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 281, 29, 286, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 288, 27, 293, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 294, 3, 294, 67, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 295, 3, 295, 71, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 296, 3, 296, 69, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 300, 12, 300, 19, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 301, 12, 301, 22, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 306, 29, 311, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 312, 32, 317, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 318, 3, 318, 69, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
-const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 319, 3, 319, 39, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 87, 22, 87, 42, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 94, 22, 94, 32, ["Texte applicable", "Code des impositions sur les biens et services, article L162-5"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 160, 5, 161, 57, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 163, 29, 164, 64, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 166, 33, 166, 37, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 167, 27, 167, 30, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 172, 10, 172, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 173, 22, 173, 26, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 177, 10, 177, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 179, 5, 181, 25, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 187, 10, 187, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 187, 59, 187, 66, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 188, 22, 188, 26, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 192, 10, 192, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 192, 59, 192, 66, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 194, 5, 196, 45, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 195, 35, 195, 42, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 196, 16, 196, 23, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 201, 5, 201, 72, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 201, 10, 201, 15, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 201, 59, 201, 66, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 205, 5, 205, 62, ["Version du 2025-03-01 au 2027-01-01", "Code des impositions sur les biens et services, article L162-5"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 235, 12, 235, 17, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 239, 5, 240, 52, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 241, 3, 241, 40, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 247, 12, 247, 17, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 251, 5, 252, 52, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 253, 3, 253, 40, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 257, 12, 257, 20, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 258, 12, 258, 21, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 261, 30, 266, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 267, 31, 272, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 273, 3, 273, 63, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 274, 3, 274, 39, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 275, 3, 275, 32, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 276, 3, 276, 40, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 277, 3, 277, 44, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 281, 12, 281, 19, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 282, 12, 282, 19, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 283, 12, 283, 17, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 286, 29, 291, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 292, 29, 297, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 299, 27, 304, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 305, 3, 305, 67, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 306, 3, 306, 71, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 307, 3, 307, 69, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 308, 3, 308, 61, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 312, 12, 312, 19, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 313, 12, 313, 22, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 318, 29, 323, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 324, 32, 329, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 330, 3, 330, 69, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 331, 3, 331, 39, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 332, 3, 332, 56, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 338, 12, 338, 18, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 339, 12, 339, 18, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 343, 28, 348, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 349, 28, 354, 4, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 355, 3, 355, 48, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
+const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr", 356, 3, 356, 56, ["Tests", "Code des impositions sur les biens et services, article L162-5"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -102,6 +115,7 @@ export interface TexteApplicable {
 export interface ConditionAnneeEnCours {
   readonly seuilConnu: boolean;
   readonly seuil: R.Money;
+  readonly indexe: boolean;
   readonly conditionRemplie: boolean;
 }
 
@@ -127,6 +141,11 @@ export interface TestIndexes {
 export interface TestSeuilInconnu {
   readonly en2024: ConditionAnneeEnCours;
   readonly debut2026: ConditionAnneeEnCours;
+}
+
+export interface TestIndexeALaFin {
+  readonly veille: ConditionAnneeEnCours;
+  readonly abroge: ConditionAnneeEnCours;
 }
 
 export interface TexteApplicableIn {
@@ -155,7 +174,10 @@ export interface TestIndexesIn {
 export interface TestSeuilInconnuIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54];
+export interface TestIndexeALaFinIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -169,13 +191,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte11__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
+    texte11__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
   } else {
      texte11__1 = R.absent;
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 3, 1)) >= 0)) {
-      texte11 = R.present([R.inj("Cibsl1625_2025_03_01", R.UNIT, 3), loc[7]] as const);
+      texte11 = R.present([R.inj("Cibsl1625_2025_03_01", R.UNIT, 3), loc[8]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -186,7 +208,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2024, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cibsl1625_2024_01_01", R.UNIT, 2), loc[6]] as const);
+      texte1__1 = R.present([R.inj("Cibsl1625_2024_01_01", R.UNIT, 2), loc[7]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -197,7 +219,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cibsl1625_2022_01_01", R.UNIT, 1), loc[5]] as const);
+      texte1 = R.present([R.inj("Cibsl1625_2022_01_01", R.UNIT, 1), loc[6]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -207,7 +229,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -257,6 +279,11 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
   let seuil12__3!: R.Money;
   let seuil123!: cibsA162_7.SeuilsIndexes;
   let seuil1__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let indexe!: boolean;
+  let indexe__1!: boolean;
+  let indexe1!: Texte;
+  let indexe__2!: cibsA162_7.SeuilsIndexes;
+  let indexe__3!: R.Option<readonly [boolean, R.SourcePosition]>;
   let conditionRemplie!: boolean;
   let conditionRemplie__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   dateAppreciation = conditionAnneeEnCoursIn.dateAppreciationIn;
@@ -265,12 +292,12 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
   montantOperationsAnneeEnCours = conditionAnneeEnCoursIn.montantOperationsAnneeEnCoursIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[9]] as const);
+  texte = R.present([result1.texte, loc[10]] as const);
   result__1 = cibsA162_7.seuilsIndexes({ dateAppreciationIn: dateAppreciation, anneeIn: annee });
   result1__1 = { fixes: result__1.fixes, venteAnneePrecedente: result__1.venteAnneePrecedente, venteAnneeEnCours: result__1.venteAnneeEnCours, autresAnneePrecedente: result__1.autresAnneePrecedente, autresAnneeEnCours: result__1.autresAnneeEnCours };
-  indexes = R.present([result1__1, loc[10]] as const);
+  indexes = R.present([result1__1, loc[11]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -289,20 +316,20 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
     seuilConnu11 = false;
   }
   if (indexes.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[19]);
   }
   else if (indexes.tag === "Present") {
     arg = indexes.value;
     seuilConnu11__2 = arg[0];
   }
   if (((!seuilConnu11) && ((annee >= BigInt(2023)) && seuilConnu11__2.fixes))) {
-    seuilConnu1__1 = R.present([true, loc[19]] as const);
+    seuilConnu1__1 = R.present([true, loc[20]] as const);
   } else {
      seuilConnu1__1 = R.absent;
   }
   if (seuilConnu1__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[13]);
+      R.error("NoValue", loc[14]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -321,7 +348,7 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
       seuilConnu1__2 = false;
     }
     if (((!seuilConnu1__2) && ((annee >= BigInt(2020)) && (annee <= BigInt(2022))))) {
-      seuilConnu1 = R.present([true, loc[14]] as const);
+      seuilConnu1 = R.present([true, loc[15]] as const);
     } else {
        seuilConnu1 = R.absent;
     }
@@ -331,7 +358,7 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
     seuilConnu1 = R.present(x);
   }
   if (seuilConnu1.tag === "Absent") {
-    seuilConnu__1 = R.present([false, loc[11]] as const);
+    seuilConnu__1 = R.present([false, loc[12]] as const);
   }
   else if (seuilConnu1.tag === "Present") {
     x = seuilConnu1.value;
@@ -345,7 +372,7 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
     seuilConnu = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[16]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -370,12 +397,12 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
     else if (activite.tag === "Autres") {
       seuil1__2 = BigInt(27900000);
     }
-    seuil1 = R.present([seuil1__2, loc[16]] as const);
+    seuil1 = R.present([seuil1__2, loc[17]] as const);
   } else {
      seuil1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[21]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -394,7 +421,7 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
     seuil12 = false;
   }
   if (indexes.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[22]);
   }
   else if (indexes.tag === "Present") {
     arg = indexes.value;
@@ -403,7 +430,7 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
   if (((!seuil12) && ((annee >= BigInt(2023)) && seuil12__2.fixes))) {
     if (activite.tag === "VenteRestaurationLogement") {
       if (indexes.tag === "Absent") {
-        R.error("NoValue", loc[23]);
+        R.error("NoValue", loc[24]);
       }
       else if (indexes.tag === "Present") {
         arg = indexes.value;
@@ -413,7 +440,7 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
     }
     else if (activite.tag === "Autres") {
       if (indexes.tag === "Absent") {
-        R.error("NoValue", loc[24]);
+        R.error("NoValue", loc[25]);
       }
       else if (indexes.tag === "Present") {
         arg = indexes.value;
@@ -421,13 +448,13 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
       }
       seuil12__3 = seuil123.autresAnneeEnCours;
     }
-    seuil1__2 = R.present([seuil12__3, loc[22]] as const);
+    seuil1__2 = R.present([seuil12__3, loc[23]] as const);
   } else {
      seuil1__2 = R.absent;
   }
   seuil1__3 = R.handleExceptions([seuil1, seuil1__2]);
   if (seuil1__3.tag === "Absent") {
-    seuil__1 = R.present([BigInt(0), loc[12]] as const);
+    seuil__1 = R.present([BigInt(0), loc[13]] as const);
   }
   else if (seuil1__3.tag === "Present") {
     x = seuil1__3.value;
@@ -440,15 +467,49 @@ export function conditionAnneeEnCours(conditionAnneeEnCoursIn: ConditionAnneeEnC
     arg = seuil__1.value;
     seuil = arg[0];
   }
-  conditionRemplie__1 = R.present([(seuilConnu && (montantOperationsAnneeEnCours <= seuil)), loc[25]] as const);
-  if (conditionRemplie__1.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    indexe1 = arg[0];
+  }
+  if (indexe1.tag === "AucunTexte") {
+    indexe__1 = true;
+  }
+  else if (indexe1.tag === "Cibsl1625_2022_01_01") {
+    indexe__1 = false;
+  }
+  else if (indexe1.tag === "Cibsl1625_2024_01_01") {
+    indexe__1 = false;
+  }
+  else if (indexe1.tag === "Cibsl1625_2025_03_01") {
+    indexe__1 = false;
+  }
+  if (indexes.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (indexes.tag === "Present") {
+    arg = indexes.value;
+    indexe__2 = arg[0];
+  }
+  indexe__3 = R.present([((!indexe__1) && ((annee >= BigInt(2023)) && indexe__2.fixes)), loc[26]] as const);
+  if (indexe__3.tag === "Absent") {
     R.error("NoValue", loc[3]);
+  }
+  else if (indexe__3.tag === "Present") {
+    arg = indexe__3.value;
+    indexe = arg[0];
+  }
+  conditionRemplie__1 = R.present([(seuilConnu && (montantOperationsAnneeEnCours <= seuil)), loc[29]] as const);
+  if (conditionRemplie__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
   }
   else if (conditionRemplie__1.tag === "Present") {
     arg = conditionRemplie__1.value;
     conditionRemplie = arg[0];
   }
-  return { seuilConnu: seuilConnu, seuil: seuil, conditionRemplie: conditionRemplie };
+  return { seuilConnu: seuilConnu, seuil: seuil, indexe: indexe, conditionRemplie: conditionRemplie };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -460,9 +521,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[27]] as const);
+  texte__1 = R.present([result1.texte, loc[31]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[30]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -482,7 +543,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[32]);
   }
   return { texte: texte };
 }
@@ -496,9 +557,9 @@ export function testApres(testApresIn: TestApresIn): TestApres {
   let testApres__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2027, 1, 1) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[30]] as const);
+  texte__1 = R.present([result1.texte, loc[34]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -518,7 +579,7 @@ export function testApres(testApresIn: TestApresIn): TestApres {
   }
   if ((!testApres__1)) {
     texte;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[35]);
   }
   return { texte: texte };
 }
@@ -534,20 +595,20 @@ export function test2022(test2022In: Test2022In): Test2022 {
   let result1__1!: ConditionAnneeEnCours;
   let auDessus__1!: R.Option<readonly [ConditionAnneeEnCours, R.SourcePosition]>;
   result = conditionAnneeEnCours({ dateAppreciationIn: R.date(2022, 6, 30), anneeIn: BigInt(2022), activiteIn: R.inj("VenteRestaurationLogement", R.UNIT, 0), montantOperationsAnneeEnCoursIn: BigInt(90100000) });
-  result1 = { seuilConnu: result.seuilConnu, seuil: result.seuil, conditionRemplie: result.conditionRemplie };
-  auSeuil__1 = R.present([result1, loc[34]] as const);
+  result1 = { seuilConnu: result.seuilConnu, seuil: result.seuil, indexe: result.indexe, conditionRemplie: result.conditionRemplie };
+  auSeuil__1 = R.present([result1, loc[38]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[36]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
     auSeuil = arg[0];
   }
   result__1 = conditionAnneeEnCours({ dateAppreciationIn: R.date(2022, 6, 30), anneeIn: BigInt(2022), activiteIn: R.inj("Autres", R.UNIT, 1), montantOperationsAnneeEnCoursIn: (BigInt(27900000) + BigInt(1)) });
-  result1__1 = { seuilConnu: result__1.seuilConnu, seuil: result__1.seuil, conditionRemplie: result__1.conditionRemplie };
-  auDessus__1 = R.present([result1__1, loc[35]] as const);
+  result1__1 = { seuilConnu: result__1.seuilConnu, seuil: result__1.seuil, indexe: result__1.indexe, conditionRemplie: result__1.conditionRemplie };
+  auDessus__1 = R.present([result1__1, loc[39]] as const);
   if (auDessus__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[37]);
   }
   else if (auDessus__1.tag === "Present") {
     arg = auDessus__1.value;
@@ -555,19 +616,23 @@ export function test2022(test2022In: Test2022In): Test2022 {
   }
   if ((!(auSeuil.seuilConnu && (auSeuil.seuil === BigInt(90100000))))) {
     auSeuil;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!auSeuil.conditionRemplie)) {
     auSeuil;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!(!auSeuil.indexe))) {
+    auSeuil;
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(auDessus.seuil === BigInt(27900000)))) {
     auDessus;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(!auDessus.conditionRemplie))) {
     auDessus;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[44]);
   }
   return { auSeuil: auSeuil, auDessus: auDessus };
 }
@@ -587,30 +652,30 @@ export function testIndexes(testIndexesIn: TestIndexesIn): TestIndexes {
   let result1__2!: ConditionAnneeEnCours;
   let grand__1!: R.Option<readonly [ConditionAnneeEnCours, R.SourcePosition]>;
   result = conditionAnneeEnCours({ dateAppreciationIn: R.date(2025, 6, 30), anneeIn: BigInt(2025), activiteIn: R.inj("VenteRestaurationLogement", R.UNIT, 0), montantOperationsAnneeEnCoursIn: BigInt(92500000) });
-  result1 = { seuilConnu: result.seuilConnu, seuil: result.seuil, conditionRemplie: result.conditionRemplie };
-  en2025__1 = R.present([result1, loc[43]] as const);
+  result1 = { seuilConnu: result.seuilConnu, seuil: result.seuil, indexe: result.indexe, conditionRemplie: result.conditionRemplie };
+  en2025__1 = R.present([result1, loc[48]] as const);
   if (en2025__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[45]);
   }
   else if (en2025__1.tag === "Present") {
     arg = en2025__1.value;
     en2025 = arg[0];
   }
   result__1 = conditionAnneeEnCours({ dateAppreciationIn: R.date(2026, 6, 30), anneeIn: BigInt(2026), activiteIn: R.inj("Autres", R.UNIT, 1), montantOperationsAnneeEnCoursIn: (BigInt(32300000) + BigInt(1)) });
-  result1__1 = { seuilConnu: result__1.seuilConnu, seuil: result__1.seuil, conditionRemplie: result__1.conditionRemplie };
-  en2026__1 = R.present([result1__1, loc[44]] as const);
+  result1__1 = { seuilConnu: result__1.seuilConnu, seuil: result__1.seuil, indexe: result__1.indexe, conditionRemplie: result__1.conditionRemplie };
+  en2026__1 = R.present([result1__1, loc[49]] as const);
   if (en2026__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[46]);
   }
   else if (en2026__1.tag === "Present") {
     arg = en2026__1.value;
     en2026 = arg[0];
   }
   result__2 = conditionAnneeEnCours({ dateAppreciationIn: R.date(2026, 6, 30), anneeIn: BigInt(2026), activiteIn: R.inj("VenteRestaurationLogement", R.UNIT, 0), montantOperationsAnneeEnCoursIn: BigInt(8589934592) });
-  result1__2 = { seuilConnu: result__2.seuilConnu, seuil: result__2.seuil, conditionRemplie: result__2.conditionRemplie };
-  grand__1 = R.present([result1__2, loc[45]] as const);
+  result1__2 = { seuilConnu: result__2.seuilConnu, seuil: result__2.seuil, indexe: result__2.indexe, conditionRemplie: result__2.conditionRemplie };
+  grand__1 = R.present([result1__2, loc[50]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[47]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -618,15 +683,21 @@ export function testIndexes(testIndexesIn: TestIndexesIn): TestIndexes {
   }
   if ((!((en2025.seuil === BigInt(92500000)) && en2025.conditionRemplie))) {
     en2025;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!((en2026.seuil === BigInt(32300000)) && (!en2026.conditionRemplie)))) {
     en2026;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!((grand.seuil === BigInt(104000000)) && (!grand.conditionRemplie)))) {
     grand;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[53]);
+  }
+  if ((!(en2025.indexe && (en2026.indexe && grand.indexe)))) {
+    grand;
+    en2026;
+    en2025;
+    R.error("AssertionFailed", loc[54]);
   }
   return { en2025: en2025, en2026: en2026, grand: grand };
 }
@@ -642,20 +713,20 @@ export function testSeuilInconnu(testSeuilInconnuIn: TestSeuilInconnuIn): TestSe
   let result1__1!: ConditionAnneeEnCours;
   let debut2026__1!: R.Option<readonly [ConditionAnneeEnCours, R.SourcePosition]>;
   result = conditionAnneeEnCours({ dateAppreciationIn: R.date(2024, 6, 30), anneeIn: BigInt(2023), activiteIn: R.inj("Autres", R.UNIT, 1), montantOperationsAnneeEnCoursIn: BigInt(100) });
-  result1 = { seuilConnu: result.seuilConnu, seuil: result.seuil, conditionRemplie: result.conditionRemplie };
-  en2024__1 = R.present([result1, loc[51]] as const);
+  result1 = { seuilConnu: result.seuilConnu, seuil: result.seuil, indexe: result.indexe, conditionRemplie: result.conditionRemplie };
+  en2024__1 = R.present([result1, loc[57]] as const);
   if (en2024__1.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[55]);
   }
   else if (en2024__1.tag === "Present") {
     arg = en2024__1.value;
     en2024 = arg[0];
   }
   result__1 = conditionAnneeEnCours({ dateAppreciationIn: R.date(2026, 1, 28), anneeIn: BigInt(2026), activiteIn: R.inj("Autres", R.UNIT, 1), montantOperationsAnneeEnCoursIn: BigInt(100) });
-  result1__1 = { seuilConnu: result__1.seuilConnu, seuil: result__1.seuil, conditionRemplie: result__1.conditionRemplie };
-  debut2026__1 = R.present([result1__1, loc[52]] as const);
+  result1__1 = { seuilConnu: result__1.seuilConnu, seuil: result__1.seuil, indexe: result__1.indexe, conditionRemplie: result__1.conditionRemplie };
+  debut2026__1 = R.present([result1__1, loc[58]] as const);
   if (debut2026__1.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[56]);
   }
   else if (debut2026__1.tag === "Present") {
     arg = debut2026__1.value;
@@ -663,13 +734,59 @@ export function testSeuilInconnu(testSeuilInconnuIn: TestSeuilInconnuIn): TestSe
   }
   if ((!((!en2024.seuilConnu) && (!en2024.conditionRemplie)))) {
     en2024;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(!debut2026.seuilConnu))) {
     debut2026;
-    R.error("AssertionFailed", loc[54]);
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!((!en2024.indexe) && (!debut2026.indexe)))) {
+    debut2026;
+    en2024;
+    R.error("AssertionFailed", loc[61]);
   }
   return { en2024: en2024, debut2026: debut2026 };
+}
+
+export function testIndexeALaFin(testIndexeALaFinIn: TestIndexeALaFinIn): TestIndexeALaFin {
+  let veille!: ConditionAnneeEnCours;
+  let result!: ConditionAnneeEnCours;
+  let result1!: ConditionAnneeEnCours;
+  let veille__1!: R.Option<readonly [ConditionAnneeEnCours, R.SourcePosition]>;
+  let arg!: readonly [ConditionAnneeEnCours, R.SourcePosition];
+  let abroge!: ConditionAnneeEnCours;
+  let result__1!: ConditionAnneeEnCours;
+  let result1__1!: ConditionAnneeEnCours;
+  let abroge__1!: R.Option<readonly [ConditionAnneeEnCours, R.SourcePosition]>;
+  result = conditionAnneeEnCours({ dateAppreciationIn: R.date(2026, 12, 31), anneeIn: BigInt(2026), activiteIn: R.inj("Autres", R.UNIT, 1), montantOperationsAnneeEnCoursIn: BigInt(100) });
+  result1 = { seuilConnu: result.seuilConnu, seuil: result.seuil, indexe: result.indexe, conditionRemplie: result.conditionRemplie };
+  veille__1 = R.present([result1, loc[64]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[62]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  result__1 = conditionAnneeEnCours({ dateAppreciationIn: R.date(2027, 1, 1), anneeIn: BigInt(2026), activiteIn: R.inj("Autres", R.UNIT, 1), montantOperationsAnneeEnCoursIn: BigInt(100) });
+  result1__1 = { seuilConnu: result__1.seuilConnu, seuil: result__1.seuil, indexe: result__1.indexe, conditionRemplie: result__1.conditionRemplie };
+  abroge__1 = R.present([result1__1, loc[65]] as const);
+  if (abroge__1.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (abroge__1.tag === "Present") {
+    arg = abroge__1.value;
+    abroge = arg[0];
+  }
+  if ((!(veille.indexe && veille.seuilConnu))) {
+    veille;
+    R.error("AssertionFailed", loc[66]);
+  }
+  if ((!((!abroge.indexe) && (!abroge.seuilConnu)))) {
+    abroge;
+    R.error("AssertionFailed", loc[67]);
+  }
+  return { veille: veille, abroge: abroge };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -678,9 +795,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[26], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[30], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[26], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -689,9 +806,9 @@ export const __tests: Record<string, () => unknown> = {
     let testApres1!: TestApres;
     let testApresTest!: TestApres;
     testApres1 = testApres({  });
-    if ((!R.eq(loc[29], testApres1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[33], testApres1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testApres1;
-      R.error("AssertionFailed", loc[29], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testApresTest = testApres1;
     return testApresTest;
@@ -708,9 +825,13 @@ export const __tests: Record<string, () => unknown> = {
       test20221;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(test20221.auSeuil.indexe === false))) {
+      test20221;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
     if ((!(test20221.auSeuil.conditionRemplie === true))) {
       test20221;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
     }
     if ((!(test20221.auDessus.seuilConnu === true))) {
       test20221;
@@ -720,9 +841,13 @@ export const __tests: Record<string, () => unknown> = {
       test20221;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(test20221.auDessus.indexe === false))) {
+      test20221;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
     if ((!(test20221.auDessus.conditionRemplie === false))) {
       test20221;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
     }
     test2022Test = test20221;
     return test2022Test;
@@ -739,9 +864,13 @@ export const __tests: Record<string, () => unknown> = {
       testIndexes1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testIndexes1.en2025.indexe === true))) {
+      testIndexes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testIndexes1.en2025.conditionRemplie === true))) {
       testIndexes1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
     }
     if ((!(testIndexes1.en2026.seuilConnu === true))) {
       testIndexes1;
@@ -751,9 +880,13 @@ export const __tests: Record<string, () => unknown> = {
       testIndexes1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testIndexes1.en2026.indexe === true))) {
+      testIndexes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testIndexes1.en2026.conditionRemplie === false))) {
       testIndexes1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
     }
     if ((!(testIndexes1.grand.seuilConnu === true))) {
       testIndexes1;
@@ -763,9 +896,13 @@ export const __tests: Record<string, () => unknown> = {
       testIndexes1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testIndexes1.grand.indexe === true))) {
+      testIndexes1;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testIndexes1.grand.conditionRemplie === false))) {
       testIndexes1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
     }
     testIndexesTest = testIndexes1;
     return testIndexesTest;
@@ -782,9 +919,13 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilInconnu1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilInconnu1.en2024.indexe === false))) {
+      testSeuilInconnu1;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuilInconnu1.en2024.conditionRemplie === false))) {
       testSeuilInconnu1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
     }
     if ((!(testSeuilInconnu1.debut2026.seuilConnu === false))) {
       testSeuilInconnu1;
@@ -794,12 +935,55 @@ export const __tests: Record<string, () => unknown> = {
       testSeuilInconnu1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(testSeuilInconnu1.debut2026.indexe === false))) {
+      testSeuilInconnu1;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testSeuilInconnu1.debut2026.conditionRemplie === false))) {
       testSeuilInconnu1;
-      R.error("AssertionFailed", loc[3], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
     }
     testSeuilInconnuTest = testSeuilInconnu1;
     return testSeuilInconnuTest;
+  },
+  "TestIndexéÀLaFin": () => {
+    let testIndexeALaFin1!: TestIndexeALaFin;
+    let testIndexeALaFinTest!: TestIndexeALaFin;
+    testIndexeALaFin1 = testIndexeALaFin({  });
+    if ((!(testIndexeALaFin1.veille.seuilConnu === true))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_connu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndexeALaFin1.veille.seuil === BigInt(32300000)))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndexeALaFin1.veille.indexe === true))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndexeALaFin1.veille.conditionRemplie === true))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndexeALaFin1.abroge.seuilConnu === false))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[1], "Automatic test for seuil_connu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndexeALaFin1.abroge.seuil === BigInt(0)))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndexeALaFin1.abroge.indexe === false))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[3], "Automatic test for indexé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testIndexeALaFin1.abroge.conditionRemplie === false))) {
+      testIndexeALaFin1;
+      R.error("AssertionFailed", loc[4], "Automatic test for condition_remplie: inconsistency between interpreter and runtime detected");
+    }
+    testIndexeALaFinTest = testIndexeALaFin1;
+    return testIndexeALaFinTest;
   },
 }
 

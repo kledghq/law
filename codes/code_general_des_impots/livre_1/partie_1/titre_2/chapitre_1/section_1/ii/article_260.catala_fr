@@ -11,8 +11,11 @@ champ LocationDeLocauxNus dit si le bailleur de locaux nus peut acquitter la
 TVA sur option : les locaux sont loués pour l'activité d'un preneur
 assujetti, ou d'un preneur non assujetti quand le bail est conclu à compter du
 1er janvier 1991 et fait mention de l'option ; jamais pour des locaux destinés
-à l'habitation ou à un usage agricole (a). Les autres options de l'article
-(5°, 5° bis, 6°) ne sont pas écrites.
+à l'habitation ou à un usage agricole (a). Le champ OptionLocationNue
+l'applique à une location nue : des locaux nus, ou un terrain non aménagé
+(exonéré avec eux par le 2° de l'article 261 D), pour lequel le 2° n'ouvre
+pas l'option. Les autres options de l'article (5°, 5° bis, 6°) ne sont pas
+écrites.
 
 Lectures retenues. Le b (« sauf lorsque le bail fait mention de l'option par
 le bailleur ») s'ajoute à la condition du 2° pour un preneur non assujetti :
@@ -43,6 +46,24 @@ déclaration champ d'application LocationDeLocauxNus:
   # Les locaux sont destinés à l'habitation ou à un usage agricole.
   entrée habitation_ou_usage_agricole contenu booléen
   interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat option_possible contenu booléen
+
+déclaration énumération BienLoué:
+  -- LocauxNus
+  # Terrain non aménagé, dont la location est exonérée avec celle des locaux
+  # nus (2° de l'article 261 D).
+  -- TerrainNonAménagé
+
+déclaration champ d'application OptionLocationNue:
+  # Jour de la location.
+  entrée date_appréciation contenu date
+  entrée bien contenu BienLoué
+  entrée preneur_assujetti contenu booléen
+  entrée bail_conclu_depuis_1991 contenu booléen
+  entrée bail_mentionne_l_option contenu booléen
+  entrée habitation_ou_usage_agricole contenu booléen
+  interne locaux contenu LocationDeLocauxNus
   résultat applicable contenu booléen
   résultat option_possible contenu booléen
 ```
@@ -116,6 +137,20 @@ champ d'application LocationDeLocauxNus:
      # 2° « si le bail est conclu à compter du 1er janvier 1991 » ; b. « sauf
      # lorsque le bail fait mention de l'option par le bailleur »
      (bail_conclu_depuis_1991 et bail_mentionne_l_option))
+
+# 2° : « Les personnes qui donnent en location des locaux nus » ; la location
+# d'un terrain non aménagé, exonérée avec celle des locaux nus par le 2° de
+# l'article 261 D, n'ouvre pas cette option.
+champ d'application OptionLocationNue:
+  définition locaux égal à résultat de LocationDeLocauxNus avec {
+    -- date_appréciation: date_appréciation
+    -- preneur_assujetti: preneur_assujetti
+    -- bail_conclu_depuis_1991: bail_conclu_depuis_1991
+    -- bail_mentionne_l_option: bail_mentionne_l_option
+    -- habitation_ou_usage_agricole: habitation_ou_usage_agricole }
+  définition applicable égal à locaux.applicable
+  définition option_possible égal à
+    (bien sous forme LocauxNus) et locaux.option_possible
 ```
 
 ### Tests
@@ -185,4 +220,35 @@ champ d'application TestLocauxNus:
   assertion non habitation.option_possible
   assertion non veille.applicable et non veille.option_possible
   assertion non en_2027.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTerrain:
+  résultat locaux contenu OptionLocationNue
+  résultat terrain contenu OptionLocationNue
+  résultat terrain_veille contenu OptionLocationNue
+  résultat terrain_2027 contenu OptionLocationNue
+
+champ d'application TestTerrain:
+  définition locaux égal à résultat de OptionLocationNue avec {
+    -- date_appréciation: |2026-12-31| -- bien: LocauxNus
+    -- preneur_assujetti: vrai -- bail_conclu_depuis_1991: vrai
+    -- bail_mentionne_l_option: faux -- habitation_ou_usage_agricole: faux }
+  définition terrain égal à résultat de OptionLocationNue avec {
+    -- date_appréciation: |2026-12-31| -- bien: TerrainNonAménagé
+    -- preneur_assujetti: vrai -- bail_conclu_depuis_1991: vrai
+    -- bail_mentionne_l_option: vrai -- habitation_ou_usage_agricole: faux }
+  définition terrain_veille égal à résultat de OptionLocationNue avec {
+    -- date_appréciation: |2012-03-23| -- bien: TerrainNonAménagé
+    -- preneur_assujetti: vrai -- bail_conclu_depuis_1991: vrai
+    -- bail_mentionne_l_option: vrai -- habitation_ou_usage_agricole: faux }
+  définition terrain_2027 égal à résultat de OptionLocationNue avec {
+    -- date_appréciation: |2027-01-01| -- bien: TerrainNonAménagé
+    -- preneur_assujetti: vrai -- bail_conclu_depuis_1991: vrai
+    -- bail_mentionne_l_option: vrai -- habitation_ou_usage_agricole: faux }
+  assertion locaux.applicable et locaux.option_possible
+  assertion terrain.applicable et non terrain.option_possible
+  assertion non terrain_veille.applicable et non terrain_veille.option_possible
+  assertion non terrain_2027.applicable et non terrain_2027.option_possible
 ```

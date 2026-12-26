@@ -2,14 +2,18 @@
 // of the module, without its test scopes. Do not edit.
 export {
   Texte,
+  Traitement,
   taxeResiduelleNonDeductible,
   texteApplicable,
+  traitementDeLaTaxeResiduelle,
 } from '../generated/Cibs_l223_42.js'
 export type {
   TaxeResiduelleNonDeductible,
   TaxeResiduelleNonDeductibleIn,
   TexteApplicable,
   TexteApplicableIn,
+  TraitementDeLaTaxeResiduelle,
+  TraitementDeLaTaxeResiduelleIn,
 } from '../generated/Cibs_l223_42.js'
 
 /** The version of the text each case of Texte stands for, from the Catala file. */

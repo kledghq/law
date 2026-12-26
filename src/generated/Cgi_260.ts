@@ -18,44 +18,63 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 32, 12, 32, 17, ["Code général des impôts, article 260"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 46, 12, 46, 22, ["Code général des impôts, article 260"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 47, 12, 47, 27, ["Code général des impôts, article 260"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 55, 27, 55, 37, ["Texte applicable", "Code général des impôts, article 260"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 60, 22, 60, 39, ["Texte applicable", "Code général des impôts, article 260"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 64, 22, 64, 32, ["Texte applicable", "Code général des impôts, article 260"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 107, 5, 108, 57, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 109, 32, 109, 65, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 109, 37, 109, 42, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 112, 5, 112, 10, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 112, 5, 112, 39, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 126, 12, 126, 17, ["Tests", "Code général des impôts, article 260"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 130, 5, 131, 52, ["Tests", "Code général des impôts, article 260"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 132, 3, 132, 40, ["Tests", "Code général des impôts, article 260"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 138, 12, 138, 24, ["Tests", "Code général des impôts, article 260"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 139, 12, 139, 23, ["Tests", "Code général des impôts, article 260"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 140, 12, 140, 38, ["Tests", "Code général des impôts, article 260"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 141, 12, 141, 38, ["Tests", "Code général des impôts, article 260"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 142, 12, 142, 23, ["Tests", "Code général des impôts, article 260"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 143, 12, 143, 22, ["Tests", "Code général des impôts, article 260"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 144, 12, 144, 18, ["Tests", "Code général des impôts, article 260"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 145, 12, 145, 19, ["Tests", "Code général des impôts, article 260"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 148, 34, 151, 44, ["Tests", "Code général des impôts, article 260"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 152, 33, 155, 44, ["Tests", "Code général des impôts, article 260"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 156, 48, 159, 44, ["Tests", "Code général des impôts, article 260"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 160, 48, 163, 44, ["Tests", "Code général des impôts, article 260"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 164, 33, 167, 44, ["Tests", "Code général des impôts, article 260"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 168, 32, 171, 44, ["Tests", "Code général des impôts, article 260"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 172, 28, 175, 44, ["Tests", "Code général des impôts, article 260"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 176, 29, 179, 44, ["Tests", "Code général des impôts, article 260"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 180, 3, 180, 41, ["Tests", "Code général des impôts, article 260"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 181, 3, 181, 40, ["Tests", "Code général des impôts, article 260"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 182, 3, 182, 59, ["Tests", "Code général des impôts, article 260"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 183, 3, 183, 55, ["Tests", "Code général des impôts, article 260"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 184, 3, 184, 44, ["Tests", "Code général des impôts, article 260"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 185, 3, 185, 43, ["Tests", "Code général des impôts, article 260"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 186, 3, 186, 64, ["Tests", "Code général des impôts, article 260"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 187, 3, 187, 35, ["Tests", "Code général des impôts, article 260"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 35, 12, 35, 17, ["Code général des impôts, article 260"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 49, 12, 49, 22, ["Code général des impôts, article 260"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 50, 12, 50, 27, ["Code général des impôts, article 260"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 67, 12, 67, 22, ["Code général des impôts, article 260"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 68, 12, 68, 27, ["Code général des impôts, article 260"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 76, 27, 76, 37, ["Texte applicable", "Code général des impôts, article 260"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 81, 22, 81, 39, ["Texte applicable", "Code général des impôts, article 260"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 85, 22, 85, 32, ["Texte applicable", "Code général des impôts, article 260"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 128, 5, 129, 57, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 130, 32, 130, 65, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 130, 37, 130, 42, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 133, 5, 133, 10, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 133, 5, 133, 39, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 145, 28, 150, 68, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 151, 32, 151, 38, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 151, 32, 151, 49, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 153, 5, 153, 58, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 153, 36, 153, 42, ["Version du 2012-03-24 au 2027-01-01", "Code général des impôts, article 260"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 161, 12, 161, 17, ["Tests", "Code général des impôts, article 260"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 165, 5, 166, 52, ["Tests", "Code général des impôts, article 260"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 167, 3, 167, 40, ["Tests", "Code général des impôts, article 260"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 173, 12, 173, 24, ["Tests", "Code général des impôts, article 260"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 174, 12, 174, 23, ["Tests", "Code général des impôts, article 260"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 175, 12, 175, 38, ["Tests", "Code général des impôts, article 260"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 176, 12, 176, 38, ["Tests", "Code général des impôts, article 260"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 177, 12, 177, 23, ["Tests", "Code général des impôts, article 260"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 178, 12, 178, 22, ["Tests", "Code général des impôts, article 260"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 179, 12, 179, 18, ["Tests", "Code général des impôts, article 260"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 180, 12, 180, 19, ["Tests", "Code général des impôts, article 260"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 183, 34, 186, 44, ["Tests", "Code général des impôts, article 260"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 187, 33, 190, 44, ["Tests", "Code général des impôts, article 260"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 191, 48, 194, 44, ["Tests", "Code général des impôts, article 260"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 195, 48, 198, 44, ["Tests", "Code général des impôts, article 260"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 199, 33, 202, 44, ["Tests", "Code général des impôts, article 260"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 203, 32, 206, 44, ["Tests", "Code général des impôts, article 260"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 207, 28, 210, 44, ["Tests", "Code général des impôts, article 260"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 211, 29, 214, 44, ["Tests", "Code général des impôts, article 260"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 215, 3, 215, 41, ["Tests", "Code général des impôts, article 260"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 216, 3, 216, 40, ["Tests", "Code général des impôts, article 260"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 217, 3, 217, 59, ["Tests", "Code général des impôts, article 260"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 218, 3, 218, 55, ["Tests", "Code général des impôts, article 260"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 219, 3, 219, 44, ["Tests", "Code général des impôts, article 260"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 220, 3, 220, 43, ["Tests", "Code général des impôts, article 260"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 221, 3, 221, 64, ["Tests", "Code général des impôts, article 260"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 222, 3, 222, 35, ["Tests", "Code général des impôts, article 260"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 228, 12, 228, 18, ["Tests", "Code général des impôts, article 260"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 229, 12, 229, 19, ["Tests", "Code général des impôts, article 260"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 230, 12, 230, 26, ["Tests", "Code général des impôts, article 260"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 231, 12, 231, 24, ["Tests", "Code général des impôts, article 260"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 234, 28, 237, 77, ["Tests", "Code général des impôts, article 260"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 238, 29, 241, 77, ["Tests", "Code général des impôts, article 260"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 242, 36, 245, 77, ["Tests", "Code général des impôts, article 260"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 246, 34, 249, 77, ["Tests", "Code général des impôts, article 260"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 250, 3, 250, 56, ["Tests", "Code général des impôts, article 260"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 251, 3, 251, 62, ["Tests", "Code général des impôts, article 260"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 252, 3, 252, 80, ["Tests", "Code général des impôts, article 260"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.catala_fr", 253, 3, 253, 76, ["Tests", "Code général des impôts, article 260"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -65,11 +84,24 @@ export const Texte = {
   Cgi260_2012_03_24: (v: R.Unit): Texte => R.inj("Cgi260_2012_03_24", v, 1),
 } as const
 
+export type BienLoue =
+  | R.Enum<"LocauxNus", R.Unit>
+  | R.Enum<"TerrainNonAmenage", R.Unit>;
+export const BienLoue = {
+  LocauxNus: (v: R.Unit): BienLoue => R.inj("LocauxNus", v, 0),
+  TerrainNonAmenage: (v: R.Unit): BienLoue => R.inj("TerrainNonAmenage", v, 1),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface LocationDeLocauxNus {
+  readonly applicable: boolean;
+  readonly optionPossible: boolean;
+}
+
+export interface OptionLocationNue {
   readonly applicable: boolean;
   readonly optionPossible: boolean;
 }
@@ -89,6 +121,13 @@ export interface TestLocauxNus {
   readonly en2027: LocationDeLocauxNus;
 }
 
+export interface TestTerrain {
+  readonly locaux: OptionLocationNue;
+  readonly terrain: OptionLocationNue;
+  readonly terrainVeille: OptionLocationNue;
+  readonly terrain2027: OptionLocationNue;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -101,13 +140,25 @@ export interface LocationDeLocauxNusIn {
   readonly habitationOuUsageAgricoleIn: boolean;
 }
 
+export interface OptionLocationNueIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly bienIn: BienLoue;
+  readonly preneurAssujettiIn: boolean;
+  readonly bailConcluDepuis1991In: boolean;
+  readonly bailMentionneLOptionIn: boolean;
+  readonly habitationOuUsageAgricoleIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestLocauxNusIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37];
+export interface TestTerrainIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -119,13 +170,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte1__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2012, 3, 24)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi260_2012_03_24", R.UNIT, 1), loc[4]] as const);
+      texte1 = R.present([R.inj("Cgi260_2012_03_24", R.UNIT, 1), loc[6]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -135,7 +186,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -176,9 +227,9 @@ export function locationDeLocauxNus(locationDeLocauxNusIn: LocationDeLocauxNusIn
   habitationOuUsageAgricole = locationDeLocauxNusIn.habitationOuUsageAgricoleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -190,7 +241,7 @@ export function locationDeLocauxNus(locationDeLocauxNusIn: LocationDeLocauxNusIn
   else if (applicable1.tag === "Cgi260_2012_03_24") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[7]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[9]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -199,7 +250,7 @@ export function locationDeLocauxNus(locationDeLocauxNusIn: LocationDeLocauxNusIn
     applicable = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -211,12 +262,78 @@ export function locationDeLocauxNus(locationDeLocauxNusIn: LocationDeLocauxNusIn
   else if (optionPossible1.tag === "Cgi260_2012_03_24") {
     optionPossible__1 = ((!habitationOuUsageAgricole) && (preneurAssujetti || (bailConcluDepuis1991 && bailMentionneLOption)));
   }
-  optionPossible__2 = R.present([optionPossible__1, loc[10]] as const);
+  optionPossible__2 = R.present([optionPossible__1, loc[12]] as const);
   if (optionPossible__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
   else if (optionPossible__2.tag === "Present") {
     arg = optionPossible__2.value;
+    optionPossible = arg[0];
+  }
+  return { applicable: applicable, optionPossible: optionPossible };
+}
+
+export function optionLocationNue(optionLocationNueIn: OptionLocationNueIn): OptionLocationNue {
+  let dateAppreciation!: R.CDate;
+  let bien!: BienLoue;
+  let preneurAssujetti!: boolean;
+  let bailConcluDepuis1991!: boolean;
+  let bailMentionneLOption!: boolean;
+  let habitationOuUsageAgricole!: boolean;
+  let locaux!: R.Option<readonly [LocationDeLocauxNus, R.SourcePosition]>;
+  let result!: LocationDeLocauxNus;
+  let result1!: LocationDeLocauxNus;
+  let applicable!: boolean;
+  let applicable__1!: LocationDeLocauxNus;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let optionPossible!: boolean;
+  let optionPossible__1!: boolean;
+  let optionPossible__2!: LocationDeLocauxNus;
+  let optionPossible__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = optionLocationNueIn.dateAppreciationIn;
+  bien = optionLocationNueIn.bienIn;
+  preneurAssujetti = optionLocationNueIn.preneurAssujettiIn;
+  bailConcluDepuis1991 = optionLocationNueIn.bailConcluDepuis1991In;
+  bailMentionneLOption = optionLocationNueIn.bailMentionneLOptionIn;
+  habitationOuUsageAgricole = optionLocationNueIn.habitationOuUsageAgricoleIn;
+  result = locationDeLocauxNus({ dateAppreciationIn: dateAppreciation, preneurAssujettiIn: preneurAssujetti, bailConcluDepuis1991In: bailConcluDepuis1991, bailMentionneLOptionIn: bailMentionneLOption, habitationOuUsageAgricoleIn: habitationOuUsageAgricole });
+  result1 = { applicable: result.applicable, optionPossible: result.optionPossible };
+  locaux = R.present([result1, loc[13]] as const);
+  if (locaux.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (locaux.tag === "Present") {
+    arg = locaux.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[15]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (bien.tag === "LocauxNus") {
+    optionPossible__1 = true;
+  }
+  else if (bien.tag === "TerrainNonAmenage") {
+    optionPossible__1 = false;
+  }
+  if (locaux.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (locaux.tag === "Present") {
+    arg = locaux.value;
+    optionPossible__2 = arg[0];
+  }
+  optionPossible__3 = R.present([(optionPossible__1 && optionPossible__2.optionPossible), loc[16]] as const);
+  if (optionPossible__3.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (optionPossible__3.tag === "Present") {
+    arg = optionPossible__3.value;
     optionPossible = arg[0];
   }
   return { applicable: applicable, optionPossible: optionPossible };
@@ -231,9 +348,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2012, 3, 23) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[12]] as const);
+  texte__1 = R.present([result1.texte, loc[19]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -247,7 +364,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[20]);
   }
   return { texte: texte };
 }
@@ -288,9 +405,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   let en2027__1!: R.Option<readonly [LocationDeLocauxNus, R.SourcePosition]>;
   result = locationDeLocauxNus({ dateAppreciationIn: R.date(2012, 3, 24), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: false, habitationOuUsageAgricoleIn: false });
   result1 = { applicable: result.applicable, optionPossible: result.optionPossible };
-  premierJour__1 = R.present([result1, loc[22]] as const);
+  premierJour__1 = R.present([result1, loc[29]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[21]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
@@ -298,9 +415,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   result__1 = locationDeLocauxNus({ dateAppreciationIn: R.date(2026, 12, 13), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: false, habitationOuUsageAgricoleIn: false });
   result1__1 = { applicable: result__1.applicable, optionPossible: result__1.optionPossible };
-  aujourdHui__1 = R.present([result1__1, loc[23]] as const);
+  aujourdHui__1 = R.present([result1__1, loc[30]] as const);
   if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[22]);
   }
   else if (aujourdHui__1.tag === "Present") {
     arg = aujourdHui__1.value;
@@ -308,9 +425,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   result__2 = locationDeLocauxNus({ dateAppreciationIn: R.date(2026, 12, 13), preneurAssujettiIn: false, bailConcluDepuis1991In: true, bailMentionneLOptionIn: false, habitationOuUsageAgricoleIn: false });
   result1__2 = { applicable: result__2.applicable, optionPossible: result__2.optionPossible };
-  nonAssujettiSansMention__1 = R.present([result1__2, loc[24]] as const);
+  nonAssujettiSansMention__1 = R.present([result1__2, loc[31]] as const);
   if (nonAssujettiSansMention__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[23]);
   }
   else if (nonAssujettiSansMention__1.tag === "Present") {
     arg = nonAssujettiSansMention__1.value;
@@ -318,9 +435,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   result__3 = locationDeLocauxNus({ dateAppreciationIn: R.date(2026, 12, 13), preneurAssujettiIn: false, bailConcluDepuis1991In: true, bailMentionneLOptionIn: true, habitationOuUsageAgricoleIn: false });
   result1__3 = { applicable: result__3.applicable, optionPossible: result__3.optionPossible };
-  nonAssujettiAvecMention__1 = R.present([result1__3, loc[25]] as const);
+  nonAssujettiAvecMention__1 = R.present([result1__3, loc[32]] as const);
   if (nonAssujettiAvecMention__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[24]);
   }
   else if (nonAssujettiAvecMention__1.tag === "Present") {
     arg = nonAssujettiAvecMention__1.value;
@@ -328,9 +445,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   result__4 = locationDeLocauxNus({ dateAppreciationIn: R.date(2026, 12, 13), preneurAssujettiIn: false, bailConcluDepuis1991In: false, bailMentionneLOptionIn: true, habitationOuUsageAgricoleIn: false });
   result1__4 = { applicable: result__4.applicable, optionPossible: result__4.optionPossible };
-  bailAncien__1 = R.present([result1__4, loc[26]] as const);
+  bailAncien__1 = R.present([result1__4, loc[33]] as const);
   if (bailAncien__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[25]);
   }
   else if (bailAncien__1.tag === "Present") {
     arg = bailAncien__1.value;
@@ -338,9 +455,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   result__5 = locationDeLocauxNus({ dateAppreciationIn: R.date(2026, 12, 13), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: true, habitationOuUsageAgricoleIn: true });
   result1__5 = { applicable: result__5.applicable, optionPossible: result__5.optionPossible };
-  habitation__1 = R.present([result1__5, loc[27]] as const);
+  habitation__1 = R.present([result1__5, loc[34]] as const);
   if (habitation__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[26]);
   }
   else if (habitation__1.tag === "Present") {
     arg = habitation__1.value;
@@ -348,9 +465,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   result__6 = locationDeLocauxNus({ dateAppreciationIn: R.date(2012, 3, 23), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: false, habitationOuUsageAgricoleIn: false });
   result1__6 = { applicable: result__6.applicable, optionPossible: result__6.optionPossible };
-  veille__1 = R.present([result1__6, loc[28]] as const);
+  veille__1 = R.present([result1__6, loc[35]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[27]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -358,9 +475,9 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   result__7 = locationDeLocauxNus({ dateAppreciationIn: R.date(2027, 1, 1), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: false, habitationOuUsageAgricoleIn: false });
   result1__7 = { applicable: result__7.applicable, optionPossible: result__7.optionPossible };
-  en2027__1 = R.present([result1__7, loc[29]] as const);
+  en2027__1 = R.present([result1__7, loc[36]] as const);
   if (en2027__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[28]);
   }
   else if (en2027__1.tag === "Present") {
     arg = en2027__1.value;
@@ -368,37 +485,114 @@ export function testLocauxNus(testLocauxNusIn: TestLocauxNusIn): TestLocauxNus {
   }
   if ((!premierJour.optionPossible)) {
     premierJour;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!aujourdHui.optionPossible)) {
     aujourdHui;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(!nonAssujettiSansMention.optionPossible))) {
     nonAssujettiSansMention;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!nonAssujettiAvecMention.optionPossible)) {
     nonAssujettiAvecMention;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(!bailAncien.optionPossible))) {
     bailAncien;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(!habitation.optionPossible))) {
     habitation;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!((!veille.applicable) && (!veille.optionPossible)))) {
     veille;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!(!en2027.applicable))) {
     en2027;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[44]);
   }
   return { premierJour: premierJour, aujourdHui: aujourdHui, nonAssujettiSansMention: nonAssujettiSansMention, nonAssujettiAvecMention: nonAssujettiAvecMention, bailAncien: bailAncien, habitation: habitation, veille: veille, en2027: en2027 };
+}
+
+export function testTerrain(testTerrainIn: TestTerrainIn): TestTerrain {
+  let locaux!: OptionLocationNue;
+  let result!: OptionLocationNue;
+  let result1!: OptionLocationNue;
+  let locaux__1!: R.Option<readonly [OptionLocationNue, R.SourcePosition]>;
+  let arg!: readonly [OptionLocationNue, R.SourcePosition];
+  let terrain!: OptionLocationNue;
+  let result__1!: OptionLocationNue;
+  let result1__1!: OptionLocationNue;
+  let terrain__1!: R.Option<readonly [OptionLocationNue, R.SourcePosition]>;
+  let terrainVeille!: OptionLocationNue;
+  let result__2!: OptionLocationNue;
+  let result1__2!: OptionLocationNue;
+  let terrainVeille__1!: R.Option<readonly [OptionLocationNue, R.SourcePosition]>;
+  let terrain2027!: OptionLocationNue;
+  let result__3!: OptionLocationNue;
+  let result1__3!: OptionLocationNue;
+  let terrain2027__1!: R.Option<readonly [OptionLocationNue, R.SourcePosition]>;
+  result = optionLocationNue({ dateAppreciationIn: R.date(2026, 12, 31), bienIn: R.inj("LocauxNus", R.UNIT, 0), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: false, habitationOuUsageAgricoleIn: false });
+  result1 = { applicable: result.applicable, optionPossible: result.optionPossible };
+  locaux__1 = R.present([result1, loc[49]] as const);
+  if (locaux__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (locaux__1.tag === "Present") {
+    arg = locaux__1.value;
+    locaux = arg[0];
+  }
+  result__1 = optionLocationNue({ dateAppreciationIn: R.date(2026, 12, 31), bienIn: R.inj("TerrainNonAmenage", R.UNIT, 1), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: true, habitationOuUsageAgricoleIn: false });
+  result1__1 = { applicable: result__1.applicable, optionPossible: result__1.optionPossible };
+  terrain__1 = R.present([result1__1, loc[50]] as const);
+  if (terrain__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (terrain__1.tag === "Present") {
+    arg = terrain__1.value;
+    terrain = arg[0];
+  }
+  result__2 = optionLocationNue({ dateAppreciationIn: R.date(2012, 3, 23), bienIn: R.inj("TerrainNonAmenage", R.UNIT, 1), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: true, habitationOuUsageAgricoleIn: false });
+  result1__2 = { applicable: result__2.applicable, optionPossible: result__2.optionPossible };
+  terrainVeille__1 = R.present([result1__2, loc[51]] as const);
+  if (terrainVeille__1.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (terrainVeille__1.tag === "Present") {
+    arg = terrainVeille__1.value;
+    terrainVeille = arg[0];
+  }
+  result__3 = optionLocationNue({ dateAppreciationIn: R.date(2027, 1, 1), bienIn: R.inj("TerrainNonAmenage", R.UNIT, 1), preneurAssujettiIn: true, bailConcluDepuis1991In: true, bailMentionneLOptionIn: true, habitationOuUsageAgricoleIn: false });
+  result1__3 = { applicable: result__3.applicable, optionPossible: result__3.optionPossible };
+  terrain2027__1 = R.present([result1__3, loc[52]] as const);
+  if (terrain2027__1.tag === "Absent") {
+    R.error("NoValue", loc[48]);
+  }
+  else if (terrain2027__1.tag === "Present") {
+    arg = terrain2027__1.value;
+    terrain2027 = arg[0];
+  }
+  if ((!(locaux.applicable && locaux.optionPossible))) {
+    locaux;
+    R.error("AssertionFailed", loc[53]);
+  }
+  if ((!(terrain.applicable && (!terrain.optionPossible)))) {
+    terrain;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!((!terrainVeille.applicable) && (!terrainVeille.optionPossible)))) {
+    terrainVeille;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!((!terrain2027.applicable) && (!terrain2027.optionPossible)))) {
+    terrain2027;
+    R.error("AssertionFailed", loc[56]);
+  }
+  return { locaux: locaux, terrain: terrain, terrainVeille: terrainVeille, terrain2027: terrain2027 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -407,9 +601,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[18], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -484,6 +678,45 @@ export const __tests: Record<string, () => unknown> = {
     }
     testLocauxNusTest = testLocauxNus1;
     return testLocauxNusTest;
+  },
+  "TestTerrain": () => {
+    let testTerrain1!: TestTerrain;
+    let testTerrainTest!: TestTerrain;
+    testTerrain1 = testTerrain({  });
+    if ((!(testTerrain1.locaux.applicable === true))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerrain1.locaux.optionPossible === true))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[4], "Automatic test for option_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerrain1.terrain.applicable === true))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerrain1.terrain.optionPossible === false))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[4], "Automatic test for option_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerrain1.terrainVeille.applicable === false))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerrain1.terrainVeille.optionPossible === false))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[4], "Automatic test for option_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerrain1.terrain2027.applicable === false))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTerrain1.terrain2027.optionPossible === false))) {
+      testTerrain1;
+      R.error("AssertionFailed", loc[4], "Automatic test for option_possible: inconsistency between interpreter and runtime detected");
+    }
+    testTerrainTest = testTerrain1;
+    return testTerrainTest;
   },
 }
 

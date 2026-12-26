@@ -19,7 +19,7 @@ import * as Cibs_l213_212 from '../../src/modules/Cibs_l213_212.js'
 import * as Cibs_l213_230 from '../../src/modules/Cibs_l213_230.js'
 import * as Cibs_l221_38 from '../../src/modules/Cibs_l221_38.js'
 import * as Cibs_l233_13 from '../../src/modules/Cibs_l233_13.js'
-import { cents, date, decimal, int, integer, isoDate, money, optional, percentOf, textInForce, type Decimal } from '../../src/valeurs.js'
+import { CatalaError, cents, date, decimal, int, integer, isoDate, money, optional, percentOf, textInForce, type Decimal } from '../../src/valeurs.js'
 
 const on = (day: string) => ({ dateAppreciationIn: date(day) })
 
@@ -238,5 +238,21 @@ describe('day of the monthly or quarterly return (CIBS art. A161-29 and A161-30;
     expect(textInForce(Cibs_a161_29, '2012-02-22')).toBeNull()
     expect(textInForce(Cgian4_39, '2012-02-23')?.version).toBe('Cgian439_2012_02_23')
     expect(cgi('2012-02-23', 'AutresDepartements', 'SocieteAutreQueSA')).not.toBeNull()
+  })
+  it('reads the place from a postal code: 75, 92, 93 and 94 (CGI ann. IV art. 39, b; CIBS art. A161-29)', () => {
+    const place = (day: string, postalCode: number) => Cgian4_39.lieuDuCodePostal({ dateAppreciationIn: date(day), codePostalIn: integer(postalCode) })
+    for (const day of ['2024-12-31', '2025-01-01', '2026-12-31', '2027-01-01']) {
+      expect(place(day, 75008).lieu.tag).toBe('ParisPetiteCouronne')
+      expect(place(day, 92100).parisPetiteCouronne).toBe(true)
+      expect(place(day, 91000).lieu.tag).toBe('AutresDepartements')
+      expect(place(day, 95000).lieu.tag).toBe('AutresDepartements')
+    }
+    expect(place('2012-02-22', 75008).applicable).toBe(false)
+  })
+  it('refuses a postal code that has not five digits', () => {
+    const place = (postalCode: number) => Cgian4_39.lieuDuCodePostal({ dateAppreciationIn: date('2026-12-31'), codePostalIn: integer(postalCode) })
+    expect(() => place(999)).toThrow(CatalaError)
+    expect(() => place(100000)).toThrow(CatalaError)
+    expect(() => Cibs_a161_29.lieuDuCodePostal({ dateAppreciationIn: date('2026-12-31'), codePostalIn: integer(-75008) })).toThrow(CatalaError)
   })
 })

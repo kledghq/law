@@ -20,33 +20,68 @@ import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 18, 12, 18, 17, ["Code des impositions sur les biens et services, article A161-29"])
 const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 45, 12, 45, 23, ["Code des impositions sur les biens et services, article A161-29"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 53, 27, 53, 37, ["Texte applicable", "Code des impositions sur les biens et services, article A161-29"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 58, 22, 58, 43, ["Texte applicable", "Code des impositions sur les biens et services, article A161-29"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 63, 22, 63, 43, ["Texte applicable", "Code des impositions sur les biens et services, article A161-29"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 290, 5, 291, 57, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 292, 46, 292, 51, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 294, 5, 309, 24, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 317, 12, 317, 17, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 321, 5, 322, 52, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 323, 3, 323, 40, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 329, 12, 329, 13, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 330, 12, 330, 13, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 331, 12, 331, 13, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 334, 23, 337, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 338, 23, 341, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 342, 23, 345, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 346, 3, 346, 31, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 347, 3, 347, 31, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 348, 3, 348, 31, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 352, 12, 352, 14, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 353, 12, 353, 14, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 354, 12, 354, 14, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 357, 24, 360, 41, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 361, 24, 364, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 365, 24, 368, 41, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 369, 3, 369, 32, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 370, 3, 370, 32, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 371, 3, 371, 32, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 53, 12, 53, 22, ["Code des impositions sur les biens et services, article A161-29"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 55, 12, 55, 33, ["Code des impositions sur les biens et services, article A161-29"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 56, 12, 56, 16, ["Code des impositions sur les biens et services, article A161-29"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 64, 27, 64, 37, ["Texte applicable", "Code des impositions sur les biens et services, article A161-29"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 69, 22, 69, 43, ["Texte applicable", "Code des impositions sur les biens et services, article A161-29"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 74, 22, 74, 43, ["Texte applicable", "Code des impositions sur les biens et services, article A161-29"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 301, 5, 302, 57, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 303, 46, 303, 51, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 305, 5, 320, 24, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 329, 5, 330, 57, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 331, 32, 331, 65, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 331, 37, 331, 42, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 333, 5, 335, 57, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 337, 5, 338, 29, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 340, 3, 340, 56, ["Version à compter du 2025-03-22", "Code des impositions sur les biens et services, article A161-29"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 348, 12, 348, 17, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 352, 5, 353, 52, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 354, 3, 354, 40, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 360, 12, 360, 13, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 361, 12, 361, 13, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 362, 12, 362, 13, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 365, 23, 368, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 369, 23, 372, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 373, 23, 376, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 377, 3, 377, 31, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 378, 3, 378, 31, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 379, 3, 379, 31, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 383, 12, 383, 14, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 384, 12, 384, 14, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 385, 12, 385, 14, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 388, 24, 391, 41, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 392, 24, 395, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 396, 24, 399, 41, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 400, 3, 400, 32, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 401, 3, 401, 32, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 402, 3, 402, 32, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 408, 12, 408, 17, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 409, 12, 409, 23, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 410, 12, 410, 20, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 411, 12, 411, 23, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 412, 12, 412, 19, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 413, 12, 413, 22, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 414, 12, 414, 15, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 415, 12, 415, 17, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 416, 12, 416, 18, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 419, 27, 420, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 421, 33, 422, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 423, 30, 424, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 425, 33, 426, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 427, 29, 428, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 429, 32, 430, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 431, 25, 432, 62, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 433, 27, 434, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 435, 28, 436, 63, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 437, 3, 437, 74, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 438, 3, 438, 60, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 439, 3, 439, 80, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 440, 3, 440, 42, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 441, 3, 441, 58, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 442, 3, 442, 51, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 443, 3, 443, 53, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr", 444, 3, 444, 70, ["Tests", "Code des impositions sur les biens et services, article A161-29"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -88,6 +123,12 @@ export interface JourLimite {
   readonly jourLimite: R.Integer;
 }
 
+export interface LieuDuCodePostal {
+  readonly applicable: boolean;
+  readonly parisPetiteCouronne: boolean;
+  readonly lieu: LieuDepot;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -104,6 +145,18 @@ export interface TestAutres {
   readonly nr: JourLimite;
 }
 
+export interface TestCodePostal {
+  readonly paris: LieuDuCodePostal;
+  readonly parisCedex: LieuDuCodePostal;
+  readonly boulogne: LieuDuCodePostal;
+  readonly saintDenis: LieuDuCodePostal;
+  readonly creteil: LieuDuCodePostal;
+  readonly versailles: LieuDuCodePostal;
+  readonly ain: LieuDuCodePostal;
+  readonly corse: LieuDuCodePostal;
+  readonly veille: LieuDuCodePostal;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -116,6 +169,11 @@ export interface JourLimiteIn {
   readonly sirenDeuxPremiersChiffresIn: R.Integer;
 }
 
+export interface LieuDuCodePostalIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly codePostalIn: R.Integer;
+}
+
 export interface TestAvantIn {
 }
 
@@ -125,7 +183,10 @@ export interface TestParisSocieteIn {
 export interface TestAutresIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28];
+export interface TestCodePostalIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -137,13 +198,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 3, 22)) >= 0)) {
-    texte1__1 = R.present([R.inj("Cibsa16129_2025_03_22", R.UNIT, 2), loc[4]] as const);
+    texte1__1 = R.present([R.inj("Cibsa16129_2025_03_22", R.UNIT, 2), loc[7]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cibsa16129_2025_01_01", R.UNIT, 1), loc[3]] as const);
+      texte1 = R.present([R.inj("Cibsa16129_2025_01_01", R.UNIT, 1), loc[6]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -153,7 +214,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[2]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -191,9 +252,9 @@ export function jourLimite(jourLimiteIn: JourLimiteIn): JourLimite {
   sirenDeuxPremiersChiffres = jourLimiteIn.sirenDeuxPremiersChiffresIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -260,7 +321,7 @@ export function jourLimite(jourLimiteIn: JourLimiteIn): JourLimite {
     else if (lieu.tag === "NonResidents") {
       jourLimite11__2 = BigInt(19);
     }
-    jourLimite1__1 = R.present([jourLimite11__2, loc[7]] as const);
+    jourLimite1__1 = R.present([jourLimite11__2, loc[10]] as const);
   } else {
      jourLimite1__1 = R.absent;
   }
@@ -274,6 +335,79 @@ export function jourLimite(jourLimiteIn: JourLimiteIn): JourLimite {
   return { jourLimite: jourLimite1 };
 }
 
+export function lieuDuCodePostal(lieuDuCodePostalIn: LieuDuCodePostalIn): LieuDuCodePostal {
+  let dateAppreciation!: R.CDate;
+  let codePostal!: R.Integer;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let parisPetiteCouronne!: boolean;
+  let parisPetiteCouronne__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let lieu!: LieuDepot;
+  let lieu__1!: LieuDepot;
+  let lieu__2!: R.Option<readonly [LieuDepot, R.SourcePosition]>;
+  dateAppreciation = lieuDuCodePostalIn.dateAppreciationIn;
+  codePostal = lieuDuCodePostalIn.codePostalIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[11]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cibsa16129_2025_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cibsa16129_2025_03_22") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  parisPetiteCouronne__1 = R.present([(applicable && (((codePostal >= BigInt(75000)) && (codePostal <= BigInt(75999))) || ((codePostal >= BigInt(92000)) && (codePostal <= BigInt(94999))))), loc[14]] as const);
+  if (parisPetiteCouronne__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (parisPetiteCouronne__1.tag === "Present") {
+    arg = parisPetiteCouronne__1.value;
+    parisPetiteCouronne = arg[0];
+  }
+  if (parisPetiteCouronne) {
+    lieu__1 = R.inj("ParisPetiteCouronne", R.UNIT, 0);
+  } else {
+     lieu__1 = R.inj("AutresDepartements", R.UNIT, 1);
+  }
+  lieu__2 = R.present([lieu__1, loc[15]] as const);
+  if (lieu__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (lieu__2.tag === "Present") {
+    arg = lieu__2.value;
+    lieu = arg[0];
+  }
+  if ((!((codePostal >= BigInt(1000)) && (codePostal <= BigInt(99999))))) {
+    codePostal;
+    R.error("AssertionFailed", loc[16]);
+  }
+  return { applicable: applicable, parisPetiteCouronne: parisPetiteCouronne, lieu: lieu };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte!: Texte;
   let result!: TexteApplicable;
@@ -283,9 +417,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2024, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[9]] as const);
+  texte__1 = R.present([result1.texte, loc[18]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[17]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -302,7 +436,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[10]);
+    R.error("AssertionFailed", loc[19]);
   }
   return { texte: texte };
 }
@@ -323,9 +457,9 @@ export function testParisSociete(testParisSocieteIn: TestParisSocieteIn): TestPa
   let c__1!: R.Option<readonly [JourLimite, R.SourcePosition]>;
   result = jourLimite({ dateAppreciationIn: R.date(2026, 12, 12), lieuIn: R.inj("ParisPetiteCouronne", R.UNIT, 0), formeIn: R.inj("SocieteAutreQueSA", R.UNIT, 1), nomDeAAHIn: false, sirenDeuxPremiersChiffresIn: BigInt(68) });
   result1 = { jourLimite: result.jourLimite };
-  a__1 = R.present([result1, loc[14]] as const);
+  a__1 = R.present([result1, loc[23]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[20]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -333,9 +467,9 @@ export function testParisSociete(testParisSocieteIn: TestParisSocieteIn): TestPa
   }
   result__1 = jourLimite({ dateAppreciationIn: R.date(2026, 12, 12), lieuIn: R.inj("ParisPetiteCouronne", R.UNIT, 0), formeIn: R.inj("SocieteAutreQueSA", R.UNIT, 1), nomDeAAHIn: false, sirenDeuxPremiersChiffresIn: BigInt(69) });
   result1__1 = { jourLimite: result__1.jourLimite };
-  b__1 = R.present([result1__1, loc[15]] as const);
+  b__1 = R.present([result1__1, loc[24]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[21]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -343,9 +477,9 @@ export function testParisSociete(testParisSocieteIn: TestParisSocieteIn): TestPa
   }
   result__2 = jourLimite({ dateAppreciationIn: R.date(2026, 12, 12), lieuIn: R.inj("ParisPetiteCouronne", R.UNIT, 0), formeIn: R.inj("SocieteAutreQueSA", R.UNIT, 1), nomDeAAHIn: false, sirenDeuxPremiersChiffresIn: BigInt(79) });
   result1__2 = { jourLimite: result__2.jourLimite };
-  c__1 = R.present([result1__2, loc[16]] as const);
+  c__1 = R.present([result1__2, loc[25]] as const);
   if (c__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[22]);
   }
   else if (c__1.tag === "Present") {
     arg = c__1.value;
@@ -353,15 +487,15 @@ export function testParisSociete(testParisSocieteIn: TestParisSocieteIn): TestPa
   }
   if ((!(a.jourLimite === BigInt(19)))) {
     a;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[26]);
   }
   if ((!(b.jourLimite === BigInt(20)))) {
     b;
-    R.error("AssertionFailed", loc[18]);
+    R.error("AssertionFailed", loc[27]);
   }
   if ((!(c.jourLimite === BigInt(21)))) {
     c;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[28]);
   }
   return { a: a, b: b, c: c };
 }
@@ -382,9 +516,9 @@ export function testAutres(testAutresIn: TestAutresIn): TestAutres {
   let nr__1!: R.Option<readonly [JourLimite, R.SourcePosition]>;
   result = jourLimite({ dateAppreciationIn: R.date(2025, 1, 1), lieuIn: R.inj("AutresDepartements", R.UNIT, 1), formeIn: R.inj("EntrepriseIndividuelle", R.UNIT, 0), nomDeAAHIn: false, sirenDeuxPremiersChiffresIn: BigInt(0) });
   result1 = { jourLimite: result.jourLimite };
-  ei__1 = R.present([result1, loc[23]] as const);
+  ei__1 = R.present([result1, loc[32]] as const);
   if (ei__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[29]);
   }
   else if (ei__1.tag === "Present") {
     arg = ei__1.value;
@@ -392,9 +526,9 @@ export function testAutres(testAutresIn: TestAutresIn): TestAutres {
   }
   result__1 = jourLimite({ dateAppreciationIn: R.date(2027, 6, 15), lieuIn: R.inj("ParisPetiteCouronne", R.UNIT, 0), formeIn: R.inj("SocieteAnonyme", R.UNIT, 2), nomDeAAHIn: false, sirenDeuxPremiersChiffresIn: BigInt(75) });
   result1__1 = { jourLimite: result__1.jourLimite };
-  sa__1 = R.present([result1__1, loc[24]] as const);
+  sa__1 = R.present([result1__1, loc[33]] as const);
   if (sa__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[30]);
   }
   else if (sa__1.tag === "Present") {
     arg = sa__1.value;
@@ -402,9 +536,9 @@ export function testAutres(testAutresIn: TestAutresIn): TestAutres {
   }
   result__2 = jourLimite({ dateAppreciationIn: R.date(2027, 6, 15), lieuIn: R.inj("NonResidents", R.UNIT, 2), formeIn: R.inj("SocieteAnonyme", R.UNIT, 2), nomDeAAHIn: false, sirenDeuxPremiersChiffresIn: BigInt(0) });
   result1__2 = { jourLimite: result__2.jourLimite };
-  nr__1 = R.present([result1__2, loc[25]] as const);
+  nr__1 = R.present([result1__2, loc[34]] as const);
   if (nr__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[31]);
   }
   else if (nr__1.tag === "Present") {
     arg = nr__1.value;
@@ -412,17 +546,241 @@ export function testAutres(testAutresIn: TestAutresIn): TestAutres {
   }
   if ((!(ei.jourLimite === BigInt(19)))) {
     ei;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[35]);
   }
   if ((!(sa.jourLimite === BigInt(24)))) {
     sa;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(nr.jourLimite === BigInt(19)))) {
     nr;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[37]);
   }
   return { ei: ei, sa: sa, nr: nr };
+}
+
+export function testCodePostal(testCodePostalIn: TestCodePostalIn): TestCodePostal {
+  let paris!: LieuDuCodePostal;
+  let result!: LieuDuCodePostal;
+  let result1!: LieuDuCodePostal;
+  let paris__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let arg!: readonly [LieuDuCodePostal, R.SourcePosition];
+  let parisCedex!: LieuDuCodePostal;
+  let result__1!: LieuDuCodePostal;
+  let result1__1!: LieuDuCodePostal;
+  let parisCedex__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let boulogne!: LieuDuCodePostal;
+  let result__2!: LieuDuCodePostal;
+  let result1__2!: LieuDuCodePostal;
+  let boulogne__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let saintDenis!: LieuDuCodePostal;
+  let result__3!: LieuDuCodePostal;
+  let result1__3!: LieuDuCodePostal;
+  let saintDenis__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let creteil!: LieuDuCodePostal;
+  let result__4!: LieuDuCodePostal;
+  let result1__4!: LieuDuCodePostal;
+  let creteil__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let versailles!: LieuDuCodePostal;
+  let result__5!: LieuDuCodePostal;
+  let result1__5!: LieuDuCodePostal;
+  let versailles__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let ain!: LieuDuCodePostal;
+  let result__6!: LieuDuCodePostal;
+  let result1__6!: LieuDuCodePostal;
+  let ain__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let corse!: LieuDuCodePostal;
+  let result__7!: LieuDuCodePostal;
+  let result1__7!: LieuDuCodePostal;
+  let corse__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let veille!: LieuDuCodePostal;
+  let result__8!: LieuDuCodePostal;
+  let result1__8!: LieuDuCodePostal;
+  let veille__1!: R.Option<readonly [LieuDuCodePostal, R.SourcePosition]>;
+  let testCodePostal__1!: boolean;
+  let testCodePostal1!: LieuDepot;
+  let testCodePostal__2!: boolean;
+  let testCodePostal2!: LieuDepot;
+  let testCodePostal__3!: boolean;
+  let testCodePostal3!: LieuDepot;
+  let testCodePostal__4!: boolean;
+  let testCodePostal4!: LieuDepot;
+  let testCodePostal__5!: boolean;
+  let testCodePostal5!: LieuDepot;
+  result = lieuDuCodePostal({ dateAppreciationIn: R.date(2026, 12, 31), codePostalIn: BigInt(75008) });
+  result1 = { applicable: result.applicable, parisPetiteCouronne: result.parisPetiteCouronne, lieu: result.lieu };
+  paris__1 = R.present([result1, loc[47]] as const);
+  if (paris__1.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (paris__1.tag === "Present") {
+    arg = paris__1.value;
+    paris = arg[0];
+  }
+  result__1 = lieuDuCodePostal({ dateAppreciationIn: R.date(2027, 1, 1), codePostalIn: BigInt(75999) });
+  result1__1 = { applicable: result__1.applicable, parisPetiteCouronne: result__1.parisPetiteCouronne, lieu: result__1.lieu };
+  parisCedex__1 = R.present([result1__1, loc[48]] as const);
+  if (parisCedex__1.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (parisCedex__1.tag === "Present") {
+    arg = parisCedex__1.value;
+    parisCedex = arg[0];
+  }
+  result__2 = lieuDuCodePostal({ dateAppreciationIn: R.date(2025, 1, 1), codePostalIn: BigInt(92100) });
+  result1__2 = { applicable: result__2.applicable, parisPetiteCouronne: result__2.parisPetiteCouronne, lieu: result__2.lieu };
+  boulogne__1 = R.present([result1__2, loc[49]] as const);
+  if (boulogne__1.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (boulogne__1.tag === "Present") {
+    arg = boulogne__1.value;
+    boulogne = arg[0];
+  }
+  result__3 = lieuDuCodePostal({ dateAppreciationIn: R.date(2025, 1, 1), codePostalIn: BigInt(93200) });
+  result1__3 = { applicable: result__3.applicable, parisPetiteCouronne: result__3.parisPetiteCouronne, lieu: result__3.lieu };
+  saintDenis__1 = R.present([result1__3, loc[50]] as const);
+  if (saintDenis__1.tag === "Absent") {
+    R.error("NoValue", loc[41]);
+  }
+  else if (saintDenis__1.tag === "Present") {
+    arg = saintDenis__1.value;
+    saintDenis = arg[0];
+  }
+  result__4 = lieuDuCodePostal({ dateAppreciationIn: R.date(2025, 1, 1), codePostalIn: BigInt(94000) });
+  result1__4 = { applicable: result__4.applicable, parisPetiteCouronne: result__4.parisPetiteCouronne, lieu: result__4.lieu };
+  creteil__1 = R.present([result1__4, loc[51]] as const);
+  if (creteil__1.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (creteil__1.tag === "Present") {
+    arg = creteil__1.value;
+    creteil = arg[0];
+  }
+  result__5 = lieuDuCodePostal({ dateAppreciationIn: R.date(2025, 1, 1), codePostalIn: BigInt(78000) });
+  result1__5 = { applicable: result__5.applicable, parisPetiteCouronne: result__5.parisPetiteCouronne, lieu: result__5.lieu };
+  versailles__1 = R.present([result1__5, loc[52]] as const);
+  if (versailles__1.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (versailles__1.tag === "Present") {
+    arg = versailles__1.value;
+    versailles = arg[0];
+  }
+  result__6 = lieuDuCodePostal({ dateAppreciationIn: R.date(2025, 1, 1), codePostalIn: BigInt(1000) });
+  result1__6 = { applicable: result__6.applicable, parisPetiteCouronne: result__6.parisPetiteCouronne, lieu: result__6.lieu };
+  ain__1 = R.present([result1__6, loc[53]] as const);
+  if (ain__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (ain__1.tag === "Present") {
+    arg = ain__1.value;
+    ain = arg[0];
+  }
+  result__7 = lieuDuCodePostal({ dateAppreciationIn: R.date(2025, 1, 1), codePostalIn: BigInt(20000) });
+  result1__7 = { applicable: result__7.applicable, parisPetiteCouronne: result__7.parisPetiteCouronne, lieu: result__7.lieu };
+  corse__1 = R.present([result1__7, loc[54]] as const);
+  if (corse__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (corse__1.tag === "Present") {
+    arg = corse__1.value;
+    corse = arg[0];
+  }
+  result__8 = lieuDuCodePostal({ dateAppreciationIn: R.date(2024, 12, 31), codePostalIn: BigInt(75008) });
+  result1__8 = { applicable: result__8.applicable, parisPetiteCouronne: result__8.parisPetiteCouronne, lieu: result__8.lieu };
+  veille__1 = R.present([result1__8, loc[55]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  testCodePostal1 = paris.lieu;
+  if (testCodePostal1.tag === "ParisPetiteCouronne") {
+    testCodePostal__1 = true;
+  }
+  else if (testCodePostal1.tag === "AutresDepartements") {
+    testCodePostal__1 = false;
+  }
+  else if (testCodePostal1.tag === "NonResidents") {
+    testCodePostal__1 = false;
+  }
+  if ((!(paris.applicable && testCodePostal__1))) {
+    paris;
+    R.error("AssertionFailed", loc[56]);
+  }
+  testCodePostal2 = parisCedex.lieu;
+  if (testCodePostal2.tag === "ParisPetiteCouronne") {
+    testCodePostal__2 = true;
+  }
+  else if (testCodePostal2.tag === "AutresDepartements") {
+    testCodePostal__2 = false;
+  }
+  else if (testCodePostal2.tag === "NonResidents") {
+    testCodePostal__2 = false;
+  }
+  if ((!testCodePostal__2)) {
+    parisCedex;
+    R.error("AssertionFailed", loc[57]);
+  }
+  if ((!(boulogne.parisPetiteCouronne && saintDenis.parisPetiteCouronne))) {
+    saintDenis;
+    boulogne;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!creteil.parisPetiteCouronne)) {
+    creteil;
+    R.error("AssertionFailed", loc[59]);
+  }
+  testCodePostal3 = versailles.lieu;
+  if (testCodePostal3.tag === "ParisPetiteCouronne") {
+    testCodePostal__3 = false;
+  }
+  else if (testCodePostal3.tag === "AutresDepartements") {
+    testCodePostal__3 = true;
+  }
+  else if (testCodePostal3.tag === "NonResidents") {
+    testCodePostal__3 = false;
+  }
+  if ((!testCodePostal__3)) {
+    versailles;
+    R.error("AssertionFailed", loc[60]);
+  }
+  testCodePostal4 = ain.lieu;
+  if (testCodePostal4.tag === "ParisPetiteCouronne") {
+    testCodePostal__4 = false;
+  }
+  else if (testCodePostal4.tag === "AutresDepartements") {
+    testCodePostal__4 = true;
+  }
+  else if (testCodePostal4.tag === "NonResidents") {
+    testCodePostal__4 = false;
+  }
+  if ((!testCodePostal__4)) {
+    ain;
+    R.error("AssertionFailed", loc[61]);
+  }
+  testCodePostal5 = corse.lieu;
+  if (testCodePostal5.tag === "ParisPetiteCouronne") {
+    testCodePostal__5 = false;
+  }
+  else if (testCodePostal5.tag === "AutresDepartements") {
+    testCodePostal__5 = true;
+  }
+  else if (testCodePostal5.tag === "NonResidents") {
+    testCodePostal__5 = false;
+  }
+  if ((!testCodePostal__5)) {
+    corse;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!((!veille.applicable) && (!veille.parisPetiteCouronne)))) {
+    veille;
+    R.error("AssertionFailed", loc[63]);
+  }
+  return { paris: paris, parisCedex: parisCedex, boulogne: boulogne, saintDenis: saintDenis, creteil: creteil, versailles: versailles, ain: ain, corse: corse, veille: veille };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -431,9 +789,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[8], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[17], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[8], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -475,6 +833,121 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAutresTest = testAutres1;
     return testAutresTest;
+  },
+  "TestCodePostal": () => {
+    let testCodePostal1!: TestCodePostal;
+    let testCodePostalTest!: TestCodePostal;
+    testCodePostal1 = testCodePostal({  });
+    if ((!(testCodePostal1.paris.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.paris.parisPetiteCouronne === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.paris.lieu, R.inj("ParisPetiteCouronne", R.UNIT, 0)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.parisCedex.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.parisCedex.parisPetiteCouronne === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.parisCedex.lieu, R.inj("ParisPetiteCouronne", R.UNIT, 0)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.boulogne.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.boulogne.parisPetiteCouronne === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.boulogne.lieu, R.inj("ParisPetiteCouronne", R.UNIT, 0)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.saintDenis.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.saintDenis.parisPetiteCouronne === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.saintDenis.lieu, R.inj("ParisPetiteCouronne", R.UNIT, 0)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.creteil.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.creteil.parisPetiteCouronne === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.creteil.lieu, R.inj("ParisPetiteCouronne", R.UNIT, 0)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.versailles.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.versailles.parisPetiteCouronne === false))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.versailles.lieu, R.inj("AutresDepartements", R.UNIT, 1)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.ain.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.ain.parisPetiteCouronne === false))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.ain.lieu, R.inj("AutresDepartements", R.UNIT, 1)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.corse.applicable === true))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.corse.parisPetiteCouronne === false))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.corse.lieu, R.inj("AutresDepartements", R.UNIT, 1)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.veille.applicable === false))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCodePostal1.veille.parisPetiteCouronne === false))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for paris_petite_couronne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testCodePostal1.veille.lieu, R.inj("AutresDepartements", R.UNIT, 1)))) {
+      testCodePostal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for lieu: inconsistency between interpreter and runtime detected");
+    }
+    testCodePostalTest = testCodePostal1;
+    return testCodePostalTest;
   },
 }
 

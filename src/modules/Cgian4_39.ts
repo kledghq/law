@@ -5,11 +5,14 @@ export {
   LieuImposition,
   Texte,
   jourLimite,
+  lieuDuCodePostal,
   texteApplicable,
 } from '../generated/Cgian4_39.js'
 export type {
   JourLimite,
   JourLimiteIn,
+  LieuDuCodePostal,
+  LieuDuCodePostalIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cgian4_39.js'
