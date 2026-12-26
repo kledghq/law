@@ -1,0 +1,569 @@
+> Module Ifu2561_feuillet
+
+> Usage de Ifu2561_feuillet_types
+
+> Usage de Ifu2561_2026_feuillet
+
+## Formulaire n° 2561, feuillet n° 2561 : Revenus de capitaux mobiliers par bénéficiaire, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Ifu2561_2026_feuillet). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Ifu2561_feuillet_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application ZonesDuBénéficiaire:
+  entrée millésime contenu entier
+  entrée paiements contenu liste de Ifu2561_feuillet_types.Paiement
+  interne champ_2026 contenu optionnel de Ifu2561_2026_feuillet.ZonesDuBénéficiaire
+  résultat ay contenu argent
+  résultat az contenu argent
+  résultat ar contenu argent
+  résultat ad contenu argent
+  résultat dq contenu argent
+  résultat bx contenu argent
+```
+
+```catala
+champ d'application ZonesDuBénéficiaire:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ifu2561_2026_feuillet.ZonesDuBénéficiaire avec {
+      -- paiements: paiements
+    }) sinon Absent
+  définition ay égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ay
+    -- Absent: impossible
+  définition az égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.az
+    -- Absent: impossible
+  définition ar égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ar
+    -- Absent: impossible
+  définition ad égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ad
+    -- Absent: impossible
+  définition dq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.dq
+    -- Absent: impossible
+  définition bx égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.bx
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application ZonesDuNonRésident:
+  entrée millésime contenu entier
+  entrée paiements contenu liste de Ifu2561_feuillet_types.PaiementÀUnNonRésident
+  interne champ_2026 contenu optionnel de Ifu2561_2026_feuillet.ZonesDuNonRésident
+  résultat bn contenu argent
+  résultat bp contenu argent
+```
+
+```catala
+champ d'application ZonesDuNonRésident:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ifu2561_2026_feuillet.ZonesDuNonRésident avec {
+      -- paiements: paiements
+    }) sinon Absent
+  définition bn égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.bn
+    -- Absent: impossible
+  définition bp égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.bp
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application Feuillet:
+  entrée millésime contenu entier
+  entrée paiements contenu liste de Ifu2561_feuillet_types.Paiement
+  entrée paiements_non_résidents contenu liste de Ifu2561_feuillet_types.PaiementÀUnNonRésident
+  entrée montants contenu liste de Ifu2561_feuillet_types.MontantDeZone
+  entrée pour_compte_de_tiers contenu booléen
+  entrée bénéficiaire contenu Ifu2561_feuillet_types.Bénéficiaire
+  entrée né_à_l_étranger contenu booléen
+  entrée nature_du_compte contenu Ifu2561_feuillet_types.NatureDuCompte
+  entrée type_de_compte contenu Ifu2561_feuillet_types.TypeDeCompte
+  entrée période_de_référence contenu optionnel de date
+  entrée date_de_naissance contenu optionnel de date
+  entrée date_d_ouverture_du_plan contenu optionnel de date
+  entrée date_du_premier_retrait contenu optionnel de date
+  entrée date_d_ouverture_du_pep contenu optionnel de date
+  entrée exercice_décalé contenu booléen
+  interne champ_2026 contenu optionnel de Ifu2561_2026_feuillet.Feuillet
+  résultat zone_aw contenu argent
+  résultat zone_az contenu argent
+  résultat zone_ba contenu argent
+  résultat zone_bw contenu argent
+  résultat zone_ay contenu argent
+  résultat zone_bj contenu argent
+  résultat zone_bb contenu argent
+  résultat zone_bn contenu argent
+  résultat zone_bp contenu argent
+  résultat zone_bv contenu argent
+  résultat zone_bs contenu argent
+  résultat zone_dq contenu argent
+  résultat zone_bu contenu argent
+  résultat zone_bx contenu argent
+  résultat zone_bz contenu argent
+  résultat zone_av contenu argent
+  résultat zone_ax contenu argent
+  résultat zone_at contenu argent
+  résultat zone_ap contenu argent
+  résultat zone_bg contenu argent
+  résultat zone_am contenu argent
+  résultat zone_al contenu argent
+  résultat zone_kb contenu argent
+  résultat zone_kc contenu argent
+  résultat zone_ka contenu argent
+  résultat zone_ar contenu argent
+  résultat zone_as contenu argent
+  résultat zone_kr contenu argent
+  résultat zone_ks contenu argent
+  résultat zone_an contenu argent
+  résultat zone_ak contenu argent
+  résultat zone_bc contenu argent
+  résultat zone_bq contenu argent
+  résultat zone_bt contenu argent
+  résultat zone_bi contenu argent
+  résultat zone_bh contenu argent
+  résultat zone_bm contenu argent
+  résultat zone_cv contenu argent
+  résultat zone_cx contenu argent
+  résultat zone_ja contenu argent
+  résultat zone_jb contenu argent
+  résultat zone_aj contenu argent
+  résultat zone_aa contenu argent
+  résultat zone_ad contenu argent
+  résultat zone_kf contenu argent
+  résultat zone_ab contenu Ifu2561_feuillet_types.CodeBénéficiaire
+  résultat zone_ah contenu Ifu2561_feuillet_types.NatureDuCompte
+  résultat zone_br contenu Ifu2561_feuillet_types.TypeDeCompte
+  résultat zone_ao contenu Ifu2561_feuillet_types.CodeSexe
+  résultat zone_af contenu Ifu2561_feuillet_types.DépartementDeNaissance
+  résultat zone_aq contenu optionnel de date
+  résultat zone_ac contenu optionnel de date
+  résultat zone_be contenu optionnel de date
+  résultat zone_bf contenu optionnel de date
+  résultat zone_bl contenu optionnel de date
+  résultat zone_cy contenu booléen
+```
+
+```catala
+champ d'application Feuillet:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ifu2561_2026_feuillet.Feuillet avec {
+      -- paiements: paiements
+      -- paiements_non_résidents: paiements_non_résidents
+      -- montants: montants
+      -- pour_compte_de_tiers: pour_compte_de_tiers
+      -- bénéficiaire: bénéficiaire
+      -- né_à_l_étranger: né_à_l_étranger
+      -- nature_du_compte: nature_du_compte
+      -- type_de_compte: type_de_compte
+      -- période_de_référence: période_de_référence
+      -- date_de_naissance: date_de_naissance
+      -- date_d_ouverture_du_plan: date_d_ouverture_du_plan
+      -- date_du_premier_retrait: date_du_premier_retrait
+      -- date_d_ouverture_du_pep: date_d_ouverture_du_pep
+      -- exercice_décalé: exercice_décalé
+    }) sinon Absent
+  définition zone_aw égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_aw
+    -- Absent: impossible
+  définition zone_az égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_az
+    -- Absent: impossible
+  définition zone_ba égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ba
+    -- Absent: impossible
+  définition zone_bw égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bw
+    -- Absent: impossible
+  définition zone_ay égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ay
+    -- Absent: impossible
+  définition zone_bj égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bj
+    -- Absent: impossible
+  définition zone_bb égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bb
+    -- Absent: impossible
+  définition zone_bn égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bn
+    -- Absent: impossible
+  définition zone_bp égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bp
+    -- Absent: impossible
+  définition zone_bv égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bv
+    -- Absent: impossible
+  définition zone_bs égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bs
+    -- Absent: impossible
+  définition zone_dq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_dq
+    -- Absent: impossible
+  définition zone_bu égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bu
+    -- Absent: impossible
+  définition zone_bx égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bx
+    -- Absent: impossible
+  définition zone_bz égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bz
+    -- Absent: impossible
+  définition zone_av égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_av
+    -- Absent: impossible
+  définition zone_ax égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ax
+    -- Absent: impossible
+  définition zone_at égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_at
+    -- Absent: impossible
+  définition zone_ap égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ap
+    -- Absent: impossible
+  définition zone_bg égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bg
+    -- Absent: impossible
+  définition zone_am égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_am
+    -- Absent: impossible
+  définition zone_al égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_al
+    -- Absent: impossible
+  définition zone_kb égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_kb
+    -- Absent: impossible
+  définition zone_kc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_kc
+    -- Absent: impossible
+  définition zone_ka égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ka
+    -- Absent: impossible
+  définition zone_ar égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ar
+    -- Absent: impossible
+  définition zone_as égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_as
+    -- Absent: impossible
+  définition zone_kr égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_kr
+    -- Absent: impossible
+  définition zone_ks égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ks
+    -- Absent: impossible
+  définition zone_an égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_an
+    -- Absent: impossible
+  définition zone_ak égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ak
+    -- Absent: impossible
+  définition zone_bc égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bc
+    -- Absent: impossible
+  définition zone_bq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bq
+    -- Absent: impossible
+  définition zone_bt égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bt
+    -- Absent: impossible
+  définition zone_bi égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bi
+    -- Absent: impossible
+  définition zone_bh égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bh
+    -- Absent: impossible
+  définition zone_bm égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bm
+    -- Absent: impossible
+  définition zone_cv égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_cv
+    -- Absent: impossible
+  définition zone_cx égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_cx
+    -- Absent: impossible
+  définition zone_ja égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ja
+    -- Absent: impossible
+  définition zone_jb égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_jb
+    -- Absent: impossible
+  définition zone_aj égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_aj
+    -- Absent: impossible
+  définition zone_aa égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_aa
+    -- Absent: impossible
+  définition zone_ad égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ad
+    -- Absent: impossible
+  définition zone_kf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_kf
+    -- Absent: impossible
+  définition zone_ab égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ab
+    -- Absent: impossible
+  définition zone_ah égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ah
+    -- Absent: impossible
+  définition zone_br égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_br
+    -- Absent: impossible
+  définition zone_ao égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ao
+    -- Absent: impossible
+  définition zone_af égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_af
+    -- Absent: impossible
+  définition zone_aq égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_aq
+    -- Absent: impossible
+  définition zone_ac égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_ac
+    -- Absent: impossible
+  définition zone_be égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_be
+    -- Absent: impossible
+  définition zone_bf égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bf
+    -- Absent: impossible
+  définition zone_bl égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_bl
+    -- Absent: impossible
+  définition zone_cy égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.zone_cy
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestZonesDuBénéficiaire:
+  résultat d_2026 contenu ZonesDuBénéficiaire
+  résultat m_2026 contenu Ifu2561_2026_feuillet.ZonesDuBénéficiaire
+
+champ d'application TestZonesDuBénéficiaire:
+  définition d_2026 égal à résultat de ZonesDuBénéficiaire avec {
+    -- millésime: 2026
+    -- paiements: [Ifu2561_feuillet_types.Paiement { -- nature: Ifu2561_feuillet_types.NatureDuRevenu.RevenusDistribuésÉligibles -- montant_brut: 30 000 000 € -- prélèvement: 30 000 000 € -- prélèvements_sociaux: Ifu2561_feuillet_types.PrélèvementsSociaux.Appliqués }]
+  }
+  définition m_2026 égal à résultat de Ifu2561_2026_feuillet.ZonesDuBénéficiaire avec {
+    -- paiements: [Ifu2561_feuillet_types.Paiement { -- nature: Ifu2561_feuillet_types.NatureDuRevenu.RevenusDistribuésÉligibles -- montant_brut: 30 000 000 € -- prélèvement: 30 000 000 € -- prélèvements_sociaux: Ifu2561_feuillet_types.PrélèvementsSociaux.Appliqués }]
+  }
+  assertion d_2026.ay = m_2026.ay
+  assertion d_2026.az = m_2026.az
+  assertion d_2026.ar = m_2026.ar
+  assertion d_2026.ad = m_2026.ad
+  assertion d_2026.dq = m_2026.dq
+  assertion d_2026.bx = m_2026.bx
+```
+
+```catala
+#[test]
+déclaration champ d'application TestZonesDuNonRésident:
+  résultat d_2026 contenu ZonesDuNonRésident
+  résultat m_2026 contenu Ifu2561_2026_feuillet.ZonesDuNonRésident
+
+champ d'application TestZonesDuNonRésident:
+  définition d_2026 égal à résultat de ZonesDuNonRésident avec {
+    -- millésime: 2026
+    -- paiements: [Ifu2561_feuillet_types.PaiementÀUnNonRésident { -- montant_brut: 30 000 000 € -- retenue: 30 000 000 € }]
+  }
+  définition m_2026 égal à résultat de Ifu2561_2026_feuillet.ZonesDuNonRésident avec {
+    -- paiements: [Ifu2561_feuillet_types.PaiementÀUnNonRésident { -- montant_brut: 30 000 000 € -- retenue: 30 000 000 € }]
+  }
+  assertion d_2026.bn = m_2026.bn
+  assertion d_2026.bp = m_2026.bp
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFeuillet:
+  résultat d_2026 contenu Feuillet
+  résultat m_2026 contenu Ifu2561_2026_feuillet.Feuillet
+
+champ d'application TestFeuillet:
+  définition d_2026 égal à résultat de Feuillet avec {
+    -- millésime: 2026
+    -- paiements: [Ifu2561_feuillet_types.Paiement { -- nature: Ifu2561_feuillet_types.NatureDuRevenu.RevenusDistribuésÉligibles -- montant_brut: 30 000 000 € -- prélèvement: 30 000 000 € -- prélèvements_sociaux: Ifu2561_feuillet_types.PrélèvementsSociaux.Appliqués }]
+    -- paiements_non_résidents: [Ifu2561_feuillet_types.PaiementÀUnNonRésident { -- montant_brut: 30 000 000 € -- retenue: 30 000 000 € }]
+    -- montants: [Ifu2561_feuillet_types.MontantDeZone { -- zone: Ifu2561_feuillet_types.ZoneDeMontant.ZoneAW -- montant: 30 000 000 € }]
+    -- pour_compte_de_tiers: vrai
+    -- bénéficiaire: Ifu2561_feuillet_types.Bénéficiaire.PersonnePhysiqueHomme
+    -- né_à_l_étranger: vrai
+    -- nature_du_compte: Ifu2561_feuillet_types.NatureDuCompte.NonIndiquée
+    -- type_de_compte: Ifu2561_feuillet_types.TypeDeCompte.NonIndiqué
+    -- période_de_référence: Présent contenu |2026-06-30|
+    -- date_de_naissance: Présent contenu |2026-06-30|
+    -- date_d_ouverture_du_plan: Présent contenu |2026-06-30|
+    -- date_du_premier_retrait: Présent contenu |2026-06-30|
+    -- date_d_ouverture_du_pep: Présent contenu |2026-06-30|
+    -- exercice_décalé: vrai
+  }
+  définition m_2026 égal à résultat de Ifu2561_2026_feuillet.Feuillet avec {
+    -- paiements: [Ifu2561_feuillet_types.Paiement { -- nature: Ifu2561_feuillet_types.NatureDuRevenu.RevenusDistribuésÉligibles -- montant_brut: 30 000 000 € -- prélèvement: 30 000 000 € -- prélèvements_sociaux: Ifu2561_feuillet_types.PrélèvementsSociaux.Appliqués }]
+    -- paiements_non_résidents: [Ifu2561_feuillet_types.PaiementÀUnNonRésident { -- montant_brut: 30 000 000 € -- retenue: 30 000 000 € }]
+    -- montants: [Ifu2561_feuillet_types.MontantDeZone { -- zone: Ifu2561_feuillet_types.ZoneDeMontant.ZoneAW -- montant: 30 000 000 € }]
+    -- pour_compte_de_tiers: vrai
+    -- bénéficiaire: Ifu2561_feuillet_types.Bénéficiaire.PersonnePhysiqueHomme
+    -- né_à_l_étranger: vrai
+    -- nature_du_compte: Ifu2561_feuillet_types.NatureDuCompte.NonIndiquée
+    -- type_de_compte: Ifu2561_feuillet_types.TypeDeCompte.NonIndiqué
+    -- période_de_référence: Présent contenu |2026-06-30|
+    -- date_de_naissance: Présent contenu |2026-06-30|
+    -- date_d_ouverture_du_plan: Présent contenu |2026-06-30|
+    -- date_du_premier_retrait: Présent contenu |2026-06-30|
+    -- date_d_ouverture_du_pep: Présent contenu |2026-06-30|
+    -- exercice_décalé: vrai
+  }
+  assertion d_2026.zone_aw = m_2026.zone_aw
+  assertion d_2026.zone_az = m_2026.zone_az
+  assertion d_2026.zone_ba = m_2026.zone_ba
+  assertion d_2026.zone_bw = m_2026.zone_bw
+  assertion d_2026.zone_ay = m_2026.zone_ay
+  assertion d_2026.zone_bj = m_2026.zone_bj
+  assertion d_2026.zone_bb = m_2026.zone_bb
+  assertion d_2026.zone_bn = m_2026.zone_bn
+  assertion d_2026.zone_bp = m_2026.zone_bp
+  assertion d_2026.zone_bv = m_2026.zone_bv
+  assertion d_2026.zone_bs = m_2026.zone_bs
+  assertion d_2026.zone_dq = m_2026.zone_dq
+  assertion d_2026.zone_bu = m_2026.zone_bu
+  assertion d_2026.zone_bx = m_2026.zone_bx
+  assertion d_2026.zone_bz = m_2026.zone_bz
+  assertion d_2026.zone_av = m_2026.zone_av
+  assertion d_2026.zone_ax = m_2026.zone_ax
+  assertion d_2026.zone_at = m_2026.zone_at
+  assertion d_2026.zone_ap = m_2026.zone_ap
+  assertion d_2026.zone_bg = m_2026.zone_bg
+  assertion d_2026.zone_am = m_2026.zone_am
+  assertion d_2026.zone_al = m_2026.zone_al
+  assertion d_2026.zone_kb = m_2026.zone_kb
+  assertion d_2026.zone_kc = m_2026.zone_kc
+  assertion d_2026.zone_ka = m_2026.zone_ka
+  assertion d_2026.zone_ar = m_2026.zone_ar
+  assertion d_2026.zone_as = m_2026.zone_as
+  assertion d_2026.zone_kr = m_2026.zone_kr
+  assertion d_2026.zone_ks = m_2026.zone_ks
+  assertion d_2026.zone_an = m_2026.zone_an
+  assertion d_2026.zone_ak = m_2026.zone_ak
+  assertion d_2026.zone_bc = m_2026.zone_bc
+  assertion d_2026.zone_bq = m_2026.zone_bq
+  assertion d_2026.zone_bt = m_2026.zone_bt
+  assertion d_2026.zone_bi = m_2026.zone_bi
+  assertion d_2026.zone_bh = m_2026.zone_bh
+  assertion d_2026.zone_bm = m_2026.zone_bm
+  assertion d_2026.zone_cv = m_2026.zone_cv
+  assertion d_2026.zone_cx = m_2026.zone_cx
+  assertion d_2026.zone_ja = m_2026.zone_ja
+  assertion d_2026.zone_jb = m_2026.zone_jb
+  assertion d_2026.zone_aj = m_2026.zone_aj
+  assertion d_2026.zone_aa = m_2026.zone_aa
+  assertion d_2026.zone_ad = m_2026.zone_ad
+  assertion d_2026.zone_kf = m_2026.zone_kf
+  assertion d_2026.zone_ab = m_2026.zone_ab
+  assertion d_2026.zone_ah = m_2026.zone_ah
+  assertion d_2026.zone_br = m_2026.zone_br
+  assertion d_2026.zone_ao = m_2026.zone_ao
+  assertion d_2026.zone_af = m_2026.zone_af
+  assertion d_2026.zone_aq = m_2026.zone_aq
+  assertion d_2026.zone_ac = m_2026.zone_ac
+  assertion d_2026.zone_be = m_2026.zone_be
+  assertion d_2026.zone_bf = m_2026.zone_bf
+  assertion d_2026.zone_bl = m_2026.zone_bl
+  assertion d_2026.zone_cy = m_2026.zone_cy
+```
