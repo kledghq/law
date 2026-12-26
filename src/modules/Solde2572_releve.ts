@@ -16,3 +16,69 @@ export type {
   ReleveDeSolde,
   ReleveDeSoldeIn,
 } from '../generated/Solde2572_releve.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "2572-SD",
+    "millesime": 2025,
+    "part": "releve",
+    "title": "Relevé de solde",
+    "formTitle": "Impôt sur les sociétés et contributions assimilées, relevé de solde",
+    "cerfa": "12404*22",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2025/2572-sd_4905.pdf",
+    "notice": "51017#22",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2025/2572-sd_4906.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "2572-sd_4905.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2025/2572-sd_4905.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "file": "2572-sd_4906.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2025/2572-sd_4906.pdf",
+        "pages": [
+          1,
+          5
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "2572-SD",
+    "millesime": 2026,
+    "part": "releve",
+    "title": "Relevé de solde",
+    "formTitle": "Impôt sur les sociétés et contributions assimilées, relevé de solde",
+    "cerfa": "12404*23",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5285.pdf",
+    "notice": "51017#23",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "2572-sd_5285.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5285.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "file": "2572-sd_5286.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf",
+        "pages": [
+          1,
+          6
+        ]
+      }
+    ]
+  }
+} as const

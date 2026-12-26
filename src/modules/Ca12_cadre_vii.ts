@@ -13,3 +13,69 @@ export type {
   RecevabiliteDeLaDemande,
   RecevabiliteDeLaDemandeIn,
 } from '../generated/Ca12_cadre_vii.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "3517-S-SD",
+    "millesime": 2025,
+    "part": "cadre_vii",
+    "title": "Demande de remboursement",
+    "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, régime simplifié (CA12 / CA12E)",
+    "cerfa": "11417*26",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2025/3517-s-sd_4911.pdf",
+    "notice": "51306#17",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2025/3517-s-sd_4980.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "3517-s-sd_4911.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2025/3517-s-sd_4911.pdf",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "file": "3517-s-sd_4980.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2025/3517-s-sd_4980.pdf",
+        "pages": [
+          9,
+          9
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "3517-S-SD",
+    "millesime": 2026,
+    "part": "cadre_vii",
+    "title": "Demande de remboursement",
+    "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, régime simplifié (CA12 / CA12E)",
+    "cerfa": "11417*27",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2026/3517-s-sd_5291.pdf",
+    "notice": "51306#18",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2026/3517-s-sd_5424.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "3517-s-sd_5291.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2026/3517-s-sd_5291.pdf",
+        "pages": [
+          6,
+          6
+        ]
+      },
+      {
+        "file": "3517-s-sd_5424.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2026/3517-s-sd_5424.pdf",
+        "pages": [
+          10,
+          10
+        ]
+      }
+    ]
+  }
+} as const

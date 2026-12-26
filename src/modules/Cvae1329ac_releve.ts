@@ -13,3 +13,69 @@ export type {
   ReleveDAcompte,
   ReleveDAcompteIn,
 } from '../generated/Cvae1329ac_releve.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "1329-AC-SD",
+    "millesime": 2025,
+    "part": "releve",
+    "title": "Relevé d’acompte",
+    "formTitle": "Cotisation sur la valeur ajoutée des entreprises, relevé d'acompte",
+    "cerfa": "14044*16",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5113.pdf",
+    "notice": "51533#15",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5114.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "1329-ac-sd_5113.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5113.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "1329-ac-sd_5114.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5114.pdf",
+        "pages": [
+          1,
+          10
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "1329-AC-SD",
+    "millesime": 2026,
+    "part": "releve",
+    "title": "Relevé d’acompte",
+    "formTitle": "Cotisation sur la valeur ajoutée des entreprises, relevé d'acompte",
+    "cerfa": "14044*17",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2026/1329-ac-sd_5491.pdf",
+    "notice": "51533#16",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2026/1329-ac-sd_5492.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "1329-ac-sd_5491.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2026/1329-ac-sd_5491.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "1329-ac-sd_5492.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2026/1329-ac-sd_5492.pdf",
+        "pages": [
+          1,
+          10
+        ]
+      }
+    ]
+  }
+} as const

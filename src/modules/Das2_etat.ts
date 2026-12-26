@@ -22,3 +22,49 @@ export type {
   ZoneDeLEtat,
   ZoneDeLEtatIn,
 } from '../generated/Das2_etat.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "DAS2-T-SD",
+    "millesime": 2025,
+    "part": "etat",
+    "title": "État des sommes versées et remarques",
+    "formTitle": "État des honoraires, vacations, commissions, courtages, ristournes et jetons de présence, droits d'auteur et d'inventeur payés pendant l'année 2025",
+    "cerfa": "10144*30",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/das2/2025/das2_5236.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-14",
+    "files": [
+      {
+        "file": "das2_5236.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/das2/2025/das2_5236.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "DAS2-T-SD",
+    "millesime": 2026,
+    "part": "etat",
+    "title": "État des sommes versées et remarques",
+    "formTitle": "État des honoraires, vacations, commissions, courtages, ristournes et jetons de présence, droits d'auteur et d'inventeur payés pendant l'année 2026",
+    "cerfa": "10144*31",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/das2/2026/das2_5607.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-14",
+    "files": [
+      {
+        "file": "das2_5607.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/das2/2026/das2_5607.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    ]
+  }
+} as const

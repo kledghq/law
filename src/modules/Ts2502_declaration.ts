@@ -13,3 +13,69 @@ export type {
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
 } from '../generated/Ts2502_declaration.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "2502-SD",
+    "millesime": 2025,
+    "part": "declaration",
+    "title": "Liquidation et régularisation",
+    "formTitle": "Taxe sur les salaires, déclaration annuelle de liquidation et de régularisation",
+    "cerfa": "11824*25",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2025/2502-sd_5240.pdf",
+    "notice": "50937#24",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2025/2502-sd_5241.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "2502-sd_5240.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2025/2502-sd_5240.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "file": "2502-sd_5241.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2025/2502-sd_5241.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "2502-SD",
+    "millesime": 2026,
+    "part": "declaration",
+    "title": "Liquidation et régularisation",
+    "formTitle": "Taxe sur les salaires, déclaration annuelle de liquidation et de régularisation",
+    "cerfa": "11824*26",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5581.pdf",
+    "notice": "50937#25",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5582.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "2502-sd_5581.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5581.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "file": "2502-sd_5582.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5582.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      }
+    ]
+  }
+} as const

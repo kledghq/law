@@ -19,3 +19,69 @@ export type {
   OperationsRealisees,
   OperationsRealiseesIn,
 } from '../generated/Ca3_cadre_a.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "3310-CA3-SD",
+    "millesime": 2025,
+    "part": "cadre_a",
+    "title": "Montant des opérations réalisées",
+    "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, régime du réel normal et mini réel",
+    "cerfa": "10963*30",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2025/3310-ca3-sd_4931.pdf",
+    "notice": "50449#28",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2025/3310-ca3-sd_5047.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "3310-ca3-sd_4931.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2025/3310-ca3-sd_4931.pdf",
+        "pages": [
+          2,
+          2
+        ]
+      },
+      {
+        "file": "3310-ca3-sd_5047.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2025/3310-ca3-sd_5047.pdf",
+        "pages": [
+          4,
+          7
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "3310-CA3-SD",
+    "millesime": 2026,
+    "part": "cadre_a",
+    "title": "Montant des opérations réalisées",
+    "formTitle": "Taxe sur la valeur ajoutée et taxes assimilées, régime du réel normal et mini réel",
+    "cerfa": "10963*31",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5377.pdf",
+    "notice": "50449#29",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "3310-ca3-sd_5377.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5377.pdf",
+        "pages": [
+          2,
+          2
+        ]
+      },
+      {
+        "file": "3310-ca3-sd_5426.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf",
+        "pages": [
+          4,
+          7
+        ]
+      }
+    ]
+  }
+} as const

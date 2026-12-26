@@ -16,3 +16,53 @@ export type {
   RepartitionDesDistributions,
   RepartitionDesDistributionsIn,
 } from '../generated/F2065_2065_bis.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "2065-SD",
+    "millesime": 2025,
+    "part": "2065_bis",
+    "title": "Annexe au formulaire n° 2065-SD",
+    "formTitle": "Impôt sur les sociétés, déclaration de résultat et annexe n° 2065 bis-SD",
+    "cerfa": "11084*26",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2025/2065-sd_4994.pdf",
+    "notice": "2065-SD, pages 3 à 5 du formulaire",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2025/2065-sd_4994.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "2065-sd_4994.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2025/2065-sd_4994.pdf",
+        "pages": [
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "2065-SD",
+    "millesime": 2026,
+    "part": "2065_bis",
+    "title": "Annexe au formulaire n° 2065-SD",
+    "formTitle": "Impôt sur les sociétés, déclaration de résultat et annexe n° 2065 bis-SD",
+    "cerfa": "11084*28",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2026/2065-sd_5381.pdf",
+    "notice": "2065-SD, pages 3 à 5 du formulaire",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2026/2065-sd_5381.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "2065-sd_5381.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2026/2065-sd_5381.pdf",
+        "pages": [
+          2,
+          2
+        ]
+      }
+    ]
+  }
+} as const

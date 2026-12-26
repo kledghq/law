@@ -28,3 +28,69 @@ export type {
   TauxServiAuxAssocies,
   TauxServiAuxAssociesIn,
 } from '../generated/F2050_2058_c.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "2050-LIASSE",
+    "millesime": 2025,
+    "part": "2058_c",
+    "title": "Tableau d'affectation du résultat et renseignements divers",
+    "formTitle": "Liasse BIC/IS, régime réel normal (tableaux n° 2050-SD à 2059-G-SD)",
+    "cerfa": "15949*07",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2025/2050-liasse_5013.pdf",
+    "notice": "50446#27",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2025/2032-not-sd_5014.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "2050-liasse_5013.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2025/2050-liasse_5013.pdf",
+        "pages": [
+          12,
+          12
+        ]
+      },
+      {
+        "file": "2032-not-sd_5014.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2025/2032-not-sd_5014.pdf",
+        "pages": [
+          12,
+          12
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "2050-LIASSE",
+    "millesime": 2026,
+    "part": "2058_c",
+    "title": "Tableau d'affectation du résultat et renseignements divers",
+    "formTitle": "Liasse BIC/IS, régime réel normal (tableaux n° 2050-SD à 2059-G-SD)",
+    "cerfa": "15949*08",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2026/2050-liasse_5320.pdf",
+    "notice": "50446#28",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2026/2032-not-sd_5323.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "2050-liasse_5320.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2026/2050-liasse_5320.pdf",
+        "pages": [
+          12,
+          12
+        ]
+      },
+      {
+        "file": "2032-not-sd_5323.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2026/2032-not-sd_5323.pdf",
+        "pages": [
+          15,
+          16
+        ]
+      }
+    ]
+  }
+} as const

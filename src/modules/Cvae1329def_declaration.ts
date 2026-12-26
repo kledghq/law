@@ -13,3 +13,69 @@ export type {
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
 } from '../generated/Cvae1329def_declaration.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2024": {
+    "form": "1329-DEF",
+    "millesime": 2024,
+    "part": "declaration",
+    "title": "Liquidation et régularisation",
+    "formTitle": "Cotisation sur la valeur ajoutée des entreprises, déclaration de liquidation et de régularisation",
+    "cerfa": "14357*15",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2025/1329-def_5085.pdf",
+    "notice": "51516#15",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2025/1329-def_5086.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "1329-def_5085.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2025/1329-def_5085.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "1329-def_5086.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2025/1329-def_5086.pdf",
+        "pages": [
+          1,
+          11
+        ]
+      }
+    ]
+  },
+  "2025": {
+    "form": "1329-DEF",
+    "millesime": 2025,
+    "part": "declaration",
+    "title": "Liquidation et régularisation",
+    "formTitle": "Cotisation sur la valeur ajoutée des entreprises, déclaration de liquidation et de régularisation",
+    "cerfa": "14357*16",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5225.pdf",
+    "notice": "51516#16",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5417.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "1329-def_5225.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5225.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "1329-def_5417.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5417.pdf",
+        "pages": [
+          1,
+          12
+        ]
+      }
+    ]
+  }
+} as const

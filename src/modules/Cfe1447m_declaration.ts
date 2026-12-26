@@ -19,3 +19,69 @@ export type {
   RecettesDeReference,
   RecettesDeReferenceIn,
 } from '../generated/Cfe1447m_declaration.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "1447-M-SD",
+    "millesime": 2025,
+    "part": "declaration",
+    "title": "Déclaration modificative",
+    "formTitle": "Cotisation foncière des entreprises 2026, déclaration modificative",
+    "cerfa": "14031*15",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2025/1447-m-sd_5066.pdf",
+    "notice": "51410#15",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2025/1447-m-sd_5078.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "1447-m-sd_5066.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2025/1447-m-sd_5066.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "1447-m-sd_5078.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2025/1447-m-sd_5078.pdf",
+        "pages": [
+          1,
+          13
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "1447-M-SD",
+    "millesime": 2026,
+    "part": "declaration",
+    "title": "Déclaration modificative",
+    "formTitle": "Cotisation foncière des entreprises 2027, déclaration modificative",
+    "cerfa": "14031*16",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5427.pdf",
+    "notice": "51410#16",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5439.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "1447-m-sd_5427.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5427.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "1447-m-sd_5439.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5439.pdf",
+        "pages": [
+          1,
+          12
+        ]
+      }
+    ]
+  }
+} as const

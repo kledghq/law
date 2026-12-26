@@ -22,3 +22,69 @@ export type {
   SalariesDeLAnnee,
   SalariesDeLAnneeIn,
 } from '../generated/Cfe1447c_declaration.js'
+
+/** The form of each millésime this part is held in, by millésime: the `formulaire` of the module of that millésime. */
+export const formulaires = {
+  "2025": {
+    "form": "1447-C-SD",
+    "millesime": 2025,
+    "part": "declaration",
+    "title": "Déclaration initiale",
+    "formTitle": "Cotisation foncière des entreprises, déclaration initiale",
+    "cerfa": "14187*16",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2025/1447-c-sd_5226.pdf",
+    "notice": "51447#15",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2025/1447-c-sd_5228.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-13",
+    "files": [
+      {
+        "file": "1447-c-sd_5226.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2025/1447-c-sd_5226.pdf",
+        "pages": [
+          1,
+          4
+        ]
+      },
+      {
+        "file": "1447-c-sd_5228.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2025/1447-c-sd_5228.pdf",
+        "pages": [
+          1,
+          4
+        ]
+      }
+    ]
+  },
+  "2026": {
+    "form": "1447-C-SD",
+    "millesime": 2026,
+    "part": "declaration",
+    "title": "Déclaration initiale",
+    "formTitle": "Cotisation foncière des entreprises, déclaration initiale",
+    "cerfa": "14187*17",
+    "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5568.pdf",
+    "notice": "51447#16",
+    "noticeUrl": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5570.pdf",
+    "site": "impots.gouv.fr",
+    "retrieved": "2026-12-12",
+    "files": [
+      {
+        "file": "1447-c-sd_5568.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5568.pdf",
+        "pages": [
+          1,
+          4
+        ]
+      },
+      {
+        "file": "1447-c-sd_5570.pdf",
+        "url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5570.pdf",
+        "pages": [
+          1,
+          4
+        ]
+      }
+    ]
+  }
+} as const
