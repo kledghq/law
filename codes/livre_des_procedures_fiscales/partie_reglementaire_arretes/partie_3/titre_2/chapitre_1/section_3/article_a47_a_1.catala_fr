@@ -70,7 +70,14 @@ c'est le nom que le texte donne, repris tel quel.
   « -1 » un montant au crédit ; toute autre valeur, aucun.
 - ValeurNumérique (XII 2°) : la valeur d'un nombre, à partir de ses
   chiffres lus par l'appelant (signe au premier ou au dernier caractère,
-  partie entière, partie décimale après la virgule).
+  partie entière, partie décimale après la virgule) ; et ce montant en
+  argent quand il tombe juste au centime (le texte ne fixe pas le nombre de
+  décimales : au-delà, aucun montant au centime n'est donné).
+- DateAAAAMMJJ (XII 4°) : si les huit chiffres d'une date, lus par
+  l'appelant comme l'année (aaaa), le mois (mm) et le jour (jj), désignent
+  un jour du calendrier, et lequel (lecture : une « date » est un jour qui
+  existe ; un 31 avril ou un 29 février d'une année non bissextile n'en est
+  pas une, ni l'année 0000).
 Laissé au texte : les supports (V, XIII), la description qui accompagne le
 fichier (II, XI), le format XML (VI 2°), le fichier scindé (XIII) et les fichiers
 séparés que le vérificateur peut demander aux grandes entreprises (XIV).
@@ -322,6 +329,20 @@ déclaration champ d'application ValeurNumérique:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat valeur contenu décimal
+  # La valeur en argent quand elle n'a pas plus de deux décimales
+  # significatives ; Absent sinon.
+  résultat montant_au_centime contenu optionnel de argent
+
+déclaration champ d'application DateAAAAMMJJ:
+  entrée date_appréciation contenu date
+  # Les chiffres AAAA, MM et JJ de la zone, lus en base décimale.
+  entrée aaaa contenu entier
+  entrée mm contenu entier
+  entrée jj contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat jour_du_calendrier contenu booléen
+  résultat jour_désigné contenu optionnel de date
 
 déclaration champ d'application ZonesLiées:
   entrée date_appréciation contenu date
@@ -1509,6 +1530,42 @@ champ d'application ValeurNumérique:
          décimal de partie_entière + décimal de chiffres_décimaux / diviseur
        dans
        si négatif alors 0,0 - absolu sinon absolu)
+
+  # Lecture : la valeur est un montant au centime quand cent fois elle est
+  # un nombre entier.
+  définition montant_au_centime égal à
+    soit centimes égal à valeur * 100,0 dans
+    si applicable et arrondi de centimes = centimes
+    alors Présent contenu (argent de valeur)
+    sinon Absent
+
+  assertion partie_entière >= 0
+  assertion chiffres_décimaux >= 0
+  assertion nombre_de_décimales >= 0
+
+champ d'application DateAAAAMMJJ:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # XII 4° : « Les dates sont exprimées au format AAAAMMJJ sans
+  # séparateur. » Lecture : le mois est l'un des douze, le jour existe dans
+  # ce mois de cette année.
+  définition jour_du_calendrier égal à
+    si applicable et aaaa >= 1 et aaaa <= 9999 et mm >= 1 et mm <= 12
+      et jj >= 1
+    alors
+      jj <=
+        Date.accès_jour de
+          (Date.dernier_jour_du_mois de
+            (Date.depuis_année_mois_jour de aaaa, mm, 1))
+    sinon faux
+
+  définition jour_désigné égal à
+    si jour_du_calendrier
+    alors Présent contenu (Date.depuis_année_mois_jour de aaaa, mm, jj)
+    sinon Absent
 ```
 
 ### Tests
@@ -1817,6 +1874,7 @@ champ d'application TestNom:
   assertion r.date_du_nom = |2026-06-30|
 ```
 
+```catala
 #[test]
 déclaration champ d'application TestJeuxAdmis:
   résultat utf8 contenu CodageDesCaractères
@@ -1938,6 +1996,91 @@ champ d'application TestValeurNumérique:
     -- négatif: faux -- partie_entière: 1
     -- chiffres_décimaux: 0 -- nombre_de_décimales: 0 }
   assertion non veille.applicable
+  assertion négatif.montant_au_centime = Présent contenu -1 234,56 €
+  # Au-delà de 2^31 centimes : 30 000 000,12 €.
+  assertion grand.montant_au_centime = Absent
+  assertion veille.montant_au_centime = Absent
+
+#[test]
+déclaration champ d'application TestMontantAuCentime:
+  résultat grand contenu ValeurNumérique
+  résultat zéros contenu ValeurNumérique
+  résultat sans_virgule contenu ValeurNumérique
+
+champ d'application TestMontantAuCentime:
+  # « 30000000,12 » : au-delà de 2^31 centimes.
+  définition grand égal à résultat de ValeurNumérique avec {
+    -- date_appréciation: |2026-12-13|
+    -- négatif: faux -- partie_entière: 30000000
+    -- chiffres_décimaux: 12 -- nombre_de_décimales: 2 }
+  assertion grand.montant_au_centime = Présent contenu 30 000 000,12 €
+  # « 12,500 » : trois décimales, la dernière nulle.
+  définition zéros égal à résultat de ValeurNumérique avec {
+    -- date_appréciation: |2013-08-02|
+    -- négatif: vrai -- partie_entière: 12
+    -- chiffres_décimaux: 500 -- nombre_de_décimales: 3 }
+  assertion zéros.montant_au_centime = Présent contenu -12,50 €
+  # « 7 », sans virgule.
+  définition sans_virgule égal à résultat de ValeurNumérique avec {
+    -- date_appréciation: |2026-12-31|
+    -- négatif: faux -- partie_entière: 7
+    -- chiffres_décimaux: 0 -- nombre_de_décimales: 0 }
+  assertion sans_virgule.montant_au_centime = Présent contenu 7 €
+
+#[test]
+déclaration champ d'application TestDateAAAAMMJJ:
+  résultat clôture contenu DateAAAAMMJJ
+  résultat bissextile contenu DateAAAAMMJJ
+  résultat non_bissextile contenu DateAAAAMMJJ
+  résultat siècle contenu DateAAAAMMJJ
+  résultat trente_et_un_avril contenu DateAAAAMMJJ
+  résultat treizième_mois contenu DateAAAAMMJJ
+  résultat jour_zéro contenu DateAAAAMMJJ
+  résultat année_zéro contenu DateAAAAMMJJ
+  résultat veille contenu DateAAAAMMJJ
+
+champ d'application TestDateAAAAMMJJ:
+  # « 20251231 ».
+  définition clôture égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2025-12-31|
+    -- aaaa: 2025 -- mm: 12 -- jj: 31 }
+  assertion clôture.jour_du_calendrier
+  assertion clôture.jour_désigné = Présent contenu |2025-12-31|
+  définition bissextile égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2024-12-31|
+    -- aaaa: 2024 -- mm: 2 -- jj: 29 }
+  assertion bissextile.jour_désigné = Présent contenu |2024-02-29|
+  définition non_bissextile égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2025-12-31|
+    -- aaaa: 2025 -- mm: 2 -- jj: 29 }
+  assertion non non_bissextile.jour_du_calendrier
+  assertion non_bissextile.jour_désigné = Absent
+  définition siècle égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2026-12-31|
+    -- aaaa: 2100 -- mm: 2 -- jj: 29 }
+  assertion non siècle.jour_du_calendrier
+  définition trente_et_un_avril égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2026-12-31|
+    -- aaaa: 2026 -- mm: 4 -- jj: 31 }
+  assertion non trente_et_un_avril.jour_du_calendrier
+  définition treizième_mois égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2026-12-31|
+    -- aaaa: 2026 -- mm: 13 -- jj: 1 }
+  assertion non treizième_mois.jour_du_calendrier
+  définition jour_zéro égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2026-12-31|
+    -- aaaa: 2026 -- mm: 1 -- jj: 0 }
+  assertion non jour_zéro.jour_du_calendrier
+  définition année_zéro égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2026-12-31|
+    -- aaaa: 0 -- mm: 1 -- jj: 1 }
+  assertion non année_zéro.jour_du_calendrier
+  définition veille égal à résultat de DateAAAAMMJJ avec {
+    -- date_appréciation: |2013-08-01|
+    -- aaaa: 2013 -- mm: 8 -- jj: 1 }
+  assertion non veille.applicable
+  assertion non veille.jour_du_calendrier
+```
 
 ```catala
 #[test]
