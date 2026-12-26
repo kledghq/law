@@ -117,6 +117,10 @@ cette dernière excède 12 chevaux administratifs.
 
 ```catala
 champ d'application AbattementE85:
+  # Des émissions de dioxyde de carbone, en grammes par kilomètre, et une
+  # puissance administrative sont positives ou nulles.
+  assertion émissions >= 0,0
+  assertion puissance >= 0
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
