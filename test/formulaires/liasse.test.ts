@@ -857,6 +857,9 @@ describe('2065-SD and 2065 bis-SD', () => {
     const r = losses(1_000_000, 400_000, 150_000)
     expect([eur(r.restantAReporter), r.imputationExcessive]).toEqual([7_500, false])
     expect(losses(100_000, 150_000, 0).imputationExcessive).toBe(true)
+    // Cadre J: each line rounded to the nearest euro, 0,50 euro counted as 1, above 2^31 cents.
+    const big = losses(3_000_000_050, 400_049, 150_051)
+    expect([big.caseALOuverture, big.caseImputee, big.caseRealisee, big.restantAReporter].map(eur)).toEqual([30_000_001, 4_000, 1_501, 29_997_502])
   })
 })
 
@@ -975,6 +978,7 @@ describe('2065-SD and 2065 bis-SD: every box', () => {
       expect(r.lignesH.map((x) => [int(x.nombreDeParts), int(x.annee), ...[x.traitements, x.fraisDeRepresentationIndemnites, x.fraisDeRepresentationRemboursements, x.fraisProfessionnelsIndemnites, x.fraisProfessionnelsRemboursements].map(eur)])).toEqual([[100, 2025, 40_001, 0, 120, 0, 0]])
       expect([eur(r.caseSalairesA), eur(r.caseRetrocessionsB), eur(r.caseDons), int(r.caseNombreDeRecus)]).toEqual([12_001, 0, 501, 3])
       expect([eur(r.mvlt15.restantAReporter), r.mvlt15.imputationExcessive, eur(r.mvlt0.restantAReporter)]).toEqual([7_500, false, 0])
+      expect([r.mvlt15.caseALOuverture, r.mvlt15.caseImputee, r.mvlt15.caseRealisee].map(eur)).toEqual([10_000, 4_000, 1_500])
     }
   })
 })
