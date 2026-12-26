@@ -123,6 +123,29 @@ describe('src/modules (scripts/modules.mjs)', () => {
     }
     expect(parts).toBeGreaterThan(100)
   }, 120_000)
+
+  it('dispatches each form held in one millésime, and the scopes one millésime holds', async () => {
+    const dir = new URL('../../src/modules/', import.meta.url)
+    const held: Record<string, number[]> = {
+      Bpf_cadre_c: [2026], Rad2039_declaration: [2027], Releve2067_releve: [2026], Cir2069a_credits: [2026],
+      Rci2069_credits: [2026], Rci2069_mecenat: [2026], Ras2494_declaration: [2026], Ifu2561_feuillet: [2026],
+      Remb2573_demande: [2026], Rcm2777_declaration: [2026], Avis3514_avis: [2015], Demande3519_demande: [2017],
+    }
+    for (const [name, years] of Object.entries(held)) {
+      const m = (await import(new URL(`${name}.js`, dir).href)) as { formulaires: Record<string, { millesime: number }>; millesimesDisponibles: (i: object) => { millesimes: readonly bigint[] } }
+      expect(m.millesimesDisponibles({}).millesimes.map(Number), name).toEqual(years)
+      expect(Object.keys(m.formulaires).map(Number), name).toEqual(years)
+      for (const y of years) expect(m.formulaires[y].millesime, name).toBe(y)
+    }
+    const F2065 = await import('../../src/modules/F2065_2065.js')
+    expect(F2065.millesimesDeContributionExceptionnelleGrandesEntreprises({}).millesimes).toEqual([2026n])
+    const ces = { chiffreDAffairesExerciceIn: money(305_000_000_000), chiffreDAffairesExercicePrecedentIn: money(305_000_000_000), impotExerciceIn: money(3_500_000_000), impotExercicePrecedentIn: money(3_500_000_000) }
+    expect(() => F2065.contributionExceptionnelleGrandesEntreprises({ millesimeIn: integer(2026), ...ces })).not.toThrow()
+    // The millésime 2025 has no cadre F: the assertion on the millésime fails.
+    expect(() => F2065.contributionExceptionnelleGrandesEntreprises({ millesimeIn: integer(2025), ...ces })).toThrow(CatalaError)
+    const F2033 = await import('../../src/modules/F2033_2033_d.js')
+    expect(F2033.millesimesDeRevenuBrutSocial({}).millesimes).toEqual([2026n])
+  })
 })
 
 describe('valeurs', () => {
