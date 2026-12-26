@@ -18,7 +18,8 @@ de plein droit) et le II (maintien une année après le dépassement). À compte
 du 1er janvier 2022 l'article ne fixe plus rien : il renvoie à l'article
 L162-1 du code des impositions sur les biens et services, dont les seuils sont
 aux articles L162-4 et L162-5 (modules Cibs_l162_4 et Cibs_l162_5) ; `fixés`
-est alors faux. L'article est abrogé au 1er janvier 2027.
+est alors faux ; SeuilsDuRégime donne les seuils de l'année et `indexé`, vrai
+quand ce sont les valeurs révisées de l'article A162-7. L'article est abrogé au 1er janvier 2027.
 
 Lectures retenues. Les chiffres d'affaires en entrée sont hors TVA et déjà
 ajustés au prorata du temps d'exploitation (I). Jusqu'au 31 décembre 2014 le
@@ -96,6 +97,10 @@ déclaration champ d'application SeuilsDuRégime:
   résultat seuil contenu argent
   # Seuil majoré (II, second alinéa ; L162-5, année en cours).
   résultat seuil_majoré contenu argent
+  # Les seuils sont les valeurs révisées de l'indexation (articles L162-4 et
+  # L162-5, constatées par l'article A162-7) ; faux pour les seuils écrits
+  # dans l'article ou dans les articles L162-4 et L162-5.
+  résultat indexé contenu booléen
 ```
 
 ### Texte applicable
@@ -552,6 +557,9 @@ champ d'application SeuilsDuRégime:
     si texte sous forme Cgi302septiesa_2022_01_01
     alors (si seuil_connu alors en_cours.seuil sinon 0 €)
     sinon seuils.seuil_majoré
+  définition indexé égal à
+    texte sous forme Cgi302septiesa_2022_01_01
+    et seuil_connu et précédente.indexé et en_cours.indexé
 ```
 
 ### Tests
@@ -764,4 +772,32 @@ champ d'application TestSeuilsDuRégime:
   assertion en_2022.seuil_connu et en_2022.seuil = 818 000 €
   assertion en_2022.seuil_majoré = 901 000 €
   assertion non en_2027.seuil_connu et en_2027.seuil = 0 €
+  # Valeurs écrites jusqu'en 2022, révisées (A162-7) en 2026.
+  assertion non en_2021.indexé et non en_2022.indexé
+  assertion veille.indexé et veille.seuil = 286 000 € et veille.seuil_majoré = 323 000 €
+  assertion non en_2027.indexé
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilsDeLAnnée:
+  résultat ventes contenu SeuilsDuRégime
+  résultat autres contenu SeuilsDuRégime
+  résultat début_2026 contenu SeuilsDuRégime
+
+champ d'application TestSeuilsDeLAnnée:
+  # Les seuils de l'année du jour, lus le 30 juin 2026 : 945 000 € et
+  # 1 040 000 € pour les ventes et le logement, 286 000 € et 323 000 € pour
+  # les autres activités, valeurs indexées. Le 28 janvier 2026, les valeurs
+  # de 2026 ne sont pas encore dans le code.
+  définition ventes égal à résultat de SeuilsDuRégime avec {
+    -- date_appréciation: |2026-06-30| -- année: 2026 -- activité: VenteOuLogement }
+  définition autres égal à résultat de SeuilsDuRégime avec {
+    -- date_appréciation: |2026-06-30| -- année: 2026 -- activité: Autres }
+  définition début_2026 égal à résultat de SeuilsDuRégime avec {
+    -- date_appréciation: |2026-01-28| -- année: 2026 -- activité: Autres }
+  assertion ventes.seuil_connu et ventes.indexé
+  assertion ventes.seuil = 945 000 € et ventes.seuil_majoré = 1 040 000 €
+  assertion autres.seuil = 286 000 € et autres.seuil_majoré = 323 000 €
+  assertion non début_2026.seuil_connu et non début_2026.indexé
 ```

@@ -21,7 +21,9 @@ Lecture retenue : `année` est l'année civile dont le seuil est appliqué
 (celle au cours de laquelle la condition est appréciée). Quand le seuil
 indexé de cette année n'est pas dans le code à la date d'appréciation (années
 2023 et 2024 avant le 1er janvier 2025, année 2026 avant le 29 janvier 2026),
-`seuil_connu` est faux et la condition n'est pas tranchée. Le montant des
+`seuil_connu` est faux et la condition n'est pas tranchée. `indexé` dit
+que le seuil est une valeur révisée constatée par l'article A162-7 (années
+2023 et suivantes), non une valeur écrite dans l'article. Le montant des
 opérations est celui de l'article L162-6 (module Cibs_l162_6) : recettes
 exceptionnelles et impositions du régime simplifié déduites ; le seuil n'est
 pas corrigé ici de la durée d'exploitation (même module).
@@ -56,6 +58,9 @@ déclaration champ d'application ConditionAnnéeEnCours:
   # Faux quand le seuil indexé de l'année n'est pas dans le code.
   résultat seuil_connu contenu booléen
   résultat seuil contenu argent
+  # Le seuil est une valeur révisée de l'indexation triennale, constatée par
+  # l'article A162-7, et non une valeur écrite dans l'article.
+  résultat indexé contenu booléen
   résultat condition_remplie contenu booléen
 ```
 
@@ -190,6 +195,11 @@ champ d'application ConditionAnnéeEnCours:
     -- VenteRestaurationLogement: indexés.vente_année_en_cours
     -- Autres: indexés.autres_année_en_cours
 
+  # « Les valeurs révisées » : l'année est postérieure aux années 2020 à
+  # 2022 et son seuil indexé est dans le code au jour de l'appréciation.
+  définition indexé égal à
+    non (texte sous forme AucunTexte) et année >= 2023 et indexés.fixés
+
   # Premier alinéa : inférieur ou égal au seuil.
   définition condition_remplie égal à
     seuil_connu et montant_opérations_année_en_cours <= seuil
@@ -262,6 +272,7 @@ champ d'application Test2022:
   }
   assertion au_seuil.seuil_connu et au_seuil.seuil = 901 000 €
   assertion au_seuil.condition_remplie
+  assertion non au_seuil.indexé
   assertion au_dessus.seuil = 279 000 €
   assertion non au_dessus.condition_remplie
 
@@ -294,6 +305,7 @@ champ d'application TestIndexés:
   assertion en_2025.seuil = 925 000 € et en_2025.condition_remplie
   assertion en_2026.seuil = 323 000 € et non en_2026.condition_remplie
   assertion grand.seuil = 1 040 000 € et non grand.condition_remplie
+  assertion en_2025.indexé et en_2026.indexé et grand.indexé
 
 #[test]
 déclaration champ d'application TestSeuilInconnu:
@@ -317,4 +329,29 @@ champ d'application TestSeuilInconnu:
   }
   assertion non en_2024.seuil_connu et non en_2024.condition_remplie
   assertion non début_2026.seuil_connu
+  assertion non en_2024.indexé et non début_2026.indexé
+```
+
+```catala
+#[test]
+déclaration champ d'application TestIndexéÀLaFin:
+  résultat veille contenu ConditionAnnéeEnCours
+  résultat abrogé contenu ConditionAnnéeEnCours
+
+champ d'application TestIndexéÀLaFin:
+  # Dernier jour de l'article, puis le 1er janvier 2027 : plus de règle.
+  définition veille égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2026-12-31|
+    -- année: 2026
+    -- activité: Autres
+    -- montant_opérations_année_en_cours: 1 €
+  }
+  définition abrogé égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2027-01-01|
+    -- année: 2026
+    -- activité: Autres
+    -- montant_opérations_année_en_cours: 1 €
+  }
+  assertion veille.indexé et veille.seuil_connu
+  assertion non abrogé.indexé et non abrogé.seuil_connu
 ```
