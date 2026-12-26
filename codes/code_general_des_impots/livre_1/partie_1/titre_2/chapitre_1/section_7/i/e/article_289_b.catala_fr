@@ -1,5 +1,9 @@
 > Module Cgi_289_b
 
+> Usage de Cgian3_96_k
+
+> Usage de Cgian3_96_n
+
 ## Code général des impôts, article 289 B
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VII : Obligations des redevables ; I : Obligations générales ; E : Etat récapitulatif des clients_
@@ -25,9 +29,16 @@ _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôt
 - jusqu'à quand les documents de l'état des livraisons de biens sont
   conservés : six ans à compter de la date de l'opération (IV, B).
 
+Le champ DélaiDeDépôt y ajoute le délai que le I renvoie au décret : le
+dernier jour pour transmettre l'état des livraisons de biens (annexe III,
+article 96 K, module Cgian3_96_k) ou pour déposer l'état des prestations de
+services (annexe III, article 96 N, module Cgian3_96_n), avec le texte qui
+le fixe.
+
 Lectures retenues. La date d'appréciation est la date de l'opération. Le
-délai de dépôt est fixé par décret (annexe III, articles 96 K et 96 N) : il
-n'est pas ici. Le délai de six ans court du jour de l'opération et expire
+délai de dépôt est celui du décret (annexe III, articles 96 K et 96 N), pris
+sur le mois déclaré ; il est absent quand aucun état n'est à déposer ou que
+l'article du décret ne tient pas de règle ce jour. Le délai de six ans court du jour de l'opération et expire
 le même jour six ans plus tard (le 28 février pour un 29 février). La
 qualification de l'opération (exonération, régime des stocks sous contrat
 de dépôt, redevable de la taxe dans l'autre État) et la date d'exigibilité
@@ -98,6 +109,31 @@ déclaration champ d'application ÉtatRécapitulatif:
   # Conservation des documents de l'état des livraisons de biens (IV, B) ;
   # Absent pour un autre état.
   résultat conservation_jusqu_au contenu optionnel de date
+
+# Le texte du décret qui fixe le délai de l'état (I : « dans un délai [...]
+# fixés par décret »).
+déclaration énumération TexteDuDélai:
+  -- AucunDélai
+  -- Cgian396k
+  -- Cgian396n
+
+déclaration champ d'application DélaiDeDépôt:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  entrée identifié contenu booléen
+  entrée franchise_293_b contenu booléen
+  entrée franchise_293_b_bis contenu booléen
+  entrée montant contenu Montant
+  entrée date_du_mois_déclaré contenu date
+  interne récapitulatif contenu ÉtatRécapitulatif
+  interne livraisons contenu Cgian3_96_k.DélaiDeTransmission
+  interne services contenu Cgian3_96_n.ÉtatDesServices
+  résultat état_à_déposer contenu État
+  résultat mois_déclaré contenu date
+  résultat papier_admis contenu booléen
+  résultat conservation_jusqu_au contenu optionnel de date
+  résultat texte_du_délai contenu TexteDuDélai
+  résultat date_limite contenu optionnel de date
 ```
 
 ### Texte applicable
@@ -417,6 +453,49 @@ champ d'application ÉtatRécapitulatif:
   conséquence égal à faux
 ```
 
+### Délai de dépôt, par le décret
+
+```catala
+champ d'application DélaiDeDépôt:
+  définition récapitulatif égal à résultat de ÉtatRécapitulatif avec {
+    -- date_appréciation: date_appréciation
+    -- opération: opération
+    -- identifié: identifié
+    -- franchise_293_b: franchise_293_b
+    -- franchise_293_b_bis: franchise_293_b_bis
+    -- montant: montant
+    -- date_du_mois_déclaré: date_du_mois_déclaré
+  }
+  définition état_à_déposer égal à récapitulatif.état_à_déposer
+  définition mois_déclaré égal à récapitulatif.mois_déclaré
+  définition papier_admis égal à récapitulatif.papier_admis
+  définition conservation_jusqu_au égal à récapitulatif.conservation_jusqu_au
+  # Annexe III, article 96 K : l'état des livraisons de biens, au titre du
+  # mois déclaré.
+  définition livraisons égal à résultat de Cgian3_96_k.DélaiDeTransmission avec {
+    -- date_appréciation: récapitulatif.mois_déclaré
+  }
+  # Annexe III, article 96 N : l'état des prestations de services, pour un
+  # service dont le preneur est redevable de la taxe dans un autre État
+  # membre, au titre du mois où elle y est devenue exigible.
+  définition services égal à résultat de Cgian3_96_n.ÉtatDesServices avec {
+    -- date_appréciation: récapitulatif.mois_déclaré
+    -- identifié_en_france: identifié
+    -- preneur_redevable_dans_un_autre_état: vrai
+    -- franchise_293_b: franchise_293_b
+  }
+  définition texte_du_délai égal à
+    selon récapitulatif.état_à_déposer sous forme
+    -- ÉtatDesLivraisonsDeBiens: si livraisons.applicable alors Cgian396k sinon AucunDélai
+    -- ÉtatDesPrestationsDeServices: si services.dû alors Cgian396n sinon AucunDélai
+    -- AucunÉtat: AucunDélai
+  définition date_limite égal à
+    selon texte_du_délai sous forme
+    -- Cgian396k: Présent contenu livraisons.date_limite
+    -- Cgian396n: Présent contenu services.date_limite
+    -- AucunDélai: Absent
+```
+
 ### Tests
 
 ```catala
@@ -620,4 +699,101 @@ champ d'application TestPapier:
   assertion non bis_2024.papier_admis
   assertion bis_2025.papier_admis
   assertion non régime_normal.papier_admis
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDélaiDeDépôt:
+  résultat avant contenu DélaiDeDépôt
+  résultat biens contenu DélaiDeDépôt
+  résultat services contenu DélaiDeDépôt
+  résultat aucun contenu DélaiDeDépôt
+  résultat fin_2026 contenu DélaiDeDépôt
+  résultat début_2027 contenu DélaiDeDépôt
+
+champ d'application TestDélaiDeDépôt:
+  définition avant égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2021-12-31|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2022-01-15|
+  }
+  assertion avant.texte_du_délai sous forme AucunDélai
+  assertion avant.date_limite sous forme Absent
+  # Kledg : une livraison intracommunautaire exonérée du 20 avril 2024,
+  # la taxe exigible le 15 mai dans l'autre État : mois de mai, dixième jour
+  # ouvrable de juin (dimanches 2, 9 ; pas de férié) : le 12 juin.
+  définition biens égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2024-04-20|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2024-05-15|
+  }
+  assertion biens.état_à_déposer sous forme ÉtatDesLivraisonsDeBiens
+  assertion biens.mois_déclaré = |2024-05-01|
+  assertion biens.texte_du_délai sous forme Cgian396k
+  assertion biens.date_limite = Présent contenu
+    (résultat de Cgian3_96_k.DélaiDeTransmission avec {
+      -- date_appréciation: |2024-05-01| }).date_limite
+  assertion biens.date_limite = Présent contenu |2024-06-12|
+  # Un service taxé chez le preneur, la taxe exigible le 10 mars 2026 :
+  # dixième jour ouvrable d'avril (dimanches 5, 12 ; lundi de Pâques 6).
+  définition services égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2026-03-10|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2026-03-10|
+  }
+  assertion services.texte_du_délai sous forme Cgian396n
+  assertion services.date_limite = Présent contenu
+    (résultat de Cgian3_96_n.ÉtatDesServices avec {
+      -- date_appréciation: |2026-03-01|
+      -- identifié_en_france: vrai
+      -- preneur_redevable_dans_un_autre_état: vrai
+      -- franchise_293_b: faux }).date_limite
+  définition aucun égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2026-03-10|
+    -- opération: AutreOpération
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2026-03-10|
+  }
+  assertion aucun.texte_du_délai sous forme AucunDélai
+  assertion aucun.date_limite sous forme Absent
+  # Le passage au code des impositions sur les biens et services : l'article
+  # reste en vigueur (ordonnance n° 2025-1247, article 15) et les articles
+  # 96 K et 96 N de l'annexe III n'ont pas de fin.
+  définition fin_2026 égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération: LivraisonIntracommunautaireExonérée
+    -- identifié: vrai
+    -- franchise_293_b: faux
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2026-12-31|
+  }
+  assertion fin_2026.date_limite = Présent contenu |2027-01-13|
+  définition début_2027 égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: PrestationTaxéeChezLePreneur
+    -- identifié: vrai
+    -- franchise_293_b: vrai
+    -- franchise_293_b_bis: faux
+    -- montant: MontantDeLOpération
+    -- date_du_mois_déclaré: |2027-01-05|
+  }
+  assertion début_2027.texte_du_délai sous forme Cgian396n
+  assertion début_2027.date_limite = Présent contenu |2027-02-11|
+  assertion début_2027.papier_admis
 ```

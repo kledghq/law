@@ -5,10 +5,14 @@ export {
   Montant,
   Operation,
   Texte,
+  TexteDuDelai,
+  delaiDeDepot,
   etatRecapitulatif,
   texteApplicable,
 } from '../generated/Cgi_289_b.js'
 export type {
+  DelaiDeDepot,
+  DelaiDeDepotIn,
   EtatRecapitulatif,
   EtatRecapitulatifIn,
   TexteApplicable,
