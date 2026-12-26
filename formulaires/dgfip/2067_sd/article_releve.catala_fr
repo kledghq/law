@@ -1,0 +1,273 @@
+> Module Releve2067_releve
+
+> Usage de Releve2067_releve_types
+
+> Usage de Releve2067_2026_releve
+
+## Formulaire n° 2067-SD, relevé : Relevé de frais généraux, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Releve2067_2026_releve). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Releve2067_releve_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application LigneDuRelevé:
+  entrée millésime contenu entier
+  entrée personne contenu Releve2067_releve_types.Personne
+  interne champ_2026 contenu optionnel de Releve2067_2026_releve.LigneDuRelevé
+  résultat ligne contenu Releve2067_releve_types.Ligne
+```
+
+```catala
+champ d'application LigneDuRelevé:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Releve2067_2026_releve.LigneDuRelevé avec {
+      -- personne: personne
+    }) sinon Absent
+  définition ligne égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent: impossible
+```
+
+```catala-metadata
+déclaration champ d'application RelevéDeFraisGénéraux:
+  entrée millésime contenu entier
+  entrée date_clôture contenu date
+  entrée entreprise_concernée contenu booléen
+  entrée effectif contenu entier
+  entrée personnes contenu liste de Releve2067_releve_types.Personne
+  entrée cadeaux contenu argent
+  entrée frais_de_réception contenu argent
+  entrée résultat_fiscal contenu argent
+  entrée plus_values_de_cession contenu argent
+  entrée moins_values_de_cession contenu argent
+  entrée déficits_antérieurs_imputés contenu argent
+  entrée dépenses_exercice_précédent contenu argent
+  entrée bénéfice_exercice_précédent contenu argent
+  entrée durée_exercice contenu entier
+  entrée durée_exercice_précédent contenu entier
+  interne champ_2026 contenu optionnel de Releve2067_2026_releve.RelevéDeFraisGénéraux
+  résultat nombre_de_personnes contenu entier
+  résultat lignes contenu liste de Releve2067_releve_types.Ligne
+  résultat total_colonne_1 contenu argent
+  résultat total_colonne_2 contenu argent
+  résultat total_colonne_3 contenu argent
+  résultat total_colonne_4 contenu argent
+  résultat total_colonne_5 contenu argent
+  résultat total_colonne_6 contenu argent
+  résultat total_colonne_7 contenu argent
+  résultat total_colonne_8 contenu argent
+  résultat total_colonne_9 contenu argent
+  résultat cadeaux_arrondis contenu argent
+  résultat frais_de_réception_arrondis contenu argent
+  résultat colonne_10 contenu argent
+  résultat total_des_dépenses_de_l_exercice contenu argent
+  résultat total_des_dépenses_de_l_exercice_précédent contenu argent
+  résultat bénéfices_imposables_de_l_exercice contenu argent
+  résultat bénéfices_imposables_de_l_exercice_précédent contenu argent
+  résultat relevé_requis contenu booléen
+```
+
+```catala
+champ d'application RelevéDeFraisGénéraux:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Releve2067_2026_releve.RelevéDeFraisGénéraux avec {
+      -- date_clôture: date_clôture
+      -- entreprise_concernée: entreprise_concernée
+      -- effectif: effectif
+      -- personnes: personnes
+      -- cadeaux: cadeaux
+      -- frais_de_réception: frais_de_réception
+      -- résultat_fiscal: résultat_fiscal
+      -- plus_values_de_cession: plus_values_de_cession
+      -- moins_values_de_cession: moins_values_de_cession
+      -- déficits_antérieurs_imputés: déficits_antérieurs_imputés
+      -- dépenses_exercice_précédent: dépenses_exercice_précédent
+      -- bénéfice_exercice_précédent: bénéfice_exercice_précédent
+      -- durée_exercice: durée_exercice
+      -- durée_exercice_précédent: durée_exercice_précédent
+    }) sinon Absent
+  définition nombre_de_personnes égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.nombre_de_personnes
+    -- Absent: impossible
+  définition lignes égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.lignes
+    -- Absent: impossible
+  définition total_colonne_1 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_1
+    -- Absent: impossible
+  définition total_colonne_2 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_2
+    -- Absent: impossible
+  définition total_colonne_3 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_3
+    -- Absent: impossible
+  définition total_colonne_4 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_4
+    -- Absent: impossible
+  définition total_colonne_5 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_5
+    -- Absent: impossible
+  définition total_colonne_6 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_6
+    -- Absent: impossible
+  définition total_colonne_7 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_7
+    -- Absent: impossible
+  définition total_colonne_8 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_8
+    -- Absent: impossible
+  définition total_colonne_9 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_9
+    -- Absent: impossible
+  définition cadeaux_arrondis égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.cadeaux_arrondis
+    -- Absent: impossible
+  définition frais_de_réception_arrondis égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.frais_de_réception_arrondis
+    -- Absent: impossible
+  définition colonne_10 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.colonne_10
+    -- Absent: impossible
+  définition total_des_dépenses_de_l_exercice égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_dépenses_de_l_exercice
+    -- Absent: impossible
+  définition total_des_dépenses_de_l_exercice_précédent égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_des_dépenses_de_l_exercice_précédent
+    -- Absent: impossible
+  définition bénéfices_imposables_de_l_exercice égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.bénéfices_imposables_de_l_exercice
+    -- Absent: impossible
+  définition bénéfices_imposables_de_l_exercice_précédent égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.bénéfices_imposables_de_l_exercice_précédent
+    -- Absent: impossible
+  définition relevé_requis égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.relevé_requis
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDuRelevé:
+  résultat d_2026 contenu LigneDuRelevé
+  résultat m_2026 contenu Releve2067_2026_releve.LigneDuRelevé
+
+champ d'application TestLigneDuRelevé:
+  définition d_2026 égal à résultat de LigneDuRelevé avec {
+    -- millésime: 2026
+    -- personne: Releve2067_releve_types.Personne { -- ordre: 2 -- rémunérations: 30 000 000 € -- indemnités: 30 000 000 € -- avantages_en_nature: 30 000 000 € -- remboursements: 30 000 000 € -- frais_de_voyage: 30 000 000 € -- véhicules: 30 000 000 € -- immeubles: 30 000 000 € }
+  }
+  définition m_2026 égal à résultat de Releve2067_2026_releve.LigneDuRelevé avec {
+    -- personne: Releve2067_releve_types.Personne { -- ordre: 2 -- rémunérations: 30 000 000 € -- indemnités: 30 000 000 € -- avantages_en_nature: 30 000 000 € -- remboursements: 30 000 000 € -- frais_de_voyage: 30 000 000 € -- véhicules: 30 000 000 € -- immeubles: 30 000 000 € }
+  }
+  assertion d_2026.ligne = m_2026.ligne
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRelevéDeFraisGénéraux:
+  résultat d_2026 contenu RelevéDeFraisGénéraux
+  résultat m_2026 contenu Releve2067_2026_releve.RelevéDeFraisGénéraux
+
+champ d'application TestRelevéDeFraisGénéraux:
+  définition d_2026 égal à résultat de RelevéDeFraisGénéraux avec {
+    -- millésime: 2026
+    -- date_clôture: |2026-06-30|
+    -- entreprise_concernée: vrai
+    -- effectif: 2
+    -- personnes: [Releve2067_releve_types.Personne { -- ordre: 2 -- rémunérations: 30 000 000 € -- indemnités: 30 000 000 € -- avantages_en_nature: 30 000 000 € -- remboursements: 30 000 000 € -- frais_de_voyage: 30 000 000 € -- véhicules: 30 000 000 € -- immeubles: 30 000 000 € }]
+    -- cadeaux: 30 000 000 €
+    -- frais_de_réception: 30 000 000 €
+    -- résultat_fiscal: 30 000 000 €
+    -- plus_values_de_cession: 30 000 000 €
+    -- moins_values_de_cession: 30 000 000 €
+    -- déficits_antérieurs_imputés: 30 000 000 €
+    -- dépenses_exercice_précédent: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- durée_exercice: 2
+    -- durée_exercice_précédent: 2
+  }
+  définition m_2026 égal à résultat de Releve2067_2026_releve.RelevéDeFraisGénéraux avec {
+    -- date_clôture: |2026-06-30|
+    -- entreprise_concernée: vrai
+    -- effectif: 2
+    -- personnes: [Releve2067_releve_types.Personne { -- ordre: 2 -- rémunérations: 30 000 000 € -- indemnités: 30 000 000 € -- avantages_en_nature: 30 000 000 € -- remboursements: 30 000 000 € -- frais_de_voyage: 30 000 000 € -- véhicules: 30 000 000 € -- immeubles: 30 000 000 € }]
+    -- cadeaux: 30 000 000 €
+    -- frais_de_réception: 30 000 000 €
+    -- résultat_fiscal: 30 000 000 €
+    -- plus_values_de_cession: 30 000 000 €
+    -- moins_values_de_cession: 30 000 000 €
+    -- déficits_antérieurs_imputés: 30 000 000 €
+    -- dépenses_exercice_précédent: 30 000 000 €
+    -- bénéfice_exercice_précédent: 30 000 000 €
+    -- durée_exercice: 2
+    -- durée_exercice_précédent: 2
+  }
+  assertion d_2026.nombre_de_personnes = m_2026.nombre_de_personnes
+  assertion d_2026.lignes = m_2026.lignes
+  assertion d_2026.total_colonne_1 = m_2026.total_colonne_1
+  assertion d_2026.total_colonne_2 = m_2026.total_colonne_2
+  assertion d_2026.total_colonne_3 = m_2026.total_colonne_3
+  assertion d_2026.total_colonne_4 = m_2026.total_colonne_4
+  assertion d_2026.total_colonne_5 = m_2026.total_colonne_5
+  assertion d_2026.total_colonne_6 = m_2026.total_colonne_6
+  assertion d_2026.total_colonne_7 = m_2026.total_colonne_7
+  assertion d_2026.total_colonne_8 = m_2026.total_colonne_8
+  assertion d_2026.total_colonne_9 = m_2026.total_colonne_9
+  assertion d_2026.cadeaux_arrondis = m_2026.cadeaux_arrondis
+  assertion d_2026.frais_de_réception_arrondis = m_2026.frais_de_réception_arrondis
+  assertion d_2026.colonne_10 = m_2026.colonne_10
+  assertion d_2026.total_des_dépenses_de_l_exercice = m_2026.total_des_dépenses_de_l_exercice
+  assertion d_2026.total_des_dépenses_de_l_exercice_précédent = m_2026.total_des_dépenses_de_l_exercice_précédent
+  assertion d_2026.bénéfices_imposables_de_l_exercice = m_2026.bénéfices_imposables_de_l_exercice
+  assertion d_2026.bénéfices_imposables_de_l_exercice_précédent = m_2026.bénéfices_imposables_de_l_exercice_précédent
+  assertion d_2026.relevé_requis = m_2026.relevé_requis
+```
