@@ -5,11 +5,14 @@ export {
   LieuDepot,
   Texte,
   jourLimite,
+  lieuDuCodePostal,
   texteApplicable,
 } from '../generated/Cibs_a161_29.js'
 export type {
   JourLimite,
   JourLimiteIn,
+  LieuDuCodePostal,
+  LieuDuCodePostalIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Cibs_a161_29.js'

@@ -17,7 +17,9 @@ and for a return showing imports (2°, from 5 February 2022). From 1 January
 2025 the article refers to the section 5 of the regulatory part of the CIBS:
 the day is the one of CIBS art. A161-29, or the 24th of A161-30 when the VAT
 became due on an import or on petroleum products leaving a suspension
-(modules Cibs_a161_29, Cibs_a161_30). Reading: from 2025 the 24th of the
+(modules Cibs_a161_29, Cibs_a161_30). LieuDuCodePostal gives the place of
+taxation of a postal code (b: 75, 92, 93 and 94; c: the others), by the CIBS
+from 2025. Reading: from 2025 the 24th of the
 summary return of a payment group (f) is not in these articles and is no
 longer given; the taxpayers not established in France are the non-residents
 of A161-29. Not
@@ -79,6 +81,18 @@ déclaration champ d'application JourLimite:
   # Absent : aucune rédaction en vigueur, ou renvoi au code des impositions
   # sur les biens et services (à compter du 1er janvier 2025).
   résultat jour_limite contenu optionnel de entier
+
+déclaration champ d'application LieuDuCodePostal:
+  entrée date_appréciation contenu date
+  # Code postal à cinq chiffres d'une adresse du lieu d'imposition, en
+  # nombre (01000 s'écrit 1000).
+  entrée code_postal contenu entier
+  interne texte contenu Texte
+  interne a161_29 contenu Cibs_a161_29.LieuDuCodePostal
+  résultat applicable contenu booléen
+  # b : Paris, Hauts-de-Seine, Seine-Saint-Denis et Val-de-Marne.
+  résultat paris_petite_couronne contenu booléen
+  résultat lieu contenu LieuImposition
 ```
 
 ### Texte applicable
@@ -597,6 +611,37 @@ champ d'application JourLimite:
             importations_déclarées ou tva_produits_pétroliers }).jour_limite
     -- n'importe quel:
       Présent contenu (si le_24 alors 24 sinon jour_b_c_e + 0)
+
+# Le lieu d'un code postal. De 2012 à 2024, b : « le lieu d'imposition est
+# situé à Paris ainsi que dans les départements des Hauts-de-Seine, de la
+# Seine-Saint-Denis et du Val-de-Marne » (75, 92, 93 et 94), c : « dans les
+# autres départements ». Rédaction de 2025 : le lieu de dépôt de l'article
+# A161-29. Lecture retenue : le département d'une adresse est donné par les
+# deux premiers chiffres de son code postal ; un redevable non établi en
+# France (e) ne se déduit pas d'un code postal.
+champ d'application LieuDuCodePostal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition a161_29 égal à résultat de Cibs_a161_29.LieuDuCodePostal avec {
+    -- date_appréciation: date_appréciation -- code_postal: code_postal }
+  définition applicable égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgian439_2025_01_01: a161_29.applicable
+    -- n'importe quel: vrai
+  définition paris_petite_couronne égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgian439_2025_01_01: a161_29.paris_petite_couronne
+    -- n'importe quel:
+      (code_postal >= 75000 et code_postal <= 75999)
+      ou (code_postal >= 92000 et code_postal <= 94999)
+  définition lieu égal à
+    si paris_petite_couronne alors ParisPetiteCouronne
+    sinon AutresDépartements
+  # Un code postal a cinq chiffres, de 01000 à 99999.
+  assertion code_postal >= 1000 et code_postal <= 99999
 ```
 
 ### Tests
@@ -815,4 +860,49 @@ champ d'application TestRenvoiAuCibs:
   assertion importations.jour_limite = Présent contenu 24
   assertion non_établi.jour_limite = Présent contenu 19
   assertion en_2027.jour_limite = Présent contenu 21
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodePostal:
+  résultat premier_jour contenu LieuDuCodePostal
+  résultat veille contenu LieuDuCodePostal
+  résultat janvier_2025 contenu LieuDuCodePostal
+  résultat en_2027 contenu LieuDuCodePostal
+  résultat province_2024 contenu LieuDuCodePostal
+  résultat province_2027 contenu LieuDuCodePostal
+  résultat avant contenu LieuDuCodePostal
+  résultat jour_paris contenu JourLimite
+
+champ d'application TestCodePostal:
+  définition premier_jour égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2012-02-23| -- code_postal: 92100 }
+  définition veille égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2024-12-31| -- code_postal: 93200 }
+  définition janvier_2025 égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2025-01-01| -- code_postal: 94000 }
+  définition en_2027 égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2027-01-01| -- code_postal: 75008 }
+  définition province_2024 égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2024-12-31| -- code_postal: 69002 }
+  définition province_2027 égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2027-01-01| -- code_postal: 95000 }
+  définition avant égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2012-02-22| -- code_postal: 75008 }
+  # Une société autre qu'une société anonyme du 8e arrondissement dont le
+  # SIREN commence par 79, en 2027 : le 21.
+  définition jour_paris égal à résultat de JourLimite avec {
+    -- date_appréciation: |2027-01-01| -- lieu: en_2027.lieu
+    -- forme: SociétéAutreQueSA -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 79
+    -- déclaration_récapitulative_groupe: faux
+    -- tva_produits_pétroliers: faux -- importations_déclarées: faux }
+  assertion premier_jour.applicable et premier_jour.lieu sous forme ParisPetiteCouronne
+  assertion veille.lieu sous forme ParisPetiteCouronne
+  assertion janvier_2025.applicable et janvier_2025.paris_petite_couronne
+  assertion en_2027.lieu sous forme ParisPetiteCouronne
+  assertion province_2024.lieu sous forme AutresDépartements
+  assertion province_2027.applicable et province_2027.lieu sous forme AutresDépartements
+  assertion non avant.applicable et non avant.paris_petite_couronne
+  assertion jour_paris.jour_limite = Présent contenu 21
 ```

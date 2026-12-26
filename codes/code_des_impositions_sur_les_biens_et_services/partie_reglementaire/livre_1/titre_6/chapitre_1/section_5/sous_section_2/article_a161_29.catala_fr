@@ -4,7 +4,7 @@
 
 _PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 2 : Echéances déclaratives_
 
-**What this article computes.** The day, from the 15th to the 24th, of the échéance déclarative of the monthly or quarterly regime (scope JourLimite), from the place of filing, the legal form and the SIREN or the name. Versions held: one section per version
+**What this article computes.** The day, from the 15th to the 24th, of the échéance déclarative of the monthly or quarterly regime (scope JourLimite), from the place of filing, the legal form and the SIREN or the name. LieuDuCodePostal gives the place of filing of a postal code: Paris and the three départements of the inner ring (75, 92, 93, 94), or the other départements; reading: the département of an address is the first two digits of its postal code. Versions held: one section per version
 below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
 
 ```catala-metadata
@@ -43,6 +43,17 @@ déclaration champ d'application JourLimite:
   entrée siren_deux_premiers_chiffres contenu entier
   interne texte contenu Texte
   résultat jour_limite contenu entier
+
+déclaration champ d'application LieuDuCodePostal:
+  entrée date_appréciation contenu date
+  # Code postal à cinq chiffres d'une adresse du ressort du service de
+  # gestion, en nombre (01000 s'écrit 1000).
+  entrée code_postal contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Le département est l'un des quatre de la première ligne de la grille.
+  résultat paris_petite_couronne contenu booléen
+  résultat lieu contenu LieuDépôt
 ```
 
 ### Texte applicable
@@ -307,6 +318,26 @@ champ d'application JourLimite:
        -- SociétéAnonyme: 24
        -- Autre: 24)
     -- NonRésidents: 19
+
+# « Départements de Paris, des Hauts-de-Seine, de la Seine-Saint-Denis et du
+# Val-de-Marne » (75, 92, 93 et 94), « Autres départements ou collectivités »
+# pour tous les autres. Lecture retenue : le département d'une adresse est
+# donné par les deux premiers chiffres de son code postal. Le service des
+# non-résidents ne se déduit pas d'un code postal.
+champ d'application LieuDuCodePostal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition paris_petite_couronne égal à
+    applicable
+    et ((code_postal >= 75000 et code_postal <= 75999)
+      ou (code_postal >= 92000 et code_postal <= 94999))
+  définition lieu égal à
+    si paris_petite_couronne alors ParisPetiteCouronne
+    sinon AutresDépartements
+  # Un code postal a cinq chiffres, de 01000 à 99999.
+  assertion code_postal >= 1000 et code_postal <= 99999
 ```
 
 ### Tests
@@ -369,4 +400,46 @@ champ d'application TestAutres:
   assertion ei.jour_limite = 19
   assertion sa.jour_limite = 24
   assertion nr.jour_limite = 19
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodePostal:
+  résultat paris contenu LieuDuCodePostal
+  résultat paris_cedex contenu LieuDuCodePostal
+  résultat boulogne contenu LieuDuCodePostal
+  résultat saint_denis contenu LieuDuCodePostal
+  résultat créteil contenu LieuDuCodePostal
+  résultat versailles contenu LieuDuCodePostal
+  résultat ain contenu LieuDuCodePostal
+  résultat corse contenu LieuDuCodePostal
+  résultat veille contenu LieuDuCodePostal
+
+champ d'application TestCodePostal:
+  définition paris égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2026-12-31| -- code_postal: 75008 }
+  définition paris_cedex égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2027-01-01| -- code_postal: 75999 }
+  définition boulogne égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2025-01-01| -- code_postal: 92100 }
+  définition saint_denis égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2025-01-01| -- code_postal: 93200 }
+  définition créteil égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2025-01-01| -- code_postal: 94000 }
+  définition versailles égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2025-01-01| -- code_postal: 78000 }
+  définition ain égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2025-01-01| -- code_postal: 1000 }
+  définition corse égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2025-01-01| -- code_postal: 20000 }
+  définition veille égal à résultat de LieuDuCodePostal avec {
+    -- date_appréciation: |2024-12-31| -- code_postal: 75008 }
+  assertion paris.applicable et paris.lieu sous forme ParisPetiteCouronne
+  assertion paris_cedex.lieu sous forme ParisPetiteCouronne
+  assertion boulogne.paris_petite_couronne et saint_denis.paris_petite_couronne
+  assertion créteil.paris_petite_couronne
+  assertion versailles.lieu sous forme AutresDépartements
+  assertion ain.lieu sous forme AutresDépartements
+  assertion corse.lieu sous forme AutresDépartements
+  assertion non veille.applicable et non veille.paris_petite_couronne
 ```
