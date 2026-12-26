@@ -18,41 +18,112 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 import * as cibsL223_35 from "./Cibs_l223_35.js"
+import * as cibsL223_38 from "./Cibs_l223_38.js"
 import * as cibsL223_39 from "./Cibs_l223_39.js"
+import * as cibsL223_24 from "./Cibs_l223_24.js"
+import * as cibsL223_40 from "./Cibs_l223_40.js"
 import * as cibsL223_41 from "./Cibs_l223_41.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 27, 12, 27, 17, ["Code des impositions sur les biens et services, article L223-42"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 41, 12, 41, 26, ["Code des impositions sur les biens et services, article L223-42"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 49, 27, 49, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L223-42"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 54, 22, 54, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L223-42"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 69, 5, 70, 57, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 73, 5, 81, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 84, 5, 90, 32, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 95, 5, 99, 70, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 95, 6, 95, 11, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 97, 16, 97, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 98, 16, 98, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 107, 12, 107, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 111, 5, 112, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 113, 3, 113, 40, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 119, 12, 119, 34, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 120, 12, 120, 32, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 121, 12, 121, 23, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 122, 12, 122, 19, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 123, 12, 123, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 124, 12, 124, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 128, 5, 132, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 134, 5, 138, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 140, 5, 144, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 146, 5, 150, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 152, 5, 156, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 158, 5, 162, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 163, 3, 163, 50, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 164, 3, 164, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 165, 3, 165, 43, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 166, 3, 166, 35, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 167, 3, 167, 37, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
-const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 168, 3, 168, 37, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 41, 12, 41, 17, ["Code des impositions sur les biens et services, article L223-42"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 55, 12, 55, 26, ["Code des impositions sur les biens et services, article L223-42"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 95, 12, 95, 22, ["Code des impositions sur les biens et services, article L223-42"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 98, 12, 98, 41, ["Code des impositions sur les biens et services, article L223-42"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 101, 12, 101, 27, ["Code des impositions sur les biens et services, article L223-42"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 103, 12, 103, 43, ["Code des impositions sur les biens et services, article L223-42"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 105, 12, 105, 39, ["Code des impositions sur les biens et services, article L223-42"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 106, 12, 106, 39, ["Code des impositions sur les biens et services, article L223-42"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 114, 27, 114, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L223-42"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 119, 22, 119, 43, ["Texte applicable", "Code des impositions sur les biens et services, article L223-42"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 134, 5, 135, 57, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 138, 5, 146, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 149, 5, 155, 32, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 160, 5, 164, 70, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 160, 6, 160, 11, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 162, 16, 162, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 163, 16, 163, 33, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 168, 35, 169, 70, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 171, 5, 176, 44, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 177, 30, 182, 64, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 183, 27, 184, 70, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 185, 36, 189, 80, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 193, 5, 200, 48, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 195, 31, 195, 39, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 203, 5, 209, 26, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 203, 12, 203, 25, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 204, 14, 204, 23, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 205, 14, 205, 22, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 206, 14, 206, 22, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 207, 14, 207, 19, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 208, 14, 208, 28, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 211, 51, 211, 60, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 211, 51, 211, 76, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 213, 5, 213, 17, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 213, 5, 213, 52, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 215, 5, 216, 39, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 216, 11, 216, 19, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 217, 49, 217, 61, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 217, 49, 217, 76, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 218, 49, 218, 61, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 218, 49, 218, 76, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 221, 3, 222, 51, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 221, 17, 221, 30, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L223-42"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 230, 12, 230, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 234, 5, 235, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 236, 3, 236, 40, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 242, 12, 242, 34, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 243, 12, 243, 32, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 244, 12, 244, 23, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 245, 12, 245, 19, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 246, 12, 246, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 247, 12, 247, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 251, 5, 255, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 257, 5, 261, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P54 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 263, 5, 267, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P55 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 269, 5, 273, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P56 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 275, 5, 279, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P57 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 281, 5, 285, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P58 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 286, 3, 286, 50, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P59 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 287, 3, 287, 52, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P60 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 288, 3, 288, 43, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P61 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 289, 3, 289, 35, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P62 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 290, 3, 290, 37, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P63 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 291, 3, 291, 37, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P64 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 297, 12, 297, 23, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P65 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 298, 12, 298, 32, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P66 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 299, 12, 299, 34, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P67 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 300, 12, 300, 20, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P68 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 301, 12, 301, 21, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P69 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 302, 12, 302, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P70 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 303, 12, 303, 19, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P71 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 304, 12, 304, 17, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P72 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 305, 12, 305, 18, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P73 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 309, 33, 317, 53, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P74 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 321, 5, 329, 55, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P75 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 331, 5, 339, 55, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P76 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 341, 30, 349, 53, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P77 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 350, 31, 358, 53, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P78 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 359, 27, 367, 53, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P79 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 368, 29, 376, 53, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P80 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 377, 27, 385, 53, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P81 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 387, 28, 395, 53, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P82 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 396, 3, 396, 70, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P83 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 397, 3, 397, 72, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P84 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 398, 3, 398, 46, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P85 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 399, 3, 399, 80, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P86 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 400, 3, 400, 59, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P87 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 401, 3, 401, 69, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P88 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 402, 3, 402, 68, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P89 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 403, 3, 403, 68, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P90 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 404, 3, 404, 69, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P91 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 405, 3, 405, 71, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P92 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 406, 3, 406, 70, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P93 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 407, 3, 407, 60, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P94 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 408, 3, 408, 71, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P95 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 409, 3, 409, 61, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P96 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 410, 3, 410, 60, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P97 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 411, 3, 411, 56, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P98 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 412, 3, 412, 56, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
+const $P99 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_3/section_3/sous_section_2/paragraphe_3/article_l223_42.catala_fr", 413, 3, 413, 57, ["Tests", "Code des impositions sur les biens et services, article L223-42"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -62,12 +133,37 @@ export const Texte = {
   Cibsl22342_2027_01_01: (v: R.Unit): Texte => R.inj("Cibsl22342_2027_01_01", v, 1),
 } as const
 
+export type Traitement =
+  | R.Enum<"AucunTraitement", R.Unit>
+  | R.Enum<"IntegralementDeductible", R.Unit>
+  | R.Enum<"TransfereeAuDestinataire", R.Unit>
+  | R.Enum<"NouvellePeriodeDeDeduction", R.Unit>
+  | R.Enum<"CommeLesAutresBiens", R.Unit>
+  | R.Enum<"NonDeductible", R.Unit>;
+export const Traitement = {
+  AucunTraitement: (v: R.Unit): Traitement => R.inj("AucunTraitement", v, 0),
+  IntegralementDeductible: (v: R.Unit): Traitement => R.inj("IntegralementDeductible", v, 1),
+  TransfereeAuDestinataire: (v: R.Unit): Traitement => R.inj("TransfereeAuDestinataire", v, 2),
+  NouvellePeriodeDeDeduction: (v: R.Unit): Traitement => R.inj("NouvellePeriodeDeDeduction", v, 3),
+  CommeLesAutresBiens: (v: R.Unit): Traitement => R.inj("CommeLesAutresBiens", v, 4),
+  NonDeductible: (v: R.Unit): Traitement => R.inj("NonDeductible", v, 5),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface TaxeResiduelleNonDeductible {
   readonly nonDeductible: boolean;
+}
+
+export interface TraitementDeLaTaxeResiduelle {
+  readonly traitement: Traitement;
+  readonly taxeIntegralementDeductible: R.Money;
+  readonly taxeTransferee: R.Money;
+  readonly premiereAnneeNouvellePeriode: R.Integer;
+  readonly premiereAnneeDestinataire: R.Integer;
+  readonly derniereAnneeDestinataire: R.Integer;
 }
 
 export interface TestAvant {
@@ -83,6 +179,18 @@ export interface TestNonDeductible {
   readonly avant: TaxeResiduelleNonDeductible;
 }
 
+export interface TestTraitement {
+  readonly venteTaxee: TraitementDeLaTaxeResiduelle;
+  readonly venteAUnAssujetti: TraitementDeLaTaxeResiduelle;
+  readonly venteAUnParticulier: TraitementDeLaTaxeResiduelle;
+  readonly secteurs: TraitementDeLaTaxeResiduelle;
+  readonly assimilee: TraitementDeLaTaxeResiduelle;
+  readonly perte: TraitementDeLaTaxeResiduelle;
+  readonly rupture: TraitementDeLaTaxeResiduelle;
+  readonly autre: TraitementDeLaTaxeResiduelle;
+  readonly veille: TraitementDeLaTaxeResiduelle;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -94,13 +202,28 @@ export interface TaxeResiduelleNonDeductibleIn {
   readonly destinataireBienDInvestissementIn: boolean;
 }
 
+export interface TraitementDeLaTaxeResiduelleIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly evenementIn: cibsL223_35.Evenement;
+  readonly operationOuvrantDroitADeductionIn: boolean;
+  readonly destinataireBienDInvestissementIn: boolean;
+  readonly debutNouvelleUtilisationIn: R.CDate;
+  readonly taxeResiduelleIn: R.Money;
+  readonly immeubleIn: boolean;
+  readonly anneeDebutUtilisationParLeDestinataireIn: R.Integer;
+  readonly perteQualificationAvantUtilisationIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface TestNonDeductibleIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31];
+export interface TestTraitementIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -111,12 +234,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsl22342_2027_01_01", R.UNIT, 1), loc[3]] as const);
+    texte1 = R.present([R.inj("Cibsl22342_2027_01_01", R.UNIT, 1), loc[9]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[2]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -161,15 +284,15 @@ export function taxeResiduelleNonDeductible(taxeResiduelleNonDeductibleIn: TaxeR
   destinataireBienDInvestissement = taxeResiduelleNonDeductibleIn.destinataireBienDInvestissementIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[4]] as const);
+  texte = R.present([result1.texte, loc[10]] as const);
   result__1 = cibsL223_39.nouvellePeriode({ dateAppreciationIn: dateAppreciation, evenementIn: evenement, operationOuvrantDroitADeductionIn: operationOuvrantDroitADeduction, destinataireBienDInvestissementIn: destinataireBienDInvestissement, debutNouvelleUtilisationIn: dateAppreciation });
   result1__1 = { nouvellePeriode: result__1.nouvellePeriode, transfertAuDestinataire: result__1.transfertAuDestinataire, anneeDebut: result__1.anneeDebut };
-  releveDeL223_39 = R.present([result1__1.transfertAuDestinataire, loc[5]] as const);
+  releveDeL223_39 = R.present([result1__1.transfertAuDestinataire, loc[11]] as const);
   result__2 = cibsL223_41.reaffectationOuvrantDroit({ dateAppreciationIn: dateAppreciation, evenementIn: evenement, operationOuvrantDroitADeductionIn: operationOuvrantDroitADeduction, taxeResiduelleIn: BigInt(0) });
   result1__2 = { integralementDeductible: result__2.integralementDeductible, taxeDeductible: result__2.taxeDeductible };
-  releveDeL223_41 = R.present([result1__2.integralementDeductible, loc[6]] as const);
+  releveDeL223_41 = R.present([result1__2.integralementDeductible, loc[12]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[14]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -200,14 +323,14 @@ export function taxeResiduelleNonDeductible(taxeResiduelleNonDeductibleIn: TaxeR
     nonDeductible__2 = false;
   }
   if (releveDeL223_39.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[15]);
   }
   else if (releveDeL223_39.tag === "Present") {
     arg = releveDeL223_39.value;
     nonDeductible__3 = arg[0];
   }
   if (releveDeL223_41.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[16]);
   }
   else if (releveDeL223_41.tag === "Present") {
     arg = releveDeL223_41.value;
@@ -231,7 +354,7 @@ export function taxeResiduelleNonDeductible(taxeResiduelleNonDeductibleIn: TaxeR
   else if (evenement.tag === "AutreEvenement") {
     nonDeductible__5 = false;
   }
-  nonDeductible__6 = R.present([(nonDeductible__1 && ((nonDeductible__2 && ((!nonDeductible__3) && (!nonDeductible__4))) || nonDeductible__5)), loc[7]] as const);
+  nonDeductible__6 = R.present([(nonDeductible__1 && ((nonDeductible__2 && ((!nonDeductible__3) && (!nonDeductible__4))) || nonDeductible__5)), loc[13]] as const);
   if (nonDeductible__6.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -240,6 +363,304 @@ export function taxeResiduelleNonDeductible(taxeResiduelleNonDeductibleIn: TaxeR
     nonDeductible = arg[0];
   }
   return { nonDeductible: nonDeductible };
+}
+
+export function traitementDeLaTaxeResiduelle(traitementDeLaTaxeResiduelleIn: TraitementDeLaTaxeResiduelleIn): TraitementDeLaTaxeResiduelle {
+  let dateAppreciation!: R.CDate;
+  let evenement!: cibsL223_35.Evenement;
+  let operationOuvrantDroitADeduction!: boolean;
+  let destinataireBienDInvestissement!: boolean;
+  let debutNouvelleUtilisation!: R.CDate;
+  let taxeResiduelle!: R.Money;
+  let immeuble!: boolean;
+  let anneeDebutUtilisationParLeDestinataire!: R.Integer;
+  let perteQualificationAvantUtilisation!: boolean;
+  let reaffectation!: R.Option<readonly [cibsL223_35.Reaffectation, R.SourcePosition]>;
+  let result!: cibsL223_35.Reaffectation;
+  let result1!: cibsL223_35.Reaffectation;
+  let integrale!: R.Option<readonly [cibsL223_41.ReaffectationOuvrantDroit, R.SourcePosition]>;
+  let result__1!: cibsL223_41.ReaffectationOuvrantDroit;
+  let result1__1!: cibsL223_41.ReaffectationOuvrantDroit;
+  let nouvelle!: R.Option<readonly [cibsL223_39.NouvellePeriode, R.SourcePosition]>;
+  let result__2!: cibsL223_39.NouvellePeriode;
+  let result1__2!: cibsL223_39.NouvellePeriode;
+  let perte!: R.Option<readonly [cibsL223_38.PerteQualification, R.SourcePosition]>;
+  let result__3!: cibsL223_38.PerteQualification;
+  let result1__3!: cibsL223_38.PerteQualification;
+  let nonDeductible!: R.Option<readonly [TaxeResiduelleNonDeductible, R.SourcePosition]>;
+  let result__4!: TaxeResiduelleNonDeductible;
+  let result1__4!: TaxeResiduelleNonDeductible;
+  let destinataire!: R.Option<readonly [cibsL223_40.TaxeResiduelleDuDestinataire, R.SourcePosition]>;
+  let result__5!: cibsL223_40.TaxeResiduelleDuDestinataire;
+  let result5!: cibsL223_39.NouvellePeriode;
+  let arg!: any;
+  let result1__5!: cibsL223_40.TaxeResiduelleDuDestinataire;
+  let traitement!: Traitement;
+  let traitement__1!: Traitement;
+  let traitement1!: cibsL223_35.Reaffectation;
+  let traitement1__1!: cibsL223_41.ReaffectationOuvrantDroit;
+  let traitement1__2!: cibsL223_39.NouvellePeriode;
+  let traitement1__3!: cibsL223_39.NouvellePeriode;
+  let traitement1__4!: cibsL223_38.PerteQualification;
+  let traitement1__5!: TaxeResiduelleNonDeductible;
+  let traitement__2!: R.Option<readonly [Traitement, R.SourcePosition]>;
+  let taxeIntegralementDeductible!: R.Money;
+  let taxeIntegralementDeductible__1!: cibsL223_41.ReaffectationOuvrantDroit;
+  let taxeIntegralementDeductible__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let taxeTransferee!: R.Money;
+  let taxeTransferee__1!: cibsL223_40.TaxeResiduelleDuDestinataire;
+  let taxeTransferee__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let premiereAnneeNouvellePeriode!: R.Integer;
+  let premiereAnneeNouvellePeriode__1!: R.Integer;
+  let premiereAnneeNouvellePeriode1!: boolean;
+  let premiereAnneeNouvellePeriode1__1!: cibsL223_39.NouvellePeriode;
+  let premiereAnneeNouvellePeriode__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let premiereAnneeDestinataire!: R.Integer;
+  let premiereAnneeDestinataire__1!: cibsL223_40.TaxeResiduelleDuDestinataire;
+  let premiereAnneeDestinataire__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let derniereAnneeDestinataire!: R.Integer;
+  let derniereAnneeDestinataire__1!: cibsL223_40.TaxeResiduelleDuDestinataire;
+  let derniereAnneeDestinataire__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  let traitementDeLaTaxeResiduelle__1!: cibsL223_35.Reaffectation;
+  let traitementDeLaTaxeResiduelle__2!: boolean;
+  dateAppreciation = traitementDeLaTaxeResiduelleIn.dateAppreciationIn;
+  evenement = traitementDeLaTaxeResiduelleIn.evenementIn;
+  operationOuvrantDroitADeduction = traitementDeLaTaxeResiduelleIn.operationOuvrantDroitADeductionIn;
+  destinataireBienDInvestissement = traitementDeLaTaxeResiduelleIn.destinataireBienDInvestissementIn;
+  debutNouvelleUtilisation = traitementDeLaTaxeResiduelleIn.debutNouvelleUtilisationIn;
+  taxeResiduelle = traitementDeLaTaxeResiduelleIn.taxeResiduelleIn;
+  immeuble = traitementDeLaTaxeResiduelleIn.immeubleIn;
+  anneeDebutUtilisationParLeDestinataire = traitementDeLaTaxeResiduelleIn.anneeDebutUtilisationParLeDestinataireIn;
+  perteQualificationAvantUtilisation = traitementDeLaTaxeResiduelleIn.perteQualificationAvantUtilisationIn;
+  result = cibsL223_35.reaffectation({ dateAppreciationIn: dateAppreciation, evenementIn: evenement });
+  result1 = { reaffectation: result.reaffectation };
+  reaffectation = R.present([result1, loc[17]] as const);
+  result__1 = cibsL223_41.reaffectationOuvrantDroit({ dateAppreciationIn: dateAppreciation, evenementIn: evenement, operationOuvrantDroitADeductionIn: operationOuvrantDroitADeduction, taxeResiduelleIn: taxeResiduelle });
+  result1__1 = { integralementDeductible: result__1.integralementDeductible, taxeDeductible: result__1.taxeDeductible };
+  integrale = R.present([result1__1, loc[18]] as const);
+  result__2 = cibsL223_39.nouvellePeriode({ dateAppreciationIn: dateAppreciation, evenementIn: evenement, operationOuvrantDroitADeductionIn: operationOuvrantDroitADeduction, destinataireBienDInvestissementIn: destinataireBienDInvestissement, debutNouvelleUtilisationIn: debutNouvelleUtilisation });
+  result1__2 = { nouvellePeriode: result__2.nouvellePeriode, transfertAuDestinataire: result__2.transfertAuDestinataire, anneeDebut: result__2.anneeDebut };
+  nouvelle = R.present([result1__2, loc[19]] as const);
+  result__3 = cibsL223_38.perteQualification({ dateAppreciationIn: dateAppreciation, evenementIn: evenement });
+  result1__3 = { deductibleCommeAutresBiens: result__3.deductibleCommeAutresBiens };
+  perte = R.present([result1__3, loc[20]] as const);
+  result__4 = taxeResiduelleNonDeductible({ dateAppreciationIn: dateAppreciation, evenementIn: evenement, operationOuvrantDroitADeductionIn: operationOuvrantDroitADeduction, destinataireBienDInvestissementIn: destinataireBienDInvestissement });
+  result1__4 = { nonDeductible: result__4.nonDeductible };
+  nonDeductible = R.present([result1__4, loc[21]] as const);
+  if (nouvelle.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (nouvelle.tag === "Present") {
+    arg = nouvelle.value;
+    result5 = arg[0];
+  }
+  result__5 = cibsL223_40.taxeResiduelleDuDestinataire({ dateAppreciationIn: dateAppreciation, conditionsRempliesIn: result5.transfertAuDestinataire, taxeResiduelleIn: taxeResiduelle, immeubleIn: immeuble, anneeDebutUtilisationIn: anneeDebutUtilisationParLeDestinataire, perteQualificationAvantUtilisationIn: perteQualificationAvantUtilisation });
+  result1__5 = { taxeSupporteeParLeDestinataire: result__5.taxeSupporteeParLeDestinataire, deductibleCommeAutresBiens: result__5.deductibleCommeAutresBiens, premiereAnnee: result__5.premiereAnnee, derniereAnnee: result__5.derniereAnnee };
+  destinataire = R.present([result1__5, loc[22]] as const);
+  if (reaffectation.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (reaffectation.tag === "Present") {
+    arg = reaffectation.value;
+    traitement1 = arg[0];
+  }
+  if ((!traitement1.reaffectation)) {
+    traitement__1 = R.inj("AucunTraitement", R.UNIT, 0);
+  } else {
+     if (integrale.tag === "Absent") {
+       R.error("NoValue", loc[26]);
+     }
+     else if (integrale.tag === "Present") {
+       arg = integrale.value;
+       traitement1__1 = arg[0];
+     }
+     if (traitement1__1.integralementDeductible) {
+       traitement__1 = R.inj("IntegralementDeductible", R.UNIT, 1);
+     } else {
+        if (nouvelle.tag === "Absent") {
+          R.error("NoValue", loc[27]);
+        }
+        else if (nouvelle.tag === "Present") {
+          arg = nouvelle.value;
+          traitement1__2 = arg[0];
+        }
+        if (traitement1__2.transfertAuDestinataire) {
+          traitement__1 = R.inj("TransfereeAuDestinataire", R.UNIT, 2);
+        } else {
+           if (nouvelle.tag === "Absent") {
+             R.error("NoValue", loc[28]);
+           }
+           else if (nouvelle.tag === "Present") {
+             arg = nouvelle.value;
+             traitement1__3 = arg[0];
+           }
+           if (traitement1__3.nouvellePeriode) {
+             traitement__1 = R.inj("NouvellePeriodeDeDeduction", R.UNIT, 3);
+           } else {
+              if (perte.tag === "Absent") {
+                R.error("NoValue", loc[29]);
+              }
+              else if (perte.tag === "Present") {
+                arg = perte.value;
+                traitement1__4 = arg[0];
+              }
+              if (traitement1__4.deductibleCommeAutresBiens) {
+                traitement__1 = R.inj("CommeLesAutresBiens", R.UNIT, 4);
+              } else {
+                 if (nonDeductible.tag === "Absent") {
+                   R.error("NoValue", loc[30]);
+                 }
+                 else if (nonDeductible.tag === "Present") {
+                   arg = nonDeductible.value;
+                   traitement1__5 = arg[0];
+                 }
+                 if (traitement1__5.nonDeductible) {
+                   traitement__1 = R.inj("NonDeductible", R.UNIT, 5);
+                 } else {
+                    traitement__1 = R.inj("AucunTraitement", R.UNIT, 0);
+                 }
+              }
+           }
+        }
+     }
+  }
+  traitement__2 = R.present([traitement__1, loc[24]] as const);
+  if (traitement__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (traitement__2.tag === "Present") {
+    arg = traitement__2.value;
+    traitement = arg[0];
+  }
+  if (integrale.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (integrale.tag === "Present") {
+    arg = integrale.value;
+    taxeIntegralementDeductible__1 = arg[0];
+  }
+  taxeIntegralementDeductible__2 = R.present([taxeIntegralementDeductible__1.taxeDeductible, loc[32]] as const);
+  if (taxeIntegralementDeductible__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (taxeIntegralementDeductible__2.tag === "Present") {
+    arg = taxeIntegralementDeductible__2.value;
+    taxeIntegralementDeductible = arg[0];
+  }
+  if (destinataire.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (destinataire.tag === "Present") {
+    arg = destinataire.value;
+    taxeTransferee__1 = arg[0];
+  }
+  taxeTransferee__2 = R.present([taxeTransferee__1.taxeSupporteeParLeDestinataire, loc[34]] as const);
+  if (taxeTransferee__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (taxeTransferee__2.tag === "Present") {
+    arg = taxeTransferee__2.value;
+    taxeTransferee = arg[0];
+  }
+  if (traitement.tag === "AucunTraitement") {
+    premiereAnneeNouvellePeriode1 = false;
+  }
+  else if (traitement.tag === "IntegralementDeductible") {
+    premiereAnneeNouvellePeriode1 = false;
+  }
+  else if (traitement.tag === "TransfereeAuDestinataire") {
+    premiereAnneeNouvellePeriode1 = false;
+  }
+  else if (traitement.tag === "NouvellePeriodeDeDeduction") {
+    premiereAnneeNouvellePeriode1 = true;
+  }
+  else if (traitement.tag === "CommeLesAutresBiens") {
+    premiereAnneeNouvellePeriode1 = false;
+  }
+  else if (traitement.tag === "NonDeductible") {
+    premiereAnneeNouvellePeriode1 = false;
+  }
+  if (premiereAnneeNouvellePeriode1) {
+    if (nouvelle.tag === "Absent") {
+      R.error("NoValue", loc[36]);
+    }
+    else if (nouvelle.tag === "Present") {
+      arg = nouvelle.value;
+      premiereAnneeNouvellePeriode1__1 = arg[0];
+    }
+    premiereAnneeNouvellePeriode__1 = premiereAnneeNouvellePeriode1__1.anneeDebut;
+  } else {
+     premiereAnneeNouvellePeriode__1 = BigInt(0);
+  }
+  premiereAnneeNouvellePeriode__2 = R.present([premiereAnneeNouvellePeriode__1, loc[35]] as const);
+  if (premiereAnneeNouvellePeriode__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (premiereAnneeNouvellePeriode__2.tag === "Present") {
+    arg = premiereAnneeNouvellePeriode__2.value;
+    premiereAnneeNouvellePeriode = arg[0];
+  }
+  if (destinataire.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (destinataire.tag === "Present") {
+    arg = destinataire.value;
+    premiereAnneeDestinataire__1 = arg[0];
+  }
+  premiereAnneeDestinataire__2 = R.present([premiereAnneeDestinataire__1.premiereAnnee, loc[38]] as const);
+  if (premiereAnneeDestinataire__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (premiereAnneeDestinataire__2.tag === "Present") {
+    arg = premiereAnneeDestinataire__2.value;
+    premiereAnneeDestinataire = arg[0];
+  }
+  if (destinataire.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (destinataire.tag === "Present") {
+    arg = destinataire.value;
+    derniereAnneeDestinataire__1 = arg[0];
+  }
+  derniereAnneeDestinataire__2 = R.present([derniereAnneeDestinataire__1.derniereAnnee, loc[40]] as const);
+  if (derniereAnneeDestinataire__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (derniereAnneeDestinataire__2.tag === "Present") {
+    arg = derniereAnneeDestinataire__2.value;
+    derniereAnneeDestinataire = arg[0];
+  }
+  if (reaffectation.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (reaffectation.tag === "Present") {
+    arg = reaffectation.value;
+    traitementDeLaTaxeResiduelle__1 = arg[0];
+  }
+  if (traitement.tag === "AucunTraitement") {
+    traitementDeLaTaxeResiduelle__2 = true;
+  }
+  else if (traitement.tag === "IntegralementDeductible") {
+    traitementDeLaTaxeResiduelle__2 = false;
+  }
+  else if (traitement.tag === "TransfereeAuDestinataire") {
+    traitementDeLaTaxeResiduelle__2 = false;
+  }
+  else if (traitement.tag === "NouvellePeriodeDeDeduction") {
+    traitementDeLaTaxeResiduelle__2 = false;
+  }
+  else if (traitement.tag === "CommeLesAutresBiens") {
+    traitementDeLaTaxeResiduelle__2 = false;
+  }
+  else if (traitement.tag === "NonDeductible") {
+    traitementDeLaTaxeResiduelle__2 = false;
+  }
+  if ((!((!traitementDeLaTaxeResiduelle__1.reaffectation) || (!traitementDeLaTaxeResiduelle__2)))) {
+    traitement;
+    reaffectation;
+    R.error("AssertionFailed", loc[41]);
+  }
+  return { traitement: traitement, taxeIntegralementDeductible: taxeIntegralementDeductible, taxeTransferee: taxeTransferee, premiereAnneeNouvellePeriode: premiereAnneeNouvellePeriode, premiereAnneeDestinataire: premiereAnneeDestinataire, derniereAnneeDestinataire: derniereAnneeDestinataire };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -251,9 +672,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[12]] as const);
+  texte__1 = R.present([result1.texte, loc[44]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[43]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -267,7 +688,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[45]);
   }
   return { texte: texte };
 }
@@ -300,9 +721,9 @@ export function testNonDeductible(testNonDeductibleIn: TestNonDeductibleIn): Tes
   let avant__1!: R.Option<readonly [TaxeResiduelleNonDeductible, R.SourcePosition]>;
   result = taxeResiduelleNonDeductible({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("TransmissionOnereuse", R.UNIT, 3), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false });
   result1 = { nonDeductible: result.nonDeductible };
-  venteAUnParticulier__1 = R.present([result1, loc[20]] as const);
+  venteAUnParticulier__1 = R.present([result1, loc[52]] as const);
   if (venteAUnParticulier__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[46]);
   }
   else if (venteAUnParticulier__1.tag === "Present") {
     arg = venteAUnParticulier__1.value;
@@ -310,9 +731,9 @@ export function testNonDeductible(testNonDeductibleIn: TestNonDeductibleIn): Tes
   }
   result__1 = taxeResiduelleNonDeductible({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("TransmissionOnereuse", R.UNIT, 3), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: true });
   result1__1 = { nonDeductible: result__1.nonDeductible };
-  venteAUnAssujetti__1 = R.present([result1__1, loc[21]] as const);
+  venteAUnAssujetti__1 = R.present([result1__1, loc[53]] as const);
   if (venteAUnAssujetti__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[47]);
   }
   else if (venteAUnAssujetti__1.tag === "Present") {
     arg = venteAUnAssujetti__1.value;
@@ -320,9 +741,9 @@ export function testNonDeductible(testNonDeductibleIn: TestNonDeductibleIn): Tes
   }
   result__2 = taxeResiduelleNonDeductible({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("TransmissionOnereuse", R.UNIT, 3), operationOuvrantDroitADeductionIn: true, destinataireBienDInvestissementIn: false });
   result1__2 = { nonDeductible: result__2.nonDeductible };
-  venteTaxee__1 = R.present([result1__2, loc[22]] as const);
+  venteTaxee__1 = R.present([result1__2, loc[54]] as const);
   if (venteTaxee__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[48]);
   }
   else if (venteTaxee__1.tag === "Present") {
     arg = venteTaxee__1.value;
@@ -330,9 +751,9 @@ export function testNonDeductible(testNonDeductibleIn: TestNonDeductibleIn): Tes
   }
   result__3 = taxeResiduelleNonDeductible({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("RuptureDuLien", R.UNIT, 4), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false });
   result1__3 = { nonDeductible: result__3.nonDeductible };
-  rupture__1 = R.present([result1__3, loc[23]] as const);
+  rupture__1 = R.present([result1__3, loc[55]] as const);
   if (rupture__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[49]);
   }
   else if (rupture__1.tag === "Present") {
     arg = rupture__1.value;
@@ -340,9 +761,9 @@ export function testNonDeductible(testNonDeductibleIn: TestNonDeductibleIn): Tes
   }
   result__4 = taxeResiduelleNonDeductible({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("PerteQualification", R.UNIT, 0), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false });
   result1__4 = { nonDeductible: result__4.nonDeductible };
-  perte__1 = R.present([result1__4, loc[24]] as const);
+  perte__1 = R.present([result1__4, loc[56]] as const);
   if (perte__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[50]);
   }
   else if (perte__1.tag === "Present") {
     arg = perte__1.value;
@@ -350,9 +771,9 @@ export function testNonDeductible(testNonDeductibleIn: TestNonDeductibleIn): Tes
   }
   result__5 = taxeResiduelleNonDeductible({ dateAppreciationIn: R.date(2026, 12, 31), evenementIn: R.inj("RuptureDuLien", R.UNIT, 4), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false });
   result1__5 = { nonDeductible: result__5.nonDeductible };
-  avant__1 = R.present([result1__5, loc[25]] as const);
+  avant__1 = R.present([result1__5, loc[57]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[51]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -360,29 +781,421 @@ export function testNonDeductible(testNonDeductibleIn: TestNonDeductibleIn): Tes
   }
   if ((!venteAUnParticulier.nonDeductible)) {
     venteAUnParticulier;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(!venteAUnAssujetti.nonDeductible))) {
     venteAUnAssujetti;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[59]);
   }
   if ((!(!venteTaxee.nonDeductible))) {
     venteTaxee;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!rupture.nonDeductible)) {
     rupture;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[61]);
   }
   if ((!(!perte.nonDeductible))) {
     perte;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!(!avant.nonDeductible))) {
     avant;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { venteAUnParticulier: venteAUnParticulier, venteAUnAssujetti: venteAUnAssujetti, venteTaxee: venteTaxee, rupture: rupture, perte: perte, avant: avant };
+}
+
+export function testTraitement(testTraitementIn: TestTraitementIn): TestTraitement {
+  let venteTaxee!: TraitementDeLaTaxeResiduelle;
+  let result!: TraitementDeLaTaxeResiduelle;
+  let result1!: TraitementDeLaTaxeResiduelle;
+  let venteTaxee__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let arg!: readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition];
+  let venteAUnAssujetti!: TraitementDeLaTaxeResiduelle;
+  let result__1!: TraitementDeLaTaxeResiduelle;
+  let result1__1!: TraitementDeLaTaxeResiduelle;
+  let venteAUnAssujetti__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let venteAUnParticulier!: TraitementDeLaTaxeResiduelle;
+  let result__2!: TraitementDeLaTaxeResiduelle;
+  let result1__2!: TraitementDeLaTaxeResiduelle;
+  let venteAUnParticulier__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let secteurs!: TraitementDeLaTaxeResiduelle;
+  let result__3!: TraitementDeLaTaxeResiduelle;
+  let result1__3!: TraitementDeLaTaxeResiduelle;
+  let secteurs__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let assimilee!: TraitementDeLaTaxeResiduelle;
+  let result__4!: TraitementDeLaTaxeResiduelle;
+  let result1__4!: TraitementDeLaTaxeResiduelle;
+  let assimilee__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let perte!: TraitementDeLaTaxeResiduelle;
+  let result__5!: TraitementDeLaTaxeResiduelle;
+  let result1__5!: TraitementDeLaTaxeResiduelle;
+  let perte__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let rupture!: TraitementDeLaTaxeResiduelle;
+  let result__6!: TraitementDeLaTaxeResiduelle;
+  let result1__6!: TraitementDeLaTaxeResiduelle;
+  let rupture__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let autre!: TraitementDeLaTaxeResiduelle;
+  let result__7!: TraitementDeLaTaxeResiduelle;
+  let result1__7!: TraitementDeLaTaxeResiduelle;
+  let autre__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let veille!: TraitementDeLaTaxeResiduelle;
+  let result__8!: TraitementDeLaTaxeResiduelle;
+  let result1__8!: TraitementDeLaTaxeResiduelle;
+  let veille__1!: R.Option<readonly [TraitementDeLaTaxeResiduelle, R.SourcePosition]>;
+  let testTraitement__1!: boolean;
+  let testTraitement1!: Traitement;
+  let testTraitement__2!: boolean;
+  let testTraitement2!: Traitement;
+  let testTraitement__3!: boolean;
+  let testTraitement3!: Traitement;
+  let testTraitement__4!: boolean;
+  let testTraitement4!: Traitement;
+  let testTraitement__5!: boolean;
+  let testTraitement5!: Traitement;
+  let testTraitement__6!: boolean;
+  let testTraitement6!: Traitement;
+  let testTraitement__7!: boolean;
+  let testTraitement7!: Traitement;
+  let testTraitement__8!: boolean;
+  let testTraitement8!: Traitement;
+  let testTraitement__9!: boolean;
+  let testTraitement9!: Traitement;
+  result = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("TransmissionOnereuse", R.UNIT, 3), operationOuvrantDroitADeductionIn: true, destinataireBienDInvestissementIn: true, debutNouvelleUtilisationIn: R.date(2027, 1, 1), taxeResiduelleIn: BigInt(8589934592), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1 = { traitement: result.traitement, taxeIntegralementDeductible: result.taxeIntegralementDeductible, taxeTransferee: result.taxeTransferee, premiereAnneeNouvellePeriode: result.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result.premiereAnneeDestinataire, derniereAnneeDestinataire: result.derniereAnneeDestinataire };
+  venteTaxee__1 = R.present([result1, loc[73]] as const);
+  if (venteTaxee__1.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (venteTaxee__1.tag === "Present") {
+    arg = venteTaxee__1.value;
+    venteTaxee = arg[0];
+  }
+  result__1 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2027, 6, 30), evenementIn: R.inj("TransmissionOnereuse", R.UNIT, 3), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: true, debutNouvelleUtilisationIn: R.date(2027, 6, 30), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(2028), perteQualificationAvantUtilisationIn: false });
+  result1__1 = { traitement: result__1.traitement, taxeIntegralementDeductible: result__1.taxeIntegralementDeductible, taxeTransferee: result__1.taxeTransferee, premiereAnneeNouvellePeriode: result__1.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__1.premiereAnneeDestinataire, derniereAnneeDestinataire: result__1.derniereAnneeDestinataire };
+  venteAUnAssujetti__1 = R.present([result1__1, loc[74]] as const);
+  if (venteAUnAssujetti__1.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (venteAUnAssujetti__1.tag === "Present") {
+    arg = venteAUnAssujetti__1.value;
+    venteAUnAssujetti = arg[0];
+  }
+  result__2 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2027, 6, 30), evenementIn: R.inj("TransmissionOnereuse", R.UNIT, 3), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false, debutNouvelleUtilisationIn: R.date(2027, 6, 30), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1__2 = { traitement: result__2.traitement, taxeIntegralementDeductible: result__2.taxeIntegralementDeductible, taxeTransferee: result__2.taxeTransferee, premiereAnneeNouvellePeriode: result__2.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__2.premiereAnneeDestinataire, derniereAnneeDestinataire: result__2.derniereAnneeDestinataire };
+  venteAUnParticulier__1 = R.present([result1__2, loc[75]] as const);
+  if (venteAUnParticulier__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (venteAUnParticulier__1.tag === "Present") {
+    arg = venteAUnParticulier__1.value;
+    venteAUnParticulier = arg[0];
+  }
+  result__3 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2028, 6, 30), evenementIn: R.inj("TransfertEntreSecteurs", R.UNIT, 1), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false, debutNouvelleUtilisationIn: R.date(2030, 3, 1), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1__3 = { traitement: result__3.traitement, taxeIntegralementDeductible: result__3.taxeIntegralementDeductible, taxeTransferee: result__3.taxeTransferee, premiereAnneeNouvellePeriode: result__3.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__3.premiereAnneeDestinataire, derniereAnneeDestinataire: result__3.derniereAnneeDestinataire };
+  secteurs__1 = R.present([result1__3, loc[76]] as const);
+  if (secteurs__1.tag === "Absent") {
+    R.error("NoValue", loc[67]);
+  }
+  else if (secteurs__1.tag === "Present") {
+    arg = secteurs__1.value;
+    secteurs = arg[0];
+  }
+  result__4 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2028, 6, 30), evenementIn: R.inj("OperationAssimilee", R.UNIT, 2), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false, debutNouvelleUtilisationIn: R.date(2028, 6, 30), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1__4 = { traitement: result__4.traitement, taxeIntegralementDeductible: result__4.taxeIntegralementDeductible, taxeTransferee: result__4.taxeTransferee, premiereAnneeNouvellePeriode: result__4.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__4.premiereAnneeDestinataire, derniereAnneeDestinataire: result__4.derniereAnneeDestinataire };
+  assimilee__1 = R.present([result1__4, loc[77]] as const);
+  if (assimilee__1.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (assimilee__1.tag === "Present") {
+    arg = assimilee__1.value;
+    assimilee = arg[0];
+  }
+  result__5 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("PerteQualification", R.UNIT, 0), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false, debutNouvelleUtilisationIn: R.date(2027, 1, 1), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1__5 = { traitement: result__5.traitement, taxeIntegralementDeductible: result__5.taxeIntegralementDeductible, taxeTransferee: result__5.taxeTransferee, premiereAnneeNouvellePeriode: result__5.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__5.premiereAnneeDestinataire, derniereAnneeDestinataire: result__5.derniereAnneeDestinataire };
+  perte__1 = R.present([result1__5, loc[78]] as const);
+  if (perte__1.tag === "Absent") {
+    R.error("NoValue", loc[69]);
+  }
+  else if (perte__1.tag === "Present") {
+    arg = perte__1.value;
+    perte = arg[0];
+  }
+  result__6 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("RuptureDuLien", R.UNIT, 4), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false, debutNouvelleUtilisationIn: R.date(2027, 1, 1), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1__6 = { traitement: result__6.traitement, taxeIntegralementDeductible: result__6.taxeIntegralementDeductible, taxeTransferee: result__6.taxeTransferee, premiereAnneeNouvellePeriode: result__6.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__6.premiereAnneeDestinataire, derniereAnneeDestinataire: result__6.derniereAnneeDestinataire };
+  rupture__1 = R.present([result1__6, loc[79]] as const);
+  if (rupture__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (rupture__1.tag === "Present") {
+    arg = rupture__1.value;
+    rupture = arg[0];
+  }
+  result__7 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("AutreEvenement", R.UNIT, 5), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false, debutNouvelleUtilisationIn: R.date(2027, 1, 1), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1__7 = { traitement: result__7.traitement, taxeIntegralementDeductible: result__7.taxeIntegralementDeductible, taxeTransferee: result__7.taxeTransferee, premiereAnneeNouvellePeriode: result__7.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__7.premiereAnneeDestinataire, derniereAnneeDestinataire: result__7.derniereAnneeDestinataire };
+  autre__1 = R.present([result1__7, loc[80]] as const);
+  if (autre__1.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (autre__1.tag === "Present") {
+    arg = autre__1.value;
+    autre = arg[0];
+  }
+  result__8 = traitementDeLaTaxeResiduelle({ dateAppreciationIn: R.date(2026, 12, 31), evenementIn: R.inj("RuptureDuLien", R.UNIT, 4), operationOuvrantDroitADeductionIn: false, destinataireBienDInvestissementIn: false, debutNouvelleUtilisationIn: R.date(2026, 12, 31), taxeResiduelleIn: BigInt(600000), immeubleIn: false, anneeDebutUtilisationParLeDestinataireIn: BigInt(0), perteQualificationAvantUtilisationIn: false });
+  result1__8 = { traitement: result__8.traitement, taxeIntegralementDeductible: result__8.taxeIntegralementDeductible, taxeTransferee: result__8.taxeTransferee, premiereAnneeNouvellePeriode: result__8.premiereAnneeNouvellePeriode, premiereAnneeDestinataire: result__8.premiereAnneeDestinataire, derniereAnneeDestinataire: result__8.derniereAnneeDestinataire };
+  veille__1 = R.present([result1__8, loc[81]] as const);
+  if (veille__1.tag === "Absent") {
+    R.error("NoValue", loc[72]);
+  }
+  else if (veille__1.tag === "Present") {
+    arg = veille__1.value;
+    veille = arg[0];
+  }
+  testTraitement1 = venteTaxee.traitement;
+  if (testTraitement1.tag === "AucunTraitement") {
+    testTraitement__1 = false;
+  }
+  else if (testTraitement1.tag === "IntegralementDeductible") {
+    testTraitement__1 = true;
+  }
+  else if (testTraitement1.tag === "TransfereeAuDestinataire") {
+    testTraitement__1 = false;
+  }
+  else if (testTraitement1.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__1 = false;
+  }
+  else if (testTraitement1.tag === "CommeLesAutresBiens") {
+    testTraitement__1 = false;
+  }
+  else if (testTraitement1.tag === "NonDeductible") {
+    testTraitement__1 = false;
+  }
+  if ((!testTraitement__1)) {
+    venteTaxee;
+    R.error("AssertionFailed", loc[82]);
+  }
+  if ((!(venteTaxee.taxeIntegralementDeductible === BigInt(8589934592)))) {
+    venteTaxee;
+    R.error("AssertionFailed", loc[83]);
+  }
+  if ((!(venteTaxee.taxeTransferee === BigInt(0)))) {
+    venteTaxee;
+    R.error("AssertionFailed", loc[84]);
+  }
+  testTraitement2 = venteAUnAssujetti.traitement;
+  if (testTraitement2.tag === "AucunTraitement") {
+    testTraitement__2 = false;
+  }
+  else if (testTraitement2.tag === "IntegralementDeductible") {
+    testTraitement__2 = false;
+  }
+  else if (testTraitement2.tag === "TransfereeAuDestinataire") {
+    testTraitement__2 = true;
+  }
+  else if (testTraitement2.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__2 = false;
+  }
+  else if (testTraitement2.tag === "CommeLesAutresBiens") {
+    testTraitement__2 = false;
+  }
+  else if (testTraitement2.tag === "NonDeductible") {
+    testTraitement__2 = false;
+  }
+  if ((!testTraitement__2)) {
+    venteAUnAssujetti;
+    R.error("AssertionFailed", loc[85]);
+  }
+  if ((!(venteAUnAssujetti.taxeTransferee === BigInt(600000)))) {
+    venteAUnAssujetti;
+    R.error("AssertionFailed", loc[86]);
+  }
+  if ((!(venteAUnAssujetti.taxeIntegralementDeductible === BigInt(0)))) {
+    venteAUnAssujetti;
+    R.error("AssertionFailed", loc[87]);
+  }
+  if ((!(venteAUnAssujetti.premiereAnneeDestinataire === BigInt(2028)))) {
+    venteAUnAssujetti;
+    R.error("AssertionFailed", loc[88]);
+  }
+  if ((!(venteAUnAssujetti.derniereAnneeDestinataire === BigInt(2032)))) {
+    venteAUnAssujetti;
+    R.error("AssertionFailed", loc[89]);
+  }
+  if ((!(venteAUnAssujetti.premiereAnneeNouvellePeriode === BigInt(0)))) {
+    venteAUnAssujetti;
+    R.error("AssertionFailed", loc[90]);
+  }
+  testTraitement3 = venteAUnParticulier.traitement;
+  if (testTraitement3.tag === "AucunTraitement") {
+    testTraitement__3 = false;
+  }
+  else if (testTraitement3.tag === "IntegralementDeductible") {
+    testTraitement__3 = false;
+  }
+  else if (testTraitement3.tag === "TransfereeAuDestinataire") {
+    testTraitement__3 = false;
+  }
+  else if (testTraitement3.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__3 = false;
+  }
+  else if (testTraitement3.tag === "CommeLesAutresBiens") {
+    testTraitement__3 = false;
+  }
+  else if (testTraitement3.tag === "NonDeductible") {
+    testTraitement__3 = true;
+  }
+  if ((!testTraitement__3)) {
+    venteAUnParticulier;
+    R.error("AssertionFailed", loc[91]);
+  }
+  testTraitement4 = secteurs.traitement;
+  if (testTraitement4.tag === "AucunTraitement") {
+    testTraitement__4 = false;
+  }
+  else if (testTraitement4.tag === "IntegralementDeductible") {
+    testTraitement__4 = false;
+  }
+  else if (testTraitement4.tag === "TransfereeAuDestinataire") {
+    testTraitement__4 = false;
+  }
+  else if (testTraitement4.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__4 = true;
+  }
+  else if (testTraitement4.tag === "CommeLesAutresBiens") {
+    testTraitement__4 = false;
+  }
+  else if (testTraitement4.tag === "NonDeductible") {
+    testTraitement__4 = false;
+  }
+  if ((!testTraitement__4)) {
+    secteurs;
+    R.error("AssertionFailed", loc[92]);
+  }
+  if ((!(secteurs.premiereAnneeNouvellePeriode === BigInt(2030)))) {
+    secteurs;
+    R.error("AssertionFailed", loc[93]);
+  }
+  testTraitement5 = assimilee.traitement;
+  if (testTraitement5.tag === "AucunTraitement") {
+    testTraitement__5 = false;
+  }
+  else if (testTraitement5.tag === "IntegralementDeductible") {
+    testTraitement__5 = false;
+  }
+  else if (testTraitement5.tag === "TransfereeAuDestinataire") {
+    testTraitement__5 = false;
+  }
+  else if (testTraitement5.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__5 = true;
+  }
+  else if (testTraitement5.tag === "CommeLesAutresBiens") {
+    testTraitement__5 = false;
+  }
+  else if (testTraitement5.tag === "NonDeductible") {
+    testTraitement__5 = false;
+  }
+  if ((!testTraitement__5)) {
+    assimilee;
+    R.error("AssertionFailed", loc[94]);
+  }
+  if ((!(assimilee.premiereAnneeNouvellePeriode === BigInt(2029)))) {
+    assimilee;
+    R.error("AssertionFailed", loc[95]);
+  }
+  testTraitement6 = perte.traitement;
+  if (testTraitement6.tag === "AucunTraitement") {
+    testTraitement__6 = false;
+  }
+  else if (testTraitement6.tag === "IntegralementDeductible") {
+    testTraitement__6 = false;
+  }
+  else if (testTraitement6.tag === "TransfereeAuDestinataire") {
+    testTraitement__6 = false;
+  }
+  else if (testTraitement6.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__6 = false;
+  }
+  else if (testTraitement6.tag === "CommeLesAutresBiens") {
+    testTraitement__6 = true;
+  }
+  else if (testTraitement6.tag === "NonDeductible") {
+    testTraitement__6 = false;
+  }
+  if ((!testTraitement__6)) {
+    perte;
+    R.error("AssertionFailed", loc[96]);
+  }
+  testTraitement7 = rupture.traitement;
+  if (testTraitement7.tag === "AucunTraitement") {
+    testTraitement__7 = false;
+  }
+  else if (testTraitement7.tag === "IntegralementDeductible") {
+    testTraitement__7 = false;
+  }
+  else if (testTraitement7.tag === "TransfereeAuDestinataire") {
+    testTraitement__7 = false;
+  }
+  else if (testTraitement7.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__7 = false;
+  }
+  else if (testTraitement7.tag === "CommeLesAutresBiens") {
+    testTraitement__7 = false;
+  }
+  else if (testTraitement7.tag === "NonDeductible") {
+    testTraitement__7 = true;
+  }
+  if ((!testTraitement__7)) {
+    rupture;
+    R.error("AssertionFailed", loc[97]);
+  }
+  testTraitement8 = autre.traitement;
+  if (testTraitement8.tag === "AucunTraitement") {
+    testTraitement__8 = true;
+  }
+  else if (testTraitement8.tag === "IntegralementDeductible") {
+    testTraitement__8 = false;
+  }
+  else if (testTraitement8.tag === "TransfereeAuDestinataire") {
+    testTraitement__8 = false;
+  }
+  else if (testTraitement8.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__8 = false;
+  }
+  else if (testTraitement8.tag === "CommeLesAutresBiens") {
+    testTraitement__8 = false;
+  }
+  else if (testTraitement8.tag === "NonDeductible") {
+    testTraitement__8 = false;
+  }
+  if ((!testTraitement__8)) {
+    autre;
+    R.error("AssertionFailed", loc[98]);
+  }
+  testTraitement9 = veille.traitement;
+  if (testTraitement9.tag === "AucunTraitement") {
+    testTraitement__9 = true;
+  }
+  else if (testTraitement9.tag === "IntegralementDeductible") {
+    testTraitement__9 = false;
+  }
+  else if (testTraitement9.tag === "TransfereeAuDestinataire") {
+    testTraitement__9 = false;
+  }
+  else if (testTraitement9.tag === "NouvellePeriodeDeDeduction") {
+    testTraitement__9 = false;
+  }
+  else if (testTraitement9.tag === "CommeLesAutresBiens") {
+    testTraitement__9 = false;
+  }
+  else if (testTraitement9.tag === "NonDeductible") {
+    testTraitement__9 = false;
+  }
+  if ((!testTraitement__9)) {
+    veille;
+    R.error("AssertionFailed", loc[99]);
+  }
+  return { venteTaxee: venteTaxee, venteAUnAssujetti: venteAUnAssujetti, venteAUnParticulier: venteAUnParticulier, secteurs: secteurs, assimilee: assimilee, perte: perte, rupture: rupture, autre: autre, veille: veille };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -391,9 +1204,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[43], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[43], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -428,6 +1241,229 @@ export const __tests: Record<string, () => unknown> = {
     }
     testNonDeductibleTest = testNonDeductible1;
     return testNonDeductibleTest;
+  },
+  "TestTraitement": () => {
+    let testTraitement1!: TestTraitement;
+    let testTraitementTest!: TestTraitement;
+    testTraitement1 = testTraitement({  });
+    if ((!R.eq(loc[2], testTraitement1.venteTaxee.traitement, R.inj("IntegralementDeductible", R.UNIT, 1)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteTaxee.taxeIntegralementDeductible === BigInt(8589934592)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteTaxee.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteTaxee.premiereAnneeNouvellePeriode === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteTaxee.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteTaxee.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.venteAUnAssujetti.traitement, R.inj("TransfereeAuDestinataire", R.UNIT, 2)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnAssujetti.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnAssujetti.taxeTransferee === BigInt(600000)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnAssujetti.premiereAnneeNouvellePeriode === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnAssujetti.premiereAnneeDestinataire === BigInt(2028)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnAssujetti.derniereAnneeDestinataire === BigInt(2032)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.venteAUnParticulier.traitement, R.inj("NonDeductible", R.UNIT, 5)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnParticulier.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnParticulier.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnParticulier.premiereAnneeNouvellePeriode === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnParticulier.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.venteAUnParticulier.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.secteurs.traitement, R.inj("NouvellePeriodeDeDeduction", R.UNIT, 3)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.secteurs.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.secteurs.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.secteurs.premiereAnneeNouvellePeriode === BigInt(2030)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.secteurs.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.secteurs.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.assimilee.traitement, R.inj("NouvellePeriodeDeDeduction", R.UNIT, 3)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.assimilee.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.assimilee.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.assimilee.premiereAnneeNouvellePeriode === BigInt(2029)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.assimilee.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.assimilee.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.perte.traitement, R.inj("CommeLesAutresBiens", R.UNIT, 4)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.perte.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.perte.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.perte.premiereAnneeNouvellePeriode === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.perte.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.perte.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.rupture.traitement, R.inj("NonDeductible", R.UNIT, 5)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.rupture.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.rupture.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.rupture.premiereAnneeNouvellePeriode === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.rupture.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.rupture.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.autre.traitement, R.inj("AucunTraitement", R.UNIT, 0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.autre.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.autre.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.autre.premiereAnneeNouvellePeriode === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.autre.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.autre.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTraitement1.veille.traitement, R.inj("AucunTraitement", R.UNIT, 0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for traitement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.veille.taxeIntegralementDeductible === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for taxe_intégralement_déductible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.veille.taxeTransferee === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for taxe_transférée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.veille.premiereAnneeNouvellePeriode === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for première_année_nouvelle_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.veille.premiereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for première_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTraitement1.veille.derniereAnneeDestinataire === BigInt(0)))) {
+      testTraitement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for dernière_année_destinataire: inconsistency between interpreter and runtime detected");
+    }
+    testTraitementTest = testTraitement1;
+    return testTraitementTest;
   },
 }
 

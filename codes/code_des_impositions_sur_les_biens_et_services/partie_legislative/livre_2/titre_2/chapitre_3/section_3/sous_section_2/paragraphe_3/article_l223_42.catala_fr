@@ -1,7 +1,9 @@
 > Module Cibs_l223_42
 
 > Usage de Cibs_l223_35
+> Usage de Cibs_l223_38
 > Usage de Cibs_l223_39
+> Usage de Cibs_l223_40
 > Usage de Cibs_l223_41
 
 ## Code des impositions sur les biens et services, article L223-42
@@ -16,6 +18,18 @@ l'article L223-35, module Cibs_l223_35) qui n'ouvre pas droit à déduction
 assujetti pour lequel le bien est un bien d'investissement (2° de l'article
 L223-39, module Cibs_l223_39) ; rupture du lien direct et immédiat avec les
 opérations d'aval (5°).
+
+Le champ TraitementDeLaTaxeRésiduelle dit, pour toute réaffectation, ce que
+devient la taxe résiduelle en enchaînant les articles du paragraphe : elle
+est intégralement déductible (article L223-41), transférée au destinataire
+(2° de l'article L223-39 et article L223-40), déductible dans une nouvelle
+période (1° de l'article L223-39), déductible comme celle des biens autres que
+les biens d'investissement (article L223-38) ou non déductible (présent
+article). Lecture retenue : les cas des articles sont exclusifs les uns des
+autres (chacun vise un des cas de l'article L223-35, le 4° étant partagé
+selon le droit à déduction et le destinataire), si bien que l'ordre dans
+lequel ils sont lus ne change rien ; un évènement qui n'est pas une
+réaffectation ne reçoit aucun traitement.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -39,6 +53,57 @@ déclaration champ d'application TaxeRésiduelleNonDéductible:
   interne relève_de_l223_39 contenu booléen
   interne relève_de_l223_41 contenu booléen
   résultat non_déductible contenu booléen
+
+déclaration énumération Traitement:
+  # Pas de réaffectation, ou aucun texte au jour de la réaffectation.
+  -- AucunTraitement
+  # Article L223-41.
+  -- IntégralementDéductible
+  # 2° de l'article L223-39 et article L223-40.
+  -- TransféréeAuDestinataire
+  # 1° de l'article L223-39.
+  -- NouvellePériodeDeDéduction
+  # Article L223-38.
+  -- CommeLesAutresBiens
+  # Présent article.
+  -- NonDéductible
+
+déclaration champ d'application TraitementDeLaTaxeRésiduelle:
+  # Date de la réaffectation.
+  entrée date_appréciation contenu date
+  entrée évènement contenu Cibs_l223_35.Évènement
+  # L'opération ouvre droit à déduction de la taxe d'amont.
+  entrée opération_ouvrant_droit_à_déduction contenu booléen
+  # Le destinataire est un assujetti pour lequel le bien est un bien
+  # d'investissement.
+  entrée destinataire_bien_d_investissement contenu booléen
+  # Début de la nouvelle utilisation (1° de l'article L223-39).
+  entrée début_nouvelle_utilisation contenu date
+  entrée taxe_résiduelle contenu argent
+  # Pour la période du destinataire (article L223-40) : bien immeuble, année
+  # où le destinataire commence à l'utiliser, perte de la qualification
+  # avant toute utilisation.
+  entrée immeuble contenu booléen
+  entrée année_début_utilisation_par_le_destinataire contenu entier
+  entrée perte_qualification_avant_utilisation contenu booléen
+  interne réaffectation contenu Cibs_l223_35.Réaffectation
+  interne intégrale contenu Cibs_l223_41.RéaffectationOuvrantDroit
+  interne nouvelle contenu Cibs_l223_39.NouvellePériode
+  interne perte contenu Cibs_l223_38.PerteQualification
+  interne non_déductible contenu TaxeRésiduelleNonDéductible
+  interne destinataire contenu Cibs_l223_40.TaxeRésiduelleDuDestinataire
+  résultat traitement contenu Traitement
+  # Taxe résiduelle que le fournisseur déduit aussitôt (article L223-41) ;
+  # zéro dans les autres cas.
+  résultat taxe_intégralement_déductible contenu argent
+  # Taxe résiduelle réputée supportée par le destinataire (article L223-40) ;
+  # zéro sans transfert.
+  résultat taxe_transférée contenu argent
+  # Première année de la nouvelle période (article L223-39) ; zéro sans elle.
+  résultat première_année_nouvelle_période contenu entier
+  # Période propre du destinataire (article L223-40) ; zéro sans elle.
+  résultat première_année_destinataire contenu entier
+  résultat dernière_année_destinataire contenu entier
 ```
 
 ### Texte applicable
@@ -97,6 +162,64 @@ champ d'application TaxeRésiduelleNonDéductible:
         et non relève_de_l223_39
         et non relève_de_l223_41)
       ou (évènement sous forme Cibs_l223_35.Évènement.RuptureDuLien))
+
+# Le traitement de la taxe résiduelle, article par article du paragraphe.
+champ d'application TraitementDeLaTaxeRésiduelle:
+  définition réaffectation égal à résultat de Cibs_l223_35.Réaffectation avec {
+    -- date_appréciation: date_appréciation -- évènement: évènement }
+  définition intégrale égal à
+    résultat de Cibs_l223_41.RéaffectationOuvrantDroit avec {
+      -- date_appréciation: date_appréciation
+      -- évènement: évènement
+      -- opération_ouvrant_droit_à_déduction:
+        opération_ouvrant_droit_à_déduction
+      -- taxe_résiduelle: taxe_résiduelle }
+  définition nouvelle égal à résultat de Cibs_l223_39.NouvellePériode avec {
+    -- date_appréciation: date_appréciation
+    -- évènement: évènement
+    -- opération_ouvrant_droit_à_déduction: opération_ouvrant_droit_à_déduction
+    -- destinataire_bien_d_investissement: destinataire_bien_d_investissement
+    -- début_nouvelle_utilisation: début_nouvelle_utilisation }
+  définition perte égal à résultat de Cibs_l223_38.PerteQualification avec {
+    -- date_appréciation: date_appréciation -- évènement: évènement }
+  définition non_déductible égal à résultat de TaxeRésiduelleNonDéductible avec {
+    -- date_appréciation: date_appréciation
+    -- évènement: évènement
+    -- opération_ouvrant_droit_à_déduction: opération_ouvrant_droit_à_déduction
+    -- destinataire_bien_d_investissement: destinataire_bien_d_investissement }
+  # Article L223-40 : « Lorsque les conditions prévues au 2° de l'article
+  # L. 223-39 sont remplies ».
+  définition destinataire égal à
+    résultat de Cibs_l223_40.TaxeRésiduelleDuDestinataire avec {
+      -- date_appréciation: date_appréciation
+      -- conditions_remplies: nouvelle.transfert_au_destinataire
+      -- taxe_résiduelle: taxe_résiduelle
+      -- immeuble: immeuble
+      -- année_début_utilisation: année_début_utilisation_par_le_destinataire
+      -- perte_qualification_avant_utilisation:
+        perte_qualification_avant_utilisation }
+
+  définition traitement égal à
+    si non réaffectation.réaffectation alors AucunTraitement
+    sinon si intégrale.intégralement_déductible alors IntégralementDéductible
+    sinon si nouvelle.transfert_au_destinataire alors TransféréeAuDestinataire
+    sinon si nouvelle.nouvelle_période alors NouvellePériodeDeDéduction
+    sinon si perte.déductible_comme_autres_biens alors CommeLesAutresBiens
+    sinon si non_déductible.non_déductible alors NonDéductible
+    sinon AucunTraitement
+
+  définition taxe_intégralement_déductible égal à intégrale.taxe_déductible
+  définition taxe_transférée égal à
+    destinataire.taxe_supportée_par_le_destinataire
+  définition première_année_nouvelle_période égal à
+    si traitement sous forme NouvellePériodeDeDéduction
+    alors nouvelle.année_début sinon 0
+  définition première_année_destinataire égal à destinataire.première_année
+  définition dernière_année_destinataire égal à destinataire.dernière_année
+
+  # Chaque réaffectation relève d'un des articles du paragraphe.
+  assertion non réaffectation.réaffectation
+    ou non (traitement sous forme AucunTraitement)
 ```
 
 ### Tests
@@ -166,4 +289,126 @@ champ d'application TestNonDéductible:
   assertion rupture.non_déductible
   assertion non perte.non_déductible
   assertion non avant.non_déductible
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTraitement:
+  résultat vente_taxée contenu TraitementDeLaTaxeRésiduelle
+  résultat vente_à_un_assujetti contenu TraitementDeLaTaxeRésiduelle
+  résultat vente_à_un_particulier contenu TraitementDeLaTaxeRésiduelle
+  résultat secteurs contenu TraitementDeLaTaxeRésiduelle
+  résultat assimilée contenu TraitementDeLaTaxeRésiduelle
+  résultat perte contenu TraitementDeLaTaxeRésiduelle
+  résultat rupture contenu TraitementDeLaTaxeRésiduelle
+  résultat autre contenu TraitementDeLaTaxeRésiduelle
+  résultat veille contenu TraitementDeLaTaxeRésiduelle
+
+champ d'application TestTraitement:
+  # Vente taxée le 1er janvier 2027, 2^33 centimes de taxe résiduelle.
+  définition vente_taxée égal à résultat de TraitementDeLaTaxeRésiduelle avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+    -- opération_ouvrant_droit_à_déduction: vrai
+    -- destinataire_bien_d_investissement: vrai
+    -- début_nouvelle_utilisation: |2027-01-01|
+    -- taxe_résiduelle: 85 899 345,92 € -- immeuble: faux
+    -- année_début_utilisation_par_le_destinataire: 0
+    -- perte_qualification_avant_utilisation: faux }
+  # Vente exonérée sans droit à déduction à un assujetti qui commence à
+  # utiliser le bien en 2028.
+  définition vente_à_un_assujetti égal à
+    résultat de TraitementDeLaTaxeRésiduelle avec {
+      -- date_appréciation: |2027-06-30|
+      -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+      -- opération_ouvrant_droit_à_déduction: faux
+      -- destinataire_bien_d_investissement: vrai
+      -- début_nouvelle_utilisation: |2027-06-30|
+      -- taxe_résiduelle: 6 000 € -- immeuble: faux
+      -- année_début_utilisation_par_le_destinataire: 2028
+      -- perte_qualification_avant_utilisation: faux }
+  définition vente_à_un_particulier égal à
+    résultat de TraitementDeLaTaxeRésiduelle avec {
+      -- date_appréciation: |2027-06-30|
+      -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+      -- opération_ouvrant_droit_à_déduction: faux
+      -- destinataire_bien_d_investissement: faux
+      -- début_nouvelle_utilisation: |2027-06-30|
+      -- taxe_résiduelle: 6 000 € -- immeuble: faux
+      -- année_début_utilisation_par_le_destinataire: 0
+      -- perte_qualification_avant_utilisation: faux }
+  # Transfert entre secteurs en 2028, bien réutilisé en mars 2030.
+  définition secteurs égal à résultat de TraitementDeLaTaxeRésiduelle avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.TransfertEntreSecteurs
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2030-03-01|
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation_par_le_destinataire: 0
+    -- perte_qualification_avant_utilisation: faux }
+  définition assimilée égal à résultat de TraitementDeLaTaxeRésiduelle avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.OpérationAssimilée
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2028-06-30|
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation_par_le_destinataire: 0
+    -- perte_qualification_avant_utilisation: faux }
+  définition perte égal à résultat de TraitementDeLaTaxeRésiduelle avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.PerteQualification
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2027-01-01|
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation_par_le_destinataire: 0
+    -- perte_qualification_avant_utilisation: faux }
+  définition rupture égal à résultat de TraitementDeLaTaxeRésiduelle avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.RuptureDuLien
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2027-01-01|
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation_par_le_destinataire: 0
+    -- perte_qualification_avant_utilisation: faux }
+  définition autre égal à résultat de TraitementDeLaTaxeRésiduelle avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.AutreÉvènement
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2027-01-01|
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation_par_le_destinataire: 0
+    -- perte_qualification_avant_utilisation: faux }
+  # La veille du 1er janvier 2027 : aucun article.
+  définition veille égal à résultat de TraitementDeLaTaxeRésiduelle avec {
+    -- date_appréciation: |2026-12-31|
+    -- évènement: Cibs_l223_35.Évènement.RuptureDuLien
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2026-12-31|
+    -- taxe_résiduelle: 6 000 € -- immeuble: faux
+    -- année_début_utilisation_par_le_destinataire: 0
+    -- perte_qualification_avant_utilisation: faux }
+  assertion vente_taxée.traitement sous forme IntégralementDéductible
+  assertion vente_taxée.taxe_intégralement_déductible = 85 899 345,92 €
+  assertion vente_taxée.taxe_transférée = 0 €
+  assertion vente_à_un_assujetti.traitement sous forme TransféréeAuDestinataire
+  assertion vente_à_un_assujetti.taxe_transférée = 6 000 €
+  assertion vente_à_un_assujetti.taxe_intégralement_déductible = 0 €
+  assertion vente_à_un_assujetti.première_année_destinataire = 2028
+  assertion vente_à_un_assujetti.dernière_année_destinataire = 2032
+  assertion vente_à_un_assujetti.première_année_nouvelle_période = 0
+  assertion vente_à_un_particulier.traitement sous forme NonDéductible
+  assertion secteurs.traitement sous forme NouvellePériodeDeDéduction
+  assertion secteurs.première_année_nouvelle_période = 2030
+  assertion assimilée.traitement sous forme NouvellePériodeDeDéduction
+  assertion assimilée.première_année_nouvelle_période = 2029
+  assertion perte.traitement sous forme CommeLesAutresBiens
+  assertion rupture.traitement sous forme NonDéductible
+  assertion autre.traitement sous forme AucunTraitement
+  assertion veille.traitement sous forme AucunTraitement
 ```
