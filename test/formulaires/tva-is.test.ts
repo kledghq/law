@@ -253,6 +253,12 @@ describe('the 2572-SD and the 2571-SD', () => {
     expect(r).toMatchObject({ lineVA04: 20_600_000, boxA0: 412_000, lineVIA04: 1_200_000, boxA2: 24_000, box05: 2_436_000, box10: 30_000, box11: 2_406_000 })
   })
 
+  it('refuses a CES rate outside 0 to 41,2 %', () => {
+    expect(() => solde({ assietteCesIn: money(100_000_000 * E), tauxCesIn: decimal(1.2) })).toThrow(CatalaError)
+    expect(() => solde({ assietteCesIn: money(100_000_000 * E), tauxCesIn: decimal(-0.01) })).toThrow(CatalaError)
+    expect(() => solde({ assietteCesIn: money(100_000_000 * E), tauxCesIn: decimal(0.412) })).not.toThrow()
+  })
+
   type In2571 = Partial<Omit<Acompte2571.ReleveDAcompteIn, 'millesimeIn'>>
   const acompte = (i: In2571) => {
     const r = Acompte2571.releveDAcompte({

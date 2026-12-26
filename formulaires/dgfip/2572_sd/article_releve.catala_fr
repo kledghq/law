@@ -762,7 +762,7 @@ champ d'application TestRelevéDeSolde:
     -- recettes_revenus_locatifs: 30 000 000 €
     -- versements_revenus_locatifs: 30 000 000 €
     -- assiette_ces: 30 000 000 €
-    -- taux_ces: 0,5
+    -- taux_ces: 0,206
     -- crédits_étrangers_ces: 30 000 000 €
     -- versement_anticipé_ces: 30 000 000 €
     -- assiette_ctm: 30 000 000 €
@@ -785,7 +785,7 @@ champ d'application TestRelevéDeSolde:
     -- recettes_revenus_locatifs: 30 000 000 €
     -- versements_revenus_locatifs: 30 000 000 €
     -- assiette_ces: 30 000 000 €
-    -- taux_ces: 0,5
+    -- taux_ces: 0,206
     -- crédits_étrangers_ces: 30 000 000 €
     -- versement_anticipé_ces: 30 000 000 €
     -- assiette_ctm: 30 000 000 €
@@ -945,7 +945,7 @@ champ d'application TestLignesComplémentaires:
     -- recettes_revenus_locatifs: 30 000 000 €
     -- versements_revenus_locatifs: 30 000 000 €
     -- assiette_ces: 30 000 000 €
-    -- taux_ces: 0,5
+    -- taux_ces: 0,206
     -- crédits_étrangers_ces: 30 000 000 €
     -- versement_anticipé_ces: 30 000 000 €
     -- assiette_ctm: 30 000 000 €
@@ -973,7 +973,7 @@ champ d'application TestLignesComplémentaires:
     -- recettes_revenus_locatifs: 30 000 000 €
     -- versements_revenus_locatifs: 30 000 000 €
     -- assiette_ces: 30 000 000 €
-    -- taux_ces: 0,5
+    -- taux_ces: 0,206
     -- crédits_étrangers_ces: 30 000 000 €
     -- versement_anticipé_ces: 30 000 000 €
     -- assiette_ctm: 30 000 000 €
