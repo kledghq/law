@@ -27,7 +27,7 @@ import * as Loi_72_657_4 from '../../src/modules/Loi_72_657_4.js'
 import * as Securite_sociale_l137_30 from '../../src/modules/Securite_sociale_l137_30.js'
 import * as Securite_sociale_l137_35 from '../../src/modules/Securite_sociale_l137_35.js'
 import * as Securite_sociale_l651_1 from '../../src/modules/Securite_sociale_l651_1.js'
-import { UNIT, absent, cents, date, decimal, decimalOf, int, integer, isoDate, money, optional, percentOf, present, textInForce, type CDate, type Option } from '../../src/valeurs.js'
+import { CatalaError, UNIT, absent, cents, date, decimal, decimalOf, int, integer, isoDate, money, optional, percentOf, present, textInForce, type CDate, type Option } from '../../src/valeurs.js'
 
 const day = (o: Option<CDate>) => {
   const d = optional(o)
@@ -267,6 +267,9 @@ describe('return of the tax on printed advertising (CIBS art. D454-9, D161-27, A
     expect(line.ligne.tag).toBe('Ligne47')
     expect(int(line.code)).toBe(4213)
     expect(textInForce(Cibs_d454_9, '2025-12-31')).not.toBeNull()
+  })
+  it('refuses a filing day of 25 (A161-28: between the 15 and the 24)', () => {
+    expect(() => due(2025, G.Mensuel(UNIT), '2025-12-31', 25)).toThrow(CatalaError)
   })
   it('puts them on the CA12 of the exercice running on 31 December at the simplified regime', () => {
     expect(day(due(2026, G.Simplifie(UNIT), '2026-12-31').echeance)).toBe('2027-05-04')

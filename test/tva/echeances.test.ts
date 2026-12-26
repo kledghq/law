@@ -5,7 +5,7 @@ import * as Cgian2_242_sexies from '../../src/modules/Cgian2_242_sexies.js'
 import * as Cibs_a161_28 from '../../src/modules/Cibs_a161_28.js'
 import * as Cibs_d162_2 from '../../src/modules/Cibs_d162_2.js'
 import * as Loi_2025_127_38 from '../../src/modules/Loi_2025_127_38.js'
-import { absent, cents, date, int, integer, isoDate, money, optional, percentOf, present, textInForce, type CDate, type Option } from '../../src/valeurs.js'
+import { CatalaError, absent, cents, date, int, integer, isoDate, money, optional, percentOf, present, textInForce, type CDate, type Option } from '../../src/valeurs.js'
 
 const on = (day: string) => ({ dateAppreciationIn: date(day) })
 const day = (o: Option<CDate>) => {
@@ -31,6 +31,10 @@ describe('VAT return due date (CIBS A161-28)', () => {
     expect(echeance('2026-11-30', 'MensuelOuTrimestriel', 'MoisCivil', '2026-11-30', undefined, 19)).toBe('2026-12-19')
     expect(echeance('2026-12-31', 'MensuelOuTrimestriel', 'MoisCivil', '2026-12-31', undefined, 24)).toBe('2027-01-24')
     expect(echeance('2027-03-31', 'MensuelOuTrimestriel', 'TrimestreCivil', '2027-03-31', undefined, 21)).toBe('2027-04-21')
+  })
+  it('refuses a filing day outside the 15th to the 24th', () => {
+    expect(() => echeance('2026-12-31', 'MensuelOuTrimestriel', 'MoisCivil', '2026-12-31', undefined, 25)).toThrow(CatalaError)
+    expect(() => echeance('2026-12-31', 'MensuelOuTrimestriel', 'MoisCivil', '2026-12-31', undefined, 14)).toThrow(CatalaError)
   })
   it('dates a calendar year of the monthly or quarterly regime in April', () => {
     expect(echeance('2026-12-31', 'MensuelOuTrimestriel', 'AnneeCivile', '2026-12-31', undefined, 15)).toBe('2027-04-15')
