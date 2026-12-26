@@ -1,0 +1,145 @@
+> Module Ras2494_declaration
+
+> Usage de Ras2494_declaration_types
+
+> Usage de Ras2494_2026_declaration
+
+## Formulaire n° 2494-SD, déclaration : Déclaration trimestrielle de la retenue à la source, par millésime
+
+Les champs d'application de cette partie du formulaire, pour le millésime
+donné : 2026, le seul tenu, pris au module de son millésime
+(Ras2494_2026_declaration). Un autre millésime est une erreur.
+MillésimesDisponibles donne les millésimes tenus ; un millésime suivant
+s'ajoute ici, son module prenant les mêmes types.
+Les énumérations et les structures de ces champs sont celles du module
+Ras2494_declaration_types, que chaque millésime prend.
+
+```catala-metadata
+déclaration champ d'application MillésimesDisponibles:
+  résultat millésimes contenu liste de entier
+```
+
+```catala
+champ d'application MillésimesDisponibles:
+  définition millésimes égal à [2026]
+```
+
+```catala-metadata
+déclaration champ d'application Déclaration:
+  entrée millésime contenu entier
+  entrée année contenu entier
+  entrée trimestre contenu entier
+  entrée lignes_page_3 contenu liste de Ras2494_declaration_types.LigneDeLaPage3
+  entrée lignes_page_4 contenu liste de Ras2494_declaration_types.LigneDeLaPage4
+  entrée payé_par_chèque contenu booléen
+  interne champ_2026 contenu optionnel de Ras2494_2026_declaration.Déclaration
+  résultat page_3 contenu liste de Ras2494_declaration_types.ColonnesDeLaPage3
+  résultat page_4 contenu liste de Ras2494_declaration_types.ColonnesDeLaPage4
+  résultat totaux_page_3 contenu Ras2494_declaration_types.ColonnesDeLaPage3
+  résultat totaux_page_4 contenu Ras2494_declaration_types.ColonnesDeLaPage4
+  résultat total_colonne_11_page_3 contenu argent
+  résultat total_colonne_6_page_4 contenu argent
+  résultat total_colonne_7_page_4 contenu argent
+  résultat total_à_payer contenu argent
+  résultat date_limite contenu date
+  résultat majoration_chèque contenu argent
+```
+
+```catala
+champ d'application Déclaration:
+  assertion millésime = 2026
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ras2494_2026_declaration.Déclaration avec {
+      -- année: année
+      -- trimestre: trimestre
+      -- lignes_page_3: lignes_page_3
+      -- lignes_page_4: lignes_page_4
+      -- payé_par_chèque: payé_par_chèque
+    }) sinon Absent
+  définition page_3 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.page_3
+    -- Absent: impossible
+  définition page_4 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.page_4
+    -- Absent: impossible
+  définition totaux_page_3 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.totaux_page_3
+    -- Absent: impossible
+  définition totaux_page_4 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.totaux_page_4
+    -- Absent: impossible
+  définition total_colonne_11_page_3 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_11_page_3
+    -- Absent: impossible
+  définition total_colonne_6_page_4 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_6_page_4
+    -- Absent: impossible
+  définition total_colonne_7_page_4 égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_colonne_7_page_4
+    -- Absent: impossible
+  définition total_à_payer égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.total_à_payer
+    -- Absent: impossible
+  définition date_limite égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.date_limite
+    -- Absent: impossible
+  définition majoration_chèque égal à
+    selon champ_2026 sous forme
+    -- Présent contenu r: r.majoration_chèque
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMillésimesDisponibles:
+  résultat r contenu MillésimesDisponibles
+
+champ d'application TestMillésimesDisponibles:
+  définition r égal à résultat de MillésimesDisponibles
+  assertion r.millésimes = [2026]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat d_2026 contenu Déclaration
+  résultat m_2026 contenu Ras2494_2026_declaration.Déclaration
+
+champ d'application TestDéclaration:
+  définition d_2026 égal à résultat de Déclaration avec {
+    -- millésime: 2026
+    -- année: 2
+    -- trimestre: 2
+    -- lignes_page_3: [Ras2494_declaration_types.LigneDeLaPage3 { -- montant: 30 000 000 € -- base: 30 000 000 € -- fraction_à_0: 30 000 000 € -- fraction_à_12: 30 000 000 € -- fraction_à_20: 30 000 000 € -- outre_mer: vrai }]
+    -- lignes_page_4: [Ras2494_declaration_types.LigneDeLaPage4 { -- montant_brut: 30 000 000 € -- base: 30 000 000 € -- taux: 0,5 -- retenue: 30 000 000 € -- colonne: Ras2494_declaration_types.ColonneDeLaRetenue.PrestationsArtistiquesOuSportives }]
+    -- payé_par_chèque: vrai
+  }
+  définition m_2026 égal à résultat de Ras2494_2026_declaration.Déclaration avec {
+    -- année: 2
+    -- trimestre: 2
+    -- lignes_page_3: [Ras2494_declaration_types.LigneDeLaPage3 { -- montant: 30 000 000 € -- base: 30 000 000 € -- fraction_à_0: 30 000 000 € -- fraction_à_12: 30 000 000 € -- fraction_à_20: 30 000 000 € -- outre_mer: vrai }]
+    -- lignes_page_4: [Ras2494_declaration_types.LigneDeLaPage4 { -- montant_brut: 30 000 000 € -- base: 30 000 000 € -- taux: 0,5 -- retenue: 30 000 000 € -- colonne: Ras2494_declaration_types.ColonneDeLaRetenue.PrestationsArtistiquesOuSportives }]
+    -- payé_par_chèque: vrai
+  }
+  assertion d_2026.page_3 = m_2026.page_3
+  assertion d_2026.page_4 = m_2026.page_4
+  assertion d_2026.totaux_page_3 = m_2026.totaux_page_3
+  assertion d_2026.totaux_page_4 = m_2026.totaux_page_4
+  assertion d_2026.total_colonne_11_page_3 = m_2026.total_colonne_11_page_3
+  assertion d_2026.total_colonne_6_page_4 = m_2026.total_colonne_6_page_4
+  assertion d_2026.total_colonne_7_page_4 = m_2026.total_colonne_7_page_4
+  assertion d_2026.total_à_payer = m_2026.total_à_payer
+  assertion d_2026.date_limite = m_2026.date_limite
+  assertion d_2026.majoration_chèque = m_2026.majoration_chèque
+```

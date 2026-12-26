@@ -1,0 +1,58 @@
+> Module Ras2494_declaration_types
+
+## Formulaire n° 2494-SD, déclaration : Déclaration trimestrielle de la retenue à la source, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, pour le
+millésime tenu (2026, le seul) : son module (Ras2494_2026_declaration) les
+prend ici, de sorte qu'un champ d'application qui choisit le millésime (module
+de la partie, à côté de celui-ci) les donne, et qu'un millésime suivant les
+prenne aussi.
+
+```catala-metadata
+déclaration énumération ColonneDeLaRetenue:
+  # Colonne 6 de la page 4 : prestations artistiques ou sportives.
+  -- PrestationsArtistiquesOuSportives
+  # Colonne 7 de la page 4 : autres revenus de l'article 182 B.
+  -- AutresRevenus
+
+déclaration structure LigneDeLaPage3:
+  # Colonne 3 : montant des sommes à payer avant retenue.
+  donnée montant contenu argent
+  # Colonne 4 : base de la retenue.
+  donnée base contenu argent
+  # Colonnes 6, 7 et 8 : fractions de la base taxables à 0 %, 12 % et 20 %.
+  donnée fraction_à_0 contenu argent
+  donnée fraction_à_12 contenu argent
+  donnée fraction_à_20 contenu argent
+  # Activité exercée ou arrérages payés dans un département d'outre-mer
+  # (note 5).
+  donnée outre_mer contenu booléen
+
+déclaration structure ColonnesDeLaPage3:
+  donnée colonne_3 contenu argent
+  donnée colonne_4 contenu argent
+  donnée colonne_6 contenu argent
+  donnée colonne_7 contenu argent
+  donnée colonne_8 contenu argent
+  donnée colonne_9 contenu argent
+  donnée colonne_10 contenu argent
+  donnée colonne_11 contenu argent
+
+déclaration structure LigneDeLaPage4:
+  # Colonne 3 : montant brut des sommes payées aux bénéficiaires.
+  donnée montant_brut contenu argent
+  # Colonne 4 : base de la retenue.
+  donnée base contenu argent
+  # Colonne 5 : taux applicable.
+  donnée taux contenu décimal
+  # La retenue effectuée, portée en colonne 6 ou 7 selon le revenu.
+  donnée retenue contenu argent
+  donnée colonne contenu ColonneDeLaRetenue
+
+déclaration structure ColonnesDeLaPage4:
+  donnée colonne_3 contenu argent
+  donnée colonne_4 contenu argent
+  donnée colonne_5 contenu décimal
+  donnée colonne_6 contenu argent
+  donnée colonne_7 contenu argent
+```
