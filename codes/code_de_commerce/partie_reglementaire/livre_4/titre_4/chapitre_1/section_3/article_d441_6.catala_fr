@@ -16,13 +16,13 @@ ayant connu un retard au cours de l'exercice, rapportées au nombre et au
 montant des factures de l'année (II) ; la mention hors taxe ou toutes taxes
 comprises (III) ; les retards comptés depuis les délais contractuels, à
 défaut légaux (IV). Les tranches et le modèle des tableaux sont fixés par
-arrêté (non tenu). Avant le 2021-02-27 (ancien article D441-4, non tenu) :
-AucunTexte. Le champ Rapport donne aussi ce que l'article L441-14 dit le
-même jour (l441_14_applicable, informations_requises,
-attestation_du_commissaire), y compris avant le 2021-02-27 : de son
-entrée en vigueur, le 26 avril 2019, à cette date, le rapport donne les
-délais sans que le présent article dise comment (présentation
-AucuneInformation).
+arrêté (article A441-2, module Ccom_a441_2). Avant le 2021-02-27 (ancien
+article D441-4, non tenu) : AucunTexte. Le champ Rapport donne aussi ce que
+l'article L441-14 dit le même jour (l441_14_applicable,
+informations_requises, attestation_du_commissaire), y compris avant le
+2021-02-27 : de son entrée en vigueur, le 26 avril 2019, à cette date, le
+rapport donne les délais sans que le présent article dise comment
+(présentation AucuneInformation).
 
 ```catala-metadata
 déclaration énumération Texte:

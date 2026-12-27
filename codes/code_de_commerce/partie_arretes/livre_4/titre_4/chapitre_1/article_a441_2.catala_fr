@@ -1,0 +1,216 @@
+> Module Ccom_a441_2
+
+## Code de commerce, article A441-2
+
+_Partie Arrêtés ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence_
+
+**Tranches de retard des tableaux du rapport de gestion.** Les modèles de
+tableaux annexés au présent article (annexe 4-1, arrêté du 20 mars 2017)
+présentent les factures reçues et émises, non réglées à la clôture dont le
+terme est échu (I de l'article D. 441-4, devenu D. 441-6) ou ayant connu un
+retard au cours de l'exercice (II), en colonnes par tranche de retard :
+0 jour (indicatif), 1 à 30 jours, 31 à 60 jours, 61 à 90 jours, 91 jours et
+plus. Le champ TrancheDeRetard donne la colonne d'un retard compté en jours
+(un retard ne peut être négatif) ; le champ Tranches donne les colonnes dans
+l'ordre des tableaux, chacune avec son premier jour et, sauf la dernière,
+son dernier jour. Les tableaux de l'annexe ne sont qu'une image du fac-similé
+du Journal officiel n° 0068 du 21 mars 2017, texte n° 17 : LEGI et JORF n'en
+donnent pas le texte. Avant le 2017-03-22, aucune règle : TexteApplicable
+donne AucunTexte, les champs ne donnent aucune colonne.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoma4412_2017_03_22
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Tranche:
+  # Colonne « 0 jour (indicatif) ».
+  -- ZéroJour
+  -- De1À30Jours
+  -- De31À60Jours
+  -- De61À90Jours
+  -- De91JoursEtPlus
+
+déclaration structure Colonne:
+  donnée tranche contenu Tranche
+  # Premier et dernier jour de retard de la tranche ; la dernière n'a pas de
+  # dernier jour.
+  donnée premier_jour contenu entier
+  donnée dernier_jour contenu optionnel de entier
+
+déclaration champ d'application Tranches:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Les colonnes dans l'ordre des tableaux ; aucune hors du texte.
+  résultat colonnes contenu liste de Colonne
+
+déclaration champ d'application TrancheDeRetard:
+  entrée date_appréciation contenu date
+  # Retard en jours.
+  entrée retard contenu entier
+  interne colonnes contenu liste de Colonne
+  # La colonne du retard ; Absent hors du texte.
+  résultat colonne contenu optionnel de Colonne
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-03-22|
+  conséquence égal à Ccoma4412_2017_03_22
+```
+
+### Version à compter du 2017-03-22 | LEGIARTI000034247365
+
+Les modèles de tableaux mentionnés au III de l'article D. 441-4 sont annexés
+au présent article.
+
+```catala
+champ d'application Tranches:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition colonnes égal à
+    si texte sous forme AucunTexte alors []
+    sinon [
+      Colonne { -- tranche: ZéroJour -- premier_jour: 0
+                -- dernier_jour: Présent contenu 0 };
+      Colonne { -- tranche: De1À30Jours -- premier_jour: 1
+                -- dernier_jour: Présent contenu 30 };
+      Colonne { -- tranche: De31À60Jours -- premier_jour: 31
+                -- dernier_jour: Présent contenu 60 };
+      Colonne { -- tranche: De61À90Jours -- premier_jour: 61
+                -- dernier_jour: Présent contenu 90 };
+      Colonne { -- tranche: De91JoursEtPlus -- premier_jour: 91
+                -- dernier_jour: Absent } ]
+
+champ d'application TrancheDeRetard:
+  assertion retard >= 0
+  définition colonnes égal à
+    (résultat de Tranches avec
+      { -- date_appréciation: date_appréciation }).colonnes
+  définition colonne égal à
+    combine tout c parmi colonnes
+    dans trouvée initialement Absent
+    avec
+      si c.premier_jour <= retard et
+        (selon c.dernier_jour sous forme
+         -- Absent: vrai
+         -- Présent contenu d: retard <= d)
+      alors Présent contenu c
+      sinon trouvée
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-03-21| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTranches:
+  résultat avant contenu liste de Colonne
+  résultat premier_jour contenu liste de Colonne
+  résultat aujourd_hui contenu liste de Colonne
+
+champ d'application TestTranches:
+  définition avant égal à
+    (résultat de Tranches avec { -- date_appréciation: |2017-03-21| }).colonnes
+  définition premier_jour égal à
+    (résultat de Tranches avec { -- date_appréciation: |2017-03-22| }).colonnes
+  définition aujourd_hui égal à
+    (résultat de Tranches avec { -- date_appréciation: |2026-12-31| }).colonnes
+  assertion nombre de avant = 0
+  assertion nombre de premier_jour = 5
+  assertion aujourd_hui = [
+    Colonne { -- tranche: ZéroJour -- premier_jour: 0
+              -- dernier_jour: Présent contenu 0 };
+    Colonne { -- tranche: De1À30Jours -- premier_jour: 1
+              -- dernier_jour: Présent contenu 30 };
+    Colonne { -- tranche: De31À60Jours -- premier_jour: 31
+              -- dernier_jour: Présent contenu 60 };
+    Colonne { -- tranche: De61À90Jours -- premier_jour: 61
+              -- dernier_jour: Présent contenu 90 };
+    Colonne { -- tranche: De91JoursEtPlus -- premier_jour: 91
+              -- dernier_jour: Absent } ]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTrancheDeRetard:
+  résultat avant contenu optionnel de Colonne
+  résultat j0 contenu optionnel de Colonne
+  résultat j1 contenu optionnel de Colonne
+  résultat j30 contenu optionnel de Colonne
+  résultat j31 contenu optionnel de Colonne
+  résultat j60 contenu optionnel de Colonne
+  résultat j61 contenu optionnel de Colonne
+  résultat j90 contenu optionnel de Colonne
+  résultat j91 contenu optionnel de Colonne
+  résultat j10000 contenu optionnel de Colonne
+  résultat premier_jour contenu optionnel de Colonne
+
+champ d'application TestTrancheDeRetard:
+  définition avant égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2017-03-21| -- retard: 45 }).colonne
+  définition premier_jour égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2017-03-22| -- retard: 45 }).colonne
+  définition j0 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 0 }).colonne
+  définition j1 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 1 }).colonne
+  définition j30 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 30 }).colonne
+  définition j31 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 31 }).colonne
+  définition j60 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 60 }).colonne
+  définition j61 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 61 }).colonne
+  définition j90 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 90 }).colonne
+  définition j91 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 91 }).colonne
+  définition j10000 égal à (résultat de TrancheDeRetard avec
+    { -- date_appréciation: |2026-12-31| -- retard: 10000 }).colonne
+  assertion avant sous forme Absent
+  assertion (selon premier_jour sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De31À60Jours)
+  assertion (selon j0 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme ZéroJour)
+  assertion (selon j1 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De1À30Jours)
+  assertion (selon j30 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De1À30Jours)
+  assertion (selon j31 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De31À60Jours)
+  assertion (selon j60 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De31À60Jours)
+  assertion (selon j61 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De61À90Jours)
+  assertion (selon j90 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De61À90Jours)
+  assertion (selon j91 sous forme
+    -- Absent: faux -- Présent contenu c: c.tranche sous forme De91JoursEtPlus)
+  assertion j10000 = Présent contenu Colonne {
+    -- tranche: De91JoursEtPlus -- premier_jour: 91 -- dernier_jour: Absent }
+```
