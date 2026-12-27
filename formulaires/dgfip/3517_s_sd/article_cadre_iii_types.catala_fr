@@ -1,0 +1,18 @@
+> Module Ca12_cadre_iii_types
+
+## Formulaire n° 3517-S-SD, cadre III : TVA nette, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2025 et 2026) : chaque module de millésime
+(Ca12_2025_cadre_iii, Ca12_2026_cadre_iii) les prend ici, de sorte qu'un champ
+d'application qui choisit le millésime (module de la partie, à côté de
+celui-ci) donne les mêmes types pour chacun.
+
+```catala-metadata
+# Les lignes du cadre III qui portent un code imprimé.
+déclaration énumération LigneDuCadreIII:
+  -- Ligne28
+  -- Ligne29
+  -- Ligne30
+  -- Ligne35
+```
