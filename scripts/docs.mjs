@@ -12,17 +12,23 @@
 //   to the Catala ones, and an example call; the enumerations and structures;
 //   the versions held (Légifrance) or the form and its millésimes; the modules
 //   it uses and those using it; the text of the law and the rules interleaved;
-// - api/: the TypeScript reference of the package (src/index.ts), by TypeDoc;
+// - api/: how the package is laid out (subpaths, what a module exports), and
+//   the reference of @kledg/law/valeurs and @kledg/law/plan-comptable: every
+//   export with its TypeScript declaration and doc comment, read with the
+//   TypeScript compiler, in groups, and the examples of
+//   scripts/site/api-examples.md (run by test/docs/examples.test.ts);
 // - assets/: the style sheet and script (scripts/site/).
 //
 // The build fails (exit 1) on a module page that cannot be built, a scope
-// without its TypeScript function, or a broken internal link or anchor.
+// without its TypeScript function, an export of the API without a doc
+// comment or a group, or a broken internal link or anchor.
 // `node scripts/docs.mjs --check-examples` also type checks every generated
 // example call with tsc.
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { Marked } from 'marked'
+import ts from 'typescript'
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const out = path.join(root, '_site')
@@ -228,7 +234,7 @@ function tsType(t, info, link) {
   while ((m = re.exec(t))) {
     if (m[0] === 'readonly (') { depth.push(parts.length); continue }
     if (m[0] === ')[]') { parts.push(link ? '[]' : '[]'); continue }
-    if (m[1]) parts.push(m[1])
+    if (m[1]) parts.push(link && valeursTypes.has(m[1]) ? `<a href="../api/valeurs.html#${m[1]}">${m[1]}</a>` : m[1])
     else if (m[2] && info.imports[m[2]]) {
       const mod = info.imports[m[2]]
       const a = typeAnchor(gen(mod), m[3])
@@ -605,9 +611,9 @@ ${current ? `<div class="fact"><b>In force today</b>${current.url ? `<a href="${
 ${mod.summary ? `<p class="lead">${esc(mod.summary)}</p>` : ''}
 ${facts}
 ${formHtml ? `<h2 id="form">${fm ? 'Form' : 'Millésimes'}</h2>${formHtml}` : ''}
-${scopes.length ? `<h2 id="functions">Functions</h2><p class="muted small">Each scope of the module is a function taking its inputs (TypeScript names end in <code>In</code>) and returning its outputs. Amounts are <code>Money</code> in cents, rates <code>Decimal</code> fractions (0.25 for 25 %); build and read them with <code>@kledg/law/valeurs</code>.</p>${scopeHtml}` : ''}
+${scopes.length ? `<h2 id="functions">Functions</h2><p class="muted small">Each scope of the module is a function taking its inputs (TypeScript names end in <code>In</code>) and returning its outputs. Amounts are <a href="../api/valeurs.html#Money"><code>Money</code></a> in cents, rates <a href="../api/valeurs.html#Decimal"><code>Decimal</code></a> fractions (0.25 for 25 %), days <a href="../api/valeurs.html#CDate"><code>CDate</code></a>; build and read them with <a href="../api/valeurs.html"><code>@kledg/law/valeurs</code></a>.</p>${scopeHtml}` : ''}
 ${typeHtml ? `<h2 id="types">Types</h2>${typeHtml}` : ''}
-${versionHtml ? `<h2 id="versions">Versions</h2>${versionHtml}` : ''}
+${versionHtml ? `<h2 id="versions">Versions</h2>${mod.pkg?.versions && Object.keys(mod.pkg.versions).length ? `<p class="muted small"><code>${mod.name}.versions</code> holds them; <a href="../api/valeurs.html#textInForce"><code>textInForce(${mod.name}, day)</code></a> gives the one in force on a day.</p>` : ''}${versionHtml}` : ''}
 ${related ? `<h2 id="related">Uses and used by</h2>${related}` : ''}
 <h2 id="text">Law text and rules</h2><div class="law prose">${text}</div>
 </main><aside class="side right"><h4>On this page</h4><ul>${toc.map(([id, l, sub]) => `<li${sub ? ' class="sub"' : ''}><a href="#${esc(id)}">${esc(l)}</a></li>`).join('')}</ul></aside></div></div>`
@@ -641,10 +647,10 @@ function indexPage(mods) {
   }).join('')
   const counts = DOMAINS.filter(([id]) => byDomain.get(id).size).map(([id, label]) => `<li><a href="#${id}">${esc(label)}<span class="n">${[...byDomain.get(id).values()].reduce((k, ms) => k + ms.length, 0)}</span></a></li>`).join('')
   const nScopes = mods.reduce((n, m) => n + m.scopes.length, 0)
-  const body = `<div class="wrap"><div class="layout"><aside class="side"><h4>Domains</h4><ul>${counts}</ul><h4>Start here</h4><ul><li><a href="guide/index.html">Overview</a></li>${guides.filter((g) => g.section === 'Use').slice(1).map((g) => `<li><a href="guide/${g.page}">${esc(g.title)}</a></li>`).join('')}<li><a href="api/index.html">API (TypeDoc)</a></li></ul></aside>
+  const body = `<div class="wrap"><div class="layout"><aside class="side"><h4>Domains</h4><ul>${counts}</ul><h4>Start here</h4><ul><li><a href="guide/index.html">Overview</a></li>${guides.filter((g) => g.section === 'Use').slice(1).map((g) => `<li><a href="guide/${g.page}">${esc(g.title)}</a></li>`).join('')}<li><a href="api/index.html">API</a></li></ul></aside>
 <main class="article wide"><div class="hero"><h1>French law as code</h1>
 <p class="lead">@kledg/law ${pkg.version} holds French tax, accounting, payroll and commercial law as Catala rules written next to the text of each article, compiled to TypeScript. Each module below is an article (or a part of a form): import it from <code>@kledg/law/&lt;Module&gt;</code> and call its functions.</p>
-<div class="cards"><a class="card" href="guide/index.html"><b>Guide</b><span>What the package holds, how to install it and call a rule.</span></a><a class="card" href="#modules"><b>Modules</b><span>${mods.length} modules, ${nScopes} functions, by domain.</span></a><a class="card" href="api/index.html"><b>API</b><span>The TypeScript reference: modules as namespaces, value helpers.</span></a></div></div>
+<div class="cards"><a class="card" href="guide/index.html"><b>Guide</b><span>What the package holds, how to install it and call a rule.</span></a><a class="card" href="#modules"><b>Modules</b><span>${mods.length} modules, ${nScopes} functions, by domain.</span></a><a class="card" href="api/index.html"><b>API</b><span>How the package is laid out, and the reference of <code>@kledg/law/valeurs</code> and <code>@kledg/law/plan-comptable</code>.</span></a></div></div>
 <div class="searchbox" id="modules"><input type="search" id="q" placeholder="Search: article, notion or function (franchise, acompte, 219, impotSurLesSocietes)" aria-label="Search modules" autocomplete="off"><div class="count" id="count"></div></div>
 ${sections}<div class="empty" id="empty">No module matches. Try fewer or shorter words.</div></main></div></div>`
   return page({ title: 'Reference', body, nav: 'modules' })
@@ -685,22 +691,239 @@ function guidePage(g) {
   const nav = Object.keys(SECTIONS).filter((s) => guides.some((x) => x.section === s)).map((s) => `<h4>${SECTIONS[s]}</h4><ul>${guides.filter((x) => x.section === s).map((x) => `<li><a href="${x.page}"${x === g ? ' class="on"' : ''}>${esc(x.title)}</a></li>`).join('')}</ul>`).join('')
   const i = guides.indexOf(g)
   const pager = `<div class="facts" style="margin-top:40px">${i > 0 ? `<a class="fact" href="${guides[i - 1].page}"><b>Previous</b>${esc(guides[i - 1].title)}</a>` : '<span></span>'}${i < guides.length - 1 ? `<a class="fact" style="text-align:right" href="${guides[i + 1].page}"><b>Next</b>${esc(guides[i + 1].title)}</a>` : ''}</div>`
-  const body = `<div class="wrap"><div class="layout both"><aside class="side">${nav}<h4>Reference</h4><ul><li><a href="../index.html">Modules by domain</a></li><li><a href="../api/index.html">API (TypeDoc)</a></li></ul></aside>
+  const body = `<div class="wrap"><div class="layout both"><aside class="side">${nav}<h4>Reference</h4><ul><li><a href="../index.html">Modules by domain</a></li><li><a href="../api/index.html">API</a></li></ul></aside>
 <main class="article prose">${content}<p class="muted small">Edit this page: <a href="${REPO}/blob/main/${g.file}">${g.file}</a></p>${pager}</main>
 <aside class="side right">${h2.length ? `<h4>On this page</h4><ul>${h2.map(([id, t]) => `<li><a href="#${esc(id)}">${t}</a></li>`).join('')}</ul>` : ''}</aside></div></div>`
   return page({ title: g.title, body, depth: 1, nav: 'guide' })
 }
 
+// ---------------------------------------------------------------- API
+
+// The hand-written subpaths of the package, read with the TypeScript
+// compiler: every export with its declaration and doc comment, in groups.
+// An export missing from the groups, or with no doc comment and no entry in
+// RUNTIME_DOCS, fails the build, so the reference stays complete.
+const API_PAGES = [
+  {
+    sub: 'valeurs', file: 'src/valeurs.ts', page: 'valeurs.html',
+    groups: [
+      ['amounts', 'Amounts', 'An amount is a `Money`, a bigint of cents: 123,45 € is `12_345n`.', ['Money', 'money', 'cents']],
+      ['dates', 'Dates and durations', 'A day is a `CDate`, built from `yyyy-mm-dd` and read back the same way.', ['CDate', 'date', 'isoDate', 'Duration']],
+      ['decimals', 'Rates and decimals', 'A rate or a quantity is an exact fraction, a `Decimal`: 25 % is `1/4`, never a float.', ['Decimal', 'decimal', 'decimalOf', 'percentOf']],
+      ['integers', 'Integers', 'A whole number (months, a millésime, a count) is an `Integer`, a bigint.', ['Integer', 'integer', 'int']],
+      ['options', 'Optional values', 'An input or output that may be missing is an `Option`.', ['Option', 'option', 'optional', 'present', 'absent']],
+      ['enumerations', 'Enumerations', 'A case of an enumeration is a constructor of its module, `Cgi_219.DureeExercice.MoisEntiers(integer(12))`; a case without data takes `UNIT`. Its value is `{ tag, value }`.', ['Unit', 'UNIT']],
+      ['texts', 'Texts in force', 'A module that holds several versions of its article gives them in `versions`; `textInForce` tells which one applies on a day.', ['textInForce', 'TextInForce', 'Version', 'Versioned']],
+      ['errors', 'Errors', '', ['CatalaError']],
+    ],
+  },
+  {
+    sub: 'plan-comptable', file: 'src/plan-comptable.ts', page: 'plan-comptable.html',
+    groups: [
+      ['pcg', 'The list of accounts in force', 'Règlement ANC n° 2014-03, article 1121-1.', ['PCG_CLASSES', 'PCG_ACCOUNT_LIST', 'PCG_OPTIONAL_ACCOUNTS']],
+      ['class-8', 'Class 8', 'The special accounts, which the list does not hold.', ['PCG_CLASS_8_NAME', 'PCG_CLASS_8_ACCOUNTS']],
+      ['pcg-2019', 'The list before règlement ANC n° 2022-06', 'Article 932-1 as it read before the reform, with its three systems.', ['PCG_2019_ACCOUNT_LIST']],
+    ],
+  },
+]
+
+// The exports re-exported from @kledg/catala-runtime whose declaration there
+// has no doc comment (or a short one).
+const RUNTIME_DOCS = {
+  Money: 'A Catala `money`: an amount in cents, as a bigint. Build it with {@link money}, read it with {@link cents}.',
+  Integer: 'A Catala `integer`, as a bigint. Build it with {@link integer}, read it with {@link int}.',
+  CDate: 'A Catala `date`: a calendar day, its `year`, `month` (1 to 12) and `day`. Build it with {@link date} from `yyyy-mm-dd`, read it with {@link isoDate}.',
+  Duration: 'A Catala `duration`: a number of years, months and days, `new Duration(0, 6, 0)` for six months.',
+  Decimal: 'A Catala `decimal`: an exact fraction `num / den` of bigints, normalised (`den` > 0, no common factor). Build it with {@link decimal}, read it with {@link decimalOf} or {@link percentOf}.',
+  Option: 'A Catala optional value: `{ tag: \'Present\', value }` or `{ tag: \'Absent\', value: null }`. Build it with {@link option}, {@link present} or {@link absent}; read it with {@link optional}.',
+  present: 'The option holding `v`.',
+  absent: 'The empty option.',
+  Unit: 'The data of an enumeration case that has none: `null`.',
+  UNIT: 'The only {@link Unit} value, `null`: the argument of an enumeration case without data, `Cgi_219.Texte.Cgi219_2026(UNIT)`.',
+  CatalaError: 'Thrown by a rule when its input falls outside what the law covers: `kind` says why (`Conflict` when two definitions apply at once, `NoValue` when none does, `AssertionFailed`, `DivisionByZero`...), `positions` where in the Catala source, and `note` the message the rule gives, if any.',
+}
+
+// The examples of scripts/site/api-examples.md, by export name.
+function apiExamples() {
+  const file = 'scripts/site/api-examples.md'
+  const examples = new Map()
+  for (const m of read(file).matchAll(/^## (\S+)\n+```ts\n([\s\S]*?)```/gm)) examples.set(m[1], m[2].replace(/\n$/, ''))
+  return { file, examples }
+}
+
+const stripMods = (s) => s.replace(/^export\s+/, '').replace(/^declare\s+/, '').replace(/\bR\./g, '')
+
+// The declaration of an export as TypeScript, without its body or comments.
+function apiSignature(d, sf) {
+  const text = (n) => n.getText(sf)
+  if (ts.isFunctionDeclaration(d)) return stripMods(sf.text.slice(d.getStart(sf), d.body ? d.body.getStart(sf) : d.end).trim().replace(/;$/, ''))
+  if (ts.isVariableDeclaration(d)) return `const ${d.name.getText(sf)}: ${d.type ? stripMods(text(d.type)) : 'unknown'}`
+  if (ts.isTypeAliasDeclaration(d)) return stripMods(text(d)).replace(/;$/, '')
+  if (ts.isInterfaceDeclaration(d) || ts.isClassDeclaration(d)) {
+    const head = stripMods(sf.text.slice(d.getStart(sf), d.members.pos).trim())
+    return `${head}\n${d.members.map((m) => `  ${stripMods(text(m))}`).join('\n')}\n}`
+  }
+  return stripMods(text(d))
+}
+
+// The number of entries of a constant table (an array, a Map or a Set).
+function apiCount(d) {
+  let init = ts.isVariableDeclaration(d) ? d.initializer : null
+  if (init && ts.isNewExpression(init)) init = init.arguments?.[0]
+  return init && ts.isArrayLiteralExpression(init) ? init.elements.length : null
+}
+
+function apiModel() {
+  const files = API_PAGES.map((p) => path.join(root, p.file))
+  const program = ts.createProgram(files, { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext, strict: true, noEmit: true, skipLibCheck: true, types: [] })
+  const checker = program.getTypeChecker()
+  const docOf = (sym) => ts.displayPartsToString(sym.getDocumentationComment(checker)).trim()
+  return API_PAGES.map((p) => {
+    const sf = program.getSourceFile(path.join(root, p.file))
+    const head = (sf.text.match(/^\/\*\*([\s\S]*?)\*\//) || [])[1] || ''
+    const lead = head.split('\n').map((l) => l.replace(/^\s*\* ?/, '')).filter((l) => !/^@/.test(l)).join('\n').trim()
+    const exports = new Map()
+    for (const s of checker.getExportsOfModule(checker.getSymbolAtLocation(sf))) {
+      const sym = s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s
+      const d = sym.declarations[0]
+      const dsf = d.getSourceFile()
+      const runtime = dsf !== sf
+      const kind = ts.isFunctionDeclaration(d) ? 'function' : ts.isVariableDeclaration(d) ? 'const' : ts.isClassDeclaration(d) ? 'class' : ts.isInterfaceDeclaration(d) ? 'interface' : 'type'
+      let doc = docOf(sym)
+      if (runtime && RUNTIME_DOCS[s.name]) doc = RUNTIME_DOCS[s.name]
+      if (!doc) fail(`${p.file}: ${s.name} has no doc comment (or entry in RUNTIME_DOCS of scripts/docs.mjs)`)
+      const tags = sym.getJsDocTags(checker).filter((t) => t.name === 'example').map((t) => ts.displayPartsToString(t.text).trim())
+      const members = (ts.isInterfaceDeclaration(d) || ts.isClassDeclaration(d)) ? d.members.filter((m) => m.name || ts.isConstructorDeclaration(m)).map((m) => {
+        const ms = m.name && checker.getSymbolAtLocation(m.name)
+        return { name: ts.isConstructorDeclaration(m) ? 'constructor' : m.name.getText(dsf), doc: ms ? docOf(ms) : '' }
+      }) : []
+      exports.set(s.name, { name: s.name, kind, runtime, doc, tags, members, signature: apiSignature(d, dsf), count: apiCount(d) })
+    }
+    const grouped = new Set(p.groups.flatMap((g) => g[3]))
+    for (const n of exports.keys()) if (!grouped.has(n)) fail(`${p.file}: export ${n} is in no group of API_PAGES (scripts/docs.mjs)`)
+    for (const n of grouped) if (!exports.has(n)) fail(`${p.file}: API_PAGES names ${n}, which the file does not export`)
+    return { ...p, lead, exports }
+  })
+}
+
+// A doc comment as Markdown: {@link name} to the entry of the reference.
+function apiMarkdown(text, api, self) {
+  return text.replace(/\{@link\s+([^}\s|]+)(?:[\s|]+([^}]+))?\}/g, (_, name, label) => {
+    const owner = self.exports.has(name) ? self : api.find((p) => p.exports.has(name))
+    const shown = `\`${label || name}\``
+    return owner ? `[${shown}](${SITE}api/${owner.page}#${name})` : shown
+  })
+}
+
+// TypeScript of the reference, highlighted, its type names linked to their
+// entries.
+function highlightSig(code, links) {
+  const re = /(\/\/[^\n]*)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")|\b(function|interface|class|type|const|readonly|extends|implements|static|constructor|keyof|in|null|undefined|string|number|boolean|bigint|never|unknown|new|import|from|as|let|try|catch|true|false)\b|\b([A-Z]\w*)\b|\b(\d[\d_]*n?)\b/g
+  let outp = ''
+  let last = 0
+  let m
+  while ((m = re.exec(code))) {
+    outp += esc(code.slice(last, m.index))
+    if (m[4]) outp += links[m[4]] ? `<a href="${links[m[4]]}">${m[4]}</a>` : esc(m[4])
+    else outp += `<span class="${m[1] ? 'cm' : m[2] ? 'str' : m[3] ? 'kw' : 'lit'}">${esc(m[0])}</span>`
+    last = re.lastIndex
+  }
+  return outp + esc(code.slice(last))
+}
+
+function apiSide(current) {
+  const pages = [['index.html', 'Package layout'], ...api.map((p) => [p.page, `@kledg/law/${p.sub}`])]
+  return `<h4>API</h4><ul>${pages.map(([h, l]) => `<li><a href="${h}"${h === current ? ' class="on"' : ''}>${esc(l)}</a></li>`).join('')}</ul><h4>Guide</h4><ul>${guides.filter((g) => g.section === 'Use').map((g) => `<li><a href="../guide/${g.page}">${esc(g.title)}</a></li>`).join('')}</ul><h4>Reference</h4><ul><li><a href="../index.html">Modules by domain</a></li></ul>`
+}
+
+function apiPage(p, exampleFile, examples) {
+  const links = {}
+  for (const q of api) for (const [n, e] of q.exports) if (/^[A-Z]/.test(n) && e.kind !== 'const') links[n] = `${q === p ? '' : q.page}#${n}`
+  const slugs = new Map()
+  const mdOf = (text) => renderMarkdown(apiMarkdown(text, api, p), p.file, 1, slugs)
+  const inline = (text) => { ctx.from = p.file; ctx.depth = 1; return md.parseInline(text) }
+  const firstSentence = (text) => apiMarkdown(text.split(/(?<=\.)\s/)[0], api, p)
+  const entry = (e) => {
+    const code = examples.get(e.name)
+    if (code) ctxAll.examples.push({ module: 'api', fn: e.name, code })
+    const members = e.members.some((m) => m.doc) ? table(['Member', 'Description'], e.members.map((m) => `<tr><td class="ts"><code>${esc(m.name)}</code></td><td class="doc">${m.doc ? renderMarkdown(apiMarkdown(m.doc, api, p), p.file, 1, slugs) : '<span class="muted">-</span>'}</td></tr>`)) : ''
+    const ex = [...e.tags.map((t) => mdOf(t)), code ? `<pre><code>${highlightSig(code, {})}</code></pre>` : ''].join('')
+    return `<section class="scope" id="${esc(e.name)}"><h3><code>${esc(e.name)}</code><span class="cat">${e.kind}${e.runtime ? ' · from @kledg/catala-runtime' : ''}</span>${e.count !== null ? `<span class="chip">${e.count} entries</span>` : ''}<a class="anchor" href="#${esc(e.name)}">#</a></h3>
+<pre class="lang-ts"><code>${highlightSig(e.signature, links)}</code></pre>
+<div class="prose">${mdOf(e.doc)}</div>${members}${ex ? `<h4>Example</h4>${ex}` : ''}</section>`
+  }
+  const summary = table(['Export', 'Kind', 'Summary'], p.groups.flatMap((g) => g[3].map((n) => p.exports.get(n)).filter(Boolean).map((e) => `<tr><td class="ts"><a href="#${esc(e.name)}"><code>${esc(e.name)}</code></a></td><td class="ty">${e.kind}</td><td class="doc">${inline(firstSentence(e.doc))}</td></tr>`)))
+  const groups = p.groups.map(([id, title, intro, names]) => `<h2 id="group-${id}">${esc(title)}<a class="anchor" href="#group-${id}">#</a></h2>${intro ? mdOf(intro) : ''}${names.map((n) => p.exports.get(n)).filter(Boolean).map(entry).join('')}`).join('')
+  const firstNames = p.groups[0][3].filter((n) => /^[a-z]/.test(n)).slice(0, 2)
+  const imp = `import { ${(firstNames.length ? firstNames : p.groups[0][3].slice(0, 2)).join(', ')} } from '@kledg/law/${p.sub}'`
+  const toc = p.groups.flatMap(([id, title, , names]) => [[`group-${id}`, title], ...names.filter((n) => p.exports.has(n)).map((n) => [n, n, true])])
+  const body = `<div class="wrap"><div class="layout both"><aside class="side">${apiSide(p.page)}</aside>
+<main class="article"><div class="crumbs"><a href="index.html">API</a></div><h1>@kledg/law/${p.sub}</h1>
+<div class="facts"><div class="fact"><b>Import</b><code>${esc(imp)}</code></div><div class="fact"><b>Source</b><a href="${REPO}/blob/main/${p.file}">${p.file}</a> on GitHub</div>${p.sub === 'valeurs' ? '<div class="fact"><b>Also from</b>the root, <code>@kledg/law</code></div>' : ''}</div>
+<div class="prose">${mdOf(p.lead)}</div>
+<h2 id="exports">Every export<a class="anchor" href="#exports">#</a></h2>${summary}
+${groups}
+<p class="muted small">Examples: <a href="${REPO}/blob/main/${exampleFile}">${exampleFile}</a>, run by the test suite.</p></main>
+<aside class="side right"><h4>On this page</h4><ul><li><a href="#exports">Every export</a></li>${toc.map(([id, l, sub]) => `<li${sub ? ' class="sub"' : ''}><a href="#${esc(id)}">${esc(l)}</a></li>`).join('')}</ul></aside></div></div>`
+  return page({ title: `@kledg/law/${p.sub}`, body, depth: 1, nav: 'api', description: `Reference of @kledg/law/${p.sub}: every export with its TypeScript signature.` })
+}
+
+function apiIndexPage(mods) {
+  const n = mods.filter((m) => m.pkg).length
+  const text = `# API
+
+\`@kledg/law\` is the Catala modules compiled to TypeScript, and two small hand-written subpaths: the values the rules take and give, and the PCG list of accounts. There is no other API: to compute something, call the module of the article that defines it. [Getting started](docs/getting-started.md) walks through a first call.
+
+## Subpaths
+
+| Import | Holds | Reference |
+| --- | --- | --- |
+| \`import * as Cgi_219 from '@kledg/law/Cgi_219'\` | one Catala module (${n} of them): its scopes as functions, its enumerations and structures, and the tables of its text | [Modules by domain](${SITE}index.html) |
+| \`import { money, cents } from '@kledg/law/valeurs'\` | the values of the rules and their conversions to and from plain values | [\`@kledg/law/valeurs\`](${SITE}api/valeurs.html) |
+| \`import { PCG_ACCOUNT_LIST } from '@kledg/law/plan-comptable'\` | the PCG list of accounts, as data | [\`@kledg/law/plan-comptable\`](${SITE}api/plan-comptable.html) |
+| \`import { Cgi_219, money } from '@kledg/law'\` | every module as a namespace named after it, and everything of \`@kledg/law/valeurs\` (not the PCG list) | this page |
+
+## What a module exports
+
+Each module page lists its exports, with the TypeScript names next to the Catala ones and an example call ([CGI article 219](${SITE}catala/Cgi_219.html), for instance). A module gives:
+
+- each **scope** as a function named after it, in camelCase and without accents: scope \`ImpotSurLesSocietes\` is \`Cgi_219.impotSurLesSocietes\`. It takes one object, its inputs named after the Catala ones with \`In\` at the end (\`beneficeImposableIn\`), and returns an object of its results (\`impot\`). The two types are \`ImpotSurLesSocietesIn\` and \`ImpotSurLesSocietes\`;
+- each **enumeration** as a type and an object of constructors, \`Cgi_219.DureeExercice.MoisEntiers(integer(12))\`; a case without data takes [\`UNIT\`](${SITE}api/valeurs.html#UNIT), and a value reads as \`{ tag, value }\`;
+- each **structure** as an interface of read-only fields;
+- the tables of its text: \`versions\` for an article held in several versions (each case of its \`Texte\` enumeration with its source on Légifrance and its dates; [\`textInForce\`](${SITE}api/valeurs.html#textInForce) picks the one of a day), \`formulaire\` for a part of a form of one millésime, or \`formulaires\` and \`millesimesDisponibles\` for a part held in several millésimes.
+
+## Values
+
+The rules compute exactly: an amount is a [\`Money\`](${SITE}api/valeurs.html#Money), a bigint of cents; a day a [\`CDate\`](${SITE}api/valeurs.html#CDate); a rate a [\`Decimal\`](${SITE}api/valeurs.html#Decimal) fraction (0.25 for 25 %); a missing value an [\`Option\`](${SITE}api/valeurs.html#Option). [\`@kledg/law/valeurs\`](${SITE}api/valeurs.html) builds them from plain numbers and strings and reads them back. A rule throws a [\`CatalaError\`](${SITE}api/valeurs.html#CatalaError) when its input falls outside what the law covers.
+
+## Import by subpath in a browser
+
+The root, \`@kledg/law\`, imports every module to give its namespaces: Node then loads all ${n} of them, and a bundler has to read them all and rely on tree shaking to drop the unused ones. It suits a script or a server. In a browser bundle, import each module from its subpath and the values from \`@kledg/law/valeurs\`: the bundle holds only the modules you call (and those they use). The package declares \`"sideEffects": false\`.
+
+\`\`\`ts
+import * as Cgi_219 from '@kledg/law/Cgi_219'
+import { cents, date, money } from '@kledg/law/valeurs'
+\`\`\`
+`
+  const content = renderMarkdown(text, 'README.md', 1)
+  const h2 = [...content.matchAll(/<h2 id="([^"]+)">(.*?)<a class="anchor"/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '')])
+  const body = `<div class="wrap"><div class="layout both"><aside class="side">${apiSide('index.html')}</aside>
+<main class="article prose">${content}</main>
+<aside class="side right"><h4>On this page</h4><ul>${h2.map(([id, t]) => `<li><a href="#${esc(id)}">${t}</a></li>`).join('')}</ul></aside></div></div>`
+  return page({ title: 'API', body, depth: 1, nav: 'api', description: 'How @kledg/law is laid out: its subpaths, what a module exports, and the reference of its values.' })
+}
+
 // ---------------------------------------------------------------- checks
 
-// Every relative link and anchor of the site's own pages (not TypeDoc's)
-// must lead to a file of _site and, for an anchor, to an id of that page.
+// Every relative link and anchor of the site's pages must lead to a file of
+// _site and, for an anchor, to an id of that page.
 function checkLinks() {
   const files = []
   const walk = (dir) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const p = path.join(dir, e.name)
-      if (e.isDirectory()) { if (p !== path.join(out, 'api')) walk(p) } else if (p.endsWith('.html')) files.push(p)
+      if (e.isDirectory()) walk(p)
+      else if (p.endsWith('.html')) files.push(p)
     }
   }
   walk(out)
@@ -722,7 +945,7 @@ function checkLinks() {
       if (p.endsWith('/') || (fs.existsSync(target) && fs.statSync(target).isDirectory())) target = path.join(target, 'index.html')
       const where = path.relative(out, f)
       if (!fs.existsSync(target)) { fail(`${where}: broken link ${href}`); continue }
-      if (hash && target.endsWith('.html') && !target.startsWith(path.join(out, 'api') + path.sep) && !idsOf(target).has(decodeURIComponent(hash))) fail(`${where}: broken anchor ${href}`)
+      if (hash && target.endsWith('.html') && !idsOf(target).has(decodeURIComponent(hash))) fail(`${where}: broken anchor ${href}`)
     }
   }
   return n
@@ -735,7 +958,7 @@ function checkExamples(examples) {
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(dir)
   examples.forEach((e, i) => {
-    const code = e.code.replace(/'@kledg\/law\/valeurs'/g, "'../src/valeurs.js'").replace(/'@kledg\/law\/(\w+)'/g, "'../src/modules/$1.js'")
+    const code = e.code.replace(/'@kledg\/law\/(valeurs|plan-comptable)'/g, "'../src/$1.js'").replace(/'@kledg\/law\/(\w+)'/g, "'../src/modules/$1.js'")
     fs.writeFileSync(path.join(dir, `e${i}_${e.module}_${e.fn}.ts`), `${code}\nexport {}\n`)
   })
   fs.writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', lib: ['ES2022'], module: 'NodeNext', moduleResolution: 'NodeNext', strict: true, noEmit: true, skipLibCheck: true, types: [], noUnusedLocals: false }, include: ['*.ts'] }))
@@ -755,9 +978,11 @@ function checkExamples(examples) {
 
 const t0 = Date.now()
 fs.rmSync(out, { recursive: true, force: true })
-for (const d of ['catala', 'guide', 'assets']) fs.mkdirSync(path.join(out, d), { recursive: true })
+for (const d of ['catala', 'guide', 'api', 'assets']) fs.mkdirSync(path.join(out, d), { recursive: true })
 for (const f of ['site.css', 'site.js']) fs.copyFileSync(path.join(root, 'scripts', 'site', f), path.join(out, 'assets', f))
 
+const api = apiModel()
+const valeursTypes = new Set([...api.find((p) => p.sub === 'valeurs').exports.values()].filter((e) => e.kind !== 'const' && e.kind !== 'function').map((e) => e.name))
 const mods = moduleFiles().map(parseModule).filter((m) => m.name)
 const byName = new Map()
 for (const m of mods) {
@@ -794,12 +1019,15 @@ for (const m of mods) {
 }
 for (const g of guides) fs.writeFileSync(path.join(out, 'guide', g.page), guidePage(g))
 fs.writeFileSync(path.join(out, 'index.html'), indexPage(mods))
-execFileSync(path.join(root, 'node_modules', '.bin', 'typedoc'), ['--entryPoints', 'src/index.ts', '--out', path.join(out, 'api'), '--tsconfig', 'tsconfig.build.json', '--name', `@kledg/law ${pkg.version}`, '--readme', 'none', '--excludeExternals', '--logLevel', 'Warn'], { cwd: root, stdio: 'inherit' })
+const { file: exampleFile, examples: apiEx } = apiExamples()
+for (const n of apiEx.keys()) if (!api.some((p) => p.exports.has(n))) fail(`${exampleFile}: example for ${n}, which neither @kledg/law/valeurs nor @kledg/law/plan-comptable exports`)
+fs.writeFileSync(path.join(out, 'api', 'index.html'), apiIndexPage(mods))
+for (const p of api) fs.writeFileSync(path.join(out, 'api', p.page), apiPage(p, exampleFile, apiEx))
 const links = checkLinks()
 if (process.argv.includes('--check-examples')) checkExamples(ctxAll.examples)
 
 const domainCounts = DOMAINS.map(([id, label]) => `${label}: ${mods.filter((m) => m.domain === id).length}`).join(', ')
-console.log(`_site: ${built}/${mods.length} module pages, ${mods.reduce((n, m) => n + m.scopes.length, 0)} scopes, ${ctxAll.examples.length} example calls${process.argv.includes('--check-examples') ? ' (type checked)' : ''}, ${guides.length} guide pages, ${links} internal links checked, ${((Date.now() - t0) / 1000).toFixed(1)} s`)
+console.log(`_site: ${built}/${mods.length} module pages, ${mods.reduce((n, m) => n + m.scopes.length, 0)} scopes, ${ctxAll.examples.length} example calls${process.argv.includes('--check-examples') ? ' (type checked)' : ''}, ${guides.length} guide pages, ${api.length + 1} API pages (${api.reduce((n, p) => n + p.exports.size, 0)} exports), ${links} internal links checked, ${((Date.now() - t0) / 1000).toFixed(1)} s`)
 console.log(`domains: ${domainCounts}`)
 if (errors.length) {
   console.error(`\n${errors.length} error(s):`)
