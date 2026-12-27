@@ -3,15 +3,25 @@
 export {
   excedentDeVersement,
   liquidation,
+  liquidationParSecteurs,
+  mesuresDAllegementEtPaiement,
 } from '../generated/Ts2502_2025_declaration.js'
 export type {
   ExcedentDeVersement,
   ExcedentDeVersementIn,
   Liquidation,
   LiquidationIn,
+  LiquidationParSecteurs,
+  LiquidationParSecteursIn,
+  MesuresDAllegementEtPaiement,
+  MesuresDAllegementEtPaiementIn,
 } from '../generated/Ts2502_2025_declaration.js'
 export {
   Periodicite,
+} from '../generated/Ts2502_declaration_types.js'
+export type {
+  ColonneDeSecteur,
+  LignesDeColonne,
 } from '../generated/Ts2502_declaration_types.js'
 
 /** The form and millésime this part belongs to, and the files it quotes (pages: first and last), from the Catala file and the README of its folder. */

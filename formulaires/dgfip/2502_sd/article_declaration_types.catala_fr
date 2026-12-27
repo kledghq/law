@@ -14,3 +14,32 @@ déclaration énumération Périodicité:
   -- Trimestrielle
   -- Mensuelle
 ```
+
+```catala-metadata
+# Bases d'une colonne (lignes 01 à 05) et son pourcentage d'imposition
+# (ligne 12, H, en pourcentage : 100,0 pour 100 %).
+déclaration structure ColonneDeSecteur:
+  donnée base_a contenu argent
+  donnée base_a1 contenu argent
+  donnée base_a2 contenu argent
+  donnée base_b contenu argent
+  donnée base_c contenu argent
+  donnée pourcentage_d_imposition contenu décimal
+
+# Lignes 01 à 13 d'une colonne, telles que le formulaire les reçoit.
+déclaration structure LignesDeColonne:
+  donnée ligne_a contenu argent
+  donnée ligne_a1 contenu argent
+  donnée ligne_a2 contenu argent
+  donnée ligne_b contenu argent
+  donnée ligne_c contenu argent
+  donnée ligne_d0 contenu argent
+  donnée ligne_d1 contenu argent
+  donnée ligne_d2 contenu argent
+  donnée ligne_e contenu argent
+  donnée ligne_f contenu argent
+  donnée ligne_g contenu argent
+  donnée ligne_h contenu décimal
+  donnée ligne_i contenu argent
+```
+
