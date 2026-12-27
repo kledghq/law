@@ -8,6 +8,11 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.61.0 - 2026-12-28
+
+### Added
+- `Ccom_a441_2` (C. com. A441-2, arrêté du 20 mars 2017, annexe 4-1): the delay bands of the model tables of payment delays (D441-6). `Tranches` lists the columns in table order (`colonnes`, each with `tranche`, `premier_jour`, `dernier_jour`); `TrancheDeRetard` gives the column of a delay in days (a negative delay fails its assertion). The bands are read from the model tables, which the Journal officiel publishes only as an image: the Catala file says so.
+
 ## 0.60.0 - 2026-12-28
 
 ### Added
