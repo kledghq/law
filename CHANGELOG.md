@@ -8,7 +8,21 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.62.0 - 2026-12-28
+
+### Added
+- Loans: `Cgian4_23_l.dispense` (threshold of the declaration of loan contracts: 760 € until 2020-09-26, 5 000 € from 2020-09-27; dispenses by nature) and `Cgian3_49_b.declarationDuContrat` (who files the 2062 and when, the yearly cumul).
+- `Cgi_111.avancesAuxAssocies`: sums put at the disposal of associés presumed distributed.
+- `Cgi_287.modulationAcomptes`: the 10 % margin when a CA12 instalment is reduced.
+- `Cgi_1498_bis.declarationDesLoyers` (DECLOYER).
+- CIBS L211-72, L211-73, L211-74 and L232-11 (from 2027), and `Ordonnance_2025_1247_49.preneurConsidereCommeAssujetti`, the CGI 259-0 / CIBS dispatch of whether the customer is a taxable person.
+- `Ccom_l441_16.amende`: the administrative fine for payment terms breaches, doubled on a repeat.
+- `Ccom_l123_21.beneficesRealises` and `Ccom_r123_172.documentDesProcedures`.
+- `Pcg_1121_1` and `Pcg2019_932_1`: `comptesDeRegularisation` and `regularisationDuCompte` (charges à payer and produits à recevoir accounts), and the roles `AutresFormesDeParticipation`, `DiversComptesDebiteurs`, `DiversPourboiresDonsCourants`, `RemunerationsDuPersonnel`.
+- New results: `Cgi_1671_a.versement.seuilMensuel`, `Decret_2020_442_6.acompte.margeDeMinoration`, `Ccom_r223_26.registre.recepisseDuDepotPorte`.
+
 ### Changed
+- `Cgi_293_e` holds the version in force from 1999-03-31; `Cgian2_143.regularisation` the millésimes 2018 to 2022; `Ccom_r221_3`, `Ccom_r223_26` and `Ccom_r225_106` the versions in force since 2019-01-01.
 - The package is 23.3 MB unpacked instead of 63.4 MB (2.9 MB packed instead of 5.4 MB), with the same modules and exports. The build (`scripts/build.mjs`, `pnpm build`) leaves out the test scopes of the compiled modules and their `__tests` table, which no public module exported (the tests run them from the sources), writes each file name and law heading of the source positions once per module, and drops comments and indentation from the JavaScript; the `.d.ts` files keep their doc comments. Nothing reachable through `exports` changes.
 - `exports` also gives `@kledg/law/package.json`.
 - The reference site no longer uses TypeDoc, which needs a minimatch older than the 11.0.8 the security override requires: `scripts/docs.mjs` writes the API pages itself, how the package is laid out and the reference of `@kledg/law/valeurs` and `@kledg/law/plan-comptable` (every export with its signature, doc comment and an example); the module pages link their value types to it. The `typedoc` devDependency is gone.
