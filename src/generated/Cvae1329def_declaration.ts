@@ -17,6 +17,7 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cvae1329defDeclarationTypes from "./Cvae1329def_declaration_types.js"
 import * as cvae1329def2024Declaration from "./Cvae1329def_2024_declaration.js"
 import * as cvae1329def2025Declaration from "./Cvae1329def_2025_declaration.js"
 import * as cgi1600 from "./Cgi_1600.js"
@@ -26,521 +27,537 @@ const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_3/chapit
 const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_3/chapitre_1/section_1/article_1600.catala_fr", 78, 12, 78, 21, ["Code général des impôts, article 1600"])
 const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_3/chapitre_1/section_1/article_1600.catala_fr", 80, 12, 80, 16, ["Code général des impôts, article 1600"])
 const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_3/chapitre_1/section_1/article_1600.catala_fr", 81, 12, 81, 16, ["Code général des impôts, article 1600"])
-const $P4 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 29, 12, 29, 22, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P5 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 34, 32, 34, 44, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P6 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 55, 12, 55, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P7 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 56, 12, 56, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P8 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 57, 12, 57, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P9 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 58, 12, 58, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P10 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 59, 12, 59, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P11 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 60, 12, 60, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P12 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 61, 12, 61, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P13 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 62, 12, 62, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P14 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 63, 12, 63, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P15 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 64, 12, 64, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P16 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 65, 12, 65, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P17 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 66, 12, 66, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P18 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 67, 12, 67, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P19 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 68, 12, 68, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P20 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 69, 12, 69, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P21 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 70, 12, 70, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P22 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 71, 12, 71, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P23 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 72, 12, 72, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P24 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 73, 12, 73, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P25 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 74, 12, 74, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P26 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 75, 12, 75, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P27 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 76, 12, 76, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P28 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 77, 12, 77, 35, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P29 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 78, 12, 78, 44, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P30 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 83, 3, 83, 49, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P31 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 85, 5, 99, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P32 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 101, 5, 115, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P33 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 117, 5, 122, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P34 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 117, 11, 117, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P35 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 120, 13, 120, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P36 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 122, 18, 122, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P37 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 124, 5, 129, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P38 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 124, 11, 124, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P39 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 127, 13, 127, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P40 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 129, 18, 129, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P41 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 131, 5, 136, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P42 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 131, 11, 131, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P43 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 134, 13, 134, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P44 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 136, 18, 136, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P45 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 138, 5, 143, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P46 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 138, 11, 138, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P47 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 141, 13, 141, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P48 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 143, 18, 143, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P49 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 145, 5, 150, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P50 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 145, 11, 145, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P51 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 148, 13, 148, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P52 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 150, 18, 150, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P53 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 152, 5, 157, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P54 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 152, 11, 152, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P55 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 155, 13, 155, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P56 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 157, 18, 157, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P57 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 159, 5, 164, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P58 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 159, 11, 159, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P59 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 162, 13, 162, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P60 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 164, 18, 164, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P61 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 166, 5, 171, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P62 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 166, 11, 166, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P63 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 169, 13, 169, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P64 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 171, 18, 171, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P65 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 173, 5, 178, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P66 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 173, 11, 173, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P67 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 176, 13, 176, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P68 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 178, 18, 178, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P69 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 180, 5, 185, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P70 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 180, 11, 180, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P71 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 183, 13, 183, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P72 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 185, 18, 185, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P73 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 187, 5, 192, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P74 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 187, 11, 187, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P75 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 190, 13, 190, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P76 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 192, 18, 192, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P77 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 194, 5, 199, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P78 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 194, 11, 194, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P79 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 197, 13, 197, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P80 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 199, 18, 199, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P81 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 201, 5, 206, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P82 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 201, 11, 201, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P83 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 204, 13, 204, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P84 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 206, 18, 206, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P85 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 208, 5, 213, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P86 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 208, 11, 208, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P87 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 211, 13, 211, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P88 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 213, 18, 213, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P89 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 215, 5, 220, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P90 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 215, 11, 215, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P91 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 218, 13, 218, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P92 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 220, 18, 220, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P93 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 222, 5, 227, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P94 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 222, 11, 222, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P95 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 225, 13, 225, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P96 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 227, 18, 227, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P97 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 229, 5, 234, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P98 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 229, 11, 229, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P99 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 232, 13, 232, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P100 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 234, 18, 234, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P101 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 236, 5, 241, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P102 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 236, 11, 236, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P103 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 239, 13, 239, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P104 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 241, 18, 241, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P105 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 243, 5, 248, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P106 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 243, 11, 243, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P107 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 246, 13, 246, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P108 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 248, 18, 248, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P109 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 250, 5, 255, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P110 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 250, 11, 250, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P111 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 253, 13, 253, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P112 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 255, 18, 255, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P113 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 257, 5, 262, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P114 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 257, 11, 257, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P115 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 260, 13, 260, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P116 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 262, 18, 262, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P117 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 264, 5, 269, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P118 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 264, 11, 264, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P119 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 267, 13, 267, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P120 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 269, 18, 269, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P121 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 271, 5, 276, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P122 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 271, 11, 271, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P123 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 274, 13, 274, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P124 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 276, 18, 276, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P125 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 278, 5, 283, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P126 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 278, 11, 278, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P127 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 281, 13, 281, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P128 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 283, 18, 283, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P129 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 304, 12, 304, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P130 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 305, 12, 305, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P131 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 306, 12, 306, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P132 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 307, 12, 307, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P133 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 308, 12, 308, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P134 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 309, 12, 309, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P135 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 310, 12, 310, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P136 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 311, 12, 311, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P137 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 312, 12, 312, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P138 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 313, 12, 313, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P139 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 314, 12, 314, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P140 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 315, 12, 315, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P141 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 316, 12, 316, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P142 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 317, 12, 317, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P143 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 318, 12, 318, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P144 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 319, 12, 319, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P145 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 320, 12, 320, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P146 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 321, 12, 321, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P147 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 322, 12, 322, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P148 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 323, 12, 323, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P149 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 324, 12, 324, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P150 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 325, 12, 325, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P151 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 326, 12, 326, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P152 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 327, 12, 327, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P153 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 328, 12, 328, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P154 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 329, 12, 329, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P155 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 330, 12, 330, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P156 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 335, 3, 335, 49, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P157 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 337, 5, 351, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P158 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 353, 5, 367, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P159 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 369, 5, 374, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P160 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 369, 11, 369, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P161 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 372, 13, 372, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P162 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 374, 18, 374, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P163 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 376, 5, 381, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P164 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 376, 11, 376, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P165 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 379, 13, 379, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P166 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 381, 18, 381, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P167 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 383, 5, 388, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P168 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 383, 11, 383, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P169 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 386, 13, 386, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P170 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 388, 18, 388, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P171 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 390, 5, 395, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P172 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 390, 11, 390, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P173 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 393, 13, 393, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P174 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 395, 18, 395, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P175 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 397, 5, 402, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P176 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 397, 11, 397, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P177 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 400, 13, 400, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P178 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 402, 18, 402, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P179 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 404, 5, 409, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P180 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 404, 11, 404, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P181 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 407, 13, 407, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P182 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 409, 18, 409, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P183 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 411, 5, 416, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P184 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 411, 11, 411, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P185 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 414, 13, 414, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P186 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 416, 18, 416, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P187 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 418, 5, 423, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P188 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 418, 11, 418, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P189 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 421, 13, 421, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P190 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 423, 18, 423, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P191 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 425, 5, 430, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P192 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 425, 11, 425, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P193 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 428, 13, 428, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P194 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 430, 18, 430, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P195 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 432, 5, 437, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P196 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 432, 11, 432, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P197 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 435, 13, 435, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P198 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 437, 18, 437, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P199 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 439, 5, 444, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P200 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 439, 11, 439, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P201 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 442, 13, 442, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P202 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 444, 18, 444, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P203 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 446, 5, 451, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P204 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 446, 11, 446, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P205 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 449, 13, 449, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P206 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 451, 18, 451, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P207 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 453, 5, 458, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P208 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 453, 11, 453, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P209 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 456, 13, 456, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P210 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 458, 18, 458, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P211 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 460, 5, 465, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P212 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 460, 11, 460, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P213 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 463, 13, 463, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P214 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 465, 18, 465, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P215 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 467, 5, 472, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P216 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 467, 11, 467, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P217 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 470, 13, 470, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P218 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 472, 18, 472, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P219 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 474, 5, 479, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P220 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 474, 11, 474, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P221 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 477, 13, 477, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P222 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 479, 18, 479, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P223 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 481, 5, 486, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P224 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 481, 11, 481, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P225 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 484, 13, 484, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P226 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 486, 18, 486, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P227 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 488, 5, 493, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P228 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 488, 11, 488, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P229 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 491, 13, 491, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P230 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 493, 18, 493, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P231 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 495, 5, 500, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P232 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 495, 11, 495, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P233 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 498, 13, 498, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P234 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 500, 18, 500, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P235 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 502, 5, 507, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P236 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 502, 11, 502, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P237 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 505, 13, 505, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P238 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 507, 18, 507, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P239 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 509, 5, 514, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P240 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 509, 11, 509, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P241 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 512, 13, 512, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P242 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 514, 18, 514, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P243 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 516, 5, 521, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P244 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 516, 11, 516, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P245 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 519, 13, 519, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P246 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 521, 18, 521, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P247 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 523, 5, 528, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P248 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 523, 11, 523, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P249 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 526, 13, 526, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P250 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 528, 18, 528, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P251 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 530, 5, 535, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P252 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 530, 11, 530, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P253 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 533, 13, 533, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P254 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 535, 18, 535, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P255 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 537, 5, 542, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P256 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 537, 11, 537, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P257 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 540, 13, 540, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P258 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 542, 18, 542, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P259 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 544, 5, 549, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P260 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 544, 11, 544, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P261 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 547, 13, 547, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P262 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 549, 18, 549, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P263 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 551, 5, 556, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P264 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 551, 11, 551, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P265 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 554, 13, 554, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P266 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 556, 18, 556, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P267 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 564, 12, 564, 13, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P268 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 567, 23, 567, 56, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P269 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 568, 3, 568, 40, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P270 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 568, 13, 568, 40, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P271 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 574, 12, 574, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P272 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 575, 12, 575, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P273 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 576, 12, 576, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P274 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 577, 12, 577, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P275 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 580, 28, 595, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P276 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 596, 28, 610, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P277 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 611, 3, 611, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P278 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 612, 3, 612, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P279 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 613, 3, 613, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P280 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 614, 3, 614, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P281 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 615, 3, 615, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P282 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 616, 3, 616, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P283 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 617, 3, 617, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P284 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 618, 3, 618, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P285 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 619, 3, 619, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P286 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 620, 3, 620, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P287 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 621, 3, 621, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P288 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 622, 3, 622, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P289 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 623, 3, 623, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P290 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 624, 3, 624, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P291 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 625, 3, 625, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P292 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 626, 3, 626, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P293 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 627, 3, 627, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P294 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 628, 3, 628, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P295 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 629, 3, 629, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P296 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 630, 3, 630, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P297 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 631, 3, 631, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P298 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 632, 3, 632, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P299 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 633, 28, 648, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P300 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 649, 28, 663, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P301 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 664, 3, 664, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P302 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 665, 3, 665, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P303 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 666, 3, 666, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P304 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 667, 3, 667, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P305 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 668, 3, 668, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P306 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 669, 3, 669, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P307 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 670, 3, 670, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P308 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 671, 3, 671, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P309 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 672, 3, 672, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P310 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 673, 3, 673, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P311 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 674, 3, 674, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P312 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 675, 3, 675, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P313 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 676, 3, 676, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P314 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 677, 3, 677, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P315 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 678, 3, 678, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P316 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 679, 3, 679, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P317 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 680, 3, 680, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P318 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 681, 3, 681, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P319 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 682, 3, 682, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P320 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 683, 3, 683, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P321 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 684, 3, 684, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P322 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 685, 3, 685, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P323 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 686, 3, 686, 76, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P324 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 687, 3, 687, 110, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P325 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 687, 13, 687, 110, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P326 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 688, 3, 688, 76, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P327 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 689, 3, 689, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P328 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 689, 13, 689, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P329 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 695, 12, 695, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P330 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 696, 12, 696, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P331 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 697, 12, 697, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P332 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 698, 12, 698, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P333 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 701, 28, 716, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P334 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 717, 28, 731, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P335 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 732, 3, 732, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P336 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 733, 3, 733, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P337 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 734, 3, 734, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P338 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 735, 3, 735, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P339 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 736, 3, 736, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P340 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 737, 3, 737, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P341 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 738, 3, 738, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P342 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 739, 3, 739, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P343 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 740, 3, 740, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P344 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 741, 3, 741, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P345 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 742, 3, 742, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P346 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 743, 3, 743, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P347 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 744, 3, 744, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P348 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 745, 3, 745, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P349 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 746, 3, 746, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P350 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 747, 3, 747, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P351 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 748, 3, 748, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P352 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 749, 3, 749, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P353 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 750, 3, 750, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P354 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 751, 3, 751, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P355 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 752, 3, 752, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P356 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 753, 3, 753, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P357 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 754, 3, 754, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P358 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 755, 3, 755, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P359 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 756, 3, 756, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P360 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 757, 3, 757, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P361 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 758, 3, 758, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P362 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 759, 28, 774, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P363 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 775, 28, 789, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P364 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 790, 3, 790, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P365 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 791, 3, 791, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P366 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 792, 3, 792, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P367 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 793, 3, 793, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P368 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 794, 3, 794, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P369 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 795, 3, 795, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P370 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 796, 3, 796, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P371 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 797, 3, 797, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P372 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 798, 3, 798, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P373 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 799, 3, 799, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P374 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 800, 3, 800, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P375 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 801, 3, 801, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P376 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 802, 3, 802, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P377 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 803, 3, 803, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P378 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 804, 3, 804, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P379 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 805, 3, 805, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P380 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 806, 3, 806, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P381 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 807, 3, 807, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P382 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 808, 3, 808, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P383 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 809, 3, 809, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P384 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 810, 3, 810, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P385 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 811, 3, 811, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P386 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 812, 3, 812, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P387 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 813, 3, 813, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P388 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 814, 3, 814, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P389 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 815, 3, 815, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P390 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 816, 3, 816, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P391 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 822, 12, 822, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P392 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 823, 12, 823, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P393 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 824, 12, 824, 20, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P394 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 825, 12, 825, 20, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P395 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 826, 12, 826, 20, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P396 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 832, 28, 847, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P397 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 848, 28, 863, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P398 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 864, 30, 865, 60, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P399 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 866, 30, 867, 60, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P400 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 868, 30, 869, 86, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P401 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 870, 3, 870, 52, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P402 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 871, 3, 871, 67, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P403 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 872, 3, 872, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P404 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 872, 13, 872, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P405 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 873, 3, 873, 53, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P406 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 874, 3, 874, 67, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P407 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 875, 3, 875, 77, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P408 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 875, 13, 875, 77, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P409 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 876, 3, 876, 84, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P410 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 876, 13, 876, 84, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
-const $P411 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 73, 12, 73, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P412 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 74, 12, 74, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P413 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 75, 12, 75, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P414 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 76, 12, 76, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P415 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 77, 12, 77, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P416 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 78, 12, 78, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P417 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 79, 12, 79, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P418 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 80, 12, 80, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P419 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 81, 12, 81, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P420 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 82, 12, 82, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P421 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 83, 12, 83, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P422 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 84, 12, 84, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P423 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 85, 12, 85, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P424 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 86, 12, 86, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P425 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 87, 12, 87, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P426 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 88, 12, 88, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P427 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 89, 12, 89, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P428 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 90, 12, 90, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P429 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 91, 12, 91, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P430 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 92, 12, 92, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P431 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 93, 12, 93, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P432 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 94, 12, 94, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P433 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 96, 12, 96, 35, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P434 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1529, 12, 1529, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P435 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1531, 12, 1531, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P436 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1533, 12, 1533, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P437 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1535, 12, 1535, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P438 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1537, 12, 1537, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P439 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1539, 12, 1539, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P440 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1541, 12, 1541, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P441 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1543, 12, 1543, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P442 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1545, 12, 1545, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P443 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1547, 12, 1547, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P444 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1549, 12, 1549, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P445 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1551, 12, 1551, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P446 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1553, 12, 1553, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P447 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1555, 12, 1555, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P448 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1557, 12, 1557, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P449 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1559, 12, 1559, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P450 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1561, 12, 1561, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P451 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1563, 12, 1563, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P452 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1566, 12, 1566, 19, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P453 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1567, 12, 1567, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P454 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1569, 12, 1569, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P455 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1571, 12, 1571, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P456 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1573, 12, 1573, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P457 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1575, 12, 1575, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P458 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1577, 12, 1577, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P459 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1579, 12, 1579, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P460 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1581, 12, 1581, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
-const $P461 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 57, 12, 57, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P462 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 58, 12, 58, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P463 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 59, 12, 59, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P464 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 60, 12, 60, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P465 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 61, 12, 61, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P466 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 62, 12, 62, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P467 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 63, 12, 63, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P468 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 64, 12, 64, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P469 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 65, 12, 65, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P470 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 66, 12, 66, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P471 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 67, 12, 67, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P472 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 68, 12, 68, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P473 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 69, 12, 69, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P474 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 70, 12, 70, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P475 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 71, 12, 71, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P476 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 72, 12, 72, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P477 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 73, 12, 73, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P478 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 74, 12, 74, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P479 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 75, 12, 75, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P480 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 76, 12, 76, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P481 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 77, 12, 77, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P482 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 78, 12, 78, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P483 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 80, 12, 80, 35, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P484 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 81, 12, 81, 44, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P485 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1637, 12, 1637, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P486 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1639, 12, 1639, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P487 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1641, 12, 1641, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P488 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1643, 12, 1643, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P489 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1645, 12, 1645, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P490 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1647, 12, 1647, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P491 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1649, 12, 1649, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P492 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1651, 12, 1651, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P493 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1653, 12, 1653, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P494 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1655, 12, 1655, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P495 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1657, 12, 1657, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P496 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1659, 12, 1659, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P497 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1661, 12, 1661, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P498 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1663, 12, 1663, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P499 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1665, 12, 1665, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P500 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1667, 12, 1667, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P501 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1669, 12, 1669, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P502 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1671, 12, 1671, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P503 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1674, 12, 1674, 19, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P504 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1675, 12, 1675, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P505 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1677, 12, 1677, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P506 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1679, 12, 1679, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P507 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1681, 12, 1681, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P508 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1683, 12, 1683, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P509 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1685, 12, 1685, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P510 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1687, 12, 1687, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P511 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1689, 12, 1689, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
-const $P512 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 38, 12, 38, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
-const $P513 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 39, 12, 39, 15, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
-const $P514 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 40, 12, 40, 16, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
-const $P515 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 41, 12, 41, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
-const $P516 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 42, 12, 42, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
-const $P517 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 43, 12, 43, 28, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
-const $P518 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 44, 12, 44, 30, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
+const $P4 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 31, 12, 31, 22, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P5 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 36, 32, 36, 44, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P6 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 57, 12, 57, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P7 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 58, 12, 58, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P8 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 59, 12, 59, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P9 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 60, 12, 60, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P10 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 61, 12, 61, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P11 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 62, 12, 62, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P12 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 63, 12, 63, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P13 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 64, 12, 64, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P14 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 65, 12, 65, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P15 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 66, 12, 66, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P16 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 67, 12, 67, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P17 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 68, 12, 68, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P18 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 69, 12, 69, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P19 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 70, 12, 70, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P20 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 71, 12, 71, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P21 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 72, 12, 72, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P22 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 73, 12, 73, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P23 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 74, 12, 74, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P24 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 75, 12, 75, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P25 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 76, 12, 76, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P26 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 77, 12, 77, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P27 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 78, 12, 78, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P28 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 79, 12, 79, 35, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P29 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 80, 12, 80, 44, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P30 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 85, 3, 85, 49, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P31 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 87, 5, 101, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P32 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 103, 5, 117, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P33 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 119, 5, 124, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P34 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 119, 11, 119, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P35 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 122, 13, 122, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P36 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 124, 18, 124, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P37 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 126, 5, 131, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P38 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 126, 11, 126, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P39 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 129, 13, 129, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P40 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 131, 18, 131, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P41 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 133, 5, 138, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P42 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 133, 11, 133, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P43 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 136, 13, 136, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P44 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 138, 18, 138, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P45 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 140, 5, 145, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P46 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 140, 11, 140, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P47 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 143, 13, 143, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P48 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 145, 18, 145, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P49 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 147, 5, 152, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P50 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 147, 11, 147, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P51 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 150, 13, 150, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P52 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 152, 18, 152, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P53 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 154, 5, 159, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P54 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 154, 11, 154, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P55 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 157, 13, 157, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P56 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 159, 18, 159, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P57 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 161, 5, 166, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P58 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 161, 11, 161, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P59 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 164, 13, 164, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P60 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 166, 18, 166, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P61 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 168, 5, 173, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P62 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 168, 11, 168, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P63 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 171, 13, 171, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P64 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 173, 18, 173, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P65 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 175, 5, 180, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P66 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 175, 11, 175, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P67 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 178, 13, 178, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P68 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 180, 18, 180, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P69 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 182, 5, 187, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P70 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 182, 11, 182, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P71 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 185, 13, 185, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P72 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 187, 18, 187, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P73 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 189, 5, 194, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P74 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 189, 11, 189, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P75 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 192, 13, 192, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P76 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 194, 18, 194, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P77 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 196, 5, 201, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P78 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 196, 11, 196, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P79 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 199, 13, 199, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P80 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 201, 18, 201, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P81 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 203, 5, 208, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P82 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 203, 11, 203, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P83 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 206, 13, 206, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P84 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 208, 18, 208, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P85 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 210, 5, 215, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P86 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 210, 11, 210, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P87 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 213, 13, 213, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P88 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 215, 18, 215, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P89 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 217, 5, 222, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P90 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 217, 11, 217, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P91 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 220, 13, 220, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P92 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 222, 18, 222, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P93 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 224, 5, 229, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P94 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 224, 11, 224, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P95 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 227, 13, 227, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P96 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 229, 18, 229, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P97 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 231, 5, 236, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P98 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 231, 11, 231, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P99 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 234, 13, 234, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P100 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 236, 18, 236, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P101 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 238, 5, 243, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P102 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 238, 11, 238, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P103 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 241, 13, 241, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P104 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 243, 18, 243, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P105 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 245, 5, 250, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P106 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 245, 11, 245, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P107 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 248, 13, 248, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P108 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 250, 18, 250, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P109 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 252, 5, 257, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P110 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 252, 11, 252, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P111 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 255, 13, 255, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P112 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 257, 18, 257, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P113 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 259, 5, 264, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P114 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 259, 11, 259, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P115 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 262, 13, 262, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P116 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 264, 18, 264, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P117 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 266, 5, 271, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P118 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 266, 11, 266, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P119 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 269, 13, 269, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P120 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 271, 18, 271, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P121 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 273, 5, 278, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P122 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 273, 11, 273, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P123 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 276, 13, 276, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P124 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 278, 18, 278, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P125 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 280, 5, 285, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P126 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 280, 11, 280, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P127 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 283, 13, 283, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P128 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 285, 18, 285, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P129 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 306, 12, 306, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P130 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 307, 12, 307, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P131 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 308, 12, 308, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P132 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 309, 12, 309, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P133 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 310, 12, 310, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P134 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 311, 12, 311, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P135 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 312, 12, 312, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P136 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 313, 12, 313, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P137 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 314, 12, 314, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P138 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 315, 12, 315, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P139 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 316, 12, 316, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P140 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 317, 12, 317, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P141 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 318, 12, 318, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P142 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 319, 12, 319, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P143 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 320, 12, 320, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P144 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 321, 12, 321, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P145 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 322, 12, 322, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P146 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 323, 12, 323, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P147 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 324, 12, 324, 19, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P148 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 325, 12, 325, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P149 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 326, 12, 326, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P150 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 327, 12, 327, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P151 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 328, 12, 328, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P152 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 329, 12, 329, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P153 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 330, 12, 330, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P154 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 331, 12, 331, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P155 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 332, 12, 332, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P156 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 337, 3, 337, 49, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P157 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 339, 5, 353, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P158 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 355, 5, 369, 20, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P159 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 371, 5, 376, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P160 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 371, 11, 371, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P161 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 374, 13, 374, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P162 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 376, 18, 376, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P163 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 378, 5, 383, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P164 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 378, 11, 378, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P165 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 381, 13, 381, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P166 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 383, 18, 383, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P167 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 385, 5, 390, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P168 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 385, 11, 385, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P169 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 388, 13, 388, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P170 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 390, 18, 390, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P171 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 392, 5, 397, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P172 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 392, 11, 392, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P173 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 395, 13, 395, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P174 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 397, 18, 397, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P175 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 399, 5, 404, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P176 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 399, 11, 399, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P177 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 402, 13, 402, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P178 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 404, 18, 404, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P179 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 406, 5, 411, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P180 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 406, 11, 406, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P181 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 409, 13, 409, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P182 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 411, 18, 411, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P183 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 413, 5, 418, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P184 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 413, 11, 413, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P185 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 416, 13, 416, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P186 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 418, 18, 418, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P187 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 420, 5, 425, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P188 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 420, 11, 420, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P189 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 423, 13, 423, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P190 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 425, 18, 425, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P191 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 427, 5, 432, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P192 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 427, 11, 427, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P193 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 430, 13, 430, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P194 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 432, 18, 432, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P195 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 434, 5, 439, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P196 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 434, 11, 434, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P197 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 437, 13, 437, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P198 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 439, 18, 439, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P199 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 441, 5, 446, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P200 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 441, 11, 441, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P201 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 444, 13, 444, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P202 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 446, 18, 446, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P203 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 448, 5, 453, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P204 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 448, 11, 448, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P205 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 451, 13, 451, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P206 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 453, 18, 453, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P207 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 455, 5, 460, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P208 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 455, 11, 455, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P209 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 458, 13, 458, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P210 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 460, 18, 460, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P211 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 462, 5, 467, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P212 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 462, 11, 462, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P213 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 465, 13, 465, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P214 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 467, 18, 467, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P215 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 469, 5, 474, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P216 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 469, 11, 469, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P217 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 472, 13, 472, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P218 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 474, 18, 474, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P219 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 476, 5, 481, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P220 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 476, 11, 476, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P221 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 479, 13, 479, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P222 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 481, 18, 481, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P223 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 483, 5, 488, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P224 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 483, 11, 483, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P225 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 486, 13, 486, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P226 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 488, 18, 488, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P227 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 490, 5, 495, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P228 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 490, 11, 490, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P229 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 493, 13, 493, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P230 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 495, 18, 495, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P231 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 497, 5, 502, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P232 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 497, 11, 497, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P233 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 500, 13, 500, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P234 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 502, 18, 502, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P235 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 504, 5, 509, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P236 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 504, 11, 504, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P237 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 507, 13, 507, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P238 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 509, 18, 509, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P239 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 511, 5, 516, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P240 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 511, 11, 511, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P241 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 514, 13, 514, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P242 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 516, 18, 516, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P243 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 518, 5, 523, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P244 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 518, 11, 518, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P245 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 521, 13, 521, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P246 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 523, 18, 523, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P247 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 525, 5, 530, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P248 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 525, 11, 525, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P249 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 528, 13, 528, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P250 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 530, 18, 530, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P251 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 532, 5, 537, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P252 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 532, 11, 532, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P253 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 535, 13, 535, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P254 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 537, 18, 537, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P255 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 539, 5, 544, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P256 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 539, 11, 539, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P257 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 542, 13, 542, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P258 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 544, 18, 544, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P259 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 546, 5, 551, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P260 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 546, 11, 546, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P261 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 549, 13, 549, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P262 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 551, 18, 551, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P263 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 553, 5, 558, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P264 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 553, 11, 553, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P265 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 556, 13, 556, 23, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P266 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 558, 18, 558, 28, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P267 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 567, 12, 567, 17, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P268 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 572, 3, 572, 49, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P269 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 574, 5, 576, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P270 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 576, 11, 576, 21, ["Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P271 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 584, 12, 584, 13, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P272 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 587, 23, 587, 56, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P273 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 588, 3, 588, 40, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P274 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 588, 13, 588, 40, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P275 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 594, 12, 594, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P276 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 595, 12, 595, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P277 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 596, 12, 596, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P278 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 597, 12, 597, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P279 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 600, 28, 615, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P280 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 616, 28, 630, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P281 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 631, 3, 631, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P282 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 632, 3, 632, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P283 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 633, 3, 633, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P284 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 634, 3, 634, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P285 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 635, 3, 635, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P286 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 636, 3, 636, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P287 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 637, 3, 637, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P288 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 638, 3, 638, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P289 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 639, 3, 639, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P290 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 640, 3, 640, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P291 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 641, 3, 641, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P292 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 642, 3, 642, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P293 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 643, 3, 643, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P294 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 644, 3, 644, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P295 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 645, 3, 645, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P296 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 646, 3, 646, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P297 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 647, 3, 647, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P298 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 648, 3, 648, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P299 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 649, 3, 649, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P300 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 650, 3, 650, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P301 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 651, 3, 651, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P302 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 652, 3, 652, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P303 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 653, 28, 668, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P304 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 669, 28, 683, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P305 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 684, 3, 684, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P306 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 685, 3, 685, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P307 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 686, 3, 686, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P308 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 687, 3, 687, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P309 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 688, 3, 688, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P310 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 689, 3, 689, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P311 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 690, 3, 690, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P312 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 691, 3, 691, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P313 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 692, 3, 692, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P314 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 693, 3, 693, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P315 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 694, 3, 694, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P316 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 695, 3, 695, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P317 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 696, 3, 696, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P318 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 697, 3, 697, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P319 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 698, 3, 698, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P320 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 699, 3, 699, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P321 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 700, 3, 700, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P322 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 701, 3, 701, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P323 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 702, 3, 702, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P324 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 703, 3, 703, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P325 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 704, 3, 704, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P326 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 705, 3, 705, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P327 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 706, 3, 706, 76, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P328 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 707, 3, 707, 110, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P329 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 707, 13, 707, 110, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P330 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 708, 3, 708, 76, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P331 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 709, 3, 709, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P332 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 709, 13, 709, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P333 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 715, 12, 715, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P334 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 716, 12, 716, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P335 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 717, 12, 717, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P336 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 718, 12, 718, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P337 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 721, 28, 736, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P338 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 737, 28, 751, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P339 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 752, 3, 752, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P340 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 753, 3, 753, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P341 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 754, 3, 754, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P342 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 755, 3, 755, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P343 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 756, 3, 756, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P344 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 757, 3, 757, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P345 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 758, 3, 758, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P346 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 759, 3, 759, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P347 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 760, 3, 760, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P348 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 761, 3, 761, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P349 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 762, 3, 762, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P350 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 763, 3, 763, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P351 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 764, 3, 764, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P352 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 765, 3, 765, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P353 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 766, 3, 766, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P354 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 767, 3, 767, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P355 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 768, 3, 768, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P356 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 769, 3, 769, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P357 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 770, 3, 770, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P358 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 771, 3, 771, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P359 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 772, 3, 772, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P360 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 773, 3, 773, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P361 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 774, 3, 774, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P362 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 775, 3, 775, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P363 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 776, 3, 776, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P364 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 777, 3, 777, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P365 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 778, 3, 778, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P366 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 779, 28, 794, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P367 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 795, 28, 809, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P368 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 810, 3, 810, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P369 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 811, 3, 811, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P370 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 812, 3, 812, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P371 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 813, 3, 813, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P372 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 814, 3, 814, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P373 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 815, 3, 815, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P374 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 816, 3, 816, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P375 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 817, 3, 817, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P376 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 818, 3, 818, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P377 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 819, 3, 819, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P378 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 820, 3, 820, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P379 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 821, 3, 821, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P380 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 822, 3, 822, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P381 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 823, 3, 823, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P382 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 824, 3, 824, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P383 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 825, 3, 825, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P384 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 826, 3, 826, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P385 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 827, 3, 827, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P386 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 828, 3, 828, 44, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P387 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 829, 3, 829, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P388 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 830, 3, 830, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P389 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 831, 3, 831, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P390 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 832, 3, 832, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P391 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 833, 3, 833, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P392 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 834, 3, 834, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P393 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 835, 3, 835, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P394 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 836, 3, 836, 46, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P395 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 842, 12, 842, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P396 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 843, 12, 843, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P397 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 844, 12, 844, 20, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P398 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 845, 12, 845, 20, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P399 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 846, 12, 846, 20, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P400 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 852, 28, 867, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P401 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 868, 28, 883, 4, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P402 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 884, 30, 885, 60, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P403 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 886, 30, 887, 60, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P404 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 888, 30, 889, 86, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P405 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 890, 3, 890, 52, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P406 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 891, 3, 891, 67, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P407 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 892, 3, 892, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P408 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 892, 13, 892, 61, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P409 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 893, 3, 893, 53, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P410 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 894, 3, 894, 67, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P411 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 895, 3, 895, 77, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P412 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 895, 13, 895, 77, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P413 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 896, 3, 896, 84, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P414 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 896, 13, 896, 84, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P415 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 902, 12, 902, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P416 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 903, 12, 903, 18, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P417 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 906, 28, 906, 88, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P418 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 907, 28, 907, 88, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P419 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 908, 3, 908, 97, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P420 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 908, 13, 908, 97, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P421 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 909, 3, 909, 97, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P422 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 909, 13, 909, 97, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P423 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 910, 3, 911, 235, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P424 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 911, 5, 911, 235, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P425 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 912, 3, 913, 228, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P426 = R.pos("formulaires/dgfip/1329_def/article_declaration.catala_fr", 913, 5, 913, 228, ["Tests", "Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime"])
+const $P427 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 75, 12, 75, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P428 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 76, 12, 76, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P429 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 77, 12, 77, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P430 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 78, 12, 78, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P431 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 79, 12, 79, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P432 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 80, 12, 80, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P433 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 81, 12, 81, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P434 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 82, 12, 82, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P435 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 83, 12, 83, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P436 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 84, 12, 84, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P437 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 85, 12, 85, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P438 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 86, 12, 86, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P439 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 87, 12, 87, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P440 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 88, 12, 88, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P441 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 89, 12, 89, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P442 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 90, 12, 90, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P443 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 91, 12, 91, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P444 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 92, 12, 92, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P445 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 93, 12, 93, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P446 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 94, 12, 94, 19, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P447 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 95, 12, 95, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P448 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 96, 12, 96, 20, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P449 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 98, 12, 98, 35, ["Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P450 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1531, 12, 1531, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P451 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1533, 12, 1533, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P452 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1535, 12, 1535, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P453 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1537, 12, 1537, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P454 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1539, 12, 1539, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P455 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1541, 12, 1541, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P456 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1543, 12, 1543, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P457 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1545, 12, 1545, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P458 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1547, 12, 1547, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P459 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1549, 12, 1549, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P460 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1551, 12, 1551, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P461 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1553, 12, 1553, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P462 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1555, 12, 1555, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P463 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1557, 12, 1557, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P464 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1559, 12, 1559, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P465 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1561, 12, 1561, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P466 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1563, 12, 1563, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P467 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1565, 12, 1565, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P468 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1568, 12, 1568, 19, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P469 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1569, 12, 1569, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P470 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1571, 12, 1571, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P471 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1573, 12, 1573, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P472 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1575, 12, 1575, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P473 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1577, 12, 1577, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P474 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1579, 12, 1579, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P475 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1581, 12, 1581, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P476 = R.pos("formulaires/dgfip/1329_def/2024/article_declaration.catala_fr", 1583, 12, 1583, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2024, déclaration : Liquidation et régularisation"])
+const $P477 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 59, 12, 59, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P478 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 60, 12, 60, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P479 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 61, 12, 61, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P480 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 62, 12, 62, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P481 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 63, 12, 63, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P482 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 64, 12, 64, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P483 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 65, 12, 65, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P484 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 66, 12, 66, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P485 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 67, 12, 67, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P486 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 68, 12, 68, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P487 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 69, 12, 69, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P488 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 70, 12, 70, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P489 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 71, 12, 71, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P490 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 72, 12, 72, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P491 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 73, 12, 73, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P492 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 74, 12, 74, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P493 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 75, 12, 75, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P494 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 76, 12, 76, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P495 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 77, 12, 77, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P496 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 78, 12, 78, 19, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P497 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 79, 12, 79, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P498 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 80, 12, 80, 20, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P499 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 82, 12, 82, 35, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P500 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 83, 12, 83, 44, ["Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P501 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1639, 12, 1639, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P502 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1641, 12, 1641, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P503 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1643, 12, 1643, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P504 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1645, 12, 1645, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P505 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1647, 12, 1647, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P506 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1649, 12, 1649, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P507 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1651, 12, 1651, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P508 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1653, 12, 1653, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P509 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1655, 12, 1655, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P510 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1657, 12, 1657, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P511 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1659, 12, 1659, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P512 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1661, 12, 1661, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P513 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1663, 12, 1663, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P514 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1665, 12, 1665, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P515 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1667, 12, 1667, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P516 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1669, 12, 1669, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P517 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1671, 12, 1671, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P518 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1673, 12, 1673, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P519 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1676, 12, 1676, 19, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P520 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1677, 12, 1677, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P521 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1679, 12, 1679, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P522 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1681, 12, 1681, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P523 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1683, 12, 1683, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P524 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1685, 12, 1685, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P525 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1687, 12, 1687, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P526 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1689, 12, 1689, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P527 = R.pos("formulaires/dgfip/1329_def/2025/article_declaration.catala_fr", 1691, 12, 1691, 20, ["Lignes de la déclaration", "Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation"])
+const $P528 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 38, 12, 38, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
+const $P529 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 39, 12, 39, 15, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
+const $P530 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 40, 12, 40, 16, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
+const $P531 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 41, 12, 41, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
+const $P532 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 42, 12, 42, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
+const $P533 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 43, 12, 43, 28, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
+const $P534 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_62.catala_fr", 44, 12, 44, 30, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 62"])
 
 export interface MillesimesDisponibles {
   readonly millesimes: readonly (R.Integer)[];
@@ -603,6 +620,10 @@ export interface LignesDeLaDeclaration {
   readonly ligne26: R.Money;
 }
 
+export interface CasesDeLaDeclaration {
+  readonly cases: readonly (cvae1329defDeclarationTypes.CaseDeLaDeclaration)[];
+}
+
 export interface TestMillesimesDisponibles {
   readonly r: MillesimesDisponibles;
 }
@@ -627,6 +648,11 @@ export interface TestTauxDesTextes {
   readonly cgi2024: cgi1600.TaxeAdditionnelleCvae;
   readonly cgi2025: cgi1600.TaxeAdditionnelleCvae;
   readonly loi2025: loi2025_127_62.ContributionComplementaire;
+}
+
+export interface TestCasesDeLaDeclaration {
+  readonly d2024: CasesDeLaDeclaration;
+  readonly d2025: CasesDeLaDeclaration;
 }
 
 export interface MillesimesDisponiblesIn {
@@ -666,6 +692,10 @@ export interface LignesDeLaDeclarationIn {
   readonly caseJ0In: boolean;
 }
 
+export interface CasesDeLaDeclarationIn {
+  readonly millesimeIn: R.Integer;
+}
+
 export interface TestMillesimesDisponiblesIn {
 }
 
@@ -678,7 +708,10 @@ export interface TestLignesDeLaDeclarationIn {
 export interface TestTauxDesTextesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478, $P479, $P480, $P481, $P482, $P483, $P484, $P485, $P486, $P487, $P488, $P489, $P490, $P491, $P492, $P493, $P494, $P495, $P496, $P497, $P498, $P499, $P500, $P501, $P502, $P503, $P504, $P505, $P506, $P507, $P508, $P509, $P510, $P511, $P512, $P513, $P514, $P515, $P516, $P517, $P518];
+export interface TestCasesDeLaDeclarationIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478, $P479, $P480, $P481, $P482, $P483, $P484, $P485, $P486, $P487, $P488, $P489, $P490, $P491, $P492, $P493, $P494, $P495, $P496, $P497, $P498, $P499, $P500, $P501, $P502, $P503, $P504, $P505, $P506, $P507, $P508, $P509, $P510, $P511, $P512, $P513, $P514, $P515, $P516, $P517, $P518, $P519, $P520, $P521, $P522, $P523, $P524, $P525, $P526, $P527, $P528, $P529, $P530, $P531, $P532, $P533, $P534];
 
 export function millesimesDisponibles(millesimesDisponiblesIn: MillesimesDisponiblesIn): MillesimesDisponibles {
   let millesimes!: readonly (R.Integer)[];
@@ -2855,6 +2888,43 @@ export function lignesDeLaDeclaration(lignesDeLaDeclarationIn: LignesDeLaDeclara
   return { ligne04: ligne04, ligne01: ligne01, ligne02: ligne02, ligne03: ligne03, ligne05: ligne05, ligne06: ligne06, ligne07: ligne07, ligne08: ligne08, ligne09: ligne09, ligne10: ligne10, ligne11: ligne11, ligne12: ligne12, ligne13: ligne13, ligne14: ligne14, ligne15: ligne15, ligne16: ligne16, ligne17: ligne17, ligne18: ligne18, caseK0: caseK0, ligne19: ligne19, ligne20: ligne20, ligne21: ligne21, ligne22: ligne22, ligne23: ligne23, ligne24: ligne24, ligne25: ligne25, ligne26: ligne26 };
 }
 
+export function casesDeLaDeclaration(casesDeLaDeclarationIn: CasesDeLaDeclarationIn): CasesDeLaDeclaration {
+  let millesime!: R.Integer;
+  let cases!: readonly (cvae1329defDeclarationTypes.CaseDeLaDeclaration)[];
+  let cases__1!: readonly (cvae1329defDeclarationTypes.CaseDeLaDeclaration)[];
+  let result!: any;
+  let result1!: any;
+  let cases__2!: R.Option<readonly [readonly (cvae1329defDeclarationTypes.CaseDeLaDeclaration)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (cvae1329defDeclarationTypes.CaseDeLaDeclaration)[], R.SourcePosition];
+  millesime = casesDeLaDeclarationIn.millesimeIn;
+  if ((millesime === BigInt(2024))) {
+    result = cvae1329def2024Declaration.casesDeLaDeclaration({  });
+    result1 = { cases: result.cases };
+    cases__1 = result1.cases;
+  } else {
+     if ((millesime === BigInt(2025))) {
+       result = cvae1329def2025Declaration.casesDeLaDeclaration({  });
+       result1 = { cases: result.cases };
+       cases__1 = result1.cases;
+     } else {
+        R.error("Impossible", loc[270]);
+     }
+  }
+  cases__2 = R.present([cases__1, loc[269]] as const);
+  if (cases__2.tag === "Absent") {
+    R.error("NoValue", loc[267]);
+  }
+  else if (cases__2.tag === "Present") {
+    arg = cases__2.value;
+    cases = arg[0];
+  }
+  if ((!((millesime === BigInt(2024)) || (millesime === BigInt(2025))))) {
+    millesime;
+    R.error("AssertionFailed", loc[268]);
+  }
+  return { cases: cases };
+}
+
 export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMillesimesDisponiblesIn): TestMillesimesDisponibles {
   let r!: MillesimesDisponibles;
   let result!: MillesimesDisponibles;
@@ -2863,17 +2933,17 @@ export function testMillesimesDisponibles(testMillesimesDisponiblesIn: TestMille
   let arg!: readonly [MillesimesDisponibles, R.SourcePosition];
   result = millesimesDisponibles({  });
   result1 = { millesimes: result.millesimes };
-  r__1 = R.present([result1, loc[268]] as const);
+  r__1 = R.present([result1, loc[272]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[267]);
+    R.error("NoValue", loc[271]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[270], r.millesimes, [BigInt(2024), BigInt(2025)]))) {
+  if ((!R.eq(loc[274], r.millesimes, [BigInt(2024), BigInt(2025)]))) {
     r;
-    R.error("AssertionFailed", loc[269]);
+    R.error("AssertionFailed", loc[273]);
   }
   return { r: r };
 }
@@ -2898,9 +2968,9 @@ export function testLiquidation(testLiquidationIn: TestLiquidationIn): TestLiqui
   let m2025__1!: R.Option<readonly [cvae1329def2025Declaration.Liquidation, R.SourcePosition]>;
   result = liquidation({ millesimeIn: BigInt(2024), chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI1: result.cadreI1, cadreI2: result.cadreI2, cadreI3: result.cadreI3, cadreI4: result.cadreI4, cadreJ1: result.cadreJ1, cadreJ2: result.cadreJ2, cadreJ3: result.cadreJ3, cadreJ4: result.cadreJ4, cadreL1: result.cadreL1, cadreL2: result.cadreL2, cadreL3: result.cadreL3, cadreL4: result.cadreL4, cadreM: result.cadreM, cadreN: result.cadreN, cadreO: result.cadreO, ligne27: result.ligne27, ligne28: result.ligne28, tauxTaxeAdditionnelle: result.tauxTaxeAdditionnelle, tauxContributionComplementaire: result.tauxContributionComplementaire };
-  d2024__1 = R.present([result1, loc[275]] as const);
+  d2024__1 = R.present([result1, loc[279]] as const);
   if (d2024__1.tag === "Absent") {
-    R.error("NoValue", loc[271]);
+    R.error("NoValue", loc[275]);
   }
   else if (d2024__1.tag === "Present") {
     arg = d2024__1.value;
@@ -2908,9 +2978,9 @@ export function testLiquidation(testLiquidationIn: TestLiquidationIn): TestLiqui
   }
   result__1 = cvae1329def2024Declaration.liquidation({ chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI1: result__1.cadreI1, cadreI2: result__1.cadreI2, cadreI3: result__1.cadreI3, cadreI4: result__1.cadreI4, cadreJ1: result__1.cadreJ1, cadreJ2: result__1.cadreJ2, cadreJ3: result__1.cadreJ3, cadreJ4: result__1.cadreJ4, cadreL1: result__1.cadreL1, cadreL2: result__1.cadreL2, cadreL3: result__1.cadreL3, cadreL4: result__1.cadreL4, cadreM: result__1.cadreM, cadreN: result__1.cadreN, cadreO: result__1.cadreO, ligne27: result__1.ligne27, ligne28: result__1.ligne28, tauxTaxeAdditionnelle: result__1.tauxTaxeAdditionnelle };
-  m2024__1 = R.present([result1__1, loc[276]] as const);
+  m2024__1 = R.present([result1__1, loc[280]] as const);
   if (m2024__1.tag === "Absent") {
-    R.error("NoValue", loc[272]);
+    R.error("NoValue", loc[276]);
   }
   else if (m2024__1.tag === "Present") {
     arg = m2024__1.value;
@@ -2918,9 +2988,9 @@ export function testLiquidation(testLiquidationIn: TestLiquidationIn): TestLiqui
   }
   result__2 = liquidation({ millesimeIn: BigInt(2025), chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1__2 = { cadreB: result__2.cadreB, cadreC: result__2.cadreC, cadreD: result__2.cadreD, cadreE: result__2.cadreE, cadreF: result__2.cadreF, cadreI1: result__2.cadreI1, cadreI2: result__2.cadreI2, cadreI3: result__2.cadreI3, cadreI4: result__2.cadreI4, cadreJ1: result__2.cadreJ1, cadreJ2: result__2.cadreJ2, cadreJ3: result__2.cadreJ3, cadreJ4: result__2.cadreJ4, cadreL1: result__2.cadreL1, cadreL2: result__2.cadreL2, cadreL3: result__2.cadreL3, cadreL4: result__2.cadreL4, cadreM: result__2.cadreM, cadreN: result__2.cadreN, cadreO: result__2.cadreO, ligne27: result__2.ligne27, ligne28: result__2.ligne28, tauxTaxeAdditionnelle: result__2.tauxTaxeAdditionnelle, tauxContributionComplementaire: result__2.tauxContributionComplementaire };
-  d2025__1 = R.present([result1__2, loc[299]] as const);
+  d2025__1 = R.present([result1__2, loc[303]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[273]);
+    R.error("NoValue", loc[277]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -2928,9 +2998,9 @@ export function testLiquidation(testLiquidationIn: TestLiquidationIn): TestLiqui
   }
   result__3 = cvae1329def2025Declaration.liquidation({ chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1__3 = { cadreB: result__3.cadreB, cadreC: result__3.cadreC, cadreD: result__3.cadreD, cadreE: result__3.cadreE, cadreF: result__3.cadreF, cadreI1: result__3.cadreI1, cadreI2: result__3.cadreI2, cadreI3: result__3.cadreI3, cadreI4: result__3.cadreI4, cadreJ1: result__3.cadreJ1, cadreJ2: result__3.cadreJ2, cadreJ3: result__3.cadreJ3, cadreJ4: result__3.cadreJ4, cadreL1: result__3.cadreL1, cadreL2: result__3.cadreL2, cadreL3: result__3.cadreL3, cadreL4: result__3.cadreL4, cadreM: result__3.cadreM, cadreN: result__3.cadreN, cadreO: result__3.cadreO, ligne27: result__3.ligne27, ligne28: result__3.ligne28, tauxTaxeAdditionnelle: result__3.tauxTaxeAdditionnelle, tauxContributionComplementaire: result__3.tauxContributionComplementaire };
-  m2025__1 = R.present([result1__3, loc[300]] as const);
+  m2025__1 = R.present([result1__3, loc[304]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[274]);
+    R.error("NoValue", loc[278]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -2939,241 +3009,241 @@ export function testLiquidation(testLiquidationIn: TestLiquidationIn): TestLiqui
   if ((!(R.compareRat(d2024.cadreB, m2024.cadreB) === 0))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[277]);
+    R.error("AssertionFailed", loc[281]);
   }
   if ((!(d2024.cadreC === m2024.cadreC))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[278]);
+    R.error("AssertionFailed", loc[282]);
   }
   if ((!(d2024.cadreD === m2024.cadreD))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[279]);
+    R.error("AssertionFailed", loc[283]);
   }
   if ((!(d2024.cadreE === m2024.cadreE))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[280]);
+    R.error("AssertionFailed", loc[284]);
   }
   if ((!(d2024.cadreF === m2024.cadreF))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[281]);
+    R.error("AssertionFailed", loc[285]);
   }
   if ((!(d2024.cadreI1 === m2024.cadreI1))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[282]);
+    R.error("AssertionFailed", loc[286]);
   }
   if ((!(d2024.cadreI2 === m2024.cadreI2))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[283]);
+    R.error("AssertionFailed", loc[287]);
   }
   if ((!(d2024.cadreI3 === m2024.cadreI3))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[284]);
+    R.error("AssertionFailed", loc[288]);
   }
   if ((!(d2024.cadreI4 === m2024.cadreI4))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[285]);
+    R.error("AssertionFailed", loc[289]);
   }
   if ((!(d2024.cadreJ1 === m2024.cadreJ1))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[286]);
+    R.error("AssertionFailed", loc[290]);
   }
   if ((!(d2024.cadreJ2 === m2024.cadreJ2))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[287]);
+    R.error("AssertionFailed", loc[291]);
   }
   if ((!(d2024.cadreJ3 === m2024.cadreJ3))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[288]);
+    R.error("AssertionFailed", loc[292]);
   }
   if ((!(d2024.cadreJ4 === m2024.cadreJ4))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[289]);
+    R.error("AssertionFailed", loc[293]);
   }
   if ((!(d2024.cadreL1 === m2024.cadreL1))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[290]);
+    R.error("AssertionFailed", loc[294]);
   }
   if ((!(d2024.cadreL2 === m2024.cadreL2))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[291]);
+    R.error("AssertionFailed", loc[295]);
   }
   if ((!(d2024.cadreL3 === m2024.cadreL3))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[292]);
+    R.error("AssertionFailed", loc[296]);
   }
   if ((!(d2024.cadreL4 === m2024.cadreL4))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[293]);
+    R.error("AssertionFailed", loc[297]);
   }
   if ((!(d2024.cadreM === m2024.cadreM))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[294]);
+    R.error("AssertionFailed", loc[298]);
   }
   if ((!(d2024.cadreN === m2024.cadreN))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[295]);
+    R.error("AssertionFailed", loc[299]);
   }
   if ((!(d2024.cadreO === m2024.cadreO))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[296]);
+    R.error("AssertionFailed", loc[300]);
   }
   if ((!(d2024.ligne27 === m2024.ligne27))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[297]);
+    R.error("AssertionFailed", loc[301]);
   }
   if ((!(d2024.ligne28 === m2024.ligne28))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[298]);
+    R.error("AssertionFailed", loc[302]);
   }
   if ((!(R.compareRat(d2025.cadreB, m2025.cadreB) === 0))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[301]);
+    R.error("AssertionFailed", loc[305]);
   }
   if ((!(d2025.cadreC === m2025.cadreC))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[302]);
+    R.error("AssertionFailed", loc[306]);
   }
   if ((!(d2025.cadreD === m2025.cadreD))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[303]);
+    R.error("AssertionFailed", loc[307]);
   }
   if ((!(d2025.cadreE === m2025.cadreE))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[304]);
+    R.error("AssertionFailed", loc[308]);
   }
   if ((!(d2025.cadreF === m2025.cadreF))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[305]);
+    R.error("AssertionFailed", loc[309]);
   }
   if ((!(d2025.cadreI1 === m2025.cadreI1))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[306]);
+    R.error("AssertionFailed", loc[310]);
   }
   if ((!(d2025.cadreI2 === m2025.cadreI2))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[307]);
+    R.error("AssertionFailed", loc[311]);
   }
   if ((!(d2025.cadreI3 === m2025.cadreI3))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[308]);
+    R.error("AssertionFailed", loc[312]);
   }
   if ((!(d2025.cadreI4 === m2025.cadreI4))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[309]);
+    R.error("AssertionFailed", loc[313]);
   }
   if ((!(d2025.cadreJ1 === m2025.cadreJ1))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[310]);
+    R.error("AssertionFailed", loc[314]);
   }
   if ((!(d2025.cadreJ2 === m2025.cadreJ2))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[311]);
+    R.error("AssertionFailed", loc[315]);
   }
   if ((!(d2025.cadreJ3 === m2025.cadreJ3))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[312]);
+    R.error("AssertionFailed", loc[316]);
   }
   if ((!(d2025.cadreJ4 === m2025.cadreJ4))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[313]);
+    R.error("AssertionFailed", loc[317]);
   }
   if ((!(d2025.cadreL1 === m2025.cadreL1))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[314]);
+    R.error("AssertionFailed", loc[318]);
   }
   if ((!(d2025.cadreL2 === m2025.cadreL2))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[315]);
+    R.error("AssertionFailed", loc[319]);
   }
   if ((!(d2025.cadreL3 === m2025.cadreL3))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[316]);
+    R.error("AssertionFailed", loc[320]);
   }
   if ((!(d2025.cadreL4 === m2025.cadreL4))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[317]);
+    R.error("AssertionFailed", loc[321]);
   }
   if ((!(d2025.cadreM === m2025.cadreM))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[318]);
+    R.error("AssertionFailed", loc[322]);
   }
   if ((!(d2025.cadreN === m2025.cadreN))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[319]);
+    R.error("AssertionFailed", loc[323]);
   }
   if ((!(d2025.cadreO === m2025.cadreO))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[320]);
+    R.error("AssertionFailed", loc[324]);
   }
   if ((!(d2025.ligne27 === m2025.ligne27))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[321]);
+    R.error("AssertionFailed", loc[325]);
   }
   if ((!(d2025.ligne28 === m2025.ligne28))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[322]);
+    R.error("AssertionFailed", loc[326]);
   }
   if ((!(R.compareRat(d2025.tauxTaxeAdditionnelle, m2025.tauxTaxeAdditionnelle) === 0))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[323]);
+    R.error("AssertionFailed", loc[327]);
   }
-  if ((!R.eq(loc[325], d2025.tauxContributionComplementaire, R.present(m2025.tauxContributionComplementaire)))) {
+  if ((!R.eq(loc[329], d2025.tauxContributionComplementaire, R.present(m2025.tauxContributionComplementaire)))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[324]);
+    R.error("AssertionFailed", loc[328]);
   }
   if ((!(R.compareRat(d2024.tauxTaxeAdditionnelle, m2024.tauxTaxeAdditionnelle) === 0))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[326]);
+    R.error("AssertionFailed", loc[330]);
   }
-  if ((!R.eq(loc[328], d2024.tauxContributionComplementaire, R.absent))) {
+  if ((!R.eq(loc[332], d2024.tauxContributionComplementaire, R.absent))) {
     d2024;
-    R.error("AssertionFailed", loc[327]);
+    R.error("AssertionFailed", loc[331]);
   }
   return { d2024: d2024, m2024: m2024, d2025: d2025, m2025: m2025 };
 }
@@ -3198,9 +3268,9 @@ export function testLignesDeLaDeclaration(testLignesDeLaDeclarationIn: TestLigne
   let m2025__1!: R.Option<readonly [cvae1329def2025Declaration.LignesDeLaDeclaration, R.SourcePosition]>;
   result = lignesDeLaDeclaration({ millesimeIn: BigInt(2024), chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1 = { ligne04: result.ligne04, ligne01: result.ligne01, ligne02: result.ligne02, ligne03: result.ligne03, ligne05: result.ligne05, ligne06: result.ligne06, ligne07: result.ligne07, ligne08: result.ligne08, ligne09: result.ligne09, ligne10: result.ligne10, ligne11: result.ligne11, ligne12: result.ligne12, ligne13: result.ligne13, ligne14: result.ligne14, ligne15: result.ligne15, ligne16: result.ligne16, ligne17: result.ligne17, ligne18: result.ligne18, caseK0: result.caseK0, ligne19: result.ligne19, ligne20: result.ligne20, ligne21: result.ligne21, ligne22: result.ligne22, ligne23: result.ligne23, ligne24: result.ligne24, ligne25: result.ligne25, ligne26: result.ligne26 };
-  d2024__1 = R.present([result1, loc[333]] as const);
+  d2024__1 = R.present([result1, loc[337]] as const);
   if (d2024__1.tag === "Absent") {
-    R.error("NoValue", loc[329]);
+    R.error("NoValue", loc[333]);
   }
   else if (d2024__1.tag === "Present") {
     arg = d2024__1.value;
@@ -3208,9 +3278,9 @@ export function testLignesDeLaDeclaration(testLignesDeLaDeclarationIn: TestLigne
   }
   result__1 = cvae1329def2024Declaration.lignesDeLaDeclaration({ chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1__1 = { ligne04: result__1.ligne04, ligne01: result__1.ligne01, ligne02: result__1.ligne02, ligne03: result__1.ligne03, ligne05: result__1.ligne05, ligne06: result__1.ligne06, ligne07: result__1.ligne07, ligne08: result__1.ligne08, ligne09: result__1.ligne09, ligne10: result__1.ligne10, ligne11: result__1.ligne11, ligne12: result__1.ligne12, ligne13: result__1.ligne13, ligne14: result__1.ligne14, ligne15: result__1.ligne15, ligne16: result__1.ligne16, ligne17: result__1.ligne17, ligne18: result__1.ligne18, caseK0: result__1.caseK0, ligne19: result__1.ligne19, ligne20: result__1.ligne20, ligne21: result__1.ligne21, ligne22: result__1.ligne22, ligne23: result__1.ligne23, ligne24: result__1.ligne24, ligne25: result__1.ligne25, ligne26: result__1.ligne26 };
-  m2024__1 = R.present([result1__1, loc[334]] as const);
+  m2024__1 = R.present([result1__1, loc[338]] as const);
   if (m2024__1.tag === "Absent") {
-    R.error("NoValue", loc[330]);
+    R.error("NoValue", loc[334]);
   }
   else if (m2024__1.tag === "Present") {
     arg = m2024__1.value;
@@ -3218,9 +3288,9 @@ export function testLignesDeLaDeclaration(testLignesDeLaDeclarationIn: TestLigne
   }
   result__2 = lignesDeLaDeclaration({ millesimeIn: BigInt(2025), chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1__2 = { ligne04: result__2.ligne04, ligne01: result__2.ligne01, ligne02: result__2.ligne02, ligne03: result__2.ligne03, ligne05: result__2.ligne05, ligne06: result__2.ligne06, ligne07: result__2.ligne07, ligne08: result__2.ligne08, ligne09: result__2.ligne09, ligne10: result__2.ligne10, ligne11: result__2.ligne11, ligne12: result__2.ligne12, ligne13: result__2.ligne13, ligne14: result__2.ligne14, ligne15: result__2.ligne15, ligne16: result__2.ligne16, ligne17: result__2.ligne17, ligne18: result__2.ligne18, caseK0: result__2.caseK0, ligne19: result__2.ligne19, ligne20: result__2.ligne20, ligne21: result__2.ligne21, ligne22: result__2.ligne22, ligne23: result__2.ligne23, ligne24: result__2.ligne24, ligne25: result__2.ligne25, ligne26: result__2.ligne26 };
-  d2025__1 = R.present([result1__2, loc[362]] as const);
+  d2025__1 = R.present([result1__2, loc[366]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[331]);
+    R.error("NoValue", loc[335]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -3228,9 +3298,9 @@ export function testLignesDeLaDeclaration(testLignesDeLaDeclarationIn: TestLigne
   }
   result__3 = cvae1329def2025Declaration.lignesDeLaDeclaration({ chiffreDAffairesA1In: BigInt(3000000000), periodeDifferenteDeDouzeMoisIn: true, chiffreDAffairesReelA2In: BigInt(3000000000), membreDUnGroupeIn: true, chiffreDAffairesGroupeA3In: BigInt(3000000000), valeurAjouteeIn: BigInt(3000000000), caseD0In: true, exonerationsIn: BigInt(3000000000), reductionSupplementaireIn: BigInt(3000000000), acomptesCvaeIn: BigInt(3000000000), acomptesTaxeAdditionnelleIn: BigInt(3000000000), acompteContributionComplementaireIn: BigInt(3000000000), caseJ0In: true });
   result1__3 = { ligne04: result__3.ligne04, ligne01: result__3.ligne01, ligne02: result__3.ligne02, ligne03: result__3.ligne03, ligne05: result__3.ligne05, ligne06: result__3.ligne06, ligne07: result__3.ligne07, ligne08: result__3.ligne08, ligne09: result__3.ligne09, ligne10: result__3.ligne10, ligne11: result__3.ligne11, ligne12: result__3.ligne12, ligne13: result__3.ligne13, ligne14: result__3.ligne14, ligne15: result__3.ligne15, ligne16: result__3.ligne16, ligne17: result__3.ligne17, ligne18: result__3.ligne18, caseK0: result__3.caseK0, ligne19: result__3.ligne19, ligne20: result__3.ligne20, ligne21: result__3.ligne21, ligne22: result__3.ligne22, ligne23: result__3.ligne23, ligne24: result__3.ligne24, ligne25: result__3.ligne25, ligne26: result__3.ligne26 };
-  m2025__1 = R.present([result1__3, loc[363]] as const);
+  m2025__1 = R.present([result1__3, loc[367]] as const);
   if (m2025__1.tag === "Absent") {
-    R.error("NoValue", loc[332]);
+    R.error("NoValue", loc[336]);
   }
   else if (m2025__1.tag === "Present") {
     arg = m2025__1.value;
@@ -3239,272 +3309,272 @@ export function testLignesDeLaDeclaration(testLignesDeLaDeclarationIn: TestLigne
   if ((!(R.compareRat(d2024.ligne04, m2024.ligne04) === 0))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[335]);
+    R.error("AssertionFailed", loc[339]);
   }
   if ((!(d2024.ligne01 === m2024.ligne01))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[336]);
+    R.error("AssertionFailed", loc[340]);
   }
   if ((!(d2024.ligne02 === m2024.ligne02))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[337]);
+    R.error("AssertionFailed", loc[341]);
   }
   if ((!(d2024.ligne03 === m2024.ligne03))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[338]);
+    R.error("AssertionFailed", loc[342]);
   }
   if ((!(d2024.ligne05 === m2024.ligne05))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[339]);
+    R.error("AssertionFailed", loc[343]);
   }
   if ((!(d2024.ligne06 === m2024.ligne06))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[340]);
+    R.error("AssertionFailed", loc[344]);
   }
   if ((!(d2024.ligne07 === m2024.ligne07))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[341]);
+    R.error("AssertionFailed", loc[345]);
   }
   if ((!(d2024.ligne08 === m2024.ligne08))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[342]);
+    R.error("AssertionFailed", loc[346]);
   }
   if ((!(d2024.ligne09 === m2024.ligne09))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[343]);
+    R.error("AssertionFailed", loc[347]);
   }
   if ((!(d2024.ligne10 === m2024.ligne10))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[344]);
+    R.error("AssertionFailed", loc[348]);
   }
   if ((!(d2024.ligne11 === m2024.ligne11))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[345]);
+    R.error("AssertionFailed", loc[349]);
   }
   if ((!(d2024.ligne12 === m2024.ligne12))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[346]);
+    R.error("AssertionFailed", loc[350]);
   }
   if ((!(d2024.ligne13 === m2024.ligne13))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[347]);
+    R.error("AssertionFailed", loc[351]);
   }
   if ((!(d2024.ligne14 === m2024.ligne14))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[348]);
+    R.error("AssertionFailed", loc[352]);
   }
   if ((!(d2024.ligne15 === m2024.ligne15))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[349]);
+    R.error("AssertionFailed", loc[353]);
   }
   if ((!(d2024.ligne16 === m2024.ligne16))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[350]);
+    R.error("AssertionFailed", loc[354]);
   }
   if ((!(d2024.ligne17 === m2024.ligne17))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[351]);
+    R.error("AssertionFailed", loc[355]);
   }
   if ((!(d2024.ligne18 === m2024.ligne18))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[352]);
+    R.error("AssertionFailed", loc[356]);
   }
   if ((!(d2024.caseK0 === m2024.caseK0))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[353]);
+    R.error("AssertionFailed", loc[357]);
   }
   if ((!(d2024.ligne19 === m2024.ligne19))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[354]);
+    R.error("AssertionFailed", loc[358]);
   }
   if ((!(d2024.ligne20 === m2024.ligne20))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[355]);
+    R.error("AssertionFailed", loc[359]);
   }
   if ((!(d2024.ligne21 === m2024.ligne21))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[356]);
+    R.error("AssertionFailed", loc[360]);
   }
   if ((!(d2024.ligne22 === m2024.ligne22))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[357]);
+    R.error("AssertionFailed", loc[361]);
   }
   if ((!(d2024.ligne23 === m2024.ligne23))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[358]);
+    R.error("AssertionFailed", loc[362]);
   }
   if ((!(d2024.ligne24 === m2024.ligne24))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[359]);
+    R.error("AssertionFailed", loc[363]);
   }
   if ((!(d2024.ligne25 === m2024.ligne25))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[360]);
+    R.error("AssertionFailed", loc[364]);
   }
   if ((!(d2024.ligne26 === m2024.ligne26))) {
     m2024;
     d2024;
-    R.error("AssertionFailed", loc[361]);
+    R.error("AssertionFailed", loc[365]);
   }
   if ((!(R.compareRat(d2025.ligne04, m2025.ligne04) === 0))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[364]);
+    R.error("AssertionFailed", loc[368]);
   }
   if ((!(d2025.ligne01 === m2025.ligne01))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[365]);
+    R.error("AssertionFailed", loc[369]);
   }
   if ((!(d2025.ligne02 === m2025.ligne02))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[366]);
+    R.error("AssertionFailed", loc[370]);
   }
   if ((!(d2025.ligne03 === m2025.ligne03))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[367]);
+    R.error("AssertionFailed", loc[371]);
   }
   if ((!(d2025.ligne05 === m2025.ligne05))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[368]);
+    R.error("AssertionFailed", loc[372]);
   }
   if ((!(d2025.ligne06 === m2025.ligne06))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[369]);
+    R.error("AssertionFailed", loc[373]);
   }
   if ((!(d2025.ligne07 === m2025.ligne07))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[370]);
+    R.error("AssertionFailed", loc[374]);
   }
   if ((!(d2025.ligne08 === m2025.ligne08))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[371]);
+    R.error("AssertionFailed", loc[375]);
   }
   if ((!(d2025.ligne09 === m2025.ligne09))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[372]);
+    R.error("AssertionFailed", loc[376]);
   }
   if ((!(d2025.ligne10 === m2025.ligne10))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[373]);
+    R.error("AssertionFailed", loc[377]);
   }
   if ((!(d2025.ligne11 === m2025.ligne11))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[374]);
+    R.error("AssertionFailed", loc[378]);
   }
   if ((!(d2025.ligne12 === m2025.ligne12))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[375]);
+    R.error("AssertionFailed", loc[379]);
   }
   if ((!(d2025.ligne13 === m2025.ligne13))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[376]);
+    R.error("AssertionFailed", loc[380]);
   }
   if ((!(d2025.ligne14 === m2025.ligne14))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[377]);
+    R.error("AssertionFailed", loc[381]);
   }
   if ((!(d2025.ligne15 === m2025.ligne15))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[378]);
+    R.error("AssertionFailed", loc[382]);
   }
   if ((!(d2025.ligne16 === m2025.ligne16))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[379]);
+    R.error("AssertionFailed", loc[383]);
   }
   if ((!(d2025.ligne17 === m2025.ligne17))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[380]);
+    R.error("AssertionFailed", loc[384]);
   }
   if ((!(d2025.ligne18 === m2025.ligne18))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[381]);
+    R.error("AssertionFailed", loc[385]);
   }
   if ((!(d2025.caseK0 === m2025.caseK0))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[382]);
+    R.error("AssertionFailed", loc[386]);
   }
   if ((!(d2025.ligne19 === m2025.ligne19))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[383]);
+    R.error("AssertionFailed", loc[387]);
   }
   if ((!(d2025.ligne20 === m2025.ligne20))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[384]);
+    R.error("AssertionFailed", loc[388]);
   }
   if ((!(d2025.ligne21 === m2025.ligne21))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[385]);
+    R.error("AssertionFailed", loc[389]);
   }
   if ((!(d2025.ligne22 === m2025.ligne22))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[386]);
+    R.error("AssertionFailed", loc[390]);
   }
   if ((!(d2025.ligne23 === m2025.ligne23))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[387]);
+    R.error("AssertionFailed", loc[391]);
   }
   if ((!(d2025.ligne24 === m2025.ligne24))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[388]);
+    R.error("AssertionFailed", loc[392]);
   }
   if ((!(d2025.ligne25 === m2025.ligne25))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[389]);
+    R.error("AssertionFailed", loc[393]);
   }
   if ((!(d2025.ligne26 === m2025.ligne26))) {
     m2025;
     d2025;
-    R.error("AssertionFailed", loc[390]);
+    R.error("AssertionFailed", loc[394]);
   }
   return { d2024: d2024, m2024: m2024, d2025: d2025, m2025: m2025 };
 }
@@ -3533,9 +3603,9 @@ export function testTauxDesTextes(testTauxDesTextesIn: TestTauxDesTextesIn): Tes
   let loi2025__1!: R.Option<readonly [loi2025_127_62.ContributionComplementaire, R.SourcePosition]>;
   result = liquidation({ millesimeIn: BigInt(2024), chiffreDAffairesA1In: BigInt(0), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(0), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), acomptesCvaeIn: BigInt(0), acomptesTaxeAdditionnelleIn: BigInt(0), acompteContributionComplementaireIn: BigInt(0), caseJ0In: false });
   result1 = { cadreB: result.cadreB, cadreC: result.cadreC, cadreD: result.cadreD, cadreE: result.cadreE, cadreF: result.cadreF, cadreI1: result.cadreI1, cadreI2: result.cadreI2, cadreI3: result.cadreI3, cadreI4: result.cadreI4, cadreJ1: result.cadreJ1, cadreJ2: result.cadreJ2, cadreJ3: result.cadreJ3, cadreJ4: result.cadreJ4, cadreL1: result.cadreL1, cadreL2: result.cadreL2, cadreL3: result.cadreL3, cadreL4: result.cadreL4, cadreM: result.cadreM, cadreN: result.cadreN, cadreO: result.cadreO, ligne27: result.ligne27, ligne28: result.ligne28, tauxTaxeAdditionnelle: result.tauxTaxeAdditionnelle, tauxContributionComplementaire: result.tauxContributionComplementaire };
-  d2024__1 = R.present([result1, loc[396]] as const);
+  d2024__1 = R.present([result1, loc[400]] as const);
   if (d2024__1.tag === "Absent") {
-    R.error("NoValue", loc[391]);
+    R.error("NoValue", loc[395]);
   }
   else if (d2024__1.tag === "Present") {
     arg = d2024__1.value;
@@ -3543,9 +3613,9 @@ export function testTauxDesTextes(testTauxDesTextesIn: TestTauxDesTextesIn): Tes
   }
   result__1 = liquidation({ millesimeIn: BigInt(2025), chiffreDAffairesA1In: BigInt(0), periodeDifferenteDeDouzeMoisIn: false, chiffreDAffairesReelA2In: BigInt(0), membreDUnGroupeIn: false, chiffreDAffairesGroupeA3In: BigInt(0), valeurAjouteeIn: BigInt(0), caseD0In: false, exonerationsIn: BigInt(0), reductionSupplementaireIn: BigInt(0), acomptesCvaeIn: BigInt(0), acomptesTaxeAdditionnelleIn: BigInt(0), acompteContributionComplementaireIn: BigInt(0), caseJ0In: false });
   result1__1 = { cadreB: result__1.cadreB, cadreC: result__1.cadreC, cadreD: result__1.cadreD, cadreE: result__1.cadreE, cadreF: result__1.cadreF, cadreI1: result__1.cadreI1, cadreI2: result__1.cadreI2, cadreI3: result__1.cadreI3, cadreI4: result__1.cadreI4, cadreJ1: result__1.cadreJ1, cadreJ2: result__1.cadreJ2, cadreJ3: result__1.cadreJ3, cadreJ4: result__1.cadreJ4, cadreL1: result__1.cadreL1, cadreL2: result__1.cadreL2, cadreL3: result__1.cadreL3, cadreL4: result__1.cadreL4, cadreM: result__1.cadreM, cadreN: result__1.cadreN, cadreO: result__1.cadreO, ligne27: result__1.ligne27, ligne28: result__1.ligne28, tauxTaxeAdditionnelle: result__1.tauxTaxeAdditionnelle, tauxContributionComplementaire: result__1.tauxContributionComplementaire };
-  d2025__1 = R.present([result1__1, loc[397]] as const);
+  d2025__1 = R.present([result1__1, loc[401]] as const);
   if (d2025__1.tag === "Absent") {
-    R.error("NoValue", loc[392]);
+    R.error("NoValue", loc[396]);
   }
   else if (d2025__1.tag === "Present") {
     arg = d2025__1.value;
@@ -3553,9 +3623,9 @@ export function testTauxDesTextes(testTauxDesTextesIn: TestTauxDesTextesIn): Tes
   }
   result__2 = cgi1600.taxeAdditionnelleCvae({ dateAppreciationIn: R.date(2024, 1, 1), cotisationIn: BigInt(0) });
   result1__2 = { taxeExiste: result__2.taxeExiste, tauxFixe: result__2.tauxFixe, taux: result__2.taux, taxe: result__2.taxe };
-  cgi2024__1 = R.present([result1__2, loc[398]] as const);
+  cgi2024__1 = R.present([result1__2, loc[402]] as const);
   if (cgi2024__1.tag === "Absent") {
-    R.error("NoValue", loc[393]);
+    R.error("NoValue", loc[397]);
   }
   else if (cgi2024__1.tag === "Present") {
     arg = cgi2024__1.value;
@@ -3563,9 +3633,9 @@ export function testTauxDesTextes(testTauxDesTextesIn: TestTauxDesTextesIn): Tes
   }
   result__3 = cgi1600.taxeAdditionnelleCvae({ dateAppreciationIn: R.date(2025, 1, 1), cotisationIn: BigInt(0) });
   result1__3 = { taxeExiste: result__3.taxeExiste, tauxFixe: result__3.tauxFixe, taux: result__3.taux, taxe: result__3.taxe };
-  cgi2025__1 = R.present([result1__3, loc[399]] as const);
+  cgi2025__1 = R.present([result1__3, loc[403]] as const);
   if (cgi2025__1.tag === "Absent") {
-    R.error("NoValue", loc[394]);
+    R.error("NoValue", loc[398]);
   }
   else if (cgi2025__1.tag === "Present") {
     arg = cgi2025__1.value;
@@ -3573,9 +3643,9 @@ export function testTauxDesTextes(testTauxDesTextesIn: TestTauxDesTextesIn): Tes
   }
   result__4 = loi2025_127_62.contributionComplementaire({ dateAppreciationIn: R.date(2026, 5, 5), anneeCotisationIn: BigInt(2025), cotisationIn: BigInt(0) });
   result1__4 = { applicable: result__4.applicable, due: result__4.due, taux: result__4.taux, contribution: result__4.contribution, dateAcompte: result__4.dateAcompte, dateLiquidation: result__4.dateLiquidation, plafonnementExclu: result__4.plafonnementExclu };
-  loi2025__1 = R.present([result1__4, loc[400]] as const);
+  loi2025__1 = R.present([result1__4, loc[404]] as const);
   if (loi2025__1.tag === "Absent") {
-    R.error("NoValue", loc[395]);
+    R.error("NoValue", loc[399]);
   }
   else if (loi2025__1.tag === "Present") {
     arg = loi2025__1.value;
@@ -3583,36 +3653,101 @@ export function testTauxDesTextes(testTauxDesTextesIn: TestTauxDesTextesIn): Tes
   }
   if ((!(R.compareRat(d2024.tauxTaxeAdditionnelle, R.Decimal.of("923/10000")) === 0))) {
     d2024;
-    R.error("AssertionFailed", loc[401]);
+    R.error("AssertionFailed", loc[405]);
   }
   if ((!(R.compareRat(R.mulRat(d2024.tauxTaxeAdditionnelle, R.Decimal.of("100")), cgi2024.taux) === 0))) {
     cgi2024;
     d2024;
-    R.error("AssertionFailed", loc[402]);
+    R.error("AssertionFailed", loc[406]);
   }
-  if ((!R.eq(loc[404], d2024.tauxContributionComplementaire, R.absent))) {
+  if ((!R.eq(loc[408], d2024.tauxContributionComplementaire, R.absent))) {
     d2024;
-    R.error("AssertionFailed", loc[403]);
+    R.error("AssertionFailed", loc[407]);
   }
   if ((!(R.compareRat(d2025.tauxTaxeAdditionnelle, R.Decimal.of("173/1250")) === 0))) {
     d2025;
-    R.error("AssertionFailed", loc[405]);
+    R.error("AssertionFailed", loc[409]);
   }
   if ((!(R.compareRat(R.mulRat(d2025.tauxTaxeAdditionnelle, R.Decimal.of("100")), cgi2025.taux) === 0))) {
     cgi2025;
     d2025;
-    R.error("AssertionFailed", loc[406]);
+    R.error("AssertionFailed", loc[410]);
   }
-  if ((!R.eq(loc[408], d2025.tauxContributionComplementaire, R.present(R.Decimal.of("237/500"))))) {
+  if ((!R.eq(loc[412], d2025.tauxContributionComplementaire, R.present(R.Decimal.of("237/500"))))) {
     d2025;
-    R.error("AssertionFailed", loc[407]);
+    R.error("AssertionFailed", loc[411]);
   }
-  if ((!R.eq(loc[410], d2025.tauxContributionComplementaire, R.present(loi2025.taux)))) {
+  if ((!R.eq(loc[414], d2025.tauxContributionComplementaire, R.present(loi2025.taux)))) {
     loi2025;
     d2025;
-    R.error("AssertionFailed", loc[409]);
+    R.error("AssertionFailed", loc[413]);
   }
   return { d2024: d2024, d2025: d2025, cgi2024: cgi2024, cgi2025: cgi2025, loi2025: loi2025 };
+}
+
+export function testCasesDeLaDeclaration(testCasesDeLaDeclarationIn: TestCasesDeLaDeclarationIn): TestCasesDeLaDeclaration {
+  let d2024!: CasesDeLaDeclaration;
+  let result!: CasesDeLaDeclaration;
+  let result1!: CasesDeLaDeclaration;
+  let d2024__1!: R.Option<readonly [CasesDeLaDeclaration, R.SourcePosition]>;
+  let arg!: readonly [CasesDeLaDeclaration, R.SourcePosition];
+  let d2025!: CasesDeLaDeclaration;
+  let result__1!: CasesDeLaDeclaration;
+  let result1__1!: CasesDeLaDeclaration;
+  let d2025__1!: R.Option<readonly [CasesDeLaDeclaration, R.SourcePosition]>;
+  let result__2!: cvae1329def2024Declaration.CasesDeLaDeclaration;
+  let result1__2!: cvae1329def2024Declaration.CasesDeLaDeclaration;
+  let result__3!: cvae1329def2025Declaration.CasesDeLaDeclaration;
+  let result1__3!: cvae1329def2025Declaration.CasesDeLaDeclaration;
+  let testCasesDeLaDeclaration__1!: ((a0: cvae1329defDeclarationTypes.CaseDeLaDeclaration) => boolean);
+  let testCasesDeLaDeclaration__2!: ((a0: cvae1329defDeclarationTypes.CaseDeLaDeclaration) => boolean);
+  result = casesDeLaDeclaration({ millesimeIn: BigInt(2024) });
+  result1 = { cases: result.cases };
+  d2024__1 = R.present([result1, loc[417]] as const);
+  if (d2024__1.tag === "Absent") {
+    R.error("NoValue", loc[415]);
+  }
+  else if (d2024__1.tag === "Present") {
+    arg = d2024__1.value;
+    d2024 = arg[0];
+  }
+  result__1 = casesDeLaDeclaration({ millesimeIn: BigInt(2025) });
+  result1__1 = { cases: result__1.cases };
+  d2025__1 = R.present([result1__1, loc[418]] as const);
+  if (d2025__1.tag === "Absent") {
+    R.error("NoValue", loc[416]);
+  }
+  else if (d2025__1.tag === "Present") {
+    arg = d2025__1.value;
+    d2025 = arg[0];
+  }
+  result__2 = cvae1329def2024Declaration.casesDeLaDeclaration({  });
+  result1__2 = { cases: result__2.cases };
+  if ((!R.eq(loc[420], d2024.cases, result1__2.cases))) {
+    d2024;
+    R.error("AssertionFailed", loc[419]);
+  }
+  result__3 = cvae1329def2025Declaration.casesDeLaDeclaration({  });
+  result1__3 = { cases: result__3.cases };
+  if ((!R.eq(loc[422], d2025.cases, result1__3.cases))) {
+    d2025;
+    R.error("AssertionFailed", loc[421]);
+  }
+  testCasesDeLaDeclaration__1 = (c: cvae1329defDeclarationTypes.CaseDeLaDeclaration): boolean => {
+                                  return R.eq(loc[424], c, { caseDuFormulaire: R.inj("L4", R.UNIT, 27), ligne: R.present(BigInt(23)), nature: R.inj("FraisDeGestion", R.UNIT, 4) });
+  };
+  if ((!(R.find(testCasesDeLaDeclaration__1, d2024.cases).tag === "Present"))) {
+    d2024;
+    R.error("AssertionFailed", loc[423]);
+  }
+  testCasesDeLaDeclaration__2 = (c__1: cvae1329defDeclarationTypes.CaseDeLaDeclaration): boolean => {
+                                  return R.eq(loc[426], c__1, { caseDuFormulaire: R.inj("L4", R.UNIT, 27), ligne: R.present(BigInt(23)), nature: R.inj("Montant", R.UNIT, 0) });
+  };
+  if ((!(R.find(testCasesDeLaDeclaration__2, d2025.cases).tag === "Present"))) {
+    d2025;
+    R.error("AssertionFailed", loc[425]);
+  }
+  return { d2024: d2024, d2025: d2025 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -3730,95 +3865,95 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(R.compareRat(testLiquidation1.m2024.cadreB, R.Decimal.of("27/100")) === 0))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[411], "Automatic test for cadre_b: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[427], "Automatic test for cadre_b: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreC === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[412], "Automatic test for cadre_c: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[428], "Automatic test for cadre_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreD === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[413], "Automatic test for cadre_d: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[429], "Automatic test for cadre_d: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreE === BigInt(8100000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[414], "Automatic test for cadre_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[430], "Automatic test for cadre_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreF === BigInt(8100000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[415], "Automatic test for cadre_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[431], "Automatic test for cadre_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreI1 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[416], "Automatic test for cadre_i1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[432], "Automatic test for cadre_i1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreI2 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[417], "Automatic test for cadre_i2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[433], "Automatic test for cadre_i2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreI3 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[418], "Automatic test for cadre_i3: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[434], "Automatic test for cadre_i3: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreI4 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[419], "Automatic test for cadre_i4: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[435], "Automatic test for cadre_i4: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreJ1 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[420], "Automatic test for cadre_j1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[436], "Automatic test for cadre_j1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreJ2 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[421], "Automatic test for cadre_j2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[437], "Automatic test for cadre_j2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreJ3 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[422], "Automatic test for cadre_j3: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[438], "Automatic test for cadre_j3: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreJ4 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[423], "Automatic test for cadre_j4: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[439], "Automatic test for cadre_j4: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreL1 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[424], "Automatic test for cadre_l1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[440], "Automatic test for cadre_l1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreL2 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[425], "Automatic test for cadre_l2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[441], "Automatic test for cadre_l2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreL3 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[426], "Automatic test for cadre_l3: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[442], "Automatic test for cadre_l3: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreL4 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[427], "Automatic test for cadre_l4: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[443], "Automatic test for cadre_l4: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreM === BigInt(6000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[428], "Automatic test for cadre_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[444], "Automatic test for cadre_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreN === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[429], "Automatic test for cadre_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[445], "Automatic test for cadre_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.cadreO === BigInt(6000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[430], "Automatic test for cadre_o: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[446], "Automatic test for cadre_o: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.ligne27 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[431], "Automatic test for ligne_27: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[447], "Automatic test for ligne_27: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2024.ligne28 === BigInt(6000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[432], "Automatic test for ligne_28: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[448], "Automatic test for ligne_28: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testLiquidation1.m2024.tauxTaxeAdditionnelle, R.Decimal.of("923/10000")) === 0))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[433], "Automatic test for taux_taxe_additionnelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[449], "Automatic test for taux_taxe_additionnelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testLiquidation1.d2025.cadreB, R.Decimal.of("9/50")) === 0))) {
       testLiquidation1;
@@ -3918,99 +4053,99 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(R.compareRat(testLiquidation1.m2025.cadreB, R.Decimal.of("9/50")) === 0))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[461], "Automatic test for cadre_b: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[477], "Automatic test for cadre_b: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreC === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[462], "Automatic test for cadre_c: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[478], "Automatic test for cadre_c: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreD === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[463], "Automatic test for cadre_d: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[479], "Automatic test for cadre_d: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreE === BigInt(5400000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[464], "Automatic test for cadre_e: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[480], "Automatic test for cadre_e: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreF === BigInt(5400000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[465], "Automatic test for cadre_f: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[481], "Automatic test for cadre_f: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreI1 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[466], "Automatic test for cadre_i1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[482], "Automatic test for cadre_i1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreI2 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[467], "Automatic test for cadre_i2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[483], "Automatic test for cadre_i2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreI3 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[468], "Automatic test for cadre_i3: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[484], "Automatic test for cadre_i3: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreI4 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[469], "Automatic test for cadre_i4: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[485], "Automatic test for cadre_i4: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreJ1 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[470], "Automatic test for cadre_j1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[486], "Automatic test for cadre_j1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreJ2 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[471], "Automatic test for cadre_j2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[487], "Automatic test for cadre_j2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreJ3 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[472], "Automatic test for cadre_j3: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[488], "Automatic test for cadre_j3: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreJ4 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[473], "Automatic test for cadre_j4: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[489], "Automatic test for cadre_j4: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreL1 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[474], "Automatic test for cadre_l1: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[490], "Automatic test for cadre_l1: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreL2 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[475], "Automatic test for cadre_l2: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[491], "Automatic test for cadre_l2: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreL3 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[476], "Automatic test for cadre_l3: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[492], "Automatic test for cadre_l3: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreL4 === BigInt(3000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[477], "Automatic test for cadre_l4: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[493], "Automatic test for cadre_l4: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreM === BigInt(9000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[478], "Automatic test for cadre_m: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[494], "Automatic test for cadre_m: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreN === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[479], "Automatic test for cadre_n: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[495], "Automatic test for cadre_n: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.cadreO === BigInt(9000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[480], "Automatic test for cadre_o: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[496], "Automatic test for cadre_o: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.ligne27 === BigInt(0)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[481], "Automatic test for ligne_27: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[497], "Automatic test for ligne_27: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLiquidation1.m2025.ligne28 === BigInt(9000000000)))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[482], "Automatic test for ligne_28: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[498], "Automatic test for ligne_28: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testLiquidation1.m2025.tauxTaxeAdditionnelle, R.Decimal.of("173/1250")) === 0))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[483], "Automatic test for taux_taxe_additionnelle: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[499], "Automatic test for taux_taxe_additionnelle: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testLiquidation1.m2025.tauxContributionComplementaire, R.Decimal.of("237/500")) === 0))) {
       testLiquidation1;
-      R.error("AssertionFailed", loc[484], "Automatic test for taux_contribution_complémentaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[500], "Automatic test for taux_contribution_complémentaire: inconsistency between interpreter and runtime detected");
     }
     testLiquidationTest = testLiquidation1;
     return testLiquidationTest;
@@ -4129,111 +4264,111 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(R.compareRat(testLignesDeLaDeclaration1.m2024.ligne04, R.Decimal.of("27/100")) === 0))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[434], "Automatic test for ligne_04: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[450], "Automatic test for ligne_04: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne01 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[435], "Automatic test for ligne_01: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[451], "Automatic test for ligne_01: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne02 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[436], "Automatic test for ligne_02: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[452], "Automatic test for ligne_02: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne03 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[437], "Automatic test for ligne_03: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[453], "Automatic test for ligne_03: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne05 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[438], "Automatic test for ligne_05: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[454], "Automatic test for ligne_05: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne06 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[439], "Automatic test for ligne_06: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[455], "Automatic test for ligne_06: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne07 === BigInt(8100000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[440], "Automatic test for ligne_07: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[456], "Automatic test for ligne_07: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne08 === BigInt(8100000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[441], "Automatic test for ligne_08: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[457], "Automatic test for ligne_08: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne09 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[442], "Automatic test for ligne_09: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[458], "Automatic test for ligne_09: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne10 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[443], "Automatic test for ligne_10: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[459], "Automatic test for ligne_10: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne11 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[444], "Automatic test for ligne_11: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[460], "Automatic test for ligne_11: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne12 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[445], "Automatic test for ligne_12: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[461], "Automatic test for ligne_12: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne13 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[446], "Automatic test for ligne_13: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[462], "Automatic test for ligne_13: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne14 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[447], "Automatic test for ligne_14: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[463], "Automatic test for ligne_14: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne15 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[448], "Automatic test for ligne_15: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[464], "Automatic test for ligne_15: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne16 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[449], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[465], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne17 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[450], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[466], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne18 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[451], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[467], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.caseK0 === false))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[452], "Automatic test for case_k0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[468], "Automatic test for case_k0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne19 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[453], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[469], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne20 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[454], "Automatic test for ligne_20: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[470], "Automatic test for ligne_20: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne21 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[455], "Automatic test for ligne_21: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[471], "Automatic test for ligne_21: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne22 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[456], "Automatic test for ligne_22: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[472], "Automatic test for ligne_22: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne23 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[457], "Automatic test for ligne_23: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[473], "Automatic test for ligne_23: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne24 === BigInt(6000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[458], "Automatic test for ligne_24: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[474], "Automatic test for ligne_24: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne25 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[459], "Automatic test for ligne_25: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[475], "Automatic test for ligne_25: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2024.ligne26 === BigInt(6000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[460], "Automatic test for ligne_26: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[476], "Automatic test for ligne_26: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testLignesDeLaDeclaration1.d2025.ligne04, R.Decimal.of("9/50")) === 0))) {
       testLignesDeLaDeclaration1;
@@ -4345,111 +4480,111 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(R.compareRat(testLignesDeLaDeclaration1.m2025.ligne04, R.Decimal.of("9/50")) === 0))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[485], "Automatic test for ligne_04: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[501], "Automatic test for ligne_04: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne01 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[486], "Automatic test for ligne_01: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[502], "Automatic test for ligne_01: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne02 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[487], "Automatic test for ligne_02: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[503], "Automatic test for ligne_02: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne03 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[488], "Automatic test for ligne_03: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[504], "Automatic test for ligne_03: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne05 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[489], "Automatic test for ligne_05: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[505], "Automatic test for ligne_05: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne06 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[490], "Automatic test for ligne_06: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[506], "Automatic test for ligne_06: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne07 === BigInt(5400000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[491], "Automatic test for ligne_07: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[507], "Automatic test for ligne_07: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne08 === BigInt(5400000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[492], "Automatic test for ligne_08: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[508], "Automatic test for ligne_08: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne09 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[493], "Automatic test for ligne_09: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[509], "Automatic test for ligne_09: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne10 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[494], "Automatic test for ligne_10: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[510], "Automatic test for ligne_10: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne11 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[495], "Automatic test for ligne_11: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[511], "Automatic test for ligne_11: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne12 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[496], "Automatic test for ligne_12: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[512], "Automatic test for ligne_12: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne13 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[497], "Automatic test for ligne_13: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[513], "Automatic test for ligne_13: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne14 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[498], "Automatic test for ligne_14: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[514], "Automatic test for ligne_14: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne15 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[499], "Automatic test for ligne_15: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[515], "Automatic test for ligne_15: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne16 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[500], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[516], "Automatic test for ligne_16: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne17 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[501], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[517], "Automatic test for ligne_17: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne18 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[502], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[518], "Automatic test for ligne_18: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.caseK0 === false))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[503], "Automatic test for case_k0: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[519], "Automatic test for case_k0: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne19 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[504], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[520], "Automatic test for ligne_19: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne20 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[505], "Automatic test for ligne_20: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[521], "Automatic test for ligne_20: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne21 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[506], "Automatic test for ligne_21: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[522], "Automatic test for ligne_21: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne22 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[507], "Automatic test for ligne_22: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[523], "Automatic test for ligne_22: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne23 === BigInt(3000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[508], "Automatic test for ligne_23: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[524], "Automatic test for ligne_23: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne24 === BigInt(9000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[509], "Automatic test for ligne_24: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[525], "Automatic test for ligne_24: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne25 === BigInt(0)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[510], "Automatic test for ligne_25: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[526], "Automatic test for ligne_25: inconsistency between interpreter and runtime detected");
     }
     if ((!(testLignesDeLaDeclaration1.m2025.ligne26 === BigInt(9000000000)))) {
       testLignesDeLaDeclaration1;
-      R.error("AssertionFailed", loc[511], "Automatic test for ligne_26: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[527], "Automatic test for ligne_26: inconsistency between interpreter and runtime detected");
     }
     testLignesDeLaDeclarationTest = testLignesDeLaDeclaration1;
     return testLignesDeLaDeclarationTest;
@@ -4684,34 +4819,49 @@ export const __tests: Record<string, () => unknown> = {
     }
     if ((!(testTauxDesTextes1.loi2025.applicable === true))) {
       testTauxDesTextes1;
-      R.error("AssertionFailed", loc[512], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[528], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDesTextes1.loi2025.due === true))) {
       testTauxDesTextes1;
-      R.error("AssertionFailed", loc[513], "Automatic test for due: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[529], "Automatic test for due: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDesTextes1.loi2025.taux, R.Decimal.of("237/500")) === 0))) {
       testTauxDesTextes1;
-      R.error("AssertionFailed", loc[514], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[530], "Automatic test for taux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDesTextes1.loi2025.contribution === BigInt(0)))) {
       testTauxDesTextes1;
-      R.error("AssertionFailed", loc[515], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[531], "Automatic test for contribution: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDesTextes1.loi2025.dateAcompte, R.date(2025, 9, 15)) === 0))) {
       testTauxDesTextes1;
-      R.error("AssertionFailed", loc[516], "Automatic test for date_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[532], "Automatic test for date_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDesTextes1.loi2025.dateLiquidation, R.date(2026, 5, 5)) === 0))) {
       testTauxDesTextes1;
-      R.error("AssertionFailed", loc[517], "Automatic test for date_liquidation: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[533], "Automatic test for date_liquidation: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDesTextes1.loi2025.plafonnementExclu === true))) {
       testTauxDesTextes1;
-      R.error("AssertionFailed", loc[518], "Automatic test for plafonnement_exclu: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[534], "Automatic test for plafonnement_exclu: inconsistency between interpreter and runtime detected");
     }
     testTauxDesTextesTest = testTauxDesTextes1;
     return testTauxDesTextesTest;
+  },
+  "TestCasesDeLaDéclaration": () => {
+    let testCasesDeLaDeclaration1!: TestCasesDeLaDeclaration;
+    let testCasesDeLaDeclarationTest!: TestCasesDeLaDeclaration;
+    testCasesDeLaDeclaration1 = testCasesDeLaDeclaration({  });
+    if ((!R.eq(loc[267], testCasesDeLaDeclaration1.d2024.cases, [{ caseDuFormulaire: R.inj("Y", R.UNIT, 0), ligne: R.present(BigInt(27)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("Z", R.UNIT, 1), ligne: R.present(BigInt(28)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("A1", R.UNIT, 2), ligne: R.present(BigInt(1)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("A2", R.UNIT, 3), ligne: R.present(BigInt(2)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("A3", R.UNIT, 4), ligne: R.present(BigInt(3)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("B", R.UNIT, 5), ligne: R.present(BigInt(4)), nature: R.inj("Taux", R.UNIT, 1) }, { caseDuFormulaire: R.inj("C", R.UNIT, 6), ligne: R.present(BigInt(5)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("D0", R.UNIT, 7), ligne: R.absent, nature: R.inj("CaseACocher", R.UNIT, 2) }, { caseDuFormulaire: R.inj("D", R.UNIT, 8), ligne: R.present(BigInt(6)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("E", R.UNIT, 9), ligne: R.present(BigInt(7)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("F", R.UNIT, 10), ligne: R.present(BigInt(8)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("G", R.UNIT, 11), ligne: R.present(BigInt(9)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("H", R.UNIT, 12), ligne: R.present(BigInt(10)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I1", R.UNIT, 13), ligne: R.present(BigInt(11)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I2", R.UNIT, 14), ligne: R.present(BigInt(12)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I3", R.UNIT, 15), ligne: R.present(BigInt(13)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I4", R.UNIT, 16), ligne: R.present(BigInt(14)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J0", R.UNIT, 17), ligne: R.absent, nature: R.inj("CaseACocher", R.UNIT, 2) }, { caseDuFormulaire: R.inj("J1", R.UNIT, 18), ligne: R.present(BigInt(15)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J2", R.UNIT, 19), ligne: R.present(BigInt(16)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J3", R.UNIT, 20), ligne: R.present(BigInt(17)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J4", R.UNIT, 21), ligne: R.present(BigInt(18)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("K0", R.UNIT, 22), ligne: R.absent, nature: R.inj("CadreReserve", R.UNIT, 3) }, { caseDuFormulaire: R.inj("K", R.UNIT, 23), ligne: R.present(BigInt(19)), nature: R.inj("CadreReserve", R.UNIT, 3) }, { caseDuFormulaire: R.inj("L1", R.UNIT, 24), ligne: R.present(BigInt(20)), nature: R.inj("FraisDeGestion", R.UNIT, 4) }, { caseDuFormulaire: R.inj("L2", R.UNIT, 25), ligne: R.present(BigInt(21)), nature: R.inj("FraisDeGestion", R.UNIT, 4) }, { caseDuFormulaire: R.inj("L3", R.UNIT, 26), ligne: R.present(BigInt(22)), nature: R.inj("FraisDeGestion", R.UNIT, 4) }, { caseDuFormulaire: R.inj("L4", R.UNIT, 27), ligne: R.present(BigInt(23)), nature: R.inj("FraisDeGestion", R.UNIT, 4) }, { caseDuFormulaire: R.inj("M", R.UNIT, 28), ligne: R.present(BigInt(24)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("N", R.UNIT, 29), ligne: R.present(BigInt(25)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("O", R.UNIT, 30), ligne: R.present(BigInt(26)), nature: R.inj("Montant", R.UNIT, 0) }]))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[267], "Automatic test for cases: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[267], testCasesDeLaDeclaration1.d2025.cases, [{ caseDuFormulaire: R.inj("Y", R.UNIT, 0), ligne: R.present(BigInt(27)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("Z", R.UNIT, 1), ligne: R.present(BigInt(28)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("A1", R.UNIT, 2), ligne: R.present(BigInt(1)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("A2", R.UNIT, 3), ligne: R.present(BigInt(2)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("A3", R.UNIT, 4), ligne: R.present(BigInt(3)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("B", R.UNIT, 5), ligne: R.present(BigInt(4)), nature: R.inj("Taux", R.UNIT, 1) }, { caseDuFormulaire: R.inj("C", R.UNIT, 6), ligne: R.present(BigInt(5)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("D0", R.UNIT, 7), ligne: R.absent, nature: R.inj("CaseACocher", R.UNIT, 2) }, { caseDuFormulaire: R.inj("D", R.UNIT, 8), ligne: R.present(BigInt(6)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("E", R.UNIT, 9), ligne: R.present(BigInt(7)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("F", R.UNIT, 10), ligne: R.present(BigInt(8)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("G", R.UNIT, 11), ligne: R.present(BigInt(9)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("H", R.UNIT, 12), ligne: R.present(BigInt(10)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I1", R.UNIT, 13), ligne: R.present(BigInt(11)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I2", R.UNIT, 14), ligne: R.present(BigInt(12)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I3", R.UNIT, 15), ligne: R.present(BigInt(13)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("I4", R.UNIT, 16), ligne: R.present(BigInt(14)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J0", R.UNIT, 17), ligne: R.absent, nature: R.inj("CaseACocher", R.UNIT, 2) }, { caseDuFormulaire: R.inj("J1", R.UNIT, 18), ligne: R.present(BigInt(15)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J2", R.UNIT, 19), ligne: R.present(BigInt(16)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J3", R.UNIT, 20), ligne: R.present(BigInt(17)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("J4", R.UNIT, 21), ligne: R.present(BigInt(18)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("K0", R.UNIT, 22), ligne: R.absent, nature: R.inj("CadreReserve", R.UNIT, 3) }, { caseDuFormulaire: R.inj("K", R.UNIT, 23), ligne: R.present(BigInt(19)), nature: R.inj("CadreReserve", R.UNIT, 3) }, { caseDuFormulaire: R.inj("L1", R.UNIT, 24), ligne: R.present(BigInt(20)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("L2", R.UNIT, 25), ligne: R.present(BigInt(21)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("L3", R.UNIT, 26), ligne: R.present(BigInt(22)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("L4", R.UNIT, 27), ligne: R.present(BigInt(23)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("M", R.UNIT, 28), ligne: R.present(BigInt(24)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("N", R.UNIT, 29), ligne: R.present(BigInt(25)), nature: R.inj("Montant", R.UNIT, 0) }, { caseDuFormulaire: R.inj("O", R.UNIT, 30), ligne: R.present(BigInt(26)), nature: R.inj("Montant", R.UNIT, 0) }]))) {
+      testCasesDeLaDeclaration1;
+      R.error("AssertionFailed", loc[267], "Automatic test for cases: inconsistency between interpreter and runtime detected");
+    }
+    testCasesDeLaDeclarationTest = testCasesDeLaDeclaration1;
+    return testCasesDeLaDeclarationTest;
   },
 }
 
