@@ -8,6 +8,12 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.60.0 - 2026-12-28
+
+### Added
+- `Monetaire_et_financier_l313_2.TauxDeLIntérêtLégal` also gives `arrêté`, of the new enumeration `ArrêtéDuSemestre`: the arrêté whose rates it applied (`AucunArrêté` when none is held). In TypeScript the cases drop the underscore after `Arrete` and a trailing one (`Arrete2025_12_15_165408_1`).
+- The boxes of the CVAE forms by millésime: `Cvae1329def_declaration.CasesDeLaDéclaration` (1329-DEF-SD 2024, 2025) and `Cvae1329ac_releve.CasesDuRelevé` (1329-AC-SD 2025, 2026), each box with its line and nature (amount, rate, checkbox, reserved frame, management fees). Types in `Cvae1329def_declaration_types` and `Cvae1329ac_releve_types`.
+
 ## 0.59.0 - 2026-12-28
 
 ### Added
