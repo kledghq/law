@@ -24,7 +24,8 @@ test/           tests of the modules by domain (tva/, paie/, impot-societes/...)
                 the documentation; openfisca/: OpenFisca parameters as Catala, for comparison only
 docs/           the guides (docs/README.md lists them in reading order)
 scripts/        generate.sh, run.sh, catala.sh (the Catala build, in Docker), links.mjs (modules/),
-                modules.mjs (src/modules), manifest.mjs, docs.mjs (reference site),
+                modules.mjs (src/modules), manifest.mjs, docs.mjs (reference site; site/: its
+                style sheet, script and the examples of its API pages),
                 vercel-ignore.sh (when Vercel rebuilds the site), changelog-section.sh (release notes),
                 tools.sh (runs a script of kledghq/law-tools)
 .github/        CI, one watch per source (watch-<source>.yml, _watch.yml), npm publish, issue templates
