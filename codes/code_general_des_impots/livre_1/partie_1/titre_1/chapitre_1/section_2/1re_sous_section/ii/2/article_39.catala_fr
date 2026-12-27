@@ -31,6 +31,8 @@
 > Usage de Avis_2026_03_26_724000_
 > Usage de Avis_2026_06_26_323743_
 > Usage de Avis_2026_09_25_903528_
+> Usage de Cgi_272
+> Usage de Ordonnance_2025_1247_49
 
 ## Code général des impôts, article 39
 
@@ -71,6 +73,20 @@ en vigueur depuis le 1er janvier 2014 :
   prépondérance immobilière ;
 - RepriseDeProvision : la reprise d'une provision n'est pas imposée pour la
   part qui n'avait pas été admise en déduction.
+- PerteProbableCréance (1, 5°) : la perte probable d'une créance douteuse,
+  son montant diminué de la taxe sur la valeur ajoutée que le créancier
+  récupère si elle devient définitivement irrécouvrable (article 272, 1,
+  puis article L214-14 du code des impositions sur les biens et services, par
+  le champ RécupérationTaxeImpayé du module Ordonnance_2025_1247_49) ; c'est
+  la base de la provision. Lectures retenues : la perte que des événements
+  en cours rendent probable ne comprend pas la taxe que la loi permet de
+  récupérer (lecture de la doctrine, BOI-BIC-PROV-40-20, § 230, et de CE, 14
+  avril 1982, n° 26386) ; la facture est tenue pour rectifiée, condition de
+  la récupération jusqu'au 31 décembre 2026, que le créancier remplit quand
+  la perte survient ; la taxe de la créance est la part de son montant toutes
+  taxes comprises que donne le taux de la vente, arrondie au centime le plus
+  proche ; la date d'appréciation de la récupération est celle de la
+  clôture.
 
 Le champ TauxLimiteComptesAssociés fait la « moyenne annuelle des taux
 effectifs moyens » du 1, 3° pour un exercice, des taux moyens pratiqués
@@ -325,6 +341,25 @@ déclaration champ d'application RepriseDeProvision:
   interne texte contenu Texte
   résultat reprise_imposable contenu argent
   résultat reprise_non_imposable contenu argent
+
+déclaration champ d'application PerteProbableCréance:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Montant de la créance, taxes comprises.
+  entrée créance contenu argent
+  # Taux de la taxe sur la valeur ajoutée de la vente (0,2 pour 20 %) ; 0
+  # pour une vente sans taxe.
+  entrée taux contenu décimal
+  interne texte contenu Texte
+  interne récupération contenu Ordonnance_2025_1247_49.RécupérationTaxeImpayé
+  résultat applicable contenu booléen
+  # Code dont relève la récupération de la taxe.
+  résultat code contenu Ordonnance_2025_1247_49.CodeApplicable
+  # Taxe comprise dans la créance.
+  résultat taxe contenu argent
+  résultat taxe_récupérable contenu argent
+  # Base de la provision : la créance moins la taxe récupérable.
+  résultat perte_probable contenu argent
 ```
 
 ### Texte applicable
@@ -22147,6 +22182,32 @@ champ d'application RepriseDeProvision:
   définition reprise_imposable égal à
     si texte sous forme AucunTexte alors 0 €
     sinon reprise - reprise_non_imposable
+
+champ d'application PerteProbableCréance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Part taxe d'un montant toutes taxes comprises, au centime le plus proche.
+  définition taxe égal à
+    si applicable alors créance - créance * (1,0 / (1,0 + taux)) sinon 0 €
+  définition récupération égal à
+    résultat de Ordonnance_2025_1247_49.RécupérationTaxeImpayé avec {
+      -- date_appréciation: date_appréciation
+      -- événement: Cgi_272.Événement.CréanceDéfinitivementIrrécouvrable
+      -- facture_rectifiée: vrai
+      -- accord_des_parties: faux
+      -- constat_du_juge: faux
+      -- taxe: taxe }
+  définition code égal à
+    si applicable alors récupération.code
+    sinon Ordonnance_2025_1247_49.CodeApplicable.AucunCode
+  définition taxe_récupérable égal à
+    si applicable alors récupération.taxe_récupérable sinon 0 €
+  # 1, 5° : « pertes ou charges nettement précisées et que des événements en
+  # cours rendent probables »
+  définition perte_probable égal à
+    si applicable alors créance - taxe_récupérable sinon 0 €
 ```
 
 ### Tests
@@ -23126,4 +23187,49 @@ champ d'application TestTauxLimiteNonCouvert:
   assertion premier.couvert et premier.taux_limite = 0,0134
   assertion non sans_texte.couvert
   assertion non inversé.couvert et inversé.nombre_de_mois = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPerteProbableCréance:
+  résultat avant contenu PerteProbableCréance
+  résultat normal contenu PerteProbableCréance
+  résultat réduit contenu PerteProbableCréance
+  résultat sans_taxe contenu PerteProbableCréance
+  résultat au_centime contenu PerteProbableCréance
+  résultat veille_2027 contenu PerteProbableCréance
+  résultat r2027 contenu PerteProbableCréance
+  résultat grand contenu PerteProbableCréance
+
+champ d'application TestPerteProbableCréance:
+  définition avant égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2013-12-31| -- créance: 1 200 € -- taux: 0,2 }
+  définition normal égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance: 1 200 € -- taux: 0,2 }
+  définition réduit égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance: 1 055 € -- taux: 0,055 }
+  définition sans_taxe égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance: 999,99 € -- taux: 0,0 }
+  définition au_centime égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2025-12-31| -- créance: 100 € -- taux: 0,2 }
+  définition veille_2027 égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2026-12-31| -- créance: 1 200 € -- taux: 0,2 }
+  définition r2027 égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2027-01-01| -- créance: 1 200 € -- taux: 0,2 }
+  définition grand égal à résultat de PerteProbableCréance avec {
+    -- date_appréciation: |2027-12-31| -- créance: 30 000 000 € -- taux: 0,2 }
+  assertion non avant.applicable et avant.perte_probable = 0 €
+    et avant.code sous forme Ordonnance_2025_1247_49.CodeApplicable.AucunCode
+  assertion normal.taxe = 200 € et normal.taxe_récupérable = 200 €
+    et normal.perte_probable = 1 000 €
+  assertion normal.code sous forme
+    Ordonnance_2025_1247_49.CodeApplicable.CodeGénéralDesImpôts
+  assertion réduit.perte_probable = 1 000 €
+  assertion sans_taxe.taxe = 0 € et sans_taxe.perte_probable = 999,99 €
+  assertion au_centime.perte_probable = 83,33 € et au_centime.taxe = 16,67 €
+  assertion veille_2027.perte_probable = 1 000 €
+  assertion r2027.perte_probable = 1 000 €
+    et r2027.code sous forme
+      Ordonnance_2025_1247_49.CodeApplicable.CodeDesImpositionsSurLesBiensEtServices
+  assertion grand.taxe = 5 000 000 € et grand.perte_probable = 25 000 000 €
 ```
