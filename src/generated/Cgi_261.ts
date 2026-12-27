@@ -18,234 +18,282 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 63, 12, 63, 17, ["Code général des impôts, article 261"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 72, 12, 72, 18, ["Code général des impôts, article 261"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 73, 12, 73, 19, ["Code général des impôts, article 261"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 79, 12, 79, 22, ["Code général des impôts, article 261"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 80, 12, 80, 41, ["Code général des impôts, article 261"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 87, 12, 87, 18, ["Code général des impôts, article 261"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 88, 12, 88, 28, ["Code général des impôts, article 261"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 89, 12, 89, 26, ["Code général des impôts, article 261"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 105, 12, 105, 22, ["Code général des impôts, article 261"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 106, 12, 106, 30, ["Code général des impôts, article 261"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 107, 12, 107, 34, ["Code général des impôts, article 261"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 116, 12, 116, 29, ["Code général des impôts, article 261"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 124, 27, 124, 37, ["Texte applicable", "Code général des impôts, article 261"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 129, 22, 129, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 134, 22, 134, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 139, 22, 139, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 144, 22, 144, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 149, 22, 149, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 154, 22, 154, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 159, 22, 159, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 164, 22, 164, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 169, 22, 169, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 174, 22, 174, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 179, 22, 179, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 184, 22, 184, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 189, 22, 189, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 194, 22, 194, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 199, 22, 199, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 204, 22, 204, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 209, 22, 209, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 214, 22, 214, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 219, 22, 219, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 224, 22, 224, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 229, 22, 229, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 234, 22, 234, 39, ["Texte applicable", "Code général des impôts, article 261"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 238, 22, 238, 32, ["Texte applicable", "Code général des impôts, article 261"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 547, 5, 548, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 549, 28, 549, 31, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 554, 5, 555, 43, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 554, 10, 554, 15, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 559, 5, 560, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 561, 32, 561, 65, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 561, 37, 561, 42, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 566, 5, 570, 55, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 569, 11, 569, 38, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 570, 11, 570, 38, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 574, 5, 575, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 579, 5, 582, 75, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 579, 11, 579, 16, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 584, 5, 586, 29, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 588, 5, 589, 48, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 593, 5, 594, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 600, 5, 606, 16, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 600, 11, 600, 16, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 611, 36, 611, 41, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 612, 22, 612, 30, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 927, 36, 927, 41, ["Version du 2015-01-01 au 2015-06-06", "Code général des impôts, article 261"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 928, 22, 928, 30, ["Version du 2015-01-01 au 2015-06-06", "Code général des impôts, article 261"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1243, 36, 1243, 41, ["Version du 2015-06-06 au 2016-06-13", "Code général des impôts, article 261"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1244, 22, 1244, 30, ["Version du 2015-06-06 au 2016-06-13", "Code général des impôts, article 261"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1559, 36, 1559, 41, ["Version du 2016-06-13 au 2017-01-29", "Code général des impôts, article 261"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1560, 22, 1560, 30, ["Version du 2016-06-13 au 2017-01-29", "Code général des impôts, article 261"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1885, 36, 1885, 41, ["Version du 2017-01-29 au 2017-05-05", "Code général des impôts, article 261"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1886, 22, 1886, 30, ["Version du 2017-01-29 au 2017-05-05", "Code général des impôts, article 261"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2211, 36, 2211, 41, ["Version du 2017-05-05 au 2018-01-01", "Code général des impôts, article 261"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2212, 22, 2212, 30, ["Version du 2017-05-05 au 2018-01-01", "Code général des impôts, article 261"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2540, 36, 2540, 41, ["Version du 2018-01-01 au 2018-04-15", "Code général des impôts, article 261"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2541, 22, 2541, 30, ["Version du 2018-01-01 au 2018-04-15", "Code général des impôts, article 261"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2865, 36, 2865, 41, ["Version du 2018-04-15 au 2018-06-23", "Code général des impôts, article 261"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2866, 22, 2866, 30, ["Version du 2018-04-15 au 2018-06-23", "Code général des impôts, article 261"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3190, 36, 3190, 41, ["Version du 2018-06-23 au 2018-12-31", "Code général des impôts, article 261"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3191, 22, 3191, 30, ["Version du 2018-06-23 au 2018-12-31", "Code général des impôts, article 261"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3520, 36, 3520, 41, ["Version du 2018-12-31 au 2019-06-08", "Code général des impôts, article 261"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3521, 22, 3521, 30, ["Version du 2018-12-31 au 2019-06-08", "Code général des impôts, article 261"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3850, 36, 3850, 41, ["Version du 2019-06-08 au 2020-01-01", "Code général des impôts, article 261"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3851, 22, 3851, 30, ["Version du 2019-06-08 au 2020-01-01", "Code général des impôts, article 261"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4180, 36, 4180, 41, ["Version du 2020-01-01 au 2020-12-31", "Code général des impôts, article 261"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4181, 22, 4181, 30, ["Version du 2020-01-01 au 2020-12-31", "Code général des impôts, article 261"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4510, 36, 4510, 41, ["Version du 2020-12-31 au 2021-06-12", "Code général des impôts, article 261"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4511, 22, 4511, 30, ["Version du 2020-12-31 au 2021-06-12", "Code général des impôts, article 261"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4840, 36, 4840, 41, ["Version du 2021-06-12 au 2022-05-07", "Code général des impôts, article 261"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4841, 22, 4841, 30, ["Version du 2021-06-12 au 2022-05-07", "Code général des impôts, article 261"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5170, 36, 5170, 41, ["Version du 2022-05-07 au 2023-01-01", "Code général des impôts, article 261"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5171, 22, 5171, 30, ["Version du 2022-05-07 au 2023-01-01", "Code général des impôts, article 261"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5513, 36, 5513, 41, ["Version du 2023-01-01 au 2023-06-03", "Code général des impôts, article 261"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5514, 22, 5514, 30, ["Version du 2023-01-01 au 2023-06-03", "Code général des impôts, article 261"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5856, 36, 5856, 41, ["Version du 2023-06-03 au 2023-12-20", "Code général des impôts, article 261"])
-const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5857, 22, 5857, 30, ["Version du 2023-06-03 au 2023-12-20", "Code général des impôts, article 261"])
-const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6199, 36, 6199, 41, ["Version du 2023-12-20 au 2024-06-02", "Code général des impôts, article 261"])
-const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6200, 22, 6200, 30, ["Version du 2023-12-20 au 2024-06-02", "Code général des impôts, article 261"])
-const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6542, 36, 6542, 41, ["Version du 2024-06-02 au 2025-02-16", "Code général des impôts, article 261"])
-const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6543, 22, 6543, 30, ["Version du 2024-06-02 au 2025-02-16", "Code général des impôts, article 261"])
-const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6886, 36, 6886, 41, ["Version du 2025-02-16 au 2025-06-19", "Code général des impôts, article 261"])
-const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6887, 22, 6887, 30, ["Version du 2025-02-16 au 2025-06-19", "Code général des impôts, article 261"])
-const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7230, 36, 7230, 41, ["Version du 2025-06-19 au 2026-07-01", "Code général des impôts, article 261"])
-const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7231, 22, 7231, 30, ["Version du 2025-06-19 au 2026-07-01", "Code général des impôts, article 261"])
-const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7574, 36, 7574, 41, ["Version du 2026-07-01 au 2222-02-22", "Code général des impôts, article 261"])
-const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7575, 22, 7575, 30, ["Version du 2026-07-01 au 2222-02-22", "Code général des impôts, article 261"])
-const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7585, 5, 7586, 57, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
-const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7587, 32, 7587, 65, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
-const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7587, 37, 7587, 42, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
-const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7591, 5, 7592, 71, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
-const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7596, 5, 7596, 79, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
-const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7604, 12, 7604, 17, ["Tests", "Code général des impôts, article 261"])
-const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7608, 5, 7609, 52, ["Tests", "Code général des impôts, article 261"])
-const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7610, 3, 7610, 40, ["Tests", "Code général des impôts, article 261"])
-const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7614, 12, 7614, 14, ["Tests", "Code général des impôts, article 261"])
-const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7615, 12, 7615, 14, ["Tests", "Code général des impôts, article 261"])
-const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7616, 12, 7616, 14, ["Tests", "Code général des impôts, article 261"])
-const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7617, 12, 7617, 14, ["Tests", "Code général des impôts, article 261"])
-const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7618, 12, 7618, 14, ["Tests", "Code général des impôts, article 261"])
-const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7619, 12, 7619, 14, ["Tests", "Code général des impôts, article 261"])
-const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7620, 12, 7620, 14, ["Tests", "Code général des impôts, article 261"])
-const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7621, 12, 7621, 14, ["Tests", "Code général des impôts, article 261"])
-const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7622, 12, 7622, 14, ["Tests", "Code général des impôts, article 261"])
-const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7623, 12, 7623, 14, ["Tests", "Code général des impôts, article 261"])
-const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7624, 12, 7624, 15, ["Tests", "Code général des impôts, article 261"])
-const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7625, 12, 7625, 15, ["Tests", "Code général des impôts, article 261"])
-const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7626, 12, 7626, 15, ["Tests", "Code général des impôts, article 261"])
-const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7627, 12, 7627, 15, ["Tests", "Code général des impôts, article 261"])
-const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7628, 12, 7628, 15, ["Tests", "Code général des impôts, article 261"])
-const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7629, 12, 7629, 15, ["Tests", "Code général des impôts, article 261"])
-const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7630, 12, 7630, 15, ["Tests", "Code général des impôts, article 261"])
-const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7631, 12, 7631, 15, ["Tests", "Code général des impôts, article 261"])
-const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7632, 12, 7632, 15, ["Tests", "Code général des impôts, article 261"])
-const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7633, 12, 7633, 15, ["Tests", "Code général des impôts, article 261"])
-const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7634, 12, 7634, 15, ["Tests", "Code général des impôts, article 261"])
-const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7635, 12, 7635, 15, ["Tests", "Code général des impôts, article 261"])
-const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7636, 12, 7636, 18, ["Tests", "Code général des impôts, article 261"])
-const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7637, 12, 7637, 18, ["Tests", "Code général des impôts, article 261"])
-const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7638, 12, 7638, 17, ["Tests", "Code général des impôts, article 261"])
-const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7639, 12, 7639, 17, ["Tests", "Code général des impôts, article 261"])
-const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7643, 24, 7645, 45, ["Tests", "Code général des impôts, article 261"])
-const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7647, 24, 7649, 45, ["Tests", "Code général des impôts, article 261"])
-const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7651, 24, 7653, 45, ["Tests", "Code général des impôts, article 261"])
-const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7655, 24, 7657, 45, ["Tests", "Code général des impôts, article 261"])
-const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7659, 24, 7661, 45, ["Tests", "Code général des impôts, article 261"])
-const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7663, 24, 7665, 45, ["Tests", "Code général des impôts, article 261"])
-const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7667, 24, 7669, 45, ["Tests", "Code général des impôts, article 261"])
-const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7671, 24, 7673, 45, ["Tests", "Code général des impôts, article 261"])
-const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7675, 24, 7677, 45, ["Tests", "Code général des impôts, article 261"])
-const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7679, 24, 7681, 45, ["Tests", "Code général des impôts, article 261"])
-const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7683, 25, 7685, 45, ["Tests", "Code général des impôts, article 261"])
-const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7687, 25, 7689, 45, ["Tests", "Code général des impôts, article 261"])
-const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7691, 25, 7693, 45, ["Tests", "Code général des impôts, article 261"])
-const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7695, 25, 7697, 45, ["Tests", "Code général des impôts, article 261"])
-const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7699, 25, 7701, 45, ["Tests", "Code général des impôts, article 261"])
-const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7703, 25, 7705, 45, ["Tests", "Code général des impôts, article 261"])
-const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7707, 25, 7709, 45, ["Tests", "Code général des impôts, article 261"])
-const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7711, 25, 7713, 45, ["Tests", "Code général des impôts, article 261"])
-const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7715, 25, 7717, 45, ["Tests", "Code général des impôts, article 261"])
-const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7719, 25, 7721, 45, ["Tests", "Code général des impôts, article 261"])
-const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7723, 25, 7725, 45, ["Tests", "Code général des impôts, article 261"])
-const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7727, 25, 7729, 45, ["Tests", "Code général des impôts, article 261"])
-const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7731, 28, 7733, 45, ["Tests", "Code général des impôts, article 261"])
-const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7734, 28, 7736, 48, ["Tests", "Code général des impôts, article 261"])
-const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7737, 27, 7739, 40, ["Tests", "Code général des impôts, article 261"])
-const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7741, 27, 7743, 52, ["Tests", "Code général des impôts, article 261"])
-const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7744, 3, 7744, 47, ["Tests", "Code général des impôts, article 261"])
-const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7745, 3, 7745, 47, ["Tests", "Code général des impôts, article 261"])
-const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7746, 3, 7746, 47, ["Tests", "Code général des impôts, article 261"])
-const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7747, 3, 7747, 47, ["Tests", "Code général des impôts, article 261"])
-const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7748, 3, 7748, 47, ["Tests", "Code général des impôts, article 261"])
-const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7749, 3, 7749, 47, ["Tests", "Code général des impôts, article 261"])
-const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7750, 3, 7750, 47, ["Tests", "Code général des impôts, article 261"])
-const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7751, 3, 7751, 47, ["Tests", "Code général des impôts, article 261"])
-const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7752, 3, 7752, 47, ["Tests", "Code général des impôts, article 261"])
-const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7753, 3, 7753, 47, ["Tests", "Code général des impôts, article 261"])
-const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7754, 3, 7754, 49, ["Tests", "Code général des impôts, article 261"])
-const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7755, 3, 7755, 49, ["Tests", "Code général des impôts, article 261"])
-const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7756, 3, 7756, 49, ["Tests", "Code général des impôts, article 261"])
-const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7757, 3, 7757, 49, ["Tests", "Code général des impôts, article 261"])
-const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7758, 3, 7758, 49, ["Tests", "Code général des impôts, article 261"])
-const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7759, 3, 7759, 49, ["Tests", "Code général des impôts, article 261"])
-const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7760, 3, 7760, 49, ["Tests", "Code général des impôts, article 261"])
-const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7761, 3, 7761, 49, ["Tests", "Code général des impôts, article 261"])
-const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7762, 3, 7762, 49, ["Tests", "Code général des impôts, article 261"])
-const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7763, 3, 7763, 49, ["Tests", "Code général des impôts, article 261"])
-const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7764, 3, 7764, 49, ["Tests", "Code général des impôts, article 261"])
-const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7765, 3, 7765, 49, ["Tests", "Code général des impôts, article 261"])
-const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7766, 3, 7766, 59, ["Tests", "Code général des impôts, article 261"])
-const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7767, 3, 7767, 31, ["Tests", "Code général des impôts, article 261"])
-const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7768, 3, 7768, 52, ["Tests", "Code général des impôts, article 261"])
-const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7769, 3, 7769, 30, ["Tests", "Code général des impôts, article 261"])
-const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7773, 12, 7773, 16, ["Tests", "Code général des impôts, article 261"])
-const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7774, 12, 7774, 20, ["Tests", "Code général des impôts, article 261"])
-const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7777, 26, 7778, 74, ["Tests", "Code général des impôts, article 261"])
-const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7779, 30, 7780, 74, ["Tests", "Code général des impôts, article 261"])
-const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7781, 3, 7781, 32, ["Tests", "Code général des impôts, article 261"])
-const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7782, 3, 7782, 36, ["Tests", "Code général des impôts, article 261"])
-const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7786, 12, 7786, 19, ["Tests", "Code général des impôts, article 261"])
-const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7787, 12, 7787, 18, ["Tests", "Code général des impôts, article 261"])
-const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7788, 12, 7788, 17, ["Tests", "Code général des impôts, article 261"])
-const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7791, 29, 7793, 67, ["Tests", "Code général des impôts, article 261"])
-const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7794, 28, 7796, 67, ["Tests", "Code général des impôts, article 261"])
-const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7798, 27, 7800, 79, ["Tests", "Code général des impôts, article 261"])
-const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7801, 3, 7801, 79, ["Tests", "Code général des impôts, article 261"])
-const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7802, 3, 7802, 81, ["Tests", "Code général des impôts, article 261"])
-const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7803, 3, 7803, 52, ["Tests", "Code général des impôts, article 261"])
-const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7804, 3, 7804, 51, ["Tests", "Code général des impôts, article 261"])
-const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7808, 12, 7808, 17, ["Tests", "Code général des impôts, article 261"])
-const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7809, 12, 7809, 14, ["Tests", "Code général des impôts, article 261"])
-const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7810, 12, 7810, 16, ["Tests", "Code général des impôts, article 261"])
-const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7811, 12, 7811, 17, ["Tests", "Code général des impôts, article 261"])
-const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7812, 12, 7812, 20, ["Tests", "Code général des impôts, article 261"])
-const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7813, 12, 7813, 17, ["Tests", "Code général des impôts, article 261"])
-const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7816, 27, 7817, 96, ["Tests", "Code général des impôts, article 261"])
-const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7818, 24, 7819, 99, ["Tests", "Code général des impôts, article 261"])
-const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7820, 26, 7821, 99, ["Tests", "Code général des impôts, article 261"])
-const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7822, 27, 7823, 102, ["Tests", "Code général des impôts, article 261"])
-const $P210 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7824, 30, 7825, 98, ["Tests", "Code général des impôts, article 261"])
-const $P211 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7826, 27, 7827, 98, ["Tests", "Code général des impôts, article 261"])
-const $P212 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7828, 3, 7828, 22, ["Tests", "Code général des impôts, article 261"])
-const $P213 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7829, 3, 7829, 19, ["Tests", "Code général des impôts, article 261"])
-const $P214 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7830, 3, 7830, 21, ["Tests", "Code général des impôts, article 261"])
-const $P215 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7831, 3, 7831, 22, ["Tests", "Code général des impôts, article 261"])
-const $P216 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7832, 3, 7832, 25, ["Tests", "Code général des impôts, article 261"])
-const $P217 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7833, 3, 7833, 22, ["Tests", "Code général des impôts, article 261"])
-const $P218 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7839, 12, 7839, 21, ["Tests", "Code général des impôts, article 261"])
-const $P219 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7840, 12, 7840, 28, ["Tests", "Code général des impôts, article 261"])
-const $P220 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7841, 12, 7841, 17, ["Tests", "Code général des impôts, article 261"])
-const $P221 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7844, 31, 7850, 48, ["Tests", "Code général des impôts, article 261"])
-const $P222 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7851, 38, 7857, 48, ["Tests", "Code général des impôts, article 261"])
-const $P223 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7858, 27, 7864, 48, ["Tests", "Code général des impôts, article 261"])
-const $P224 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7865, 3, 7865, 77, ["Tests", "Code général des impôts, article 261"])
-const $P225 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7866, 3, 7866, 52, ["Tests", "Code général des impôts, article 261"])
-const $P226 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7867, 3, 7867, 56, ["Tests", "Code général des impôts, article 261"])
-const $P227 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7868, 3, 7868, 41, ["Tests", "Code général des impôts, article 261"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 83, 12, 83, 17, ["Code général des impôts, article 261"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 92, 12, 92, 18, ["Code général des impôts, article 261"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 93, 12, 93, 19, ["Code général des impôts, article 261"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 99, 12, 99, 22, ["Code général des impôts, article 261"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 100, 12, 100, 41, ["Code général des impôts, article 261"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 107, 12, 107, 18, ["Code général des impôts, article 261"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 108, 12, 108, 28, ["Code général des impôts, article 261"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 109, 12, 109, 26, ["Code général des impôts, article 261"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 125, 12, 125, 22, ["Code général des impôts, article 261"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 126, 12, 126, 30, ["Code général des impôts, article 261"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 127, 12, 127, 34, ["Code général des impôts, article 261"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 136, 12, 136, 29, ["Code général des impôts, article 261"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 160, 12, 160, 22, ["Code général des impôts, article 261"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 161, 12, 161, 20, ["Code général des impôts, article 261"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 188, 12, 188, 22, ["Code général des impôts, article 261"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 189, 12, 189, 19, ["Code général des impôts, article 261"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 197, 27, 197, 37, ["Texte applicable", "Code général des impôts, article 261"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 202, 22, 202, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 207, 22, 207, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 212, 22, 212, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 217, 22, 217, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 222, 22, 222, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 227, 22, 227, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 232, 22, 232, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 237, 22, 237, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 242, 22, 242, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 247, 22, 247, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 252, 22, 252, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 257, 22, 257, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 262, 22, 262, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 267, 22, 267, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 272, 22, 272, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 277, 22, 277, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 282, 22, 282, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 287, 22, 287, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 292, 22, 292, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 297, 22, 297, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 302, 22, 302, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 307, 22, 307, 39, ["Texte applicable", "Code général des impôts, article 261"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 311, 22, 311, 32, ["Texte applicable", "Code général des impôts, article 261"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 620, 5, 621, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 622, 28, 622, 31, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 627, 5, 628, 43, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 627, 10, 627, 15, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 632, 5, 633, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 634, 32, 634, 65, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 634, 37, 634, 42, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 639, 5, 643, 55, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 642, 11, 642, 38, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 643, 11, 643, 38, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 647, 5, 648, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 652, 5, 655, 75, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 652, 11, 652, 16, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 657, 5, 659, 29, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 661, 5, 662, 48, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 666, 5, 667, 57, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 673, 5, 679, 16, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 673, 11, 673, 16, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 684, 36, 684, 41, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 685, 22, 685, 30, ["Version du 2013-07-24 au 2015-01-01", "Code général des impôts, article 261"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1000, 36, 1000, 41, ["Version du 2015-01-01 au 2015-06-06", "Code général des impôts, article 261"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1001, 22, 1001, 30, ["Version du 2015-01-01 au 2015-06-06", "Code général des impôts, article 261"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1316, 36, 1316, 41, ["Version du 2015-06-06 au 2016-06-13", "Code général des impôts, article 261"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1317, 22, 1317, 30, ["Version du 2015-06-06 au 2016-06-13", "Code général des impôts, article 261"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1632, 36, 1632, 41, ["Version du 2016-06-13 au 2017-01-29", "Code général des impôts, article 261"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1633, 22, 1633, 30, ["Version du 2016-06-13 au 2017-01-29", "Code général des impôts, article 261"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1958, 36, 1958, 41, ["Version du 2017-01-29 au 2017-05-05", "Code général des impôts, article 261"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 1959, 22, 1959, 30, ["Version du 2017-01-29 au 2017-05-05", "Code général des impôts, article 261"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2284, 36, 2284, 41, ["Version du 2017-05-05 au 2018-01-01", "Code général des impôts, article 261"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2285, 22, 2285, 30, ["Version du 2017-05-05 au 2018-01-01", "Code général des impôts, article 261"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2613, 36, 2613, 41, ["Version du 2018-01-01 au 2018-04-15", "Code général des impôts, article 261"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2614, 22, 2614, 30, ["Version du 2018-01-01 au 2018-04-15", "Code général des impôts, article 261"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2938, 36, 2938, 41, ["Version du 2018-04-15 au 2018-06-23", "Code général des impôts, article 261"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 2939, 22, 2939, 30, ["Version du 2018-04-15 au 2018-06-23", "Code général des impôts, article 261"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3263, 36, 3263, 41, ["Version du 2018-06-23 au 2018-12-31", "Code général des impôts, article 261"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3264, 22, 3264, 30, ["Version du 2018-06-23 au 2018-12-31", "Code général des impôts, article 261"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3593, 36, 3593, 41, ["Version du 2018-12-31 au 2019-06-08", "Code général des impôts, article 261"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3594, 22, 3594, 30, ["Version du 2018-12-31 au 2019-06-08", "Code général des impôts, article 261"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3923, 36, 3923, 41, ["Version du 2019-06-08 au 2020-01-01", "Code général des impôts, article 261"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 3924, 22, 3924, 30, ["Version du 2019-06-08 au 2020-01-01", "Code général des impôts, article 261"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4253, 36, 4253, 41, ["Version du 2020-01-01 au 2020-12-31", "Code général des impôts, article 261"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4254, 22, 4254, 30, ["Version du 2020-01-01 au 2020-12-31", "Code général des impôts, article 261"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4583, 36, 4583, 41, ["Version du 2020-12-31 au 2021-06-12", "Code général des impôts, article 261"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4584, 22, 4584, 30, ["Version du 2020-12-31 au 2021-06-12", "Code général des impôts, article 261"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4913, 36, 4913, 41, ["Version du 2021-06-12 au 2022-05-07", "Code général des impôts, article 261"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 4914, 22, 4914, 30, ["Version du 2021-06-12 au 2022-05-07", "Code général des impôts, article 261"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5243, 36, 5243, 41, ["Version du 2022-05-07 au 2023-01-01", "Code général des impôts, article 261"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5244, 22, 5244, 30, ["Version du 2022-05-07 au 2023-01-01", "Code général des impôts, article 261"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5586, 36, 5586, 41, ["Version du 2023-01-01 au 2023-06-03", "Code général des impôts, article 261"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5587, 22, 5587, 30, ["Version du 2023-01-01 au 2023-06-03", "Code général des impôts, article 261"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5929, 36, 5929, 41, ["Version du 2023-06-03 au 2023-12-20", "Code général des impôts, article 261"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 5930, 22, 5930, 30, ["Version du 2023-06-03 au 2023-12-20", "Code général des impôts, article 261"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6272, 36, 6272, 41, ["Version du 2023-12-20 au 2024-06-02", "Code général des impôts, article 261"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6273, 22, 6273, 30, ["Version du 2023-12-20 au 2024-06-02", "Code général des impôts, article 261"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6615, 36, 6615, 41, ["Version du 2024-06-02 au 2025-02-16", "Code général des impôts, article 261"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6616, 22, 6616, 30, ["Version du 2024-06-02 au 2025-02-16", "Code général des impôts, article 261"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6959, 36, 6959, 41, ["Version du 2025-02-16 au 2025-06-19", "Code général des impôts, article 261"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 6960, 22, 6960, 30, ["Version du 2025-02-16 au 2025-06-19", "Code général des impôts, article 261"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7303, 36, 7303, 41, ["Version du 2025-06-19 au 2026-07-01", "Code général des impôts, article 261"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7304, 22, 7304, 30, ["Version du 2025-06-19 au 2026-07-01", "Code général des impôts, article 261"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7647, 36, 7647, 41, ["Version du 2026-07-01 au 2222-02-22", "Code général des impôts, article 261"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7648, 22, 7648, 30, ["Version du 2026-07-01 au 2222-02-22", "Code général des impôts, article 261"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7658, 5, 7659, 57, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7660, 32, 7660, 65, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7660, 37, 7660, 42, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7664, 5, 7665, 71, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7669, 5, 7669, 79, ["Formation professionnelle continue et service universel postal (4, 4°, a et 11°)", "Code général des impôts, article 261"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7682, 5, 7683, 57, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7684, 32, 7684, 65, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7684, 37, 7684, 42, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7686, 5, 7699, 28, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7686, 11, 7686, 16, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7706, 5, 7710, 30, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7708, 21, 7708, 38, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7714, 5, 7715, 57, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7716, 32, 7716, 65, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7716, 37, 7716, 42, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7721, 5, 7724, 44, ["Soins et enseignement (4, 1° et 4°)", "Code général des impôts, article 261"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7732, 12, 7732, 17, ["Tests", "Code général des impôts, article 261"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7736, 5, 7737, 52, ["Tests", "Code général des impôts, article 261"])
+const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7738, 3, 7738, 40, ["Tests", "Code général des impôts, article 261"])
+const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7742, 12, 7742, 14, ["Tests", "Code général des impôts, article 261"])
+const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7743, 12, 7743, 14, ["Tests", "Code général des impôts, article 261"])
+const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7744, 12, 7744, 14, ["Tests", "Code général des impôts, article 261"])
+const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7745, 12, 7745, 14, ["Tests", "Code général des impôts, article 261"])
+const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7746, 12, 7746, 14, ["Tests", "Code général des impôts, article 261"])
+const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7747, 12, 7747, 14, ["Tests", "Code général des impôts, article 261"])
+const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7748, 12, 7748, 14, ["Tests", "Code général des impôts, article 261"])
+const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7749, 12, 7749, 14, ["Tests", "Code général des impôts, article 261"])
+const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7750, 12, 7750, 14, ["Tests", "Code général des impôts, article 261"])
+const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7751, 12, 7751, 14, ["Tests", "Code général des impôts, article 261"])
+const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7752, 12, 7752, 15, ["Tests", "Code général des impôts, article 261"])
+const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7753, 12, 7753, 15, ["Tests", "Code général des impôts, article 261"])
+const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7754, 12, 7754, 15, ["Tests", "Code général des impôts, article 261"])
+const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7755, 12, 7755, 15, ["Tests", "Code général des impôts, article 261"])
+const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7756, 12, 7756, 15, ["Tests", "Code général des impôts, article 261"])
+const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7757, 12, 7757, 15, ["Tests", "Code général des impôts, article 261"])
+const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7758, 12, 7758, 15, ["Tests", "Code général des impôts, article 261"])
+const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7759, 12, 7759, 15, ["Tests", "Code général des impôts, article 261"])
+const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7760, 12, 7760, 15, ["Tests", "Code général des impôts, article 261"])
+const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7761, 12, 7761, 15, ["Tests", "Code général des impôts, article 261"])
+const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7762, 12, 7762, 15, ["Tests", "Code général des impôts, article 261"])
+const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7763, 12, 7763, 15, ["Tests", "Code général des impôts, article 261"])
+const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7764, 12, 7764, 18, ["Tests", "Code général des impôts, article 261"])
+const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7765, 12, 7765, 18, ["Tests", "Code général des impôts, article 261"])
+const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7766, 12, 7766, 17, ["Tests", "Code général des impôts, article 261"])
+const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7767, 12, 7767, 17, ["Tests", "Code général des impôts, article 261"])
+const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7771, 24, 7773, 45, ["Tests", "Code général des impôts, article 261"])
+const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7775, 24, 7777, 45, ["Tests", "Code général des impôts, article 261"])
+const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7779, 24, 7781, 45, ["Tests", "Code général des impôts, article 261"])
+const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7783, 24, 7785, 45, ["Tests", "Code général des impôts, article 261"])
+const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7787, 24, 7789, 45, ["Tests", "Code général des impôts, article 261"])
+const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7791, 24, 7793, 45, ["Tests", "Code général des impôts, article 261"])
+const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7795, 24, 7797, 45, ["Tests", "Code général des impôts, article 261"])
+const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7799, 24, 7801, 45, ["Tests", "Code général des impôts, article 261"])
+const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7803, 24, 7805, 45, ["Tests", "Code général des impôts, article 261"])
+const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7807, 24, 7809, 45, ["Tests", "Code général des impôts, article 261"])
+const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7811, 25, 7813, 45, ["Tests", "Code général des impôts, article 261"])
+const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7815, 25, 7817, 45, ["Tests", "Code général des impôts, article 261"])
+const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7819, 25, 7821, 45, ["Tests", "Code général des impôts, article 261"])
+const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7823, 25, 7825, 45, ["Tests", "Code général des impôts, article 261"])
+const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7827, 25, 7829, 45, ["Tests", "Code général des impôts, article 261"])
+const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7831, 25, 7833, 45, ["Tests", "Code général des impôts, article 261"])
+const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7835, 25, 7837, 45, ["Tests", "Code général des impôts, article 261"])
+const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7839, 25, 7841, 45, ["Tests", "Code général des impôts, article 261"])
+const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7843, 25, 7845, 45, ["Tests", "Code général des impôts, article 261"])
+const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7847, 25, 7849, 45, ["Tests", "Code général des impôts, article 261"])
+const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7851, 25, 7853, 45, ["Tests", "Code général des impôts, article 261"])
+const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7855, 25, 7857, 45, ["Tests", "Code général des impôts, article 261"])
+const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7859, 28, 7861, 45, ["Tests", "Code général des impôts, article 261"])
+const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7862, 28, 7864, 48, ["Tests", "Code général des impôts, article 261"])
+const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7865, 27, 7867, 40, ["Tests", "Code général des impôts, article 261"])
+const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7869, 27, 7871, 52, ["Tests", "Code général des impôts, article 261"])
+const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7872, 3, 7872, 47, ["Tests", "Code général des impôts, article 261"])
+const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7873, 3, 7873, 47, ["Tests", "Code général des impôts, article 261"])
+const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7874, 3, 7874, 47, ["Tests", "Code général des impôts, article 261"])
+const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7875, 3, 7875, 47, ["Tests", "Code général des impôts, article 261"])
+const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7876, 3, 7876, 47, ["Tests", "Code général des impôts, article 261"])
+const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7877, 3, 7877, 47, ["Tests", "Code général des impôts, article 261"])
+const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7878, 3, 7878, 47, ["Tests", "Code général des impôts, article 261"])
+const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7879, 3, 7879, 47, ["Tests", "Code général des impôts, article 261"])
+const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7880, 3, 7880, 47, ["Tests", "Code général des impôts, article 261"])
+const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7881, 3, 7881, 47, ["Tests", "Code général des impôts, article 261"])
+const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7882, 3, 7882, 49, ["Tests", "Code général des impôts, article 261"])
+const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7883, 3, 7883, 49, ["Tests", "Code général des impôts, article 261"])
+const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7884, 3, 7884, 49, ["Tests", "Code général des impôts, article 261"])
+const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7885, 3, 7885, 49, ["Tests", "Code général des impôts, article 261"])
+const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7886, 3, 7886, 49, ["Tests", "Code général des impôts, article 261"])
+const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7887, 3, 7887, 49, ["Tests", "Code général des impôts, article 261"])
+const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7888, 3, 7888, 49, ["Tests", "Code général des impôts, article 261"])
+const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7889, 3, 7889, 49, ["Tests", "Code général des impôts, article 261"])
+const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7890, 3, 7890, 49, ["Tests", "Code général des impôts, article 261"])
+const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7891, 3, 7891, 49, ["Tests", "Code général des impôts, article 261"])
+const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7892, 3, 7892, 49, ["Tests", "Code général des impôts, article 261"])
+const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7893, 3, 7893, 49, ["Tests", "Code général des impôts, article 261"])
+const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7894, 3, 7894, 59, ["Tests", "Code général des impôts, article 261"])
+const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7895, 3, 7895, 31, ["Tests", "Code général des impôts, article 261"])
+const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7896, 3, 7896, 52, ["Tests", "Code général des impôts, article 261"])
+const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7897, 3, 7897, 30, ["Tests", "Code général des impôts, article 261"])
+const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7901, 12, 7901, 16, ["Tests", "Code général des impôts, article 261"])
+const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7902, 12, 7902, 20, ["Tests", "Code général des impôts, article 261"])
+const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7905, 26, 7906, 74, ["Tests", "Code général des impôts, article 261"])
+const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7907, 30, 7908, 74, ["Tests", "Code général des impôts, article 261"])
+const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7909, 3, 7909, 32, ["Tests", "Code général des impôts, article 261"])
+const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7910, 3, 7910, 36, ["Tests", "Code général des impôts, article 261"])
+const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7914, 12, 7914, 19, ["Tests", "Code général des impôts, article 261"])
+const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7915, 12, 7915, 18, ["Tests", "Code général des impôts, article 261"])
+const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7916, 12, 7916, 17, ["Tests", "Code général des impôts, article 261"])
+const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7919, 29, 7921, 67, ["Tests", "Code général des impôts, article 261"])
+const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7922, 28, 7924, 67, ["Tests", "Code général des impôts, article 261"])
+const $P210 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7926, 27, 7928, 79, ["Tests", "Code général des impôts, article 261"])
+const $P211 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7929, 3, 7929, 79, ["Tests", "Code général des impôts, article 261"])
+const $P212 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7930, 3, 7930, 81, ["Tests", "Code général des impôts, article 261"])
+const $P213 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7931, 3, 7931, 52, ["Tests", "Code général des impôts, article 261"])
+const $P214 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7932, 3, 7932, 51, ["Tests", "Code général des impôts, article 261"])
+const $P215 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7936, 12, 7936, 17, ["Tests", "Code général des impôts, article 261"])
+const $P216 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7937, 12, 7937, 14, ["Tests", "Code général des impôts, article 261"])
+const $P217 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7938, 12, 7938, 16, ["Tests", "Code général des impôts, article 261"])
+const $P218 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7939, 12, 7939, 17, ["Tests", "Code général des impôts, article 261"])
+const $P219 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7940, 12, 7940, 20, ["Tests", "Code général des impôts, article 261"])
+const $P220 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7941, 12, 7941, 17, ["Tests", "Code général des impôts, article 261"])
+const $P221 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7944, 27, 7945, 96, ["Tests", "Code général des impôts, article 261"])
+const $P222 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7946, 24, 7947, 99, ["Tests", "Code général des impôts, article 261"])
+const $P223 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7948, 26, 7949, 99, ["Tests", "Code général des impôts, article 261"])
+const $P224 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7950, 27, 7951, 102, ["Tests", "Code général des impôts, article 261"])
+const $P225 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7952, 30, 7953, 98, ["Tests", "Code général des impôts, article 261"])
+const $P226 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7954, 27, 7955, 98, ["Tests", "Code général des impôts, article 261"])
+const $P227 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7956, 3, 7956, 22, ["Tests", "Code général des impôts, article 261"])
+const $P228 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7957, 3, 7957, 19, ["Tests", "Code général des impôts, article 261"])
+const $P229 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7958, 3, 7958, 21, ["Tests", "Code général des impôts, article 261"])
+const $P230 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7959, 3, 7959, 22, ["Tests", "Code général des impôts, article 261"])
+const $P231 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7960, 3, 7960, 25, ["Tests", "Code général des impôts, article 261"])
+const $P232 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7961, 3, 7961, 22, ["Tests", "Code général des impôts, article 261"])
+const $P233 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7967, 12, 7967, 21, ["Tests", "Code général des impôts, article 261"])
+const $P234 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7968, 12, 7968, 28, ["Tests", "Code général des impôts, article 261"])
+const $P235 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7969, 12, 7969, 17, ["Tests", "Code général des impôts, article 261"])
+const $P236 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7972, 31, 7978, 48, ["Tests", "Code général des impôts, article 261"])
+const $P237 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7979, 38, 7985, 48, ["Tests", "Code général des impôts, article 261"])
+const $P238 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7986, 27, 7992, 48, ["Tests", "Code général des impôts, article 261"])
+const $P239 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7993, 3, 7993, 77, ["Tests", "Code général des impôts, article 261"])
+const $P240 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7994, 3, 7994, 52, ["Tests", "Code général des impôts, article 261"])
+const $P241 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7995, 3, 7995, 56, ["Tests", "Code général des impôts, article 261"])
+const $P242 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 7996, 3, 7996, 41, ["Tests", "Code général des impôts, article 261"])
+const $P243 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8002, 12, 8002, 21, ["Tests", "Code général des impôts, article 261"])
+const $P244 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8003, 12, 8003, 27, ["Tests", "Code général des impôts, article 261"])
+const $P245 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8004, 12, 8004, 27, ["Tests", "Code général des impôts, article 261"])
+const $P246 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8005, 12, 8005, 25, ["Tests", "Code général des impôts, article 261"])
+const $P247 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8006, 12, 8006, 17, ["Tests", "Code général des impôts, article 261"])
+const $P248 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8007, 12, 8007, 17, ["Tests", "Code général des impôts, article 261"])
+const $P249 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8008, 12, 8008, 24, ["Tests", "Code général des impôts, article 261"])
+const $P250 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8009, 12, 8009, 27, ["Tests", "Code général des impôts, article 261"])
+const $P251 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8010, 12, 8010, 36, ["Tests", "Code général des impôts, article 261"])
+const $P252 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8011, 12, 8011, 26, ["Tests", "Code général des impôts, article 261"])
+const $P253 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8012, 12, 8012, 19, ["Tests", "Code général des impôts, article 261"])
+const $P254 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8015, 31, 8017, 63, ["Tests", "Code général des impôts, article 261"])
+const $P255 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8018, 37, 8019, 76, ["Tests", "Code général des impôts, article 261"])
+const $P256 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8020, 37, 8021, 76, ["Tests", "Code général des impôts, article 261"])
+const $P257 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8022, 35, 8023, 86, ["Tests", "Code général des impôts, article 261"])
+const $P258 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8024, 27, 8025, 80, ["Tests", "Code général des impôts, article 261"])
+const $P259 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8026, 27, 8028, 63, ["Tests", "Code général des impôts, article 261"])
+const $P260 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8029, 34, 8032, 67, ["Tests", "Code général des impôts, article 261"])
+const $P261 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8033, 37, 8036, 67, ["Tests", "Code général des impôts, article 261"])
+const $P262 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8037, 46, 8040, 67, ["Tests", "Code général des impôts, article 261"])
+const $P263 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8041, 36, 8044, 67, ["Tests", "Code général des impôts, article 261"])
+const $P264 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8048, 29, 8050, 65, ["Tests", "Code général des impôts, article 261"])
+const $P265 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8051, 3, 8051, 22, ["Tests", "Code général des impôts, article 261"])
+const $P266 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8052, 3, 8052, 32, ["Tests", "Code général des impôts, article 261"])
+const $P267 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8053, 3, 8053, 28, ["Tests", "Code général des impôts, article 261"])
+const $P268 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8054, 3, 8054, 26, ["Tests", "Code général des impôts, article 261"])
+const $P269 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8055, 3, 8055, 22, ["Tests", "Code général des impôts, article 261"])
+const $P270 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8056, 3, 8056, 22, ["Tests", "Code général des impôts, article 261"])
+const $P271 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8057, 3, 8057, 25, ["Tests", "Code général des impôts, article 261"])
+const $P272 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8058, 3, 8058, 32, ["Tests", "Code général des impôts, article 261"])
+const $P273 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8059, 3, 8059, 37, ["Tests", "Code général des impôts, article 261"])
+const $P274 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8060, 3, 8060, 31, ["Tests", "Code général des impôts, article 261"])
+const $P275 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr", 8061, 3, 8061, 20, ["Tests", "Code général des impôts, article 261"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -297,6 +345,40 @@ export const Texte = {
   Cgi261_2026_07_01: (v: R.Unit): Texte => R.inj("Cgi261_2026_07_01", v, 22),
 } as const
 
+export type Praticien =
+  | R.Enum<"ProfessionMedicaleOuParamedicale", R.Unit>
+  | R.Enum<"Pharmacien", R.Unit>
+  | R.Enum<"Osteopathe", R.Unit>
+  | R.Enum<"Chiropracteur", R.Unit>
+  | R.Enum<"Psychologue", R.Unit>
+  | R.Enum<"Psychotherapeute", R.Unit>
+  | R.Enum<"PsychanalysteDiplome", R.Unit>
+  | R.Enum<"AutrePraticien", R.Unit>;
+export const Praticien = {
+  ProfessionMedicaleOuParamedicale: (v: R.Unit): Praticien => R.inj("ProfessionMedicaleOuParamedicale", v, 0),
+  Pharmacien: (v: R.Unit): Praticien => R.inj("Pharmacien", v, 1),
+  Osteopathe: (v: R.Unit): Praticien => R.inj("Osteopathe", v, 2),
+  Chiropracteur: (v: R.Unit): Praticien => R.inj("Chiropracteur", v, 3),
+  Psychologue: (v: R.Unit): Praticien => R.inj("Psychologue", v, 4),
+  Psychotherapeute: (v: R.Unit): Praticien => R.inj("Psychotherapeute", v, 5),
+  PsychanalysteDiplome: (v: R.Unit): Praticien => R.inj("PsychanalysteDiplome", v, 6),
+  AutrePraticien: (v: R.Unit): Praticien => R.inj("AutrePraticien", v, 7),
+} as const
+
+export type Enseignement =
+  | R.Enum<"PrimaireSecondaireOuSuperieur", R.Unit>
+  | R.Enum<"Universitaire", R.Unit>
+  | R.Enum<"Agricole", R.Unit>
+  | R.Enum<"ADistance", R.Unit>
+  | R.Enum<"CoursOuLecons", R.Unit>;
+export const Enseignement = {
+  PrimaireSecondaireOuSuperieur: (v: R.Unit): Enseignement => R.inj("PrimaireSecondaireOuSuperieur", v, 0),
+  Universitaire: (v: R.Unit): Enseignement => R.inj("Universitaire", v, 1),
+  Agricole: (v: R.Unit): Enseignement => R.inj("Agricole", v, 2),
+  ADistance: (v: R.Unit): Enseignement => R.inj("ADistance", v, 3),
+  CoursOuLecons: (v: R.Unit): Enseignement => R.inj("CoursOuLecons", v, 4),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
@@ -325,6 +407,16 @@ export interface ExonerationsDuQuatre {
 
 export interface DirigeantsRemunerables {
   readonly nombreDirigeants: R.Integer;
+}
+
+export interface SoinsAuxPersonnes {
+  readonly applicable: boolean;
+  readonly exoneres: boolean;
+}
+
+export interface ExonerationDeLEnseignement {
+  readonly applicable: boolean;
+  readonly exonere: boolean;
 }
 
 export interface TestAvant {
@@ -386,6 +478,20 @@ export interface TestExonerationsDuQuatre {
   readonly avant: ExonerationsDuQuatre;
 }
 
+export interface TestSoinsEtEnseignement {
+  readonly infirmier: boolean;
+  readonly pharmacien2019: boolean;
+  readonly pharmacien2020: boolean;
+  readonly psychanalyste: boolean;
+  readonly autre: boolean;
+  readonly avant: boolean;
+  readonly ecolePrivee: boolean;
+  readonly ecoleNonVisee: boolean;
+  readonly leconsPersonnePhysique: boolean;
+  readonly leconsSociete: boolean;
+  readonly en2027: boolean;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -419,6 +525,18 @@ export interface DirigeantsRemunerablesIn {
   readonly ressourcesMoyennesIn: R.Money;
 }
 
+export interface SoinsAuxPersonnesIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly praticienIn: Praticien;
+}
+
+export interface ExonerationDeLEnseignementIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly enseignementIn: Enseignement;
+  readonly etablissementViseIn: boolean;
+  readonly personnePhysiqueRemunereeParSesElevesIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
@@ -437,7 +555,10 @@ export interface TestDirigeantsIn {
 export interface TestExonerationsDuQuatreIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227];
+export interface TestSoinsEtEnseignementIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -470,13 +591,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2222, 2, 22)) >= 0)) {
-    texte111111111111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[35]] as const);
+    texte111111111111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[39]] as const);
   } else {
      texte111111111111 = R.absent;
   }
   if (texte111111111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 7, 1)) >= 0)) {
-      texte11111111111__1 = R.present([R.inj("Cgi261_2026_07_01", R.UNIT, 22), loc[34]] as const);
+      texte11111111111__1 = R.present([R.inj("Cgi261_2026_07_01", R.UNIT, 22), loc[38]] as const);
     } else {
        texte11111111111__1 = R.absent;
     }
@@ -487,7 +608,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 6, 19)) >= 0)) {
-      texte11111111111 = R.present([R.inj("Cgi261_2025_06_19", R.UNIT, 21), loc[33]] as const);
+      texte11111111111 = R.present([R.inj("Cgi261_2025_06_19", R.UNIT, 21), loc[37]] as const);
     } else {
        texte11111111111 = R.absent;
     }
@@ -498,7 +619,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 2, 16)) >= 0)) {
-      texte1111111111__1 = R.present([R.inj("Cgi261_2025_02_16", R.UNIT, 20), loc[32]] as const);
+      texte1111111111__1 = R.present([R.inj("Cgi261_2025_02_16", R.UNIT, 20), loc[36]] as const);
     } else {
        texte1111111111__1 = R.absent;
     }
@@ -509,7 +630,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2024, 6, 2)) >= 0)) {
-      texte1111111111 = R.present([R.inj("Cgi261_2024_06_02", R.UNIT, 19), loc[31]] as const);
+      texte1111111111 = R.present([R.inj("Cgi261_2024_06_02", R.UNIT, 19), loc[35]] as const);
     } else {
        texte1111111111 = R.absent;
     }
@@ -520,7 +641,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 12, 20)) >= 0)) {
-      texte111111111__1 = R.present([R.inj("Cgi261_2023_12_20", R.UNIT, 18), loc[30]] as const);
+      texte111111111__1 = R.present([R.inj("Cgi261_2023_12_20", R.UNIT, 18), loc[34]] as const);
     } else {
        texte111111111__1 = R.absent;
     }
@@ -531,7 +652,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 6, 3)) >= 0)) {
-      texte111111111 = R.present([R.inj("Cgi261_2023_06_03", R.UNIT, 17), loc[29]] as const);
+      texte111111111 = R.present([R.inj("Cgi261_2023_06_03", R.UNIT, 17), loc[33]] as const);
     } else {
        texte111111111 = R.absent;
     }
@@ -542,7 +663,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 1, 1)) >= 0)) {
-      texte11111111__1 = R.present([R.inj("Cgi261_2023_01_01", R.UNIT, 16), loc[28]] as const);
+      texte11111111__1 = R.present([R.inj("Cgi261_2023_01_01", R.UNIT, 16), loc[32]] as const);
     } else {
        texte11111111__1 = R.absent;
     }
@@ -553,7 +674,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 5, 7)) >= 0)) {
-      texte11111111 = R.present([R.inj("Cgi261_2022_05_07", R.UNIT, 15), loc[27]] as const);
+      texte11111111 = R.present([R.inj("Cgi261_2022_05_07", R.UNIT, 15), loc[31]] as const);
     } else {
        texte11111111 = R.absent;
     }
@@ -564,7 +685,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 6, 12)) >= 0)) {
-      texte1111111__1 = R.present([R.inj("Cgi261_2021_06_12", R.UNIT, 14), loc[26]] as const);
+      texte1111111__1 = R.present([R.inj("Cgi261_2021_06_12", R.UNIT, 14), loc[30]] as const);
     } else {
        texte1111111__1 = R.absent;
     }
@@ -575,7 +696,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
-      texte1111111 = R.present([R.inj("Cgi261_2020_12_31", R.UNIT, 13), loc[25]] as const);
+      texte1111111 = R.present([R.inj("Cgi261_2020_12_31", R.UNIT, 13), loc[29]] as const);
     } else {
        texte1111111 = R.absent;
     }
@@ -586,7 +707,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-      texte111111__1 = R.present([R.inj("Cgi261_2020_01_01", R.UNIT, 12), loc[24]] as const);
+      texte111111__1 = R.present([R.inj("Cgi261_2020_01_01", R.UNIT, 12), loc[28]] as const);
     } else {
        texte111111__1 = R.absent;
     }
@@ -597,7 +718,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 6, 8)) >= 0)) {
-      texte111111 = R.present([R.inj("Cgi261_2019_06_08", R.UNIT, 11), loc[23]] as const);
+      texte111111 = R.present([R.inj("Cgi261_2019_06_08", R.UNIT, 11), loc[27]] as const);
     } else {
        texte111111 = R.absent;
     }
@@ -608,7 +729,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 12, 31)) >= 0)) {
-      texte11111__1 = R.present([R.inj("Cgi261_2018_12_31", R.UNIT, 10), loc[22]] as const);
+      texte11111__1 = R.present([R.inj("Cgi261_2018_12_31", R.UNIT, 10), loc[26]] as const);
     } else {
        texte11111__1 = R.absent;
     }
@@ -619,7 +740,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 6, 23)) >= 0)) {
-      texte11111 = R.present([R.inj("Cgi261_2018_06_23", R.UNIT, 9), loc[21]] as const);
+      texte11111 = R.present([R.inj("Cgi261_2018_06_23", R.UNIT, 9), loc[25]] as const);
     } else {
        texte11111 = R.absent;
     }
@@ -630,7 +751,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 4, 15)) >= 0)) {
-      texte1111__1 = R.present([R.inj("Cgi261_2018_04_15", R.UNIT, 8), loc[20]] as const);
+      texte1111__1 = R.present([R.inj("Cgi261_2018_04_15", R.UNIT, 8), loc[24]] as const);
     } else {
        texte1111__1 = R.absent;
     }
@@ -641,7 +762,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
-      texte1111 = R.present([R.inj("Cgi261_2018_01_01", R.UNIT, 7), loc[19]] as const);
+      texte1111 = R.present([R.inj("Cgi261_2018_01_01", R.UNIT, 7), loc[23]] as const);
     } else {
        texte1111 = R.absent;
     }
@@ -652,7 +773,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2017, 5, 5)) >= 0)) {
-      texte111__1 = R.present([R.inj("Cgi261_2017_05_05", R.UNIT, 6), loc[18]] as const);
+      texte111__1 = R.present([R.inj("Cgi261_2017_05_05", R.UNIT, 6), loc[22]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -663,7 +784,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2017, 1, 29)) >= 0)) {
-      texte111 = R.present([R.inj("Cgi261_2017_01_29", R.UNIT, 5), loc[17]] as const);
+      texte111 = R.present([R.inj("Cgi261_2017_01_29", R.UNIT, 5), loc[21]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -674,7 +795,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2016, 6, 13)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgi261_2016_06_13", R.UNIT, 4), loc[16]] as const);
+      texte11__1 = R.present([R.inj("Cgi261_2016_06_13", R.UNIT, 4), loc[20]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -685,7 +806,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2015, 6, 6)) >= 0)) {
-      texte11 = R.present([R.inj("Cgi261_2015_06_06", R.UNIT, 3), loc[15]] as const);
+      texte11 = R.present([R.inj("Cgi261_2015_06_06", R.UNIT, 3), loc[19]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -696,7 +817,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2015, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi261_2015_01_01", R.UNIT, 2), loc[14]] as const);
+      texte1__1 = R.present([R.inj("Cgi261_2015_01_01", R.UNIT, 2), loc[18]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -707,7 +828,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2013, 7, 24)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi261_2013_07_24", R.UNIT, 1), loc[13]] as const);
+      texte1 = R.present([R.inj("Cgi261_2013_07_24", R.UNIT, 1), loc[17]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -717,7 +838,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[12]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[16]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -814,9 +935,9 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
   recettesAnneePrecedente = franchiseActivitesLucrativesIn.recettesAnneePrecedenteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[36]] as const);
+  texte = R.present([result1.texte, loc[40]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[60]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -892,13 +1013,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite11 = false;
   }
   if (limite11) {
-    limite1__1 = R.present([BigInt(6000000), loc[57]] as const);
+    limite1__1 = R.present([BigInt(6000000), loc[61]] as const);
   } else {
      limite1__1 = R.absent;
   }
   if (limite1__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[54]);
+      R.error("NoValue", loc[58]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -974,7 +1095,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite1__2 = false;
     }
     if (limite1__2) {
-      limite1 = R.present([BigInt(6000000), loc[55]] as const);
+      limite1 = R.present([BigInt(6000000), loc[59]] as const);
     } else {
        limite1 = R.absent;
     }
@@ -984,7 +1105,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[62]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1060,12 +1181,12 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite12 = false;
   }
   if (limite12) {
-    limite1__2 = R.present([BigInt(6054000), loc[59]] as const);
+    limite1__2 = R.present([BigInt(6054000), loc[63]] as const);
   } else {
      limite1__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[66]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1141,13 +1262,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite13__1 = false;
   }
   if (limite13__1) {
-    limite13 = R.present([BigInt(6114500), loc[63]] as const);
+    limite13 = R.present([BigInt(6114500), loc[67]] as const);
   } else {
      limite13 = R.absent;
   }
   if (limite13.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[60]);
+      R.error("NoValue", loc[64]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1223,7 +1344,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite13__2 = false;
     }
     if (limite13__2) {
-      limite1__3 = R.present([BigInt(6114500), loc[61]] as const);
+      limite1__3 = R.present([BigInt(6114500), loc[65]] as const);
     } else {
        limite1__3 = R.absent;
     }
@@ -1233,7 +1354,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1__3 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[72]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1309,13 +1430,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite141 = false;
   }
   if (limite141) {
-    limite14__1 = R.present([BigInt(6163400), loc[69]] as const);
+    limite14__1 = R.present([BigInt(6163400), loc[73]] as const);
   } else {
      limite14__1 = R.absent;
   }
   if (limite14__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[66]);
+      R.error("NoValue", loc[70]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1391,7 +1512,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite14__2 = false;
     }
     if (limite14__2) {
-      limite14 = R.present([BigInt(6163400), loc[67]] as const);
+      limite14 = R.present([BigInt(6163400), loc[71]] as const);
     } else {
        limite14 = R.absent;
     }
@@ -1402,7 +1523,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
   }
   if (limite14.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[64]);
+      R.error("NoValue", loc[68]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1478,7 +1599,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite14__2 = false;
     }
     if (limite14__2) {
-      limite1__4 = R.present([BigInt(6163400), loc[65]] as const);
+      limite1__4 = R.present([BigInt(6163400), loc[69]] as const);
     } else {
        limite1__4 = R.absent;
     }
@@ -1488,7 +1609,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1__4 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[76]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1564,13 +1685,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite15__1 = false;
   }
   if (limite15__1) {
-    limite15 = R.present([BigInt(6225000), loc[73]] as const);
+    limite15 = R.present([BigInt(6225000), loc[77]] as const);
   } else {
      limite15 = R.absent;
   }
   if (limite15.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[70]);
+      R.error("NoValue", loc[74]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1646,7 +1767,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite15__2 = false;
     }
     if (limite15__2) {
-      limite1__5 = R.present([BigInt(6225000), loc[71]] as const);
+      limite1__5 = R.present([BigInt(6225000), loc[75]] as const);
     } else {
        limite1__5 = R.absent;
     }
@@ -1656,7 +1777,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1__5 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[78]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1732,12 +1853,12 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite16 = false;
   }
   if (limite16) {
-    limite1__6 = R.present([BigInt(6305900), loc[75]] as const);
+    limite1__6 = R.present([BigInt(6305900), loc[79]] as const);
   } else {
      limite1__6 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[82]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1813,13 +1934,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite17__1 = false;
   }
   if (limite17__1) {
-    limite17 = R.present([BigInt(7200000), loc[79]] as const);
+    limite17 = R.present([BigInt(7200000), loc[83]] as const);
   } else {
      limite17 = R.absent;
   }
   if (limite17.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[76]);
+      R.error("NoValue", loc[80]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1895,7 +2016,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite17__2 = false;
     }
     if (limite17__2) {
-      limite1__7 = R.present([BigInt(7200000), loc[77]] as const);
+      limite1__7 = R.present([BigInt(7200000), loc[81]] as const);
     } else {
        limite1__7 = R.absent;
     }
@@ -1905,7 +2026,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1__7 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[84]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1981,12 +2102,12 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite18 = false;
   }
   if (limite18) {
-    limite1__8 = R.present([BigInt(7243200), loc[81]] as const);
+    limite1__8 = R.present([BigInt(7243200), loc[85]] as const);
   } else {
      limite1__8 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[84]);
+    R.error("NoValue", loc[88]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2062,13 +2183,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite19__1 = false;
   }
   if (limite19__1) {
-    limite19 = R.present([BigInt(7351800), loc[85]] as const);
+    limite19 = R.present([BigInt(7351800), loc[89]] as const);
   } else {
      limite19 = R.absent;
   }
   if (limite19.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[82]);
+      R.error("NoValue", loc[86]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -2144,7 +2265,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite19__2 = false;
     }
     if (limite19__2) {
-      limite1__9 = R.present([BigInt(7351800), loc[83]] as const);
+      limite1__9 = R.present([BigInt(7351800), loc[87]] as const);
     } else {
        limite1__9 = R.absent;
     }
@@ -2154,7 +2275,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1__9 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[88]);
+    R.error("NoValue", loc[92]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2230,13 +2351,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite110__1 = false;
   }
   if (limite110__1) {
-    limite110 = R.present([BigInt(7667900), loc[89]] as const);
+    limite110 = R.present([BigInt(7667900), loc[93]] as const);
   } else {
      limite110 = R.absent;
   }
   if (limite110.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[86]);
+      R.error("NoValue", loc[90]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -2312,7 +2433,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite110__2 = false;
     }
     if (limite110__2) {
-      limite1__10 = R.present([BigInt(7667900), loc[87]] as const);
+      limite1__10 = R.present([BigInt(7667900), loc[91]] as const);
     } else {
        limite1__10 = R.absent;
     }
@@ -2322,7 +2443,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1__10 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[96]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2398,13 +2519,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite111__1 = false;
   }
   if (limite111__1) {
-    limite111 = R.present([BigInt(7859600), loc[93]] as const);
+    limite111 = R.present([BigInt(7859600), loc[97]] as const);
   } else {
      limite111 = R.absent;
   }
   if (limite111.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[90]);
+      R.error("NoValue", loc[94]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -2480,7 +2601,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
       limite111__2 = false;
     }
     if (limite111__2) {
-      limite1__11 = R.present([BigInt(7859600), loc[91]] as const);
+      limite1__11 = R.present([BigInt(7859600), loc[95]] as const);
     } else {
        limite1__11 = R.absent;
     }
@@ -2490,7 +2611,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite1__11 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[98]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2566,12 +2687,12 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite112 = false;
   }
   if (limite112) {
-    limite1__12 = R.present([BigInt(8001100), loc[95]] as const);
+    limite1__12 = R.present([BigInt(8001100), loc[99]] as const);
   } else {
      limite1__12 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[100]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2647,13 +2768,13 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite113 = true;
   }
   if (limite113) {
-    limite1__13 = R.present([BigInt(8105100), loc[97]] as const);
+    limite1__13 = R.present([BigInt(8105100), loc[101]] as const);
   } else {
      limite1__13 = R.absent;
   }
   limite1__14 = R.handleExceptions([limite1, limite1__2, limite1__3, limite1__4, limite1__5, limite1__6, limite1__7, limite1__8, limite1__9, limite1__10, limite1__11, limite1__12, limite1__13]);
   if (limite1__14.tag === "Absent") {
-    limite__1 = R.present([BigInt(0), loc[37]] as const);
+    limite__1 = R.present([BigInt(0), loc[41]] as const);
   }
   else if (limite1__14.tag === "Present") {
     x = limite1__14.value;
@@ -2667,7 +2788,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
     limite = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[43]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2742,7 +2863,7 @@ export function franchiseActivitesLucratives(franchiseActivitesLucrativesIn: Fra
   else if (exonere1.tag === "Cgi261_2026_07_01") {
     exonere__1 = false;
   }
-  exonere__2 = R.present([((!exonere__1) && (recettesAnneePrecedente <= limite)), loc[38]] as const);
+  exonere__2 = R.present([((!exonere__1) && (recettesAnneePrecedente <= limite)), loc[42]] as const);
   if (exonere__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -2771,9 +2892,9 @@ export function finFranchiseEnCoursDAnnee(finFranchiseEnCoursDAnneeIn: FinFranch
   dateAppreciation = finFranchiseEnCoursDAnneeIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[40]] as const);
+  texte = R.present([result1.texte, loc[44]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[46]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2848,7 +2969,7 @@ export function finFranchiseEnCoursDAnnee(finFranchiseEnCoursDAnneeIn: FinFranch
   else if (applicable1.tag === "Cgi261_2026_07_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[41]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[45]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -2859,11 +2980,11 @@ export function finFranchiseEnCoursDAnnee(finFranchiseEnCoursDAnneeIn: FinFranch
   a = dateFr.accesAnnee(dateAppreciation);
   m = dateFr.accesMois(dateAppreciation);
   if ((m === BigInt(12))) {
-    premierJourSansExoneration__1 = dateFr.depuisAnneeMoisJour(loc[44], (a + BigInt(1)), BigInt(1), BigInt(1));
+    premierJourSansExoneration__1 = dateFr.depuisAnneeMoisJour(loc[48], (a + BigInt(1)), BigInt(1), BigInt(1));
   } else {
-     premierJourSansExoneration__1 = dateFr.depuisAnneeMoisJour(loc[45], a, (m + BigInt(1)), BigInt(1));
+     premierJourSansExoneration__1 = dateFr.depuisAnneeMoisJour(loc[49], a, (m + BigInt(1)), BigInt(1));
   }
-  premierJourSansExoneration__2 = R.present([premierJourSansExoneration__1, loc[43]] as const);
+  premierJourSansExoneration__2 = R.present([premierJourSansExoneration__1, loc[47]] as const);
   if (premierJourSansExoneration__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -2897,9 +3018,9 @@ export function ventesAuxMembres(ventesAuxMembresIn: VentesAuxMembresIn): Ventes
   recettesTotales = ventesAuxMembresIn.recettesTotalesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[46]] as const);
+  texte = R.present([result1.texte, loc[50]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[52]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3062,7 +3183,7 @@ export function ventesAuxMembres(ventesAuxMembresIn: VentesAuxMembresIn): Ventes
        limite__1 = R.multMonRat(recettesTotales, R.Decimal.of("1/10"));
     }
   }
-  limite__2 = R.present([limite__1, loc[47]] as const);
+  limite__2 = R.present([limite__1, loc[51]] as const);
   if (limite__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -3079,7 +3200,7 @@ export function ventesAuxMembres(ventesAuxMembresIn: VentesAuxMembresIn): Ventes
         ventesExonerees__1 = ventesAuxMembres1;
      }
   }
-  ventesExonerees__2 = R.present([ventesExonerees__1, loc[49]] as const);
+  ventesExonerees__2 = R.present([ventesExonerees__1, loc[53]] as const);
   if (ventesExonerees__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -3092,7 +3213,7 @@ export function ventesAuxMembres(ventesAuxMembresIn: VentesAuxMembresIn): Ventes
   } else {
      ventesAuDela__1 = (ventesAuxMembres1 - ventesExonerees);
   }
-  ventesAuDela__2 = R.present([ventesAuDela__1, loc[50]] as const);
+  ventesAuDela__2 = R.present([ventesAuDela__1, loc[54]] as const);
   if (ventesAuDela__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -3130,9 +3251,9 @@ export function exonerationsDuQuatre(exonerationsDuQuatreIn: ExonerationsDuQuatr
   prestataireDuServiceUniversel = exonerationsDuQuatreIn.prestataireDuServiceUniverselIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[98]] as const);
+  texte = R.present([result1.texte, loc[102]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[100]);
+    R.error("NoValue", loc[104]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3207,7 +3328,7 @@ export function exonerationsDuQuatre(exonerationsDuQuatreIn: ExonerationsDuQuatr
   else if (applicable1.tag === "Cgi261_2026_07_01") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[99]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[103]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -3215,7 +3336,7 @@ export function exonerationsDuQuatre(exonerationsDuQuatreIn: ExonerationsDuQuatr
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  formationExoneree__1 = R.present([(applicable && (formationProfessionnelleContinue && (personneMoraleDeDroitPublic || titulaireDeLAttestation))), loc[101]] as const);
+  formationExoneree__1 = R.present([(applicable && (formationProfessionnelleContinue && (personneMoraleDeDroitPublic || titulaireDeLAttestation))), loc[105]] as const);
   if (formationExoneree__1.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -3223,7 +3344,7 @@ export function exonerationsDuQuatre(exonerationsDuQuatreIn: ExonerationsDuQuatr
     arg = formationExoneree__1.value;
     formationExoneree = arg[0];
   }
-  servicePostalExonere__1 = R.present([(applicable && (serviceUniverselPostal && prestataireDuServiceUniversel)), loc[102]] as const);
+  servicePostalExonere__1 = R.present([(applicable && (serviceUniverselPostal && prestataireDuServiceUniversel)), loc[106]] as const);
   if (servicePostalExonere__1.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -3249,9 +3370,9 @@ export function dirigeantsRemunerables(dirigeantsRemunerablesIn: DirigeantsRemun
   ressourcesMoyennes = dirigeantsRemunerablesIn.ressourcesMoyennesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[51]] as const);
+  texte = R.present([result1.texte, loc[55]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[57]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3590,7 +3711,7 @@ export function dirigeantsRemunerables(dirigeantsRemunerablesIn: DirigeantsRemun
        }
     }
   }
-  nombreDirigeants__2 = R.present([nombreDirigeants__1, loc[52]] as const);
+  nombreDirigeants__2 = R.present([nombreDirigeants__1, loc[56]] as const);
   if (nombreDirigeants__2.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -3599,6 +3720,363 @@ export function dirigeantsRemunerables(dirigeantsRemunerablesIn: DirigeantsRemun
     nombreDirigeants = arg[0];
   }
   return { nombreDirigeants: nombreDirigeants };
+}
+
+export function soinsAuxPersonnes(soinsAuxPersonnesIn: SoinsAuxPersonnesIn): SoinsAuxPersonnes {
+  let dateAppreciation!: R.CDate;
+  let praticien!: Praticien;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let pharmaciensVises!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let pharmaciensVises__1!: boolean;
+  let pharmaciensVises1!: Texte;
+  let arg!: any;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let exoneres!: boolean;
+  let exoneres__1!: boolean;
+  let exoneres__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = soinsAuxPersonnesIn.dateAppreciationIn;
+  praticien = soinsAuxPersonnesIn.praticienIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[107]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[111]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    pharmaciensVises1 = arg[0];
+  }
+  if (pharmaciensVises1.tag === "AucunTexte") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2013_07_24") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2015_01_01") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2015_06_06") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2016_06_13") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2017_01_29") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2017_05_05") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2018_01_01") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2018_04_15") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2018_06_23") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2018_12_31") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2019_06_08") {
+    pharmaciensVises__1 = false;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2020_01_01") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2020_12_31") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2021_06_12") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2022_05_07") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2023_01_01") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2023_06_03") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2023_12_20") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2024_06_02") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2025_02_16") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2025_06_19") {
+    pharmaciensVises__1 = true;
+  }
+  else if (pharmaciensVises1.tag === "Cgi261_2026_07_01") {
+    pharmaciensVises__1 = true;
+  }
+  pharmaciensVises = R.present([pharmaciensVises__1, loc[110]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[109]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi261_2013_07_24") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2015_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2015_06_06") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2016_06_13") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2017_01_29") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2017_05_05") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_04_15") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_06_23") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_12_31") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2019_06_08") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2020_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2020_12_31") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2021_06_12") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2022_05_07") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2023_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2023_06_03") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2023_12_20") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2024_06_02") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2025_02_16") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2025_06_19") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2026_07_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[108]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (praticien.tag === "ProfessionMedicaleOuParamedicale") {
+    exoneres__1 = true;
+  }
+  else if (praticien.tag === "Pharmacien") {
+    if (pharmaciensVises.tag === "Absent") {
+      R.error("NoValue", loc[113]);
+    }
+    else if (pharmaciensVises.tag === "Present") {
+      arg = pharmaciensVises.value;
+      exoneres__1 = arg[0];
+    }
+  }
+  else if (praticien.tag === "Osteopathe") {
+    exoneres__1 = true;
+  }
+  else if (praticien.tag === "Chiropracteur") {
+    exoneres__1 = true;
+  }
+  else if (praticien.tag === "Psychologue") {
+    exoneres__1 = true;
+  }
+  else if (praticien.tag === "Psychotherapeute") {
+    exoneres__1 = true;
+  }
+  else if (praticien.tag === "PsychanalysteDiplome") {
+    exoneres__1 = true;
+  }
+  else if (praticien.tag === "AutrePraticien") {
+    exoneres__1 = false;
+  }
+  exoneres__2 = R.present([(applicable && exoneres__1), loc[112]] as const);
+  if (exoneres__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (exoneres__2.tag === "Present") {
+    arg = exoneres__2.value;
+    exoneres = arg[0];
+  }
+  return { applicable: applicable, exoneres: exoneres };
+}
+
+export function exonerationDeLEnseignement(exonerationDeLEnseignementIn: ExonerationDeLEnseignementIn): ExonerationDeLEnseignement {
+  let dateAppreciation!: R.CDate;
+  let enseignement!: Enseignement;
+  let etablissementVise!: boolean;
+  let personnePhysiqueRemunereeParSesEleves!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let exonere!: boolean;
+  let exonere__1!: boolean;
+  let exonere__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = exonerationDeLEnseignementIn.dateAppreciationIn;
+  enseignement = exonerationDeLEnseignementIn.enseignementIn;
+  etablissementVise = exonerationDeLEnseignementIn.etablissementViseIn;
+  personnePhysiqueRemunereeParSesEleves = exonerationDeLEnseignementIn.personnePhysiqueRemunereeParSesElevesIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[114]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[116]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi261_2013_07_24") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2015_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2015_06_06") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2016_06_13") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2017_01_29") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2017_05_05") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_04_15") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_06_23") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2018_12_31") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2019_06_08") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2020_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2020_12_31") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2021_06_12") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2022_05_07") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2023_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2023_06_03") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2023_12_20") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2024_06_02") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2025_02_16") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2025_06_19") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi261_2026_07_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[115]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (enseignement.tag === "PrimaireSecondaireOuSuperieur") {
+    exonere__1 = etablissementVise;
+  }
+  else if (enseignement.tag === "Universitaire") {
+    exonere__1 = etablissementVise;
+  }
+  else if (enseignement.tag === "Agricole") {
+    exonere__1 = etablissementVise;
+  }
+  else if (enseignement.tag === "ADistance") {
+    exonere__1 = etablissementVise;
+  }
+  else if (enseignement.tag === "CoursOuLecons") {
+    exonere__1 = personnePhysiqueRemunereeParSesEleves;
+  }
+  exonere__2 = R.present([(applicable && exonere__1), loc[117]] as const);
+  if (exonere__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (exonere__2.tag === "Present") {
+    arg = exonere__2.value;
+    exonere = arg[0];
+  }
+  return { applicable: applicable, exonere: exonere };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -3610,9 +4088,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2013, 7, 23) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[104]] as const);
+  texte__1 = R.present([result1.texte, loc[119]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[118]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -3689,7 +4167,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[105]);
+    R.error("AssertionFailed", loc[120]);
   }
   return { texte: texte };
 }
@@ -3802,9 +4280,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   let grand__1!: R.Option<readonly [FranchiseActivitesLucratives, R.SourcePosition]>;
   result = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2013, 7, 24), recettesAnneePrecedenteIn: BigInt(6000000) });
   result1 = { limite: result.limite, exonere: result.exonere };
-  v0__1 = R.present([result1, loc[132]] as const);
+  v0__1 = R.present([result1, loc[147]] as const);
   if (v0__1.tag === "Absent") {
-    R.error("NoValue", loc[106]);
+    R.error("NoValue", loc[121]);
   }
   else if (v0__1.tag === "Present") {
     arg = v0__1.value;
@@ -3812,9 +4290,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__1 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2015, 1, 1), recettesAnneePrecedenteIn: BigInt(6000000) });
   result1__1 = { limite: result__1.limite, exonere: result__1.exonere };
-  v1__1 = R.present([result1__1, loc[133]] as const);
+  v1__1 = R.present([result1__1, loc[148]] as const);
   if (v1__1.tag === "Absent") {
-    R.error("NoValue", loc[107]);
+    R.error("NoValue", loc[122]);
   }
   else if (v1__1.tag === "Present") {
     arg = v1__1.value;
@@ -3822,9 +4300,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__2 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2015, 6, 6), recettesAnneePrecedenteIn: BigInt(6054000) });
   result1__2 = { limite: result__2.limite, exonere: result__2.exonere };
-  v2__1 = R.present([result1__2, loc[134]] as const);
+  v2__1 = R.present([result1__2, loc[149]] as const);
   if (v2__1.tag === "Absent") {
-    R.error("NoValue", loc[108]);
+    R.error("NoValue", loc[123]);
   }
   else if (v2__1.tag === "Present") {
     arg = v2__1.value;
@@ -3832,9 +4310,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__3 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2016, 6, 13), recettesAnneePrecedenteIn: BigInt(6114500) });
   result1__3 = { limite: result__3.limite, exonere: result__3.exonere };
-  v3__1 = R.present([result1__3, loc[135]] as const);
+  v3__1 = R.present([result1__3, loc[150]] as const);
   if (v3__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[124]);
   }
   else if (v3__1.tag === "Present") {
     arg = v3__1.value;
@@ -3842,9 +4320,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__4 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2017, 1, 29), recettesAnneePrecedenteIn: BigInt(6114500) });
   result1__4 = { limite: result__4.limite, exonere: result__4.exonere };
-  v4__1 = R.present([result1__4, loc[136]] as const);
+  v4__1 = R.present([result1__4, loc[151]] as const);
   if (v4__1.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[125]);
   }
   else if (v4__1.tag === "Present") {
     arg = v4__1.value;
@@ -3852,9 +4330,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__5 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2017, 5, 5), recettesAnneePrecedenteIn: BigInt(6163400) });
   result1__5 = { limite: result__5.limite, exonere: result__5.exonere };
-  v5__1 = R.present([result1__5, loc[137]] as const);
+  v5__1 = R.present([result1__5, loc[152]] as const);
   if (v5__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[126]);
   }
   else if (v5__1.tag === "Present") {
     arg = v5__1.value;
@@ -3862,9 +4340,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__6 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2018, 1, 1), recettesAnneePrecedenteIn: BigInt(6163400) });
   result1__6 = { limite: result__6.limite, exonere: result__6.exonere };
-  v6__1 = R.present([result1__6, loc[138]] as const);
+  v6__1 = R.present([result1__6, loc[153]] as const);
   if (v6__1.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[127]);
   }
   else if (v6__1.tag === "Present") {
     arg = v6__1.value;
@@ -3872,9 +4350,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__7 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2018, 4, 15), recettesAnneePrecedenteIn: BigInt(6163400) });
   result1__7 = { limite: result__7.limite, exonere: result__7.exonere };
-  v7__1 = R.present([result1__7, loc[139]] as const);
+  v7__1 = R.present([result1__7, loc[154]] as const);
   if (v7__1.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[128]);
   }
   else if (v7__1.tag === "Present") {
     arg = v7__1.value;
@@ -3882,9 +4360,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__8 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2018, 6, 23), recettesAnneePrecedenteIn: BigInt(6225000) });
   result1__8 = { limite: result__8.limite, exonere: result__8.exonere };
-  v8__1 = R.present([result1__8, loc[140]] as const);
+  v8__1 = R.present([result1__8, loc[155]] as const);
   if (v8__1.tag === "Absent") {
-    R.error("NoValue", loc[114]);
+    R.error("NoValue", loc[129]);
   }
   else if (v8__1.tag === "Present") {
     arg = v8__1.value;
@@ -3892,9 +4370,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__9 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2018, 12, 31), recettesAnneePrecedenteIn: BigInt(6225000) });
   result1__9 = { limite: result__9.limite, exonere: result__9.exonere };
-  v9__1 = R.present([result1__9, loc[141]] as const);
+  v9__1 = R.present([result1__9, loc[156]] as const);
   if (v9__1.tag === "Absent") {
-    R.error("NoValue", loc[115]);
+    R.error("NoValue", loc[130]);
   }
   else if (v9__1.tag === "Present") {
     arg = v9__1.value;
@@ -3902,9 +4380,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__10 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2019, 6, 8), recettesAnneePrecedenteIn: BigInt(6305900) });
   result1__10 = { limite: result__10.limite, exonere: result__10.exonere };
-  v10__1 = R.present([result1__10, loc[142]] as const);
+  v10__1 = R.present([result1__10, loc[157]] as const);
   if (v10__1.tag === "Absent") {
-    R.error("NoValue", loc[116]);
+    R.error("NoValue", loc[131]);
   }
   else if (v10__1.tag === "Present") {
     arg = v10__1.value;
@@ -3912,9 +4390,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__11 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2020, 1, 1), recettesAnneePrecedenteIn: BigInt(7200000) });
   result1__11 = { limite: result__11.limite, exonere: result__11.exonere };
-  v11__1 = R.present([result1__11, loc[143]] as const);
+  v11__1 = R.present([result1__11, loc[158]] as const);
   if (v11__1.tag === "Absent") {
-    R.error("NoValue", loc[117]);
+    R.error("NoValue", loc[132]);
   }
   else if (v11__1.tag === "Present") {
     arg = v11__1.value;
@@ -3922,9 +4400,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__12 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2020, 12, 31), recettesAnneePrecedenteIn: BigInt(7200000) });
   result1__12 = { limite: result__12.limite, exonere: result__12.exonere };
-  v12__1 = R.present([result1__12, loc[144]] as const);
+  v12__1 = R.present([result1__12, loc[159]] as const);
   if (v12__1.tag === "Absent") {
-    R.error("NoValue", loc[118]);
+    R.error("NoValue", loc[133]);
   }
   else if (v12__1.tag === "Present") {
     arg = v12__1.value;
@@ -3932,9 +4410,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__13 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2021, 6, 12), recettesAnneePrecedenteIn: BigInt(7243200) });
   result1__13 = { limite: result__13.limite, exonere: result__13.exonere };
-  v13__1 = R.present([result1__13, loc[145]] as const);
+  v13__1 = R.present([result1__13, loc[160]] as const);
   if (v13__1.tag === "Absent") {
-    R.error("NoValue", loc[119]);
+    R.error("NoValue", loc[134]);
   }
   else if (v13__1.tag === "Present") {
     arg = v13__1.value;
@@ -3942,9 +4420,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__14 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2022, 5, 7), recettesAnneePrecedenteIn: BigInt(7351800) });
   result1__14 = { limite: result__14.limite, exonere: result__14.exonere };
-  v14__1 = R.present([result1__14, loc[146]] as const);
+  v14__1 = R.present([result1__14, loc[161]] as const);
   if (v14__1.tag === "Absent") {
-    R.error("NoValue", loc[120]);
+    R.error("NoValue", loc[135]);
   }
   else if (v14__1.tag === "Present") {
     arg = v14__1.value;
@@ -3952,9 +4430,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__15 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2023, 1, 1), recettesAnneePrecedenteIn: BigInt(7351800) });
   result1__15 = { limite: result__15.limite, exonere: result__15.exonere };
-  v15__1 = R.present([result1__15, loc[147]] as const);
+  v15__1 = R.present([result1__15, loc[162]] as const);
   if (v15__1.tag === "Absent") {
-    R.error("NoValue", loc[121]);
+    R.error("NoValue", loc[136]);
   }
   else if (v15__1.tag === "Present") {
     arg = v15__1.value;
@@ -3962,9 +4440,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__16 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2023, 6, 3), recettesAnneePrecedenteIn: BigInt(7667900) });
   result1__16 = { limite: result__16.limite, exonere: result__16.exonere };
-  v16__1 = R.present([result1__16, loc[148]] as const);
+  v16__1 = R.present([result1__16, loc[163]] as const);
   if (v16__1.tag === "Absent") {
-    R.error("NoValue", loc[122]);
+    R.error("NoValue", loc[137]);
   }
   else if (v16__1.tag === "Present") {
     arg = v16__1.value;
@@ -3972,9 +4450,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__17 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2023, 12, 20), recettesAnneePrecedenteIn: BigInt(7667900) });
   result1__17 = { limite: result__17.limite, exonere: result__17.exonere };
-  v17__1 = R.present([result1__17, loc[149]] as const);
+  v17__1 = R.present([result1__17, loc[164]] as const);
   if (v17__1.tag === "Absent") {
-    R.error("NoValue", loc[123]);
+    R.error("NoValue", loc[138]);
   }
   else if (v17__1.tag === "Present") {
     arg = v17__1.value;
@@ -3982,9 +4460,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__18 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2024, 6, 2), recettesAnneePrecedenteIn: BigInt(7859600) });
   result1__18 = { limite: result__18.limite, exonere: result__18.exonere };
-  v18__1 = R.present([result1__18, loc[150]] as const);
+  v18__1 = R.present([result1__18, loc[165]] as const);
   if (v18__1.tag === "Absent") {
-    R.error("NoValue", loc[124]);
+    R.error("NoValue", loc[139]);
   }
   else if (v18__1.tag === "Present") {
     arg = v18__1.value;
@@ -3992,9 +4470,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__19 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2025, 2, 16), recettesAnneePrecedenteIn: BigInt(7859600) });
   result1__19 = { limite: result__19.limite, exonere: result__19.exonere };
-  v19__1 = R.present([result1__19, loc[151]] as const);
+  v19__1 = R.present([result1__19, loc[166]] as const);
   if (v19__1.tag === "Absent") {
-    R.error("NoValue", loc[125]);
+    R.error("NoValue", loc[140]);
   }
   else if (v19__1.tag === "Present") {
     arg = v19__1.value;
@@ -4002,9 +4480,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__20 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2025, 6, 19), recettesAnneePrecedenteIn: BigInt(8001100) });
   result1__20 = { limite: result__20.limite, exonere: result__20.exonere };
-  v20__1 = R.present([result1__20, loc[152]] as const);
+  v20__1 = R.present([result1__20, loc[167]] as const);
   if (v20__1.tag === "Absent") {
-    R.error("NoValue", loc[126]);
+    R.error("NoValue", loc[141]);
   }
   else if (v20__1.tag === "Present") {
     arg = v20__1.value;
@@ -4012,9 +4490,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__21 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2026, 7, 1), recettesAnneePrecedenteIn: BigInt(8105100) });
   result1__21 = { limite: result__21.limite, exonere: result__21.exonere };
-  v21__1 = R.present([result1__21, loc[153]] as const);
+  v21__1 = R.present([result1__21, loc[168]] as const);
   if (v21__1.tag === "Absent") {
-    R.error("NoValue", loc[127]);
+    R.error("NoValue", loc[142]);
   }
   else if (v21__1.tag === "Present") {
     arg = v21__1.value;
@@ -4022,9 +4500,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__22 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2026, 6, 30), recettesAnneePrecedenteIn: BigInt(8105100) });
   result1__22 = { limite: result__22.limite, exonere: result__22.exonere };
-  veille__1 = R.present([result1__22, loc[154]] as const);
+  veille__1 = R.present([result1__22, loc[169]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[128]);
+    R.error("NoValue", loc[143]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -4032,9 +4510,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__23 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2026, 12, 12), recettesAnneePrecedenteIn: BigInt(8105101) });
   result1__23 = { limite: result__23.limite, exonere: result__23.exonere };
-  dessus__1 = R.present([result1__23, loc[155]] as const);
+  dessus__1 = R.present([result1__23, loc[170]] as const);
   if (dessus__1.tag === "Absent") {
-    R.error("NoValue", loc[129]);
+    R.error("NoValue", loc[144]);
   }
   else if (dessus__1.tag === "Present") {
     arg = dessus__1.value;
@@ -4042,9 +4520,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__24 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2013, 7, 23), recettesAnneePrecedenteIn: BigInt(0) });
   result1__24 = { limite: result__24.limite, exonere: result__24.exonere };
-  avant__1 = R.present([result1__24, loc[156]] as const);
+  avant__1 = R.present([result1__24, loc[171]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[130]);
+    R.error("NoValue", loc[145]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -4052,9 +4530,9 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   result__25 = franchiseActivitesLucratives({ dateAppreciationIn: R.date(2026, 12, 12), recettesAnneePrecedenteIn: BigInt(8589934592) });
   result1__25 = { limite: result__25.limite, exonere: result__25.exonere };
-  grand__1 = R.present([result1__25, loc[157]] as const);
+  grand__1 = R.present([result1__25, loc[172]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[131]);
+    R.error("NoValue", loc[146]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -4062,107 +4540,107 @@ export function testLimites(testLimitesIn: TestLimitesIn): TestLimites {
   }
   if ((!((v0.limite === BigInt(6000000)) && v0.exonere))) {
     v0;
-    R.error("AssertionFailed", loc[158]);
+    R.error("AssertionFailed", loc[173]);
   }
   if ((!((v1.limite === BigInt(6000000)) && v1.exonere))) {
     v1;
-    R.error("AssertionFailed", loc[159]);
+    R.error("AssertionFailed", loc[174]);
   }
   if ((!((v2.limite === BigInt(6054000)) && v2.exonere))) {
     v2;
-    R.error("AssertionFailed", loc[160]);
+    R.error("AssertionFailed", loc[175]);
   }
   if ((!((v3.limite === BigInt(6114500)) && v3.exonere))) {
     v3;
-    R.error("AssertionFailed", loc[161]);
+    R.error("AssertionFailed", loc[176]);
   }
   if ((!((v4.limite === BigInt(6114500)) && v4.exonere))) {
     v4;
-    R.error("AssertionFailed", loc[162]);
+    R.error("AssertionFailed", loc[177]);
   }
   if ((!((v5.limite === BigInt(6163400)) && v5.exonere))) {
     v5;
-    R.error("AssertionFailed", loc[163]);
+    R.error("AssertionFailed", loc[178]);
   }
   if ((!((v6.limite === BigInt(6163400)) && v6.exonere))) {
     v6;
-    R.error("AssertionFailed", loc[164]);
+    R.error("AssertionFailed", loc[179]);
   }
   if ((!((v7.limite === BigInt(6163400)) && v7.exonere))) {
     v7;
-    R.error("AssertionFailed", loc[165]);
+    R.error("AssertionFailed", loc[180]);
   }
   if ((!((v8.limite === BigInt(6225000)) && v8.exonere))) {
     v8;
-    R.error("AssertionFailed", loc[166]);
+    R.error("AssertionFailed", loc[181]);
   }
   if ((!((v9.limite === BigInt(6225000)) && v9.exonere))) {
     v9;
-    R.error("AssertionFailed", loc[167]);
+    R.error("AssertionFailed", loc[182]);
   }
   if ((!((v10.limite === BigInt(6305900)) && v10.exonere))) {
     v10;
-    R.error("AssertionFailed", loc[168]);
+    R.error("AssertionFailed", loc[183]);
   }
   if ((!((v11.limite === BigInt(7200000)) && v11.exonere))) {
     v11;
-    R.error("AssertionFailed", loc[169]);
+    R.error("AssertionFailed", loc[184]);
   }
   if ((!((v12.limite === BigInt(7200000)) && v12.exonere))) {
     v12;
-    R.error("AssertionFailed", loc[170]);
+    R.error("AssertionFailed", loc[185]);
   }
   if ((!((v13.limite === BigInt(7243200)) && v13.exonere))) {
     v13;
-    R.error("AssertionFailed", loc[171]);
+    R.error("AssertionFailed", loc[186]);
   }
   if ((!((v14.limite === BigInt(7351800)) && v14.exonere))) {
     v14;
-    R.error("AssertionFailed", loc[172]);
+    R.error("AssertionFailed", loc[187]);
   }
   if ((!((v15.limite === BigInt(7351800)) && v15.exonere))) {
     v15;
-    R.error("AssertionFailed", loc[173]);
+    R.error("AssertionFailed", loc[188]);
   }
   if ((!((v16.limite === BigInt(7667900)) && v16.exonere))) {
     v16;
-    R.error("AssertionFailed", loc[174]);
+    R.error("AssertionFailed", loc[189]);
   }
   if ((!((v17.limite === BigInt(7667900)) && v17.exonere))) {
     v17;
-    R.error("AssertionFailed", loc[175]);
+    R.error("AssertionFailed", loc[190]);
   }
   if ((!((v18.limite === BigInt(7859600)) && v18.exonere))) {
     v18;
-    R.error("AssertionFailed", loc[176]);
+    R.error("AssertionFailed", loc[191]);
   }
   if ((!((v19.limite === BigInt(7859600)) && v19.exonere))) {
     v19;
-    R.error("AssertionFailed", loc[177]);
+    R.error("AssertionFailed", loc[192]);
   }
   if ((!((v20.limite === BigInt(8001100)) && v20.exonere))) {
     v20;
-    R.error("AssertionFailed", loc[178]);
+    R.error("AssertionFailed", loc[193]);
   }
   if ((!((v21.limite === BigInt(8105100)) && v21.exonere))) {
     v21;
-    R.error("AssertionFailed", loc[179]);
+    R.error("AssertionFailed", loc[194]);
   }
   if ((!((veille.limite === BigInt(8001100)) && (!veille.exonere)))) {
     veille;
-    R.error("AssertionFailed", loc[180]);
+    R.error("AssertionFailed", loc[195]);
   }
   if ((!(!dessus.exonere))) {
     dessus;
-    R.error("AssertionFailed", loc[181]);
+    R.error("AssertionFailed", loc[196]);
   }
   if ((!((avant.limite === BigInt(0)) && (!avant.exonere)))) {
     avant;
-    R.error("AssertionFailed", loc[182]);
+    R.error("AssertionFailed", loc[197]);
   }
   if ((!(!grand.exonere))) {
     grand;
-    R.error("AssertionFailed", loc[183]);
+    R.error("AssertionFailed", loc[198]);
   }
   return { v0: v0, v1: v1, v2: v2, v3: v3, v4: v4, v5: v5, v6: v6, v7: v7, v8: v8, v9: v9, v10: v10, v11: v11, v12: v12, v13: v13, v14: v14, v15: v15, v16: v16, v17: v17, v18: v18, v19: v19, v20: v20, v21: v21, veille: veille, dessus: dessus, avant: avant, grand: grand };
 }
@@ -4179,9 +4657,9 @@ export function testFin(testFinIn: TestFinIn): TestFin {
   let decembre__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
   result = finFranchiseEnCoursDAnnee({ dateAppreciationIn: R.date(2026, 6, 17) });
   result1 = { applicable: result.applicable, premierJourSansExoneration: result.premierJourSansExoneration };
-  juin__1 = R.present([result1.premierJourSansExoneration, loc[186]] as const);
+  juin__1 = R.present([result1.premierJourSansExoneration, loc[201]] as const);
   if (juin__1.tag === "Absent") {
-    R.error("NoValue", loc[184]);
+    R.error("NoValue", loc[199]);
   }
   else if (juin__1.tag === "Present") {
     arg = juin__1.value;
@@ -4189,9 +4667,9 @@ export function testFin(testFinIn: TestFinIn): TestFin {
   }
   result__1 = finFranchiseEnCoursDAnnee({ dateAppreciationIn: R.date(2025, 12, 3) });
   result1__1 = { applicable: result__1.applicable, premierJourSansExoneration: result__1.premierJourSansExoneration };
-  decembre__1 = R.present([result1__1.premierJourSansExoneration, loc[187]] as const);
+  decembre__1 = R.present([result1__1.premierJourSansExoneration, loc[202]] as const);
   if (decembre__1.tag === "Absent") {
-    R.error("NoValue", loc[185]);
+    R.error("NoValue", loc[200]);
   }
   else if (decembre__1.tag === "Present") {
     arg = decembre__1.value;
@@ -4199,11 +4677,11 @@ export function testFin(testFinIn: TestFinIn): TestFin {
   }
   if ((!(R.compareDate(juin, R.date(2026, 7, 1)) === 0))) {
     juin;
-    R.error("AssertionFailed", loc[188]);
+    R.error("AssertionFailed", loc[203]);
   }
   if ((!(R.compareDate(decembre, R.date(2026, 1, 1)) === 0))) {
     decembre;
-    R.error("AssertionFailed", loc[189]);
+    R.error("AssertionFailed", loc[204]);
   }
   return { juin: juin, decembre: decembre };
 }
@@ -4224,9 +4702,9 @@ export function testVentes(testVentesIn: TestVentesIn): TestVentes {
   let grand__1!: R.Option<readonly [VentesAuxMembres, R.SourcePosition]>;
   result = ventesAuxMembres({ dateAppreciationIn: R.date(2026, 12, 12), ventesAuxMembresIn: BigInt(500000), recettesTotalesIn: BigInt(5000000) });
   result1 = { limite: result.limite, ventesExonerees: result.ventesExonerees, ventesAuDela: result.ventesAuDela };
-  dessous__1 = R.present([result1, loc[193]] as const);
+  dessous__1 = R.present([result1, loc[208]] as const);
   if (dessous__1.tag === "Absent") {
-    R.error("NoValue", loc[190]);
+    R.error("NoValue", loc[205]);
   }
   else if (dessous__1.tag === "Present") {
     arg = dessous__1.value;
@@ -4234,9 +4712,9 @@ export function testVentes(testVentesIn: TestVentesIn): TestVentes {
   }
   result__1 = ventesAuxMembres({ dateAppreciationIn: R.date(2014, 6, 30), ventesAuxMembresIn: BigInt(800000), recettesTotalesIn: BigInt(5000000) });
   result1__1 = { limite: result__1.limite, ventesExonerees: result__1.ventesExonerees, ventesAuDela: result__1.ventesAuDela };
-  dessus__1 = R.present([result1__1, loc[194]] as const);
+  dessus__1 = R.present([result1__1, loc[209]] as const);
   if (dessus__1.tag === "Absent") {
-    R.error("NoValue", loc[191]);
+    R.error("NoValue", loc[206]);
   }
   else if (dessus__1.tag === "Present") {
     arg = dessus__1.value;
@@ -4244,9 +4722,9 @@ export function testVentes(testVentesIn: TestVentesIn): TestVentes {
   }
   result__2 = ventesAuxMembres({ dateAppreciationIn: R.date(2026, 12, 12), ventesAuxMembresIn: BigInt(3000000000), recettesTotalesIn: BigInt(8589934592) });
   result1__2 = { limite: result__2.limite, ventesExonerees: result__2.ventesExonerees, ventesAuDela: result__2.ventesAuDela };
-  grand__1 = R.present([result1__2, loc[195]] as const);
+  grand__1 = R.present([result1__2, loc[210]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[192]);
+    R.error("NoValue", loc[207]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -4254,19 +4732,19 @@ export function testVentes(testVentesIn: TestVentesIn): TestVentes {
   }
   if ((!((dessous.ventesExonerees === BigInt(500000)) && (dessous.ventesAuDela === BigInt(0))))) {
     dessous;
-    R.error("AssertionFailed", loc[196]);
+    R.error("AssertionFailed", loc[211]);
   }
   if ((!((dessus.ventesExonerees === BigInt(500000)) && (dessus.ventesAuDela === BigInt(300000))))) {
     dessus;
-    R.error("AssertionFailed", loc[197]);
+    R.error("AssertionFailed", loc[212]);
   }
   if ((!(grand.ventesExonerees === BigInt(858993459)))) {
     grand;
-    R.error("AssertionFailed", loc[198]);
+    R.error("AssertionFailed", loc[213]);
   }
   if ((!(grand.ventesAuDela === BigInt(2141006541)))) {
     grand;
-    R.error("AssertionFailed", loc[199]);
+    R.error("AssertionFailed", loc[214]);
   }
   return { dessous: dessous, dessus: dessus, grand: grand };
 }
@@ -4299,9 +4777,9 @@ export function testDirigeants(testDirigeantsIn: TestDirigeantsIn): TestDirigean
   let avant__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   result = dirigeantsRemunerables({ dateAppreciationIn: R.date(2026, 12, 12), ressourcesMoyennesIn: BigInt(20000000) });
   result1 = { nombreDirigeants: result.nombreDirigeants };
-  aucun__1 = R.present([result1.nombreDirigeants, loc[206]] as const);
+  aucun__1 = R.present([result1.nombreDirigeants, loc[221]] as const);
   if (aucun__1.tag === "Absent") {
-    R.error("NoValue", loc[200]);
+    R.error("NoValue", loc[215]);
   }
   else if (aucun__1.tag === "Present") {
     arg = aucun__1.value;
@@ -4309,9 +4787,9 @@ export function testDirigeants(testDirigeantsIn: TestDirigeantsIn): TestDirigean
   }
   result__1 = dirigeantsRemunerables({ dateAppreciationIn: R.date(2026, 12, 12), ressourcesMoyennesIn: BigInt(20000001) });
   result1__1 = { nombreDirigeants: result__1.nombreDirigeants };
-  un__1 = R.present([result1__1.nombreDirigeants, loc[207]] as const);
+  un__1 = R.present([result1__1.nombreDirigeants, loc[222]] as const);
   if (un__1.tag === "Absent") {
-    R.error("NoValue", loc[201]);
+    R.error("NoValue", loc[216]);
   }
   else if (un__1.tag === "Present") {
     arg = un__1.value;
@@ -4319,9 +4797,9 @@ export function testDirigeants(testDirigeantsIn: TestDirigeantsIn): TestDirigean
   }
   result__2 = dirigeantsRemunerables({ dateAppreciationIn: R.date(2014, 6, 30), ressourcesMoyennesIn: BigInt(50000001) });
   result1__2 = { nombreDirigeants: result__2.nombreDirigeants };
-  deux__1 = R.present([result1__2.nombreDirigeants, loc[208]] as const);
+  deux__1 = R.present([result1__2.nombreDirigeants, loc[223]] as const);
   if (deux__1.tag === "Absent") {
-    R.error("NoValue", loc[202]);
+    R.error("NoValue", loc[217]);
   }
   else if (deux__1.tag === "Present") {
     arg = deux__1.value;
@@ -4329,9 +4807,9 @@ export function testDirigeants(testDirigeantsIn: TestDirigeantsIn): TestDirigean
   }
   result__3 = dirigeantsRemunerables({ dateAppreciationIn: R.date(2026, 12, 12), ressourcesMoyennesIn: BigInt(8589934592) });
   result1__3 = { nombreDirigeants: result__3.nombreDirigeants };
-  trois__1 = R.present([result1__3.nombreDirigeants, loc[209]] as const);
+  trois__1 = R.present([result1__3.nombreDirigeants, loc[224]] as const);
   if (trois__1.tag === "Absent") {
-    R.error("NoValue", loc[203]);
+    R.error("NoValue", loc[218]);
   }
   else if (trois__1.tag === "Present") {
     arg = trois__1.value;
@@ -4339,9 +4817,9 @@ export function testDirigeants(testDirigeantsIn: TestDirigeantsIn): TestDirigean
   }
   result__4 = dirigeantsRemunerables({ dateAppreciationIn: R.date(2026, 12, 12), ressourcesMoyennesIn: BigInt(100000000) });
   result1__4 = { nombreDirigeants: result__4.nombreDirigeants };
-  auSeuil__1 = R.present([result1__4.nombreDirigeants, loc[210]] as const);
+  auSeuil__1 = R.present([result1__4.nombreDirigeants, loc[225]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[204]);
+    R.error("NoValue", loc[219]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -4349,9 +4827,9 @@ export function testDirigeants(testDirigeantsIn: TestDirigeantsIn): TestDirigean
   }
   result__5 = dirigeantsRemunerables({ dateAppreciationIn: R.date(2013, 7, 23), ressourcesMoyennesIn: BigInt(200000000) });
   result1__5 = { nombreDirigeants: result__5.nombreDirigeants };
-  avant__1 = R.present([result1__5.nombreDirigeants, loc[211]] as const);
+  avant__1 = R.present([result1__5.nombreDirigeants, loc[226]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[205]);
+    R.error("NoValue", loc[220]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -4359,27 +4837,27 @@ export function testDirigeants(testDirigeantsIn: TestDirigeantsIn): TestDirigean
   }
   if ((!(aucun === BigInt(0)))) {
     aucun;
-    R.error("AssertionFailed", loc[212]);
+    R.error("AssertionFailed", loc[227]);
   }
   if ((!(un === BigInt(1)))) {
     un;
-    R.error("AssertionFailed", loc[213]);
+    R.error("AssertionFailed", loc[228]);
   }
   if ((!(deux === BigInt(2)))) {
     deux;
-    R.error("AssertionFailed", loc[214]);
+    R.error("AssertionFailed", loc[229]);
   }
   if ((!(trois === BigInt(3)))) {
     trois;
-    R.error("AssertionFailed", loc[215]);
+    R.error("AssertionFailed", loc[230]);
   }
   if ((!(auSeuil === BigInt(2)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[216]);
+    R.error("AssertionFailed", loc[231]);
   }
   if ((!(avant === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[217]);
+    R.error("AssertionFailed", loc[232]);
   }
   return { aucun: aucun, un: un, deux: deux, trois: trois, auSeuil: auSeuil, avant: avant };
 }
@@ -4400,9 +4878,9 @@ export function testExonerationsDuQuatre(testExonerationsDuQuatreIn: TestExonera
   let avant__1!: R.Option<readonly [ExonerationsDuQuatre, R.SourcePosition]>;
   result = exonerationsDuQuatre({ dateAppreciationIn: R.date(2026, 6, 30), formationProfessionnelleContinueIn: true, personneMoraleDeDroitPublicIn: false, titulaireDeLAttestationIn: true, serviceUniverselPostalIn: true, prestataireDuServiceUniverselIn: true });
   result1 = { applicable: result.applicable, formationExoneree: result.formationExoneree, servicePostalExonere: result.servicePostalExonere };
-  formation__1 = R.present([result1, loc[221]] as const);
+  formation__1 = R.present([result1, loc[236]] as const);
   if (formation__1.tag === "Absent") {
-    R.error("NoValue", loc[218]);
+    R.error("NoValue", loc[233]);
   }
   else if (formation__1.tag === "Present") {
     arg = formation__1.value;
@@ -4410,9 +4888,9 @@ export function testExonerationsDuQuatre(testExonerationsDuQuatreIn: TestExonera
   }
   result__1 = exonerationsDuQuatre({ dateAppreciationIn: R.date(2026, 6, 30), formationProfessionnelleContinueIn: true, personneMoraleDeDroitPublicIn: false, titulaireDeLAttestationIn: false, serviceUniverselPostalIn: true, prestataireDuServiceUniverselIn: false });
   result1__1 = { applicable: result__1.applicable, formationExoneree: result__1.formationExoneree, servicePostalExonere: result__1.servicePostalExonere };
-  sansAttestation__1 = R.present([result1__1, loc[222]] as const);
+  sansAttestation__1 = R.present([result1__1, loc[237]] as const);
   if (sansAttestation__1.tag === "Absent") {
-    R.error("NoValue", loc[219]);
+    R.error("NoValue", loc[234]);
   }
   else if (sansAttestation__1.tag === "Present") {
     arg = sansAttestation__1.value;
@@ -4420,9 +4898,9 @@ export function testExonerationsDuQuatre(testExonerationsDuQuatreIn: TestExonera
   }
   result__2 = exonerationsDuQuatre({ dateAppreciationIn: R.date(2013, 7, 23), formationProfessionnelleContinueIn: true, personneMoraleDeDroitPublicIn: true, titulaireDeLAttestationIn: false, serviceUniverselPostalIn: true, prestataireDuServiceUniverselIn: true });
   result1__2 = { applicable: result__2.applicable, formationExoneree: result__2.formationExoneree, servicePostalExonere: result__2.servicePostalExonere };
-  avant__1 = R.present([result1__2, loc[223]] as const);
+  avant__1 = R.present([result1__2, loc[238]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[220]);
+    R.error("NoValue", loc[235]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -4430,21 +4908,224 @@ export function testExonerationsDuQuatre(testExonerationsDuQuatreIn: TestExonera
   }
   if ((!(formation.formationExoneree && formation.servicePostalExonere))) {
     formation;
-    R.error("AssertionFailed", loc[224]);
+    R.error("AssertionFailed", loc[239]);
   }
   if ((!(!sansAttestation.formationExoneree))) {
     sansAttestation;
-    R.error("AssertionFailed", loc[225]);
+    R.error("AssertionFailed", loc[240]);
   }
   if ((!(!sansAttestation.servicePostalExonere))) {
     sansAttestation;
-    R.error("AssertionFailed", loc[226]);
+    R.error("AssertionFailed", loc[241]);
   }
   if ((!(!avant.formationExoneree))) {
     avant;
-    R.error("AssertionFailed", loc[227]);
+    R.error("AssertionFailed", loc[242]);
   }
   return { formation: formation, sansAttestation: sansAttestation, avant: avant };
+}
+
+export function testSoinsEtEnseignement(testSoinsEtEnseignementIn: TestSoinsEtEnseignementIn): TestSoinsEtEnseignement {
+  let infirmier!: boolean;
+  let result!: SoinsAuxPersonnes;
+  let result1!: SoinsAuxPersonnes;
+  let infirmier__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: readonly [boolean, R.SourcePosition];
+  let pharmacien2019!: boolean;
+  let result__1!: SoinsAuxPersonnes;
+  let result1__1!: SoinsAuxPersonnes;
+  let pharmacien2019__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let pharmacien2020!: boolean;
+  let result__2!: SoinsAuxPersonnes;
+  let result1__2!: SoinsAuxPersonnes;
+  let pharmacien2020__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let psychanalyste!: boolean;
+  let result__3!: SoinsAuxPersonnes;
+  let result1__3!: SoinsAuxPersonnes;
+  let psychanalyste__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let autre!: boolean;
+  let result__4!: SoinsAuxPersonnes;
+  let result1__4!: SoinsAuxPersonnes;
+  let autre__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let avant!: boolean;
+  let result__5!: SoinsAuxPersonnes;
+  let result1__5!: SoinsAuxPersonnes;
+  let avant__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let ecolePrivee!: boolean;
+  let result__6!: ExonerationDeLEnseignement;
+  let result1__6!: ExonerationDeLEnseignement;
+  let ecolePrivee__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let ecoleNonVisee!: boolean;
+  let result__7!: ExonerationDeLEnseignement;
+  let result1__7!: ExonerationDeLEnseignement;
+  let ecoleNonVisee__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let leconsPersonnePhysique!: boolean;
+  let result__8!: ExonerationDeLEnseignement;
+  let result1__8!: ExonerationDeLEnseignement;
+  let leconsPersonnePhysique__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let leconsSociete!: boolean;
+  let result__9!: ExonerationDeLEnseignement;
+  let result1__9!: ExonerationDeLEnseignement;
+  let leconsSociete__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let en2027!: boolean;
+  let result__10!: SoinsAuxPersonnes;
+  let result1__10!: SoinsAuxPersonnes;
+  let en2027__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  result = soinsAuxPersonnes({ dateAppreciationIn: R.date(2019, 1, 1), praticienIn: R.inj("ProfessionMedicaleOuParamedicale", R.UNIT, 0) });
+  result1 = { applicable: result.applicable, exoneres: result.exoneres };
+  infirmier__1 = R.present([result1.exoneres, loc[254]] as const);
+  if (infirmier__1.tag === "Absent") {
+    R.error("NoValue", loc[243]);
+  }
+  else if (infirmier__1.tag === "Present") {
+    arg = infirmier__1.value;
+    infirmier = arg[0];
+  }
+  result__1 = soinsAuxPersonnes({ dateAppreciationIn: R.date(2019, 12, 31), praticienIn: R.inj("Pharmacien", R.UNIT, 1) });
+  result1__1 = { applicable: result__1.applicable, exoneres: result__1.exoneres };
+  pharmacien2019__1 = R.present([result1__1.exoneres, loc[255]] as const);
+  if (pharmacien2019__1.tag === "Absent") {
+    R.error("NoValue", loc[244]);
+  }
+  else if (pharmacien2019__1.tag === "Present") {
+    arg = pharmacien2019__1.value;
+    pharmacien2019 = arg[0];
+  }
+  result__2 = soinsAuxPersonnes({ dateAppreciationIn: R.date(2020, 1, 1), praticienIn: R.inj("Pharmacien", R.UNIT, 1) });
+  result1__2 = { applicable: result__2.applicable, exoneres: result__2.exoneres };
+  pharmacien2020__1 = R.present([result1__2.exoneres, loc[256]] as const);
+  if (pharmacien2020__1.tag === "Absent") {
+    R.error("NoValue", loc[245]);
+  }
+  else if (pharmacien2020__1.tag === "Present") {
+    arg = pharmacien2020__1.value;
+    pharmacien2020 = arg[0];
+  }
+  result__3 = soinsAuxPersonnes({ dateAppreciationIn: R.date(2026, 12, 31), praticienIn: R.inj("PsychanalysteDiplome", R.UNIT, 6) });
+  result1__3 = { applicable: result__3.applicable, exoneres: result__3.exoneres };
+  psychanalyste__1 = R.present([result1__3.exoneres, loc[257]] as const);
+  if (psychanalyste__1.tag === "Absent") {
+    R.error("NoValue", loc[246]);
+  }
+  else if (psychanalyste__1.tag === "Present") {
+    arg = psychanalyste__1.value;
+    psychanalyste = arg[0];
+  }
+  result__4 = soinsAuxPersonnes({ dateAppreciationIn: R.date(2024, 1, 1), praticienIn: R.inj("AutrePraticien", R.UNIT, 7) });
+  result1__4 = { applicable: result__4.applicable, exoneres: result__4.exoneres };
+  autre__1 = R.present([result1__4.exoneres, loc[258]] as const);
+  if (autre__1.tag === "Absent") {
+    R.error("NoValue", loc[247]);
+  }
+  else if (autre__1.tag === "Present") {
+    arg = autre__1.value;
+    autre = arg[0];
+  }
+  result__5 = soinsAuxPersonnes({ dateAppreciationIn: R.date(2013, 7, 23), praticienIn: R.inj("ProfessionMedicaleOuParamedicale", R.UNIT, 0) });
+  result1__5 = { applicable: result__5.applicable, exoneres: result__5.exoneres };
+  avant__1 = R.present([result1__5.exoneres, loc[259]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[248]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  result__6 = exonerationDeLEnseignement({ dateAppreciationIn: R.date(2026, 12, 31), enseignementIn: R.inj("PrimaireSecondaireOuSuperieur", R.UNIT, 0), etablissementViseIn: true, personnePhysiqueRemunereeParSesElevesIn: false });
+  result1__6 = { applicable: result__6.applicable, exonere: result__6.exonere };
+  ecolePrivee__1 = R.present([result1__6.exonere, loc[260]] as const);
+  if (ecolePrivee__1.tag === "Absent") {
+    R.error("NoValue", loc[249]);
+  }
+  else if (ecolePrivee__1.tag === "Present") {
+    arg = ecolePrivee__1.value;
+    ecolePrivee = arg[0];
+  }
+  result__7 = exonerationDeLEnseignement({ dateAppreciationIn: R.date(2019, 1, 1), enseignementIn: R.inj("ADistance", R.UNIT, 3), etablissementViseIn: false, personnePhysiqueRemunereeParSesElevesIn: false });
+  result1__7 = { applicable: result__7.applicable, exonere: result__7.exonere };
+  ecoleNonVisee__1 = R.present([result1__7.exonere, loc[261]] as const);
+  if (ecoleNonVisee__1.tag === "Absent") {
+    R.error("NoValue", loc[250]);
+  }
+  else if (ecoleNonVisee__1.tag === "Present") {
+    arg = ecoleNonVisee__1.value;
+    ecoleNonVisee = arg[0];
+  }
+  result__8 = exonerationDeLEnseignement({ dateAppreciationIn: R.date(2022, 9, 1), enseignementIn: R.inj("CoursOuLecons", R.UNIT, 4), etablissementViseIn: false, personnePhysiqueRemunereeParSesElevesIn: true });
+  result1__8 = { applicable: result__8.applicable, exonere: result__8.exonere };
+  leconsPersonnePhysique__1 = R.present([result1__8.exonere, loc[262]] as const);
+  if (leconsPersonnePhysique__1.tag === "Absent") {
+    R.error("NoValue", loc[251]);
+  }
+  else if (leconsPersonnePhysique__1.tag === "Present") {
+    arg = leconsPersonnePhysique__1.value;
+    leconsPersonnePhysique = arg[0];
+  }
+  result__9 = exonerationDeLEnseignement({ dateAppreciationIn: R.date(2022, 9, 1), enseignementIn: R.inj("CoursOuLecons", R.UNIT, 4), etablissementViseIn: true, personnePhysiqueRemunereeParSesElevesIn: false });
+  result1__9 = { applicable: result__9.applicable, exonere: result__9.exonere };
+  leconsSociete__1 = R.present([result1__9.exonere, loc[263]] as const);
+  if (leconsSociete__1.tag === "Absent") {
+    R.error("NoValue", loc[252]);
+  }
+  else if (leconsSociete__1.tag === "Present") {
+    arg = leconsSociete__1.value;
+    leconsSociete = arg[0];
+  }
+  result__10 = soinsAuxPersonnes({ dateAppreciationIn: R.date(2027, 1, 1), praticienIn: R.inj("ProfessionMedicaleOuParamedicale", R.UNIT, 0) });
+  result1__10 = { applicable: result__10.applicable, exoneres: result__10.exoneres };
+  en2027__1 = R.present([result1__10.applicable, loc[264]] as const);
+  if (en2027__1.tag === "Absent") {
+    R.error("NoValue", loc[253]);
+  }
+  else if (en2027__1.tag === "Present") {
+    arg = en2027__1.value;
+    en2027 = arg[0];
+  }
+  if ((!infirmier)) {
+    infirmier;
+    R.error("AssertionFailed", loc[265]);
+  }
+  if ((!(!pharmacien2019))) {
+    pharmacien2019;
+    R.error("AssertionFailed", loc[266]);
+  }
+  if ((!pharmacien2020)) {
+    pharmacien2020;
+    R.error("AssertionFailed", loc[267]);
+  }
+  if ((!psychanalyste)) {
+    psychanalyste;
+    R.error("AssertionFailed", loc[268]);
+  }
+  if ((!(!autre))) {
+    autre;
+    R.error("AssertionFailed", loc[269]);
+  }
+  if ((!(!avant))) {
+    avant;
+    R.error("AssertionFailed", loc[270]);
+  }
+  if ((!ecolePrivee)) {
+    ecolePrivee;
+    R.error("AssertionFailed", loc[271]);
+  }
+  if ((!(!ecoleNonVisee))) {
+    ecoleNonVisee;
+    R.error("AssertionFailed", loc[272]);
+  }
+  if ((!leconsPersonnePhysique)) {
+    leconsPersonnePhysique;
+    R.error("AssertionFailed", loc[273]);
+  }
+  if ((!(!leconsSociete))) {
+    leconsSociete;
+    R.error("AssertionFailed", loc[274]);
+  }
+  if ((!en2027)) {
+    en2027;
+    R.error("AssertionFailed", loc[275]);
+  }
+  return { infirmier: infirmier, pharmacien2019: pharmacien2019, pharmacien2020: pharmacien2020, psychanalyste: psychanalyste, autre: autre, avant: avant, ecolePrivee: ecolePrivee, ecoleNonVisee: ecoleNonVisee, leconsPersonnePhysique: leconsPersonnePhysique, leconsSociete: leconsSociete, en2027: en2027 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -4453,9 +5134,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[103], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[118], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[103], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[118], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -4681,11 +5362,11 @@ export const __tests: Record<string, () => unknown> = {
     testFin1 = testFin({  });
     if ((!(R.compareDate(testFin1.juin, R.date(2026, 7, 1)) === 0))) {
       testFin1;
-      R.error("AssertionFailed", loc[184], "Automatic test for juin: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[199], "Automatic test for juin: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testFin1.decembre, R.date(2026, 1, 1)) === 0))) {
       testFin1;
-      R.error("AssertionFailed", loc[185], "Automatic test for décembre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[200], "Automatic test for décembre: inconsistency between interpreter and runtime detected");
     }
     testFinTest = testFin1;
     return testFinTest;
@@ -4739,27 +5420,27 @@ export const __tests: Record<string, () => unknown> = {
     testDirigeants1 = testDirigeants({  });
     if ((!(testDirigeants1.aucun === BigInt(0)))) {
       testDirigeants1;
-      R.error("AssertionFailed", loc[200], "Automatic test for aucun: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[215], "Automatic test for aucun: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDirigeants1.un === BigInt(1)))) {
       testDirigeants1;
-      R.error("AssertionFailed", loc[201], "Automatic test for un: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[216], "Automatic test for un: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDirigeants1.deux === BigInt(2)))) {
       testDirigeants1;
-      R.error("AssertionFailed", loc[202], "Automatic test for deux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[217], "Automatic test for deux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDirigeants1.trois === BigInt(3)))) {
       testDirigeants1;
-      R.error("AssertionFailed", loc[203], "Automatic test for trois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[218], "Automatic test for trois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDirigeants1.auSeuil === BigInt(2)))) {
       testDirigeants1;
-      R.error("AssertionFailed", loc[204], "Automatic test for au_seuil: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[219], "Automatic test for au_seuil: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDirigeants1.avant === BigInt(0)))) {
       testDirigeants1;
-      R.error("AssertionFailed", loc[205], "Automatic test for avant: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[220], "Automatic test for avant: inconsistency between interpreter and runtime detected");
     }
     testDirigeantsTest = testDirigeants1;
     return testDirigeantsTest;
@@ -4806,6 +5487,57 @@ export const __tests: Record<string, () => unknown> = {
     }
     testExonerationsDuQuatreTest = testExonerationsDuQuatre1;
     return testExonerationsDuQuatreTest;
+  },
+  "TestSoinsEtEnseignement": () => {
+    let testSoinsEtEnseignement1!: TestSoinsEtEnseignement;
+    let testSoinsEtEnseignementTest!: TestSoinsEtEnseignement;
+    testSoinsEtEnseignement1 = testSoinsEtEnseignement({  });
+    if ((!(testSoinsEtEnseignement1.infirmier === true))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[243], "Automatic test for infirmier: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.pharmacien2019 === false))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[244], "Automatic test for pharmacien_2019: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.pharmacien2020 === true))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[245], "Automatic test for pharmacien_2020: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.psychanalyste === true))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[246], "Automatic test for psychanalyste: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.autre === false))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[247], "Automatic test for autre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.avant === false))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[248], "Automatic test for avant: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.ecolePrivee === true))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[249], "Automatic test for école_privée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.ecoleNonVisee === false))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[250], "Automatic test for école_non_visée: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.leconsPersonnePhysique === true))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[251], "Automatic test for leçons_personne_physique: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.leconsSociete === false))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[252], "Automatic test for leçons_société: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSoinsEtEnseignement1.en2027 === true))) {
+      testSoinsEtEnseignement1;
+      R.error("AssertionFailed", loc[253], "Automatic test for en_2027: inconsistency between interpreter and runtime detected");
+    }
+    testSoinsEtEnseignementTest = testSoinsEtEnseignement1;
+    return testSoinsEtEnseignementTest;
   },
 }
 

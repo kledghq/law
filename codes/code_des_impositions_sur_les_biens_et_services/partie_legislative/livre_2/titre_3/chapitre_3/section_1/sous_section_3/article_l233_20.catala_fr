@@ -1,0 +1,129 @@
+> Module Cibs_l233_20
+
+## Code des impositions sur les biens et services, article L233-20
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 1 : Champ d'application ; Sous-section 3 : Opérations soumises à la franchise_
+
+**Livraison soumise à une franchise : pas de livraison intra-européenne.**
+Le champ LivraisonIntraEuropéenne dit si une livraison de biens expédiés ou
+transportés vers un autre État membre peut être qualifiée de livraison
+intra-européenne de biens : pas quand elle est soumise à la franchise
+française ou à la franchise d'un autre État membre (premier alinéa, le même
+dans les deux rédactions ; le second alinéa de la rédaction du 1er juillet
+2028, sur les prestations de services, n'est pas écrit). La rédaction publiée
+pour le 1er septembre 2026 n'est jamais entrée en vigueur ; avant le 1er
+janvier 2027, l'exclusion des assujettis en franchise est à l'article 262
+ter, I, 1° du code général des impôts (module Cgi_262_ter).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23320_2027_01_01
+  -- Cibsl23320_2028_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LivraisonIntraEuropéenne:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Livraison soumise à la franchise française ou à celle d'un autre État
+  # membre de l'Union européenne.
+  entrée soumise_à_une_franchise contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # La livraison peut être qualifiée de livraison intra-européenne ; vrai
+  # sans texte (aucune dérogation).
+  résultat qualifiable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23320_2027_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2028-07-01|
+  conséquence égal à Cibsl23320_2028_07_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053107439
+
+Les dispositions de la présente section sont applicables aux livraisons de
+biens et aux prestations de services en lien avec les relations diplomatiques
+ou assimilées, relevant d'un taux nul en application de l'article L. 233-9.
+
+### Version du 2027-01-01 au 2028-07-01 | LEGIARTI000054524538
+
+Par dérogation aux articles L. 211-41 et L. 211-52, la livraison de biens
+soumise à la franchise française ou à la franchise d'un autre Etat membre de
+l'Union européenne n'est pas qualifiée de livraison intra-européenne de biens
+et il ne se produit aucune acquisition intra-européenne de biens.
+
+```catala
+champ d'application LivraisonIntraEuropéenne:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « la livraison de biens soumise à la franchise [...] n'est pas qualifiée
+  # de livraison intra-européenne de biens » : premier alinéa des deux
+  # rédactions.
+  définition qualifiable égal à non (applicable et soumise_à_une_franchise)
+```
+
+### Version à compter du 2028-07-01 | LEGIARTI000054593014
+
+Par dérogation aux articles L. 211-41 et L. 211-52, la livraison de biens
+soumise à la franchise française ou à la franchise d'un autre Etat membre de
+l'Union européenne n'est pas qualifiée de livraison intra-européenne de biens
+et il ne se produit aucune acquisition intra-européenne de biens.
+
+L'article L. 211-150 n'est pas applicable à la prestation de services soumise
+à la franchise française.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchise:
+  résultat en_franchise contenu booléen
+  résultat hors_franchise contenu booléen
+  résultat en_2028 contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestFranchise:
+  définition en_franchise égal à (résultat de LivraisonIntraEuropéenne avec {
+    -- date_appréciation: |2027-01-01| -- soumise_à_une_franchise: vrai }).qualifiable
+  définition hors_franchise égal à (résultat de LivraisonIntraEuropéenne avec {
+    -- date_appréciation: |2027-01-01| -- soumise_à_une_franchise: faux }).qualifiable
+  définition en_2028 égal à (résultat de LivraisonIntraEuropéenne avec {
+    -- date_appréciation: |2028-07-01| -- soumise_à_une_franchise: vrai }).qualifiable
+  définition en_2026 égal à (résultat de LivraisonIntraEuropéenne avec {
+    -- date_appréciation: |2026-12-31| -- soumise_à_une_franchise: vrai }).applicable
+  assertion non en_franchise
+  assertion hors_franchise
+  assertion non en_2028
+  assertion non en_2026
+```

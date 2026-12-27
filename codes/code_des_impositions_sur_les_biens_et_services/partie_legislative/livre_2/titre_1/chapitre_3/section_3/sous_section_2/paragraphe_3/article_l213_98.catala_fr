@@ -1,0 +1,194 @@
+> Module Cibs_l213_98
+
+## Code des impositions sur les biens et services, article L213-98
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 2 : Activités économiques d'intérêt général ; Paragraphe 3 : Santé_
+
+**Soins dispensés par une personne qualifiée.** Le champ Exonération dit si
+des soins sont exonérés : ayant une finalité thérapeutique (article
+L213-95), ne relevant pas de l'article L213-96 (établissements de santé,
+EHPAD, laboratoires), et dispensés par une personne qui a, à cette fin, la
+qualification d'une profession de santé de la quatrième partie du code de la
+santé publique (1°), le titre d'ostéopathe, de chiropracteur, de psychologue
+ou de psychothérapeute (2°), ou, pour un psychanalyste, l'un des diplômes
+requis pour être recruté comme psychologue dans la fonction publique
+hospitalière (3°). La rédaction publiée pour le 1er septembre 2026 n'est
+jamais entrée en vigueur ; avant le 1er janvier 2027, la règle est à
+l'article 261, 4, 1° du code général des impôts (module Cgi_261, champ
+SoinsAuxPersonnes).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21398_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Qualification:
+  # 1° : profession de santé de la quatrième partie du code de la santé
+  # publique (professions médicales, pharmacie, auxiliaires médicaux...).
+  -- ProfessionDeSanté
+  # 2°, a.
+  -- OstéopatheOuChiropracteur
+  # 2°, b.
+  -- Psychologue
+  # 2°, c.
+  -- Psychothérapeute
+  # 3° : psychanalyste titulaire de l'un des diplômes requis.
+  -- PsychanalysteDiplômé
+  -- AucuneQualification
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  entrée qualification contenu Qualification
+  # Soins ayant une finalité thérapeutique (article L213-95).
+  entrée finalité_thérapeutique contenu booléen
+  # Soins relevant de l'article L213-96.
+  entrée relève_de_l_article_l213_96 contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21398_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105759
+
+Sont exonérés les soins ne relevant pas de l'article L. 213-96 et ayant une
+finalité thérapeutique lorsqu'ils sont dispensés par une personne qui dispose,
+à cette fin, de l'une des qualifications suivantes :
+
+1° Pour le membre d'une profession de santé régie par les dispositions de la
+quatrième partie du code de la santé publique, celles résultant de ces
+dispositions ;
+
+2° Pour la personne ne relevant pas du 1°, celles autorisant à faire usage de
+l'un des titres suivants :
+
+a) Le titre d'ostéopathe ou de chiropracteur, en application de l'article 75
+de la loi n° 2002-303 du 4 mars 2002 relative aux droits des malades et à la
+qualité du système de santé ;
+
+b) Le titre de psychologue, en application de l'article 44 de la loi n° 85-772
+du 25 juillet 1985 portant diverses dispositions d'ordre social ;
+
+c) Le titre de psychothérapeute, en application de l'article 52 ou de
+l'article 52-1 de la loi n° 2004-806 du 9 août 2004 relative à la politique de
+santé publique ;
+
+3° Pour le psychanalyste ne relevant pas du 1° ou du 2°, celles résultant de
+la détention de l'un des diplômes requis, à la date de sa délivrance, pour
+être recruté comme psychologue dans la fonction publique hospitalière.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526186
+
+Sont exonérés les soins ne relevant pas de l'article L. 213-96 et ayant une
+finalité thérapeutique lorsqu'ils sont dispensés par une personne qui dispose,
+à cette fin, de l'une des qualifications suivantes :
+
+1° Pour le membre d'une profession de santé régie par les dispositions de la
+quatrième partie du code de la santé publique, celles résultant de ces
+dispositions ;
+
+2° Pour la personne ne relevant pas du 1°, celles autorisant à faire usage de
+l'un des titres suivants :
+
+a) Le titre d'ostéopathe ou de chiropracteur, en application de l'article 75
+de la loi n° 2002-303 du 4 mars 2002 relative aux droits des malades et à la
+qualité du système de santé ;
+
+b) Le titre de psychologue, en application de l'article 44 de la loi n° 85-772
+du 25 juillet 1985 portant diverses dispositions d'ordre social ;
+
+c) Le titre de psychothérapeute, en application de l'article 52 ou de
+l'article 52-1 de la loi n° 2004-806 du 9 août 2004 relative à la politique de
+santé publique ;
+
+3° Pour le psychanalyste ne relevant pas du 1° ou du 2°, celles résultant de
+la détention de l'un des diplômes requis, à la date de sa délivrance, pour
+être recruté comme psychologue dans la fonction publique hospitalière.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « les soins ne relevant pas de l'article L. 213-96 et ayant une finalité
+  # thérapeutique lorsqu'ils sont dispensés par une personne qui dispose, à
+  # cette fin, de l'une des qualifications suivantes »
+  définition exonérée égal à
+    texte sous forme Cibsl21398_2027_01_01
+    et finalité_thérapeutique et non relève_de_l_article_l213_96
+    et non (qualification sous forme AucuneQualification)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat infirmier contenu booléen
+  résultat ostéopathe contenu booléen
+  résultat psychanalyste contenu booléen
+  résultat sans_qualification contenu booléen
+  résultat esthétique contenu booléen
+  résultat hôpital contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition infirmier égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- qualification: ProfessionDeSanté
+    -- finalité_thérapeutique: vrai -- relève_de_l_article_l213_96: faux }).exonérée
+  définition ostéopathe égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- qualification: OstéopatheOuChiropracteur
+    -- finalité_thérapeutique: vrai -- relève_de_l_article_l213_96: faux }).exonérée
+  définition psychanalyste égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- qualification: PsychanalysteDiplômé
+    -- finalité_thérapeutique: vrai -- relève_de_l_article_l213_96: faux }).exonérée
+  définition sans_qualification égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- qualification: AucuneQualification
+    -- finalité_thérapeutique: vrai -- relève_de_l_article_l213_96: faux }).exonérée
+  définition esthétique égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- qualification: ProfessionDeSanté
+    -- finalité_thérapeutique: faux -- relève_de_l_article_l213_96: faux }).exonérée
+  définition hôpital égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- qualification: ProfessionDeSanté
+    -- finalité_thérapeutique: vrai -- relève_de_l_article_l213_96: vrai }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- qualification: ProfessionDeSanté
+    -- finalité_thérapeutique: vrai -- relève_de_l_article_l213_96: faux }).exonérée
+  assertion infirmier
+  assertion ostéopathe
+  assertion psychanalyste
+  assertion non sans_qualification
+  assertion non esthétique
+  assertion non hôpital
+  assertion non en_2026
+```

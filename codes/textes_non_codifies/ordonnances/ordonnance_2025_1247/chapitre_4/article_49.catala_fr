@@ -36,6 +36,17 @@
 > Usage de Cgi_261
 > Usage de Cgi_261_c
 > Usage de Cgi_261_d
+> Usage de Cgi_262
+> Usage de Cgi_262_ter
+> Usage de Cibs_l213_13
+> Usage de Cibs_l213_14
+> Usage de Cibs_l213_16
+> Usage de Cibs_l233_20
+> Usage de Cibs_l213_87
+> Usage de Cibs_l213_88
+> Usage de Cibs_l213_89
+> Usage de Cibs_l213_91
+> Usage de Cibs_l213_98
 > Usage de Cibs_l213_93
 > Usage de Cibs_l213_121
 > Usage de Cibs_l213_123
@@ -2759,6 +2770,283 @@ champ d'application TélérèglementTVA:
         -- taxe_sur_le_chiffre_d_affaires: vrai }).obligatoire
 ```
 
+#### Autres motifs d'exonération : soins, enseignement, exportations, livraisons intracommunautaires
+
+Soins dispensés aux personnes : article 261, 4, 1° jusqu'au 31 décembre 2026,
+puis L213-98. Enseignement : 261, 4, 4°, a (premier, deuxième, troisième et
+cinquième alinéas) et b, puis L213-87 (primaire, secondaire et supérieur, à
+distance compris), L213-88 (universitaire), L213-89 (agricole) et L213-91
+(leçons). Exportations : 262, I, 1° et 2°, puis L213-12, 2° et 3°, L213-14 et
+L213-16. Livraisons intracommunautaires : 262 ter, I, 1° et 2°, puis L213-12,
+1°, L213-13, L216-8 et L233-20. Le résultat `exonérée` dit si l'opération est
+exonérée au titre du motif ; `code` dit quel code s'applique, AucunCode
+avant la première rédaction tenue de l'article du code général des impôts
+(et pour un motif sans article de ce code ce jour-là).
+
+Lectures retenues. Le praticien des soins est donné dans les termes de
+l'article 261 (Cgi_261.Praticien) ; à compter de 2027, les professions
+médicales et paramédicales réglementées et les pharmaciens sont des
+professions de santé de la quatrième partie du code de la santé publique
+(L213-98, 1°), l'ostéopathe et le chiropracteur relèvent du 2°, a, et les
+soins sont ceux qui ne relèvent pas de l'article L213-96 (soins en
+établissement de santé, non écrits ici). La finalité thérapeutique, condition
+de L213-98, n'est pas dans le texte de l'article 261 : elle n'est pas
+appliquée avant 2027. Pour l'enseignement, le contenu du motif dit si
+l'établissement est public ou l'un des organismes privés que vise le texte en
+vigueur ; pour les leçons, s'il s'agit d'une personne physique, rémunérée
+directement par ses élèves (261, 4, 4°, b) et donnant les leçons à titre
+personnel (L213-91). Pour l'exportation, les « prestations de services
+directement liées à l'exportation » de l'article 262 sont exonérées sans la
+condition de destinataire de l'article L213-16, que le code général des
+impôts n'écrit pas. Pour la livraison intracommunautaire, à compter de 2027,
+la livraison d'un fournisseur en franchise n'est pas qualifiée de livraison
+intra-européenne (L233-20) ; les exclusions du régime dérogatoire et de la
+marge, que le code des impositions sur les biens et services règle ailleurs
+(lieu et régimes particuliers), ne sont pas appliquées après 2026 ; la
+déclaration au guichet unique ne joue qu'à compter du 1er juillet 2028
+(L213-13).
+
+```catala-metadata
+déclaration structure ConditionsDesSoins:
+  donnée praticien contenu Cgi_261.Praticien
+  # Soins ayant une finalité thérapeutique (L213-95), à compter de 2027.
+  donnée finalité_thérapeutique contenu booléen
+
+déclaration structure ConditionsDeLExportation:
+  # Transport organisé par le fournisseur (le vendeur), ou pour son compte.
+  donnée transport_par_le_fournisseur contenu booléen
+  # Destinataire (l'acheteur) établi en France.
+  donnée destinataire_établi_en_france contenu booléen
+  # Biens d'équipement ou d'avitaillement de moyens de transport à usage
+  # privé.
+  donnée moyen_de_transport_à_usage_privé contenu booléen
+
+déclaration structure ConditionsDeLaPrestationÀLExportation:
+  # Destinataire du service : le fournisseur ou le destinataire de la
+  # livraison exportée (L213-16, 2°), à compter de 2027.
+  donnée destinataire_partie_à_la_livraison contenu booléen
+
+déclaration structure ConditionsIntracommunautaires:
+  # Transfert de ses propres biens vers un autre État membre.
+  donnée transfert contenu booléen
+  donnée destinataire_assujetti_ou_personne_morale contenu booléen
+  donnée destinataire_identifié_dans_un_autre_état_membre contenu booléen
+  donnée numéro_communiqué contenu booléen
+  # Transfert déclaré au guichet unique européen (L216-23).
+  donnée déclaré_au_guichet_unique contenu booléen
+  # Opération non renseignée dans l'état récapitulatif, sans justification.
+  donnée état_récapitulatif_manquant contenu booléen
+  donnée destinataire_sans_activité_réelle contenu booléen
+  # Fournisseur en franchise en base.
+  donnée fournisseur_en_franchise contenu booléen
+  donnée destinataire_du_régime_dérogatoire contenu booléen
+  donnée produit_soumis_à_accise_ou_moyen_de_transport_neuf contenu booléen
+  donnée revendeur_sous_régime_de_la_marge contenu booléen
+
+déclaration énumération MotifDExonération:
+  -- SoinsAuxPersonnes contenu ConditionsDesSoins
+  # Contenu : l'établissement est public ou un organisme privé visé.
+  -- EnseignementScolaireOuSupérieur contenu booléen
+  -- EnseignementUniversitaire contenu booléen
+  -- EnseignementAgricole contenu booléen
+  -- EnseignementÀDistance contenu booléen
+  # Contenu : leçons d'une personne physique, à titre personnel, rémunérée
+  # directement par ses élèves.
+  -- LeçonsParticulières contenu booléen
+  # Biens expédiés ou transportés hors de l'Union européenne.
+  -- LivraisonÀLExportation contenu ConditionsDeLExportation
+  -- PrestationLiéeÀLExportation contenu ConditionsDeLaPrestationÀLExportation
+  # Biens expédiés ou transportés vers un autre État membre.
+  -- LivraisonIntracommunautaire contenu ConditionsIntracommunautaires
+
+déclaration champ d'application ExonérationDuMotif:
+  # Jour de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  entrée motif contenu MotifDExonération
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat exonérée contenu booléen
+```
+
+```catala
+champ d'application ExonérationDuMotif:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    selon motif sous forme
+    -- LivraisonÀLExportation contenu c:
+      non ((résultat de Cgi_262.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_262.Texte.AucunTexte)
+    -- PrestationLiéeÀLExportation contenu c:
+      non ((résultat de Cgi_262.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_262.Texte.AucunTexte)
+    -- LivraisonIntracommunautaire contenu c:
+      non ((résultat de Cgi_262_ter.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_262_ter.Texte.AucunTexte)
+    -- n'importe quel:
+      non ((résultat de Cgi_261.TexteApplicable avec
+        { -- date_appréciation: date_appréciation }).texte
+        sous forme Cgi_261.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+
+  définition exonérée égal à
+    si cibs alors
+      (selon motif sous forme
+       -- SoinsAuxPersonnes contenu s:
+         (résultat de Cibs_l213_98.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- qualification:
+             (selon s.praticien sous forme
+             -- ProfessionMédicaleOuParamédicale:
+               Cibs_l213_98.Qualification.ProfessionDeSanté
+             -- Cgi_261.Praticien.Pharmacien:
+               Cibs_l213_98.Qualification.ProfessionDeSanté
+             -- Ostéopathe: Cibs_l213_98.Qualification.OstéopatheOuChiropracteur
+             -- Chiropracteur: Cibs_l213_98.Qualification.OstéopatheOuChiropracteur
+             -- Cgi_261.Praticien.Psychologue:
+               Cibs_l213_98.Qualification.Psychologue
+             -- Cgi_261.Praticien.Psychothérapeute:
+               Cibs_l213_98.Qualification.Psychothérapeute
+             -- Cgi_261.Praticien.PsychanalysteDiplômé:
+               Cibs_l213_98.Qualification.PsychanalysteDiplômé
+             -- AutrePraticien: Cibs_l213_98.Qualification.AucuneQualification)
+           -- finalité_thérapeutique: s.finalité_thérapeutique
+           -- relève_de_l_article_l213_96: faux }).exonérée
+       -- EnseignementScolaireOuSupérieur contenu visé:
+         (résultat de Cibs_l213_87.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement_primaire_secondaire_ou_supérieur: vrai
+           -- organisme_public: faux
+           -- organisme_privé_mentionné: visé }).exonérée
+       # L'organisme d'enseignement à distance déclaré est au 4° de
+       # L213-87.
+       -- EnseignementÀDistance contenu visé:
+         (résultat de Cibs_l213_87.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement_primaire_secondaire_ou_supérieur: vrai
+           -- organisme_public: faux
+           -- organisme_privé_mentionné: visé }).exonérée
+       -- EnseignementUniversitaire contenu visé:
+         (résultat de Cibs_l213_88.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement_universitaire: vrai
+           -- organisme_public: faux
+           -- organisme_privé_mentionné: visé }).exonérée
+       -- EnseignementAgricole contenu visé:
+         (résultat de Cibs_l213_89.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement_agricole: vrai
+           -- organisme_public: faux
+           -- organisme_privé_mentionné: visé }).exonérée
+       -- LeçonsParticulières contenu personnelles:
+         (résultat de Cibs_l213_91.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- leçons: vrai
+           -- à_titre_personnel_par_un_enseignant: personnelles }).exonérée
+       -- LivraisonÀLExportation contenu e:
+         (résultat de Cibs_l213_14.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- transport_vers_un_territoire_tiers: vrai
+           -- transport_organisé_par_le_fournisseur: e.transport_par_le_fournisseur
+           -- destinataire_établi_sur_le_territoire: e.destinataire_établi_en_france
+           -- moyen_de_transport_à_usage_privé: e.moyen_de_transport_à_usage_privé
+         }).exonérée
+       -- PrestationLiéeÀLExportation contenu p:
+         (résultat de Cibs_l213_16.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- contribue_à_l_exportation: vrai
+           -- destinataire_partie_à_la_livraison: p.destinataire_partie_à_la_livraison
+         }).exonérée
+       -- LivraisonIntracommunautaire contenu l:
+         (résultat de Cibs_l233_20.LivraisonIntraEuropéenne avec {
+           -- date_appréciation: date_appréciation
+           -- soumise_à_une_franchise: l.fournisseur_en_franchise }).qualifiable
+         et (l.transfert ou l.destinataire_assujetti_ou_personne_morale)
+         et (résultat de Cibs_l213_13.Exonération avec {
+           -- date_appréciation: date_appréciation
+           -- transfert_intra_européen: l.transfert
+           -- destinataire_identifié_dans_un_autre_état_membre:
+             l.destinataire_identifié_dans_un_autre_état_membre
+           -- identification_communiquée: l.numéro_communiqué
+           -- déclaré_au_guichet_unique: l.déclaré_au_guichet_unique
+           -- état_récapitulatif_manquant: l.état_récapitulatif_manquant
+           -- destinataire_sans_activité_réelle: l.destinataire_sans_activité_réelle
+         }).exonérée)
+    sinon cgi et
+      (selon motif sous forme
+       -- SoinsAuxPersonnes contenu s:
+         (résultat de Cgi_261.SoinsAuxPersonnes avec {
+           -- date_appréciation: date_appréciation
+           -- praticien: s.praticien }).exonérés
+       -- EnseignementScolaireOuSupérieur contenu visé:
+         (résultat de Cgi_261.ExonérationDeLEnseignement avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement: Cgi_261.Enseignement.PrimaireSecondaireOuSupérieur
+           -- établissement_visé: visé
+           -- personne_physique_rémunérée_par_ses_élèves: faux }).exonéré
+       -- EnseignementÀDistance contenu visé:
+         (résultat de Cgi_261.ExonérationDeLEnseignement avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement: Cgi_261.Enseignement.ÀDistance
+           -- établissement_visé: visé
+           -- personne_physique_rémunérée_par_ses_élèves: faux }).exonéré
+       -- EnseignementUniversitaire contenu visé:
+         (résultat de Cgi_261.ExonérationDeLEnseignement avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement: Cgi_261.Enseignement.Universitaire
+           -- établissement_visé: visé
+           -- personne_physique_rémunérée_par_ses_élèves: faux }).exonéré
+       -- EnseignementAgricole contenu visé:
+         (résultat de Cgi_261.ExonérationDeLEnseignement avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement: Cgi_261.Enseignement.Agricole
+           -- établissement_visé: visé
+           -- personne_physique_rémunérée_par_ses_élèves: faux }).exonéré
+       -- LeçonsParticulières contenu personnelles:
+         (résultat de Cgi_261.ExonérationDeLEnseignement avec {
+           -- date_appréciation: date_appréciation
+           -- enseignement: Cgi_261.Enseignement.CoursOuLeçons
+           -- établissement_visé: faux
+           -- personne_physique_rémunérée_par_ses_élèves: personnelles }).exonéré
+       -- LivraisonÀLExportation contenu e:
+         (résultat de Cgi_262.LivraisonÀLExportation avec {
+           -- date_appréciation: date_appréciation
+           -- expédiée_hors_de_l_union: vrai
+           -- transport_par_le_vendeur: e.transport_par_le_fournisseur
+           -- acheteur_établi_en_france: e.destinataire_établi_en_france
+           -- moyen_de_transport_à_usage_privé: e.moyen_de_transport_à_usage_privé
+         }).exonérée
+       -- PrestationLiéeÀLExportation contenu p:
+         (résultat de Cgi_262.PrestationLiéeÀLExportation avec {
+           -- date_appréciation: date_appréciation
+           -- directement_liée_à_l_exportation: vrai }).exonérée
+       -- LivraisonIntracommunautaire contenu l:
+         (résultat de Cgi_262_ter.LivraisonIntracommunautaire avec {
+           -- date_appréciation: date_appréciation
+           -- expédiée_dans_un_autre_état_membre: vrai
+           -- transfert: l.transfert
+           -- destinataire_assujetti_ou_personne_morale:
+             l.destinataire_assujetti_ou_personne_morale
+           -- destinataire_identifié_dans_un_autre_état_membre:
+             l.destinataire_identifié_dans_un_autre_état_membre
+           -- numéro_communiqué: l.numéro_communiqué
+           -- état_récapitulatif_manquant: l.état_récapitulatif_manquant
+           -- destinataire_sans_activité_réelle: l.destinataire_sans_activité_réelle
+           -- fournisseur_en_franchise: l.fournisseur_en_franchise
+           -- destinataire_du_régime_dérogatoire: l.destinataire_du_régime_dérogatoire
+           -- produit_soumis_à_accise_ou_moyen_de_transport_neuf:
+             l.produit_soumis_à_accise_ou_moyen_de_transport_neuf
+           -- revendeur_sous_régime_de_la_marge: l.revendeur_sous_régime_de_la_marge
+         }).exonérée)
+```
+
 ### Tests
 
 ```catala
@@ -4195,4 +4483,183 @@ champ d'application TestTaxeDétentionÀLaCessation:
   assertion c2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
     et c2027.base = 800 € et c2027.taxe = 160 €
   assertion grand.taxe = 5 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonérationDuMotif:
+  résultat soins_avant contenu ExonérationDuMotif
+  résultat soins_2026 contenu ExonérationDuMotif
+  résultat soins_2027 contenu ExonérationDuMotif
+  résultat soins_2027_esthétique contenu ExonérationDuMotif
+  résultat pharmacien_2019 contenu ExonérationDuMotif
+  résultat pharmacien_2027 contenu ExonérationDuMotif
+  résultat école_2026 contenu ExonérationDuMotif
+  résultat école_2027 contenu ExonérationDuMotif
+  résultat université_2027 contenu ExonérationDuMotif
+  résultat agricole_2027 contenu ExonérationDuMotif
+  résultat distance_2027 contenu ExonérationDuMotif
+  résultat leçons_société_2026 contenu ExonérationDuMotif
+  résultat leçons_personnelles_2027 contenu ExonérationDuMotif
+  résultat export_2026 contenu ExonérationDuMotif
+  résultat export_2027 contenu ExonérationDuMotif
+  résultat export_avant contenu ExonérationDuMotif
+  résultat prestation_2026 contenu ExonérationDuMotif
+  résultat prestation_2027 contenu ExonérationDuMotif
+  résultat intra_2026 contenu ExonérationDuMotif
+  résultat intra_2027 contenu ExonérationDuMotif
+  résultat intra_franchise_2027 contenu ExonérationDuMotif
+  résultat intra_sans_numéro_2027 contenu ExonérationDuMotif
+
+champ d'application TestExonérationDuMotif:
+  définition soins_avant égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2013-07-23|
+    -- motif: SoinsAuxPersonnes contenu ConditionsDesSoins {
+      -- praticien: Cgi_261.Praticien.ProfessionMédicaleOuParamédicale
+      -- finalité_thérapeutique: vrai } }
+  définition soins_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: SoinsAuxPersonnes contenu ConditionsDesSoins {
+      -- praticien: Cgi_261.Praticien.Ostéopathe
+      -- finalité_thérapeutique: faux } }
+  définition soins_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: SoinsAuxPersonnes contenu ConditionsDesSoins {
+      -- praticien: Cgi_261.Praticien.Ostéopathe
+      -- finalité_thérapeutique: vrai } }
+  définition soins_2027_esthétique égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: SoinsAuxPersonnes contenu ConditionsDesSoins {
+      -- praticien: Cgi_261.Praticien.Ostéopathe
+      -- finalité_thérapeutique: faux } }
+  définition pharmacien_2019 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2019-12-31|
+    -- motif: SoinsAuxPersonnes contenu ConditionsDesSoins {
+      -- praticien: Cgi_261.Praticien.Pharmacien
+      -- finalité_thérapeutique: vrai } }
+  définition pharmacien_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: SoinsAuxPersonnes contenu ConditionsDesSoins {
+      -- praticien: Cgi_261.Praticien.Pharmacien
+      -- finalité_thérapeutique: vrai } }
+  définition école_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: EnseignementScolaireOuSupérieur contenu vrai }
+  définition école_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: EnseignementScolaireOuSupérieur contenu vrai }
+  définition université_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: EnseignementUniversitaire contenu faux }
+  définition agricole_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: EnseignementAgricole contenu vrai }
+  définition distance_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: EnseignementÀDistance contenu vrai }
+  définition leçons_société_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: LeçonsParticulières contenu faux }
+  définition leçons_personnelles_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: LeçonsParticulières contenu vrai }
+  définition export_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: LivraisonÀLExportation contenu ConditionsDeLExportation {
+      -- transport_par_le_fournisseur: faux
+      -- destinataire_établi_en_france: faux
+      -- moyen_de_transport_à_usage_privé: faux } }
+  définition export_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: LivraisonÀLExportation contenu ConditionsDeLExportation {
+      -- transport_par_le_fournisseur: faux
+      -- destinataire_établi_en_france: vrai
+      -- moyen_de_transport_à_usage_privé: faux } }
+  définition export_avant égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2017-12-31|
+    -- motif: LivraisonÀLExportation contenu ConditionsDeLExportation {
+      -- transport_par_le_fournisseur: vrai
+      -- destinataire_établi_en_france: faux
+      -- moyen_de_transport_à_usage_privé: faux } }
+  définition prestation_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: PrestationLiéeÀLExportation contenu
+      ConditionsDeLaPrestationÀLExportation {
+        -- destinataire_partie_à_la_livraison: faux } }
+  définition prestation_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: PrestationLiéeÀLExportation contenu
+      ConditionsDeLaPrestationÀLExportation {
+        -- destinataire_partie_à_la_livraison: faux } }
+  définition intra_2026 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2026-12-31|
+    -- motif: LivraisonIntracommunautaire contenu ConditionsIntracommunautaires {
+      -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+      -- destinataire_identifié_dans_un_autre_état_membre: vrai
+      -- numéro_communiqué: vrai -- déclaré_au_guichet_unique: faux
+      -- état_récapitulatif_manquant: faux
+      -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+      -- destinataire_du_régime_dérogatoire: faux
+      -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+      -- revendeur_sous_régime_de_la_marge: faux } }
+  définition intra_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: LivraisonIntracommunautaire contenu ConditionsIntracommunautaires {
+      -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+      -- destinataire_identifié_dans_un_autre_état_membre: vrai
+      -- numéro_communiqué: vrai -- déclaré_au_guichet_unique: faux
+      -- état_récapitulatif_manquant: faux
+      -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+      -- destinataire_du_régime_dérogatoire: faux
+      -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+      -- revendeur_sous_régime_de_la_marge: faux } }
+  définition intra_franchise_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: LivraisonIntracommunautaire contenu ConditionsIntracommunautaires {
+      -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+      -- destinataire_identifié_dans_un_autre_état_membre: vrai
+      -- numéro_communiqué: vrai -- déclaré_au_guichet_unique: faux
+      -- état_récapitulatif_manquant: faux
+      -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: vrai
+      -- destinataire_du_régime_dérogatoire: faux
+      -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+      -- revendeur_sous_régime_de_la_marge: faux } }
+  définition intra_sans_numéro_2027 égal à résultat de ExonérationDuMotif avec {
+    -- date_appréciation: |2027-01-01|
+    -- motif: LivraisonIntracommunautaire contenu ConditionsIntracommunautaires {
+      -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+      -- destinataire_identifié_dans_un_autre_état_membre: vrai
+      -- numéro_communiqué: faux -- déclaré_au_guichet_unique: faux
+      -- état_récapitulatif_manquant: faux
+      -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+      -- destinataire_du_régime_dérogatoire: faux
+      -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+      -- revendeur_sous_régime_de_la_marge: faux } }
+  assertion soins_avant.code sous forme AucunCode et non soins_avant.exonérée
+  # Avant 2027, la finalité thérapeutique n'est pas une condition du texte.
+  assertion soins_2026.code sous forme CodeGénéralDesImpôts et soins_2026.exonérée
+  assertion soins_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+    et soins_2027.exonérée
+  assertion non soins_2027_esthétique.exonérée
+  assertion non pharmacien_2019.exonérée
+  assertion pharmacien_2027.exonérée
+  assertion école_2026.code sous forme CodeGénéralDesImpôts et école_2026.exonérée
+  assertion école_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+    et école_2027.exonérée
+  assertion non université_2027.exonérée
+  assertion agricole_2027.exonérée
+  assertion distance_2027.exonérée
+  assertion non leçons_société_2026.exonérée
+  assertion leçons_personnelles_2027.exonérée
+  assertion export_2026.code sous forme CodeGénéralDesImpôts et export_2026.exonérée
+  assertion export_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+    et non export_2027.exonérée
+  assertion export_avant.code sous forme AucunCode et non export_avant.exonérée
+  assertion prestation_2026.exonérée
+  assertion non prestation_2027.exonérée
+  assertion intra_2026.code sous forme CodeGénéralDesImpôts et intra_2026.exonérée
+  assertion intra_2027.code sous forme CodeDesImpositionsSurLesBiensEtServices
+    et intra_2027.exonérée
+  assertion non intra_franchise_2027.exonérée
+  assertion non intra_sans_numéro_2027.exonérée
 ```

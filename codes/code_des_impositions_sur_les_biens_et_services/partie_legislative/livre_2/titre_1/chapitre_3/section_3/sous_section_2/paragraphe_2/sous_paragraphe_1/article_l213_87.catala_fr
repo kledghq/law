@@ -1,0 +1,148 @@
+> Module Cibs_l213_87
+
+## Code des impositions sur les biens et services, article L213-87
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 2 : Activités économiques d'intérêt général ; Paragraphe 2 : Enseignement et formation ; Sous-Paragraphe 1 : Enseignement scolaire et assimilé_
+
+**Enseignement primaire, secondaire ou supérieur.** Le champ Exonération dit
+si un enseignement primaire, secondaire ou supérieur est exonéré : dispensé
+par un organisme public ou par l'un des organismes privés des 1° à 5° (école
+de métier, établissement d'enseignement scolaire déclaré, école des chambres
+de commerce et d'industrie ou école technique privée reconnue, organisme
+d'enseignement à distance déclaré, établissement d'enseignement supérieur
+privé). La rédaction publiée pour le 1er septembre 2026 n'est jamais entrée
+en vigueur ; avant le 1er janvier 2027, la règle est à l'article 261, 4, 4°,
+a, premier et cinquième alinéas du code général des impôts (module Cgi_261,
+champ ExonérationDeLEnseignement).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21387_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Enseignement primaire, secondaire ou supérieur.
+  entrée enseignement_primaire_secondaire_ou_supérieur contenu booléen
+  entrée organisme_public contenu booléen
+  # Organisme privé mentionné aux 1° à 5°.
+  entrée organisme_privé_mentionné contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21387_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105715
+
+Est exonéré l'enseignement primaire, secondaire ou supérieur dispensé par un
+organisme public ou par l'un des organismes privés suivants :
+
+1° Une école de métier fondée en application de l'article L. 424-1 du code de
+l'éducation ;
+
+2° Un établissement d'enseignement scolaire déclaré en application du I de
+l'article L. 441-1 du code de l'éducation ;
+
+3° Une école des chambres de commerce et d'industrie territoriales mentionnée
+à l'article L. 443-1 du code de l'éducation ou une école technique privée
+reconnue par l'Etat en application de l'article L. 443-2 du même code, y
+compris les écoles de production mentionnées à l'article L. 443-6 de ce code ;
+
+4° Un organisme d'enseignement à distance déclaré en application de l'article
+L. 444-2 du code de l'éducation ;
+
+5° Un établissement d'enseignement supérieur mentionné à l'article L. 731-1 ou
+à l'article L. 731-17 du même code.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526227
+
+Est exonéré l'enseignement primaire, secondaire ou supérieur dispensé par un
+organisme public ou par l'un des organismes privés suivants :
+
+1° Une école de métier fondée en application de l'article L. 424-1 du code de
+l'éducation ;
+
+2° Un établissement d'enseignement scolaire déclaré en application du I de
+l'article L. 441-1 du code de l'éducation ;
+
+3° Une école des chambres de commerce et d'industrie territoriales mentionnée
+à l'article L. 443-1 du code de l'éducation ou une école technique privée
+reconnue par l'Etat en application de l'article L. 443-2 du même code, y
+compris les écoles de production mentionnées à l'article L. 443-6 de ce code ;
+
+4° Un organisme d'enseignement à distance déclaré en application de l'article
+L. 444-2 du code de l'éducation ;
+
+5° Un établissement d'enseignement supérieur mentionné à l'article L. 731-1 du
+code de l'éduction ou à l'article L. 731-17 du même code.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dispensé par un organisme public ou par l'un des organismes privés suivants »
+  définition exonérée égal à
+    texte sous forme Cibsl21387_2027_01_01
+    et enseignement_primaire_secondaire_ou_supérieur et (organisme_public ou organisme_privé_mentionné)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat public contenu booléen
+  résultat privé contenu booléen
+  résultat autre contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition public égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- enseignement_primaire_secondaire_ou_supérieur: vrai
+    -- organisme_public: vrai -- organisme_privé_mentionné: faux }).exonérée
+  définition privé égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- enseignement_primaire_secondaire_ou_supérieur: vrai
+    -- organisme_public: faux -- organisme_privé_mentionné: vrai }).exonérée
+  définition autre égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- enseignement_primaire_secondaire_ou_supérieur: vrai
+    -- organisme_public: faux -- organisme_privé_mentionné: faux }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- enseignement_primaire_secondaire_ou_supérieur: vrai
+    -- organisme_public: vrai -- organisme_privé_mentionné: vrai }).exonérée
+  assertion public
+  assertion privé
+  assertion non autre
+  assertion non en_2026
+```

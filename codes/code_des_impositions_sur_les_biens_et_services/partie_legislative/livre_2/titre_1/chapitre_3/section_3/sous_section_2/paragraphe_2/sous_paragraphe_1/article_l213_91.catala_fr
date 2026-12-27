@@ -1,0 +1,115 @@
+> Module Cibs_l213_91
+
+## Code des impositions sur les biens et services, article L213-91
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 2 : Activités économiques d'intérêt général ; Paragraphe 2 : Enseignement et formation ; Sous-Paragraphe 1 : Enseignement scolaire et assimilé_
+
+**Leçons données à titre personnel.** Le champ Exonération dit si des
+leçons sont exonérées : données à titre personnel par des enseignants, et
+portant sur l'enseignement primaire, secondaire ou supérieur (premier alinéa)
+ou sur l'enseignement professionnel, artistique ou sportif (second alinéa).
+Lecture retenue : des leçons données par une société ne le sont pas « à titre
+personnel ». La rédaction publiée pour le 1er septembre 2026 n'est jamais
+entrée en vigueur ; avant le 1er janvier 2027, la règle est à l'article 261,
+4, 4°, b du code général des impôts (module Cgi_261, champ
+ExonérationDeLEnseignement).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21391_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Leçons portant sur l'enseignement primaire, secondaire ou supérieur, ou
+  # sur l'enseignement professionnel, artistique ou sportif.
+  entrée leçons contenu booléen
+  # Données à titre personnel par un enseignant.
+  entrée à_titre_personnel_par_un_enseignant contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21391_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105733
+
+Est exonérée la leçon relevant de l'enseignement mentionné à l'article L.
+213-87 dispensée à titre personnel par l'enseignant.
+
+Est exonérée dans les mêmes conditions la prestation d'enseignement
+professionnel, artistique ou sportif.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526216
+
+Les leçons données, à titre personnel, par des enseignants et portant sur
+l'enseignement primaire, secondaire ou supérieur sont exonérées.
+
+Les leçons portant sur l'enseignement professionnel, artistique ou sportif
+sont exonérées dans les mêmes conditions.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Les leçons données, à titre personnel, par des enseignants [...] sont
+  # exonérées » ; « dans les mêmes conditions » pour le second alinéa.
+  définition exonérée égal à
+    texte sous forme Cibsl21391_2027_01_01
+    et leçons et à_titre_personnel_par_un_enseignant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat personnelles contenu booléen
+  résultat par_une_société contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition personnelles égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- leçons: vrai
+    -- à_titre_personnel_par_un_enseignant: vrai }).exonérée
+  définition par_une_société égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- leçons: vrai
+    -- à_titre_personnel_par_un_enseignant: faux }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- leçons: vrai
+    -- à_titre_personnel_par_un_enseignant: vrai }).exonérée
+  assertion personnelles
+  assertion non par_une_société
+  assertion non en_2026
+```

@@ -1,0 +1,237 @@
+> Module Cibs_l213_13
+> Usage de Cibs_l216_8
+
+## Code des impositions sur les biens et services, article L213-13
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 1 : Règles de calcul ; Sous-section 3 : Exonérations spécifiques aux échanges intra-européens et internationaux ; Paragraphe 2 : Biens et services consommés hors du territoire de taxation ; Sous-Paragraphe 1 : Biens transférés hors du territoire de taxation_
+
+**Exonération de la livraison intra-européenne de biens : conditions.** Le
+champ Exonération dit si une livraison intra-européenne de biens (1° de
+l'article L213-12) est exonérée : le destinataire est identifié à la TVA dans
+un autre État membre et, sauf pour un transfert intra-européen, a communiqué
+cette identification au fournisseur ; à compter du 1er juillet 2028, aussi
+quand le fournisseur déclare le transfert intra-européen au guichet unique
+européen (article L216-23). Les cas où l'exonération ne peut être constatée
+sont ceux de l'article L216-8 (module Cibs_l216_8). Lectures retenues : la
+qualification de livraison intra-européenne (article L211-41, et L233-20
+pour les livraisons en franchise) est laissée à l'appelant. Les rédactions
+publiées pour le 1er septembre 2026 et le 1er juillet 2028 par l'ordonnance
+du 17 décembre 2025 ne sont jamais entrées en vigueur ; avant le 1er janvier
+2027, la règle est à l'article 262 ter, I, 1° du code général des impôts
+(module Cgi_262_ter).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21313_2027_01_01
+  -- Cibsl21313_2028_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Transfert intra-européen de ses propres biens par l'assujetti.
+  entrée transfert_intra_européen contenu booléen
+  # Le destinataire est identifié à la TVA dans un autre État membre
+  # (article L211-26).
+  entrée destinataire_identifié_dans_un_autre_état_membre contenu booléen
+  # Il a communiqué cette identification au fournisseur.
+  entrée identification_communiquée contenu booléen
+  # Le fournisseur déclare le transfert au guichet unique européen
+  # (article L216-23) : à compter du 1er juillet 2028.
+  entrée déclaré_au_guichet_unique contenu booléen
+  # Article L216-8, 1° et 2°.
+  entrée état_récapitulatif_manquant contenu booléen
+  entrée destinataire_sans_activité_réelle contenu booléen
+  interne texte contenu Texte
+  interne conditions_remplies contenu booléen
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21313_2027_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2028-07-01|
+  conséquence égal à Cibsl21313_2028_07_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105501
+
+L'exonération, prévue au 1° de l'article L. 213-12, de la livraison
+intra-européenne de biens est applicable lorsque le destinataire est identifié
+pour l'application de la taxe sur la valeur ajoutée dans un autre Etat membre
+de l'Union européenne au sens de l'article L. 211-26 et, sauf lorsqu'il s'agit
+d'un transfert intra-européen, communique cette identification au fournisseur.
+
+### Version du 2027-01-01 au 2028-07-01 | LEGIARTI000054526453
+
+L'exonération, prévue au 1° de l'article L. 213-12, de la livraison
+intra-européenne de biens est applicable lorsque le destinataire est identifié
+pour l'application de la taxe sur la valeur ajoutée dans un autre Etat membre
+de l'Union européenne au sens de l'article L. 211-26 et, sauf lorsqu'il s'agit
+d'un transfert intra-européen, communique cette identification au fournisseur.
+
+L'article L. 216-8 détermine les situations dans lesquelles aucune exonération
+ne peut être constatée lorsque les conditions prévues au premier alinéa sont
+remplies.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition conditions_remplies égal à faux
+  # « lorsque le destinataire est identifié [...] et, sauf lorsqu'il s'agit
+  # d'un transfert intra-européen, communique cette identification au
+  # fournisseur »
+  exception
+  définition conditions_remplies sous condition
+    texte sous forme Cibsl21313_2027_01_01
+  conséquence égal à
+    destinataire_identifié_dans_un_autre_état_membre
+    et (transfert_intra_européen ou identification_communiquée)
+  # « L'article L. 216-8 détermine les situations dans lesquelles aucune
+  # exonération ne peut être constatée lorsque les conditions [...] sont
+  # remplies. »
+  définition exonérée égal à
+    conditions_remplies
+    et non (résultat de Cibs_l216_8.ExclusionLivraisonIntraEuropéenne avec {
+      -- date_appréciation: date_appréciation
+      -- état_récapitulatif_manquant: état_récapitulatif_manquant
+      -- destinataire_sans_activité_réelle: destinataire_sans_activité_réelle
+    }).exonération_exclue
+```
+
+### Version du 2028-07-01 au 2026-07-29 | LEGIARTI000053154740
+
+L'exonération, prévue au 1° de l'article L. 213-12, de la livraison
+intra-européenne de biens est applicable lorsque le destinataire est identifié
+pour l'application de la taxe sur la valeur ajoutée dans un autre Etat membre
+de l'Union européenne au sens de l'article L. 211-26 et, sauf lorsqu'il s'agit
+d'un transfert intra-européen, communique cette identification au fournisseur.
+
+L'exonération est également applicable lorsque le fournisseur déclare le
+transfert intra-européen en recourant au guichet unique européen mentionné à
+l'article L. 216-31.
+
+### Version à compter du 2028-07-01 | LEGIARTI000054566900
+
+L'exonération, prévue au 1° de l'article L. 213-12, de la livraison
+intra-européenne de biens est applicable lorsque le destinataire est identifié
+pour l'application de la taxe sur la valeur ajoutée dans un autre Etat membre
+de l'Union européenne au sens de l'article L. 211-26 et, sauf lorsqu'il s'agit
+d'un transfert intra-européen, communique cette identification au fournisseur.
+
+L'exonération est également applicable lorsque le fournisseur déclare le
+transfert intra-européen en recourant au guichet unique européen mentionné à
+l'article L. 216-23.
+
+L'article L. 216-8 détermine les situations dans lesquelles aucune exonération
+ne peut être constatée lorsque les conditions prévues aux premier et deuxième
+alinéas sont remplies.
+
+```catala
+champ d'application Exonération:
+  # « L'exonération est également applicable lorsque le fournisseur déclare
+  # le transfert intra-européen en recourant au guichet unique européen »
+  exception
+  définition conditions_remplies sous condition
+    texte sous forme Cibsl21313_2028_07_01
+  conséquence égal à
+    (destinataire_identifié_dans_un_autre_état_membre
+     et (transfert_intra_européen ou identification_communiquée))
+    ou (transfert_intra_européen et déclaré_au_guichet_unique)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat livraison contenu booléen
+  résultat numéro_non_communiqué contenu booléen
+  résultat transfert contenu booléen
+  résultat guichet_2028_06 contenu booléen
+  résultat guichet_2028_07 contenu booléen
+  résultat état_manquant contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition livraison égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transfert_intra_européen: faux
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- identification_communiquée: vrai -- déclaré_au_guichet_unique: faux
+    -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux }).exonérée
+  définition numéro_non_communiqué égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transfert_intra_européen: faux
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- identification_communiquée: faux -- déclaré_au_guichet_unique: faux
+    -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux }).exonérée
+  définition transfert égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-03-01| -- transfert_intra_européen: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- identification_communiquée: faux -- déclaré_au_guichet_unique: faux
+    -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux }).exonérée
+  définition guichet_2028_06 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2028-06-30| -- transfert_intra_européen: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: faux
+    -- identification_communiquée: faux -- déclaré_au_guichet_unique: vrai
+    -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux }).exonérée
+  définition guichet_2028_07 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2028-07-01| -- transfert_intra_européen: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: faux
+    -- identification_communiquée: faux -- déclaré_au_guichet_unique: vrai
+    -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux }).exonérée
+  définition état_manquant égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transfert_intra_européen: faux
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- identification_communiquée: vrai -- déclaré_au_guichet_unique: faux
+    -- état_récapitulatif_manquant: vrai
+    -- destinataire_sans_activité_réelle: faux }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- transfert_intra_européen: faux
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- identification_communiquée: vrai -- déclaré_au_guichet_unique: faux
+    -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux }).exonérée
+  assertion livraison
+  assertion non numéro_non_communiqué
+  assertion transfert
+  assertion non guichet_2028_06
+  assertion guichet_2028_07
+  assertion non état_manquant
+  assertion non en_2026
+```
