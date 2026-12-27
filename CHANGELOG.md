@@ -9,6 +9,8 @@ and as a GitHub release from its section of this file.
 ## Unreleased
 
 ### Changed
+- The package is 23.3 MB unpacked instead of 63.4 MB (2.9 MB packed instead of 5.4 MB), with the same modules and exports. The build (`scripts/build.mjs`, `pnpm build`) leaves out the test scopes of the compiled modules and their `__tests` table, which no public module exported (the tests run them from the sources), writes each file name and law heading of the source positions once per module, and drops comments and indentation from the JavaScript; the `.d.ts` files keep their doc comments. Nothing reachable through `exports` changes.
+- `exports` also gives `@kledg/law/package.json`.
 - The reference site no longer uses TypeDoc, which needs a minimatch older than the 11.0.8 the security override requires: `scripts/docs.mjs` writes the API pages itself, how the package is laid out and the reference of `@kledg/law/valeurs` and `@kledg/law/plan-comptable` (every export with its signature, doc comment and an example); the module pages link their value types to it. The `typedoc` devDependency is gone.
 
 ## 0.61.0 - 2026-12-28

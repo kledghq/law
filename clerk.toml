@@ -1,5 +1,7 @@
-# Catala modules: one link per article in Catala, named after its module
-# (modules/, written by law-tools/sync/law.py sync), and the OpenFisca parameters
-# (test/openfisca/, written by law-tools/sync/openfisca.py sync).
+# Read by clerk, in the Catala dev image (scripts/catala.sh, for run.sh and
+# generate.sh). Catala modules: one link per article in Catala, named after
+# its module (modules/, written by scripts/links.mjs before each run, and by
+# law-tools/sync/law.py sync), and the OpenFisca parameters (test/openfisca/,
+# written by law-tools/sync/openfisca.py sync).
 [project]
 include_dirs = ["modules", "test/openfisca"]

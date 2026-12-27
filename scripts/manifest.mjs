@@ -1,7 +1,7 @@
 // manifest.json: the compiler commit, the runtime package the generated code
 // was compiled for, and the SHA-256 of every Catala source (the articles in
 // Catala of codes/, normes/, formulaires/ and accords/, and the modules of test/openfisca/) and generated file (src/generated).
-// `write` records it (scripts/generate.sh); test/manifest.test.ts checks it,
+// `write` records it (scripts/generate.sh); test/package/manifest.test.ts checks it,
 // so a source edited without regenerating, or a generated file edited by
 // hand, fails the tests.
 import { createHash } from 'node:crypto'

@@ -34,6 +34,7 @@
       "types": "./dist/plan-comptable.d.ts",
       "default": "./dist/plan-comptable.js"
     },
+    "./package.json": "./package.json",
     "./*": {
       "types": "./dist/modules/*.d.ts",
       "default": "./dist/modules/*.js"
@@ -64,7 +65,7 @@
     "audit:openfisca": "scripts/tools.sh openfisca.py audit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --dir test",
-    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "build": "node scripts/build.mjs",
     "prepack": "pnpm build",
     "reference": "node scripts/docs.mjs",
     "modules": "node scripts/modules.mjs"

@@ -1,7 +1,13 @@
 # The npm package
 
 The compiled Catala modules are published as
-[`@kledg/law`](https://www.npmjs.com/package/@kledg/law), built to `dist/`.
+[`@kledg/law`](https://www.npmjs.com/package/@kledg/law), built to `dist/` by
+`scripts/build.mjs` (`pnpm build`): `tsc -p tsconfig.build.json`, leaving out
+the test scopes of the compiled modules (the build fails if anything left
+uses one), writing each file name and law heading of the source positions
+once per module, and without comments or indentation in the JavaScript (the
+`.d.ts` files keep their doc comments). `test/package/pack.test.ts` packs it
+and checks its size against a budget.
 It depends only on
 [`@kledg/catala-runtime`](https://www.npmjs.com/package/@kledg/catala-runtime),
 pinned in `package.json`; `manifest.json` records the version the code was
@@ -40,7 +46,9 @@ The tests are grouped by domain in `test/<domain>/` (`tva`, `paie`,
 `impot-societes`, `comptabilite`, `formulaires`...) and call the modules as a
 caller of the package does. `test/package/` holds the package-wide tests:
 the `#[test]` scopes of every module (`law.test.ts`), the subpaths and the
-public files (`modules.test.ts`), the manifest (`manifest.test.ts`).
+public files (`modules.test.ts`), the manifest (`manifest.test.ts`), and
+the package as npm packs it (`pack.test.ts`: its files and size, every
+subpath loaded by the package name, no private module resolving).
 `test/transverse/` holds those that span several domains, and
 `test/docs/examples.test.ts` runs the examples of the documentation
 ([Examples are tests](development.md#examples-are-tests)).
