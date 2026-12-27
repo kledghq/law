@@ -4,10 +4,10 @@
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 5 : Régimes complémentaires d'assurance vieillesse - Régimes d'assurance invalidité-décès ; Section 1 : Régimes complémentaires d'assurance vieillesse_
 
-**What this article computes.** Le champ CotisationRetraiteComplémentaire
-calcule la cotisation du régime complémentaire obligatoire d'assurance
-vieillesse des travailleurs indépendants (artisans, commerçants, gérants
-majoritaires) :
+**Cotisation de retraite complémentaire d'un travailleur indépendant, par
+tranche de revenu.** Le champ CotisationRetraiteComplémentaire calcule la
+cotisation du régime complémentaire obligatoire d'assurance vieillesse des
+travailleurs indépendants (artisans, commerçants, gérants majoritaires) :
 - rédactions de 2017 et 2020 : 7,0 % sur la part du revenu d'activité
   n'excédant pas un plafond propre au régime (fixé à partir du plafond de la
   sécurité sociale de 2013, revalorisé chaque année : il n'est pas dans le

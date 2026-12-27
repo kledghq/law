@@ -4,21 +4,24 @@
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
 
-**What this article computes.** The floor of the second paragraph of II, 4° (scope PlancherSmic): the
-contribution due on an unemployment allowance (and, from 16 December 2020, on
-the advantages of 2° of article L. 131-2) cannot bring its net amount, or the
-allowance added to the pay of a partial stop of work, under the salaire
-minimum de croissance; the contribution is reduced to the part above it. The
-rest of the article is not computed here: the I is the principle (the CSG is
-due on replacement income) and the II a list of excluded incomes, two of them
-by the income thresholds of article L. 136-8, III, 1° (an input of that
-article). The 1,75 % reduction of the base of earned income is not in this
-article but in article L. 136-2, I (module Securite_sociale_l136_2). Readings
-kept: the amount compared is the one left before the contribution (the
-caller deducts the other levies); the salaire minimum is an input, on the
-same period as the allowance; the same floor is used for the CRDS by the
-caller (ordonnance n° 96-50, article 14). Versions held: one section per version
-below. Before 2018-09-01, no rule: TexteApplicable gives AucunTexte.
+**Plancher de la CSG sur les allocations de chômage, d'après le salaire
+minimum de croissance.** Le champ PlancherSmic applique le second alinéa du 4°
+du II : la contribution due sur une allocation de chômage (et, à compter du 16
+décembre 2020, sur les avantages du 2° de l'article L. 131-2) ne peut réduire
+son montant net, ou celui de l'allocation ajoutée à la rémunération d'un arrêt
+partiel de travail, en dessous du salaire minimum de croissance ; la
+contribution est réduite à la part qui le dépasse. Le reste de l'article n'est
+pas calculé ici : le I pose le principe (la CSG est due sur les revenus de
+remplacement) et le II énumère des revenus exclus, deux d'entre eux par les
+seuils de revenu du 1° du III de l'article L. 136-8 (une entrée de cet
+article). La réduction de 1,75 % de l'assiette des revenus d'activité n'est
+pas dans cet article mais au I de l'article L. 136-2 (module
+Securite_sociale_l136_2). Lectures retenues : le montant comparé est celui qui
+reste avant la contribution (l'appelant déduit les autres prélèvements) ; le
+salaire minimum est une entrée, sur la même période que l'allocation ;
+l'appelant applique le même plancher à la CRDS (ordonnance n° 96-50, article
+14). Versions tenues : une section par version ci-dessous. Avant le
+2018-09-01, pas de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

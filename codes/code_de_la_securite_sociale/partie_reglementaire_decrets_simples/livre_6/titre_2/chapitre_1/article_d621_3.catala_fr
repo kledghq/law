@@ -4,9 +4,10 @@
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 2 : Généralités relatives aux organisations autonomes d'assurance vieillesse ; Chapitre 1 : Dispositions institutionnelles_
 
-**What this article computes.** Le champ CotisationIndemnitésJournalières
-calcule la cotisation qui finance les indemnités journalières des
-travailleurs indépendants (article L. 621-2) :
+**Cotisation d'indemnités journalières d'un travailleur indépendant selon sa
+profession et son assiette.** Le champ CotisationIndemnitésJournalières
+calcule la cotisation qui finance les indemnités journalières des travailleurs
+indépendants (article L. 621-2) :
 - rédaction du 17 décembre 2026 (I) : 0,50 % pour les artisans et
   commerçants, 0,40 % pour les professions libérales, mêmes limites et même
   assiette minimale qu'en 2024. Le décret n° 2026-1179 (article 14) ne

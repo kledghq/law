@@ -4,16 +4,16 @@
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 5 : Dispositions communes_
 
-**What this article computes.** Le champ TauxContribution donne le taux de la
-CSG sur la rémunération et les dividendes d'un
-dirigeant : 9,2 % sur les revenus d'activité (I, 1°), et sur les produits de
-placement de l'article L. 136-7, dont les dividendes, 9,2 % jusqu'en 2025 puis
-10,6 % (I, 2°, loi n° 2025-1403 du 30 décembre 2025, article 12), sauf les
-produits que le IV garde à 9,2 % (intérêts et primes d'épargne logement,
-produits d'assurance-vie, plus-values immobilières, notamment). L'article 12,
-II, 2° de la loi applique le taux de 10,6 % aux produits de placement à
-compter du 1er janvier 2026 : le 31 décembre 2025, premier jour de la
-rédaction, le taux reste 9,2 %.
+**Taux de la CSG selon la nature du revenu, et contribution sur l'assiette
+donnée.** Le champ TauxContribution donne le taux de la CSG sur la
+rémunération et les dividendes d'un dirigeant : 9,2 % sur les revenus
+d'activité (I, 1°), et sur les produits de placement de l'article L. 136-7,
+dont les dividendes, 9,2 % jusqu'en 2025 puis 10,6 % (I, 2°, loi n° 2025-1403
+du 30 décembre 2025, article 12), sauf les produits que le IV garde à 9,2 %
+(intérêts et primes d'épargne logement, produits d'assurance-vie, plus-values
+immobilières, notamment). L'article 12, II, 2° de la loi applique le taux de
+10,6 % aux produits de placement à compter du 1er janvier 2026 : le 31
+décembre 2025, premier jour de la rédaction, le taux reste 9,2 %.
 
 Hors du champ : les revenus de remplacement et leurs taux réduits (II à
 III ter), les revenus du patrimoine de l'article L. 136-6 (10,6 % dès
@@ -29,7 +29,7 @@ Lecture retenue pour les champs ajoutés ci-dessous :
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 5 : Dispositions communes_
 
-**What this article computes.** ContributionSocialeGénéralisée
+**Taux de la CSG des revenus versés avec la paie.** ContributionSocialeGénéralisée
 donne le taux de la contribution sociale généralisée d'un revenu versé avec
 la paie et la contribution sur l'assiette donnée : 9,2 % sur les revenus
 d'activité (I, 1°), 6,2 % sur les allocations de chômage, dont l'indemnité

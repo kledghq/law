@@ -4,12 +4,13 @@
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 2 : L'assurance vieillesse des professions industrielles et commerciales_
 
-**What this article computes.** Le champ AssietteInvaliditéDécès donne
-l'assiette de la cotisation annuelle d'assurance invalidité-décès des
-travailleurs indépendants (artisans, commerçants, gérants majoritaires) : les
-revenus de l'article L. 131-6 dans la limite du plafond de la sécurité
-sociale, et jamais moins de 11,5 % de ce plafond. Les deux rédactions donnent
-le même calcul ; le taux est à l'article D. 632-2.
+**Assiette de la cotisation d'invalidité-décès d'un travailleur indépendant,
+entre un minimum et le plafond de la sécurité sociale.** Le champ
+AssietteInvaliditéDécès donne l'assiette de la cotisation annuelle d'assurance
+invalidité-décès des travailleurs indépendants (artisans, commerçants, gérants
+majoritaires) : les revenus de l'article L. 131-6 dans la limite du plafond de
+la sécurité sociale, et jamais moins de 11,5 % de ce plafond. Les deux
+rédactions donnent le même calcul ; le taux est à l'article D. 632-2.
 
 Lecture retenue : la date d'appréciation est un jour de l'année au titre de
 laquelle la cotisation est due. L'assiette minimale est arrondie au centime le

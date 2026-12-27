@@ -31,18 +31,19 @@
 
 _Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 7 : Procédure de fixation du plafond des cotisations._
 
-**What this article computes.** ValeursPlafond
-donne, à partir de la valeur mensuelle du plafond de la sécurité sociale
-(article D. 242-17), ses valeurs horaire (x 12 / nombre d'heures annuelles du
-troisième alinéa de l'article L. 3121-41 du code du travail, soit 1 607,
-donné en entrée), hebdomadaire (x 12 / 52), par quinzaine (/ 2), trimestrielle
-(x 3) et annuelle (x 12), chacune arrondie à l'euro le plus proche. Le texte
-ne dit pas de quel côté arrondir un demi-euro : il est compté pour un euro
-(la valeur par quinzaine de 4 005 € est 2 003 €). Deux rédactions : du 1er
-janvier 2012 au 1er janvier 2017, le nombre d'heures est celui du 1° de
-l'article L. 3122-4 du code du travail (1 607 aussi), puis celui du troisième
-alinéa de l'article L. 3121-41 ; les règles sont les mêmes. Avant 2012, pas de
-règle (les arrêtés annuels fixaient chaque valeur).
+**Valeurs horaire, hebdomadaire, par quinzaine, trimestrielle et annuelle du
+plafond de la sécurité sociale, et plafond en vigueur un jour.**
+ValeursPlafond donne, à partir de la valeur mensuelle du plafond de la
+sécurité sociale (article D. 242-17), ses valeurs horaire (x 12 / nombre
+d'heures annuelles du troisième alinéa de l'article L. 3121-41 du code du
+travail, soit 1 607, donné en entrée), hebdomadaire (x 12 / 52), par quinzaine
+(/ 2), trimestrielle (x 3) et annuelle (x 12), chacune arrondie à l'euro le
+plus proche. Le texte ne dit pas de quel côté arrondir un demi-euro : il est
+compté pour un euro (la valeur par quinzaine de 4 005 € est 2 003 €). Deux
+rédactions : du 1er janvier 2012 au 1er janvier 2017, le nombre d'heures est
+celui du 1° de l'article L. 3122-4 du code du travail (1 607 aussi), puis
+celui du troisième alinéa de l'article L. 3121-41 ; les règles sont les mêmes.
+Avant 2012, pas de règle (les arrêtés annuels fixaient chaque valeur).
 
 PlafondDuJour donne le plafond en vigueur un jour : les valeurs mensuelle et
 journalière du décret ou de l'arrêté de l'année (de 2002 à 2027, chacun dans

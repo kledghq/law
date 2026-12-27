@@ -4,15 +4,17 @@
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 3 : Dispositions communes en matière d'organisation administrative et financière_
 
-**What this article computes.** Le champ AssietteRetraiteBase donne les deux
-assiettes de la cotisation d'assurance vieillesse de base d'un travailleur
-indépendant (artisan, commerçant, gérant majoritaire) : le revenu d'activité
-dans la limite du plafond annuel de la sécurité sociale, et sa totalité
-(premier alinéa), avec l'assiette minimale du second alinéa pour qui est
-affilié au moins quatre-vingt-dix jours dans l'année : 11,5 % du plafond dans
-les rédactions de 2016 et 2020 ; 450 fois le montant horaire du salaire
-minimum de croissance en vigueur le 1er janvier de l'année dans la rédaction
-du 31 décembre 2023. Les taux sont à l'article D. 633-3.
+**Assiettes plafonnée et totale de la cotisation de retraite de base d'un
+travailleur indépendant, avec l'assiette minimale.** Le champ
+AssietteRetraiteBase donne les deux assiettes de la cotisation d'assurance
+vieillesse de base d'un travailleur indépendant (artisan, commerçant, gérant
+majoritaire) : le revenu d'activité dans la limite du plafond annuel de la
+sécurité sociale, et sa totalité (premier alinéa), avec l'assiette minimale du
+second alinéa pour qui est affilié au moins quatre-vingt-dix jours dans
+l'année : 11,5 % du plafond dans les rédactions de 2016 et 2020 ; 450 fois le
+montant horaire du salaire minimum de croissance en vigueur le 1er janvier de
+l'année dans la rédaction du 31 décembre 2023. Les taux sont à l'article D.
+633-3.
 
 Lecture retenue : la date d'appréciation est un jour de l'année au titre de
 laquelle la cotisation est due ; le plafond et le SMIC horaire du 1er janvier

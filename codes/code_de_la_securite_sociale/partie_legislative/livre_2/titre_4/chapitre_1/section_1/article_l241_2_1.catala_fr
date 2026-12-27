@@ -5,16 +5,17 @@
 
 _Partie législative ; Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 1 : Assurances sociales_
 
-**What this article computes.** RéductionTauxMaladie
-dit si le taux de la cotisation patronale d'assurance maladie est réduit de
-6 points (13 % devient 7 %), et donne le plafond de revenus d'activité sous
+**Réduction de 6 points du taux de la cotisation patronale d'assurance maladie
+et plafond de revenus sous lequel elle s'applique.** RéductionTauxMaladie dit
+si le taux de la cotisation patronale d'assurance maladie est réduit de 6
+points (13 % devient 7 %), et donne le plafond de revenus d'activité sous
 lequel il l'est : l'employeur est dans le champ du II de l'article L. 241-13
-(ou le salarié est visé au second alinéa) et les revenus d'activité
-n'excèdent pas 2,5 fois le SMIC (2019-2023) ; à compter du 28 décembre 2023,
-le montant fixé par décret (article D. 241-1-2 : le plus élevé de 2,5 SMIC
-du 31 décembre 2023 et de 2 SMIC), dans la limite de 2,5 SMIC, puis de 2,25
-SMIC pour 2025. Article abrogé le 1er janvier 2026 : il n'y a plus de taux
-réduit, la réduction générale de l'article L. 241-13 le remplace.
+(ou le salarié est visé au second alinéa) et les revenus d'activité n'excèdent
+pas 2,5 fois le SMIC (2019-2023) ; à compter du 28 décembre 2023, le montant
+fixé par décret (article D. 241-1-2 : le plus élevé de 2,5 SMIC du 31 décembre
+2023 et de 2 SMIC), dans la limite de 2,5 SMIC, puis de 2,25 SMIC pour 2025.
+Article abrogé le 1er janvier 2026 : il n'y a plus de taux réduit, la
+réduction générale de l'article L. 241-13 le remplace.
 
 Les revenus et les SMIC sont des entrées sur la même période (l'année, ou le
 cumul depuis le 1er janvier pour la régularisation progressive), les SMIC

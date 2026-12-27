@@ -6,14 +6,15 @@
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 3 : Dispositions communes en matière d'organisation administrative et financière_
 
-**What this article computes.** Le champ CotisationRetraiteBase calcule la
-cotisation d'assurance vieillesse de base d'un travailleur indépendant
+**Cotisation de retraite de base d'un travailleur indépendant, sur l'assiette
+plafonnée et sur l'assiette totale.** Le champ CotisationRetraiteBase calcule
+la cotisation d'assurance vieillesse de base d'un travailleur indépendant
 (artisan, commerçant, gérant majoritaire) : 17,15 % de l'assiette dans la
 limite du plafond (I) et, sur la totalité de l'assiette (II), 0,60 % dans les
-rédactions de 2016 et 2020, 0,72 % dans celle du 7 juillet 2024. Le décret
-n° 2024-688 (article 6) n'applique cette dernière qu'aux périodes courant à
-compter du 1er janvier 2025 : en 2024 le taux reste 0,60 %. Les deux
-assiettes viennent de l'article D. 633-2.
+rédactions de 2016 et 2020, 0,72 % dans celle du 7 juillet 2024. Le décret n°
+2024-688 (article 6) n'applique cette dernière qu'aux périodes courant à
+compter du 1er janvier 2025 : en 2024 le taux reste 0,60 %. Les deux assiettes
+viennent de l'article D. 633-2.
 
 CotisationRetraiteDeBase enchaîne l'article D. 633-2 et celui-ci : les
 assiettes plafonnée et totale d'un revenu, relevées à l'assiette minimale de

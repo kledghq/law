@@ -4,8 +4,9 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre 3 : Dispositions communes relatives au financement ; Chapitre préliminaire : Exonération des cotisations d'assurance maladie, de la contribution sociale généralisée et de la contribution au remboursement de la dette sociale_
 
-**What this article computes.** Décompte de l'effectif salarié annuel de
-l'employeur (article L. 130-1).
+**Effectif salarié annuel de l'employeur, moyenne des effectifs mensuels, et
+part d'un salarié dans l'effectif d'un mois.** Décompte de l'effectif salarié
+annuel de l'employeur (article L. 130-1).
 
 - EffectifAnnuel : moyenne des effectifs de chacun des mois de l'année
   civile précédente, sans compter les mois où aucun salarié n'est employé ;

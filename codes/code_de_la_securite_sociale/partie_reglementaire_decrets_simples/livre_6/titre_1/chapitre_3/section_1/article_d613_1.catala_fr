@@ -4,11 +4,12 @@
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 1 : Régime social des indépendants ; Chapitre 3 : Champ d'application et prestations d'assurance maladie et maternité ; Section 1 : Généralités_
 
-**What this article computes.** Le champ TauxAllocationsFamiliales
-donne le taux de la cotisation d'allocations familiales d'un travailleur
-indépendant selon son revenu d'activité (son assiette de cotisations, article
-L. 131-6) et le plafond annuel de la sécurité sociale : nul jusqu'à 110 % du
-plafond, croissant linéairement entre 110 % et 140 %, 3,10 % au-delà. Le taux
+**Taux de la cotisation d'allocations familiales d'un travailleur indépendant
+selon son revenu d'activité.** Le champ TauxAllocationsFamiliales donne le
+taux de la cotisation d'allocations familiales d'un travailleur indépendant
+selon son revenu d'activité (son assiette de cotisations, article L. 131-6) et
+le plafond annuel de la sécurité sociale : nul jusqu'à 110 % du plafond,
+croissant linéairement entre 110 % et 140 %, 3,10 % au-delà. Le taux
 s'applique à tout le revenu. Les deux rédactions donnent le même calcul.
 
 Lecture retenue : le texte ne dit pas comment arrondir le taux ; il reste une
