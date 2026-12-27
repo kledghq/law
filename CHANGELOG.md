@@ -8,6 +8,14 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.65.0 - 2026-12-28
+
+### Added
+- `Ordonnance_2025_1247_49.exonerationDuMotif`: whether an operation is exempt from VAT for a ground (care, teaching, private lessons, exports, services linked to exports, intra-EU supplies), with the CGI until 2026-12-31 and the CIBS from 2027-01-01.
+- `Cgi_261.SoinsAuxPersonnes` and `Cgi_261.ExonérationDeLEnseignement` (261, 4, 1° and 4°).
+- `Cgi_262` (exports and services linked to them) and `Cgi_262_ter` (intra-EU supplies, versions from 2007).
+- CIBS `L213-13`, `L213-14`, `L213-16`, `L213-87`, `L213-88`, `L213-89`, `L213-91`, `L213-98`, `L216-8` and `L233-20`.
+
 ## 0.64.0 - 2026-12-28
 
 ### Added
