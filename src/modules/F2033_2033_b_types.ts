@@ -9,6 +9,7 @@ export {
   LigneDuTableau,
   Retraitement,
   RoleDeLaCase,
+  RubriqueDesTravaux,
 } from '../generated/F2033_2033_b_types.js'
 export type {
   CaseDuTableau,
