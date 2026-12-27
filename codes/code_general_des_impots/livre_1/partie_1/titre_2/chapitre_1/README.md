@@ -2,13 +2,13 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première Partie : Impôts d'État](../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../README.md)
 
-159 articles, 35 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+159 articles, 36 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Section I : Champ d'application](section_1/README.md): 38 articles, 11 in Catala
 - [Section 0I : Définition du territoire communautaire](section_0i/README.md): 1 article
-- [Section II : Assiette de la taxe](section_2/README.md): 6 articles
+- [Section II : Assiette de la taxe](section_2/README.md): 6 articles, 1 in Catala
 - [Section III : Fait générateur et exigibilité](section_3/README.md): 1 article, 1 in Catala
 - [Section IV : Liquidation de la taxe](section_4/README.md): 12 articles, 2 in Catala
 - [Section V : Calcul de la taxe](section_5/README.md): 18 articles, 5 in Catala

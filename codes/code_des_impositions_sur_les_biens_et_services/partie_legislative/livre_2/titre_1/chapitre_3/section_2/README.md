@@ -2,11 +2,11 @@
 
 [Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL / Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE](../../README.md) › [Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE](../README.md)
 
-23 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+23 articles, 2 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Sous-section 1 : Eléments constitutifs](sous_section_1/README.md): 10 articles
+- [Sous-section 1 : Eléments constitutifs](sous_section_1/README.md): 10 articles, 2 in Catala
 - [Sous-section 2 : Impositions autres que la taxe sur la valeur ajoutée et autres prélèvements obligatoires](sous_section_2/README.md): 2 articles
 - [Sous-section 3 : Frais accessoires](sous_section_3/README.md): 2 articles
 - [Sous-section 4 : Réductions de prix](sous_section_4/README.md): 3 articles
