@@ -59,7 +59,7 @@ scripts: the CI runs what needs neither.
   an edit of the old one ([Conventions](docs/conventions.md)).
 - Amounts are integer cents, dates `yyyy-mm-dd`, rates as decimals.
 - Commit messages are short and in the imperative: `CGI 219: rates from 2026`.
-- Public API changes follow semantic versioning and go in
+- Changes to the exported modules follow semantic versioning and go in
   [CHANGELOG.md](CHANGELOG.md), under Unreleased.
 
 ## Licence

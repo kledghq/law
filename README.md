@@ -68,7 +68,11 @@ each one, read from the `### Version` headers of the Catala file.
 `textInForce` gives both, or null. A part of a tax form
 (`formulaires/`, one module per millésime and part, `@kledg/law/Acompte2571_2026_releve`)
 has `formulaire` instead: the form, its millésime, cerfa and notice numbers,
-and the PDF files of impots.gouv.fr the part quotes, with their links. `@kledg/law/valeurs` converts the values:
+and the PDF files of impots.gouv.fr the part quotes, with their links. A part
+held in several millésimes also has a module without the year
+(`@kledg/law/Ca12_cadre_iii`): its scopes take `millesimeIn` and answer with
+the part of that millésime, `millesimesDisponibles` lists the millésimes it
+holds, and `formulaires` gives the `formulaire` of each one. `@kledg/law/valeurs` converts the values:
 amounts are bigints of cents (`money`, `cents`), dates are `CDate`
 (`date`, `isoDate`), rates are `Decimal` (`decimal`, `percentOf`), optional
 values are options (`present`, `absent`, `optional`). See

@@ -10,6 +10,11 @@ Each module is a subpath, named as its Catala file declares it
 `@kledg/law`. It exports its scopes as functions, its enumerations and its
 structures, without its `#[test]` scopes; a module with a `Texte`
 enumeration also exports `versions`, the text each case stands for.
+A part of a tax form exports `formulaire` (its form, millésime, cerfa and
+notice); a part held in several millésimes also has a module without the
+year (`@kledg/law/Ca12_cadre_iii`), whose scopes take `millesimeIn`, with
+`millesimesDisponibles` and `formulaires` (the `formulaire` of each
+millésime).
 `scripts/modules.mjs` writes these public files (`src/modules/<Module>.ts`,
 re-exporting `src/generated/<Module>.ts`) and `src/modules.ts`, the
 namespaces; scripts/generate.sh runs it, and `test/package/modules.test.ts`
