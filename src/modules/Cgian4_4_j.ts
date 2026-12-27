@@ -6,6 +6,7 @@ export {
   texteApplicable,
 } from '../generated/Cgian4_4_j.js'
 export type {
+  PersonneClassee,
   ReleveDesFraisGeneraux,
   ReleveDesFraisGenerauxIn,
   Remuneration,

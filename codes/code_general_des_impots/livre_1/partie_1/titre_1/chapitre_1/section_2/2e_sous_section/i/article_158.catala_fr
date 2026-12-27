@@ -1,5 +1,7 @@
 > Module Cgi_158
 
+> Usage de Cgi_4_a
+
 ## Code général des impôts, article 158
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 2e Sous-section : Revenu global ; I : Revenu imposable_
@@ -24,6 +26,22 @@ pas : l'appelant n'appelle le champ que pour le barème.
 Lecture retenue : la date d'appréciation est le jour où l'impôt est calculé.
 L'abattement est arrondi au centime le plus proche ; l'arrondi fiscal est
 laissé à l'appelant.
+
+Le champ BénéficiaireDeLAbattement dit, du côté de celui qui perçoit les
+revenus, s'ils ouvrent droit à l'abattement entre ses mains : les revenus du
+2° sont « réduits, pour le calcul de l'impôt sur le revenu », et ceux du 1°
+sont ceux « pris en compte dans l'assiette du revenu net global ». Lectures
+retenues : l'impôt sur le revenu est celui des personnes physiques (article
+1 A), une personne morale n'y ouvre pas droit ; la personne doit être
+passible de cet impôt à raison de ces revenus selon l'article 4 A (module
+Cgi_4_a : tous ses revenus si elle a son domicile fiscal en France, ses seuls
+revenus de source française sinon) ; le texte ne réserve pas l'abattement aux
+personnes domiciliées en France. Le résultat éligible ne dépend pas de
+l'option pour le barème, que le bénéficiaire exerce sur sa déclaration
+(BOI-RPPM-RCM-20-10-30-30 § 1 : les obligations de la société distributrice
+de l'article 243 bis valent quelle que soit l'option) ; le résultat
+abattement_appliqué la demande en plus (200 A, 2). L'éligibilité des revenus
+du côté de la société (champ ÉligibilitéAbattement) est une entrée.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -76,6 +94,28 @@ déclaration champ d'application ÉligibilitéAbattement:
   interne texte contenu Texte
   résultat applicable contenu booléen
   résultat éligible contenu booléen
+
+déclaration champ d'application BénéficiaireDeLAbattement:
+  entrée date_appréciation contenu date
+  # Le bénéficiaire est une personne physique.
+  entrée personne_physique contenu booléen
+  # Il a son domicile fiscal en France (article 4 B).
+  entrée domicile_fiscal_en_france contenu booléen
+  # Les revenus sont de source française (article 164 B, I, b).
+  entrée revenus_de_source_française contenu booléen
+  # Les revenus ouvrent droit à l'abattement du côté de la société
+  # (champ ÉligibilitéAbattement).
+  entrée revenus_éligibles contenu booléen
+  # Option globale pour le barème progressif (article 200 A, 2).
+  entrée option_barème contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Article 4 A.
+  résultat passible_impôt_sur_le_revenu contenu booléen
+  # Revenus éligibles à l'abattement entre les mains du bénéficiaire.
+  résultat éligible contenu booléen
+  # L'abattement s'applique au calcul de son impôt (option pour le barème).
+  résultat abattement_appliqué contenu booléen
 ```
 
 ### Texte applicable
@@ -5345,6 +5385,27 @@ champ d'application ÉligibilitéAbattement:
     et décision_régulière et non cas_exclu
 ```
 
+```catala
+champ d'application BénéficiaireDeLAbattement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition passible_impôt_sur_le_revenu égal à
+    personne_physique
+    et (résultat de Cgi_4_a.Assujettissement avec {
+      -- date_appréciation: date_appréciation
+      -- domicile_fiscal_en_france: domicile_fiscal_en_france
+      -- revenu_de_source_française: revenus_de_source_française }).passible
+  # 3, 2° : « sont réduits, pour le calcul de l'impôt sur le revenu, d'un
+  # abattement égal à 40 % ».
+  définition éligible égal à
+    applicable et revenus_éligibles et passible_impôt_sur_le_revenu
+  # 3, 1° : les revenus « pour lesquels l'option globale prévue au 2 du même
+  # article 200 A est exercée ».
+  définition abattement_appliqué égal à éligible et option_barème
+```
+
 ### Tests
 
 ```catala
@@ -5425,6 +5486,59 @@ champ d'application TestÉligibilité:
   assertion aujourd_hui.éligible
   assertion non société_à_l_ir.éligible
   assertion non exclu.éligible
+
+#[test]
+déclaration champ d'application TestBénéficiaire:
+  résultat résident contenu BénéficiaireDeLAbattement
+  résultat résident_pfu contenu BénéficiaireDeLAbattement
+  résultat personne_morale contenu BénéficiaireDeLAbattement
+  résultat non_résident contenu BénéficiaireDeLAbattement
+  résultat non_éligibles contenu BénéficiaireDeLAbattement
+  résultat veille contenu BénéficiaireDeLAbattement
+  résultat premier_jour contenu BénéficiaireDeLAbattement
+
+champ d'application TestBénéficiaire:
+  # Président de SASU, personne physique domiciliée en France, dividendes
+  # de la SASU : éligibles (ce que l'appelant retient aujourd'hui).
+  définition résident égal à résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-12-31| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition résident_pfu égal à résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2027-01-01| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_éligibles: vrai -- option_barème: faux }
+  définition personne_morale égal à résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-12-31| -- personne_physique: faux
+    -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  # Personne physique domiciliée hors de France, dividendes d'une société
+  # française : passible à raison de ces revenus (4 A, second alinéa).
+  définition non_résident égal à résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-12-31| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: faux -- revenus_de_source_française: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition non_éligibles égal à résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2026-12-31| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_éligibles: faux -- option_barème: vrai }
+  définition veille égal à résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2018-12-30| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  définition premier_jour égal à résultat de BénéficiaireDeLAbattement avec {
+    -- date_appréciation: |2018-12-31| -- personne_physique: vrai
+    -- domicile_fiscal_en_france: vrai -- revenus_de_source_française: vrai
+    -- revenus_éligibles: vrai -- option_barème: vrai }
+  assertion résident.éligible et résident.abattement_appliqué
+  assertion résident_pfu.éligible et non résident_pfu.abattement_appliqué
+  assertion non personne_morale.passible_impôt_sur_le_revenu
+  assertion non personne_morale.éligible
+  assertion non_résident.passible_impôt_sur_le_revenu
+  assertion non_résident.éligible
+  assertion non non_éligibles.éligible
+  assertion non veille.applicable et non veille.éligible
+  assertion premier_jour.éligible
 
 déclaration champ d'application TestParamètres:
   résultat r contenu AbattementDividendes

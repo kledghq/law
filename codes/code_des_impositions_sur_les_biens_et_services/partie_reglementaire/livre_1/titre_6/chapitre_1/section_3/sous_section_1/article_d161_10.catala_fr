@@ -4,15 +4,18 @@
 
 _PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 3 : Souscription de la déclaration ; Sous-section 1 : Dispositions communes_
 
-**Souscription des déclarations par voie électronique.** Le champ
-SouscriptionDeLaDéclaration dit si une déclaration d'une imposition du code
-est souscrite par voie électronique (premier alinéa) ou, quand la situation
-particulière du déclarant le justifie, par voie postale ou dépôt dans la
-boîte aux lettres du service (second alinéa). Les situations particulières,
-fixées par arrêté, sont une entrée ; les dérogations propres à une
-imposition (par exemple l'article D422-21) sont dans l'article de cette
-imposition. Avant le 1er janvier 2025, pas de règle : TexteApplicable donne
-AucunTexte.
+**Déclaration souscrite par voie électronique.** Le champ
+DéclarationÉlectronique dit si la déclaration d'une imposition du code (celle
+de l'article L161-1) est souscrite par voie électronique (premier alinéa), ou
+par voie postale ou dépôt dans la boîte aux lettres du service lorsque la
+situation particulière du déclarant le justifie (second alinéa). Les
+situations particulières sont celles qu'un arrêté détermine : l'appelant dit
+si le déclarant est dans l'une d'elles. Les modalités de la souscription
+électronique (arrêté, article A161-13) ne sont pas écrites. À compter du 1er
+janvier 2027, la taxe sur la valeur ajoutée relève du code et de cette
+règle (module Ordonnance_2025_1247_49, champ DéclarationTVAÉlectronique).
+Une rédaction, depuis le 1er janvier 2025 ; avant, pas de règle :
+TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -23,12 +26,19 @@ déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
 
-déclaration champ d'application SouscriptionDeLaDéclaration:
+déclaration champ d'application DéclarationÉlectronique:
+  # Jour de la souscription.
   entrée date_appréciation contenu date
-  # Situation particulière du déclarant, déterminée par arrêté.
+  # La situation particulière du déclarant justifie la voie postale ou le
+  # dépôt dans la boîte aux lettres (situations fixées par arrêté).
   entrée situation_particulière contenu booléen
   interne texte contenu Texte
-  résultat voie_électronique contenu booléen
+  résultat applicable contenu booléen
+  # La déclaration est souscrite par voie électronique.
+  résultat électronique contenu booléen
+  # La déclaration est souscrite par voie postale ou mise à disposition du
+  # service dans sa boîte aux lettres.
+  résultat voie_postale contenu booléen
 ```
 
 ### Texte applicable
@@ -42,11 +52,6 @@ champ d'application TexteApplicable:
   exception avant_premiere_version
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Cibsd16110_2025_01_01
-
-champ d'application SouscriptionDeLaDéclaration:
-  définition texte égal à
-    (résultat de TexteApplicable avec
-      { -- date_appréciation: date_appréciation }).texte
 ```
 
 ### Version à compter du 2025-01-01 | LEGIARTI000049803666
@@ -65,13 +70,16 @@ service ou l'organisme chargé de la gestion détermine ces situations
 particulières.
 
 ```catala
-champ d'application SouscriptionDeLaDéclaration:
-  # « La déclaration est souscrite par voie électronique » ; « Par
-  # dérogation [...] par voie postale [...] lorsque la situation
-  # particulière du déclarant le justifie ».
-  définition voie_électronique
-  sous condition texte sous forme Cibsd16110_2025_01_01
-  conséquence égal à non situation_particulière
+champ d'application DéclarationÉlectronique:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « La déclaration est souscrite par voie électronique. » ; « Par
+  # dérogation au premier alinéa, [...] lorsque la situation particulière du
+  # déclarant le justifie. »
+  définition électronique égal à applicable et non situation_particulière
+  définition voie_postale égal à applicable et situation_particulière
 ```
 
 ### Tests
@@ -90,15 +98,24 @@ champ d'application TestAvant:
 
 ```catala
 #[test]
-déclaration champ d'application TestSouscription:
-  résultat électronique contenu SouscriptionDeLaDéclaration
-  résultat papier contenu SouscriptionDeLaDéclaration
+déclaration champ d'application TestDéclaration:
+  résultat avant contenu DéclarationÉlectronique
+  résultat premier_jour contenu DéclarationÉlectronique
+  résultat r2027 contenu DéclarationÉlectronique
+  résultat particulière contenu DéclarationÉlectronique
 
-champ d'application TestSouscription:
-  définition électronique égal à résultat de SouscriptionDeLaDéclaration avec {
+champ d'application TestDéclaration:
+  définition avant égal à résultat de DéclarationÉlectronique avec {
+    -- date_appréciation: |2024-12-31| -- situation_particulière: faux }
+  définition premier_jour égal à résultat de DéclarationÉlectronique avec {
     -- date_appréciation: |2025-01-01| -- situation_particulière: faux }
-  définition papier égal à résultat de SouscriptionDeLaDéclaration avec {
+  définition r2027 égal à résultat de DéclarationÉlectronique avec {
+    -- date_appréciation: |2027-01-01| -- situation_particulière: faux }
+  définition particulière égal à résultat de DéclarationÉlectronique avec {
     -- date_appréciation: |2027-01-01| -- situation_particulière: vrai }
-  assertion électronique.voie_électronique
-  assertion non papier.voie_électronique
+  assertion non avant.applicable et non avant.électronique
+    et non avant.voie_postale
+  assertion premier_jour.électronique et non premier_jour.voie_postale
+  assertion r2027.électronique
+  assertion non particulière.électronique et particulière.voie_postale
 ```

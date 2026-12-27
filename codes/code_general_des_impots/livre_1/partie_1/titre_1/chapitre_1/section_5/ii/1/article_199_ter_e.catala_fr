@@ -1,0 +1,147 @@
+> Module Cgi_199_ter_e
+
+## Code général des impôts, article 199 ter E
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu ; 1° : Imputation des retenues à la source et crédits d'impôt_
+
+**Imputation et restitution du crédit d'impôt famille.** Le champ
+ImputationDuCrédit impute le crédit défini à l'article 244 quater F sur
+l'impôt dû au titre de l'année des dépenses et donne l'excédent, restitué
+(« l'excédent est restitué »). Une seule rédaction, en vigueur depuis le 31
+décembre 2003 (LEGIARTI000006303149). Avant, pas de règle : TexteApplicable
+donne AucunTexte.
+
+L'article vise l'impôt sur le revenu ; l'article 220 G l'applique à l'impôt
+sur les sociétés (« est imputé sur l'impôt sur les sociétés dû par
+l'entreprise dans les conditions prévues à l'article 199 ter E »), comme
+l'article 220 B le fait pour l'article 199 ter B (module Cgi_199_ter_b).
+Lecture retenue : pour l'impôt sur les sociétés, « l'année au cours de
+laquelle l'entreprise a engagé les dépenses » est l'exercice de ces dépenses,
+et la date d'appréciation la date de clôture de cet exercice. L'impôt dû est
+celui qui reste après les imputations qui précèdent (l'appelant dit
+lesquelles) ; un montant négatif compte pour zéro.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi199tere_2003_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ImputationDuCrédit:
+  # Date de clôture de l'exercice (ou fin de l'année) au cours duquel
+  # l'entreprise a engagé les dépenses.
+  entrée date_appréciation contenu date
+  # Crédit d'impôt calculé selon l'article 244 quater F.
+  entrée crédit contenu argent
+  # Impôt dû au titre de cette année, avant imputation du crédit.
+  entrée impôt_dû contenu argent
+  interne texte contenu Texte
+  interne positif contenu argent dépend de montant contenu argent
+  résultat applicable contenu booléen
+  résultat crédit_imputé contenu argent
+  résultat impôt_restant contenu argent
+  résultat excédent_restitué contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2003-12-31|
+  conséquence égal à Cgi199tere_2003_12_31
+```
+
+### Version à compter du 2003-12-31 | LEGIARTI000006303149
+
+Le crédit d'impôt défini à l'article 244 quater F est imputé sur l'impôt sur
+le revenu dû par le contribuable au titre de l'année au cours de laquelle
+l'entreprise a engagé les dépenses. Si le montant du crédit d'impôt excède
+l'impôt dû au titre de ladite année, l'excédent est restitué.
+
+```catala
+champ d'application ImputationDuCrédit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cgi199tere_2003_12_31
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « est imputé sur l'impôt [...] dû [...] au titre de l'année au cours de
+  # laquelle l'entreprise a engagé les dépenses »
+  définition crédit_imputé égal à
+    si non applicable alors 0 €
+    sinon si positif de crédit < positif de impôt_dû
+    alors positif de crédit
+    sinon positif de impôt_dû
+  définition impôt_restant égal à positif de impôt_dû - crédit_imputé
+  # « Si le montant du crédit d'impôt excède l'impôt dû au titre de ladite
+  # année, l'excédent est restitué. »
+  définition excédent_restitué égal à
+    si applicable alors positif de crédit - crédit_imputé sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2003-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImputation:
+  résultat partielle contenu ImputationDuCrédit
+  résultat totale contenu ImputationDuCrédit
+  résultat sans_impôt contenu ImputationDuCrédit
+  résultat avant contenu ImputationDuCrédit
+  résultat premier_jour contenu ImputationDuCrédit
+  résultat grands_montants contenu ImputationDuCrédit
+
+champ d'application TestImputation:
+  # Crédit de 8 000 € sur un impôt de 5 000 € : 3 000 € restitués.
+  définition partielle égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 8 000 € -- impôt_dû: 5 000 € }
+  définition totale égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2019-12-31| -- crédit: 2 000 € -- impôt_dû: 5 000 € }
+  # Exercice en perte : tout le crédit est restitué.
+  définition sans_impôt égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2027-01-01| -- crédit: 2 000 € -- impôt_dû: -100 € }
+  définition avant égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2003-12-30| -- crédit: 2 000 € -- impôt_dû: 5 000 € }
+  définition premier_jour égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2003-12-31| -- crédit: 2 000 € -- impôt_dû: 500 € }
+  # Au-delà de 2^31 centimes.
+  définition grands_montants égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 45 000 000 €
+    -- impôt_dû: 30 000 000,01 € }
+  assertion partielle.applicable
+  assertion partielle.crédit_imputé = 5 000 €
+  assertion partielle.impôt_restant = 0 €
+  assertion partielle.excédent_restitué = 3 000 €
+  assertion totale.crédit_imputé = 2 000 €
+  assertion totale.impôt_restant = 3 000 €
+  assertion totale.excédent_restitué = 0 €
+  assertion sans_impôt.crédit_imputé = 0 €
+  assertion sans_impôt.excédent_restitué = 2 000 €
+  assertion non avant.applicable
+  assertion avant.crédit_imputé = 0 €
+  assertion avant.excédent_restitué = 0 €
+  assertion premier_jour.excédent_restitué = 1 500 €
+  assertion grands_montants.crédit_imputé = 30 000 000,01 €
+  assertion grands_montants.excédent_restitué = 14 999 999,99 €
+```

@@ -24,8 +24,11 @@ second exercice), son taux (20,6 % ou 41,2 %, lissés entre 1 et 1,1, 1,5 et
 1,6, et 3 et 3,1 milliards d'euros), son assiette (moyenne de l'impôt des
 deux exercices) et son montant. Le champ VersementAnticipé donne le
 versement anticipé (98 % de la contribution estimée), le solde, l'excédent
-restitué et son délai, et dit si l'intérêt de retard et la majoration du C
-du VIII s'appliquent. Le formulaire n° 2065-SD, cadre F (module
+restitué et son délai, dit si l'intérêt de retard et la majoration du C
+du VIII s'appliquent, et donne les chiffres que le texte fixe pour cela :
+taux_versement_anticipé (98 %), seuil_insuffisance_proportion (20 % de la
+contribution) et seuil_insuffisance_montant (1,2 million d'euros) ; le taux
+de la majoration est celui de l'article 1731 (module Cgi_1731). Le formulaire n° 2065-SD, cadre F (module
 F2065_2026_2065), fait le même calcul selon sa notice.
 
 Lectures retenues, comme pour l'article 219 du code général des impôts
@@ -120,7 +123,13 @@ déclaration champ d'application VersementAnticipé:
   # (article L. 232-2 du code de commerce), avant impôt sur les sociétés.
   entrée estimation_par_compte_prévisionnel contenu booléen
   interne texte contenu Texte
-  interne fraction contenu décimal
+  # VIII, B : part de la contribution estimée versée par anticipation.
+  résultat taux_versement_anticipé contenu décimal
+  # VIII, C : seuils de l'insuffisance au-delà desquels s'appliquent
+  # l'intérêt de retard et la majoration (fraction de la contribution due,
+  # montant).
+  résultat seuil_insuffisance_proportion contenu décimal
+  résultat seuil_insuffisance_montant contenu argent
   résultat applicable contenu booléen
   résultat versement_anticipé contenu argent
   résultat date_limite_solde contenu date
@@ -309,7 +318,7 @@ mentionnée au A du présent VIII.
 
 ```catala
 champ d'application VersementAnticipé:
-  définition fraction sous condition texte sous forme Loi202512748_2025_02_16
+  définition taux_versement_anticipé sous condition texte sous forme Loi202512748_2025_02_16
   conséquence égal à 98 %
 ```
 
@@ -320,6 +329,18 @@ exceptionnelle due au titre d'un exercice et, d'autre part, 98 % du montant de
 cette contribution estimé au titre du même exercice servant de base au calcul
 du versement anticipé, sous réserve que cette différence soit supérieure à 20
 % du montant de la contribution et à 1,2 million d'euros.
+
+```catala
+champ d'application VersementAnticipé:
+  # « supérieure à 20 % du montant de la contribution et à 1,2 million
+  # d'euros »
+  définition seuil_insuffisance_proportion sous condition
+    texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 20 %
+  définition seuil_insuffisance_montant sous condition
+    texte sous forme Loi202512748_2025_02_16
+  conséquence égal à 1 200 000 €
+```
 
 L'intérêt de retard prévu à l'article 1727 dudit code et la majoration prévue
 à l'article 1731 du même code, déterminés dans les conditions prévues au
@@ -486,7 +507,7 @@ mentionnée au A du présent VIII.
 
 ```catala
 champ d'application VersementAnticipé:
-  définition fraction sous condition texte sous forme Loi202512748_2026_02_21
+  définition taux_versement_anticipé sous condition texte sous forme Loi202512748_2026_02_21
   conséquence égal à 98 %
 ```
 
@@ -497,6 +518,18 @@ exceptionnelle due au titre d'un exercice et, d'autre part, 98 % du montant de
 cette contribution estimé au titre du même exercice servant de base au calcul
 du versement anticipé, sous réserve que cette différence soit supérieure à 20
 % du montant de la contribution et à 1,2 million d'euros.
+
+```catala
+champ d'application VersementAnticipé:
+  # « supérieure à 20 % du montant de la contribution et à 1,2 million
+  # d'euros »
+  définition seuil_insuffisance_proportion sous condition
+    texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 20 %
+  définition seuil_insuffisance_montant sous condition
+    texte sous forme Loi202512748_2026_02_21
+  conséquence égal à 1 200 000 €
+```
 
 L'intérêt de retard prévu à l'article 1727 dudit code et la majoration prévue
 à l'article 1731 du même code, déterminés dans les conditions prévues au
@@ -606,11 +639,17 @@ champ d'application VersementAnticipé:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
-  définition fraction sous condition texte sous forme AucunTexte
+  définition taux_versement_anticipé sous condition texte sous forme AucunTexte
   conséquence égal à 0 %
+  définition seuil_insuffisance_proportion sous condition
+    texte sous forme AucunTexte
+  conséquence égal à 0 %
+  définition seuil_insuffisance_montant sous condition
+    texte sous forme AucunTexte
+  conséquence égal à 0 €
 
   # VIII, B : « 98 % du montant de la contribution exceptionnelle estimé »
-  définition versement_anticipé égal à contribution_estimée * fraction
+  définition versement_anticipé égal à contribution_estimée * taux_versement_anticipé
 
   # VIII, A : « au plus tard à la date prévue au deuxième alinéa du 2 de
   # l'article 1668 »
@@ -634,13 +673,16 @@ champ d'application VersementAnticipé:
   # et à 1,2 million d'euros » ; pas d'intérêt ni de majoration si
   # l'estimation vient du compte de résultat prévisionnel révisé.
   définition insuffisance égal à
-    si contribution_due * fraction > contribution_estimée * fraction
-    alors contribution_due * fraction - contribution_estimée * fraction
+    si contribution_due * taux_versement_anticipé
+       > contribution_estimée * taux_versement_anticipé
+    alors
+      contribution_due * taux_versement_anticipé
+      - contribution_estimée * taux_versement_anticipé
     sinon 0 €
   définition intérêt_et_majoration égal à
     applicable
-    et insuffisance > contribution_due * 20 %
-    et insuffisance > 1 200 000 €
+    et insuffisance > contribution_due * seuil_insuffisance_proportion
+    et insuffisance > seuil_insuffisance_montant
     et non estimation_par_compte_prévisionnel
 ```
 
@@ -858,4 +900,13 @@ champ d'application TestVersementAnticipé:
   assertion non sous_le_million.intérêt_et_majoration
   assertion non avant.applicable
   assertion avant.solde = 0 €
+  # Les chiffres que le texte fixe, dans chaque rédaction.
+  assertion insuffisant.taux_versement_anticipé = 98 %
+  assertion insuffisant.seuil_insuffisance_proportion = 20 %
+  assertion insuffisant.seuil_insuffisance_montant = 1 200 000 €
+  assertion excédent.taux_versement_anticipé = 98 %
+  assertion excédent.seuil_insuffisance_proportion = 20 %
+  assertion excédent.seuil_insuffisance_montant = 1 200 000 €
+  assertion avant.taux_versement_anticipé = 0 %
+  assertion avant.seuil_insuffisance_montant = 0 €
 ```

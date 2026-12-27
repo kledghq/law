@@ -3,3 +3,7 @@
 export {
   Periodicite,
 } from '../generated/Ts2502_declaration_types.js'
+export type {
+  ColonneDeSecteur,
+  LignesDeColonne,
+} from '../generated/Ts2502_declaration_types.js'

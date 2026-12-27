@@ -53,7 +53,7 @@ déclaration champ d'application Liquidation:
   # Lignes 26 et 27 : déclaration initiale déjà déposée pour la période.
   entrée solde_déjà_versé contenu argent
   entrée remboursement_déjà_demandé contenu argent
-  interne positif contenu argent dépend de montant contenu argent
+  interne allègement contenu MesuresDAllègementEtPaiement
   # Bases des lignes A, A1, A2, B et C, arrondies à l'euro comme le
   # formulaire les reçoit.
   résultat ligne_a contenu argent
@@ -68,6 +68,29 @@ déclaration champ d'application Liquidation:
   résultat ligne_f contenu argent
   résultat ligne_g contenu argent
   résultat ligne_i contenu argent
+  résultat ligne_j contenu argent
+  résultat ligne_k contenu argent
+  résultat ligne_l contenu argent
+  résultat ligne_m contenu argent
+  résultat ligne_n contenu argent
+  résultat ligne_p contenu argent
+  résultat ligne_q contenu argent
+  résultat périodicité_de_l_année_suivante contenu Ts2502_declaration_types.Périodicité
+```
+
+```catala-metadata
+déclaration champ d'application MesuresDAllègementEtPaiement:
+  # Ligne 13 (I) : total taxe brute, d'une colonne ou de l'ensemble des
+  # secteurs.
+  entrée ligne_i contenu argent
+  # Employeur mentionné à l'article 1679 A du CGI.
+  entrée employeur_article_1679_a contenu booléen
+  # Ligne 18 : acomptes déjà versés ou excédents reportés.
+  entrée acomptes_versés contenu argent
+  # Lignes 26 et 27 : déclaration initiale déjà déposée pour la période.
+  entrée solde_déjà_versé contenu argent
+  entrée remboursement_déjà_demandé contenu argent
+  interne positif contenu argent dépend de montant contenu argent
   résultat ligne_j contenu argent
   résultat ligne_k contenu argent
   résultat ligne_l contenu argent
@@ -805,8 +828,6 @@ les 15 premiers jours du mois suivant celui au titre duquel la taxe est due.
 
 ```catala
 champ d'application Liquidation:
-  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
-
   # « A x 4,25 % », « A1 x 4,25 % », « A2 x 9,35 % », « B x 2,95 % »,
   # « C x 2,55 % » ; « L'arrondissement des bases et des cotisations
   # s'effectue à l'euro le plus proche ».
@@ -825,6 +846,33 @@ champ d'application Liquidation:
   définition ligne_g égal à ligne_d0 + ligne_d1 + ligne_d2 + ligne_e + ligne_f
   # « Total taxe brute G x H »
   définition ligne_i égal à arrondi de (ligne_g * (pourcentage_d_imposition / 100,0))
+
+  # Lignes 14 à 21 et périodicité : champ MesuresDAllègementEtPaiement.
+  définition allègement égal à résultat de MesuresDAllègementEtPaiement avec {
+    -- ligne_i: ligne_i
+    -- employeur_article_1679_a: employeur_article_1679_a
+    -- acomptes_versés: acomptes_versés
+    -- solde_déjà_versé: solde_déjà_versé
+    -- remboursement_déjà_demandé: remboursement_déjà_demandé
+  }
+  définition ligne_j égal à allègement.ligne_j
+  définition ligne_k égal à allègement.ligne_k
+  définition ligne_l égal à allègement.ligne_l
+  définition ligne_m égal à allègement.ligne_m
+  définition ligne_n égal à allègement.ligne_n
+  définition ligne_p égal à allègement.ligne_p
+  définition ligne_q égal à allègement.ligne_q
+  définition périodicité_de_l_année_suivante égal à allègement.périodicité_de_l_année_suivante
+```
+
+Le champ d'application MesuresDAllègementEtPaiement remplit les lignes 14 à
+21 à partir du total de la taxe brute (ligne 13, I) : celle de la colonne
+unique (champ Liquidation) ou le total des colonnes des secteurs (champ
+LiquidationParSecteurs).
+
+```catala
+champ d'application MesuresDAllègementEtPaiement:
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
 
   # « Franchise [...] si le montant en ligne 13 est inférieur ou égal à
   # 1 200€, reporter le montant inscrit en ligne 13 »
@@ -904,6 +952,135 @@ champ d'application ExcédentDeVersement:
   définition excédent_réparti égal à
     (ligne_22 = 0 € ou ligne_22_bis = 0 €) et
     ligne_22 + ligne_22_bis + ligne_23 = ligne_q
+```
+
+### Plusieurs secteurs
+
+Notice, ligne H : « L'employeur n'ayant, au regard de la TVA, qu'un seul
+secteur d'activité, portera les renseignements A à I dans la première
+colonne. L'employeur possédant plusieurs secteurs utilisera par contre les
+différentes colonnes prévues à cet effet. » Le champ d'application
+LiquidationParSecteurs remplit les lignes 01 à 13 de chaque colonne (« Secteur
+unique ou 1er secteur », « 2è secteur », « 3è secteur », « personnel
+commun »), chacune comme le champ Liquidation avec son pourcentage
+d'imposition (« le prorata spécifique de taxe sur les salaires du secteur »,
+ou « le pourcentage général de taxe sur les salaires de l'entreprise » pour
+le personnel commun), puis la colonne « Total des colonnes de l'ensemble des
+secteurs » : la somme de chaque ligne des colonnes, la ligne 13 étant la
+somme des lignes 13 des colonnes. Les lignes 14 à 21 s'appliquent à ce total
+(champ MesuresDAllègementEtPaiement).
+
+Lecture retenue : le formulaire imprime trois colonnes de secteur et une de
+personnel commun ; le champ prend autant de colonnes que le déclarant en
+donne, dans l'ordre du formulaire.
+
+```catala-metadata
+déclaration champ d'application LiquidationParSecteurs:
+  # Une colonne par secteur, puis celle du personnel commun.
+  entrée colonnes contenu liste de Ts2502_declaration_types.ColonneDeSecteur
+  entrée employeur_article_1679_a contenu booléen
+  entrée acomptes_versés contenu argent
+  entrée solde_déjà_versé contenu argent
+  entrée remboursement_déjà_demandé contenu argent
+  interne allègement contenu MesuresDAllègementEtPaiement
+  # Lignes 01 à 13 de chaque colonne, dans l'ordre donné.
+  résultat lignes_des_colonnes contenu liste de Ts2502_declaration_types.LignesDeColonne
+  # Colonne « Total des colonnes de l'ensemble des secteurs ».
+  résultat ligne_a contenu argent
+  résultat ligne_a1 contenu argent
+  résultat ligne_a2 contenu argent
+  résultat ligne_b contenu argent
+  résultat ligne_c contenu argent
+  résultat ligne_d0 contenu argent
+  résultat ligne_d1 contenu argent
+  résultat ligne_d2 contenu argent
+  résultat ligne_e contenu argent
+  résultat ligne_f contenu argent
+  résultat ligne_g contenu argent
+  résultat ligne_i contenu argent
+  résultat ligne_j contenu argent
+  résultat ligne_k contenu argent
+  résultat ligne_l contenu argent
+  résultat ligne_m contenu argent
+  résultat ligne_n contenu argent
+  résultat ligne_p contenu argent
+  résultat ligne_q contenu argent
+  résultat périodicité_de_l_année_suivante contenu Ts2502_declaration_types.Périodicité
+```
+
+```catala
+champ d'application LiquidationParSecteurs:
+  # Chaque colonne : lignes 01 à 13 comme le champ Liquidation, sans les
+  # lignes 14 à 21, qui vont au total.
+  définition lignes_des_colonnes égal à
+    transforme chaque c parmi colonnes en
+      (soit r égal à résultat de Liquidation avec {
+        -- base_a: c.base_a
+        -- base_a1: c.base_a1
+        -- base_a2: c.base_a2
+        -- base_b: c.base_b
+        -- base_c: c.base_c
+        -- pourcentage_d_imposition: c.pourcentage_d_imposition
+        -- employeur_article_1679_a: faux
+        -- acomptes_versés: 0 €
+        -- solde_déjà_versé: 0 €
+        -- remboursement_déjà_demandé: 0 €
+      } dans
+      Ts2502_declaration_types.LignesDeColonne {
+        -- ligne_a: r.ligne_a
+        -- ligne_a1: r.ligne_a1
+        -- ligne_a2: r.ligne_a2
+        -- ligne_b: r.ligne_b
+        -- ligne_c: r.ligne_c
+        -- ligne_d0: r.ligne_d0
+        -- ligne_d1: r.ligne_d1
+        -- ligne_d2: r.ligne_d2
+        -- ligne_e: r.ligne_e
+        -- ligne_f: r.ligne_f
+        -- ligne_g: r.ligne_g
+        -- ligne_h: c.pourcentage_d_imposition
+        -- ligne_i: r.ligne_i
+      })
+  # « Total des colonnes de l'ensemble des secteurs ».
+  définition ligne_a égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_a)
+  définition ligne_a1 égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_a1)
+  définition ligne_a2 égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_a2)
+  définition ligne_b égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_b)
+  définition ligne_c égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_c)
+  définition ligne_d0 égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_d0)
+  définition ligne_d1 égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_d1)
+  définition ligne_d2 égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_d2)
+  définition ligne_e égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_e)
+  définition ligne_f égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_f)
+  définition ligne_g égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_g)
+  définition ligne_i égal à
+    Argent.somme de (transforme chaque l parmi lignes_des_colonnes en l.ligne_i)
+  définition allègement égal à résultat de MesuresDAllègementEtPaiement avec {
+    -- ligne_i: ligne_i
+    -- employeur_article_1679_a: employeur_article_1679_a
+    -- acomptes_versés: acomptes_versés
+    -- solde_déjà_versé: solde_déjà_versé
+    -- remboursement_déjà_demandé: remboursement_déjà_demandé
+  }
+  définition ligne_j égal à allègement.ligne_j
+  définition ligne_k égal à allègement.ligne_k
+  définition ligne_l égal à allègement.ligne_l
+  définition ligne_m égal à allègement.ligne_m
+  définition ligne_n égal à allègement.ligne_n
+  définition ligne_p égal à allègement.ligne_p
+  définition ligne_q égal à allègement.ligne_q
+  définition périodicité_de_l_année_suivante égal à allègement.périodicité_de_l_année_suivante
 ```
 
 ### Tests
@@ -1152,4 +1329,91 @@ champ d'application TestExcédentDeVersement:
     -- ligne_q: 30 000 001 € -- remboursement: 0 € -- imputation: 0 € -- report: 30 000 000,60 € }
   assertion grand.ligne_23 = 30 000 001 €
   assertion grand.excédent_réparti
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlusieursSecteurs:
+  résultat r contenu LiquidationParSecteurs
+  résultat un contenu LiquidationParSecteurs
+  résultat seul contenu Liquidation
+
+champ d'application TestPlusieursSecteurs:
+  # Deux secteurs (rapports 100 % et 30 %) et le personnel commun (rapport
+  # général 60 %) : chaque colonne arrondie, les allègements sur le total.
+  définition r égal à résultat de LiquidationParSecteurs avec {
+    -- colonnes: [
+      Ts2502_declaration_types.ColonneDeSecteur {
+        -- base_a: 40 000 € -- base_a1: 0 € -- base_a2: 0 € -- base_b: 0 €
+        -- base_c: 0 € -- pourcentage_d_imposition: 100,0 };
+      Ts2502_declaration_types.ColonneDeSecteur {
+        -- base_a: 30 000 € -- base_a1: 5 000 € -- base_a2: 0 € -- base_b: 0 €
+        -- base_c: 0 € -- pourcentage_d_imposition: 30,0 };
+      Ts2502_declaration_types.ColonneDeSecteur {
+        -- base_a: 50 000,40 € -- base_a1: 10 000 € -- base_a2: 2 000 €
+        -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 60,0 } ]
+    -- employeur_article_1679_a: faux
+    -- acomptes_versés: 1 000 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  # 40 000 € x 4,25 % = 1 700 € ; (30 000 € + 5 000 €) x 4,25 % = 1 275 +
+  # 213 (212,50) = 1 488 €, x 30 % = 446 € (446,40) ; 50 000 € x 4,25 % =
+  # 2 125 €, 10 000 € x 4,25 % = 425 €, 2 000 € x 9,35 % = 187 € : 2 737 €,
+  # x 60 % = 1 642 € (1 642,20).
+  assertion r.lignes_des_colonnes = [
+    Ts2502_declaration_types.LignesDeColonne {
+      -- ligne_a: 40 000 € -- ligne_a1: 0 € -- ligne_a2: 0 € -- ligne_b: 0 €
+      -- ligne_c: 0 € -- ligne_d0: 1 700 € -- ligne_d1: 0 € -- ligne_d2: 0 €
+      -- ligne_e: 0 € -- ligne_f: 0 € -- ligne_g: 1 700 € -- ligne_h: 100,0
+      -- ligne_i: 1 700 € };
+    Ts2502_declaration_types.LignesDeColonne {
+      -- ligne_a: 30 000 € -- ligne_a1: 5 000 € -- ligne_a2: 0 € -- ligne_b: 0 €
+      -- ligne_c: 0 € -- ligne_d0: 1 275 € -- ligne_d1: 213 € -- ligne_d2: 0 €
+      -- ligne_e: 0 € -- ligne_f: 0 € -- ligne_g: 1 488 € -- ligne_h: 30,0
+      -- ligne_i: 446 € };
+    Ts2502_declaration_types.LignesDeColonne {
+      -- ligne_a: 50 000 € -- ligne_a1: 10 000 € -- ligne_a2: 2 000 €
+      -- ligne_b: 0 € -- ligne_c: 0 € -- ligne_d0: 2 125 € -- ligne_d1: 425 €
+      -- ligne_d2: 187 € -- ligne_e: 0 € -- ligne_f: 0 € -- ligne_g: 2 737 €
+      -- ligne_h: 60,0 -- ligne_i: 1 642 € } ]
+  assertion r.ligne_a = 120 000 €
+  assertion r.ligne_a1 = 15 000 €
+  assertion r.ligne_a2 = 2 000 €
+  assertion r.ligne_d0 = 5 100 €
+  assertion r.ligne_g = 5 925 €
+  # Ligne 13 : 1 700 + 446 + 1 642 = 3 788 € : ni franchise ni décote.
+  assertion r.ligne_i = 3 788 €
+  assertion r.ligne_j = 0 €
+  assertion r.ligne_k = 0 €
+  assertion r.ligne_m = 3 788 €
+  assertion r.ligne_n = 1 000 €
+  assertion r.ligne_p = 2 788 €
+  assertion r.ligne_q = 0 €
+  assertion r.périodicité_de_l_année_suivante = Ts2502_declaration_types.Périodicité.Annuelle
+  # Une seule colonne : les lignes du champ Liquidation.
+  définition un égal à résultat de LiquidationParSecteurs avec {
+    -- colonnes: [
+      Ts2502_declaration_types.ColonneDeSecteur {
+        -- base_a: 600 000 000 € -- base_a1: 100 000 000 € -- base_a2: 400 000 000 €
+        -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 82,0 } ]
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  définition seul égal à résultat de Liquidation avec {
+    -- base_a: 600 000 000 € -- base_a1: 100 000 000 € -- base_a2: 400 000 000 €
+    -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 82,0
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 0 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion un.ligne_i = seul.ligne_i
+  assertion un.ligne_l = seul.ligne_l
+  assertion un.ligne_l = 24 041 €
+  assertion un.ligne_m = seul.ligne_m
+  # Au-delà de 2^31 centimes.
+  assertion un.ligne_i > 21 474 836,48 €
 ```

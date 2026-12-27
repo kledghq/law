@@ -25,7 +25,25 @@ de la période de référence, arrondi au centime le plus proche.
 Reste à l'appréciation : la base minimum elle-même, fixée par délibération
 de la commune ou de l'établissement public de coopération intercommunale
 (1 bis à 4 du I), le respect du règlement de minimis pour l'exonération, les
-montants réduits de moitié à Mayotte (I bis) et le lieu d'imposition (II).
+montants réduits de moitié à Mayotte (I bis).
+
+**Redevables sans local ni terrain (II).** Le champ
+CotisationMinimumSansLocal dit si le redevable n'est imposé qu'à la
+cotisation minimum, faute de local ou de terrain, et en quel lieu : au lieu
+de sa domiciliation (1), de la commune d'élection de domicile ou de son
+habitation principale s'il est non sédentaire (2), de l'immeuble de valeur
+locative foncière la plus élevée s'il est situé à l'étranger et loue ou vend
+des immeubles en France (3), ou de son habitation s'il y est domicilié
+fiscalement (4). Le II est le même dans toutes les rédactions tenues, sauf
+le lieu du 2 (la commune de rattachement ou d'élection de domicile
+mentionnée sur le récépissé de consignation de l'article 302 octies, puis,
+depuis le 2020-12-08, la commune d'élection de domicile, à défaut
+l'habitation principale).
+
+Lecture retenue : un redevable qui dispose d'un local ou d'un terrain, même
+à titre gratuit, n'est pas dans le II (sa base est la valeur locative des
+biens dont il a disposé, article 1467) ; un redevable sans local qui n'est
+dans aucun des quatre cas n'a pas de lieu donné par le II (AucunLieu).
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -79,6 +97,40 @@ déclaration champ d'application BaseMinimum:
   résultat base_minimum_plafond contenu argent
   résultat exonération_prévue contenu booléen
   résultat exonéré contenu booléen
+
+déclaration énumération SituationSansLocal:
+  # II, 1 : contrat de domiciliation commerciale ou autre disposition
+  # contractuelle.
+  -- Domiciliation
+  # II, 2.
+  -- NonSédentaire
+  # II, 3 : situé à l'étranger, location ou vente d'immeubles en France.
+  -- ÀLÉtrangerAvecImmeubleEnFrance
+  # II, 4 : domicilié fiscalement au lieu de son habitation.
+  -- DomiciliéÀSonHabitation
+  -- AutreSituation
+
+déclaration énumération LieuDeLaCotisationMinimum:
+  -- LieuDeDomiciliation
+  # II, 2 : commune de rattachement ou d'élection de domicile (récépissé de
+  # consignation de l'article 302 octies jusqu'au 2020-12-07), à défaut
+  # habitation principale.
+  -- CommuneDuNonSédentaire
+  -- ImmeubleDeValeurLocativeLaPlusÉlevée
+  -- LieuDHabitation
+  -- AucunLieu
+
+déclaration champ d'application CotisationMinimumSansLocal:
+  entrée date_appréciation contenu date
+  # Le redevable dispose d'un local ou d'un terrain (à quelque titre que ce
+  # soit).
+  entrée dispose_d_un_local_ou_terrain contenu booléen
+  entrée situation contenu SituationSansLocal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Imposé à la seule cotisation minimum, sans base de valeur locative.
+  résultat cotisation_minimum_seule contenu booléen
+  résultat lieu contenu LieuDeLaCotisationMinimum
 ```
 
 ### Texte applicable
@@ -3956,6 +4008,31 @@ champ d'application BaseMinimum:
     exonération_prévue et chiffre_affaires_sur_douze_mois <= seuil_exonération
 ```
 
+```catala
+champ d'application CotisationMinimumSansLocal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « II. – Quand ils ne disposent d'aucun local ou terrain : »
+  définition lieu sous condition applicable conséquence égal à
+    si dispose_d_un_local_ou_terrain alors AucunLieu
+    sinon selon situation sous forme
+    # 1. « au lieu de leur domiciliation ».
+    -- Domiciliation: LieuDeDomiciliation
+    # 2. « au lieu de la commune [...] ou, à défaut, au lieu de leur
+    # habitation principale ».
+    -- NonSédentaire: CommuneDuNonSédentaire
+    # 3. « au lieu de situation de l'immeuble dont la valeur locative
+    # foncière est la plus élevée au 1er janvier de l'année d'imposition ».
+    -- ÀLÉtrangerAvecImmeubleEnFrance: ImmeubleDeValeurLocativeLaPlusÉlevée
+    # 4. « redevables de la cotisation minimum à ce lieu ».
+    -- DomiciliéÀSonHabitation: LieuDHabitation
+    -- AutreSituation: AucunLieu
+  définition cotisation_minimum_seule sous condition applicable
+  conséquence égal à non (lieu sous forme AucunLieu)
+```
+
 ### Tests
 
 ```catala
@@ -4243,4 +4320,45 @@ champ d'application TestTableau:
   assertion premier_jour_2026_07.barème
     = [250 €; 597 €; 1 194 €; 2 509 €; 4 183 €; 5 974 €; 7 769 €]
   assertion premier_jour_2026_07.seuil_exonération = 5 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSansLocal:
+  résultat domiciliée contenu CotisationMinimumSansLocal
+  résultat locataire contenu CotisationMinimumSansLocal
+  résultat habitation contenu CotisationMinimumSansLocal
+  résultat autre contenu CotisationMinimumSansLocal
+  résultat en_2019 contenu CotisationMinimumSansLocal
+  résultat non_sédentaire_2018 contenu CotisationMinimumSansLocal
+
+champ d'application TestSansLocal:
+  # Société domiciliée chez une entreprise de domiciliation, sans autre
+  # local : cotisation minimum seule, au lieu de la domiciliation.
+  définition domiciliée égal à résultat de CotisationMinimumSansLocal avec {
+    -- date_appréciation: |2026-01-01| -- dispose_d_un_local_ou_terrain: faux
+    -- situation: Domiciliation }
+  assertion domiciliée.cotisation_minimum_seule
+  assertion domiciliée.lieu = LieuDeDomiciliation
+  # Domiciliée mais disposant aussi d'un bureau (même prêté) : hors du II.
+  définition locataire égal à résultat de CotisationMinimumSansLocal avec {
+    -- date_appréciation: |2026-01-01| -- dispose_d_un_local_ou_terrain: vrai
+    -- situation: Domiciliation }
+  assertion non locataire.cotisation_minimum_seule
+  définition habitation égal à résultat de CotisationMinimumSansLocal avec {
+    -- date_appréciation: |2026-07-01| -- dispose_d_un_local_ou_terrain: faux
+    -- situation: DomiciliéÀSonHabitation }
+  assertion habitation.lieu = LieuDHabitation
+  définition autre égal à résultat de CotisationMinimumSansLocal avec {
+    -- date_appréciation: |2026-07-01| -- dispose_d_un_local_ou_terrain: faux
+    -- situation: AutreSituation }
+  assertion non autre.cotisation_minimum_seule
+  définition en_2019 égal à résultat de CotisationMinimumSansLocal avec {
+    -- date_appréciation: |2019-01-01| -- dispose_d_un_local_ou_terrain: faux
+    -- situation: ÀLÉtrangerAvecImmeubleEnFrance }
+  assertion en_2019.lieu = ImmeubleDeValeurLocativeLaPlusÉlevée
+  définition non_sédentaire_2018 égal à résultat de CotisationMinimumSansLocal avec {
+    -- date_appréciation: |2018-12-31| -- dispose_d_un_local_ou_terrain: faux
+    -- situation: NonSédentaire }
+  assertion non_sédentaire_2018.lieu = CommuneDuNonSédentaire
 ```

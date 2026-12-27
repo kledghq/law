@@ -297,6 +297,210 @@ champ d'application ExcédentDeVersement:
       -- Absent: impossible
 ```
 
+LiquidationParSecteurs : les colonnes de plusieurs secteurs et du personnel
+commun, puis leur total, auquel vont les lignes 14 à 21 (notice, ligne H).
+
+```catala-metadata
+déclaration champ d'application LiquidationParSecteurs:
+  entrée millésime contenu entier
+  entrée colonnes contenu liste de Ts2502_declaration_types.ColonneDeSecteur
+  entrée employeur_article_1679_a contenu booléen
+  entrée acomptes_versés contenu argent
+  entrée solde_déjà_versé contenu argent
+  entrée remboursement_déjà_demandé contenu argent
+  interne champ_2025 contenu optionnel de Ts2502_2025_declaration.LiquidationParSecteurs
+  interne champ_2026 contenu optionnel de Ts2502_2026_declaration.LiquidationParSecteurs
+  résultat lignes_des_colonnes contenu liste de Ts2502_declaration_types.LignesDeColonne
+  résultat ligne_a contenu argent
+  résultat ligne_a1 contenu argent
+  résultat ligne_a2 contenu argent
+  résultat ligne_b contenu argent
+  résultat ligne_c contenu argent
+  résultat ligne_d0 contenu argent
+  résultat ligne_d1 contenu argent
+  résultat ligne_d2 contenu argent
+  résultat ligne_e contenu argent
+  résultat ligne_f contenu argent
+  résultat ligne_g contenu argent
+  résultat ligne_i contenu argent
+  résultat ligne_j contenu argent
+  résultat ligne_k contenu argent
+  résultat ligne_l contenu argent
+  résultat ligne_m contenu argent
+  résultat ligne_n contenu argent
+  résultat ligne_p contenu argent
+  résultat ligne_q contenu argent
+  résultat périodicité_de_l_année_suivante contenu Ts2502_declaration_types.Périodicité
+```
+
+```catala
+champ d'application LiquidationParSecteurs:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ts2502_2025_declaration.LiquidationParSecteurs avec {
+      -- colonnes: colonnes
+      -- employeur_article_1679_a: employeur_article_1679_a
+      -- acomptes_versés: acomptes_versés
+      -- solde_déjà_versé: solde_déjà_versé
+      -- remboursement_déjà_demandé: remboursement_déjà_demandé
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ts2502_2026_declaration.LiquidationParSecteurs avec {
+      -- colonnes: colonnes
+      -- employeur_article_1679_a: employeur_article_1679_a
+      -- acomptes_versés: acomptes_versés
+      -- solde_déjà_versé: solde_déjà_versé
+      -- remboursement_déjà_demandé: remboursement_déjà_demandé
+    }) sinon Absent
+  définition lignes_des_colonnes égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.lignes_des_colonnes
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.lignes_des_colonnes
+      -- Absent: impossible
+  définition ligne_a égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_a
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_a
+      -- Absent: impossible
+  définition ligne_a1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_a1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_a1
+      -- Absent: impossible
+  définition ligne_a2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_a2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_a2
+      -- Absent: impossible
+  définition ligne_b égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_b
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_b
+      -- Absent: impossible
+  définition ligne_c égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_c
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_c
+      -- Absent: impossible
+  définition ligne_d0 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_d0
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_d0
+      -- Absent: impossible
+  définition ligne_d1 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_d1
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_d1
+      -- Absent: impossible
+  définition ligne_d2 égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_d2
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_d2
+      -- Absent: impossible
+  définition ligne_e égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_e
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_e
+      -- Absent: impossible
+  définition ligne_f égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_f
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_f
+      -- Absent: impossible
+  définition ligne_g égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_g
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_g
+      -- Absent: impossible
+  définition ligne_i égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_i
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_i
+      -- Absent: impossible
+  définition ligne_j égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_j
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_j
+      -- Absent: impossible
+  définition ligne_k égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_k
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_k
+      -- Absent: impossible
+  définition ligne_l égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_l
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_l
+      -- Absent: impossible
+  définition ligne_m égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_m
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_m
+      -- Absent: impossible
+  définition ligne_n égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_n
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_n
+      -- Absent: impossible
+  définition ligne_p égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_p
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_p
+      -- Absent: impossible
+  définition ligne_q égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne_q
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne_q
+      -- Absent: impossible
+  définition périodicité_de_l_année_suivante égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.périodicité_de_l_année_suivante
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.périodicité_de_l_année_suivante
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -453,4 +657,87 @@ champ d'application TestExcédentDeVersement:
   assertion d_2026.ligne_22_bis = m_2026.ligne_22_bis
   assertion d_2026.ligne_23 = m_2026.ligne_23
   assertion d_2026.excédent_réparti = m_2026.excédent_réparti
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLiquidationParSecteurs:
+  résultat d_2025 contenu LiquidationParSecteurs
+  résultat m_2025 contenu Ts2502_2025_declaration.LiquidationParSecteurs
+  résultat d_2026 contenu LiquidationParSecteurs
+  résultat m_2026 contenu Ts2502_2026_declaration.LiquidationParSecteurs
+
+champ d'application TestLiquidationParSecteurs:
+  définition d_2025 égal à résultat de LiquidationParSecteurs avec {
+    -- millésime: 2025
+    -- colonnes: [ Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 30 000 000 € -- base_a1: 3 000 000 € -- base_a2: 3 000 000 € -- base_b: 30 000 € -- base_c: 30 000 € -- pourcentage_d_imposition: 82,0 }; Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 10 000 € -- base_a1: 0 € -- base_a2: 0 € -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 40,0 } ]
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  définition m_2025 égal à résultat de Ts2502_2025_declaration.LiquidationParSecteurs avec {
+    -- colonnes: [ Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 30 000 000 € -- base_a1: 3 000 000 € -- base_a2: 3 000 000 € -- base_b: 30 000 € -- base_c: 30 000 € -- pourcentage_d_imposition: 82,0 }; Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 10 000 € -- base_a1: 0 € -- base_a2: 0 € -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 40,0 } ]
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion d_2025.lignes_des_colonnes = m_2025.lignes_des_colonnes
+  assertion d_2025.ligne_a = m_2025.ligne_a
+  assertion d_2025.ligne_a1 = m_2025.ligne_a1
+  assertion d_2025.ligne_a2 = m_2025.ligne_a2
+  assertion d_2025.ligne_b = m_2025.ligne_b
+  assertion d_2025.ligne_c = m_2025.ligne_c
+  assertion d_2025.ligne_d0 = m_2025.ligne_d0
+  assertion d_2025.ligne_d1 = m_2025.ligne_d1
+  assertion d_2025.ligne_d2 = m_2025.ligne_d2
+  assertion d_2025.ligne_e = m_2025.ligne_e
+  assertion d_2025.ligne_f = m_2025.ligne_f
+  assertion d_2025.ligne_g = m_2025.ligne_g
+  assertion d_2025.ligne_i = m_2025.ligne_i
+  assertion d_2025.ligne_j = m_2025.ligne_j
+  assertion d_2025.ligne_k = m_2025.ligne_k
+  assertion d_2025.ligne_l = m_2025.ligne_l
+  assertion d_2025.ligne_m = m_2025.ligne_m
+  assertion d_2025.ligne_n = m_2025.ligne_n
+  assertion d_2025.ligne_p = m_2025.ligne_p
+  assertion d_2025.ligne_q = m_2025.ligne_q
+  assertion d_2025.périodicité_de_l_année_suivante = m_2025.périodicité_de_l_année_suivante
+  définition d_2026 égal à résultat de LiquidationParSecteurs avec {
+    -- millésime: 2026
+    -- colonnes: [ Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 30 000 000 € -- base_a1: 3 000 000 € -- base_a2: 3 000 000 € -- base_b: 30 000 € -- base_c: 30 000 € -- pourcentage_d_imposition: 82,0 }; Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 10 000 € -- base_a1: 0 € -- base_a2: 0 € -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 40,0 } ]
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  définition m_2026 égal à résultat de Ts2502_2026_declaration.LiquidationParSecteurs avec {
+    -- colonnes: [ Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 30 000 000 € -- base_a1: 3 000 000 € -- base_a2: 3 000 000 € -- base_b: 30 000 € -- base_c: 30 000 € -- pourcentage_d_imposition: 82,0 }; Ts2502_declaration_types.ColonneDeSecteur { -- base_a: 10 000 € -- base_a1: 0 € -- base_a2: 0 € -- base_b: 0 € -- base_c: 0 € -- pourcentage_d_imposition: 40,0 } ]
+    -- employeur_article_1679_a: vrai
+    -- acomptes_versés: 30 000 000 €
+    -- solde_déjà_versé: 0 €
+    -- remboursement_déjà_demandé: 0 €
+  }
+  assertion d_2026.lignes_des_colonnes = m_2026.lignes_des_colonnes
+  assertion d_2026.ligne_a = m_2026.ligne_a
+  assertion d_2026.ligne_a1 = m_2026.ligne_a1
+  assertion d_2026.ligne_a2 = m_2026.ligne_a2
+  assertion d_2026.ligne_b = m_2026.ligne_b
+  assertion d_2026.ligne_c = m_2026.ligne_c
+  assertion d_2026.ligne_d0 = m_2026.ligne_d0
+  assertion d_2026.ligne_d1 = m_2026.ligne_d1
+  assertion d_2026.ligne_d2 = m_2026.ligne_d2
+  assertion d_2026.ligne_e = m_2026.ligne_e
+  assertion d_2026.ligne_f = m_2026.ligne_f
+  assertion d_2026.ligne_g = m_2026.ligne_g
+  assertion d_2026.ligne_i = m_2026.ligne_i
+  assertion d_2026.ligne_j = m_2026.ligne_j
+  assertion d_2026.ligne_k = m_2026.ligne_k
+  assertion d_2026.ligne_l = m_2026.ligne_l
+  assertion d_2026.ligne_m = m_2026.ligne_m
+  assertion d_2026.ligne_n = m_2026.ligne_n
+  assertion d_2026.ligne_p = m_2026.ligne_p
+  assertion d_2026.ligne_q = m_2026.ligne_q
+  assertion d_2026.périodicité_de_l_année_suivante = m_2026.périodicité_de_l_année_suivante
 ```

@@ -1,0 +1,198 @@
+> Module Cgi_89_a
+
+## Code général des impôts, article 89 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; V : Traitements, salaires, pensions et rentes viagères ; 3 : Obligations des employeurs et débirentiers_
+
+**Déclarations transmises selon un procédé informatique.** Le champ
+TransmissionInformatique dit si une déclaration doit être transmise à
+l'administration fiscale selon un procédé informatique : celles des articles
+87, 87-0 A, 88, 240 (honoraires, commissions, courtages : la déclaration
+DAS2) et 241, et selon la rédaction celle de l'article 87-0 B (du 1er
+janvier au 2 juin 2023) ou de l'article 87-0 A bis (à compter du 3 juin
+2023). Trois rédactions depuis le 1er janvier 2017 ; avant, pas de règle :
+TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi89a_2017_01_01
+  -- Cgi89a_2023_01_01
+  -- Cgi89a_2023_06_03
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Déclaration:
+  -- Article87
+  -- Article87_0A
+  -- Article87_0ABis
+  -- Article87_0B
+  -- Article88
+  # Honoraires, commissions, courtages, ristournes, vacations (DAS2).
+  -- Article240
+  -- Article241
+  -- AutreDéclaration
+
+déclaration champ d'application TransmissionInformatique:
+  # Jour de la transmission.
+  entrée date_appréciation contenu date
+  entrée type_de_déclaration contenu Déclaration
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # La déclaration est transmise selon un procédé informatique.
+  résultat obligatoire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi89a_2017_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi89a_2023_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi89a_2023_06_03
+```
+
+### Version du 2017-01-01 au 2023-01-01 | LEGIARTI000033812119
+
+Les déclarations mentionnées aux articles 87, 87-0 A, 88, 240 et 241 sont
+transmises par le déclarant à l'administration fiscale selon un procédé
+informatique.
+
+```catala
+champ d'application TransmissionInformatique:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition obligatoire égal à faux
+
+  # « Les déclarations mentionnées aux articles 87, 87-0 A, 88, 240 et 241 »
+  exception
+  définition obligatoire sous condition texte sous forme Cgi89a_2017_01_01
+  conséquence égal à
+    selon type_de_déclaration sous forme
+    -- Article87: vrai
+    -- Article87_0A: vrai
+    -- Article88: vrai
+    -- Article240: vrai
+    -- Article241: vrai
+    -- n'importe quel: faux
+```
+
+### Version du 2023-01-01 au 2023-06-03 | LEGIARTI000046860904
+
+Les déclarations mentionnées aux articles 87, 87-0 A, 87-0 B, 88, 240 et 241
+sont transmises par le déclarant à l'administration fiscale selon un procédé
+informatique.
+
+```catala
+champ d'application TransmissionInformatique:
+  # « Les déclarations mentionnées aux articles 87, 87-0 A, 87-0 B, 88, 240
+  # et 241 »
+  exception
+  définition obligatoire sous condition texte sous forme Cgi89a_2023_01_01
+  conséquence égal à
+    selon type_de_déclaration sous forme
+    -- Article87: vrai
+    -- Article87_0A: vrai
+    -- Article87_0B: vrai
+    -- Article88: vrai
+    -- Article240: vrai
+    -- Article241: vrai
+    -- n'importe quel: faux
+```
+
+### Version à compter du 2023-06-03 | LEGIARTI000047622398
+
+Les déclarations mentionnées aux articles 87, 87-0 A, 87-0 A bis, 88, 240 et
+241 sont transmises par le déclarant à l'administration fiscale selon un
+procédé informatique.
+
+```catala
+champ d'application TransmissionInformatique:
+  # « Les déclarations mentionnées aux articles 87, 87-0 A, 87-0 A bis, 88,
+  # 240 et 241 »
+  exception
+  définition obligatoire sous condition texte sous forme Cgi89a_2023_06_03
+  conséquence égal à
+    selon type_de_déclaration sous forme
+    -- Article87: vrai
+    -- Article87_0A: vrai
+    -- Article87_0ABis: vrai
+    -- Article88: vrai
+    -- Article240: vrai
+    -- Article241: vrai
+    -- n'importe quel: faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransmission:
+  résultat avant contenu TransmissionInformatique
+  résultat das2_2019 contenu TransmissionInformatique
+  résultat bis_2022 contenu TransmissionInformatique
+  résultat b_2023 contenu TransmissionInformatique
+  résultat b_veille contenu TransmissionInformatique
+  résultat b_juin contenu TransmissionInformatique
+  résultat bis_juin contenu TransmissionInformatique
+  résultat das2_2026 contenu TransmissionInformatique
+  résultat autre contenu TransmissionInformatique
+
+champ d'application TestTransmission:
+  définition avant égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2016-12-31| -- type_de_déclaration: Article240 }
+  définition das2_2019 égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2019-01-01| -- type_de_déclaration: Article240 }
+  définition bis_2022 égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2022-12-31| -- type_de_déclaration: Article87_0ABis }
+  définition b_2023 égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2023-01-01| -- type_de_déclaration: Article87_0B }
+  définition b_veille égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2023-06-02| -- type_de_déclaration: Article87_0B }
+  définition b_juin égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2023-06-03| -- type_de_déclaration: Article87_0B }
+  définition bis_juin égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2023-06-03| -- type_de_déclaration: Article87_0ABis }
+  définition das2_2026 égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2026-12-31| -- type_de_déclaration: Article240 }
+  définition autre égal à résultat de TransmissionInformatique avec {
+    -- date_appréciation: |2026-12-31| -- type_de_déclaration: AutreDéclaration }
+  assertion non avant.applicable et non avant.obligatoire
+  assertion das2_2019.applicable et das2_2019.obligatoire
+  assertion non bis_2022.obligatoire
+  assertion b_2023.obligatoire et b_veille.obligatoire
+  assertion non b_juin.obligatoire
+  assertion bis_juin.obligatoire
+  assertion das2_2026.obligatoire
+  assertion autre.applicable et non autre.obligatoire
+```
