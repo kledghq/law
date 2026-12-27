@@ -1,0 +1,160 @@
+> Module Cibs_l213_14
+
+## Code des impositions sur les biens et services, article L213-14
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 1 : Règles de calcul ; Sous-section 3 : Exonérations spécifiques aux échanges intra-européens et internationaux ; Paragraphe 2 : Biens et services consommés hors du territoire de taxation ; Sous-Paragraphe 1 : Biens transférés hors du territoire de taxation_
+
+**Exonération de la livraison de biens à l'exportation : conditions.** Le
+champ Exonération dit si une livraison de biens avec transport à destination
+d'un territoire tiers (2° de l'article L213-12) est exonérée : quand le
+transport est organisé par le fournisseur, ou sinon quand le destinataire
+n'est pas établi sur le territoire de taxation et que les biens ne sont pas
+des biens d'équipement ou d'avitaillement de moyens de transport à usage
+privé. Les biens à emporter dans les bagages des voyageurs (article L213-15)
+ne sont pas écrits. La rédaction publiée pour le 1er septembre 2026 n'est
+jamais entrée en vigueur ; avant le 1er janvier 2027, la règle est à
+l'article 262, I du code général des impôts (module Cgi_262).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21314_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Livraison de biens avec transport à destination d'un territoire tiers.
+  entrée transport_vers_un_territoire_tiers contenu booléen
+  entrée transport_organisé_par_le_fournisseur contenu booléen
+  # 1° : le destinataire est établi sur le territoire de taxation.
+  entrée destinataire_établi_sur_le_territoire contenu booléen
+  # 2° : biens d'équipement ou d'avitaillement de moyens de transport à
+  # usage privé.
+  entrée moyen_de_transport_à_usage_privé contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21314_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105503
+
+L'exonération, prévue au 2° de l'article L. 213-12, de la livraison de biens à
+l'exportation est applicable à la livraison de biens avec transport à
+destination d'un territoire tiers lorsque le transport est organisé par le
+fournisseur ou, lorsqu'il n'est pas organisé pas ce dernier, si l'ensemble des
+conditions suivantes sont remplies :
+
+1° Le destinataire n'est pas établi sur le territoire de taxation ;
+
+2° La livraison porte sur des biens autres que des biens d'équipement ou
+d'avitaillement de moyens de transport à usage privé.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526451
+
+L'exonération, prévue au 2° de l'article L. 213-12, de la livraison de biens à
+l'exportation est applicable à la livraison de biens avec transport à
+destination d'un territoire tiers lorsque le transport est organisé par le
+fournisseur ou, lorsqu'il n'est pas organisé pas ce dernier, si l'ensemble des
+conditions suivantes sont remplies :
+
+1° Le destinataire n'est pas établi sur le territoire de taxation ;
+
+2° La livraison porte sur des biens autres que des biens d'équipement ou
+d'avitaillement de moyens de transport à usage privé.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « lorsque le transport est organisé par le fournisseur ou, lorsqu'il
+  # n'est pas organisé pas ce dernier, si l'ensemble des conditions
+  # suivantes sont remplies »
+  définition exonérée égal à
+    texte sous forme Cibsl21314_2027_01_01
+    et transport_vers_un_territoire_tiers
+    et (transport_organisé_par_le_fournisseur
+        ou (non destinataire_établi_sur_le_territoire
+            et non moyen_de_transport_à_usage_privé))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat par_le_fournisseur contenu booléen
+  résultat par_l_acheteur_étranger contenu booléen
+  résultat par_l_acheteur_établi contenu booléen
+  résultat usage_privé contenu booléen
+  résultat dans_l_union contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition par_le_fournisseur égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transport_vers_un_territoire_tiers: vrai
+    -- transport_organisé_par_le_fournisseur: vrai
+    -- destinataire_établi_sur_le_territoire: vrai
+    -- moyen_de_transport_à_usage_privé: vrai }).exonérée
+  définition par_l_acheteur_étranger égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transport_vers_un_territoire_tiers: vrai
+    -- transport_organisé_par_le_fournisseur: faux
+    -- destinataire_établi_sur_le_territoire: faux
+    -- moyen_de_transport_à_usage_privé: faux }).exonérée
+  définition par_l_acheteur_établi égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transport_vers_un_territoire_tiers: vrai
+    -- transport_organisé_par_le_fournisseur: faux
+    -- destinataire_établi_sur_le_territoire: vrai
+    -- moyen_de_transport_à_usage_privé: faux }).exonérée
+  définition usage_privé égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transport_vers_un_territoire_tiers: vrai
+    -- transport_organisé_par_le_fournisseur: faux
+    -- destinataire_établi_sur_le_territoire: faux
+    -- moyen_de_transport_à_usage_privé: vrai }).exonérée
+  définition dans_l_union égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- transport_vers_un_territoire_tiers: faux
+    -- transport_organisé_par_le_fournisseur: vrai
+    -- destinataire_établi_sur_le_territoire: faux
+    -- moyen_de_transport_à_usage_privé: faux }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- transport_vers_un_territoire_tiers: vrai
+    -- transport_organisé_par_le_fournisseur: vrai
+    -- destinataire_établi_sur_le_territoire: faux
+    -- moyen_de_transport_à_usage_privé: faux }).exonérée
+  assertion par_le_fournisseur
+  assertion par_l_acheteur_étranger
+  assertion non par_l_acheteur_établi
+  assertion non usage_privé
+  assertion non dans_l_union
+  assertion non en_2026
+```

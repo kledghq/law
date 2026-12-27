@@ -1,0 +1,270 @@
+> Module Cgi_262
+
+## Code général des impôts, article 262
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; III : Opérations exonérées_
+
+**Exportations : livraisons hors de l'Union et prestations liées (I).** Le
+champ LivraisonÀLExportation dit si une livraison de biens expédiés ou
+transportés hors de la Communauté européenne est exonérée : par le vendeur
+ou pour son compte (I, 1°), ou par l'acheteur qui n'est pas établi en France
+ou pour son compte, sauf les biens d'équipement et d'avitaillement des
+bateaux de plaisance, des avions de tourisme et des autres moyens de
+transport à usage privé (I, 2°). Le champ PrestationLiéeÀLExportation dit si
+une prestation de services directement liée à l'exportation est exonérée
+(I, 1° et 2°). Ne sont pas écrits : les biens à emporter dans les bagages
+personnels des voyageurs (I, 2°, a à d) et les opérations du II (travaux sur
+biens exportés, navires, aéronefs, transports internationaux, or, services
+liés à l'importation). Une seule rédaction depuis le 1er janvier 2018 ; à
+compter du 1er janvier 2027, la règle est aux articles L213-12, L213-14 et
+L213-16 du code des impositions sur les biens et services (modules
+Cibs_l213_14 et Cibs_l213_16).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi262_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LivraisonÀLExportation:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Biens expédiés ou transportés en dehors de la Communauté européenne.
+  entrée expédiée_hors_de_l_union contenu booléen
+  # Par le vendeur ou pour son compte (1°) ; sinon par l'acheteur ou pour
+  # son compte (2°).
+  entrée transport_par_le_vendeur contenu booléen
+  entrée acheteur_établi_en_france contenu booléen
+  # Biens d'équipement et d'avitaillement des bateaux de plaisance, des
+  # avions de tourisme ou de tous autres moyens de transport à usage privé.
+  entrée moyen_de_transport_à_usage_privé contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+
+déclaration champ d'application PrestationLiéeÀLExportation:
+  entrée date_appréciation contenu date
+  entrée directement_liée_à_l_exportation contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi262_2018_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2018-01-01 au 2027-01-01 | LEGIARTI000033469152
+
+I. - Sont exonérées de la taxe sur la valeur ajoutée :
+
+1° les livraisons de biens expédiés ou transportés par le vendeur ou pour son
+compte, en dehors de la Communauté européenne ainsi que les prestations de
+services directement liées à l'exportation ;
+
+2° les livraisons de biens expédiés ou transportés par l'acheteur qui n'est
+pas établi en France, ou pour son compte, hors de la Communauté européenne, à
+l'exclusion des biens d'équipement et d'avitaillement des bateaux de
+plaisance, des avions de tourisme ou de tous autres moyens de transport à
+usage privé, ainsi que les prestations de services directement liées à
+l'exportation.
+
+Lorsque la livraison porte sur des biens à emporter dans les bagages
+personnels de voyageurs, l'exonération s'applique si les conditions suivantes
+sont réunies :
+
+a. le voyageur n'a pas son domicile ou sa résidence habituelle en France ou
+dans un autre Etat membre de la Communauté européenne ;
+
+b. la livraison ne porte pas sur les tabacs manufacturés, les marchandises qui
+correspondent par leur nature ou leur qualité à un approvisionnement
+commercial ainsi que celles qui sont frappées d'une prohibition de sortie ;
+
+c. les biens sont transportés en dehors de la Communauté européenne avant la
+fin du troisième mois suivant celui au cours duquel la livraison est effectuée
+;
+
+d. la valeur globale de la livraison, taxe sur la valeur ajoutée comprise,
+excède un montant qui est fixé par arrêté du ministre chargé du budget.
+
+II. - Sont également exonérés de la taxe sur la valeur ajoutée :
+
+1° Les prestations de services consistant en travaux portant sur des biens
+meubles acquis ou importés en vue de faire l'objet de ces travaux et expédiés
+ou transportés en dehors du territoire des Etats membres de la Communauté
+européenne par le prestataire de services ou par le preneur établi hors de
+France ou pour leur compte ;
+
+2° Les opérations de livraison, de réparation, de transformation, d'entretien,
+d'affrètement et de location portant sur :
+
+- les navires de commerce maritime affectés à la navigation en haute mer ;
+
+- les bateaux utilisés pour l'exercice d'une activité industrielle en haute
+mer ;
+
+- les bateaux affectés à la pêche professionnelle maritime, les bateaux de
+sauvetage et d'assistance en mer ;
+
+3° Les opérations de livraison, de location, de réparation et d'entretien
+portant sur des objets destinés à être incorporés dans ces bateaux ou utilisés
+pour leur exploitation en mer, ainsi que sur les engins et filets pour la
+pêche maritime ;
+
+4° Les opérations de livraison, de transformation, de réparation, d'entretien,
+d'affrètement et de location portant sur les aéronefs utilisés par des
+compagnies de navigation aérienne dont les services à destination ou en
+provenance de l'étranger ou des collectivités et départements d'outre-mer, à
+l'exclusion de la France métropolitaine, représentent au moins 80 % des
+services qu'elles exploitent ;
+
+5° Les opérations de livraison, de location, de réparation et d'entretien
+portant sur des objets destinés à être incorporés dans ces aéronefs ou
+utilisés pour leur exploitation en vol ;
+
+6° Les livraisons de biens destinés à l'avitaillement des bateaux et des
+aéronefs désignés aux 2° et 4°, ainsi que des bateaux de guerre, tels qu'ils
+sont définis à la sous-position 89-01 du tarif douanier commun, à l'exclusion
+des provisions de bord destinées aux bateaux affectés à la petite pêche
+côtière ;
+
+7° Les prestations de services effectuées pour les besoins directs des bateaux
+ou des aéronefs désignés aux 2° et 4° et de leur cargaison ;
+
+8° Les transports aériens ou maritimes de voyageurs en provenance ou à
+destination de l'étranger ou des collectivités et départements d'outre-mer ;
+
+9° Les transports ferroviaires de voyageurs en provenance et à destination de
+l'étranger, ainsi que les transports de voyageurs effectués par les trains
+internationaux et sur les relations dont la liste est fixée par arrêtés
+conjoints du ministre du budget et du ministre des transports ;
+
+10° Les transports par route de voyageurs étrangers en provenance et à
+destination de l'étranger, circulant en groupe d'au moins dix personnes ;
+
+11° Les transports entre la France continentale et la Corse pour la partie du
+trajet située en dehors du territoire continental ;
+
+11° bis Les prestations de transport de biens effectuées à destination ou en
+provenance des Açores ou de Madère ;
+
+12° Les livraisons d'or aux instituts d'émission ;
+
+13°, 13° bis, 13° ter (Abrogés par la loi 95-1347) ;
+
+14° Les prestations de services se rapportant à l'importation de biens en
+France ou dans un autre Etat membre de la Communauté européenne et dont la
+valeur est comprise dans la base d'imposition de l'importation.
+
+```catala
+champ d'application LivraisonÀLExportation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 1° « les livraisons de biens expédiés ou transportés par le vendeur ou
+  # pour son compte, en dehors de la Communauté européenne » ; 2° « par
+  # l'acheteur qui n'est pas établi en France, ou pour son compte, [...] à
+  # l'exclusion des biens d'équipement et d'avitaillement [...] à usage
+  # privé »
+  définition exonérée égal à
+    texte sous forme Cgi262_2018_01_01
+    et expédiée_hors_de_l_union
+    et (transport_par_le_vendeur
+        ou (non acheteur_établi_en_france
+            et non moyen_de_transport_à_usage_privé))
+
+champ d'application PrestationLiéeÀLExportation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « ainsi que les prestations de services directement liées à
+  # l'exportation »
+  définition exonérée égal à
+    texte sous forme Cgi262_2018_01_01
+    et directement_liée_à_l_exportation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExportation:
+  résultat par_le_vendeur contenu booléen
+  résultat acheteur_étranger contenu booléen
+  résultat acheteur_établi contenu booléen
+  résultat plaisance contenu booléen
+  résultat dans_l_union contenu booléen
+  résultat prestation contenu booléen
+  résultat en_2027 contenu booléen
+  résultat prestation_2027 contenu booléen
+
+champ d'application TestExportation:
+  définition par_le_vendeur égal à (résultat de LivraisonÀLExportation avec {
+    -- date_appréciation: |2019-01-01| -- expédiée_hors_de_l_union: vrai
+    -- transport_par_le_vendeur: vrai -- acheteur_établi_en_france: vrai
+    -- moyen_de_transport_à_usage_privé: vrai }).exonérée
+  définition acheteur_étranger égal à (résultat de LivraisonÀLExportation avec {
+    -- date_appréciation: |2026-12-31| -- expédiée_hors_de_l_union: vrai
+    -- transport_par_le_vendeur: faux -- acheteur_établi_en_france: faux
+    -- moyen_de_transport_à_usage_privé: faux }).exonérée
+  définition acheteur_établi égal à (résultat de LivraisonÀLExportation avec {
+    -- date_appréciation: |2024-05-01| -- expédiée_hors_de_l_union: vrai
+    -- transport_par_le_vendeur: faux -- acheteur_établi_en_france: vrai
+    -- moyen_de_transport_à_usage_privé: faux }).exonérée
+  définition plaisance égal à (résultat de LivraisonÀLExportation avec {
+    -- date_appréciation: |2024-05-01| -- expédiée_hors_de_l_union: vrai
+    -- transport_par_le_vendeur: faux -- acheteur_établi_en_france: faux
+    -- moyen_de_transport_à_usage_privé: vrai }).exonérée
+  définition dans_l_union égal à (résultat de LivraisonÀLExportation avec {
+    -- date_appréciation: |2024-05-01| -- expédiée_hors_de_l_union: faux
+    -- transport_par_le_vendeur: vrai -- acheteur_établi_en_france: faux
+    -- moyen_de_transport_à_usage_privé: faux }).exonérée
+  définition prestation égal à (résultat de PrestationLiéeÀLExportation avec {
+    -- date_appréciation: |2026-12-31|
+    -- directement_liée_à_l_exportation: vrai }).exonérée
+  définition en_2027 égal à (résultat de LivraisonÀLExportation avec {
+    -- date_appréciation: |2027-01-01| -- expédiée_hors_de_l_union: vrai
+    -- transport_par_le_vendeur: vrai -- acheteur_établi_en_france: faux
+    -- moyen_de_transport_à_usage_privé: faux }).applicable
+  définition prestation_2027 égal à (résultat de PrestationLiéeÀLExportation avec {
+    -- date_appréciation: |2027-01-01|
+    -- directement_liée_à_l_exportation: vrai }).exonérée
+  assertion par_le_vendeur
+  assertion acheteur_étranger
+  assertion non acheteur_établi
+  assertion non plaisance
+  assertion non dans_l_union
+  assertion prestation
+  assertion non en_2027
+  assertion non prestation_2027
+```

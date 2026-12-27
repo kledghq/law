@@ -1,0 +1,118 @@
+> Module Cibs_l213_16
+
+## Code des impositions sur les biens et services, article L213-16
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 1 : Règles de calcul ; Sous-section 3 : Exonérations spécifiques aux échanges intra-européens et internationaux ; Paragraphe 2 : Biens et services consommés hors du territoire de taxation ; Sous-Paragraphe 1 : Biens transférés hors du territoire de taxation_
+
+**Exonération de la prestation de services directs à l'exportation.** Le
+champ Exonération dit si une prestation de services (3° de l'article
+L213-12) est exonérée : les services contribuent à la réalisation de
+l'exportation et leur destinataire est le fournisseur ou le destinataire de
+la livraison de biens. La rédaction publiée pour le 1er septembre 2026 n'est
+jamais entrée en vigueur ; avant le 1er janvier 2027, la règle est à
+l'article 262, I du code général des impôts (module Cgi_262).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21316_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # 1° : les services contribuent à la réalisation de l'exportation.
+  entrée contribue_à_l_exportation contenu booléen
+  # 2° : le destinataire est le fournisseur ou le destinataire de la
+  # livraison de biens.
+  entrée destinataire_partie_à_la_livraison contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21316_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105507
+
+L'exonération prévue au 3° de l'article L. 213-12 de la prestation de services
+directs à l'exportation est applicable lorsque l'ensemble des conditions
+suivantes sont remplies :
+
+1° Les services contribuent à la réalisation de l'exportation ;
+
+2° Le destinataire de la prestation de services est le fournisseur ou le
+destinataire de la livraison de biens.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526447
+
+L'exonération prévue au 3° de l'article L. 213-12 de la prestation de services
+directs à l'exportation est applicable lorsque l'ensemble des conditions
+suivantes sont remplies :
+
+1° Les services contribuent à la réalisation de l'exportation ;
+
+2° Le destinataire de la prestation de services est le fournisseur ou le
+destinataire de la livraison de biens.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « lorsque l'ensemble des conditions suivantes sont remplies »
+  définition exonérée égal à
+    texte sous forme Cibsl21316_2027_01_01
+    et contribue_à_l_exportation et destinataire_partie_à_la_livraison
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat exonérée_2027 contenu booléen
+  résultat autre_destinataire contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition exonérée_2027 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- contribue_à_l_exportation: vrai
+    -- destinataire_partie_à_la_livraison: vrai }).exonérée
+  définition autre_destinataire égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- contribue_à_l_exportation: vrai
+    -- destinataire_partie_à_la_livraison: faux }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- contribue_à_l_exportation: vrai
+    -- destinataire_partie_à_la_livraison: vrai }).exonérée
+  assertion exonérée_2027
+  assertion non autre_destinataire
+  assertion non en_2026
+```
