@@ -16,6 +16,12 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Cgi293e1999_03_31": {
+    "source": "LEGIARTI000006304490",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006304490",
+    "from": "1999-03-31",
+    "to": "2025-01-01"
+  },
   "Cgi293e2025_01_01": {
     "source": "LEGIARTI000048826675",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048826675",

@@ -9,7 +9,7 @@ _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôt
 **Déclarations de TVA : périodicité de la CA3, déclaration et acomptes du
 régime simplifié, déclaration de cessation.** Code général des impôts, article 287, dans ses rédactions
 en vigueur depuis le 1er janvier 2011, vérifiées le 13 décembre 2026 dans la
-base LEGI de la DILA. Quatre champs :
+base LEGI de la DILA. Cinq champs :
 
 - PériodicitéCA3 : dépôt mensuel ou trimestriel de la déclaration du régime
   réel normal. Jusqu'au 31 décembre 2026 (2, troisième alinéa), trimestriel
@@ -29,6 +29,14 @@ base LEGI de la DILA. Quatre champs :
   quart) et décembre (le cinquième) jusqu'au 31 décembre 2014 ; deux acomptes
   semestriels en juillet (55 %) et décembre (40 %) ensuite ; aucun lorsque la
   taxe due au titre de l'exercice précédent est inférieure à 1 000 €.
+- ModulationAcomptes : sur déclaration datée et signée du redevable (3,
+  troisième et quatrième alinéas, rédactions de 2011 à 2026), la dispense de
+  nouveaux versements quand les acomptes déjà versés couvrent la taxe qu'il
+  estime finalement due, et la diminution d'un acompte quand la taxe qu'il
+  estime due pour la période (trimestre jusqu'en 2014, semestre ensuite)
+  est inférieure d'au moins 10 % à l'acompte, réduit au prorata du temps
+  pour une période incomplète ; l'acompte est alors ramené à cette taxe.
+  La marge (10 %) et la durée de la période sont données en résultat.
 - DéclarationDeCessation : en cas de cession ou de cessation d'une activité
   professionnelle, la déclaration du 1 est souscrite dans les trente jours,
   soixante pour les entreprises placées sous le régime simplifié (4, le même
@@ -53,9 +61,9 @@ bis dépose des déclarations mensuelles et ne verse pas d'acomptes (« à
 l'exception de ceux mentionnés au 3 bis ») : le champ des acomptes ne le
 vérifie pas, le champ de la déclaration le dit. Quand le 3 bis et le 3 ter
 s'appliquent ensemble, le dépôt est mensuel : l'admission au dépôt
-trimestriel du 3 ter ne vise que les redevables du 3 ter. La modulation et
-la dispense sur déclaration du redevable (troisième à cinquième alinéas du 3),
-les acomptes des nouveaux redevables (80 %) et les mois des acomptes d'un
+trimestriel du 3 ter ne vise que les redevables du 3 ter. La hausse des
+acomptes du cinquième alinéa du 3 (« il peut modifier »), les acomptes des
+nouveaux redevables (80 %) et les mois des acomptes d'un
 exercice qui ne finit pas en décembre (annexe II, article 242 septies A) ne
 sont pas calculés. Le délai du 4 court du jour de la cession ou de la
 cessation, qui n'est pas compté ; l'appelant dit si l'entreprise est placée
@@ -198,6 +206,40 @@ déclaration champ d'application AcomptesRégimeSimplifié:
   # Vide en cas de dispense ou en 2027.
   résultat acomptes contenu liste de Acompte
 
+# 3, troisième à cinquième alinéas (rédactions de 2011 à 2026) : dispense de
+# nouveaux versements et modulation d'un acompte sur déclaration du
+# redevable.
+déclaration champ d'application ModulationAcomptes:
+  # Jour de l'acompte.
+  entrée date_appréciation contenu date
+  entrée fin_exercice_transitoire contenu optionnel de date
+  # Acompte calculé selon le deuxième alinéa du 3.
+  entrée acompte contenu argent
+  # Taxe que le redevable estime due à raison des opérations de la période de
+  # l'acompte (trimestre jusqu'en 2014, semestre ensuite), après imputation
+  # de la taxe relative aux immobilisations.
+  entrée taxe_estimée_de_la_période contenu argent
+  # Part de la période pendant laquelle les opérations ont été réalisées :
+  # 1 pour la période entière.
+  entrée fraction_de_la_période contenu décimal
+  # Acomptes déjà versés au titre de l'exercice.
+  entrée acomptes_déjà_versés contenu argent
+  # Taxe que le redevable estime finalement due au titre de l'exercice.
+  entrée taxe_estimée_de_l_exercice contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # « inférieure d'au moins 10 % » ; Absent sans rédaction.
+  résultat marge contenu optionnel de décimal
+  # Durée de la période de l'acompte, en mois ; Absent sans rédaction.
+  résultat mois_de_la_période contenu optionnel de entier
+  # L'acompte, réduit au prorata du temps pour une période incomplète.
+  résultat acompte_de_référence contenu argent
+  résultat modulation_admise contenu booléen
+  # Acompte diminué « à due concurrence » quand la modulation est admise.
+  résultat acompte_modulé contenu argent
+  # « le redevable peut se dispenser de nouveaux versements ».
+  résultat dispense_de_nouveaux_versements contenu booléen
+
 # 4 : déclaration à souscrire en cas de cession ou de cessation d'une
 # activité professionnelle.
 déclaration champ d'application DéclarationDeCessation:
@@ -332,6 +374,49 @@ champ d'application AcomptesRégimeSimplifié:
           -- part_taxe: pt
           -- montant_acompte: taxe_due_exercice_précédent * pt
         }
+
+champ d'application ModulationAcomptes:
+  définition texte égal à
+    (résultat de TexteApplicableRégimeSimplifié avec {
+      -- date_appréciation: date_appréciation
+      -- fin_exercice_transitoire: fin_exercice_transitoire
+    }).texte
+
+  définition applicable égal à
+    non (texte sous forme AucunTexte) et non (texte sous forme Cgi287_2027)
+
+  définition marge égal à si applicable alors Présent contenu 10% sinon Absent
+
+  définition mois_de_la_période égal à
+    si non applicable alors Absent
+    sinon si texte sous forme Cgi287_2011_01_01 alors Présent contenu 3
+    sinon Présent contenu 6
+
+  # « Si ces opérations ont été réalisées au cours d'une période inférieure
+  # à six mois [trois mois jusqu'en 2014], la modulation n'est admise que si
+  # la taxe réellement due est inférieure d'au moins 10 % à l'acompte réduit
+  # au prorata du temps. »
+  définition acompte_de_référence égal à
+    si fraction_de_la_période < 1,0 alors acompte * fraction_de_la_période
+    sinon acompte
+
+  # « est inférieure d'au moins 10 % au montant de l'acompte correspondant
+  # [...] le redevable peut diminuer à due concurrence le montant de cet
+  # acompte »
+  définition modulation_admise égal à
+    applicable et
+    taxe_estimée_de_la_période <= acompte_de_référence * (1,0 - 10%)
+
+  définition acompte_modulé égal à
+    si modulation_admise alors taxe_estimée_de_la_période sinon acompte
+
+  # « S'il estime que le montant des acomptes déjà versés au titre de
+  # l'exercice est égal ou supérieur au montant de la taxe qui sera
+  # finalement due, le redevable peut se dispenser de nouveaux versements »
+  définition dispense_de_nouveaux_versements égal à
+    applicable et acomptes_déjà_versés >= taxe_estimée_de_l_exercice
+
+  assertion fraction_de_la_période > 0,0 et fraction_de_la_période <= 1,0
 ```
 
 ### Version du 2011-01-01 au 2015-01-01 | LEGIARTI000023374020
@@ -359,6 +444,26 @@ déduction de la taxe sur la valeur ajoutée relative aux biens constituant des
 immobilisations, à l'exception de l'acompte dû en décembre qui est égal au
 cinquième de cette taxe. Le complément d'impôt éventuellement exigible est
 versé lors du dépôt de la déclaration annuelle mentionnée au premier alinéa.
+
+S'il estime que le montant des acomptes déjà versés au titre de l'exercice est
+égal ou supérieur au montant de la taxe qui sera finalement due, le redevable
+peut se dispenser de nouveaux versements en remettant au comptable chargé du
+recouvrement de ladite taxe, avant la date d'exigibilité du prochain versement
+à effectuer, une déclaration datée et signée.
+
+S'il estime que la taxe due à raison des opérations réalisées au cours d'un
+trimestre, après imputation de la taxe sur la valeur ajoutée relative aux
+biens constituant des immobilisations, est inférieure d'au moins 10 % au
+montant de l'acompte correspondant, calculé selon les modalités prévues au
+deuxième alinéa, le redevable peut diminuer à due concurrence le montant de
+cet acompte, en remettant au comptable chargé du recouvrement, au plus tard à
+la date d'exigibilité de l'acompte, une déclaration datée et signée. Si ces
+opérations ont été réalisées au cours d'une période inférieure à trois mois,
+la modulation n'est admise que si la taxe réellement due est inférieure d'au
+moins 10 % à l'acompte réduit au prorata du temps.
+
+S'il estime que la taxe sera supérieure d'au moins 10 % à celle qui a servi de
+base aux acomptes, il peut modifier le montant de ces derniers.
 
 Les redevables sont dispensés du versement d'acomptes lorsque la taxe due au
 titre de l'exercice précédent, avant déduction de la taxe sur la valeur
@@ -487,6 +592,26 @@ précédent avant déduction de la taxe sur la valeur ajoutée relative aux bien
 constituant des immobilisations. Le complément d'impôt éventuellement exigible
 est versé lors du dépôt de la déclaration annuelle mentionnée au premier
 alinéa.
+
+S'il estime que le montant des acomptes déjà versés au titre de l'exercice est
+égal ou supérieur au montant de la taxe qui sera finalement due, le redevable
+peut se dispenser de nouveaux versements en remettant au comptable chargé du
+recouvrement de ladite taxe, avant la date d'exigibilité du prochain versement
+à effectuer, une déclaration datée et signée.
+
+S'il estime que la taxe due à raison des opérations réalisées au cours d'un
+semestre, après imputation de la taxe sur la valeur ajoutée relative aux biens
+constituant des immobilisations, est inférieure d'au moins 10 % au montant de
+l'acompte correspondant, calculé selon les modalités prévues au deuxième
+alinéa, le redevable peut diminuer à due concurrence le montant de cet
+acompte, en remettant au comptable chargé du recouvrement, au plus tard à la
+date d'exigibilité de l'acompte, une déclaration datée et signée. Si ces
+opérations ont été réalisées au cours d'une période inférieure à six mois, la
+modulation n'est admise que si la taxe réellement due est inférieure d'au
+moins 10 % à l'acompte réduit au prorata du temps.
+
+S'il estime que la taxe sera supérieure d'au moins 10 % à celle qui a servi de
+base aux acomptes, il peut modifier le montant de ces derniers.
 
 Les redevables sont dispensés du versement d'acomptes lorsque la taxe due au
 titre de l'exercice précédent, avant déduction de la taxe sur la valeur
@@ -1347,4 +1472,93 @@ champ d'application TestCessation:
   assertion début.date_limite = |2011-01-31|
   assertion après_2027.applicable et après_2027.date_limite = |2027-01-31|
   assertion non veille.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestModulation:
+  résultat juillet_2026 contenu ModulationAcomptes
+  résultat juste_10 contenu ModulationAcomptes
+  résultat moins_de_10 contenu ModulationAcomptes
+  résultat prorata contenu ModulationAcomptes
+  résultat couvert contenu ModulationAcomptes
+  résultat trimestre_2014 contenu ModulationAcomptes
+  résultat premier_2015 contenu ModulationAcomptes
+  résultat en_2027 contenu ModulationAcomptes
+  résultat avant contenu ModulationAcomptes
+  résultat grand contenu ModulationAcomptes
+
+champ d'application TestModulation:
+  définition juillet_2026 égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2026-07-15| -- fin_exercice_transitoire: Absent
+    -- acompte: 5 500 € -- taxe_estimée_de_la_période: 3 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  # 4 950 € : exactement 10 % de moins que l'acompte.
+  définition juste_10 égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2026-07-15| -- fin_exercice_transitoire: Absent
+    -- acompte: 5 500 € -- taxe_estimée_de_la_période: 4 950 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  définition moins_de_10 égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2026-07-15| -- fin_exercice_transitoire: Absent
+    -- acompte: 5 500 € -- taxe_estimée_de_la_période: 4 950,01 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  # Trois mois d'opérations sur six : acompte de référence 2 750 €.
+  définition prorata égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2026-07-15| -- fin_exercice_transitoire: Absent
+    -- acompte: 5 500 € -- taxe_estimée_de_la_période: 2 400 €
+    -- fraction_de_la_période: 0,5
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  définition couvert égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2026-12-15| -- fin_exercice_transitoire: Absent
+    -- acompte: 4 000 € -- taxe_estimée_de_la_période: 4 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 5 500 € -- taxe_estimée_de_l_exercice: 5 500 € }
+  définition trimestre_2014 égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2014-12-31| -- fin_exercice_transitoire: Absent
+    -- acompte: 2 000 € -- taxe_estimée_de_la_période: 1 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  définition premier_2015 égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2015-01-01| -- fin_exercice_transitoire: Absent
+    -- acompte: 2 000 € -- taxe_estimée_de_la_période: 1 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  définition en_2027 égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2027-01-01| -- fin_exercice_transitoire: Absent
+    -- acompte: 5 500 € -- taxe_estimée_de_la_période: 3 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 9 000 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  définition avant égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2010-12-31| -- fin_exercice_transitoire: Absent
+    -- acompte: 5 500 € -- taxe_estimée_de_la_période: 3 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 9 000 € -- taxe_estimée_de_l_exercice: 9 000 € }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de ModulationAcomptes avec {
+    -- date_appréciation: |2026-12-31| -- fin_exercice_transitoire: Absent
+    -- acompte: 30 000 000 € -- taxe_estimée_de_la_période: 27 000 000 €
+    -- fraction_de_la_période: 1,0
+    -- acomptes_déjà_versés: 0 € -- taxe_estimée_de_l_exercice: 60 000 000 € }
+  assertion juillet_2026.applicable et juillet_2026.modulation_admise
+  assertion juillet_2026.acompte_modulé = 3 000 €
+  assertion juillet_2026.marge = Présent contenu 10%
+  assertion juillet_2026.mois_de_la_période = Présent contenu 6
+  assertion non juillet_2026.dispense_de_nouveaux_versements
+  assertion juste_10.modulation_admise et juste_10.acompte_modulé = 4 950 €
+  assertion non moins_de_10.modulation_admise
+  assertion moins_de_10.acompte_modulé = 5 500 €
+  assertion prorata.acompte_de_référence = 2 750 €
+  assertion prorata.modulation_admise et prorata.acompte_modulé = 2 400 €
+  assertion couvert.dispense_de_nouveaux_versements
+  assertion trimestre_2014.mois_de_la_période = Présent contenu 3
+  assertion trimestre_2014.modulation_admise
+  assertion premier_2015.mois_de_la_période = Présent contenu 6
+  assertion non en_2027.applicable et non en_2027.modulation_admise
+  assertion non en_2027.dispense_de_nouveaux_versements
+  assertion en_2027.marge = Absent
+  assertion non avant.applicable et avant.mois_de_la_période = Absent
+  assertion grand.modulation_admise et grand.acompte_modulé = 27 000 000 €
 ```

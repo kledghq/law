@@ -11,8 +11,9 @@ des sommes, la date limite de leur versement et du dépôt de la déclaration
 versement depuis le 21 février 2026 (virement sur le compte du Trésor à la
 Banque de France), et si la retenue est opérée : elle ne l'est pas quand
 son montant n'excède pas 8 € par mois pour un même bénéficiaire (second
-alinéa) ; jusqu'au 30 décembre 2020, ce seuil ne vise que les retenues des
-articles 182 A, 182 A ter et 182 A bis, pas celle de l'article 182 B.
+alinéa, montant donné en résultat) ; jusqu'au 30 décembre 2020, ce seuil
+ne vise que les retenues des articles 182 A, 182 A ter et 182 A bis, pas
+celle de l'article 182 B.
 
 Les entrées sont la date du paiement, le montant des retenues dues pour
 le mois sur les versements à un même bénéficiaire et si la retenue est
@@ -64,6 +65,9 @@ déclaration champ d'application Versement:
   # Depuis le 21 février 2026 : « acquittées par virement directement opéré
   # sur le compte du Trésor ».
   résultat par_virement contenu booléen
+  # Montant mensuel du second alinéa (« n'excède pas 8 € par mois ») ; Absent
+  # sans rédaction.
+  résultat seuil_mensuel contenu optionnel de argent
 
 déclaration champ d'application RetenueEtVersement:
   # Date du paiement des sommes.
@@ -135,6 +139,9 @@ champ d'application Versement:
     si applicable alors retenues_du_mois > seuil sinon faux
 
   définition par_virement égal à texte sous forme Cgi1671a_2026_02_21
+
+  étiquette sans_rédaction
+  définition seuil_mensuel égal à Absent
 ```
 
 ### Version du 2016-01-01 au 2020-12-31 | LEGIARTI000030752181
@@ -167,6 +174,10 @@ champ d'application Versement:
   définition seuil sous condition texte sous forme Cgi1671a_2016_01_01
   conséquence égal à 8 €
 
+  exception sans_rédaction
+  définition seuil_mensuel sous condition texte sous forme Cgi1671a_2016_01_01
+  conséquence égal à Présent contenu 8 €
+
   exception seuil_de_8_euros
   définition opérée sous condition
     texte sous forme Cgi1671a_2016_01_01 et retenue_de_l_article_182_b
@@ -194,6 +205,10 @@ champ d'application Versement:
   # bénéficiaire des versements donnant lieu à l'une de ces retenues ».
   définition seuil sous condition texte sous forme Cgi1671a_2020_12_31
   conséquence égal à 8 €
+
+  exception sans_rédaction
+  définition seuil_mensuel sous condition texte sous forme Cgi1671a_2020_12_31
+  conséquence égal à Présent contenu 8 €
 ```
 
 ### Version du 2022-01-01 au 2026-02-21 | LEGIARTI000044981619
@@ -217,6 +232,10 @@ champ d'application Versement:
   # bénéficiaire ».
   définition seuil sous condition texte sous forme Cgi1671a_2022_01_01
   conséquence égal à 8 €
+
+  exception sans_rédaction
+  définition seuil_mensuel sous condition texte sous forme Cgi1671a_2022_01_01
+  conséquence égal à Présent contenu 8 €
 ```
 
 ### Version à compter du 2026-02-21 | LEGIARTI000053546848
@@ -242,6 +261,10 @@ champ d'application Versement:
   # bénéficiaire ».
   définition seuil sous condition texte sous forme Cgi1671a_2026_02_21
   conséquence égal à 8 €
+
+  exception sans_rédaction
+  définition seuil_mensuel sous condition texte sous forme Cgi1671a_2026_02_21
+  conséquence égal à Présent contenu 8 €
 ```
 
 ### Retenue opérée et versée
@@ -303,6 +326,8 @@ champ d'application TestVersement:
   définition decembre égal à résultat de Versement avec {
     -- date_appréciation: |2026-12-31| -- retenues_du_mois: 30 000 000 € -- retenue_de_l_article_182_b: faux }
   assertion non avant.applicable et non avant.opérée
+  assertion avant.seuil_mensuel = Absent
+  assertion premier.seuil_mensuel = Présent contenu 8 €
   assertion premier.applicable et premier.date_limite = |2022-04-15|
   assertion premier.opérée et non premier.par_virement
   assertion non veille.par_virement et veille.date_limite = |2026-04-15|

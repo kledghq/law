@@ -1,0 +1,306 @@
+> Module Cgian3_49_b
+
+> Usage de Cgian4_23_l
+
+## Code général des impôts, annexe III, article 49 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Dispositions communes à l'impôt sur le revenu et à l'impôt sur les sociétés ; Section II bis : Déclarations concernant les revenus de capitaux mobiliers ; 1° : Contrats de prêts_
+
+**Déclaration des contrats de prêts (imprimé 2062) : contrats à déclarer,
+déclarant, échéance.** Le champ DéclarationDuContrat dit si un contrat de
+prêt est à déclarer : il ne l'est pas quand l'arrêté du 2 (annexe IV,
+article 23 L, module Cgian4_23_l) l'en dispense, par sa nature ou par son
+montant en principal ; mais quand plusieurs contrats conclus au cours d'une
+année au nom d'un même débiteur ou d'un même créancier dépassent ensemble ce
+montant, tous sont déclarés (2, b). Il dit qui déclare (3) : l'intermédiaire,
+à défaut le débiteur ; dans le cas du b du 2, le débiteur ou le créancier au
+nom duquel les contrats ont été conclus ; et quand : l'intermédiaire dans le
+premier mois de l'année qui suit celle de la conclusion (dernier jour
+donné), le débiteur ou le créancier en même temps que la déclaration de ses
+revenus ou de ses résultats déposée l'année qui suit (année donnée ; le jour
+est celui de cette déclaration, que l'appelant tient de ses règles). La
+déclaration mentionne les contrats conclus au cours de la précédente année.
+
+Les entrées sont le jour de la conclusion du contrat, son principal, le
+total en principal des contrats conclus la même année au nom du même
+débiteur ou du même créancier (celui-ci compris), les faits des 3° à 5° et
+du dernier alinéa de l'article 23 L, la présence d'un intermédiaire et, dans
+le cas du b du 2, si les contrats sont conclus au nom du créancier plutôt
+que du débiteur. Lectures retenues : le cumul du b du 2 ne lève que la
+dispense par le montant, pas celles des 3° à 5° ; l'appelant ne compte dans
+le total que les contrats qui ne sont pas dispensés par leur nature ; le
+débiteur ou le créancier qui déclare au titre du b du 2 n'est pas
+l'intermédiaire. Non écrits ici : le contenu de la déclaration (1, le
+formulaire), le service destinataire. Une rédaction tenue, depuis le 1er
+avril 2012 ; avant, aucune règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian349b_2012_04_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Déclarant:
+  -- PasDeDéclaration
+  -- Intermédiaire
+  -- Débiteur
+  -- Créancier
+
+déclaration champ d'application DéclarationDuContrat:
+  # Jour de la conclusion du contrat.
+  entrée date_appréciation contenu date
+  entrée principal contenu argent
+  # Total en principal des contrats conclus la même année civile au nom du
+  # même débiteur ou du même créancier, ce contrat compris.
+  entrée total_principal_de_l_année contenu argent
+  # Faits des 3° à 5° et du dernier alinéa de l'article 23 L de l'annexe IV.
+  entrée prêt_public contenu booléen
+  entrée établissement_de_crédit contenu booléen
+  entrée bons_de_caisse_ou_émission_publique contenu booléen
+  entrée bons_125_a_identité_communiquée contenu booléen
+  # Une personne intervient à titre d'intermédiaire.
+  entrée intermédiaire contenu booléen
+  # Dans le cas du b du 2 : les contrats sont conclus au nom d'un même
+  # créancier (faux : d'un même débiteur).
+  entrée cumul_au_nom_du_créancier contenu booléen
+  interne texte contenu Texte
+  interne dispense contenu Cgian4_23_l.Dispense
+  interne seuil contenu argent
+  résultat applicable contenu booléen
+  # 2, b : le total de l'année dépasse le montant de l'arrêté.
+  résultat cumul_dépassé contenu booléen
+  résultat à_déclarer contenu booléen
+  résultat déclarant contenu Déclarant
+  # Année civile au cours de laquelle la déclaration est souscrite : celle
+  # qui suit la conclusion du contrat.
+  résultat année_de_dépôt contenu entier
+  # Intermédiaire : « dans le premier mois de chaque année ». Absent sinon.
+  résultat date_limite_intermédiaire contenu optionnel de date
+  # Débiteur ou créancier : « en même temps que la déclaration de ses
+  # revenus ou que la déclaration de ses résultats ».
+  résultat avec_la_déclaration_de_résultats contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2012-04-01|
+  conséquence égal à Cgian349b_2012_04_01
+```
+
+### Version à compter du 2012-04-01 | LEGIARTI000025624877
+
+1. Les personnes physiques ou morales qui interviennent, à titre de partie ou
+d'intermédiaire, dans la conclusion des contrats de prêts ou dans la rédaction
+des actes qui les constatent sont tenues de déclarer les noms et adresses du
+prêteur et de l'emprunteur, la date, le montant et les conditions du prêt,
+notamment sa durée, le taux et la périodicité des intérêts ainsi que les
+modalités de remboursement du principal.
+
+2. Ces dispositions ne sont pas applicables :
+
+a. Aux contrats de prêts qui sont définis par un arrêté du ministre de
+l'économie et des finances (1) ;
+
+b. Aux contrats de prêts dont le principal n'excède pas un montant fixé par ce
+même arrêté. Toutefois, lorsque plusieurs contrats de prêts sont conclus au
+cours d'une année au nom d'un même débiteur ou d'un même créancier et que leur
+total en principal dépasse le montant visé ci-dessus, tous les contrats ainsi
+conclus doivent être déclarés.
+
+3. La déclaration est souscrite par l'intermédiaire ou, en l'absence
+d'intermédiaire, par le débiteur ; dans la situation visée au b du 2, elle est
+faite, suivant le cas, par le débiteur ou le créancier au nom duquel
+l'ensemble des contrats ont été conclus.
+
+Lorsque la déclaration est souscrite par l'intermédiaire, celle-ci est
+adressée dans le premier mois de chaque année à la direction départementale
+ou, le cas échéant, régionale des finances publiques du lieu du domicile réel
+ou du principal établissement de la personne physique ou morale déclarante.
+
+Lorsque le débiteur ou le créancier est tenu de souscrire la déclaration en
+application des dispositions du premier alinéa, celle-ci est adressée au
+service des impôts dont il dépend en même temps que la déclaration de ses
+revenus ou que la déclaration de ses résultats.
+
+La déclaration mentionne les contrats de prêts conclus au cours de la
+précédente année. Elle est établie sur une formule délivrée par
+l'administration.
+
+```catala
+champ d'application DéclarationDuContrat:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition dispense égal à résultat de Cgian4_23_l.Dispense avec {
+    -- date_appréciation: date_appréciation
+    -- principal: principal
+    -- prêt_public: prêt_public
+    -- établissement_de_crédit: établissement_de_crédit
+    -- bons_de_caisse_ou_émission_publique: bons_de_caisse_ou_émission_publique
+    -- bons_125_a_identité_communiquée: bons_125_a_identité_communiquée }
+  # « un montant fixé par ce même arrêté » : le 1° de l'article 23 L.
+  définition seuil égal à
+    selon dispense.seuil_principal sous forme
+    -- Présent contenu s: s
+    -- Absent: 0 €
+  # 2, b : « lorsque plusieurs contrats de prêts sont conclus au cours d'une
+  # année au nom d'un même débiteur ou d'un même créancier et que leur total
+  # en principal dépasse le montant visé ci-dessus, tous les contrats ainsi
+  # conclus doivent être déclarés ».
+  définition cumul_dépassé égal à
+    applicable et dispense.applicable
+    et total_principal_de_l_année > seuil
+  # 2, a et b : la dispense par la nature tient ; celle par le montant
+  # tombe quand le cumul dépasse le montant.
+  définition à_déclarer égal à
+    si non applicable ou non dispense.applicable alors faux
+    sinon (
+      si dispense.dispensé et non dispense.dispense_par_le_montant alors faux
+      sinon si dispense.dispensé et dispense.dispense_par_la_nature alors faux
+      sinon si dispense.dispensé alors cumul_dépassé
+      sinon vrai)
+  # 3 : « par l'intermédiaire ou, en l'absence d'intermédiaire, par le
+  # débiteur ; dans la situation visée au b du 2, elle est faite, suivant le
+  # cas, par le débiteur ou le créancier au nom duquel l'ensemble des
+  # contrats ont été conclus ».
+  définition déclarant égal à
+    si non à_déclarer alors PasDeDéclaration
+    sinon si cumul_dépassé et dispense.dispense_par_le_montant alors (
+      si cumul_au_nom_du_créancier alors Créancier sinon Débiteur)
+    sinon si intermédiaire alors Intermédiaire
+    sinon Débiteur
+  # « La déclaration mentionne les contrats de prêts conclus au cours de la
+  # précédente année. »
+  définition année_de_dépôt égal à Date.accès_année de date_appréciation + 1
+  # « adressée dans le premier mois de chaque année »
+  définition date_limite_intermédiaire égal à
+    si déclarant = Intermédiaire alors
+      Présent contenu (Date.depuis_année_mois_jour de année_de_dépôt, 1, 31)
+    sinon Absent
+  définition avec_la_déclaration_de_résultats égal à
+    déclarant = Débiteur ou déclarant = Créancier
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-03-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat associé contenu DéclarationDuContrat
+  résultat petit contenu DéclarationDuContrat
+  résultat cumul contenu DéclarationDuContrat
+  résultat cumul_créancier contenu DéclarationDuContrat
+  résultat banque contenu DéclarationDuContrat
+  résultat notaire contenu DéclarationDuContrat
+  résultat ancien_seuil contenu DéclarationDuContrat
+  résultat avant contenu DéclarationDuContrat
+  résultat grand contenu DéclarationDuContrat
+
+champ d'application TestDéclaration:
+  définition associé égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2026-03-15| -- principal: 20 000 €
+    -- total_principal_de_l_année: 20 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: faux -- cumul_au_nom_du_créancier: faux }
+  définition petit égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2026-03-15| -- principal: 3 000 €
+    -- total_principal_de_l_année: 5 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: faux -- cumul_au_nom_du_créancier: faux }
+  définition cumul égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2026-03-15| -- principal: 3 000 €
+    -- total_principal_de_l_année: 5 000,01 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: vrai -- cumul_au_nom_du_créancier: faux }
+  définition cumul_créancier égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2026-03-15| -- principal: 3 000 €
+    -- total_principal_de_l_année: 6 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: faux -- cumul_au_nom_du_créancier: vrai }
+  définition banque égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2026-03-15| -- principal: 3 000 €
+    -- total_principal_de_l_année: 300 000 €
+    -- prêt_public: faux -- établissement_de_crédit: vrai
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: faux -- cumul_au_nom_du_créancier: faux }
+  définition notaire égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2026-12-31| -- principal: 50 000 €
+    -- total_principal_de_l_année: 50 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: vrai -- cumul_au_nom_du_créancier: faux }
+  définition ancien_seuil égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2019-01-01| -- principal: 1 000 €
+    -- total_principal_de_l_année: 1 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: faux -- cumul_au_nom_du_créancier: faux }
+  définition avant égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2012-03-31| -- principal: 20 000 €
+    -- total_principal_de_l_année: 20 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: faux -- cumul_au_nom_du_créancier: faux }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de DéclarationDuContrat avec {
+    -- date_appréciation: |2026-03-15| -- principal: 30 000 000 €
+    -- total_principal_de_l_année: 30 000 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux
+    -- intermédiaire: faux -- cumul_au_nom_du_créancier: faux }
+  assertion associé.à_déclarer et associé.déclarant = Débiteur
+  assertion associé.année_de_dépôt = 2027
+  assertion associé.avec_la_déclaration_de_résultats
+  assertion associé.date_limite_intermédiaire = Absent
+  assertion non petit.à_déclarer et petit.déclarant = PasDeDéclaration
+  assertion non petit.avec_la_déclaration_de_résultats
+  # Le cumul dépasse 5 000 € : déclaré par le débiteur, même avec un
+  # intermédiaire.
+  assertion cumul.cumul_dépassé et cumul.à_déclarer
+  assertion cumul.déclarant = Débiteur
+  assertion cumul_créancier.déclarant = Créancier
+  assertion non banque.à_déclarer
+  assertion notaire.déclarant = Intermédiaire
+  assertion notaire.date_limite_intermédiaire = Présent contenu |2027-01-31|
+  assertion non notaire.avec_la_déclaration_de_résultats
+  # 760 € jusqu'au 26 septembre 2020.
+  assertion ancien_seuil.à_déclarer et ancien_seuil.année_de_dépôt = 2020
+  assertion non avant.applicable et non avant.à_déclarer
+  assertion grand.à_déclarer
+```

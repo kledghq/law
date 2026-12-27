@@ -20,6 +20,10 @@
 > Usage de Cgi_259
 > Usage de Cibs_l211_31
 > Usage de Cibs_l211_92
+> Usage de Cgi_259_0
+> Usage de Cibs_l211_72
+> Usage de Cibs_l211_73
+> Usage de Cibs_l211_74
 > Usage de Cgi_259_d
 > Usage de Cgi_258_a
 > Usage de Cibs_l232_16
@@ -108,7 +112,7 @@ code des impositions sur les biens et services qui le reprend à compter du
 1er janvier 2027, avec le résultat `code` (AucunCode avant la première
 rédaction tenue) : niveaux de taux d'un territoire (NiveauxDeTaux), taux de
 la presse, de la restauration et de l'abonnement d'énergie, application de la
-taxe dans une collectivité, lieu d'une prestation à un assujetti, ventes à
+taxe dans une collectivité, lieu d'une prestation à un assujetti, preneur situé comme un assujetti, ventes à
 distance, redevable d'une opération d'un fournisseur non établi,
 autoliquidation interne, exonérations et options, déduction du carburant,
 exigibilité, naissance du droit à déduction, exigibilité intracommunautaire,
@@ -232,6 +236,27 @@ déclaration champ d'application LieuPrestationÀUnAssujetti:
   interne cgi contenu booléen
   résultat code contenu CodeApplicable
   résultat situé_en_france contenu booléen
+
+# Preneur d'une prestation de services dont le lieu est déterminé comme pour
+# un assujetti : article 259-0, puis L211-72 à L211-74 et L232-11.
+déclaration champ d'application PreneurConsidéréCommeAssujetti:
+  entrée date_appréciation contenu date
+  entrée preneur contenu Cgi_259_0.Preneur
+  # Personne morale non assujettie identifiée à la taxe sur la valeur
+  # ajoutée (article 259-0, 2°).
+  entrée identifié contenu booléen
+  # Particulier par ailleurs qualifié d'assujetti (L211-74).
+  entrée particulier_qualifié_d_assujetti contenu booléen
+  # Personne morale non assujettie : faits de L232-11, 1° et 2°.
+  entrée aucune_activité_d_assujetti contenu booléen
+  entrée petit_acquéreur_non_identifié contenu booléen
+  # Prestation fournie intégralement pour des besoins étrangers aux
+  # activités du preneur (L211-73, L211-74, second alinéa).
+  entrée besoins_entièrement_étrangers contenu booléen
+  interne cibs contenu booléen
+  interne cgi contenu booléen
+  résultat code contenu CodeApplicable
+  résultat considéré_comme_assujetti contenu booléen
 
 déclaration énumération NatureVenteÀDistance:
   # Vente à distance intracommunautaire de biens.
@@ -1312,6 +1337,56 @@ champ d'application AutoliquidationInterne:
        -- n'importe quel: faux)
 ```
 
+
+Preneur dont la prestation est située comme celle d'un assujetti : article
+259-0 jusqu'au 31 décembre 2026 (l'assujetti, la personne morale non
+assujettie identifiée à la taxe), puis L211-72 (la personne morale non
+assujettie, sauf L232-11), L211-73 (l'assujetti ou la personne morale non
+assujettie, sauf besoins entièrement étrangers à ses activités) et L211-74
+(le particulier qualifié d'assujetti, sauf les mêmes besoins). Lectures
+retenues : l'article 259-0 ne connaît ni les besoins étrangers ni le
+particulier qualifié d'assujetti, entrées sans effet jusqu'en 2026 ; à
+compter de 2027, un assujetti est situé comme un assujetti hors du cas de
+L211-73, et l'entrée identifié est sans effet.
+
+```catala
+champ d'application PreneurConsidéréCommeAssujetti:
+  définition cibs égal à
+    (résultat de RecodificationAppliquée avec
+      { -- date_appréciation: date_appréciation }).appliquée
+  définition cgi égal à
+    non ((résultat de Cgi_259_0.TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+      sous forme Cgi_259_0.Texte.AucunTexte)
+  définition code égal à
+    si cibs alors CodeDesImpositionsSurLesBiensEtServices
+    sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition considéré_comme_assujetti égal à
+    si cibs alors (
+      soit privés égal à (résultat de Cibs_l211_73.BesoinsÉtrangers avec {
+        -- date_appréciation: date_appréciation
+        -- besoins_entièrement_étrangers: besoins_entièrement_étrangers
+      }).règles_d_un_particulier dans
+      selon preneur sous forme
+      -- Cgi_259_0.Preneur.Assujetti: non privés
+      -- Cgi_259_0.Preneur.PersonneMoraleNonAssujettie:
+        non privés et (résultat de Cibs_l211_72.PersonneMoraleNonAssujettie avec {
+          -- date_appréciation: date_appréciation
+          -- aucune_activité_d_assujetti: aucune_activité_d_assujetti
+          -- petit_acquéreur_non_identifié: petit_acquéreur_non_identifié
+        }).règles_d_un_assujetti
+      -- Cgi_259_0.Preneur.Particulier:
+        particulier_qualifié_d_assujetti et
+        (résultat de Cibs_l211_74.ParticulierAssujetti avec {
+          -- date_appréciation: date_appréciation
+          -- besoins_entièrement_étrangers: besoins_entièrement_étrangers
+        }).règles_d_un_assujetti)
+    sinon cgi et
+      (résultat de Cgi_259_0.PreneurAssujetti avec {
+        -- date_appréciation: date_appréciation
+        -- preneur: preneur
+        -- identifié: identifié }).considéré_comme_assujetti
+```
 
 #### Exonérations et options
 
@@ -3347,6 +3422,7 @@ déclaration champ d'application TestFranchiseMontants:
   résultat mention_veille contenu MentionFranchise
   résultat mention_janvier contenu MentionFranchise
   résultat mention_2024 contenu MentionFranchise
+  résultat mention_1999 contenu MentionFranchise
 
 champ d'application TestFranchiseMontants:
   définition ajusté_veille égal à résultat de PlafondAjustéFranchise avec {
@@ -3370,6 +3446,8 @@ champ d'application TestFranchiseMontants:
     -- date_appréciation: |2027-01-01| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
   définition mention_2024 égal à résultat de MentionFranchise avec {
     -- date_appréciation: |2024-12-31| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  définition mention_1999 égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |1999-03-30| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
   assertion ajusté_veille.code sous forme CodeGénéralDesImpôts
   assertion ajusté_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
   assertion ajusté_janvier.plafond_ajusté < 36 800 €
@@ -3381,7 +3459,10 @@ champ d'application TestFranchiseMontants:
   assertion mention_janvier.code sous forme CodeGénéralDesImpôts
   assertion mention_janvier.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
   assertion mention_janvier.taxe_sur_facture_interdite
-  assertion mention_2024.code sous forme AucunCode
+  # Rédaction du 31 mars 1999 de l'article 293 E.
+  assertion mention_2024.code sous forme CodeGénéralDesImpôts
+  assertion mention_2024.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
+  assertion mention_1999.code sous forme AucunCode
 ```
 
 ```catala
@@ -3734,4 +3815,70 @@ champ d'application TestRegistreDesBiensCirculant:
     (résultat de Cibs_l216_43.Registre avec {
       -- date_appréciation: |2027-07-01|
       -- biens: Cibs_l216_43.BiensReçus.StocksSousContratDeDépôt }).dû
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPreneurAssujetti:
+  résultat identifiée_veille contenu PreneurConsidéréCommeAssujetti
+  résultat non_identifiée_veille contenu PreneurConsidéréCommeAssujetti
+  résultat non_identifiée_janvier contenu PreneurConsidéréCommeAssujetti
+  résultat petit_acquéreur_janvier contenu PreneurConsidéréCommeAssujetti
+  résultat assujetti_privé_janvier contenu PreneurConsidéréCommeAssujetti
+  résultat particulier_assujetti_janvier contenu PreneurConsidéréCommeAssujetti
+  résultat particulier_janvier contenu PreneurConsidéréCommeAssujetti
+  résultat avant contenu PreneurConsidéréCommeAssujetti
+
+champ d'application TestPreneurAssujetti:
+  définition identifiée_veille égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2026-12-31| -- preneur: Cgi_259_0.Preneur.PersonneMoraleNonAssujettie
+    -- identifié: vrai -- particulier_qualifié_d_assujetti: faux
+    -- aucune_activité_d_assujetti: vrai -- petit_acquéreur_non_identifié: faux
+    -- besoins_entièrement_étrangers: faux }
+  définition non_identifiée_veille égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2026-12-31| -- preneur: Cgi_259_0.Preneur.PersonneMoraleNonAssujettie
+    -- identifié: faux -- particulier_qualifié_d_assujetti: faux
+    -- aucune_activité_d_assujetti: vrai -- petit_acquéreur_non_identifié: faux
+    -- besoins_entièrement_étrangers: faux }
+  définition non_identifiée_janvier égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- preneur: Cgi_259_0.Preneur.PersonneMoraleNonAssujettie
+    -- identifié: faux -- particulier_qualifié_d_assujetti: faux
+    -- aucune_activité_d_assujetti: vrai -- petit_acquéreur_non_identifié: faux
+    -- besoins_entièrement_étrangers: faux }
+  définition petit_acquéreur_janvier égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- preneur: Cgi_259_0.Preneur.PersonneMoraleNonAssujettie
+    -- identifié: faux -- particulier_qualifié_d_assujetti: faux
+    -- aucune_activité_d_assujetti: vrai -- petit_acquéreur_non_identifié: vrai
+    -- besoins_entièrement_étrangers: faux }
+  définition assujetti_privé_janvier égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- preneur: Cgi_259_0.Preneur.Assujetti
+    -- identifié: vrai -- particulier_qualifié_d_assujetti: faux
+    -- aucune_activité_d_assujetti: faux -- petit_acquéreur_non_identifié: faux
+    -- besoins_entièrement_étrangers: vrai }
+  définition particulier_assujetti_janvier égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- preneur: Cgi_259_0.Preneur.Particulier
+    -- identifié: faux -- particulier_qualifié_d_assujetti: vrai
+    -- aucune_activité_d_assujetti: faux -- petit_acquéreur_non_identifié: faux
+    -- besoins_entièrement_étrangers: faux }
+  définition particulier_janvier égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- preneur: Cgi_259_0.Preneur.Particulier
+    -- identifié: faux -- particulier_qualifié_d_assujetti: faux
+    -- aucune_activité_d_assujetti: faux -- petit_acquéreur_non_identifié: faux
+    -- besoins_entièrement_étrangers: faux }
+  définition avant égal à résultat de PreneurConsidéréCommeAssujetti avec {
+    -- date_appréciation: |2009-12-31| -- preneur: Cgi_259_0.Preneur.Assujetti
+    -- identifié: vrai -- particulier_qualifié_d_assujetti: faux
+    -- aucune_activité_d_assujetti: faux -- petit_acquéreur_non_identifié: faux
+    -- besoins_entièrement_étrangers: faux }
+  # Ce que Kledg lit aujourd'hui : un numéro de TVA d'un autre État membre.
+  assertion identifiée_veille.code sous forme CodeGénéralDesImpôts
+  assertion identifiée_veille.considéré_comme_assujetti
+  assertion non non_identifiée_veille.considéré_comme_assujetti
+  assertion non_identifiée_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
+  assertion non_identifiée_janvier.considéré_comme_assujetti
+  assertion non petit_acquéreur_janvier.considéré_comme_assujetti
+  assertion non assujetti_privé_janvier.considéré_comme_assujetti
+  assertion particulier_assujetti_janvier.considéré_comme_assujetti
+  assertion non particulier_janvier.considéré_comme_assujetti
+  assertion avant.code sous forme AucunCode et non avant.considéré_comme_assujetti
 ```

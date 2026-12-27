@@ -18,47 +18,75 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 33, 12, 33, 17, ["Code général des impôts, article 293 E"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 53, 12, 53, 31, ["Code général des impôts, article 293 E"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 54, 12, 54, 38, ["Code général des impôts, article 293 E"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 55, 12, 55, 19, ["Code général des impôts, article 293 E"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 56, 12, 56, 50, ["Code général des impôts, article 293 E"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 64, 27, 64, 37, ["Texte applicable", "Code général des impôts, article 293 E"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 69, 22, 69, 40, ["Texte applicable", "Code général des impôts, article 293 E"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 73, 22, 73, 32, ["Texte applicable", "Code général des impôts, article 293 E"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 89, 5, 90, 57, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 94, 18, 94, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 95, 22, 95, 26, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 116, 18, 116, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 117, 22, 117, 59, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 121, 18, 121, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 123, 5, 126, 38, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 130, 18, 130, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 131, 22, 131, 59, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 139, 12, 139, 17, ["Tests", "Code général des impôts, article 293 E"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 143, 5, 144, 52, ["Tests", "Code général des impôts, article 293 E"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 145, 3, 145, 40, ["Tests", "Code général des impôts, article 293 E"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 151, 12, 151, 13, ["Tests", "Code général des impôts, article 293 E"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 152, 12, 152, 15, ["Tests", "Code général des impôts, article 293 E"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 153, 12, 153, 17, ["Tests", "Code général des impôts, article 293 E"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 156, 23, 157, 62, ["Tests", "Code général des impôts, article 293 E"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 158, 25, 159, 65, ["Tests", "Code général des impôts, article 293 E"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 160, 27, 161, 66, ["Tests", "Code général des impôts, article 293 E"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 162, 3, 162, 34, ["Tests", "Code général des impôts, article 293 E"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 163, 3, 163, 41, ["Tests", "Code général des impôts, article 293 E"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 164, 3, 164, 61, ["Tests", "Code général des impôts, article 293 E"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 165, 3, 165, 53, ["Tests", "Code général des impôts, article 293 E"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 166, 3, 166, 66, ["Tests", "Code général des impôts, article 293 E"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 167, 3, 167, 38, ["Tests", "Code général des impôts, article 293 E"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 168, 3, 168, 49, ["Tests", "Code général des impôts, article 293 E"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 169, 3, 169, 51, ["Tests", "Code général des impôts, article 293 E"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 37, 12, 37, 17, ["Code général des impôts, article 293 E"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 57, 12, 57, 31, ["Code général des impôts, article 293 E"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 58, 12, 58, 38, ["Code général des impôts, article 293 E"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 59, 12, 59, 19, ["Code général des impôts, article 293 E"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 60, 12, 60, 50, ["Code général des impôts, article 293 E"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 68, 27, 68, 37, ["Texte applicable", "Code général des impôts, article 293 E"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 73, 22, 73, 40, ["Texte applicable", "Code général des impôts, article 293 E"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 78, 22, 78, 40, ["Texte applicable", "Code général des impôts, article 293 E"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 82, 22, 82, 32, ["Texte applicable", "Code général des impôts, article 293 E"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 104, 18, 104, 23, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 105, 22, 105, 49, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 108, 18, 108, 23, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 109, 22, 109, 49, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 113, 18, 113, 23, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 115, 5, 116, 24, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 120, 18, 120, 23, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 121, 22, 121, 26, ["Version du 1999-03-31 au 2025-01-01", "Code général des impôts, article 293 E"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 137, 5, 138, 57, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 142, 18, 142, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 143, 22, 143, 26, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 164, 18, 164, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 165, 22, 165, 59, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 169, 18, 169, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 171, 5, 174, 38, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 178, 18, 178, 23, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 179, 22, 179, 59, ["Version du 2025-01-01 au 2222-02-22", "Code général des impôts, article 293 E"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 187, 12, 187, 17, ["Tests", "Code général des impôts, article 293 E"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 191, 5, 192, 52, ["Tests", "Code général des impôts, article 293 E"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 193, 3, 193, 40, ["Tests", "Code général des impôts, article 293 E"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 199, 12, 199, 13, ["Tests", "Code général des impôts, article 293 E"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 200, 12, 200, 15, ["Tests", "Code général des impôts, article 293 E"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 201, 12, 201, 17, ["Tests", "Code général des impôts, article 293 E"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 204, 23, 205, 62, ["Tests", "Code général des impôts, article 293 E"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 206, 25, 207, 65, ["Tests", "Code général des impôts, article 293 E"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 208, 27, 209, 66, ["Tests", "Code général des impôts, article 293 E"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 210, 3, 210, 34, ["Tests", "Code général des impôts, article 293 E"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 211, 3, 211, 41, ["Tests", "Code général des impôts, article 293 E"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 212, 3, 212, 61, ["Tests", "Code général des impôts, article 293 E"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 213, 3, 213, 53, ["Tests", "Code général des impôts, article 293 E"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 214, 3, 214, 66, ["Tests", "Code général des impôts, article 293 E"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 215, 3, 215, 38, ["Tests", "Code général des impôts, article 293 E"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 216, 3, 216, 49, ["Tests", "Code général des impôts, article 293 E"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 217, 3, 217, 51, ["Tests", "Code général des impôts, article 293 E"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 223, 12, 223, 24, ["Tests", "Code général des impôts, article 293 E"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 224, 12, 224, 23, ["Tests", "Code général des impôts, article 293 E"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 225, 12, 225, 17, ["Tests", "Code général des impôts, article 293 E"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 226, 12, 226, 31, ["Tests", "Code général des impôts, article 293 E"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 229, 34, 230, 62, ["Tests", "Code général des impôts, article 293 E"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 231, 33, 232, 62, ["Tests", "Code général des impôts, article 293 E"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 233, 27, 234, 66, ["Tests", "Code général des impôts, article 293 E"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 235, 41, 236, 66, ["Tests", "Code général des impôts, article 293 E"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 237, 3, 237, 45, ["Tests", "Code général des impôts, article 293 E"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 238, 3, 238, 52, ["Tests", "Code général des impôts, article 293 E"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 239, 3, 239, 72, ["Tests", "Code général des impôts, article 293 E"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 240, 3, 240, 68, ["Tests", "Code général des impôts, article 293 E"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 241, 3, 241, 44, ["Tests", "Code général des impôts, article 293 E"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 242, 3, 242, 67, ["Tests", "Code général des impôts, article 293 E"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 243, 3, 243, 42, ["Tests", "Code général des impôts, article 293 E"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 244, 3, 244, 51, ["Tests", "Code général des impôts, article 293 E"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_e.catala_fr", 245, 3, 245, 52, ["Tests", "Code général des impôts, article 293 E"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
+  | R.Enum<"Cgi293e1999_03_31", R.Unit>
   | R.Enum<"Cgi293e2025_01_01", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
-  Cgi293e2025_01_01: (v: R.Unit): Texte => R.inj("Cgi293e2025_01_01", v, 1),
+  Cgi293e1999_03_31: (v: R.Unit): Texte => R.inj("Cgi293e1999_03_31", v, 1),
+  Cgi293e2025_01_01: (v: R.Unit): Texte => R.inj("Cgi293e2025_01_01", v, 2),
 } as const
 
 export type BaseDeLaFranchise =
@@ -102,6 +130,13 @@ export interface TestFranchise293B {
   readonly autre: ConsequencesFranchise;
 }
 
+export interface TestRedaction1999 {
+  readonly premierJour: ConsequencesFranchise;
+  readonly veille2025: ConsequencesFranchise;
+  readonly autre: ConsequencesFranchise;
+  readonly le1erJanvier2025: ConsequencesFranchise;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -117,7 +152,10 @@ export interface TestAvantIn {
 export interface TestFranchise293BIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33];
+export interface TestRedaction1999In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -125,17 +163,29 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2222, 2, 22)) >= 0)) {
-    texte1__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte11 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[8]] as const);
   } else {
-     texte1__1 = R.absent;
+     texte11 = R.absent;
+  }
+  if (texte11.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
+      texte1__1 = R.present([R.inj("Cgi293e2025_01_01", R.UNIT, 2), loc[7]] as const);
+    } else {
+       texte1__1 = R.absent;
+    }
+  }
+  else if (texte11.tag === "Present") {
+    x = texte11.value;
+    texte1__1 = R.present(x);
   }
   if (texte1__1.tag === "Absent") {
-    if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi293e2025_01_01", R.UNIT, 1), loc[6]] as const);
+    if ((R.compareDate(dateAppreciation, R.date(1999, 3, 31)) >= 0)) {
+      texte1 = R.present([R.inj("Cgi293e1999_03_31", R.UNIT, 1), loc[6]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -172,26 +222,46 @@ export function consequencesFranchise(consequencesFranchiseIn: ConsequencesFranc
   let deductionInterdite1!: boolean;
   let deductionInterdite1__1!: Texte;
   let arg!: any;
+  let deductionInterdite1__2!: boolean;
+  let deductionInterdite__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let deductionInterdite2!: boolean;
+  let deductionInterdite2__1!: Texte;
+  let deductionInterdite__3!: R.Option<readonly [boolean, R.SourcePosition]>;
   let taxeSurFactureInterdite!: boolean;
   let taxeSurFactureInterdite__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let taxeSurFactureInterdite1!: boolean;
   let taxeSurFactureInterdite1__1!: Texte;
   let taxeSurFactureInterdite1__2!: boolean;
+  let taxeSurFactureInterdite__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let taxeSurFactureInterdite2!: boolean;
+  let taxeSurFactureInterdite2__1!: Texte;
+  let taxeSurFactureInterdite2__2!: boolean;
+  let taxeSurFactureInterdite__3!: R.Option<readonly [boolean, R.SourcePosition]>;
   let mention!: Mention;
   let mention__1!: R.Option<readonly [Mention, R.SourcePosition]>;
   let mention1!: boolean;
   let mention1__1!: Texte;
   let mention1__2!: Mention;
+  let mention12!: boolean;
+  let mention__2!: R.Option<readonly [Mention, R.SourcePosition]>;
+  let mention2!: boolean;
+  let mention2__1!: Texte;
+  let mention2__2!: Mention;
+  let mention__3!: R.Option<readonly [Mention, R.SourcePosition]>;
   let referenceArticle284DirectiveAdmise!: boolean;
   let referenceArticle284DirectiveAdmise__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let referenceArticle284DirectiveAdmise1!: boolean;
   let referenceArticle284DirectiveAdmise1__1!: Texte;
-  let referenceArticle284DirectiveAdmise1__2!: boolean;
+  let referenceArticle284DirectiveAdmise__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let referenceArticle284DirectiveAdmise2!: boolean;
+  let referenceArticle284DirectiveAdmise2__1!: Texte;
+  let referenceArticle284DirectiveAdmise2__2!: boolean;
+  let referenceArticle284DirectiveAdmise__3!: R.Option<readonly [boolean, R.SourcePosition]>;
   dateAppreciation = consequencesFranchiseIn.dateAppreciationIn;
   base = consequencesFranchiseIn.baseIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[17]] as const);
   if (texte.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -202,19 +272,53 @@ export function consequencesFranchise(consequencesFranchiseIn: ConsequencesFranc
   if (deductionInterdite1__1.tag === "AucunTexte") {
     deductionInterdite1 = false;
   }
-  else if (deductionInterdite1__1.tag === "Cgi293e2025_01_01") {
+  else if (deductionInterdite1__1.tag === "Cgi293e1999_03_31") {
     deductionInterdite1 = true;
   }
+  else if (deductionInterdite1__1.tag === "Cgi293e2025_01_01") {
+    deductionInterdite1 = false;
+  }
   if (deductionInterdite1) {
-    deductionInterdite__1 = R.present([true, loc[10]] as const);
+    if (base.tag === "Article293B") {
+      deductionInterdite1__2 = true;
+    }
+    else if (base.tag === "Article293BBis") {
+      deductionInterdite1__2 = false;
+    }
+    else if (base.tag === "AutreEtatMembre") {
+      deductionInterdite1__2 = false;
+    }
+    deductionInterdite__1 = R.present([deductionInterdite1__2, loc[10]] as const);
   } else {
      deductionInterdite__1 = R.absent;
   }
-  if (deductionInterdite__1.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    deductionInterdite2__1 = arg[0];
+  }
+  if (deductionInterdite2__1.tag === "AucunTexte") {
+    deductionInterdite2 = false;
+  }
+  else if (deductionInterdite2__1.tag === "Cgi293e1999_03_31") {
+    deductionInterdite2 = false;
+  }
+  else if (deductionInterdite2__1.tag === "Cgi293e2025_01_01") {
+    deductionInterdite2 = true;
+  }
+  if (deductionInterdite2) {
+    deductionInterdite__2 = R.present([true, loc[19]] as const);
+  } else {
+     deductionInterdite__2 = R.absent;
+  }
+  deductionInterdite__3 = R.handleExceptions([deductionInterdite__1, deductionInterdite__2]);
+  if (deductionInterdite__3.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
-  else if (deductionInterdite__1.tag === "Present") {
-    arg = deductionInterdite__1.value;
+  else if (deductionInterdite__3.tag === "Present") {
+    arg = deductionInterdite__3.value;
     deductionInterdite = arg[0];
   }
   if (texte.tag === "Absent") {
@@ -227,28 +331,62 @@ export function consequencesFranchise(consequencesFranchiseIn: ConsequencesFranc
   if (taxeSurFactureInterdite1__1.tag === "AucunTexte") {
     taxeSurFactureInterdite1 = false;
   }
-  else if (taxeSurFactureInterdite1__1.tag === "Cgi293e2025_01_01") {
+  else if (taxeSurFactureInterdite1__1.tag === "Cgi293e1999_03_31") {
     taxeSurFactureInterdite1 = true;
+  }
+  else if (taxeSurFactureInterdite1__1.tag === "Cgi293e2025_01_01") {
+    taxeSurFactureInterdite1 = false;
   }
   if (taxeSurFactureInterdite1) {
     if (base.tag === "Article293B") {
-      taxeSurFactureInterdite1__2 = false;
+      taxeSurFactureInterdite1__2 = true;
     }
     else if (base.tag === "Article293BBis") {
       taxeSurFactureInterdite1__2 = false;
     }
     else if (base.tag === "AutreEtatMembre") {
-      taxeSurFactureInterdite1__2 = true;
+      taxeSurFactureInterdite1__2 = false;
     }
-    taxeSurFactureInterdite__1 = R.present([(!taxeSurFactureInterdite1__2), loc[12]] as const);
+    taxeSurFactureInterdite__1 = R.present([taxeSurFactureInterdite1__2, loc[12]] as const);
   } else {
      taxeSurFactureInterdite__1 = R.absent;
   }
-  if (taxeSurFactureInterdite__1.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    taxeSurFactureInterdite2__1 = arg[0];
+  }
+  if (taxeSurFactureInterdite2__1.tag === "AucunTexte") {
+    taxeSurFactureInterdite2 = false;
+  }
+  else if (taxeSurFactureInterdite2__1.tag === "Cgi293e1999_03_31") {
+    taxeSurFactureInterdite2 = false;
+  }
+  else if (taxeSurFactureInterdite2__1.tag === "Cgi293e2025_01_01") {
+    taxeSurFactureInterdite2 = true;
+  }
+  if (taxeSurFactureInterdite2) {
+    if (base.tag === "Article293B") {
+      taxeSurFactureInterdite2__2 = false;
+    }
+    else if (base.tag === "Article293BBis") {
+      taxeSurFactureInterdite2__2 = false;
+    }
+    else if (base.tag === "AutreEtatMembre") {
+      taxeSurFactureInterdite2__2 = true;
+    }
+    taxeSurFactureInterdite__2 = R.present([(!taxeSurFactureInterdite2__2), loc[21]] as const);
+  } else {
+     taxeSurFactureInterdite__2 = R.absent;
+  }
+  taxeSurFactureInterdite__3 = R.handleExceptions([taxeSurFactureInterdite__1, taxeSurFactureInterdite__2]);
+  if (taxeSurFactureInterdite__3.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
-  else if (taxeSurFactureInterdite__1.tag === "Present") {
-    arg = taxeSurFactureInterdite__1.value;
+  else if (taxeSurFactureInterdite__3.tag === "Present") {
+    arg = taxeSurFactureInterdite__3.value;
     taxeSurFactureInterdite = arg[0];
   }
   if (texte.tag === "Absent") {
@@ -261,28 +399,67 @@ export function consequencesFranchise(consequencesFranchiseIn: ConsequencesFranc
   if (mention1__1.tag === "AucunTexte") {
     mention1 = false;
   }
-  else if (mention1__1.tag === "Cgi293e2025_01_01") {
+  else if (mention1__1.tag === "Cgi293e1999_03_31") {
     mention1 = true;
+  }
+  else if (mention1__1.tag === "Cgi293e2025_01_01") {
+    mention1 = false;
   }
   if (mention1) {
     if (base.tag === "Article293B") {
-      mention1__2 = R.inj("TvaNonApplicableArticle293B", R.UNIT, 1);
+      mention12 = true;
     }
     else if (base.tag === "Article293BBis") {
-      mention1__2 = R.inj("TvaNonApplicableArticle293BBis", R.UNIT, 2);
+      mention12 = false;
     }
     else if (base.tag === "AutreEtatMembre") {
-      mention1__2 = R.inj("AucuneMention", R.UNIT, 0);
+      mention12 = false;
+    }
+    if (mention12) {
+      mention1__2 = R.inj("TvaNonApplicableArticle293B", R.UNIT, 1);
+    } else {
+       mention1__2 = R.inj("AucuneMention", R.UNIT, 0);
     }
     mention__1 = R.present([mention1__2, loc[14]] as const);
   } else {
      mention__1 = R.absent;
   }
-  if (mention__1.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[22]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    mention2__1 = arg[0];
+  }
+  if (mention2__1.tag === "AucunTexte") {
+    mention2 = false;
+  }
+  else if (mention2__1.tag === "Cgi293e1999_03_31") {
+    mention2 = false;
+  }
+  else if (mention2__1.tag === "Cgi293e2025_01_01") {
+    mention2 = true;
+  }
+  if (mention2) {
+    if (base.tag === "Article293B") {
+      mention2__2 = R.inj("TvaNonApplicableArticle293B", R.UNIT, 1);
+    }
+    else if (base.tag === "Article293BBis") {
+      mention2__2 = R.inj("TvaNonApplicableArticle293BBis", R.UNIT, 2);
+    }
+    else if (base.tag === "AutreEtatMembre") {
+      mention2__2 = R.inj("AucuneMention", R.UNIT, 0);
+    }
+    mention__2 = R.present([mention2__2, loc[23]] as const);
+  } else {
+     mention__2 = R.absent;
+  }
+  mention__3 = R.handleExceptions([mention__1, mention__2]);
+  if (mention__3.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
-  else if (mention__1.tag === "Present") {
-    arg = mention__1.value;
+  else if (mention__3.tag === "Present") {
+    arg = mention__3.value;
     mention = arg[0];
   }
   if (texte.tag === "Absent") {
@@ -295,28 +472,53 @@ export function consequencesFranchise(consequencesFranchiseIn: ConsequencesFranc
   if (referenceArticle284DirectiveAdmise1__1.tag === "AucunTexte") {
     referenceArticle284DirectiveAdmise1 = false;
   }
-  else if (referenceArticle284DirectiveAdmise1__1.tag === "Cgi293e2025_01_01") {
+  else if (referenceArticle284DirectiveAdmise1__1.tag === "Cgi293e1999_03_31") {
     referenceArticle284DirectiveAdmise1 = true;
   }
+  else if (referenceArticle284DirectiveAdmise1__1.tag === "Cgi293e2025_01_01") {
+    referenceArticle284DirectiveAdmise1 = false;
+  }
   if (referenceArticle284DirectiveAdmise1) {
-    if (base.tag === "Article293B") {
-      referenceArticle284DirectiveAdmise1__2 = false;
-    }
-    else if (base.tag === "Article293BBis") {
-      referenceArticle284DirectiveAdmise1__2 = false;
-    }
-    else if (base.tag === "AutreEtatMembre") {
-      referenceArticle284DirectiveAdmise1__2 = true;
-    }
-    referenceArticle284DirectiveAdmise__1 = R.present([(!referenceArticle284DirectiveAdmise1__2), loc[16]] as const);
+    referenceArticle284DirectiveAdmise__1 = R.present([false, loc[16]] as const);
   } else {
      referenceArticle284DirectiveAdmise__1 = R.absent;
   }
-  if (referenceArticle284DirectiveAdmise__1.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    referenceArticle284DirectiveAdmise2__1 = arg[0];
+  }
+  if (referenceArticle284DirectiveAdmise2__1.tag === "AucunTexte") {
+    referenceArticle284DirectiveAdmise2 = false;
+  }
+  else if (referenceArticle284DirectiveAdmise2__1.tag === "Cgi293e1999_03_31") {
+    referenceArticle284DirectiveAdmise2 = false;
+  }
+  else if (referenceArticle284DirectiveAdmise2__1.tag === "Cgi293e2025_01_01") {
+    referenceArticle284DirectiveAdmise2 = true;
+  }
+  if (referenceArticle284DirectiveAdmise2) {
+    if (base.tag === "Article293B") {
+      referenceArticle284DirectiveAdmise2__2 = false;
+    }
+    else if (base.tag === "Article293BBis") {
+      referenceArticle284DirectiveAdmise2__2 = false;
+    }
+    else if (base.tag === "AutreEtatMembre") {
+      referenceArticle284DirectiveAdmise2__2 = true;
+    }
+    referenceArticle284DirectiveAdmise__2 = R.present([(!referenceArticle284DirectiveAdmise2__2), loc[25]] as const);
+  } else {
+     referenceArticle284DirectiveAdmise__2 = R.absent;
+  }
+  referenceArticle284DirectiveAdmise__3 = R.handleExceptions([referenceArticle284DirectiveAdmise__1, referenceArticle284DirectiveAdmise__2]);
+  if (referenceArticle284DirectiveAdmise__3.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
-  else if (referenceArticle284DirectiveAdmise__1.tag === "Present") {
-    arg = referenceArticle284DirectiveAdmise__1.value;
+  else if (referenceArticle284DirectiveAdmise__3.tag === "Present") {
+    arg = referenceArticle284DirectiveAdmise__3.value;
     referenceArticle284DirectiveAdmise = arg[0];
   }
   return { deductionInterdite: deductionInterdite, taxeSurFactureInterdite: taxeSurFactureInterdite, mention: mention, referenceArticle284DirectiveAdmise: referenceArticle284DirectiveAdmise };
@@ -329,11 +531,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let arg!: readonly [Texte, R.SourcePosition];
   let testAvant__1!: boolean;
-  result = texteApplicable({ dateAppreciationIn: R.date(2024, 12, 31) });
+  result = texteApplicable({ dateAppreciationIn: R.date(1999, 3, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[18]] as const);
+  texte__1 = R.present([result1.texte, loc[27]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -342,12 +544,15 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   if (texte.tag === "AucunTexte") {
     testAvant__1 = true;
   }
+  else if (texte.tag === "Cgi293e1999_03_31") {
+    testAvant__1 = false;
+  }
   else if (texte.tag === "Cgi293e2025_01_01") {
     testAvant__1 = false;
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[28]);
   }
   return { texte: texte };
 }
@@ -374,9 +579,9 @@ export function testFranchise293B(testFranchise293BIn: TestFranchise293BIn): Tes
   let testFranchise293B3!: Mention;
   result = consequencesFranchise({ dateAppreciationIn: R.date(2025, 1, 1), baseIn: R.inj("Article293B", R.UNIT, 0) });
   result1 = { deductionInterdite: result.deductionInterdite, taxeSurFactureInterdite: result.taxeSurFactureInterdite, mention: result.mention, referenceArticle284DirectiveAdmise: result.referenceArticle284DirectiveAdmise };
-  r__1 = R.present([result1, loc[23]] as const);
+  r__1 = R.present([result1, loc[32]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[29]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -384,9 +589,9 @@ export function testFranchise293B(testFranchise293BIn: TestFranchise293BIn): Tes
   }
   result__1 = consequencesFranchise({ dateAppreciationIn: R.date(2026, 12, 31), baseIn: R.inj("Article293BBis", R.UNIT, 1) });
   result1__1 = { deductionInterdite: result__1.deductionInterdite, taxeSurFactureInterdite: result__1.taxeSurFactureInterdite, mention: result__1.mention, referenceArticle284DirectiveAdmise: result__1.referenceArticle284DirectiveAdmise };
-  bis__1 = R.present([result1__1, loc[24]] as const);
+  bis__1 = R.present([result1__1, loc[33]] as const);
   if (bis__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[30]);
   }
   else if (bis__1.tag === "Present") {
     arg = bis__1.value;
@@ -394,9 +599,9 @@ export function testFranchise293B(testFranchise293BIn: TestFranchise293BIn): Tes
   }
   result__2 = consequencesFranchise({ dateAppreciationIn: R.date(2026, 6, 30), baseIn: R.inj("AutreEtatMembre", R.UNIT, 2) });
   result1__2 = { deductionInterdite: result__2.deductionInterdite, taxeSurFactureInterdite: result__2.taxeSurFactureInterdite, mention: result__2.mention, referenceArticle284DirectiveAdmise: result__2.referenceArticle284DirectiveAdmise };
-  autre__1 = R.present([result1__2, loc[25]] as const);
+  autre__1 = R.present([result1__2, loc[34]] as const);
   if (autre__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[31]);
   }
   else if (autre__1.tag === "Present") {
     arg = autre__1.value;
@@ -404,11 +609,11 @@ export function testFranchise293B(testFranchise293BIn: TestFranchise293BIn): Tes
   }
   if ((!r.deductionInterdite)) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[35]);
   }
   if ((!r.taxeSurFactureInterdite)) {
     r;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[36]);
   }
   testFranchise293B1 = r.mention;
   if (testFranchise293B1.tag === "AucuneMention") {
@@ -422,11 +627,11 @@ export function testFranchise293B(testFranchise293BIn: TestFranchise293BIn): Tes
   }
   if ((!testFranchise293B__1)) {
     r;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[37]);
   }
   if ((!r.referenceArticle284DirectiveAdmise)) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[38]);
   }
   testFranchise293B2 = bis.mention;
   if (testFranchise293B2.tag === "AucuneMention") {
@@ -440,15 +645,15 @@ export function testFranchise293B(testFranchise293BIn: TestFranchise293BIn): Tes
   }
   if ((!testFranchise293B__2)) {
     bis;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!autre.deductionInterdite)) {
     autre;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[40]);
   }
   if ((!(!autre.taxeSurFactureInterdite))) {
     autre;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[41]);
   }
   testFranchise293B3 = autre.mention;
   if (testFranchise293B3.tag === "AucuneMention") {
@@ -462,9 +667,130 @@ export function testFranchise293B(testFranchise293BIn: TestFranchise293BIn): Tes
   }
   if ((!testFranchise293B__3)) {
     autre;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[42]);
   }
   return { r: r, bis: bis, autre: autre };
+}
+
+export function testRedaction1999(testRedaction1999In: TestRedaction1999In): TestRedaction1999 {
+  let premierJour!: ConsequencesFranchise;
+  let result!: ConsequencesFranchise;
+  let result1!: ConsequencesFranchise;
+  let premierJour__1!: R.Option<readonly [ConsequencesFranchise, R.SourcePosition]>;
+  let arg!: readonly [ConsequencesFranchise, R.SourcePosition];
+  let veille2025!: ConsequencesFranchise;
+  let result__1!: ConsequencesFranchise;
+  let result1__1!: ConsequencesFranchise;
+  let veille2025__1!: R.Option<readonly [ConsequencesFranchise, R.SourcePosition]>;
+  let autre!: ConsequencesFranchise;
+  let result__2!: ConsequencesFranchise;
+  let result1__2!: ConsequencesFranchise;
+  let autre__1!: R.Option<readonly [ConsequencesFranchise, R.SourcePosition]>;
+  let le1erJanvier2025!: ConsequencesFranchise;
+  let result__3!: ConsequencesFranchise;
+  let result1__3!: ConsequencesFranchise;
+  let le1erJanvier2025__1!: R.Option<readonly [ConsequencesFranchise, R.SourcePosition]>;
+  let testRedaction1999__1!: boolean;
+  let testRedaction19991!: Mention;
+  let testRedaction1999__2!: boolean;
+  let testRedaction19992!: Mention;
+  result = consequencesFranchise({ dateAppreciationIn: R.date(1999, 3, 31), baseIn: R.inj("Article293B", R.UNIT, 0) });
+  result1 = { deductionInterdite: result.deductionInterdite, taxeSurFactureInterdite: result.taxeSurFactureInterdite, mention: result.mention, referenceArticle284DirectiveAdmise: result.referenceArticle284DirectiveAdmise };
+  premierJour__1 = R.present([result1, loc[47]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__1 = consequencesFranchise({ dateAppreciationIn: R.date(2024, 12, 31), baseIn: R.inj("Article293B", R.UNIT, 0) });
+  result1__1 = { deductionInterdite: result__1.deductionInterdite, taxeSurFactureInterdite: result__1.taxeSurFactureInterdite, mention: result__1.mention, referenceArticle284DirectiveAdmise: result__1.referenceArticle284DirectiveAdmise };
+  veille2025__1 = R.present([result1__1, loc[48]] as const);
+  if (veille2025__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (veille2025__1.tag === "Present") {
+    arg = veille2025__1.value;
+    veille2025 = arg[0];
+  }
+  result__2 = consequencesFranchise({ dateAppreciationIn: R.date(2024, 12, 31), baseIn: R.inj("AutreEtatMembre", R.UNIT, 2) });
+  result1__2 = { deductionInterdite: result__2.deductionInterdite, taxeSurFactureInterdite: result__2.taxeSurFactureInterdite, mention: result__2.mention, referenceArticle284DirectiveAdmise: result__2.referenceArticle284DirectiveAdmise };
+  autre__1 = R.present([result1__2, loc[49]] as const);
+  if (autre__1.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (autre__1.tag === "Present") {
+    arg = autre__1.value;
+    autre = arg[0];
+  }
+  result__3 = consequencesFranchise({ dateAppreciationIn: R.date(2025, 1, 1), baseIn: R.inj("AutreEtatMembre", R.UNIT, 2) });
+  result1__3 = { deductionInterdite: result__3.deductionInterdite, taxeSurFactureInterdite: result__3.taxeSurFactureInterdite, mention: result__3.mention, referenceArticle284DirectiveAdmise: result__3.referenceArticle284DirectiveAdmise };
+  le1erJanvier2025__1 = R.present([result1__3, loc[50]] as const);
+  if (le1erJanvier2025__1.tag === "Absent") {
+    R.error("NoValue", loc[46]);
+  }
+  else if (le1erJanvier2025__1.tag === "Present") {
+    arg = le1erJanvier2025__1.value;
+    le1erJanvier2025 = arg[0];
+  }
+  if ((!premierJour.deductionInterdite)) {
+    premierJour;
+    R.error("AssertionFailed", loc[51]);
+  }
+  if ((!premierJour.taxeSurFactureInterdite)) {
+    premierJour;
+    R.error("AssertionFailed", loc[52]);
+  }
+  testRedaction19991 = premierJour.mention;
+  if (testRedaction19991.tag === "AucuneMention") {
+    testRedaction1999__1 = false;
+  }
+  else if (testRedaction19991.tag === "TvaNonApplicableArticle293B") {
+    testRedaction1999__1 = true;
+  }
+  else if (testRedaction19991.tag === "TvaNonApplicableArticle293BBis") {
+    testRedaction1999__1 = false;
+  }
+  if ((!testRedaction1999__1)) {
+    premierJour;
+    R.error("AssertionFailed", loc[53]);
+  }
+  if ((!(!premierJour.referenceArticle284DirectiveAdmise))) {
+    premierJour;
+    R.error("AssertionFailed", loc[54]);
+  }
+  if ((!veille2025.deductionInterdite)) {
+    veille2025;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!(!veille2025.referenceArticle284DirectiveAdmise))) {
+    veille2025;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if ((!(!autre.deductionInterdite))) {
+    autre;
+    R.error("AssertionFailed", loc[57]);
+  }
+  testRedaction19992 = autre.mention;
+  if (testRedaction19992.tag === "AucuneMention") {
+    testRedaction1999__2 = true;
+  }
+  else if (testRedaction19992.tag === "TvaNonApplicableArticle293B") {
+    testRedaction1999__2 = false;
+  }
+  else if (testRedaction19992.tag === "TvaNonApplicableArticle293BBis") {
+    testRedaction1999__2 = false;
+  }
+  if ((!testRedaction1999__2)) {
+    autre;
+    R.error("AssertionFailed", loc[58]);
+  }
+  if ((!le1erJanvier2025.deductionInterdite)) {
+    le1erJanvier2025;
+    R.error("AssertionFailed", loc[59]);
+  }
+  return { premierJour: premierJour, veille2025: veille2025, autre: autre, le1erJanvier2025: le1erJanvier2025 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -473,9 +799,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[17], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[26], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[17], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -534,6 +860,77 @@ export const __tests: Record<string, () => unknown> = {
     }
     testFranchise293BTest = testFranchise293B1;
     return testFranchise293BTest;
+  },
+  "TestRédaction1999": () => {
+    let testRedaction19991!: TestRedaction1999;
+    let testRedaction1999Test!: TestRedaction1999;
+    testRedaction19991 = testRedaction1999({  });
+    if ((!(testRedaction19991.premierJour.deductionInterdite === true))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[1], "Automatic test for déduction_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.premierJour.taxeSurFactureInterdite === true))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[2], "Automatic test for taxe_sur_facture_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testRedaction19991.premierJour.mention, R.inj("TvaNonApplicableArticle293B", R.UNIT, 1)))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[3], "Automatic test for mention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.premierJour.referenceArticle284DirectiveAdmise === false))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[4], "Automatic test for référence_article_284_directive_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.veille2025.deductionInterdite === true))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[1], "Automatic test for déduction_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.veille2025.taxeSurFactureInterdite === true))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[2], "Automatic test for taxe_sur_facture_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testRedaction19991.veille2025.mention, R.inj("TvaNonApplicableArticle293B", R.UNIT, 1)))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[3], "Automatic test for mention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.veille2025.referenceArticle284DirectiveAdmise === false))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[4], "Automatic test for référence_article_284_directive_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.autre.deductionInterdite === false))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[1], "Automatic test for déduction_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.autre.taxeSurFactureInterdite === false))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[2], "Automatic test for taxe_sur_facture_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testRedaction19991.autre.mention, R.inj("AucuneMention", R.UNIT, 0)))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[3], "Automatic test for mention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.autre.referenceArticle284DirectiveAdmise === false))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[4], "Automatic test for référence_article_284_directive_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.le1erJanvier2025.deductionInterdite === true))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[1], "Automatic test for déduction_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.le1erJanvier2025.taxeSurFactureInterdite === false))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[2], "Automatic test for taxe_sur_facture_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testRedaction19991.le1erJanvier2025.mention, R.inj("AucuneMention", R.UNIT, 0)))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[3], "Automatic test for mention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedaction19991.le1erJanvier2025.referenceArticle284DirectiveAdmise === false))) {
+      testRedaction19991;
+      R.error("AssertionFailed", loc[4], "Automatic test for référence_article_284_directive_admise: inconsistency between interpreter and runtime detected");
+    }
+    testRedaction1999Test = testRedaction19991;
+    return testRedaction1999Test;
   },
 }
 

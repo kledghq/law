@@ -1,0 +1,118 @@
+> Module Cibs_l211_72
+
+> Usage de Cibs_l232_11
+
+## Code des impositions sur les biens et services, article L211-72
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 4 : Lieu des opérations ; Sous-section 2 : Prestations de services ; Paragraphe 1 : Dispositions communes_
+
+**Prestation de services à une personne morale non assujettie.** Le champ
+PersonneMoraleNonAssujettie dit si le lieu d'une prestation de services
+fournie à une personne morale non assujettie est déterminé comme pour un
+assujetti (premier alinéa) : il l'est, sauf dans les conditions de l'article
+L. 232-11 (module Cibs_l232_11), où il est celui d'une prestation à un
+particulier. Les entrées sont les deux faits de cet article. Une rédaction, en vigueur à compter du 1er janvier 2027 ; avant, aucune
+règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21172_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PersonneMoraleNonAssujettie:
+  # Jour de la prestation.
+  entrée date_appréciation contenu date
+  # Faits de l'article L. 232-11, 1° et 2°.
+  entrée aucune_activité_d_assujetti contenu booléen
+  entrée petit_acquéreur_non_identifié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat règles_d_un_assujetti contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21172_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105109
+
+Le lieu de la prestation de services fournie à une personne morale non
+assujettie est celui qui serait déterminé pour la même prestation de services
+fournie à un assujetti.
+
+Les conditions dans lesquelles il est dérogé au premier alinéa pour certaines
+personnes morales sont prévues à l'article L. 222-11.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526752
+
+Le lieu de la prestation de services fournie à une personne morale non
+assujettie est celui qui serait déterminé pour la même prestation de services
+fournie à un assujetti.
+
+Les conditions dans lesquelles il est dérogé au premier alinéa pour certaines
+personnes morales sont prévues à l'article L. 232-11.
+
+```catala
+champ d'application PersonneMoraleNonAssujettie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « celui qui serait déterminé pour la même prestation de services fournie
+  # à un assujetti », sauf la dérogation de l'article L. 232-11.
+  définition règles_d_un_assujetti égal à
+    applicable et non (résultat de Cibs_l232_11.Dérogation avec {
+      -- date_appréciation: date_appréciation
+      -- aucune_activité_d_assujetti: aucune_activité_d_assujetti
+      -- petit_acquéreur_non_identifié: petit_acquéreur_non_identifié
+    }).règles_d_un_particulier
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPersonneMorale:
+  résultat association contenu PersonneMoraleNonAssujettie
+  résultat petit_acquéreur contenu PersonneMoraleNonAssujettie
+  résultat avant contenu PersonneMoraleNonAssujettie
+
+champ d'application TestPersonneMorale:
+  définition association égal à résultat de PersonneMoraleNonAssujettie avec {
+    -- date_appréciation: |2027-01-01| -- aucune_activité_d_assujetti: vrai
+    -- petit_acquéreur_non_identifié: faux }
+  définition petit_acquéreur égal à résultat de PersonneMoraleNonAssujettie avec {
+    -- date_appréciation: |2027-01-01| -- aucune_activité_d_assujetti: vrai
+    -- petit_acquéreur_non_identifié: vrai }
+  définition avant égal à résultat de PersonneMoraleNonAssujettie avec {
+    -- date_appréciation: |2026-12-31| -- aucune_activité_d_assujetti: vrai
+    -- petit_acquéreur_non_identifié: faux }
+  assertion association.règles_d_un_assujetti
+  assertion non petit_acquéreur.règles_d_un_assujetti
+  assertion non avant.applicable et non avant.règles_d_un_assujetti
+```

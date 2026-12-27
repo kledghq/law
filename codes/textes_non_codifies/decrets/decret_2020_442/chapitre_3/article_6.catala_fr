@@ -15,7 +15,8 @@ la minoration est admise si le montant finalement dû n'excède pas de plus de
 20 % la valeur minorée ; sinon l'intérêt de retard (CGI, art. 1727) et la
 majoration (art. 1731) s'appliquent à la différence entre la valeur sans
 minoration et le montant versé (`base_des_pénalités`), que ce champ donne
-sans calculer l'intérêt ni la majoration.
+sans calculer l'intérêt ni la majoration. La marge de 20 % est un résultat
+(`marge_de_minoration`).
 
 Lectures retenues. Le taux du 1 bis est l'inflation de l'année que l'article
 266 nonies ou 299 quater ne chiffre pas : il est une entrée. Les valeurs et
@@ -65,6 +66,9 @@ déclaration champ d'application Acompte:
   résultat valeurs contenu liste de ValeurDeComposante
   résultat acompte contenu argent
   résultat acompte_sans_minoration contenu argent
+  # Marge du III : le montant finalement dû peut dépasser la valeur minorée
+  # de 20 % au plus ; Absent hors des versions.
+  résultat marge_de_minoration contenu optionnel de décimal
 ```
 
 ### Texte applicable
@@ -108,7 +112,7 @@ champ d'application Acompte:
          sinon si c.minorée alors c.valeur_minorée sinon valeur dans
        soit admise égal à
          non c.minorée
-         ou c.montant_finalement_dû <= c.valeur_minorée * 1,2 dans
+         ou c.montant_finalement_dû <= c.valeur_minorée * (1,0 + 20 %) dans
        ValeurDeComposante {
          -- valeur: valeur
          -- compte_dans_l_acompte: compte
@@ -119,6 +123,9 @@ champ d'application Acompte:
            sinon 0 € })
   définition acompte égal à
     somme argent de (transforme chaque v parmi valeurs en v.versé)
+  # « pas supérieur de plus de 20 % à la valeur minorée »
+  définition marge_de_minoration égal à
+    si texte sous forme AucunTexte alors Absent sinon Présent contenu 20 %
   définition acompte_sans_minoration égal à
     somme argent de
       (transforme chaque v parmi valeurs en
@@ -289,4 +296,6 @@ champ d'application TestAcompte:
   assertion minorée.texte sous forme Decret20204426_2026_03_31
   assertion gros.acompte = 30 450 000 €
   assertion avant.acompte = 0 €
+  assertion simple.marge_de_minoration = Présent contenu 20 %
+  assertion avant.marge_de_minoration = Absent
 ```

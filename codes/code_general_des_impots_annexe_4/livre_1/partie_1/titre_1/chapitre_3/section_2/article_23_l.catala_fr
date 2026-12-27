@@ -1,0 +1,270 @@
+> Module Cgian4_23_l
+
+## Code général des impôts, annexe IV, article 23 L
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Dispositions communes à l'impôt sur le revenu et à l'impôt sur les sociétés ; Section II : Contrats de prêts dispensés de la déclaration prévue à l'article 49 B de l'annexe III au code général des impôts_
+
+**Contrats de prêts dispensés de la déclaration de l'article 49 B de
+l'annexe III (imprimé 2062).** Le champ Dispense dit si un contrat de prêt
+est dispensé de la déclaration : par son montant en principal (1°, qui
+n'excède pas 760 € jusqu'au 26 septembre 2020, 5 000 € ensuite, donné en
+résultat), ou par sa nature (3° à 5° : prêts conclus par l'État, les
+établissements publics et les collectivités locales ; prêts où un
+établissement de crédit est prêteur ou emprunteur ; bons de caisse des
+banques et émissions publiques d'obligations), sauf pour les bons ou titres
+du 2° du III bis de l'article 125 A dont le détenteur communique son
+identité (dernier alinéa). Le 1° s'entend sous réserve du b du 2 de
+l'article 49 B (cumul des contrats d'une année), qui est écrit dans le
+module Cgian3_49_b. La date d'appréciation est le jour de la conclusion du
+contrat. Deux rédactions tenues, depuis le 30 mai 2014 ; avant, aucune
+règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian423l_2014_05_30
+  -- Cgian423l_2020_09_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Dispense:
+  # Jour de la conclusion du contrat.
+  entrée date_appréciation contenu date
+  entrée principal contenu argent
+  # 3° : contrat conclu par l'État, un établissement public ou une
+  # collectivité locale.
+  entrée prêt_public contenu booléen
+  # 4° : un établissement de crédit enregistré par l'Autorité de contrôle
+  # prudentiel et de résolution intervient comme prêteur ou emprunteur.
+  entrée établissement_de_crédit contenu booléen
+  # 5° : émission de bons de caisse par une banque ou émission publique
+  # d'obligations.
+  entrée bons_de_caisse_ou_émission_publique contenu booléen
+  # Dernier alinéa : bons ou titres du 2° du III bis de l'article 125 A dont
+  # le détenteur communique son identité et son domicile fiscal.
+  entrée bons_125_a_identité_communiquée contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Montant du 1° ; Absent sans rédaction.
+  résultat seuil_principal contenu optionnel de argent
+  # 1° seul, avant le cumul du b du 2 de l'article 49 B.
+  résultat dispense_par_le_montant contenu booléen
+  # 3° à 5°.
+  résultat dispense_par_la_nature contenu booléen
+  résultat dispensé contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-05-30|
+  conséquence égal à Cgian423l_2014_05_30
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-09-27|
+  conséquence égal à Cgian423l_2020_09_27
+```
+
+### Calcul commun aux rédactions
+
+Les deux rédactions ne diffèrent que par le montant du 1°.
+
+```catala
+champ d'application Dispense:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette sans_rédaction
+  définition seuil_principal égal à Absent
+  # « dont le montant en principal n'excède pas »
+  définition dispense_par_le_montant égal à
+    selon seuil_principal sous forme
+    -- Présent contenu seuil: principal <= seuil
+    -- Absent: faux
+  # 3° à 5°.
+  définition dispense_par_la_nature égal à
+    applicable et (prêt_public ou établissement_de_crédit
+      ou bons_de_caisse_ou_émission_publique)
+  # « Toutefois, la dispense [...] prévue aux 1° à 5° ne s'applique pas aux
+  # bons ou titres mentionnés au 2° du III bis de l'article 125 A [...]
+  # lorsque leur détenteur communique son identité ».
+  définition dispensé égal à
+    (dispense_par_le_montant ou dispense_par_la_nature)
+    et non bons_125_a_identité_communiquée
+```
+
+### Version du 2014-05-30 au 2020-09-27 | LEGIARTI000029013768
+
+Sont dispensés de la déclaration prévue à l'article 49 B de l'annexe III au
+code général des impôts :
+
+1° Les contrats de prêts dont le montant en principal n'excède pas 760 €, sous
+réserve de l'application des dispositions du b du 2 de l'article 49 B susvisé
+;
+
+2° (Abrogé) ;
+
+3° Les contrats de prêts conclus par l'Etat, les établissements publics et les
+collectivités locales ;
+
+4° Les contrats de prêts dans la conclusion desquels les établissements de
+crédit enregistrés par l'Autorité de contrôle prudentiel et de résolution
+interviennent en qualité de prêteurs ou d'emprunteurs ;
+
+5° Les contrats de prêts réalisés sous la forme d'émission de bons de caisse
+par des banques ou d'émission publique d'obligations.
+
+Toutefois, la dispense de déclaration des contrats de prêts prévue aux 1° à 5°
+ne s'applique pas aux bons ou titres mentionnés au 2° du III bis de l'article
+125 A du code général des impôts lorsque leur détenteur communique son
+identité et son domicile fiscal à l'établissement qui assure le paiement des
+intérêts ou le remboursement de ces bons ou titres.
+
+```catala
+champ d'application Dispense:
+  # « dont le montant en principal n'excède pas 760 € »
+  exception sans_rédaction
+  définition seuil_principal sous condition texte sous forme Cgian423l_2014_05_30
+  conséquence égal à Présent contenu 760 €
+```
+
+### Version à compter du 2020-09-27 | LEGIARTI000042369846
+
+Sont dispensés de la déclaration prévue à l'article 49 B de l'annexe III au
+code général des impôts :
+
+1° Les contrats de prêts dont le montant en principal n'excède pas 5 000 €,
+sous réserve de l'application des dispositions du b du 2 de l'article 49 B
+susvisé ;
+
+2° (Abrogé) ;
+
+3° Les contrats de prêts conclus par l'Etat, les établissements publics et les
+collectivités locales ;
+
+4° Les contrats de prêts dans la conclusion desquels les établissements de
+crédit enregistrés par l'Autorité de contrôle prudentiel et de résolution
+interviennent en qualité de prêteurs ou d'emprunteurs ;
+
+5° Les contrats de prêts réalisés sous la forme d'émission de bons de caisse
+par des banques ou d'émission publique d'obligations.
+
+Toutefois, la dispense de déclaration des contrats de prêts prévue aux 1° à 5°
+ne s'applique pas aux bons ou titres mentionnés au 2° du III bis de l'article
+125 A du code général des impôts lorsque leur détenteur communique son
+identité et son domicile fiscal à l'établissement qui assure le paiement des
+intérêts ou le remboursement de ces bons ou titres.
+
+```catala
+champ d'application Dispense:
+  # « dont le montant en principal n'excède pas 5 000 € »
+  exception sans_rédaction
+  définition seuil_principal sous condition texte sous forme Cgian423l_2020_09_27
+  conséquence égal à Présent contenu 5 000 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-05-29| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDispense:
+  résultat au_seuil contenu Dispense
+  résultat au_delà contenu Dispense
+  résultat banque contenu Dispense
+  résultat public contenu Dispense
+  résultat obligations contenu Dispense
+  résultat bons_125_a contenu Dispense
+  résultat veille_2020 contenu Dispense
+  résultat premier_2020 contenu Dispense
+  résultat avant contenu Dispense
+  résultat grand contenu Dispense
+
+champ d'application TestDispense:
+  définition au_seuil égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-03-01| -- principal: 5 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  définition au_delà égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-03-01| -- principal: 5 000,01 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  définition banque égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-03-01| -- principal: 200 000 €
+    -- prêt_public: faux -- établissement_de_crédit: vrai
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  définition public égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-03-01| -- principal: 200 000 €
+    -- prêt_public: vrai -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  définition obligations égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-03-01| -- principal: 200 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: vrai
+    -- bons_125_a_identité_communiquée: faux }
+  définition bons_125_a égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-03-01| -- principal: 1 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: vrai
+    -- bons_125_a_identité_communiquée: vrai }
+  définition veille_2020 égal à résultat de Dispense avec {
+    -- date_appréciation: |2020-09-26| -- principal: 760,01 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  définition premier_2020 égal à résultat de Dispense avec {
+    -- date_appréciation: |2020-09-27| -- principal: 760,01 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  définition avant égal à résultat de Dispense avec {
+    -- date_appréciation: |2014-05-29| -- principal: 100 €
+    -- prêt_public: faux -- établissement_de_crédit: vrai
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de Dispense avec {
+    -- date_appréciation: |2026-03-01| -- principal: 30 000 000 €
+    -- prêt_public: faux -- établissement_de_crédit: faux
+    -- bons_de_caisse_ou_émission_publique: faux
+    -- bons_125_a_identité_communiquée: faux }
+  assertion au_seuil.dispensé et au_seuil.dispense_par_le_montant
+  assertion au_seuil.seuil_principal = Présent contenu 5 000 €
+  assertion non au_delà.dispensé
+  assertion banque.dispensé et banque.dispense_par_la_nature
+  assertion non banque.dispense_par_le_montant
+  assertion public.dispensé
+  assertion obligations.dispensé
+  assertion non bons_125_a.dispensé
+  assertion non veille_2020.dispensé
+  assertion veille_2020.seuil_principal = Présent contenu 760 €
+  assertion premier_2020.dispensé
+  assertion non avant.applicable et non avant.dispensé
+  assertion avant.seuil_principal = Absent
+  assertion non grand.dispensé
+```
