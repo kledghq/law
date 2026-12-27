@@ -1,0 +1,213 @@
+> Module Ccom_l123_21
+
+## Code de commerce, article L123-21
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Bénéfices réalisés à la clôture.** Une seule rédaction depuis le 21
+septembre 2000 (LEGIARTI000006219313). Le champ `BénéficesRéalisés` dit si le
+bénéfice d'une opération peut être inscrit dans les comptes annuels de
+l'exercice clos à la date d'appréciation :
+
+- première phrase : une opération réalisée au plus tard le jour de la
+  clôture (livraison du bien, exécution de la prestation) donne un bénéfice
+  réalisé à cette date, qui peut être inscrit dans les comptes de l'exercice
+  même si elle est facturée après (`réalisé_à_la_clôture`) ;
+- seconde phrase : le bénéfice d'une opération partiellement exécutée à la
+  clôture peut être inscrit, après inventaire, si elle est acceptée par le
+  cocontractant, que sa réalisation est certaine et que son bénéfice global
+  peut être évalué avec une sécurité suffisante au moyen de documents
+  comptables prévisionnels (`à_l_avancement`).
+
+La date d'appréciation est la date de clôture de l'exercice. Lecture : la
+réalisation est le jour où l'opération est achevée (livraison ou exécution),
+que l'appelant fournit ; ce qu'est une opération achevée et la mesure du
+bénéfice partiel sont laissés à l'appelant. Avant le 21 septembre 2000,
+aucun texte tenu ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml12321_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BénéficesRéalisés:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Jour où l'opération est réalisée (livraison du bien, exécution de la
+  # prestation) ; une date après la clôture si elle ne l'est pas encore.
+  entrée réalisation contenu date
+  # Seconde phrase : l'opération est partiellement exécutée à la clôture.
+  entrée partiellement_exécutée contenu booléen
+  entrée acceptée_par_le_cocontractant contenu booléen
+  entrée réalisation_certaine contenu booléen
+  # Le bénéfice global peut être évalué avec une sécurité suffisante au
+  # moyen de documents comptables prévisionnels.
+  entrée bénéfice_global_évaluable contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Le bénéfice est réalisé à la date de clôture.
+  résultat réalisé_à_la_clôture contenu booléen
+  # Le bénéfice d'une opération partiellement exécutée peut être inscrit.
+  résultat à_l_avancement contenu booléen
+  # Le bénéfice peut être inscrit dans les comptes annuels de l'exercice.
+  résultat peut_être_inscrit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml12321_2000_09_21
+```
+
+```catala
+champ d'application BénéficesRéalisés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition réalisé_à_la_clôture égal à faux
+  définition à_l_avancement égal à faux
+  définition peut_être_inscrit égal à
+    réalisé_à_la_clôture ou à_l_avancement
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006219313
+
+Seuls les bénéfices réalisés à la date de clôture d'un exercice peuvent être
+inscrits dans les comptes annuels. Peut être inscrit, après inventaire, le
+bénéfice réalisé sur une opération partiellement exécutée et acceptée par le
+cocontractant lorsque sa réalisation est certaine et qu'il est possible, au
+moyen de documents comptables prévisionnels, d'évaluer avec une sécurité
+suffisante le bénéfice global de l'opération.
+
+```catala
+champ d'application BénéficesRéalisés:
+  # « Seuls les bénéfices réalisés à la date de clôture d'un exercice
+  # peuvent être inscrits dans les comptes annuels. »
+  exception
+  définition réalisé_à_la_clôture
+  sous condition texte sous forme Ccoml12321_2000_09_21
+  conséquence égal à réalisation <= date_appréciation
+
+  # « Peut être inscrit, après inventaire, le bénéfice réalisé sur une
+  # opération partiellement exécutée et acceptée par le cocontractant
+  # lorsque sa réalisation est certaine et qu'il est possible [...]
+  # d'évaluer avec une sécurité suffisante le bénéfice global de
+  # l'opération. »
+  exception
+  définition à_l_avancement
+  sous condition texte sous forme Ccoml12321_2000_09_21
+  conséquence égal à
+    non réalisé_à_la_clôture et partiellement_exécutée
+    et acceptée_par_le_cocontractant et réalisation_certaine
+    et bénéfice_global_évaluable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestLivréAvantFacture:
+  résultat r contenu BénéficesRéalisés
+
+champ d'application TestLivréAvantFacture:
+  # Une prestation exécutée le 20 décembre 2026, facturée en janvier : son
+  # produit est de l'exercice clos le 31 décembre 2026 (produit à recevoir).
+  définition r égal à résultat de BénéficesRéalisés avec {
+    -- date_appréciation: |2026-12-31|
+    -- réalisation: |2026-12-20|
+    -- partiellement_exécutée: faux
+    -- acceptée_par_le_cocontractant: faux
+    -- réalisation_certaine: faux
+    -- bénéfice_global_évaluable: faux
+  }
+  assertion r.applicable et r.réalisé_à_la_clôture et r.peut_être_inscrit
+
+#[test]
+déclaration champ d'application TestJourDeClôture:
+  résultat le_jour contenu BénéficesRéalisés
+  résultat le_lendemain contenu BénéficesRéalisés
+
+champ d'application TestJourDeClôture:
+  définition le_jour égal à résultat de BénéficesRéalisés avec {
+    -- date_appréciation: |2026-12-31|
+    -- réalisation: |2026-12-31|
+    -- partiellement_exécutée: faux
+    -- acceptée_par_le_cocontractant: faux
+    -- réalisation_certaine: faux
+    -- bénéfice_global_évaluable: faux
+  }
+  définition le_lendemain égal à résultat de BénéficesRéalisés avec {
+    -- date_appréciation: |2026-12-31|
+    -- réalisation: |2027-01-01|
+    -- partiellement_exécutée: faux
+    -- acceptée_par_le_cocontractant: faux
+    -- réalisation_certaine: faux
+    -- bénéfice_global_évaluable: faux
+  }
+  assertion le_jour.peut_être_inscrit
+  assertion non le_lendemain.réalisé_à_la_clôture
+  assertion non le_lendemain.peut_être_inscrit
+
+#[test]
+déclaration champ d'application TestPartiellementExécutée:
+  résultat toutes_conditions contenu BénéficesRéalisés
+  résultat non_évaluable contenu BénéficesRéalisés
+
+champ d'application TestPartiellementExécutée:
+  définition toutes_conditions égal à résultat de BénéficesRéalisés avec {
+    -- date_appréciation: |2025-12-31|
+    -- réalisation: |2026-06-30|
+    -- partiellement_exécutée: vrai
+    -- acceptée_par_le_cocontractant: vrai
+    -- réalisation_certaine: vrai
+    -- bénéfice_global_évaluable: vrai
+  }
+  définition non_évaluable égal à résultat de BénéficesRéalisés avec {
+    -- date_appréciation: |2025-12-31|
+    -- réalisation: |2026-06-30|
+    -- partiellement_exécutée: vrai
+    -- acceptée_par_le_cocontractant: vrai
+    -- réalisation_certaine: vrai
+    -- bénéfice_global_évaluable: faux
+  }
+  assertion toutes_conditions.à_l_avancement
+  assertion toutes_conditions.peut_être_inscrit
+  assertion non non_évaluable.peut_être_inscrit
+
+#[test]
+déclaration champ d'application TestAvantLeTexte:
+  résultat r contenu BénéficesRéalisés
+
+champ d'application TestAvantLeTexte:
+  définition r égal à résultat de BénéficesRéalisés avec {
+    -- date_appréciation: |2000-09-20|
+    -- réalisation: |2000-09-01|
+    -- partiellement_exécutée: faux
+    -- acceptée_par_le_cocontractant: faux
+    -- réalisation_certaine: faux
+    -- bénéfice_global_évaluable: faux
+  }
+  assertion non r.applicable et non r.peut_être_inscrit
+```
