@@ -13,17 +13,24 @@ bofip/          doctrine of the tax administration in force (bofip.py), text onl
 eu/             EU texts, the VAT directive (eu.py), text only
 ```
 
-The package and its build:
+The package, its build and its documentation:
 
 ```
-src/            the npm package: generated/ (from the Catala), modules/ and modules.ts (their public face, scripts/modules.mjs), valeurs.ts (conversions), plan-comptable.ts (the PCG list of accounts, data)
-test/           tests of the modules by domain, interpreter results, manifest check; openfisca/: OpenFisca
-                parameters as Catala, for comparison tests only (openfisca.py)
-scripts/        build: generate.sh, run.sh, catala.sh, links.mjs (modules/),
-                modules.mjs (src/modules), manifest.mjs, docs.mjs, changelog-section.sh; tools.sh runs a tool
-.github/        CI, one watch per source (watch-<source>.yml, _watch.yml), npm publish
-manifest.json   compiler commit, hash of every source and output
+src/            the npm package: generated/ (compiled from the Catala, scripts/generate.sh),
+                modules/ and modules.ts (their public face, scripts/modules.mjs), index.ts (the root),
+                valeurs.ts (the values and conversions), plan-comptable.ts (the PCG list of accounts, data)
+test/           tests of the modules by domain (tva/, paie/, impot-societes/...); package/: the
+                #[test] scopes of every module, the subpaths, the manifest; docs/: the examples of
+                the documentation; openfisca/: OpenFisca parameters as Catala, for comparison only
+docs/           the guides (docs/README.md lists them in reading order)
+scripts/        generate.sh, run.sh, catala.sh (the Catala build, in Docker), links.mjs (modules/),
+                modules.mjs (src/modules), manifest.mjs, docs.mjs (reference site),
+                vercel-ignore.sh (when Vercel rebuilds the site), changelog-section.sh (release notes),
+                tools.sh (runs a script of kledghq/law-tools)
+.github/        CI, one watch per source (watch-<source>.yml, _watch.yml), npm publish, issue templates
+manifest.json   compiler commit, runtime version, hash of every source and output
 clerk.toml      Catala build: includes modules/ and test/openfisca/
+vercel.json     the reference site, law.kledg.com
 .gitattributes  the files written by a tool, folded by GitHub in pull requests
 .editorconfig   whitespace rules
 ```

@@ -19,8 +19,10 @@ code. Its module is named after the code and the number (`> Module
 Cgi_287`, `Cibs_l233_9`), since Catala module names are global. Catala also
 wants a module's file named after the module, so `modules/` holds one link
 per article, `cgi_287.catala_fr -> ../codes/.../article_287.catala_fr`.
-The folder is derived and not in git: `law.py links` writes it, and the
-scripts run it before compiling. The file holds, in
+The folder is derived and not in git: `scripts/links.mjs` writes it before
+each Catala build (`law.py links` and `law.py sync` write the same links).
+[Concepts](concepts.md#module-names) gives the names of the modules of every
+kind of text. The file holds, in
 this order:
 
 1. `> Module Cgi_287`, then `> Usage de <Module>` for each article it uses;
@@ -62,3 +64,8 @@ does; when none applies there is no rule that day, never a guess.
 **Package.** The package exports the compiled modules and nothing written by
 hand on top of them ([The npm package](package.md)). A computation that
 combines several articles is a Catala scope that uses them, not TypeScript.
+
+**Documentation.** The guides are in `docs/`, in English, without em dashes.
+Every TypeScript example is a test ([Examples are
+tests](development.md#examples-are-tests)): its names must exist and its
+values must be what the code returns.

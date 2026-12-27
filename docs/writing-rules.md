@@ -45,7 +45,7 @@ The code is the LEGI alias of the code: `CGI`, `CGIAN2` to `CGIAN4`, `LPF`,
 
 ### 3. Write the summary, the scopes and the code
 
-Open the file and fill, in this order ([Conventions](conventions.md#articles-in-catala)):
+Open the file and fill, in this order ([Conventions](conventions.md), "Articles in Catala"):
 
 1. `> Usage de <Module>` for each article it uses: implement those first.
 2. Under the title, a summary in bold: what the article computes, which

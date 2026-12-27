@@ -32,9 +32,11 @@ scripts: the CI runs what needs neither.
 ## Make a change
 
 1. Branch from `main`.
-2. For an article in Catala, follow [Writing rules](docs/writing-rules.md#adding-an-article):
+2. For an article in Catala, follow [Writing rules](docs/writing-rules.md#adding-an-article-end-to-end):
    `law.py implement`, the code under each version, tests on both sides of
-   every date, `scripts/run.sh`, then `scripts/generate.sh`.
+   every date, `scripts/run.sh`, `law.py check`, then `scripts/generate.sh`
+   and tests in `test/<domain>/`. [Concepts](docs/concepts.md) explains
+   what a module holds.
 3. Run the checks that apply to your change:
 
    ```bash
@@ -47,8 +49,9 @@ scripts: the CI runs what needs neither.
    those texts (see [CI](docs/development.md#ci) for what the CI runs and what stays
    local).
 4. Open a pull request: say what changed, the source, and how you checked it.
-   Never edit `src/generated/`, `manifest.json` or a generated `.md` by hand:
-   the scripts write them and the CI fails when they are stale.
+   Never edit `src/generated/`, `src/modules/`, `manifest.json` or a
+   generated `.md` by hand: the scripts write them and the CI fails when they
+   are stale.
 
 ## Conventions
 
@@ -61,6 +64,9 @@ scripts: the CI runs what needs neither.
 - Commit messages are short and in the imperative: `CGI 219: rates from 2026`.
 - Changes to the exported modules follow semantic versioning and go in
   [CHANGELOG.md](CHANGELOG.md), under Unreleased.
+- Documentation is in English, without em dashes. A TypeScript example in
+  the README or `docs/` is a test: write its results as `// => <value>`
+  ([Examples are tests](docs/development.md#examples-are-tests)).
 
 ## Licence
 

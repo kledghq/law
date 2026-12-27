@@ -9,7 +9,7 @@ corporate taxes (`taxation_societes`) and social contributions
 lists the modules and the OpenFisca commit.
 
 They are OpenFisca's data, not the law: an article in Catala in `codes/` is
-still written from its LEGI text; no law module and no API function reads them.
+still written from its LEGI text; no module of the package uses them, and they are not published.
 `test/openfisca/openfisca_comparaisons.catala_fr`, written by hand, checks
 articles against them in `#[test]` scopes; a difference fails the tests, or
 is written there as a known difference with its source (OpenFisca still has
