@@ -2,11 +2,11 @@
 
 [Code de commerce](../../README.md) › [Partie Arrêtés](../README.md)
 
-227 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+227 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées.](titre_4/README.md): 2 articles
+- [TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées.](titre_4/README.md): 2 articles, 1 in Catala
 - [TITRE IV BIS : De certains tarifs réglementés](titre_4_bis/README.md): 219 articles
 - [TITRE V : Des pouvoirs d'enquête.](titre_5/README.md): 3 articles
 - [TITRE VI : Du Conseil de la concurrence.](titre_6/README.md): 1 article

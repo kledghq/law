@@ -2,8 +2,8 @@
 
 [Code de commerce](../../../README.md) › [Partie Arrêtés](../../README.md) › [LIVRE IV : De la liberté des prix et de la concurrence.](../README.md)
 
-2 articles. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+2 articles, 1 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre Ier : De la transparence](chapitre_1/README.md): 2 articles
+- [Chapitre Ier : De la transparence](chapitre_1/README.md): 2 articles, 1 in Catala

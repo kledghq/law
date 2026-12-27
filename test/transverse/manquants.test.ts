@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import * as Bpf_2026_cadre_c from '../../src/modules/Bpf_2026_cadre_c.js'
 import * as Bpf_2026_cadre_d from '../../src/modules/Bpf_2026_cadre_d.js'
 import * as Ccom_a123_61_1 from '../../src/modules/Ccom_a123_61_1.js'
+import * as Ccom_a441_2 from '../../src/modules/Ccom_a441_2.js'
 import * as Ccom_d441_6 from '../../src/modules/Ccom_d441_6.js'
 import * as Ccom_l123_5_1 from '../../src/modules/Ccom_l123_5_1.js'
 import * as Ccom_l223_1 from '../../src/modules/Ccom_l223_1.js'
@@ -24,7 +25,7 @@ import * as Cibs_l421_126 from '../../src/modules/Cibs_l421_126.js'
 import * as Cibs_l421_127 from '../../src/modules/Cibs_l421_127.js'
 import * as Cibs_l421_139 from '../../src/modules/Cibs_l421_139.js'
 import * as F2050_2026_2052 from '../../src/modules/F2050_2026_2052.js'
-import { absent, cents, date, int, integer, money, percentOf, present, textInForce } from '../../src/valeurs.js'
+import { CatalaError, absent, cents, date, int, integer, money, optional, percentOf, present, textInForce } from '../../src/valeurs.js'
 
 const on = (day: string) => ({ dateAppreciationIn: date(day) })
 const eur = (n: number) => n * 100
@@ -148,6 +149,26 @@ describe('company law', () => {
     const d = report('2026-12-13', true, true)
     expect([d.presentation.tag, d.referenceDesRetards.tag]).toEqual(['FacturesEnRetardAuCoursDeLExercice', 'DelaisContractuels'])
     expect(info('2026-12-13', false).informationsRequises).toBe(false)
+  })
+
+  it('delay bands of the model tables (A441-2, annexe 4-1)', () => {
+    const band = (asOf: string, days: number) => optional(Ccom_a441_2.trancheDeRetard({ ...on(asOf), retardIn: integer(days) }).colonne)?.tranche.tag ?? null
+    expect(textInForce(Ccom_a441_2, '2017-03-21')).toBeNull()
+    expect(band('2017-03-21', 45)).toBeNull()
+    expect(Ccom_a441_2.tranches(on('2017-03-21')).colonnes).toEqual([])
+    const edges = [0, 1, 30, 31, 60, 61, 90, 91, 10_000].map((d) => band('2026-12-31', d))
+    expect(edges).toEqual(['ZeroJour', 'De1A30Jours', 'De1A30Jours', 'De31A60Jours', 'De31A60Jours', 'De61A90Jours', 'De61A90Jours', 'De91JoursEtPlus', 'De91JoursEtPlus'])
+    // The columns in the order of the tables, as the payment delays tables list them today.
+    const columns = Ccom_a441_2.tranches(on('2026-12-31')).colonnes.map((c) => ({ id: c.tranche.tag, from: int(c.premierJour), to: optional(c.dernierJour) === null ? null : int(optional(c.dernierJour)!) }))
+    expect(columns).toEqual([
+      { id: 'ZeroJour', from: 0, to: 0 },
+      { id: 'De1A30Jours', from: 1, to: 30 },
+      { id: 'De31A60Jours', from: 31, to: 60 },
+      { id: 'De61A90Jours', from: 61, to: 90 },
+      { id: 'De91JoursEtPlus', from: 91, to: null },
+    ])
+    // A delay cannot be negative.
+    expect(() => band('2026-12-31', -1)).toThrow(CatalaError)
   })
 
   it('report on corporate governance (L225-37)', () => {
