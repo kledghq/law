@@ -28,7 +28,27 @@ service universel) ; ces deux alinéas sont les mêmes dans toutes les
 rédactions tenues. À compter du 1er janvier 2027, les articles L. 213-93 et
 L. 213-121 du code des impositions sur les biens et services prennent le
 relais (modules Cibs_l213_93, Cibs_l213_121). Les autres exonérations de
-l'article sont des listes d'opérations : elles ne sont pas écrites. Les recettes comptées (hors
+l'article sont des listes d'opérations ; sont écrits en outre les soins et
+l'enseignement. Le champ SoinsAuxPersonnes dit si des soins dispensés aux
+personnes sont exonérés (4, 1°) selon la qualité de celui qui les dispense :
+membre d'une profession médicale ou paramédicale réglementée, pharmacien
+(dans les rédactions à compter du 1er janvier 2020), ostéopathe,
+chiropracteur, psychologue, psychothérapeute, psychanalyste titulaire d'un
+des diplômes requis ; les analyses de biologie médicale et les prothèses
+dentaires ne sont pas écrites. Le champ ExonérationDeLEnseignement dit si un
+enseignement est exonéré (4, 4°, a, autres alinéas que la formation
+professionnelle continue, et b) : enseignement primaire, secondaire et
+supérieur, universitaire, agricole ou à distance dispensé par un
+établissement public ou un établissement privé que l'alinéa vise (entrée
+établissement_visé), ou cours et leçons dispensés par des personnes
+physiques rémunérées directement par leurs élèves ; ces alinéas sont les
+mêmes dans toutes les rédactions tenues depuis le 15 avril 2018, et
+l'appelant dit si l'établissement est l'un de ceux que vise la rédaction en
+vigueur. Les opérations étroitement liées à l'enseignement ne sont pas
+écrites. À compter du 1er janvier 2027, ces règles sont aux articles
+L213-87 à L213-91 et L213-98 du code des impositions sur les biens et
+services. Les organismes d'utilité générale du 7 (organismes sans but
+lucratif) n'ont que leurs limites chiffrées. Les recettes comptées (hors
 opérations du I de l'article 257 et revenus patrimoniaux) et les ressources
 (hors versements de personnes publiques) sont des entrées.
 
@@ -114,6 +134,59 @@ déclaration champ d'application DirigeantsRémunérables:
   entrée ressources_moyennes contenu argent
   interne texte contenu Texte
   résultat nombre_dirigeants contenu entier
+
+déclaration énumération Praticien:
+  # Membre d'une profession médicale ou paramédicale réglementée.
+  -- ProfessionMédicaleOuParamédicale
+  # Pharmacien : visé à compter de la rédaction du 1er janvier 2020.
+  -- Pharmacien
+  -- Ostéopathe
+  -- Chiropracteur
+  -- Psychologue
+  -- Psychothérapeute
+  # Psychanalyste titulaire d'un des diplômes requis, à la date de sa
+  # délivrance, pour être recruté comme psychologue dans la fonction
+  # publique hospitalière.
+  -- PsychanalysteDiplômé
+  -- AutrePraticien
+
+déclaration champ d'application SoinsAuxPersonnes:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Qualité de la personne qui dispense les soins.
+  entrée praticien contenu Praticien
+  interne texte contenu Texte
+  interne pharmaciens_visés contenu booléen
+  résultat applicable contenu booléen
+  résultat exonérés contenu booléen
+
+déclaration énumération Enseignement:
+  # Enseignement primaire, secondaire et supérieur (4°, a, premier alinéa).
+  -- PrimaireSecondaireOuSupérieur
+  # Enseignement universitaire (deuxième alinéa).
+  -- Universitaire
+  # Enseignement et formation professionnelle agricoles (troisième alinéa).
+  -- Agricole
+  # Enseignement primaire, secondaire, supérieur ou technique à distance
+  # (cinquième alinéa).
+  -- ÀDistance
+  # Cours ou leçons relevant de l'enseignement scolaire, universitaire,
+  # professionnel, artistique ou sportif (4°, b).
+  -- CoursOuLeçons
+
+déclaration champ d'application ExonérationDeLEnseignement:
+  entrée date_appréciation contenu date
+  entrée enseignement contenu Enseignement
+  # Établissement public, ou établissement privé régi par les articles que
+  # l'alinéa cite (ou réglementé par la loi du 2 août 1960 pour
+  # l'enseignement agricole).
+  entrée établissement_visé contenu booléen
+  # 4°, b : dispensés par des personnes physiques rémunérées directement par
+  # leurs élèves.
+  entrée personne_physique_rémunérée_par_ses_élèves contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonéré contenu booléen
 ```
 
 ### Texte applicable
@@ -7596,6 +7669,61 @@ champ d'application ExonérationsDuQuatre:
     applicable et service_universel_postal et prestataire_du_service_universel
 ```
 
+### Soins et enseignement (4, 1° et 4°)
+
+Le 1° du 4 vise les pharmaciens à compter de la rédaction du 1er janvier 2020
+(« par les pharmaciens ») ; le reste du 1° et les alinéas du 4° écrits ici
+sont les mêmes dans les rédactions tenues, à la liste des articles du code de
+l'éducation près.
+
+```catala
+champ d'application SoinsAuxPersonnes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition pharmaciens_visés égal à
+    selon texte sous forme
+    -- AucunTexte: faux
+    -- Cgi261_2013_07_24: faux
+    -- Cgi261_2015_01_01: faux
+    -- Cgi261_2015_06_06: faux
+    -- Cgi261_2016_06_13: faux
+    -- Cgi261_2017_01_29: faux
+    -- Cgi261_2017_05_05: faux
+    -- Cgi261_2018_01_01: faux
+    -- Cgi261_2018_04_15: faux
+    -- Cgi261_2018_06_23: faux
+    -- Cgi261_2018_12_31: faux
+    -- Cgi261_2019_06_08: faux
+    -- n'importe quel: vrai
+  # « Les soins dispensés aux personnes par les membres des professions
+  # médicales et paramédicales réglementées, par les pharmaciens, par les
+  # praticiens autorisés à faire usage légalement du titre d'ostéopathe, de
+  # chiropracteur, de psychologue ou de psychothérapeute et par les
+  # psychanalystes titulaires d'un des diplômes requis »
+  définition exonérés égal à
+    applicable et
+    (selon praticien sous forme
+     -- Pharmacien: pharmaciens_visés
+     -- AutrePraticien: faux
+     -- n'importe quel: vrai)
+
+champ d'application ExonérationDeLEnseignement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 4°, a : « dispensé dans les établissements publics et les établissements
+  # privés régis par les articles [...] » ; b : « dispensés par des
+  # personnes physiques qui sont rémunérées directement par leurs élèves »
+  définition exonéré égal à
+    applicable et
+    (selon enseignement sous forme
+     -- CoursOuLeçons: personne_physique_rémunérée_par_ses_élèves
+     -- n'importe quel: établissement_visé)
+```
+
 ### Tests
 
 ```catala
@@ -7866,4 +7994,69 @@ champ d'application TestExonérationsDuQuatre:
   assertion non sans_attestation.formation_exonérée
   assertion non sans_attestation.service_postal_exonéré
   assertion non avant.formation_exonérée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSoinsEtEnseignement:
+  résultat infirmier contenu booléen
+  résultat pharmacien_2019 contenu booléen
+  résultat pharmacien_2020 contenu booléen
+  résultat psychanalyste contenu booléen
+  résultat autre contenu booléen
+  résultat avant contenu booléen
+  résultat école_privée contenu booléen
+  résultat école_non_visée contenu booléen
+  résultat leçons_personne_physique contenu booléen
+  résultat leçons_société contenu booléen
+  résultat en_2027 contenu booléen
+
+champ d'application TestSoinsEtEnseignement:
+  définition infirmier égal à (résultat de SoinsAuxPersonnes avec {
+    -- date_appréciation: |2019-01-01|
+    -- praticien: ProfessionMédicaleOuParamédicale }).exonérés
+  définition pharmacien_2019 égal à (résultat de SoinsAuxPersonnes avec {
+    -- date_appréciation: |2019-12-31| -- praticien: Pharmacien }).exonérés
+  définition pharmacien_2020 égal à (résultat de SoinsAuxPersonnes avec {
+    -- date_appréciation: |2020-01-01| -- praticien: Pharmacien }).exonérés
+  définition psychanalyste égal à (résultat de SoinsAuxPersonnes avec {
+    -- date_appréciation: |2026-12-31| -- praticien: PsychanalysteDiplômé }).exonérés
+  définition autre égal à (résultat de SoinsAuxPersonnes avec {
+    -- date_appréciation: |2024-01-01| -- praticien: AutrePraticien }).exonérés
+  définition avant égal à (résultat de SoinsAuxPersonnes avec {
+    -- date_appréciation: |2013-07-23|
+    -- praticien: ProfessionMédicaleOuParamédicale }).exonérés
+  définition école_privée égal à (résultat de ExonérationDeLEnseignement avec {
+    -- date_appréciation: |2026-12-31| -- enseignement: PrimaireSecondaireOuSupérieur
+    -- établissement_visé: vrai
+    -- personne_physique_rémunérée_par_ses_élèves: faux }).exonéré
+  définition école_non_visée égal à (résultat de ExonérationDeLEnseignement avec {
+    -- date_appréciation: |2019-01-01| -- enseignement: ÀDistance
+    -- établissement_visé: faux
+    -- personne_physique_rémunérée_par_ses_élèves: faux }).exonéré
+  définition leçons_personne_physique égal à (résultat de ExonérationDeLEnseignement avec {
+    -- date_appréciation: |2022-09-01| -- enseignement: CoursOuLeçons
+    -- établissement_visé: faux
+    -- personne_physique_rémunérée_par_ses_élèves: vrai }).exonéré
+  définition leçons_société égal à (résultat de ExonérationDeLEnseignement avec {
+    -- date_appréciation: |2022-09-01| -- enseignement: CoursOuLeçons
+    -- établissement_visé: vrai
+    -- personne_physique_rémunérée_par_ses_élèves: faux }).exonéré
+  # L'article 261 reste en vigueur après 2026 pour les parties dont
+  # l'abrogation est reportée : c'est l'ordonnance n° 2025-1247 qui fait le
+  # partage (Ordonnance_2025_1247_49.ExonérationDuMotif).
+  définition en_2027 égal à (résultat de SoinsAuxPersonnes avec {
+    -- date_appréciation: |2027-01-01|
+    -- praticien: ProfessionMédicaleOuParamédicale }).applicable
+  assertion infirmier
+  assertion non pharmacien_2019
+  assertion pharmacien_2020
+  assertion psychanalyste
+  assertion non autre
+  assertion non avant
+  assertion école_privée
+  assertion non école_non_visée
+  assertion leçons_personne_physique
+  assertion non leçons_société
+  assertion en_2027
 ```
