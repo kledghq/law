@@ -1,0 +1,211 @@
+> Module Cibs_l421_164
+
+> Usage de Cibs_d421_49_1
+
+## Code des impositions sur les biens et services, article L421-164
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 6 : Constatation des taxes_
+
+**Éléments de l'état récapitulatif annuel des véhicules.** Le champ
+ÉlémentsDeLÉtat donne ce que l'état récapitulatif de chaque taxe sur
+l'affectation des véhicules à des fins économiques fait apparaître : la liste
+que l'article donne dans sa rédaction du 1er janvier 2022 (paramètres
+techniques du tarif, dates de première immatriculation et de première
+immatriculation en France, conditions et périodes d'affectation, véhicules
+exonérés présentés par motif) ; à compter du 1er mars 2025, les éléments que
+fixe le décret auquel l'article renvoie, l'article D. 421-49-1 (module
+Cibs_d421_49_1), en vigueur depuis le 3 août 2025. Trois rédactions tenues
+(LEGIARTI000044602853, LEGIARTI000051214908, LEGIARTI000053150495). Du 1er
+mars au 2 août 2025, le décret n'est pas encore en vigueur : pas de règle, le
+champ n'a pas de valeur. Avant le 1er janvier 2022, pas de règle.
+
+Lecture retenue : la date d'appréciation est le jour où l'état est tenu à
+jour (« au plus tard à la date de la déclaration »). L'énumération des
+éléments est celle du module Cibs_d421_49_1 ; la rédaction de 2022 ne
+mentionne pas la période d'exonération.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421164_2022_01_01
+  -- Cibsl421164_2025_03_01
+  -- Cibsl421164_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉlémentsDeLÉtat:
+  entrée date_appréciation contenu date
+  # La taxe annuelle incitative relative à l'acquisition de véhicules légers
+  # à faibles émissions (faux pour les autres taxes).
+  entrée taxe_incitative contenu booléen
+  interne texte contenu Texte
+  résultat éléments contenu liste de Cibs_d421_49_1.Élément
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421164_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Cibsl421164_2025_03_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl421164_2027_01_01
+```
+
+### Version du 2022-01-01 au 2025-03-01 | LEGIARTI000044602853
+
+Toute entreprise tient, pour chacune des taxes dont elle est redevable, un
+état récapitulatif annuel des véhicules qu'elle affecte à son activité et qui
+sont dans le champ de la taxe.
+
+Cet état fait apparaître, pour chaque véhicule, les paramètres techniques
+intervenant dans la détermination du tarif, la date de première
+immatriculation et la date de première immatriculation en France, les
+conditions de l'affectation parmi celles définies à l'article L. 421-95, ainsi
+que les périodes d'affectation. Les véhicules exonérés sont présentés
+distinctement par motif d'exonération.
+
+```catala
+champ d'application ÉlémentsDeLÉtat:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « les paramètres techniques intervenant dans la détermination du tarif,
+  # la date de première immatriculation et la date de première
+  # immatriculation en France, les conditions de l'affectation [...], ainsi
+  # que les périodes d'affectation. Les véhicules exonérés sont présentés
+  # distinctement par motif d'exonération. »
+  définition éléments sous condition texte sous forme Cibsl421164_2022_01_01
+  conséquence égal à
+    [Cibs_d421_49_1.Élément.ParamètresTechniquesDuTarif;
+     Cibs_d421_49_1.Élément.DatePremièreImmatriculation;
+     Cibs_d421_49_1.Élément.DatePremièreImmatriculationEnFrance;
+     Cibs_d421_49_1.Élément.ConditionsDAffectation;
+     Cibs_d421_49_1.Élément.PériodesDAffectation;
+     Cibs_d421_49_1.Élément.MotifDExonération]
+```
+
+L'état récapitulatif est à jour au plus tard à la date de la déclaration. Il
+est tenu à la disposition de l'administration et lui est communiqué à sa
+première demande.
+
+### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000051214908
+
+Toute entreprise tient, pour chacune des taxes dont elle est redevable, un
+état récapitulatif annuel des véhicules qu'elle affecte à son activité et qui
+sont dans le champ de la taxe.
+
+Un décret détermine, selon les caractéristiques propres à la taxe, les
+éléments pertinents pour la constatation de la taxe qui figurent sur l'état
+récapitulatif.
+
+L'état récapitulatif est à jour au plus tard à la date de la déclaration. Il
+est tenu à la disposition de l'administration et lui est communiqué à sa
+première demande.
+
+```catala
+champ d'application ÉlémentsDeLÉtat:
+  # « Un décret détermine [...] les éléments pertinents » : l'article
+  # D. 421-49-1.
+  définition éléments sous condition texte sous forme Cibsl421164_2025_03_01
+  conséquence égal à
+    (résultat de Cibs_d421_49_1.ÉlémentsDeLÉtat avec {
+      -- date_appréciation: date_appréciation
+      -- taxe_incitative: taxe_incitative }).éléments
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000053150495
+
+Toute entreprise tient, pour chacune des taxes dont elle est redevable, un
+état récapitulatif annuel des véhicules qu'elle affecte à son activité et qui
+sont dans le champ de la taxe.
+
+Un décret détermine, selon les caractéristiques propres à la taxe, les
+éléments pertinents pour la constatation de la taxe qui figurent sur l'état
+récapitulatif.
+
+L'état récapitulatif est à jour au plus tard à la date de la déclaration. Il
+est conservé dans les conditions prévues à l'article L. 102 B du livre des
+procédures fiscales.
+
+```catala
+champ d'application ÉlémentsDeLÉtat:
+  définition éléments sous condition texte sous forme Cibsl421164_2027_01_01
+  conséquence égal à
+    (résultat de Cibs_d421_49_1.ÉlémentsDeLÉtat avec {
+      -- date_appréciation: date_appréciation
+      -- taxe_incitative: taxe_incitative }).éléments
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉléments:
+  résultat en_2022 contenu ÉlémentsDeLÉtat
+  résultat veille contenu ÉlémentsDeLÉtat
+  résultat décret contenu ÉlémentsDeLÉtat
+  résultat en_2027 contenu ÉlémentsDeLÉtat
+
+champ d'application TestÉléments:
+  # La liste de la rédaction de 2022 (celle que l'appelant retient
+  # aujourd'hui pour toutes les années).
+  définition en_2022 égal à résultat de ÉlémentsDeLÉtat avec {
+    -- date_appréciation: |2022-01-01| -- taxe_incitative: faux }
+  définition veille égal à résultat de ÉlémentsDeLÉtat avec {
+    -- date_appréciation: |2025-02-28| -- taxe_incitative: faux }
+  définition décret égal à résultat de ÉlémentsDeLÉtat avec {
+    -- date_appréciation: |2025-08-03| -- taxe_incitative: faux }
+  définition en_2027 égal à résultat de ÉlémentsDeLÉtat avec {
+    -- date_appréciation: |2027-01-01| -- taxe_incitative: vrai }
+  assertion en_2022.éléments = [
+    Cibs_d421_49_1.Élément.ParamètresTechniquesDuTarif;
+    Cibs_d421_49_1.Élément.DatePremièreImmatriculation;
+    Cibs_d421_49_1.Élément.DatePremièreImmatriculationEnFrance;
+    Cibs_d421_49_1.Élément.ConditionsDAffectation;
+    Cibs_d421_49_1.Élément.PériodesDAffectation;
+    Cibs_d421_49_1.Élément.MotifDExonération]
+  assertion veille.éléments = en_2022.éléments
+  assertion décret.éléments = [
+    Cibs_d421_49_1.Élément.ParamètresTechniquesDuTarif;
+    Cibs_d421_49_1.Élément.DatePremièreImmatriculation;
+    Cibs_d421_49_1.Élément.DatePremièreImmatriculationEnFrance;
+    Cibs_d421_49_1.Élément.ConditionsDAffectation;
+    Cibs_d421_49_1.Élément.PériodesDAffectation;
+    Cibs_d421_49_1.Élément.MotifDExonération;
+    Cibs_d421_49_1.Élément.PériodeDExonération]
+  assertion en_2027.éléments = [
+    Cibs_d421_49_1.Élément.ÉcartObjectifEtTauxDeRenouvellement;
+    Cibs_d421_49_1.Élément.DateIntégrationDansLaFlotte;
+    Cibs_d421_49_1.Élément.ConditionsDAffectation;
+    Cibs_d421_49_1.Élément.PériodesDAffectation;
+    Cibs_d421_49_1.Élément.MotifDExonération;
+    Cibs_d421_49_1.Élément.PériodeDExonération]
+```
