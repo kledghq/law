@@ -32,8 +32,9 @@ describe('accounts approval (C. com. L223-26, L223-27, L223-31, L225-100)', () =
     const written = (day: string) => Ccom_l223_27.consultationEcrite({ ...on(day), statutsLeStipulentIn: true, approbationDesComptesIn: true }).permise
     expect(written('2025-12-31')).toBe(true)
     expect(written('2023-12-31')).toBe(false)
-    // No wording of L223-27 held in 2013.
-    expect(textInForce(Ccom_l223_27, '2013-12-31')).toBeNull()
+    // Every wording of L223-27 since 21 September 2000: none before.
+    expect(written('2013-12-31')).toBe(false)
+    expect(textInForce(Ccom_l223_27, '2000-09-20')).toBeNull()
   })
   it('has the associé unique of an EURL approve without delegation, in a register', () => {
     const r = Ccom_l223_31.regimeApprobation(on('2025-12-31'))
@@ -44,7 +45,7 @@ describe('accounts approval (C. com. L223-26, L223-27, L223-31, L225-100)', () =
     const r = Ccom_l225_100.regimeApprobation(on('2025-12-31'))
     expect(r).toMatchObject({ applicable: true, assembleeGeneraleOrdinaire: true, presentesParLeConseil: true })
     expect(int(r.delaiMois)).toBe(6)
-    expect(textInForce(Ccom_l225_100, '2012-03-23')).toBeNull()
+    expect(textInForce(Ccom_l225_100, '2000-09-20')).toBeNull()
   })
 })
 
@@ -62,8 +63,9 @@ describe('accounts approval (C. com. L227-9)', () => {
     expect(r).toMatchObject({ formesStatutaires: true, registreDesDecisions: false })
     expect(textInForce(Ccom_l227_9, '2009-01-01')?.version).toBe('Ccoml2279_2009_01_01')
   })
-  it('has no rule before 2009', () => {
-    expect(textInForce(Ccom_l227_9, '2008-12-31')).toBeNull()
+  it('has no rule before 21 September 2000', () => {
+    expect(textInForce(Ccom_l227_9, '2008-12-31')?.version).toBe('Ccoml2279_2001_05_16')
+    expect(textInForce(Ccom_l227_9, '2000-09-20')).toBeNull()
   })
 })
 
