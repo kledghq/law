@@ -18,89 +18,97 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 37, 12, 37, 17, ["Code général des impôts, annexe IV, article 4 J"])
-const $P1 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 61, 12, 61, 22, ["Code général des impôts, annexe IV, article 4 J"])
-const $P2 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 62, 12, 62, 31, ["Code général des impôts, annexe IV, article 4 J"])
-const $P3 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 63, 12, 63, 26, ["Code général des impôts, annexe IV, article 4 J"])
-const $P4 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 64, 12, 64, 28, ["Code général des impôts, annexe IV, article 4 J"])
-const $P5 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 65, 12, 65, 24, ["Code général des impôts, annexe IV, article 4 J"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 66, 12, 66, 40, ["Code général des impôts, annexe IV, article 4 J"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 67, 12, 67, 25, ["Code général des impôts, annexe IV, article 4 J"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 68, 12, 68, 48, ["Code général des impôts, annexe IV, article 4 J"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 69, 12, 69, 27, ["Code général des impôts, annexe IV, article 4 J"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 70, 12, 70, 34, ["Code général des impôts, annexe IV, article 4 J"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 71, 12, 71, 32, ["Code général des impôts, annexe IV, article 4 J"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 72, 12, 72, 34, ["Code général des impôts, annexe IV, article 4 J"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 73, 12, 73, 30, ["Code général des impôts, annexe IV, article 4 J"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 74, 12, 74, 46, ["Code général des impôts, annexe IV, article 4 J"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 75, 12, 75, 31, ["Code général des impôts, annexe IV, article 4 J"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 76, 12, 76, 33, ["Code général des impôts, annexe IV, article 4 J"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 77, 12, 77, 25, ["Code général des impôts, annexe IV, article 4 J"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 85, 27, 85, 37, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 90, 22, 90, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 95, 22, 95, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 100, 22, 100, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 196, 5, 197, 57, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 198, 32, 198, 65, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 198, 37, 198, 42, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 202, 5, 202, 39, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 204, 5, 211, 58, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 204, 11, 204, 16, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 213, 5, 213, 43, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 214, 34, 214, 72, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 216, 5, 216, 43, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 217, 35, 217, 72, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P32 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 219, 5, 223, 33, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P33 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 219, 11, 219, 16, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P34 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 224, 37, 224, 74, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P35 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 226, 5, 230, 28, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P36 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 232, 5, 232, 78, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P37 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 232, 48, 232, 64, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P38 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 236, 5, 236, 58, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P39 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 238, 5, 239, 75, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P40 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 239, 21, 239, 37, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P41 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 241, 5, 241, 49, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P42 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 243, 5, 243, 72, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P43 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 245, 5, 245, 42, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P44 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 247, 5, 247, 55, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P45 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 249, 5, 252, 31, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
-const $P46 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 260, 12, 260, 17, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P47 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 264, 5, 265, 52, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P48 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 266, 3, 266, 40, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P49 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 272, 12, 272, 17, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P50 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 273, 12, 273, 25, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P51 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 274, 12, 274, 16, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P52 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 275, 12, 275, 25, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P53 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 276, 12, 276, 25, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P54 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 277, 12, 277, 18, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P55 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 278, 12, 278, 19, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P56 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 279, 12, 279, 20, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P57 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 280, 12, 280, 16, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P58 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 283, 27, 288, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P59 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 290, 35, 295, 57, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P60 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 296, 26, 301, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P61 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 303, 35, 314, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P62 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 315, 35, 326, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P63 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 327, 28, 332, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P64 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 333, 29, 338, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P65 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 339, 30, 344, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P66 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 345, 26, 352, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P67 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 353, 3, 353, 60, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P68 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 354, 3, 354, 44, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P69 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 355, 3, 355, 62, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P70 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 356, 3, 356, 42, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P71 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 357, 3, 357, 61, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P72 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 358, 3, 358, 53, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P73 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 359, 3, 359, 47, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P74 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 360, 3, 360, 53, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P75 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 361, 3, 361, 44, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P76 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 362, 3, 362, 44, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P77 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 363, 3, 363, 46, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P78 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 364, 3, 364, 64, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P79 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 365, 3, 365, 65, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P80 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 366, 3, 366, 39, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P81 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 367, 3, 367, 55, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
-const $P82 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 368, 3, 368, 31, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P0 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 39, 12, 39, 17, ["Code général des impôts, annexe IV, article 4 J"])
+const $P1 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 72, 12, 72, 28, ["Code général des impôts, annexe IV, article 4 J"])
+const $P2 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 73, 12, 73, 22, ["Code général des impôts, annexe IV, article 4 J"])
+const $P3 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 74, 12, 74, 22, ["Code général des impôts, annexe IV, article 4 J"])
+const $P4 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 75, 12, 75, 31, ["Code général des impôts, annexe IV, article 4 J"])
+const $P5 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 76, 12, 76, 26, ["Code général des impôts, annexe IV, article 4 J"])
+const $P6 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 77, 12, 77, 28, ["Code général des impôts, annexe IV, article 4 J"])
+const $P7 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 78, 12, 78, 24, ["Code général des impôts, annexe IV, article 4 J"])
+const $P8 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 79, 12, 79, 40, ["Code général des impôts, annexe IV, article 4 J"])
+const $P9 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 80, 12, 80, 25, ["Code général des impôts, annexe IV, article 4 J"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 81, 12, 81, 48, ["Code général des impôts, annexe IV, article 4 J"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 82, 12, 82, 27, ["Code général des impôts, annexe IV, article 4 J"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 83, 12, 83, 34, ["Code général des impôts, annexe IV, article 4 J"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 84, 12, 84, 32, ["Code général des impôts, annexe IV, article 4 J"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 85, 12, 85, 34, ["Code général des impôts, annexe IV, article 4 J"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 86, 12, 86, 30, ["Code général des impôts, annexe IV, article 4 J"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 87, 12, 87, 46, ["Code général des impôts, annexe IV, article 4 J"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 88, 12, 88, 31, ["Code général des impôts, annexe IV, article 4 J"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 89, 12, 89, 33, ["Code général des impôts, annexe IV, article 4 J"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 90, 12, 90, 25, ["Code général des impôts, annexe IV, article 4 J"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 98, 27, 98, 37, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 103, 22, 103, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 108, 22, 108, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 113, 22, 113, 41, ["Texte applicable", "Code général des impôts, annexe IV, article 4 J"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 209, 5, 210, 57, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 211, 32, 211, 65, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 211, 37, 211, 42, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 215, 5, 215, 39, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 217, 5, 224, 58, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 217, 11, 217, 16, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 226, 5, 226, 43, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 227, 34, 227, 72, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 229, 5, 229, 43, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 230, 35, 230, 72, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 232, 5, 236, 33, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 232, 11, 232, 16, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 237, 37, 237, 74, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 239, 5, 243, 28, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 245, 5, 251, 6, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 253, 5, 253, 78, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 257, 5, 257, 58, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 259, 5, 260, 75, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 262, 5, 262, 49, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 264, 5, 264, 72, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 266, 5, 266, 42, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 268, 5, 268, 55, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 270, 5, 273, 31, ["Version à compter du 2025-02-02", "Code général des impôts, annexe IV, article 4 J"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 281, 12, 281, 17, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 285, 5, 286, 52, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 287, 3, 287, 40, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 293, 12, 293, 17, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 294, 12, 294, 25, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 295, 12, 295, 16, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 296, 12, 296, 25, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 297, 12, 297, 25, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 298, 12, 298, 18, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 299, 12, 299, 19, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 300, 12, 300, 20, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 301, 12, 301, 16, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 304, 27, 309, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 311, 35, 316, 57, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 317, 26, 322, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 324, 35, 335, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 336, 35, 347, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 348, 28, 353, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 354, 29, 359, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 360, 30, 365, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 366, 26, 373, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 374, 3, 374, 60, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 375, 3, 375, 44, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 376, 3, 376, 62, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 377, 3, 377, 42, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P72 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 378, 3, 378, 61, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P73 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 379, 3, 379, 53, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P74 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 380, 3, 380, 47, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P75 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 381, 3, 381, 53, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P76 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 382, 3, 382, 44, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P77 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 383, 3, 383, 44, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P78 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 384, 3, 384, 46, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P79 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 385, 3, 385, 64, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P80 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 386, 3, 386, 65, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P81 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 387, 3, 387, 39, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P82 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 388, 3, 388, 55, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P83 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 389, 3, 389, 31, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P84 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 395, 12, 395, 13, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P85 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 400, 23, 411, 33, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P86 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 412, 3, 417, 55, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P87 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 412, 13, 417, 55, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P88 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 418, 3, 423, 70, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P89 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 418, 13, 423, 70, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
+const $P90 = R.pos("codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_1/chapitre_1/section_1/viii/article_4_j.catala_fr", 424, 3, 424, 49, ["Tests", "Code général des impôts, annexe IV, article 4 J"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -123,7 +131,15 @@ export interface Remuneration {
   readonly montant: R.Money;
 }
 
+export interface PersonneClassee {
+  readonly rang: R.Integer;
+  readonly montant: R.Money;
+  readonly place: R.Integer;
+}
+
 export interface ReleveDesFraisGeneraux {
+  readonly mieuxRemunerees: readonly (Remuneration)[];
+  readonly classement: readonly (PersonneClassee)[];
   readonly applicable: boolean;
   readonly nombreDePersonnes: R.Integer;
   readonly seuilEnsemble: R.Money;
@@ -159,6 +175,10 @@ export interface TestReleve {
   readonly gros: ReleveDesFraisGeneraux;
 }
 
+export interface TestClassement {
+  readonly r: ReleveDesFraisGeneraux;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -180,7 +200,10 @@ export interface TestAvantIn {
 export interface TestReleveIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82];
+export interface TestClassementIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -193,13 +216,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 2, 2)) >= 0)) {
-    texte11 = R.present([R.inj("Cgian44j2025_02_02", R.UNIT, 3), loc[21]] as const);
+    texte11 = R.present([R.inj("Cgian44j2025_02_02", R.UNIT, 3), loc[23]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 6, 12)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgian44j2021_06_12", R.UNIT, 2), loc[20]] as const);
+      texte1__1 = R.present([R.inj("Cgian44j2021_06_12", R.UNIT, 2), loc[22]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -210,7 +233,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2016, 6, 13)) >= 0)) {
-      texte1 = R.present([R.inj("Cgian44j2016_06_13", R.UNIT, 1), loc[19]] as const);
+      texte1 = R.present([R.inj("Cgian44j2016_06_13", R.UNIT, 1), loc[21]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -220,7 +243,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[18]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[20]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -256,8 +279,12 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   let nombreDePersonnes!: R.Integer;
   let nombreDePersonnes__1!: R.Integer;
   let nombreDePersonnes__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
-  let mieuxRemunerees!: R.Option<readonly [readonly (Remuneration)[], R.SourcePosition]>;
+  let mieuxRemunerees!: readonly (Remuneration)[];
   let mieuxRemunerees__1!: ((a0: Remuneration) => boolean);
+  let mieuxRemunerees__2!: R.Option<readonly [readonly (Remuneration)[], R.SourcePosition]>;
+  let classement!: readonly (PersonneClassee)[];
+  let classement__1!: ((a0: Remuneration) => PersonneClassee);
+  let classement__2!: R.Option<readonly [readonly (PersonneClassee)[], R.SourcePosition]>;
   let seuilEnsemble!: R.Money;
   let seuilEnsemble__1!: R.Money;
   let seuilEnsemble1!: Texte;
@@ -283,14 +310,12 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   let seuilReception__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let totalMieuxRemunerees!: R.Money;
   let totalMieuxRemunerees__1!: ((a0: Remuneration) => R.Money);
-  let totalMieuxRemunerees__2!: readonly (Remuneration)[];
-  let totalMieuxRemunerees__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let totalMieuxRemunerees__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let depassementEnsemble!: boolean;
   let depassementEnsemble__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let depassementIndividuel!: boolean;
   let depassementIndividuel__1!: ((a0: Remuneration) => boolean);
-  let depassementIndividuel__2!: readonly (Remuneration)[];
-  let depassementIndividuel__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let depassementIndividuel__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let depassementVoyage!: boolean;
   let depassementVoyage__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let depassementVehiculesEtImmeubles!: boolean;
@@ -311,9 +336,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   fraisDeReception = releveDesFraisGenerauxIn.fraisDeReceptionIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[22]] as const);
+  texte = R.present([result1.texte, loc[24]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -331,9 +356,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   else if (applicable1.tag === "Cgian44j2025_02_02") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[23]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[25]] as const);
   if (applicable__2.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[3]);
   }
   else if (applicable__2.tag === "Present") {
     arg = applicable__2.value;
@@ -344,9 +369,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   } else {
      nombreDePersonnes__1 = BigInt(5);
   }
-  nombreDePersonnes__2 = R.present([nombreDePersonnes__1, loc[25]] as const);
+  nombreDePersonnes__2 = R.present([nombreDePersonnes__1, loc[27]] as const);
   if (nombreDePersonnes__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[4]);
   }
   else if (nombreDePersonnes__2.tag === "Present") {
     arg = nombreDePersonnes__2.value;
@@ -359,9 +384,31 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
                          };
                          return (R.length(R.filter(mieuxRemunerees1, remunerations)) < nombreDePersonnes);
   };
-  mieuxRemunerees = R.present([R.filter(mieuxRemunerees__1, remunerations), loc[35]] as const);
+  mieuxRemunerees__2 = R.present([R.filter(mieuxRemunerees__1, remunerations), loc[37]] as const);
+  if (mieuxRemunerees__2.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (mieuxRemunerees__2.tag === "Present") {
+    arg = mieuxRemunerees__2.value;
+    mieuxRemunerees = arg[0];
+  }
+  classement__1 = (m__1: Remuneration): PersonneClassee => {
+                    let classement1!: ((a0: Remuneration) => boolean);
+                    classement1 = (n__1: Remuneration): boolean => {
+                                    return ((n__1.montant > m__1.montant) || ((n__1.montant === m__1.montant) && (n__1.rang < m__1.rang)));
+                    };
+                    return { rang: m__1.rang, montant: m__1.montant, place: (BigInt(1) + R.length(R.filter(classement1, remunerations))) };
+  };
+  classement__2 = R.present([R.map(classement__1, mieuxRemunerees), loc[38]] as const);
+  if (classement__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (classement__2.tag === "Present") {
+    arg = classement__2.value;
+    classement = arg[0];
+  }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -391,9 +438,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
        seuilEnsemble__1 = BigInt(27000000);
     }
   }
-  seuilEnsemble__2 = R.present([seuilEnsemble__1, loc[26]] as const);
+  seuilEnsemble__2 = R.present([seuilEnsemble__1, loc[28]] as const);
   if (seuilEnsemble__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[5]);
   }
   else if (seuilEnsemble__2.tag === "Present") {
     arg = seuilEnsemble__2.value;
@@ -404,9 +451,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   } else {
      seuilIndividuel__1 = BigInt(0);
   }
-  seuilIndividuel__2 = R.present([seuilIndividuel__1, loc[28]] as const);
+  seuilIndividuel__2 = R.present([seuilIndividuel__1, loc[30]] as const);
   if (seuilIndividuel__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[6]);
   }
   else if (seuilIndividuel__2.tag === "Present") {
     arg = seuilIndividuel__2.value;
@@ -417,9 +464,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   } else {
      seuilVoyage__1 = BigInt(0);
   }
-  seuilVoyage__2 = R.present([seuilVoyage__1, loc[29]] as const);
+  seuilVoyage__2 = R.present([seuilVoyage__1, loc[31]] as const);
   if (seuilVoyage__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[7]);
   }
   else if (seuilVoyage__2.tag === "Present") {
     arg = seuilVoyage__2.value;
@@ -430,9 +477,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   } else {
      seuilVehiculesEtImmeubles__1 = BigInt(0);
   }
-  seuilVehiculesEtImmeubles__2 = R.present([seuilVehiculesEtImmeubles__1, loc[30]] as const);
+  seuilVehiculesEtImmeubles__2 = R.present([seuilVehiculesEtImmeubles__1, loc[32]] as const);
   if (seuilVehiculesEtImmeubles__2.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[8]);
   }
   else if (seuilVehiculesEtImmeubles__2.tag === "Present") {
     arg = seuilVehiculesEtImmeubles__2.value;
@@ -443,16 +490,16 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   } else {
      seuilCadeaux__1 = BigInt(0);
   }
-  seuilCadeaux__2 = R.present([seuilCadeaux__1, loc[31]] as const);
+  seuilCadeaux__2 = R.present([seuilCadeaux__1, loc[33]] as const);
   if (seuilCadeaux__2.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[9]);
   }
   else if (seuilCadeaux__2.tag === "Present") {
     arg = seuilCadeaux__2.value;
     seuilCadeaux = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[35]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -470,9 +517,9 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   else if (valeurUnitaireObjetsPublicitaires1.tag === "Cgian44j2025_02_02") {
     valeurUnitaireObjetsPublicitaires__1 = BigInt(7300);
   }
-  valeurUnitaireObjetsPublicitaires__2 = R.present([valeurUnitaireObjetsPublicitaires__1, loc[32]] as const);
+  valeurUnitaireObjetsPublicitaires__2 = R.present([valeurUnitaireObjetsPublicitaires__1, loc[34]] as const);
   if (valeurUnitaireObjetsPublicitaires__2.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[10]);
   }
   else if (valeurUnitaireObjetsPublicitaires__2.tag === "Present") {
     arg = valeurUnitaireObjetsPublicitaires__2.value;
@@ -483,99 +530,85 @@ export function releveDesFraisGeneraux(releveDesFraisGenerauxIn: ReleveDesFraisG
   } else {
      seuilReception__1 = BigInt(0);
   }
-  seuilReception__2 = R.present([seuilReception__1, loc[34]] as const);
+  seuilReception__2 = R.present([seuilReception__1, loc[36]] as const);
   if (seuilReception__2.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[11]);
   }
   else if (seuilReception__2.tag === "Present") {
     arg = seuilReception__2.value;
     seuilReception = arg[0];
   }
-  totalMieuxRemunerees__1 = (m__1: Remuneration): R.Money => {
-                              return m__1.montant;
+  totalMieuxRemunerees__1 = (m__2: Remuneration): R.Money => {
+                              return m__2.montant;
   };
-  if (mieuxRemunerees.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+  totalMieuxRemunerees__2 = R.present([moneyFr.somme(R.map(totalMieuxRemunerees__1, mieuxRemunerees)), loc[39]] as const);
+  if (totalMieuxRemunerees__2.tag === "Absent") {
+    R.error("NoValue", loc[12]);
   }
-  else if (mieuxRemunerees.tag === "Present") {
-    arg = mieuxRemunerees.value;
-    totalMieuxRemunerees__2 = arg[0];
-  }
-  totalMieuxRemunerees__3 = R.present([moneyFr.somme(R.map(totalMieuxRemunerees__1, totalMieuxRemunerees__2)), loc[36]] as const);
-  if (totalMieuxRemunerees__3.tag === "Absent") {
-    R.error("NoValue", loc[10]);
-  }
-  else if (totalMieuxRemunerees__3.tag === "Present") {
-    arg = totalMieuxRemunerees__3.value;
+  else if (totalMieuxRemunerees__2.tag === "Present") {
+    arg = totalMieuxRemunerees__2.value;
     totalMieuxRemunerees = arg[0];
   }
-  depassementEnsemble__1 = R.present([(applicable && (totalMieuxRemunerees > seuilEnsemble)), loc[38]] as const);
+  depassementEnsemble__1 = R.present([(applicable && (totalMieuxRemunerees > seuilEnsemble)), loc[40]] as const);
   if (depassementEnsemble__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[13]);
   }
   else if (depassementEnsemble__1.tag === "Present") {
     arg = depassementEnsemble__1.value;
     depassementEnsemble = arg[0];
   }
-  depassementIndividuel__1 = (m__2: Remuneration): boolean => {
-                               return (m__2.montant > seuilIndividuel);
+  depassementIndividuel__1 = (m__3: Remuneration): boolean => {
+                               return (m__3.montant > seuilIndividuel);
   };
-  if (mieuxRemunerees.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+  depassementIndividuel__2 = R.present([(applicable && (R.find(depassementIndividuel__1, mieuxRemunerees).tag === "Present")), loc[41]] as const);
+  if (depassementIndividuel__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
   }
-  else if (mieuxRemunerees.tag === "Present") {
-    arg = mieuxRemunerees.value;
-    depassementIndividuel__2 = arg[0];
-  }
-  depassementIndividuel__3 = R.present([(applicable && (R.find(depassementIndividuel__1, depassementIndividuel__2).tag === "Present")), loc[39]] as const);
-  if (depassementIndividuel__3.tag === "Absent") {
-    R.error("NoValue", loc[12]);
-  }
-  else if (depassementIndividuel__3.tag === "Present") {
-    arg = depassementIndividuel__3.value;
+  else if (depassementIndividuel__2.tag === "Present") {
+    arg = depassementIndividuel__2.value;
     depassementIndividuel = arg[0];
   }
-  depassementVoyage__1 = R.present([(applicable && (fraisDeVoyage > seuilVoyage)), loc[41]] as const);
+  depassementVoyage__1 = R.present([(applicable && (fraisDeVoyage > seuilVoyage)), loc[42]] as const);
   if (depassementVoyage__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (depassementVoyage__1.tag === "Present") {
     arg = depassementVoyage__1.value;
     depassementVoyage = arg[0];
   }
-  depassementVehiculesEtImmeubles__1 = R.present([(applicable && (vehiculesEtImmeubles > seuilVehiculesEtImmeubles)), loc[42]] as const);
+  depassementVehiculesEtImmeubles__1 = R.present([(applicable && (vehiculesEtImmeubles > seuilVehiculesEtImmeubles)), loc[43]] as const);
   if (depassementVehiculesEtImmeubles__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[16]);
   }
   else if (depassementVehiculesEtImmeubles__1.tag === "Present") {
     arg = depassementVehiculesEtImmeubles__1.value;
     depassementVehiculesEtImmeubles = arg[0];
   }
-  depassementCadeaux__1 = R.present([(applicable && (cadeaux > seuilCadeaux)), loc[43]] as const);
+  depassementCadeaux__1 = R.present([(applicable && (cadeaux > seuilCadeaux)), loc[44]] as const);
   if (depassementCadeaux__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[17]);
   }
   else if (depassementCadeaux__1.tag === "Present") {
     arg = depassementCadeaux__1.value;
     depassementCadeaux = arg[0];
   }
-  depassementReception__1 = R.present([(applicable && (fraisDeReception > seuilReception)), loc[44]] as const);
+  depassementReception__1 = R.present([(applicable && (fraisDeReception > seuilReception)), loc[45]] as const);
   if (depassementReception__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[18]);
   }
   else if (depassementReception__1.tag === "Present") {
     arg = depassementReception__1.value;
     depassementReception = arg[0];
   }
-  releveRequis__1 = R.present([(entrepriseConcernee && (depassementEnsemble || (depassementIndividuel || (depassementVoyage || (depassementVehiculesEtImmeubles || (depassementCadeaux || depassementReception)))))), loc[45]] as const);
+  releveRequis__1 = R.present([(entrepriseConcernee && (depassementEnsemble || (depassementIndividuel || (depassementVoyage || (depassementVehiculesEtImmeubles || (depassementCadeaux || depassementReception)))))), loc[46]] as const);
   if (releveRequis__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[19]);
   }
   else if (releveRequis__1.tag === "Present") {
     arg = releveRequis__1.value;
     releveRequis = arg[0];
   }
-  return { applicable: applicable, nombreDePersonnes: nombreDePersonnes, seuilEnsemble: seuilEnsemble, seuilIndividuel: seuilIndividuel, seuilVoyage: seuilVoyage, seuilVehiculesEtImmeubles: seuilVehiculesEtImmeubles, seuilCadeaux: seuilCadeaux, valeurUnitaireObjetsPublicitaires: valeurUnitaireObjetsPublicitaires, seuilReception: seuilReception, totalMieuxRemunerees: totalMieuxRemunerees, depassementEnsemble: depassementEnsemble, depassementIndividuel: depassementIndividuel, depassementVoyage: depassementVoyage, depassementVehiculesEtImmeubles: depassementVehiculesEtImmeubles, depassementCadeaux: depassementCadeaux, depassementReception: depassementReception, releveRequis: releveRequis };
+  return { mieuxRemunerees: mieuxRemunerees, classement: classement, applicable: applicable, nombreDePersonnes: nombreDePersonnes, seuilEnsemble: seuilEnsemble, seuilIndividuel: seuilIndividuel, seuilVoyage: seuilVoyage, seuilVehiculesEtImmeubles: seuilVehiculesEtImmeubles, seuilCadeaux: seuilCadeaux, valeurUnitaireObjetsPublicitaires: valeurUnitaireObjetsPublicitaires, seuilReception: seuilReception, totalMieuxRemunerees: totalMieuxRemunerees, depassementEnsemble: depassementEnsemble, depassementIndividuel: depassementIndividuel, depassementVoyage: depassementVoyage, depassementVehiculesEtImmeubles: depassementVehiculesEtImmeubles, depassementCadeaux: depassementCadeaux, depassementReception: depassementReception, releveRequis: releveRequis };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -587,9 +620,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2016, 6, 12) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[47]] as const);
+  texte__1 = R.present([result1.texte, loc[48]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[47]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -609,7 +642,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[49]);
   }
   return { texte: texte };
 }
@@ -653,90 +686,90 @@ export function testReleve(testReleveIn: TestReleveIn): TestReleve {
   let result1__8!: ReleveDesFraisGeneraux;
   let gros__1!: R.Option<readonly [ReleveDesFraisGeneraux, R.SourcePosition]>;
   result = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2016, 6, 12), entrepriseConcerneeIn: true, effectifIn: BigInt(1), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(9000000) }], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
-  result1 = { applicable: result.applicable, nombreDePersonnes: result.nombreDePersonnes, seuilEnsemble: result.seuilEnsemble, seuilIndividuel: result.seuilIndividuel, seuilVoyage: result.seuilVoyage, seuilVehiculesEtImmeubles: result.seuilVehiculesEtImmeubles, seuilCadeaux: result.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result.valeurUnitaireObjetsPublicitaires, seuilReception: result.seuilReception, totalMieuxRemunerees: result.totalMieuxRemunerees, depassementEnsemble: result.depassementEnsemble, depassementIndividuel: result.depassementIndividuel, depassementVoyage: result.depassementVoyage, depassementVehiculesEtImmeubles: result.depassementVehiculesEtImmeubles, depassementCadeaux: result.depassementCadeaux, depassementReception: result.depassementReception, releveRequis: result.releveRequis };
-  avant__1 = R.present([result1, loc[58]] as const);
+  result1 = { mieuxRemunerees: result.mieuxRemunerees, classement: result.classement, applicable: result.applicable, nombreDePersonnes: result.nombreDePersonnes, seuilEnsemble: result.seuilEnsemble, seuilIndividuel: result.seuilIndividuel, seuilVoyage: result.seuilVoyage, seuilVehiculesEtImmeubles: result.seuilVehiculesEtImmeubles, seuilCadeaux: result.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result.valeurUnitaireObjetsPublicitaires, seuilReception: result.seuilReception, totalMieuxRemunerees: result.totalMieuxRemunerees, depassementEnsemble: result.depassementEnsemble, depassementIndividuel: result.depassementIndividuel, depassementVoyage: result.depassementVoyage, depassementVehiculesEtImmeubles: result.depassementVehiculesEtImmeubles, depassementCadeaux: result.depassementCadeaux, depassementReception: result.depassementReception, releveRequis: result.releveRequis };
+  avant__1 = R.present([result1, loc[59]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[50]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
     avant = arg[0];
   }
   result__1 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2026, 12, 31), entrepriseConcerneeIn: true, effectifIn: BigInt(0), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(5000000) }], fraisDeVoyageIn: BigInt(1500000), vehiculesEtImmeublesIn: BigInt(3000000), cadeauxIn: BigInt(300000), fraisDeReceptionIn: BigInt(610000) });
-  result1__1 = { applicable: result__1.applicable, nombreDePersonnes: result__1.nombreDePersonnes, seuilEnsemble: result__1.seuilEnsemble, seuilIndividuel: result__1.seuilIndividuel, seuilVoyage: result__1.seuilVoyage, seuilVehiculesEtImmeubles: result__1.seuilVehiculesEtImmeubles, seuilCadeaux: result__1.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__1.valeurUnitaireObjetsPublicitaires, seuilReception: result__1.seuilReception, totalMieuxRemunerees: result__1.totalMieuxRemunerees, depassementEnsemble: result__1.depassementEnsemble, depassementIndividuel: result__1.depassementIndividuel, depassementVoyage: result__1.depassementVoyage, depassementVehiculesEtImmeubles: result__1.depassementVehiculesEtImmeubles, depassementCadeaux: result__1.depassementCadeaux, depassementReception: result__1.depassementReception, releveRequis: result__1.releveRequis };
-  sasuAuSeuil__1 = R.present([result1__1, loc[59]] as const);
+  result1__1 = { mieuxRemunerees: result__1.mieuxRemunerees, classement: result__1.classement, applicable: result__1.applicable, nombreDePersonnes: result__1.nombreDePersonnes, seuilEnsemble: result__1.seuilEnsemble, seuilIndividuel: result__1.seuilIndividuel, seuilVoyage: result__1.seuilVoyage, seuilVehiculesEtImmeubles: result__1.seuilVehiculesEtImmeubles, seuilCadeaux: result__1.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__1.valeurUnitaireObjetsPublicitaires, seuilReception: result__1.seuilReception, totalMieuxRemunerees: result__1.totalMieuxRemunerees, depassementEnsemble: result__1.depassementEnsemble, depassementIndividuel: result__1.depassementIndividuel, depassementVoyage: result__1.depassementVoyage, depassementVehiculesEtImmeubles: result__1.depassementVehiculesEtImmeubles, depassementCadeaux: result__1.depassementCadeaux, depassementReception: result__1.depassementReception, releveRequis: result__1.releveRequis };
+  sasuAuSeuil__1 = R.present([result1__1, loc[60]] as const);
   if (sasuAuSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[50]);
+    R.error("NoValue", loc[51]);
   }
   else if (sasuAuSeuil__1.tag === "Present") {
     arg = sasuAuSeuil__1.value;
     sasuAuSeuil = arg[0];
   }
   result__2 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2026, 12, 31), entrepriseConcerneeIn: true, effectifIn: BigInt(0), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(5000001) }], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
-  result1__2 = { applicable: result__2.applicable, nombreDePersonnes: result__2.nombreDePersonnes, seuilEnsemble: result__2.seuilEnsemble, seuilIndividuel: result__2.seuilIndividuel, seuilVoyage: result__2.seuilVoyage, seuilVehiculesEtImmeubles: result__2.seuilVehiculesEtImmeubles, seuilCadeaux: result__2.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__2.valeurUnitaireObjetsPublicitaires, seuilReception: result__2.seuilReception, totalMieuxRemunerees: result__2.totalMieuxRemunerees, depassementEnsemble: result__2.depassementEnsemble, depassementIndividuel: result__2.depassementIndividuel, depassementVoyage: result__2.depassementVoyage, depassementVehiculesEtImmeubles: result__2.depassementVehiculesEtImmeubles, depassementCadeaux: result__2.depassementCadeaux, depassementReception: result__2.depassementReception, releveRequis: result__2.releveRequis };
-  sasu__1 = R.present([result1__2, loc[60]] as const);
+  result1__2 = { mieuxRemunerees: result__2.mieuxRemunerees, classement: result__2.classement, applicable: result__2.applicable, nombreDePersonnes: result__2.nombreDePersonnes, seuilEnsemble: result__2.seuilEnsemble, seuilIndividuel: result__2.seuilIndividuel, seuilVoyage: result__2.seuilVoyage, seuilVehiculesEtImmeubles: result__2.seuilVehiculesEtImmeubles, seuilCadeaux: result__2.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__2.valeurUnitaireObjetsPublicitaires, seuilReception: result__2.seuilReception, totalMieuxRemunerees: result__2.totalMieuxRemunerees, depassementEnsemble: result__2.depassementEnsemble, depassementIndividuel: result__2.depassementIndividuel, depassementVoyage: result__2.depassementVoyage, depassementVehiculesEtImmeubles: result__2.depassementVehiculesEtImmeubles, depassementCadeaux: result__2.depassementCadeaux, depassementReception: result__2.depassementReception, releveRequis: result__2.releveRequis };
+  sasu__1 = R.present([result1__2, loc[61]] as const);
   if (sasu__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[52]);
   }
   else if (sasu__1.tag === "Present") {
     arg = sasu__1.value;
     sasu = arg[0];
   }
   result__3 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2025, 2, 1), entrepriseConcerneeIn: true, effectifIn: BigInt(6), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(4500000) }, { rang: BigInt(1), montant: BigInt(4500000) }, { rang: BigInt(2), montant: BigInt(4500000) }, { rang: BigInt(3), montant: BigInt(4500000) }, { rang: BigInt(4), montant: BigInt(4500000) }, { rang: BigInt(5), montant: BigInt(4500000) }], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
-  result1__3 = { applicable: result__3.applicable, nombreDePersonnes: result__3.nombreDePersonnes, seuilEnsemble: result__3.seuilEnsemble, seuilIndividuel: result__3.seuilIndividuel, seuilVoyage: result__3.seuilVoyage, seuilVehiculesEtImmeubles: result__3.seuilVehiculesEtImmeubles, seuilCadeaux: result__3.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__3.valeurUnitaireObjetsPublicitaires, seuilReception: result__3.seuilReception, totalMieuxRemunerees: result__3.totalMieuxRemunerees, depassementEnsemble: result__3.depassementEnsemble, depassementIndividuel: result__3.depassementIndividuel, depassementVoyage: result__3.depassementVoyage, depassementVehiculesEtImmeubles: result__3.depassementVehiculesEtImmeubles, depassementCadeaux: result__3.depassementCadeaux, depassementReception: result__3.depassementReception, releveRequis: result__3.releveRequis };
-  ensemble2024__1 = R.present([result1__3, loc[61]] as const);
+  result1__3 = { mieuxRemunerees: result__3.mieuxRemunerees, classement: result__3.classement, applicable: result__3.applicable, nombreDePersonnes: result__3.nombreDePersonnes, seuilEnsemble: result__3.seuilEnsemble, seuilIndividuel: result__3.seuilIndividuel, seuilVoyage: result__3.seuilVoyage, seuilVehiculesEtImmeubles: result__3.seuilVehiculesEtImmeubles, seuilCadeaux: result__3.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__3.valeurUnitaireObjetsPublicitaires, seuilReception: result__3.seuilReception, totalMieuxRemunerees: result__3.totalMieuxRemunerees, depassementEnsemble: result__3.depassementEnsemble, depassementIndividuel: result__3.depassementIndividuel, depassementVoyage: result__3.depassementVoyage, depassementVehiculesEtImmeubles: result__3.depassementVehiculesEtImmeubles, depassementCadeaux: result__3.depassementCadeaux, depassementReception: result__3.depassementReception, releveRequis: result__3.releveRequis };
+  ensemble2024__1 = R.present([result1__3, loc[62]] as const);
   if (ensemble2024__1.tag === "Absent") {
-    R.error("NoValue", loc[52]);
+    R.error("NoValue", loc[53]);
   }
   else if (ensemble2024__1.tag === "Present") {
     arg = ensemble2024__1.value;
     ensemble2024 = arg[0];
   }
   result__4 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2025, 2, 2), entrepriseConcerneeIn: true, effectifIn: BigInt(6), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(4500000) }, { rang: BigInt(1), montant: BigInt(4500000) }, { rang: BigInt(2), montant: BigInt(4500000) }, { rang: BigInt(3), montant: BigInt(4500000) }, { rang: BigInt(4), montant: BigInt(4500000) }, { rang: BigInt(5), montant: BigInt(4500000) }], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
-  result1__4 = { applicable: result__4.applicable, nombreDePersonnes: result__4.nombreDePersonnes, seuilEnsemble: result__4.seuilEnsemble, seuilIndividuel: result__4.seuilIndividuel, seuilVoyage: result__4.seuilVoyage, seuilVehiculesEtImmeubles: result__4.seuilVehiculesEtImmeubles, seuilCadeaux: result__4.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__4.valeurUnitaireObjetsPublicitaires, seuilReception: result__4.seuilReception, totalMieuxRemunerees: result__4.totalMieuxRemunerees, depassementEnsemble: result__4.depassementEnsemble, depassementIndividuel: result__4.depassementIndividuel, depassementVoyage: result__4.depassementVoyage, depassementVehiculesEtImmeubles: result__4.depassementVehiculesEtImmeubles, depassementCadeaux: result__4.depassementCadeaux, depassementReception: result__4.depassementReception, releveRequis: result__4.releveRequis };
-  ensemble2025__1 = R.present([result1__4, loc[62]] as const);
+  result1__4 = { mieuxRemunerees: result__4.mieuxRemunerees, classement: result__4.classement, applicable: result__4.applicable, nombreDePersonnes: result__4.nombreDePersonnes, seuilEnsemble: result__4.seuilEnsemble, seuilIndividuel: result__4.seuilIndividuel, seuilVoyage: result__4.seuilVoyage, seuilVehiculesEtImmeubles: result__4.seuilVehiculesEtImmeubles, seuilCadeaux: result__4.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__4.valeurUnitaireObjetsPublicitaires, seuilReception: result__4.seuilReception, totalMieuxRemunerees: result__4.totalMieuxRemunerees, depassementEnsemble: result__4.depassementEnsemble, depassementIndividuel: result__4.depassementIndividuel, depassementVoyage: result__4.depassementVoyage, depassementVehiculesEtImmeubles: result__4.depassementVehiculesEtImmeubles, depassementCadeaux: result__4.depassementCadeaux, depassementReception: result__4.depassementReception, releveRequis: result__4.releveRequis };
+  ensemble2025__1 = R.present([result1__4, loc[63]] as const);
   if (ensemble2025__1.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[54]);
   }
   else if (ensemble2025__1.tag === "Present") {
     arg = ensemble2025__1.value;
     ensemble2025 = arg[0];
   }
   result__5 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2026, 12, 31), entrepriseConcerneeIn: true, effectifIn: BigInt(201), remunerationsIn: [], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
-  result1__5 = { applicable: result__5.applicable, nombreDePersonnes: result__5.nombreDePersonnes, seuilEnsemble: result__5.seuilEnsemble, seuilIndividuel: result__5.seuilIndividuel, seuilVoyage: result__5.seuilVoyage, seuilVehiculesEtImmeubles: result__5.seuilVehiculesEtImmeubles, seuilCadeaux: result__5.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__5.valeurUnitaireObjetsPublicitaires, seuilReception: result__5.seuilReception, totalMieuxRemunerees: result__5.totalMieuxRemunerees, depassementEnsemble: result__5.depassementEnsemble, depassementIndividuel: result__5.depassementIndividuel, depassementVoyage: result__5.depassementVoyage, depassementVehiculesEtImmeubles: result__5.depassementVehiculesEtImmeubles, depassementCadeaux: result__5.depassementCadeaux, depassementReception: result__5.depassementReception, releveRequis: result__5.releveRequis };
-  grande__1 = R.present([result1__5, loc[63]] as const);
+  result1__5 = { mieuxRemunerees: result__5.mieuxRemunerees, classement: result__5.classement, applicable: result__5.applicable, nombreDePersonnes: result__5.nombreDePersonnes, seuilEnsemble: result__5.seuilEnsemble, seuilIndividuel: result__5.seuilIndividuel, seuilVoyage: result__5.seuilVoyage, seuilVehiculesEtImmeubles: result__5.seuilVehiculesEtImmeubles, seuilCadeaux: result__5.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__5.valeurUnitaireObjetsPublicitaires, seuilReception: result__5.seuilReception, totalMieuxRemunerees: result__5.totalMieuxRemunerees, depassementEnsemble: result__5.depassementEnsemble, depassementIndividuel: result__5.depassementIndividuel, depassementVoyage: result__5.depassementVoyage, depassementVehiculesEtImmeubles: result__5.depassementVehiculesEtImmeubles, depassementCadeaux: result__5.depassementCadeaux, depassementReception: result__5.depassementReception, releveRequis: result__5.releveRequis };
+  grande__1 = R.present([result1__5, loc[64]] as const);
   if (grande__1.tag === "Absent") {
-    R.error("NoValue", loc[54]);
+    R.error("NoValue", loc[55]);
   }
   else if (grande__1.tag === "Present") {
     arg = grande__1.value;
     grande = arg[0];
   }
   result__6 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2021, 6, 11), entrepriseConcerneeIn: true, effectifIn: BigInt(3), remunerationsIn: [], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(300001), fraisDeReceptionIn: BigInt(0) });
-  result1__6 = { applicable: result__6.applicable, nombreDePersonnes: result__6.nombreDePersonnes, seuilEnsemble: result__6.seuilEnsemble, seuilIndividuel: result__6.seuilIndividuel, seuilVoyage: result__6.seuilVoyage, seuilVehiculesEtImmeubles: result__6.seuilVehiculesEtImmeubles, seuilCadeaux: result__6.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__6.valeurUnitaireObjetsPublicitaires, seuilReception: result__6.seuilReception, totalMieuxRemunerees: result__6.totalMieuxRemunerees, depassementEnsemble: result__6.depassementEnsemble, depassementIndividuel: result__6.depassementIndividuel, depassementVoyage: result__6.depassementVoyage, depassementVehiculesEtImmeubles: result__6.depassementVehiculesEtImmeubles, depassementCadeaux: result__6.depassementCadeaux, depassementReception: result__6.depassementReception, releveRequis: result__6.releveRequis };
-  cadeaux__1 = R.present([result1__6, loc[64]] as const);
+  result1__6 = { mieuxRemunerees: result__6.mieuxRemunerees, classement: result__6.classement, applicable: result__6.applicable, nombreDePersonnes: result__6.nombreDePersonnes, seuilEnsemble: result__6.seuilEnsemble, seuilIndividuel: result__6.seuilIndividuel, seuilVoyage: result__6.seuilVoyage, seuilVehiculesEtImmeubles: result__6.seuilVehiculesEtImmeubles, seuilCadeaux: result__6.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__6.valeurUnitaireObjetsPublicitaires, seuilReception: result__6.seuilReception, totalMieuxRemunerees: result__6.totalMieuxRemunerees, depassementEnsemble: result__6.depassementEnsemble, depassementIndividuel: result__6.depassementIndividuel, depassementVoyage: result__6.depassementVoyage, depassementVehiculesEtImmeubles: result__6.depassementVehiculesEtImmeubles, depassementCadeaux: result__6.depassementCadeaux, depassementReception: result__6.depassementReception, releveRequis: result__6.releveRequis };
+  cadeaux__1 = R.present([result1__6, loc[65]] as const);
   if (cadeaux__1.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[56]);
   }
   else if (cadeaux__1.tag === "Present") {
     arg = cadeaux__1.value;
     cadeaux = arg[0];
   }
   result__7 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2026, 12, 31), entrepriseConcerneeIn: false, effectifIn: BigInt(0), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(9000000) }], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
-  result1__7 = { applicable: result__7.applicable, nombreDePersonnes: result__7.nombreDePersonnes, seuilEnsemble: result__7.seuilEnsemble, seuilIndividuel: result__7.seuilIndividuel, seuilVoyage: result__7.seuilVoyage, seuilVehiculesEtImmeubles: result__7.seuilVehiculesEtImmeubles, seuilCadeaux: result__7.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__7.valeurUnitaireObjetsPublicitaires, seuilReception: result__7.seuilReception, totalMieuxRemunerees: result__7.totalMieuxRemunerees, depassementEnsemble: result__7.depassementEnsemble, depassementIndividuel: result__7.depassementIndividuel, depassementVoyage: result__7.depassementVoyage, depassementVehiculesEtImmeubles: result__7.depassementVehiculesEtImmeubles, depassementCadeaux: result__7.depassementCadeaux, depassementReception: result__7.depassementReception, releveRequis: result__7.releveRequis };
-  irMicro__1 = R.present([result1__7, loc[65]] as const);
+  result1__7 = { mieuxRemunerees: result__7.mieuxRemunerees, classement: result__7.classement, applicable: result__7.applicable, nombreDePersonnes: result__7.nombreDePersonnes, seuilEnsemble: result__7.seuilEnsemble, seuilIndividuel: result__7.seuilIndividuel, seuilVoyage: result__7.seuilVoyage, seuilVehiculesEtImmeubles: result__7.seuilVehiculesEtImmeubles, seuilCadeaux: result__7.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__7.valeurUnitaireObjetsPublicitaires, seuilReception: result__7.seuilReception, totalMieuxRemunerees: result__7.totalMieuxRemunerees, depassementEnsemble: result__7.depassementEnsemble, depassementIndividuel: result__7.depassementIndividuel, depassementVoyage: result__7.depassementVoyage, depassementVehiculesEtImmeubles: result__7.depassementVehiculesEtImmeubles, depassementCadeaux: result__7.depassementCadeaux, depassementReception: result__7.depassementReception, releveRequis: result__7.releveRequis };
+  irMicro__1 = R.present([result1__7, loc[66]] as const);
   if (irMicro__1.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[57]);
   }
   else if (irMicro__1.tag === "Present") {
     arg = irMicro__1.value;
     irMicro = arg[0];
   }
   result__8 = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2026, 12, 31), entrepriseConcerneeIn: true, effectifIn: BigInt(10), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(2500000000) }, { rang: BigInt(1), montant: BigInt(100) }], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
-  result1__8 = { applicable: result__8.applicable, nombreDePersonnes: result__8.nombreDePersonnes, seuilEnsemble: result__8.seuilEnsemble, seuilIndividuel: result__8.seuilIndividuel, seuilVoyage: result__8.seuilVoyage, seuilVehiculesEtImmeubles: result__8.seuilVehiculesEtImmeubles, seuilCadeaux: result__8.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__8.valeurUnitaireObjetsPublicitaires, seuilReception: result__8.seuilReception, totalMieuxRemunerees: result__8.totalMieuxRemunerees, depassementEnsemble: result__8.depassementEnsemble, depassementIndividuel: result__8.depassementIndividuel, depassementVoyage: result__8.depassementVoyage, depassementVehiculesEtImmeubles: result__8.depassementVehiculesEtImmeubles, depassementCadeaux: result__8.depassementCadeaux, depassementReception: result__8.depassementReception, releveRequis: result__8.releveRequis };
-  gros__1 = R.present([result1__8, loc[66]] as const);
+  result1__8 = { mieuxRemunerees: result__8.mieuxRemunerees, classement: result__8.classement, applicable: result__8.applicable, nombreDePersonnes: result__8.nombreDePersonnes, seuilEnsemble: result__8.seuilEnsemble, seuilIndividuel: result__8.seuilIndividuel, seuilVoyage: result__8.seuilVoyage, seuilVehiculesEtImmeubles: result__8.seuilVehiculesEtImmeubles, seuilCadeaux: result__8.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result__8.valeurUnitaireObjetsPublicitaires, seuilReception: result__8.seuilReception, totalMieuxRemunerees: result__8.totalMieuxRemunerees, depassementEnsemble: result__8.depassementEnsemble, depassementIndividuel: result__8.depassementIndividuel, depassementVoyage: result__8.depassementVoyage, depassementVehiculesEtImmeubles: result__8.depassementVehiculesEtImmeubles, depassementCadeaux: result__8.depassementCadeaux, depassementReception: result__8.depassementReception, releveRequis: result__8.releveRequis };
+  gros__1 = R.present([result1__8, loc[67]] as const);
   if (gros__1.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[58]);
   }
   else if (gros__1.tag === "Present") {
     arg = gros__1.value;
@@ -744,69 +777,100 @@ export function testReleve(testReleveIn: TestReleveIn): TestReleve {
   }
   if ((!((!avant.applicable) && (!avant.releveRequis)))) {
     avant;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[68]);
   }
   if ((!(!sasuAuSeuil.releveRequis))) {
     sasuAuSeuil;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[69]);
   }
   if ((!(sasu.depassementIndividuel && sasu.releveRequis))) {
     sasu;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[70]);
   }
   if ((!(!sasu.depassementEnsemble))) {
     sasu;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[71]);
   }
   if ((!(ensemble2024.totalMieuxRemunerees === BigInt(22500000)))) {
     ensemble2024;
-    R.error("AssertionFailed", loc[71]);
+    R.error("AssertionFailed", loc[72]);
   }
   if ((!(ensemble2024.seuilEnsemble === BigInt(15000000)))) {
     ensemble2024;
-    R.error("AssertionFailed", loc[72]);
+    R.error("AssertionFailed", loc[73]);
   }
   if ((!ensemble2024.depassementEnsemble)) {
     ensemble2024;
-    R.error("AssertionFailed", loc[73]);
+    R.error("AssertionFailed", loc[74]);
   }
   if ((!(ensemble2025.seuilEnsemble === BigInt(27000000)))) {
     ensemble2025;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(!ensemble2025.releveRequis))) {
     ensemble2025;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(grande.nombreDePersonnes === BigInt(10)))) {
     grande;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!(grande.seuilEnsemble === BigInt(54000000)))) {
     grande;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[78]);
   }
   if ((!(cadeaux.valeurUnitaireObjetsPublicitaires === BigInt(6900)))) {
     cadeaux;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[79]);
   }
   if ((!(cadeaux.depassementCadeaux && cadeaux.releveRequis))) {
     cadeaux;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(!irMicro.releveRequis))) {
     irMicro;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!(gros.totalMieuxRemunerees === BigInt(2500000100)))) {
     gros;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!gros.releveRequis)) {
     gros;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[83]);
   }
   return { avant: avant, sasuAuSeuil: sasuAuSeuil, sasu: sasu, ensemble2024: ensemble2024, ensemble2025: ensemble2025, grande: grande, cadeaux: cadeaux, irMicro: irMicro, gros: gros };
+}
+
+export function testClassement(testClassementIn: TestClassementIn): TestClassement {
+  let r!: ReleveDesFraisGeneraux;
+  let result!: ReleveDesFraisGeneraux;
+  let result1!: ReleveDesFraisGeneraux;
+  let r__1!: R.Option<readonly [ReleveDesFraisGeneraux, R.SourcePosition]>;
+  let arg!: readonly [ReleveDesFraisGeneraux, R.SourcePosition];
+  result = releveDesFraisGeneraux({ dateAppreciationIn: R.date(2024, 12, 31), entrepriseConcerneeIn: true, effectifIn: BigInt(6), remunerationsIn: [{ rang: BigInt(0), montant: BigInt(3000000) }, { rang: BigInt(1), montant: BigInt(5000000) }, { rang: BigInt(2), montant: BigInt(3000000) }, { rang: BigInt(3), montant: BigInt(1000000) }, { rang: BigInt(4), montant: BigInt(2000000) }, { rang: BigInt(5), montant: BigInt(500000) }], fraisDeVoyageIn: BigInt(0), vehiculesEtImmeublesIn: BigInt(0), cadeauxIn: BigInt(0), fraisDeReceptionIn: BigInt(0) });
+  result1 = { mieuxRemunerees: result.mieuxRemunerees, classement: result.classement, applicable: result.applicable, nombreDePersonnes: result.nombreDePersonnes, seuilEnsemble: result.seuilEnsemble, seuilIndividuel: result.seuilIndividuel, seuilVoyage: result.seuilVoyage, seuilVehiculesEtImmeubles: result.seuilVehiculesEtImmeubles, seuilCadeaux: result.seuilCadeaux, valeurUnitaireObjetsPublicitaires: result.valeurUnitaireObjetsPublicitaires, seuilReception: result.seuilReception, totalMieuxRemunerees: result.totalMieuxRemunerees, depassementEnsemble: result.depassementEnsemble, depassementIndividuel: result.depassementIndividuel, depassementVoyage: result.depassementVoyage, depassementVehiculesEtImmeubles: result.depassementVehiculesEtImmeubles, depassementCadeaux: result.depassementCadeaux, depassementReception: result.depassementReception, releveRequis: result.releveRequis };
+  r__1 = R.present([result1, loc[85]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[87], r.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(3000000) }, { rang: BigInt(1), montant: BigInt(5000000) }, { rang: BigInt(2), montant: BigInt(3000000) }, { rang: BigInt(3), montant: BigInt(1000000) }, { rang: BigInt(4), montant: BigInt(2000000) }]))) {
+    r;
+    R.error("AssertionFailed", loc[86]);
+  }
+  if ((!R.eq(loc[89], r.classement, [{ rang: BigInt(0), montant: BigInt(3000000), place: BigInt(2) }, { rang: BigInt(1), montant: BigInt(5000000), place: BigInt(1) }, { rang: BigInt(2), montant: BigInt(3000000), place: BigInt(3) }, { rang: BigInt(3), montant: BigInt(1000000), place: BigInt(5) }, { rang: BigInt(4), montant: BigInt(2000000), place: BigInt(4) }]))) {
+    r;
+    R.error("AssertionFailed", loc[88]);
+  }
+  if ((!(r.totalMieuxRemunerees === BigInt(14000000)))) {
+    r;
+    R.error("AssertionFailed", loc[90]);
+  }
+  return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -815,9 +879,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[46], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[47], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[46], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -826,620 +890,775 @@ export const __tests: Record<string, () => unknown> = {
     let testReleve1!: TestReleve;
     let testReleveTest!: TestReleve;
     testReleve1 = testReleve({  });
+    if ((!R.eq(loc[1], testReleve1.avant.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(9000000) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.avant.classement, [{ rang: BigInt(0), montant: BigInt(9000000), place: BigInt(1) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testReleve1.avant.applicable === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.seuilEnsemble === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.seuilIndividuel === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.seuilVoyage === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.seuilVehiculesEtImmeubles === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.seuilCadeaux === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.valeurUnitaireObjetsPublicitaires === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.seuilReception === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.totalMieuxRemunerees === BigInt(9000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.depassementEnsemble === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.depassementIndividuel === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.avant.releveRequis === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.sasuAuSeuil.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(5000000) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.sasuAuSeuil.classement, [{ rang: BigInt(0), montant: BigInt(5000000), place: BigInt(1) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.seuilEnsemble === BigInt(27000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.totalMieuxRemunerees === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.depassementEnsemble === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.depassementIndividuel === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasuAuSeuil.releveRequis === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.sasu.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(5000001) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.sasu.classement, [{ rang: BigInt(0), montant: BigInt(5000001), place: BigInt(1) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.seuilEnsemble === BigInt(27000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.totalMieuxRemunerees === BigInt(5000001)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.depassementEnsemble === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.depassementIndividuel === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.sasu.releveRequis === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.ensemble2024.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(4500000) }, { rang: BigInt(1), montant: BigInt(4500000) }, { rang: BigInt(2), montant: BigInt(4500000) }, { rang: BigInt(3), montant: BigInt(4500000) }, { rang: BigInt(4), montant: BigInt(4500000) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.ensemble2024.classement, [{ rang: BigInt(0), montant: BigInt(4500000), place: BigInt(1) }, { rang: BigInt(1), montant: BigInt(4500000), place: BigInt(2) }, { rang: BigInt(2), montant: BigInt(4500000), place: BigInt(3) }, { rang: BigInt(3), montant: BigInt(4500000), place: BigInt(4) }, { rang: BigInt(4), montant: BigInt(4500000), place: BigInt(5) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.seuilEnsemble === BigInt(15000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.totalMieuxRemunerees === BigInt(22500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.depassementEnsemble === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.depassementIndividuel === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2024.releveRequis === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.ensemble2025.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(4500000) }, { rang: BigInt(1), montant: BigInt(4500000) }, { rang: BigInt(2), montant: BigInt(4500000) }, { rang: BigInt(3), montant: BigInt(4500000) }, { rang: BigInt(4), montant: BigInt(4500000) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.ensemble2025.classement, [{ rang: BigInt(0), montant: BigInt(4500000), place: BigInt(1) }, { rang: BigInt(1), montant: BigInt(4500000), place: BigInt(2) }, { rang: BigInt(2), montant: BigInt(4500000), place: BigInt(3) }, { rang: BigInt(3), montant: BigInt(4500000), place: BigInt(4) }, { rang: BigInt(4), montant: BigInt(4500000), place: BigInt(5) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.seuilEnsemble === BigInt(27000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.totalMieuxRemunerees === BigInt(22500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.depassementEnsemble === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.depassementIndividuel === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.ensemble2025.releveRequis === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.grande.mieuxRemunerees, []))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.grande.classement, []))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.nombreDePersonnes === BigInt(10)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.seuilEnsemble === BigInt(54000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.totalMieuxRemunerees === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.depassementEnsemble === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.depassementIndividuel === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.grande.releveRequis === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.cadeaux.mieuxRemunerees, []))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.cadeaux.classement, []))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.seuilEnsemble === BigInt(15000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.valeurUnitaireObjetsPublicitaires === BigInt(6900)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.totalMieuxRemunerees === BigInt(0)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.depassementEnsemble === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.depassementIndividuel === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.depassementCadeaux === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.cadeaux.releveRequis === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.irMicro.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(9000000) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.irMicro.classement, [{ rang: BigInt(0), montant: BigInt(9000000), place: BigInt(1) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.seuilEnsemble === BigInt(27000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.totalMieuxRemunerees === BigInt(9000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.depassementEnsemble === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.depassementIndividuel === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.irMicro.releveRequis === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testReleve1.gros.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(2500000000) }, { rang: BigInt(1), montant: BigInt(100) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testReleve1.gros.classement, [{ rang: BigInt(0), montant: BigInt(2500000000), place: BigInt(1) }, { rang: BigInt(1), montant: BigInt(100), place: BigInt(2) }]))) {
+      testReleve1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.applicable === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[1], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.nombreDePersonnes === BigInt(5)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[2], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.seuilEnsemble === BigInt(27000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[3], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.seuilIndividuel === BigInt(5000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[4], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.seuilVoyage === BigInt(1500000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[5], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[6], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.seuilCadeaux === BigInt(300000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[7], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[8], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.seuilReception === BigInt(610000)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[9], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.totalMieuxRemunerees === BigInt(2500000100)))) {
       testReleve1;
-      R.error("AssertionFailed", loc[10], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.depassementEnsemble === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[11], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.depassementIndividuel === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[12], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.depassementVoyage === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.depassementVehiculesEtImmeubles === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.depassementCadeaux === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.depassementReception === false))) {
       testReleve1;
-      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
     }
     if ((!(testReleve1.gros.releveRequis === true))) {
       testReleve1;
-      R.error("AssertionFailed", loc[17], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
     }
     testReleveTest = testReleve1;
     return testReleveTest;
+  },
+  "TestClassement": () => {
+    let testClassement1!: TestClassement;
+    let testClassementTest!: TestClassement;
+    testClassement1 = testClassement({  });
+    if ((!R.eq(loc[1], testClassement1.r.mieuxRemunerees, [{ rang: BigInt(0), montant: BigInt(3000000) }, { rang: BigInt(1), montant: BigInt(5000000) }, { rang: BigInt(2), montant: BigInt(3000000) }, { rang: BigInt(3), montant: BigInt(1000000) }, { rang: BigInt(4), montant: BigInt(2000000) }]))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[1], "Automatic test for mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testClassement1.r.classement, [{ rang: BigInt(0), montant: BigInt(3000000), place: BigInt(2) }, { rang: BigInt(1), montant: BigInt(5000000), place: BigInt(1) }, { rang: BigInt(2), montant: BigInt(3000000), place: BigInt(3) }, { rang: BigInt(3), montant: BigInt(1000000), place: BigInt(5) }, { rang: BigInt(4), montant: BigInt(2000000), place: BigInt(4) }]))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[2], "Automatic test for classement: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.applicable === true))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.nombreDePersonnes === BigInt(5)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[4], "Automatic test for nombre_de_personnes: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.seuilEnsemble === BigInt(15000000)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[5], "Automatic test for seuil_ensemble: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.seuilIndividuel === BigInt(5000000)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[6], "Automatic test for seuil_individuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.seuilVoyage === BigInt(1500000)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[7], "Automatic test for seuil_voyage: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.seuilVehiculesEtImmeubles === BigInt(3000000)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[8], "Automatic test for seuil_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.seuilCadeaux === BigInt(300000)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[9], "Automatic test for seuil_cadeaux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.valeurUnitaireObjetsPublicitaires === BigInt(7300)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[10], "Automatic test for valeur_unitaire_objets_publicitaires: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.seuilReception === BigInt(610000)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[11], "Automatic test for seuil_réception: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.totalMieuxRemunerees === BigInt(14000000)))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[12], "Automatic test for total_mieux_rémunérées: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.depassementEnsemble === false))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[13], "Automatic test for dépassement_ensemble: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.depassementIndividuel === false))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[14], "Automatic test for dépassement_individuel: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.depassementVoyage === false))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[15], "Automatic test for dépassement_voyage: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.depassementVehiculesEtImmeubles === false))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[16], "Automatic test for dépassement_véhicules_et_immeubles: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.depassementCadeaux === false))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[17], "Automatic test for dépassement_cadeaux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.depassementReception === false))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[18], "Automatic test for dépassement_réception: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testClassement1.r.releveRequis === false))) {
+      testClassement1;
+      R.error("AssertionFailed", loc[19], "Automatic test for relevé_requis: inconsistency between interpreter and runtime detected");
+    }
+    testClassementTest = testClassement1;
+    return testClassementTest;
   },
 }
 

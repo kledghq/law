@@ -21,7 +21,9 @@ d'une valeur unitaire d'au plus 69 € (jusqu'au 2021-06-11) puis 73 € par
 bénéficiaire, exclus par l'appelant ; 5° frais de réception : 6 100 €.
 Lecture : « excèdent » veut dire strictement supérieur ; les personnes les
 mieux rémunérées sont prises parmi les rémunérations données, à égalité
-dans leur ordre. La date d'appréciation est celle de la clôture de
+dans leur ordre ; le champ donne ces personnes (mieux_rémunérées, dans
+l'ordre de la liste donnée) et leur place de la première à la dernière
+(classement : montant décroissant, à égalité l'ordre donné). La date d'appréciation est celle de la clôture de
 l'exercice. Trois versions depuis le 2016-06-13 ; avant, pas de règle
 écrite ici.
 
@@ -42,6 +44,14 @@ déclaration structure Rémunération:
   # Rémunérations directes et indirectes de l'exercice.
   donnée montant contenu argent
 
+déclaration structure PersonneClassée:
+  # Rang de la personne dans la liste donnée.
+  donnée rang contenu entier
+  donnée montant contenu argent
+  # Place parmi les personnes les mieux rémunérées, de 1 au nombre de
+  # personnes du 1°.
+  donnée place contenu entier
+
 déclaration champ d'application RelevéDesFraisGénéraux:
   # Clôture de l'exercice.
   entrée date_appréciation contenu date
@@ -57,7 +67,10 @@ déclaration champ d'application RelevéDesFraisGénéraux:
   entrée cadeaux contenu argent
   entrée frais_de_réception contenu argent
   interne texte contenu Texte
-  interne mieux_rémunérées contenu liste de Rémunération
+  # Les 10 ou 5 personnes les mieux rémunérées (1°), dans l'ordre de la
+  # liste donnée, puis avec leur place.
+  résultat mieux_rémunérées contenu liste de Rémunération
+  résultat classement contenu liste de PersonneClassée
   résultat applicable contenu booléen
   résultat nombre_de_personnes contenu entier
   résultat seuil_ensemble contenu argent
@@ -228,6 +241,14 @@ champ d'application RelevéDesFraisGénéraux:
         (n.montant > m.montant)
         ou (n.montant = m.montant et n.rang < m.rang))
       < nombre_de_personnes
+  définition classement égal à
+    transforme chaque m parmi mieux_rémunérées en PersonneClassée {
+      -- rang: m.rang
+      -- montant: m.montant
+      -- place: 1 + nombre de (liste de n parmi rémunérations tel que
+        (n.montant > m.montant)
+        ou (n.montant = m.montant et n.rang < m.rang))
+    }
   définition total_mieux_rémunérées égal à
     Argent.somme de (transforme chaque m parmi mieux_rémunérées en m.montant)
   # « lorsque ces frais excèdent, pour une ou plusieurs desdites catégories,
@@ -366,4 +387,39 @@ champ d'application TestRelevé:
   assertion non ir_micro.relevé_requis
   assertion gros.total_mieux_rémunérées = 25 000 001 €
   assertion gros.relevé_requis
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClassement:
+  résultat r contenu RelevéDesFraisGénéraux
+
+champ d'application TestClassement:
+  # Six personnes, cinq retenues (effectif de 6) ; à égalité (30 000 €),
+  # l'ordre de la liste donnée départage.
+  définition r égal à résultat de RelevéDesFraisGénéraux avec {
+    -- date_appréciation: |2024-12-31| -- entreprise_concernée: vrai
+    -- effectif: 6
+    -- rémunérations: [
+      Rémunération { -- rang: 0 -- montant: 30 000 € };
+      Rémunération { -- rang: 1 -- montant: 50 000 € };
+      Rémunération { -- rang: 2 -- montant: 30 000 € };
+      Rémunération { -- rang: 3 -- montant: 10 000 € };
+      Rémunération { -- rang: 4 -- montant: 20 000 € };
+      Rémunération { -- rang: 5 -- montant: 5 000 € } ]
+    -- frais_de_voyage: 0 € -- véhicules_et_immeubles: 0 € -- cadeaux: 0 €
+    -- frais_de_réception: 0 € }
+  assertion r.mieux_rémunérées = [
+    Rémunération { -- rang: 0 -- montant: 30 000 € };
+    Rémunération { -- rang: 1 -- montant: 50 000 € };
+    Rémunération { -- rang: 2 -- montant: 30 000 € };
+    Rémunération { -- rang: 3 -- montant: 10 000 € };
+    Rémunération { -- rang: 4 -- montant: 20 000 € } ]
+  assertion r.classement = [
+    PersonneClassée { -- rang: 0 -- montant: 30 000 € -- place: 2 };
+    PersonneClassée { -- rang: 1 -- montant: 50 000 € -- place: 1 };
+    PersonneClassée { -- rang: 2 -- montant: 30 000 € -- place: 3 };
+    PersonneClassée { -- rang: 3 -- montant: 10 000 € -- place: 5 };
+    PersonneClassée { -- rang: 4 -- montant: 20 000 € -- place: 4 } ]
+  assertion r.total_mieux_rémunérées = 140 000 €
 ```
