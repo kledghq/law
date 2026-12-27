@@ -3870,7 +3870,7 @@ champ d'application TestPreneurAssujetti:
     -- identifié: vrai -- particulier_qualifié_d_assujetti: faux
     -- aucune_activité_d_assujetti: faux -- petit_acquéreur_non_identifié: faux
     -- besoins_entièrement_étrangers: faux }
-  # Ce que Kledg lit aujourd'hui : un numéro de TVA d'un autre État membre.
+  # Cas courant : le preneur a un numéro de TVA d'un autre État membre.
   assertion identifiée_veille.code sous forme CodeGénéralDesImpôts
   assertion identifiée_veille.considéré_comme_assujetti
   assertion non non_identifiée_veille.considéré_comme_assujetti
