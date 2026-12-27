@@ -6,12 +6,12 @@
 
 __
 
-**What this article computes.** Le champ Acomptes dit si les acomptes
-sur le traitement ou salaire se versent en espèces au salarié qui le
-demande : seulement si le montant total du traitement ou salaire n'excède
-pas la limite de l'article 1er (1 500 euros, Decret_85_1073_1). Avant le
-1er janvier 2002 la limite était en francs, non tenue ici : le champ ne
-donne rien.
+**Si les acomptes sur le salaire peuvent se verser en espèces au salarié qui
+le demande.** Le champ Acomptes dit si les acomptes sur le traitement ou
+salaire se versent en espèces au salarié qui le demande : seulement si le
+montant total du traitement ou salaire n'excède pas la limite de l'article 1er
+(1 500 euros, Decret_85_1073_1). Avant le 1er janvier 2002 la limite était en
+francs, non tenue ici : le champ ne donne rien.
 
 ```catala-metadata
 déclaration énumération Texte:

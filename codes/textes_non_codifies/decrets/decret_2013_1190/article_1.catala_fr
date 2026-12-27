@@ -4,15 +4,17 @@
 
 __
 
-**What this article computes.** SalaireMinimum donne le montant horaire du
-salaire minimum de croissance que ce texte fixe à compter du 1er janvier 2014
-: 9,53 € l'heure en métropole, en Guadeloupe, en Guyane, en Martinique, à La
-Réunion, à Saint-Barthélemy, à Saint-Martin et à Saint-Pierre-et-Miquelon ; le
-texte ne fixe pas le montant de Mayotte (fixé alors par un autre texte, non
-tenu). Le texte entre en vigueur le 1er janvier 2014 (LEGI) et le montant
-prend effet le 1er janvier 2014 (en_vigueur) ; il reste dû jusqu'au relèvement
-suivant (le 1er janvier 2015), que le texte ne dit pas : l'API (minimumWage)
-prend le dernier texte en vigueur. Avant le 1er janvier 2014, pas de règle.
+**Montant horaire du salaire minimum de croissance à compter du 1er janvier
+2014.** SalaireMinimum donne le montant horaire du salaire minimum de
+croissance que ce texte fixe à compter du 1er janvier 2014 : 9,53 € l'heure en
+métropole, en Guadeloupe, en Guyane, en Martinique, à La Réunion, à
+Saint-Barthélemy, à Saint-Martin et à Saint-Pierre-et-Miquelon ; le texte ne
+fixe pas le montant de Mayotte (fixé alors par un autre texte, non tenu). Le
+texte entre en vigueur le 1er janvier 2014 (LEGI) et le montant prend effet le
+1er janvier 2014 (en_vigueur) ; il reste dû jusqu'au relèvement suivant (le
+1er janvier 2015), que le texte ne dit pas : le champ SalaireMinimumDuJour
+(module Travail_l3242_1) prend le dernier texte en vigueur. Avant le 1er
+janvier 2014, pas de règle.
 
 ```catala-metadata
 déclaration énumération Texte:

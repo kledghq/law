@@ -4,15 +4,15 @@
 
 __
 
-**What this article computes.** PlafondSécuritéSociale donne les valeurs du
-plafond de la sécurité sociale fixées par ce texte : annuelle (35 352 €),
-trimestrielle (8 838 €), mensuelle (2 946 €), par quinzaine (1 473 €),
-hebdomadaire (680 €), journalière (162 €), horaire (22 €), pour les
-rémunérations ou gains versés du 1er janvier au 31 décembre 2011, la date
-d'appréciation étant celle du versement. en_vigueur suit la période que le
-texte fixe lui-même, pourvu que le texte soit en vigueur le premier jour de la
-période. Le texte est en vigueur à compter du 2010-11-29 ; avant, pas de
-règle.
+**Valeurs du plafond de la sécurité sociale pour 2011.**
+PlafondSécuritéSociale donne les valeurs du plafond de la sécurité sociale
+fixées par ce texte : annuelle (35 352 €), trimestrielle (8 838 €), mensuelle
+(2 946 €), par quinzaine (1 473 €), hebdomadaire (680 €), journalière (162 €),
+horaire (22 €), pour les rémunérations ou gains versés du 1er janvier au 31
+décembre 2011, la date d'appréciation étant celle du versement. en_vigueur
+suit la période que le texte fixe lui-même, pourvu que le texte soit en
+vigueur le premier jour de la période. Le texte est en vigueur à compter du
+2010-11-29 ; avant, pas de règle.
 
 ```catala-metadata
 déclaration énumération Texte:
