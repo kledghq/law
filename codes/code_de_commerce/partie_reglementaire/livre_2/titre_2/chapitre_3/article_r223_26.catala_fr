@@ -9,13 +9,20 @@ décision prise par l'associé unique en lieu et place de l'assemblée est
 consignée par lui sur le registre de l'article L. 223-31, tenu au siège
 social, coté et paraphé (premier alinéa), que les conventions de l'article L.
 223-19 y sont portées (deuxième alinéa) et qu'il peut être tenu sous forme
-électronique (troisième alinéa). Rédaction en vigueur depuis le 1er janvier
-2020, vérifiée le 13 décembre 2026 dans la base LEGI de la DILA ; avant, pas
-de règle tenue.
+électronique (troisième alinéa). Trois rédactions tenues : du 27 mars 2007,
+dont le troisième alinéa fait porter au registre, par l'associé unique seul
+gérant, le récépissé du dépôt au registre du commerce et des sociétés du
+rapport de gestion, de l'inventaire et des comptes annuels
+(`récépissé_du_dépôt_porté`, pour un associé unique seul gérant), sans forme
+électronique ; du 4 novembre 2019 (décret n° 2019-1118), qui remplace cet
+alinéa par la forme électronique ; du 1er janvier 2020 (décret n° 2019-966 :
+tribunal judiciaire). Avant le 27 mars 2007, pas de règle tenue.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccomr22326_2007_03_27
+  -- Ccomr22326_2019_11_04
   -- Ccomr22326_2020_01_01
 
 déclaration champ d'application TexteApplicable:
@@ -29,6 +36,9 @@ déclaration champ d'application Registre:
   résultat coté_et_paraphé contenu booléen
   résultat conventions_portées contenu booléen
   résultat forme_électronique_permise contenu booléen
+  # Rédaction de 2007, troisième alinéa : l'associé unique seul gérant porte
+  # au registre le récépissé du dépôt des comptes.
+  résultat récépissé_du_dépôt_porté contenu booléen
 ```
 
 ### Texte applicable
@@ -40,8 +50,88 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr22326_2007_03_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-11-04|
+  conséquence égal à Ccomr22326_2019_11_04
+
+  étiquette version_3
+  exception version_2
   définition texte sous condition date_appréciation >= |2020-01-01|
   conséquence égal à Ccomr22326_2020_01_01
+```
+
+### Version du 2007-03-27 au 2019-11-04 | LEGIARTI000006260478
+
+Chaque décision prise par l'associé unique en lieu et place de l'assemblée est
+consignée par lui sur le registre prévu au troisième alinéa de l'article L.
+223-31. Le registre est tenu au siège social. Il est coté et paraphé, soit par
+un juge du tribunal de commerce, soit par un juge du tribunal d'instance, soit
+par le maire de la commune du siège social ou un adjoint du maire, dans la
+forme ordinaire et sans frais. La certification des copies ou extraits du
+registre est faite conformément aux dispositions de l'article R. 221-4.
+
+Les conventions mentionnées à l'article L. 223-19 sont portées au registre
+dans les mêmes conditions.
+
+Pour l'application du deuxième alinéa de l'article L. 223-31, lorsque
+l'associé unique est seul gérant, il porte au registre, dans les mêmes
+conditions, le récépissé du dépôt au registre du commerce et des sociétés du
+rapport de gestion, de l'inventaire et des comptes annuels.
+
+```catala
+champ d'application Registre:
+  définition texte égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
+  # « Chaque décision prise par l'associé unique en lieu et place de
+  # l'assemblée est consignée par lui sur le registre [...] Il est coté et
+  # paraphé » (toutes les rédactions)
+  définition décision_consignée égal à non (texte sous forme AucunTexte)
+  définition coté_et_paraphé égal à non (texte sous forme AucunTexte)
+  # « Les conventions mentionnées à l'article L. 223-19 sont portées au
+  # registre dans les mêmes conditions. »
+  définition conventions_portées égal à non (texte sous forme AucunTexte)
+  définition forme_électronique_permise égal à faux
+  # « lorsque l'associé unique est seul gérant, il porte au registre [...]
+  # le récépissé du dépôt »
+  définition récépissé_du_dépôt_porté égal à
+    texte sous forme Ccomr22326_2007_03_27
+```
+
+### Version du 2019-11-04 au 2020-01-01 | LEGIARTI000039371592
+
+Chaque décision prise par l'associé unique en lieu et place de l'assemblée est
+consignée par lui sur le registre prévu au troisième alinéa de l'article L.
+223-31. Le registre est tenu au siège social. Il est coté et paraphé, soit par
+un juge du tribunal de commerce, soit par un juge du tribunal d'instance, soit
+par le maire de la commune du siège social ou un adjoint du maire, dans la
+forme ordinaire et sans frais. La certification des copies ou extraits du
+registre est faite conformément aux dispositions de l'article R. 221-4.
+
+Les conventions mentionnées à l'article L. 223-19 sont portées au registre
+dans les mêmes conditions.
+
+Le registre mentionné au premier alinéa peut être tenu et les décisions et
+conventions consignées sous forme électronique ; dans ce cas, les décisions
+sont signées au moyen d'une signature électronique qui respecte au moins les
+exigences relatives à une signature électronique avancée prévues par l'article
+26 du règlement (UE) n° 910/2014 du Parlement européen et du Conseil du 23
+juillet 2014 sur l'identification électronique et les services de confiance
+pour les transactions électroniques au sein du marché intérieur. Les décisions
+et les mentions des conventions sont datées de façon électronique par un moyen
+d'horodatage offrant toute garantie de preuve.
+
+```catala
+champ d'application Registre:
+  # « Le registre mentionné au premier alinéa peut être tenu [...] sous
+  # forme électronique »
+  exception
+  définition forme_électronique_permise
+  sous condition texte sous forme Ccomr22326_2019_11_04
+  conséquence égal à vrai
 ```
 
 ### Version à compter du 2020-01-01 | LEGIARTI000039412425
@@ -69,19 +159,12 @@ d'horodatage offrant toute garantie de preuve.
 
 ```catala
 champ d'application Registre:
-  définition texte égal à
-    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
-  # « Chaque décision prise par l'associé unique en lieu et place de
-  # l'assemblée est consignée par lui sur le registre [...] Il est coté et
-  # paraphé »
-  définition décision_consignée égal à non (texte sous forme AucunTexte)
-  définition coté_et_paraphé égal à non (texte sous forme AucunTexte)
-  # « Les conventions mentionnées à l'article L. 223-19 sont portées au
-  # registre dans les mêmes conditions. »
-  définition conventions_portées égal à non (texte sous forme AucunTexte)
-  # « Le registre [...] peut être tenu [...] sous forme électronique »
-  définition forme_électronique_permise égal à
-    non (texte sous forme AucunTexte)
+  # « Le registre mentionné au premier alinéa peut être tenu [...] sous
+  # forme électronique »
+  exception
+  définition forme_électronique_permise
+  sous condition texte sous forme Ccomr22326_2020_01_01
+  conséquence égal à vrai
 ```
 
 ### Tests
@@ -94,7 +177,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2019-12-31| }).texte
+      { -- date_appréciation: |2007-03-26| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -115,5 +198,31 @@ champ d'application TestRegistre:
   assertion premier_jour.décision_consignée et premier_jour.coté_et_paraphé
   assertion aujourd_hui.conventions_portées
     et aujourd_hui.forme_électronique_permise
-  assertion non veille.décision_consignée
+  assertion veille.décision_consignée et veille.forme_électronique_permise
+  assertion non premier_jour.récépissé_du_dépôt_porté
+
+#[test]
+déclaration champ d'application TestRédactionsAntérieures:
+  résultat début_2019 contenu Registre
+  résultat veille_électronique contenu Registre
+  résultat électronique contenu Registre
+  résultat avant contenu Registre
+
+champ d'application TestRédactionsAntérieures:
+  définition début_2019 égal à
+    résultat de Registre avec { -- date_appréciation: |2019-01-01| }
+  définition veille_électronique égal à
+    résultat de Registre avec { -- date_appréciation: |2019-11-03| }
+  définition électronique égal à
+    résultat de Registre avec { -- date_appréciation: |2019-11-04| }
+  définition avant égal à
+    résultat de Registre avec { -- date_appréciation: |2007-03-26| }
+  assertion début_2019.décision_consignée et début_2019.coté_et_paraphé
+    et début_2019.conventions_portées
+    et non début_2019.forme_électronique_permise
+    et début_2019.récépissé_du_dépôt_porté
+  assertion veille_électronique.récépissé_du_dépôt_porté
+  assertion électronique.forme_électronique_permise
+    et non électronique.récépissé_du_dépôt_porté
+  assertion non avant.décision_consignée
 ```

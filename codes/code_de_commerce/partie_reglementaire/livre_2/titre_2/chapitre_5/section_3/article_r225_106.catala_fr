@@ -8,13 +8,15 @@ _Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupemen
 le procès-verbal des délibérations est signé par les membres du bureau
 (premier alinéa) et établi sur un registre spécial tenu au siège social dans
 les conditions des articles R. 225-22 et R. 225-49 (troisième alinéa).
-Rédaction en vigueur depuis le 4 novembre 2019, vérifiée le 13 décembre 2026
-dans la base LEGI de la DILA ; avant, pas de règle tenue. Les mentions du
+Deux rédactions tenues : du 3 mars 2018 et du 4 novembre 2019 (décret n°
+2019-1118, qui ne change que la signature électronique du procès-verbal) ;
+avant le 3 mars 2018, pas de règle tenue. Les mentions du
 procès-verbal ne se calculent pas.
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccomr225106_2018_03_03
   -- Ccomr225106_2019_11_04
 
 déclaration champ d'application TexteApplicable:
@@ -37,8 +39,42 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2018-03-03|
+  conséquence égal à Ccomr225106_2018_03_03
+
+  étiquette version_2
+  exception version_1
   définition texte sous condition date_appréciation >= |2019-11-04|
   conséquence égal à Ccomr225106_2019_11_04
+```
+
+### Version du 2018-03-03 au 2019-11-04 | LEGIARTI000036665461
+
+Le procès-verbal des délibérations de l'assemblée indique la date et le lieu
+de réunion, le mode de convocation, l'ordre du jour, la composition du bureau,
+le nombre d'actions participant au vote et le quorum atteint, les documents et
+rapports soumis à l'assemblée, un résumé des débats, le texte des résolutions
+mises aux voix et le résultat des votes. Il est signé par les membres du
+bureau. En cas d'application de l'article L. 225-103-1, il peut être signé par
+signature électronique au moyen d'un procédé fiable d'identification de chacun
+de ses membres.
+
+Le procès-verbal mentionne, le cas échéant, que l'assemblée s'est tenue par
+recours exclusif à la visioconférence ou à des moyens de télécommunication
+dans les conditions prévues par l'article L. 225-103-1.
+
+Les procès-verbaux sont établis sur un registre spécial tenu au siège social,
+dans les conditions prévues aux articles R. 225-22 et R. 225-49.
+
+```catala
+champ d'application ProcèsVerbal:
+  définition texte égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
+  # « Il est signé par les membres du bureau. »
+  définition signé_par_le_bureau égal à non (texte sous forme AucunTexte)
+  # « Les procès-verbaux sont établis sur un registre spécial tenu au siège
+  # social »
+  définition registre_spécial égal à non (texte sous forme AucunTexte)
 ```
 
 ### Version à compter du 2019-11-04 | LEGIARTI000039371637
@@ -62,16 +98,7 @@ dans les conditions prévues par l'article L. 225-103-1.
 Les procès-verbaux sont établis sur un registre spécial tenu au siège social,
 dans les conditions prévues aux articles R. 225-22 et R. 225-49.
 
-```catala
-champ d'application ProcèsVerbal:
-  définition texte égal à
-    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
-  # « Il est signé par les membres du bureau. »
-  définition signé_par_le_bureau égal à non (texte sous forme AucunTexte)
-  # « Les procès-verbaux sont établis sur un registre spécial tenu au siège
-  # social »
-  définition registre_spécial égal à non (texte sous forme AucunTexte)
-```
+(Le code de la rédaction de 2018, qui ne change pas, vaut pour celle-ci.)
 
 ### Tests
 
@@ -83,7 +110,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2019-11-03| }).texte
+      { -- date_appréciation: |2018-03-02| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -103,5 +130,18 @@ champ d'application TestProcèsVerbal:
     résultat de ProcèsVerbal avec { -- date_appréciation: |2019-11-03| }
   assertion premier_jour.registre_spécial et premier_jour.signé_par_le_bureau
   assertion aujourd_hui.registre_spécial
-  assertion non veille.registre_spécial
+  assertion veille.registre_spécial et veille.signé_par_le_bureau
+
+#[test]
+déclaration champ d'application TestRédactionDe2018:
+  résultat premier_jour contenu ProcèsVerbal
+  résultat avant contenu ProcèsVerbal
+
+champ d'application TestRédactionDe2018:
+  définition premier_jour égal à
+    résultat de ProcèsVerbal avec { -- date_appréciation: |2018-03-03| }
+  définition avant égal à
+    résultat de ProcèsVerbal avec { -- date_appréciation: |2018-03-02| }
+  assertion premier_jour.registre_spécial et premier_jour.signé_par_le_bureau
+  assertion non avant.registre_spécial
 ```

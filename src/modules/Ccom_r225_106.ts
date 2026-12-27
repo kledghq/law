@@ -14,6 +14,12 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Ccomr225106_2018_03_03": {
+    "source": "LEGIARTI000036665461",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036665461",
+    "from": "2018-03-03",
+    "to": "2019-11-04"
+  },
   "Ccomr225106_2019_11_04": {
     "source": "LEGIARTI000039371637",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039371637",

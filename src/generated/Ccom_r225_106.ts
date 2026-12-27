@@ -18,35 +18,44 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 22, 12, 22, 17, ["Code de commerce, article R225-106"])
-const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 27, 12, 27, 31, ["Code de commerce, article R225-106"])
-const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 28, 12, 28, 28, ["Code de commerce, article R225-106"])
-const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 36, 27, 36, 37, ["Texte applicable", "Code de commerce, article R225-106"])
-const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 41, 22, 41, 44, ["Texte applicable", "Code de commerce, article R225-106"])
-const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 68, 5, 68, 89, ["Version à compter du 2019-11-04", "Code de commerce, article R225-106"])
-const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 70, 41, 70, 74, ["Version à compter du 2019-11-04", "Code de commerce, article R225-106"])
-const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 70, 46, 70, 51, ["Version à compter du 2019-11-04", "Code de commerce, article R225-106"])
-const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 73, 38, 73, 71, ["Version à compter du 2019-11-04", "Code de commerce, article R225-106"])
-const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 73, 43, 73, 48, ["Version à compter du 2019-11-04", "Code de commerce, article R225-106"])
-const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 81, 12, 81, 17, ["Tests", "Code de commerce, article R225-106"])
-const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 85, 5, 86, 52, ["Tests", "Code de commerce, article R225-106"])
-const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 87, 3, 87, 40, ["Tests", "Code de commerce, article R225-106"])
-const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 93, 12, 93, 24, ["Tests", "Code de commerce, article R225-106"])
-const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 94, 12, 94, 23, ["Tests", "Code de commerce, article R225-106"])
-const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 95, 12, 95, 18, ["Tests", "Code de commerce, article R225-106"])
-const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 99, 5, 99, 73, ["Tests", "Code de commerce, article R225-106"])
-const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 101, 5, 101, 73, ["Tests", "Code de commerce, article R225-106"])
-const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 103, 5, 103, 73, ["Tests", "Code de commerce, article R225-106"])
-const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 104, 3, 104, 78, ["Tests", "Code de commerce, article R225-106"])
-const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 105, 3, 105, 41, ["Tests", "Code de commerce, article R225-106"])
-const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 106, 3, 106, 40, ["Tests", "Code de commerce, article R225-106"])
+const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 24, 12, 24, 17, ["Code de commerce, article R225-106"])
+const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 29, 12, 29, 31, ["Code de commerce, article R225-106"])
+const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 30, 12, 30, 28, ["Code de commerce, article R225-106"])
+const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 38, 27, 38, 37, ["Texte applicable", "Code de commerce, article R225-106"])
+const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 43, 22, 43, 44, ["Texte applicable", "Code de commerce, article R225-106"])
+const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 48, 22, 48, 44, ["Texte applicable", "Code de commerce, article R225-106"])
+const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 72, 5, 72, 89, ["Version du 2018-03-03 au 2019-11-04", "Code de commerce, article R225-106"])
+const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 74, 41, 74, 74, ["Version du 2018-03-03 au 2019-11-04", "Code de commerce, article R225-106"])
+const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 74, 46, 74, 51, ["Version du 2018-03-03 au 2019-11-04", "Code de commerce, article R225-106"])
+const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 77, 38, 77, 71, ["Version du 2018-03-03 au 2019-11-04", "Code de commerce, article R225-106"])
+const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 77, 43, 77, 48, ["Version du 2018-03-03 au 2019-11-04", "Code de commerce, article R225-106"])
+const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 108, 12, 108, 17, ["Tests", "Code de commerce, article R225-106"])
+const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 112, 5, 113, 52, ["Tests", "Code de commerce, article R225-106"])
+const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 114, 3, 114, 40, ["Tests", "Code de commerce, article R225-106"])
+const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 120, 12, 120, 24, ["Tests", "Code de commerce, article R225-106"])
+const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 121, 12, 121, 23, ["Tests", "Code de commerce, article R225-106"])
+const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 122, 12, 122, 18, ["Tests", "Code de commerce, article R225-106"])
+const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 126, 5, 126, 73, ["Tests", "Code de commerce, article R225-106"])
+const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 128, 5, 128, 73, ["Tests", "Code de commerce, article R225-106"])
+const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 130, 5, 130, 73, ["Tests", "Code de commerce, article R225-106"])
+const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 131, 3, 131, 78, ["Tests", "Code de commerce, article R225-106"])
+const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 132, 3, 132, 41, ["Tests", "Code de commerce, article R225-106"])
+const $P22 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 133, 3, 133, 66, ["Tests", "Code de commerce, article R225-106"])
+const $P23 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 137, 12, 137, 24, ["Tests", "Code de commerce, article R225-106"])
+const $P24 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 138, 12, 138, 17, ["Tests", "Code de commerce, article R225-106"])
+const $P25 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 142, 5, 142, 73, ["Tests", "Code de commerce, article R225-106"])
+const $P26 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 144, 5, 144, 73, ["Tests", "Code de commerce, article R225-106"])
+const $P27 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 145, 3, 145, 78, ["Tests", "Code de commerce, article R225-106"])
+const $P28 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_106.catala_fr", 146, 3, 146, 39, ["Tests", "Code de commerce, article R225-106"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
+  | R.Enum<"Ccomr225106_2018_03_03", R.Unit>
   | R.Enum<"Ccomr225106_2019_11_04", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
-  Ccomr225106_2019_11_04: (v: R.Unit): Texte => R.inj("Ccomr225106_2019_11_04", v, 1),
+  Ccomr225106_2018_03_03: (v: R.Unit): Texte => R.inj("Ccomr225106_2018_03_03", v, 1),
+  Ccomr225106_2019_11_04: (v: R.Unit): Texte => R.inj("Ccomr225106_2019_11_04", v, 2),
 } as const
 
 export interface TexteApplicable {
@@ -68,6 +77,11 @@ export interface TestProcesVerbal {
   readonly veille: ProcesVerbal;
 }
 
+export interface TestRedactionDe2018 {
+  readonly premierJour: ProcesVerbal;
+  readonly avant: ProcesVerbal;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -82,20 +96,35 @@ export interface TestAvantIn {
 export interface TestProcesVerbalIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21];
+export interface TestRedactionDe2018In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
   let texte!: Texte;
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2019, 11, 4)) >= 0)) {
-    texte1 = R.present([R.inj("Ccomr225106_2019_11_04", R.UNIT, 1), loc[4]] as const);
+    texte1__1 = R.present([R.inj("Ccomr225106_2019_11_04", R.UNIT, 2), loc[5]] as const);
   } else {
-     texte1 = R.absent;
+     texte1__1 = R.absent;
+  }
+  if (texte1__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2018, 3, 3)) >= 0)) {
+      texte1 = R.present([R.inj("Ccomr225106_2018_03_03", R.UNIT, 1), loc[4]] as const);
+    } else {
+       texte1 = R.absent;
+    }
+  }
+  else if (texte1__1.tag === "Present") {
+    x = texte1__1.value;
+    texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
     texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
@@ -131,9 +160,9 @@ export function procesVerbal(procesVerbalIn: ProcesVerbalIn): ProcesVerbal {
   dateAppreciation = procesVerbalIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[6]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[8]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -142,10 +171,13 @@ export function procesVerbal(procesVerbalIn: ProcesVerbalIn): ProcesVerbal {
   if (signeParLeBureau1.tag === "AucunTexte") {
     signeParLeBureau__1 = true;
   }
+  else if (signeParLeBureau1.tag === "Ccomr225106_2018_03_03") {
+    signeParLeBureau__1 = false;
+  }
   else if (signeParLeBureau1.tag === "Ccomr225106_2019_11_04") {
     signeParLeBureau__1 = false;
   }
-  signeParLeBureau__2 = R.present([(!signeParLeBureau__1), loc[6]] as const);
+  signeParLeBureau__2 = R.present([(!signeParLeBureau__1), loc[7]] as const);
   if (signeParLeBureau__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -154,7 +186,7 @@ export function procesVerbal(procesVerbalIn: ProcesVerbalIn): ProcesVerbal {
     signeParLeBureau = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -163,10 +195,13 @@ export function procesVerbal(procesVerbalIn: ProcesVerbalIn): ProcesVerbal {
   if (registreSpecial1.tag === "AucunTexte") {
     registreSpecial__1 = true;
   }
+  else if (registreSpecial1.tag === "Ccomr225106_2018_03_03") {
+    registreSpecial__1 = false;
+  }
   else if (registreSpecial1.tag === "Ccomr225106_2019_11_04") {
     registreSpecial__1 = false;
   }
-  registreSpecial__2 = R.present([(!registreSpecial__1), loc[8]] as const);
+  registreSpecial__2 = R.present([(!registreSpecial__1), loc[9]] as const);
   if (registreSpecial__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -184,11 +219,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let arg!: readonly [Texte, R.SourcePosition];
   let testAvant__1!: boolean;
-  result = texteApplicable({ dateAppreciationIn: R.date(2019, 11, 3) });
+  result = texteApplicable({ dateAppreciationIn: R.date(2018, 3, 2) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[11]] as const);
+  texte__1 = R.present([result1.texte, loc[12]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -197,12 +232,15 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   if (texte.tag === "AucunTexte") {
     testAvant__1 = true;
   }
+  else if (texte.tag === "Ccomr225106_2018_03_03") {
+    testAvant__1 = false;
+  }
   else if (texte.tag === "Ccomr225106_2019_11_04") {
     testAvant__1 = false;
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[13]);
   }
   return { texte: texte };
 }
@@ -223,9 +261,9 @@ export function testProcesVerbal(testProcesVerbalIn: TestProcesVerbalIn): TestPr
   let veille__1!: R.Option<readonly [ProcesVerbal, R.SourcePosition]>;
   result = procesVerbal({ dateAppreciationIn: R.date(2019, 11, 4) });
   result1 = { signeParLeBureau: result.signeParLeBureau, registreSpecial: result.registreSpecial };
-  premierJour__1 = R.present([result1, loc[16]] as const);
+  premierJour__1 = R.present([result1, loc[17]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[14]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
@@ -233,9 +271,9 @@ export function testProcesVerbal(testProcesVerbalIn: TestProcesVerbalIn): TestPr
   }
   result__1 = procesVerbal({ dateAppreciationIn: R.date(2026, 12, 13) });
   result1__1 = { signeParLeBureau: result__1.signeParLeBureau, registreSpecial: result__1.registreSpecial };
-  aujourdHui__1 = R.present([result1__1, loc[17]] as const);
+  aujourdHui__1 = R.present([result1__1, loc[18]] as const);
   if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[15]);
   }
   else if (aujourdHui__1.tag === "Present") {
     arg = aujourdHui__1.value;
@@ -243,9 +281,9 @@ export function testProcesVerbal(testProcesVerbalIn: TestProcesVerbalIn): TestPr
   }
   result__2 = procesVerbal({ dateAppreciationIn: R.date(2019, 11, 3) });
   result1__2 = { signeParLeBureau: result__2.signeParLeBureau, registreSpecial: result__2.registreSpecial };
-  veille__1 = R.present([result1__2, loc[18]] as const);
+  veille__1 = R.present([result1__2, loc[19]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[16]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -253,17 +291,58 @@ export function testProcesVerbal(testProcesVerbalIn: TestProcesVerbalIn): TestPr
   }
   if ((!(premierJour.registreSpecial && premierJour.signeParLeBureau))) {
     premierJour;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[20]);
   }
   if ((!aujourdHui.registreSpecial)) {
     aujourdHui;
-    R.error("AssertionFailed", loc[20]);
-  }
-  if ((!(!veille.registreSpecial))) {
-    veille;
     R.error("AssertionFailed", loc[21]);
   }
+  if ((!(veille.registreSpecial && veille.signeParLeBureau))) {
+    veille;
+    R.error("AssertionFailed", loc[22]);
+  }
   return { premierJour: premierJour, aujourdHui: aujourdHui, veille: veille };
+}
+
+export function testRedactionDe2018(testRedactionDe2018In: TestRedactionDe2018In): TestRedactionDe2018 {
+  let premierJour!: ProcesVerbal;
+  let result!: ProcesVerbal;
+  let result1!: ProcesVerbal;
+  let premierJour__1!: R.Option<readonly [ProcesVerbal, R.SourcePosition]>;
+  let arg!: readonly [ProcesVerbal, R.SourcePosition];
+  let avant!: ProcesVerbal;
+  let result__1!: ProcesVerbal;
+  let result1__1!: ProcesVerbal;
+  let avant__1!: R.Option<readonly [ProcesVerbal, R.SourcePosition]>;
+  result = procesVerbal({ dateAppreciationIn: R.date(2018, 3, 3) });
+  result1 = { signeParLeBureau: result.signeParLeBureau, registreSpecial: result.registreSpecial };
+  premierJour__1 = R.present([result1, loc[25]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__1 = procesVerbal({ dateAppreciationIn: R.date(2018, 3, 2) });
+  result1__1 = { signeParLeBureau: result__1.signeParLeBureau, registreSpecial: result__1.registreSpecial };
+  avant__1 = R.present([result1__1, loc[26]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[24]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(premierJour.registreSpecial && premierJour.signeParLeBureau))) {
+    premierJour;
+    R.error("AssertionFailed", loc[27]);
+  }
+  if ((!(!avant.registreSpecial))) {
+    avant;
+    R.error("AssertionFailed", loc[28]);
+  }
+  return { premierJour: premierJour, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -272,9 +351,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[10], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[11], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[10], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[11], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -299,16 +378,39 @@ export const __tests: Record<string, () => unknown> = {
       testProcesVerbal1;
       R.error("AssertionFailed", loc[2], "Automatic test for registre_spécial: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testProcesVerbal1.veille.signeParLeBureau === false))) {
+    if ((!(testProcesVerbal1.veille.signeParLeBureau === true))) {
       testProcesVerbal1;
       R.error("AssertionFailed", loc[1], "Automatic test for signé_par_le_bureau: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testProcesVerbal1.veille.registreSpecial === false))) {
+    if ((!(testProcesVerbal1.veille.registreSpecial === true))) {
       testProcesVerbal1;
       R.error("AssertionFailed", loc[2], "Automatic test for registre_spécial: inconsistency between interpreter and runtime detected");
     }
     testProcesVerbalTest = testProcesVerbal1;
     return testProcesVerbalTest;
+  },
+  "TestRédactionDe2018": () => {
+    let testRedactionDe20181!: TestRedactionDe2018;
+    let testRedactionDe2018Test!: TestRedactionDe2018;
+    testRedactionDe20181 = testRedactionDe2018({  });
+    if ((!(testRedactionDe20181.premierJour.signeParLeBureau === true))) {
+      testRedactionDe20181;
+      R.error("AssertionFailed", loc[1], "Automatic test for signé_par_le_bureau: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionDe20181.premierJour.registreSpecial === true))) {
+      testRedactionDe20181;
+      R.error("AssertionFailed", loc[2], "Automatic test for registre_spécial: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionDe20181.avant.signeParLeBureau === false))) {
+      testRedactionDe20181;
+      R.error("AssertionFailed", loc[1], "Automatic test for signé_par_le_bureau: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionDe20181.avant.registreSpecial === false))) {
+      testRedactionDe20181;
+      R.error("AssertionFailed", loc[2], "Automatic test for registre_spécial: inconsistency between interpreter and runtime detected");
+    }
+    testRedactionDe2018Test = testRedactionDe20181;
+    return testRedactionDe2018Test;
   },
 }
 

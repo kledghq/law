@@ -14,6 +14,18 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Ccomr22326_2007_03_27": {
+    "source": "LEGIARTI000006260478",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006260478",
+    "from": "2007-03-27",
+    "to": "2019-11-04"
+  },
+  "Ccomr22326_2019_11_04": {
+    "source": "LEGIARTI000039371592",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039371592",
+    "from": "2019-11-04",
+    "to": "2020-01-01"
+  },
   "Ccomr22326_2020_01_01": {
     "source": "LEGIARTI000039412425",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039412425",

@@ -18,38 +18,59 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 23, 12, 23, 17, ["Code de commerce, article R221-3"])
-const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 28, 12, 28, 44, ["Code de commerce, article R221-3"])
-const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 29, 12, 29, 37, ["Code de commerce, article R221-3"])
-const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 30, 12, 30, 38, ["Code de commerce, article R221-3"])
-const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 38, 27, 38, 37, ["Texte applicable", "Code de commerce, article R221-3"])
-const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 43, 22, 43, 42, ["Texte applicable", "Code de commerce, article R221-3"])
-const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 74, 5, 74, 89, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
-const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 77, 5, 77, 38, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
-const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 77, 10, 77, 15, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
-const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 80, 47, 80, 80, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
-const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 80, 52, 80, 57, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
-const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 84, 5, 84, 38, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
-const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 84, 10, 84, 15, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
-const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 92, 12, 92, 17, ["Tests", "Code de commerce, article R221-3"])
-const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 96, 5, 97, 52, ["Tests", "Code de commerce, article R221-3"])
-const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 98, 3, 98, 40, ["Tests", "Code de commerce, article R221-3"])
-const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 104, 12, 104, 24, ["Tests", "Code de commerce, article R221-3"])
-const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 105, 12, 105, 23, ["Tests", "Code de commerce, article R221-3"])
-const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 106, 12, 106, 18, ["Tests", "Code de commerce, article R221-3"])
-const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 110, 5, 110, 69, ["Tests", "Code de commerce, article R221-3"])
-const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 112, 5, 112, 69, ["Tests", "Code de commerce, article R221-3"])
-const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 114, 5, 114, 69, ["Tests", "Code de commerce, article R221-3"])
-const $P22 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 115, 3, 116, 47, ["Tests", "Code de commerce, article R221-3"])
-const $P23 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 117, 3, 117, 50, ["Tests", "Code de commerce, article R221-3"])
-const $P24 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 118, 3, 118, 56, ["Tests", "Code de commerce, article R221-3"])
+const $P0 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 28, 12, 28, 17, ["Code de commerce, article R221-3"])
+const $P1 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 33, 12, 33, 44, ["Code de commerce, article R221-3"])
+const $P2 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 34, 12, 34, 37, ["Code de commerce, article R221-3"])
+const $P3 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 35, 12, 35, 38, ["Code de commerce, article R221-3"])
+const $P4 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 43, 27, 43, 37, ["Texte applicable", "Code de commerce, article R221-3"])
+const $P5 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 48, 22, 48, 42, ["Texte applicable", "Code de commerce, article R221-3"])
+const $P6 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 53, 22, 53, 42, ["Texte applicable", "Code de commerce, article R221-3"])
+const $P7 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 58, 22, 58, 42, ["Texte applicable", "Code de commerce, article R221-3"])
+const $P8 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 79, 5, 79, 89, ["Version du 2007-03-27 au 2019-11-04", "Code de commerce, article R221-3"])
+const $P9 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 82, 5, 82, 38, ["Version du 2007-03-27 au 2019-11-04", "Code de commerce, article R221-3"])
+const $P10 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 82, 10, 82, 15, ["Version du 2007-03-27 au 2019-11-04", "Code de commerce, article R221-3"])
+const $P11 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 85, 47, 85, 80, ["Version du 2007-03-27 au 2019-11-04", "Code de commerce, article R221-3"])
+const $P12 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 85, 52, 85, 57, ["Version du 2007-03-27 au 2019-11-04", "Code de commerce, article R221-3"])
+const $P13 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 87, 48, 87, 52, ["Version du 2007-03-27 au 2019-11-04", "Code de commerce, article R221-3"])
+const $P14 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 121, 18, 121, 23, ["Version du 2019-11-04 au 2020-01-01", "Code de commerce, article R221-3"])
+const $P15 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 122, 22, 122, 26, ["Version du 2019-11-04 au 2020-01-01", "Code de commerce, article R221-3"])
+const $P16 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 156, 18, 156, 23, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
+const $P17 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 157, 22, 157, 26, ["Version à compter du 2020-01-01", "Code de commerce, article R221-3"])
+const $P18 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 165, 12, 165, 17, ["Tests", "Code de commerce, article R221-3"])
+const $P19 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 169, 5, 170, 52, ["Tests", "Code de commerce, article R221-3"])
+const $P20 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 171, 3, 171, 40, ["Tests", "Code de commerce, article R221-3"])
+const $P21 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 177, 12, 177, 24, ["Tests", "Code de commerce, article R221-3"])
+const $P22 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 178, 12, 178, 23, ["Tests", "Code de commerce, article R221-3"])
+const $P23 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 179, 12, 179, 18, ["Tests", "Code de commerce, article R221-3"])
+const $P24 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 183, 5, 183, 69, ["Tests", "Code de commerce, article R221-3"])
+const $P25 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 185, 5, 185, 69, ["Tests", "Code de commerce, article R221-3"])
+const $P26 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 187, 5, 187, 69, ["Tests", "Code de commerce, article R221-3"])
+const $P27 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 188, 3, 189, 47, ["Tests", "Code de commerce, article R221-3"])
+const $P28 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 190, 3, 190, 50, ["Tests", "Code de commerce, article R221-3"])
+const $P29 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 191, 3, 192, 41, ["Tests", "Code de commerce, article R221-3"])
+const $P30 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 196, 12, 196, 22, ["Tests", "Code de commerce, article R221-3"])
+const $P31 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 197, 12, 197, 31, ["Tests", "Code de commerce, article R221-3"])
+const $P32 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 198, 12, 198, 24, ["Tests", "Code de commerce, article R221-3"])
+const $P33 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 199, 12, 199, 17, ["Tests", "Code de commerce, article R221-3"])
+const $P34 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 203, 5, 203, 69, ["Tests", "Code de commerce, article R221-3"])
+const $P35 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 205, 5, 205, 69, ["Tests", "Code de commerce, article R221-3"])
+const $P36 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 207, 5, 207, 69, ["Tests", "Code de commerce, article R221-3"])
+const $P37 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 209, 5, 209, 69, ["Tests", "Code de commerce, article R221-3"])
+const $P38 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 210, 3, 212, 49, ["Tests", "Code de commerce, article R221-3"])
+const $P39 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 213, 3, 213, 63, ["Tests", "Code de commerce, article R221-3"])
+const $P40 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 214, 3, 214, 52, ["Tests", "Code de commerce, article R221-3"])
+const $P41 = R.pos("codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.catala_fr", 215, 3, 215, 55, ["Tests", "Code de commerce, article R221-3"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
+  | R.Enum<"Ccomr2213_2007_03_27", R.Unit>
+  | R.Enum<"Ccomr2213_2019_11_04", R.Unit>
   | R.Enum<"Ccomr2213_2020_01_01", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
-  Ccomr2213_2020_01_01: (v: R.Unit): Texte => R.inj("Ccomr2213_2020_01_01", v, 1),
+  Ccomr2213_2007_03_27: (v: R.Unit): Texte => R.inj("Ccomr2213_2007_03_27", v, 1),
+  Ccomr2213_2019_11_04: (v: R.Unit): Texte => R.inj("Ccomr2213_2019_11_04", v, 2),
+  Ccomr2213_2020_01_01: (v: R.Unit): Texte => R.inj("Ccomr2213_2020_01_01", v, 3),
 } as const
 
 export interface TexteApplicable {
@@ -72,6 +93,13 @@ export interface TestRegistre {
   readonly veille: Registre;
 }
 
+export interface TestRedactionsAnterieures {
+  readonly debut2019: Registre;
+  readonly veilleElectronique: Registre;
+  readonly electronique: Registre;
+  readonly avant: Registre;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -86,20 +114,47 @@ export interface TestAvantIn {
 export interface TestRegistreIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24];
+export interface TestRedactionsAnterieuresIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
   let texte!: Texte;
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Ccomr2213_2020_01_01", R.UNIT, 1), loc[5]] as const);
+    texte11 = R.present([R.inj("Ccomr2213_2020_01_01", R.UNIT, 3), loc[7]] as const);
   } else {
-     texte1 = R.absent;
+     texte11 = R.absent;
+  }
+  if (texte11.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2019, 11, 4)) >= 0)) {
+      texte1__1 = R.present([R.inj("Ccomr2213_2019_11_04", R.UNIT, 2), loc[6]] as const);
+    } else {
+       texte1__1 = R.absent;
+    }
+  }
+  else if (texte11.tag === "Present") {
+    x = texte11.value;
+    texte1__1 = R.present(x);
+  }
+  if (texte1__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2007, 3, 27)) >= 0)) {
+      texte1 = R.present([R.inj("Ccomr2213_2007_03_27", R.UNIT, 1), loc[5]] as const);
+    } else {
+       texte1 = R.absent;
+    }
+  }
+  else if (texte1__1.tag === "Present") {
+    x = texte1__1.value;
+    texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
     texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[4]] as const);
@@ -133,15 +188,20 @@ export function registre(registreIn: RegistreIn): Registre {
   let feuillesMobilesPermises1!: Texte;
   let feuillesMobilesPermises__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let formeElectroniquePermise!: boolean;
-  let formeElectroniquePermise__1!: boolean;
-  let formeElectroniquePermise1!: Texte;
-  let formeElectroniquePermise__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let formeElectroniquePermise__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let formeElectroniquePermise1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let formeElectroniquePermise1__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let formeElectroniquePermise11!: boolean;
+  let formeElectroniquePermise11__1!: Texte;
+  let formeElectroniquePermise1__2!: boolean;
+  let formeElectroniquePermise12!: Texte;
+  let x!: readonly [boolean, R.SourcePosition];
   dateAppreciation = registreIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[6]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[10]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -150,10 +210,16 @@ export function registre(registreIn: RegistreIn): Registre {
   if (registreSpecialCoteEtParaphe1.tag === "AucunTexte") {
     registreSpecialCoteEtParaphe__1 = true;
   }
+  else if (registreSpecialCoteEtParaphe1.tag === "Ccomr2213_2007_03_27") {
+    registreSpecialCoteEtParaphe__1 = false;
+  }
+  else if (registreSpecialCoteEtParaphe1.tag === "Ccomr2213_2019_11_04") {
+    registreSpecialCoteEtParaphe__1 = false;
+  }
   else if (registreSpecialCoteEtParaphe1.tag === "Ccomr2213_2020_01_01") {
     registreSpecialCoteEtParaphe__1 = false;
   }
-  registreSpecialCoteEtParaphe__2 = R.present([(!registreSpecialCoteEtParaphe__1), loc[7]] as const);
+  registreSpecialCoteEtParaphe__2 = R.present([(!registreSpecialCoteEtParaphe__1), loc[9]] as const);
   if (registreSpecialCoteEtParaphe__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -162,7 +228,7 @@ export function registre(registreIn: RegistreIn): Registre {
     registreSpecialCoteEtParaphe = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[12]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -171,10 +237,16 @@ export function registre(registreIn: RegistreIn): Registre {
   if (feuillesMobilesPermises1.tag === "AucunTexte") {
     feuillesMobilesPermises__1 = true;
   }
+  else if (feuillesMobilesPermises1.tag === "Ccomr2213_2007_03_27") {
+    feuillesMobilesPermises__1 = false;
+  }
+  else if (feuillesMobilesPermises1.tag === "Ccomr2213_2019_11_04") {
+    feuillesMobilesPermises__1 = false;
+  }
   else if (feuillesMobilesPermises1.tag === "Ccomr2213_2020_01_01") {
     feuillesMobilesPermises__1 = false;
   }
-  feuillesMobilesPermises__2 = R.present([(!feuillesMobilesPermises__1), loc[9]] as const);
+  feuillesMobilesPermises__2 = R.present([(!feuillesMobilesPermises__1), loc[11]] as const);
   if (feuillesMobilesPermises__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -183,24 +255,71 @@ export function registre(registreIn: RegistreIn): Registre {
     feuillesMobilesPermises = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[16]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    formeElectroniquePermise1 = arg[0];
+    formeElectroniquePermise11__1 = arg[0];
   }
-  if (formeElectroniquePermise1.tag === "AucunTexte") {
-    formeElectroniquePermise__1 = true;
+  if (formeElectroniquePermise11__1.tag === "AucunTexte") {
+    formeElectroniquePermise11 = false;
   }
-  else if (formeElectroniquePermise1.tag === "Ccomr2213_2020_01_01") {
-    formeElectroniquePermise__1 = false;
+  else if (formeElectroniquePermise11__1.tag === "Ccomr2213_2007_03_27") {
+    formeElectroniquePermise11 = false;
   }
-  formeElectroniquePermise__2 = R.present([(!formeElectroniquePermise__1), loc[11]] as const);
-  if (formeElectroniquePermise__2.tag === "Absent") {
+  else if (formeElectroniquePermise11__1.tag === "Ccomr2213_2019_11_04") {
+    formeElectroniquePermise11 = false;
+  }
+  else if (formeElectroniquePermise11__1.tag === "Ccomr2213_2020_01_01") {
+    formeElectroniquePermise11 = true;
+  }
+  if (formeElectroniquePermise11) {
+    formeElectroniquePermise1__1 = R.present([true, loc[17]] as const);
+  } else {
+     formeElectroniquePermise1__1 = R.absent;
+  }
+  if (formeElectroniquePermise1__1.tag === "Absent") {
+    if (texte.tag === "Absent") {
+      R.error("NoValue", loc[14]);
+    }
+    else if (texte.tag === "Present") {
+      arg = texte.value;
+      formeElectroniquePermise12 = arg[0];
+    }
+    if (formeElectroniquePermise12.tag === "AucunTexte") {
+      formeElectroniquePermise1__2 = false;
+    }
+    else if (formeElectroniquePermise12.tag === "Ccomr2213_2007_03_27") {
+      formeElectroniquePermise1__2 = false;
+    }
+    else if (formeElectroniquePermise12.tag === "Ccomr2213_2019_11_04") {
+      formeElectroniquePermise1__2 = true;
+    }
+    else if (formeElectroniquePermise12.tag === "Ccomr2213_2020_01_01") {
+      formeElectroniquePermise1__2 = false;
+    }
+    if (formeElectroniquePermise1__2) {
+      formeElectroniquePermise1 = R.present([true, loc[15]] as const);
+    } else {
+       formeElectroniquePermise1 = R.absent;
+    }
+  }
+  else if (formeElectroniquePermise1__1.tag === "Present") {
+    x = formeElectroniquePermise1__1.value;
+    formeElectroniquePermise1 = R.present(x);
+  }
+  if (formeElectroniquePermise1.tag === "Absent") {
+    formeElectroniquePermise__1 = R.present([false, loc[13]] as const);
+  }
+  else if (formeElectroniquePermise1.tag === "Present") {
+    x = formeElectroniquePermise1.value;
+    formeElectroniquePermise__1 = R.present(x);
+  }
+  if (formeElectroniquePermise__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
-  else if (formeElectroniquePermise__2.tag === "Present") {
-    arg = formeElectroniquePermise__2.value;
+  else if (formeElectroniquePermise__1.tag === "Present") {
+    arg = formeElectroniquePermise__1.value;
     formeElectroniquePermise = arg[0];
   }
   return { registreSpecialCoteEtParaphe: registreSpecialCoteEtParaphe, feuillesMobilesPermises: feuillesMobilesPermises, formeElectroniquePermise: formeElectroniquePermise };
@@ -213,11 +332,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let arg!: readonly [Texte, R.SourcePosition];
   let testAvant__1!: boolean;
-  result = texteApplicable({ dateAppreciationIn: R.date(2019, 12, 31) });
+  result = texteApplicable({ dateAppreciationIn: R.date(2007, 3, 26) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[14]] as const);
+  texte__1 = R.present([result1.texte, loc[19]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[18]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -226,12 +345,18 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   if (texte.tag === "AucunTexte") {
     testAvant__1 = true;
   }
+  else if (texte.tag === "Ccomr2213_2007_03_27") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Ccomr2213_2019_11_04") {
+    testAvant__1 = false;
+  }
   else if (texte.tag === "Ccomr2213_2020_01_01") {
     testAvant__1 = false;
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[20]);
   }
   return { texte: texte };
 }
@@ -252,9 +377,9 @@ export function testRegistre(testRegistreIn: TestRegistreIn): TestRegistre {
   let veille__1!: R.Option<readonly [Registre, R.SourcePosition]>;
   result = registre({ dateAppreciationIn: R.date(2020, 1, 1) });
   result1 = { registreSpecialCoteEtParaphe: result.registreSpecialCoteEtParaphe, feuillesMobilesPermises: result.feuillesMobilesPermises, formeElectroniquePermise: result.formeElectroniquePermise };
-  premierJour__1 = R.present([result1, loc[19]] as const);
+  premierJour__1 = R.present([result1, loc[24]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[21]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
@@ -262,9 +387,9 @@ export function testRegistre(testRegistreIn: TestRegistreIn): TestRegistre {
   }
   result__1 = registre({ dateAppreciationIn: R.date(2026, 12, 13) });
   result1__1 = { registreSpecialCoteEtParaphe: result__1.registreSpecialCoteEtParaphe, feuillesMobilesPermises: result__1.feuillesMobilesPermises, formeElectroniquePermise: result__1.formeElectroniquePermise };
-  aujourdHui__1 = R.present([result1__1, loc[20]] as const);
+  aujourdHui__1 = R.present([result1__1, loc[25]] as const);
   if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[22]);
   }
   else if (aujourdHui__1.tag === "Present") {
     arg = aujourdHui__1.value;
@@ -272,9 +397,9 @@ export function testRegistre(testRegistreIn: TestRegistreIn): TestRegistre {
   }
   result__2 = registre({ dateAppreciationIn: R.date(2019, 12, 31) });
   result1__2 = { registreSpecialCoteEtParaphe: result__2.registreSpecialCoteEtParaphe, feuillesMobilesPermises: result__2.feuillesMobilesPermises, formeElectroniquePermise: result__2.formeElectroniquePermise };
-  veille__1 = R.present([result1__2, loc[21]] as const);
+  veille__1 = R.present([result1__2, loc[26]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[23]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -282,17 +407,94 @@ export function testRegistre(testRegistreIn: TestRegistreIn): TestRegistre {
   }
   if ((!(premierJour.registreSpecialCoteEtParaphe && premierJour.formeElectroniquePermise))) {
     premierJour;
-    R.error("AssertionFailed", loc[22]);
+    R.error("AssertionFailed", loc[27]);
   }
   if ((!aujourdHui.feuillesMobilesPermises)) {
     aujourdHui;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[28]);
   }
-  if ((!(!veille.registreSpecialCoteEtParaphe))) {
+  if ((!(veille.registreSpecialCoteEtParaphe && veille.formeElectroniquePermise))) {
     veille;
-    R.error("AssertionFailed", loc[24]);
+    R.error("AssertionFailed", loc[29]);
   }
   return { premierJour: premierJour, aujourdHui: aujourdHui, veille: veille };
+}
+
+export function testRedactionsAnterieures(testRedactionsAnterieuresIn: TestRedactionsAnterieuresIn): TestRedactionsAnterieures {
+  let debut2019!: Registre;
+  let result!: Registre;
+  let result1!: Registre;
+  let debut2019__1!: R.Option<readonly [Registre, R.SourcePosition]>;
+  let arg!: readonly [Registre, R.SourcePosition];
+  let veilleElectronique!: Registre;
+  let result__1!: Registre;
+  let result1__1!: Registre;
+  let veilleElectronique__1!: R.Option<readonly [Registre, R.SourcePosition]>;
+  let electronique!: Registre;
+  let result__2!: Registre;
+  let result1__2!: Registre;
+  let electronique__1!: R.Option<readonly [Registre, R.SourcePosition]>;
+  let avant!: Registre;
+  let result__3!: Registre;
+  let result1__3!: Registre;
+  let avant__1!: R.Option<readonly [Registre, R.SourcePosition]>;
+  result = registre({ dateAppreciationIn: R.date(2019, 1, 1) });
+  result1 = { registreSpecialCoteEtParaphe: result.registreSpecialCoteEtParaphe, feuillesMobilesPermises: result.feuillesMobilesPermises, formeElectroniquePermise: result.formeElectroniquePermise };
+  debut2019__1 = R.present([result1, loc[34]] as const);
+  if (debut2019__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (debut2019__1.tag === "Present") {
+    arg = debut2019__1.value;
+    debut2019 = arg[0];
+  }
+  result__1 = registre({ dateAppreciationIn: R.date(2019, 11, 3) });
+  result1__1 = { registreSpecialCoteEtParaphe: result__1.registreSpecialCoteEtParaphe, feuillesMobilesPermises: result__1.feuillesMobilesPermises, formeElectroniquePermise: result__1.formeElectroniquePermise };
+  veilleElectronique__1 = R.present([result1__1, loc[35]] as const);
+  if (veilleElectronique__1.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (veilleElectronique__1.tag === "Present") {
+    arg = veilleElectronique__1.value;
+    veilleElectronique = arg[0];
+  }
+  result__2 = registre({ dateAppreciationIn: R.date(2019, 11, 4) });
+  result1__2 = { registreSpecialCoteEtParaphe: result__2.registreSpecialCoteEtParaphe, feuillesMobilesPermises: result__2.feuillesMobilesPermises, formeElectroniquePermise: result__2.formeElectroniquePermise };
+  electronique__1 = R.present([result1__2, loc[36]] as const);
+  if (electronique__1.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (electronique__1.tag === "Present") {
+    arg = electronique__1.value;
+    electronique = arg[0];
+  }
+  result__3 = registre({ dateAppreciationIn: R.date(2007, 3, 26) });
+  result1__3 = { registreSpecialCoteEtParaphe: result__3.registreSpecialCoteEtParaphe, feuillesMobilesPermises: result__3.feuillesMobilesPermises, formeElectroniquePermise: result__3.formeElectroniquePermise };
+  avant__1 = R.present([result1__3, loc[37]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(debut2019.registreSpecialCoteEtParaphe && (debut2019.feuillesMobilesPermises && (!debut2019.formeElectroniquePermise))))) {
+    debut2019;
+    R.error("AssertionFailed", loc[38]);
+  }
+  if ((!(!veilleElectronique.formeElectroniquePermise))) {
+    veilleElectronique;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!electronique.formeElectroniquePermise)) {
+    electronique;
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!(!avant.registreSpecialCoteEtParaphe))) {
+    avant;
+    R.error("AssertionFailed", loc[41]);
+  }
+  return { debut2019: debut2019, veilleElectronique: veilleElectronique, electronique: electronique, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -301,9 +503,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[18], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -336,20 +538,75 @@ export const __tests: Record<string, () => unknown> = {
       testRegistre1;
       R.error("AssertionFailed", loc[3], "Automatic test for forme_électronique_permise: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testRegistre1.veille.registreSpecialCoteEtParaphe === false))) {
+    if ((!(testRegistre1.veille.registreSpecialCoteEtParaphe === true))) {
       testRegistre1;
       R.error("AssertionFailed", loc[1], "Automatic test for registre_spécial_coté_et_paraphé: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testRegistre1.veille.feuillesMobilesPermises === false))) {
+    if ((!(testRegistre1.veille.feuillesMobilesPermises === true))) {
       testRegistre1;
       R.error("AssertionFailed", loc[2], "Automatic test for feuilles_mobiles_permises: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testRegistre1.veille.formeElectroniquePermise === false))) {
+    if ((!(testRegistre1.veille.formeElectroniquePermise === true))) {
       testRegistre1;
       R.error("AssertionFailed", loc[3], "Automatic test for forme_électronique_permise: inconsistency between interpreter and runtime detected");
     }
     testRegistreTest = testRegistre1;
     return testRegistreTest;
+  },
+  "TestRédactionsAntérieures": () => {
+    let testRedactionsAnterieures1!: TestRedactionsAnterieures;
+    let testRedactionsAnterieuresTest!: TestRedactionsAnterieures;
+    testRedactionsAnterieures1 = testRedactionsAnterieures({  });
+    if ((!(testRedactionsAnterieures1.debut2019.registreSpecialCoteEtParaphe === true))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[1], "Automatic test for registre_spécial_coté_et_paraphé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.debut2019.feuillesMobilesPermises === true))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[2], "Automatic test for feuilles_mobiles_permises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.debut2019.formeElectroniquePermise === false))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme_électronique_permise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleElectronique.registreSpecialCoteEtParaphe === true))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[1], "Automatic test for registre_spécial_coté_et_paraphé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleElectronique.feuillesMobilesPermises === true))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[2], "Automatic test for feuilles_mobiles_permises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleElectronique.formeElectroniquePermise === false))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme_électronique_permise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.electronique.registreSpecialCoteEtParaphe === true))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[1], "Automatic test for registre_spécial_coté_et_paraphé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.electronique.feuillesMobilesPermises === true))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[2], "Automatic test for feuilles_mobiles_permises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.electronique.formeElectroniquePermise === true))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme_électronique_permise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avant.registreSpecialCoteEtParaphe === false))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[1], "Automatic test for registre_spécial_coté_et_paraphé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avant.feuillesMobilesPermises === false))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[2], "Automatic test for feuilles_mobiles_permises: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avant.formeElectroniquePermise === false))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[3], "Automatic test for forme_électronique_permise: inconsistency between interpreter and runtime detected");
+    }
+    testRedactionsAnterieuresTest = testRedactionsAnterieures1;
+    return testRedactionsAnterieuresTest;
   },
 }
 
