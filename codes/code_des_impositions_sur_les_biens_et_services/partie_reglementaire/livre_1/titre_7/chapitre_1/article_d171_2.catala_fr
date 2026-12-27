@@ -1,0 +1,98 @@
+> Module Cibs_d171_2
+
+## Code des impositions sur les biens et services, article D171-2
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VII : PAIEMENT DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES_
+
+**Paiement par télérèglement.** Le champ Télérèglement dit si une imposition
+du code est acquittée par télérèglement : celles acquittées auprès des
+services de la direction générale des finances publiques. Les modalités
+(arrêté, article A171-3) ne sont pas écrites. À compter du 1er janvier 2027,
+la taxe sur la valeur ajoutée relève du code et de cette règle (module
+Ordonnance_2025_1247_49, champ TélérèglementTVA). Une rédaction, depuis le
+1er janvier 2025 ; avant, pas de règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsd1712_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Télérèglement:
+  # Jour du paiement.
+  entrée date_appréciation contenu date
+  # L'imposition est acquittée auprès des services de la direction générale
+  # des finances publiques.
+  entrée services_des_finances_publiques contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat obligatoire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsd1712_2025_01_01
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049803786
+
+Les impositions sont acquittées auprès des services de la direction générale
+des finances publiques par télérèglement.
+
+Un arrêté du ministre chargé du budget détermine les modalités du
+télérèglement.
+
+```catala
+champ d'application Télérèglement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Les impositions sont acquittées auprès des services de la direction
+  # générale des finances publiques par télérèglement. »
+  définition obligatoire égal à applicable et services_des_finances_publiques
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTélérèglement:
+  résultat avant contenu Télérèglement
+  résultat premier_jour contenu Télérèglement
+  résultat douane contenu Télérèglement
+
+champ d'application TestTélérèglement:
+  définition avant égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2024-12-31| -- services_des_finances_publiques: vrai }
+  définition premier_jour égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2025-01-01| -- services_des_finances_publiques: vrai }
+  définition douane égal à résultat de Télérèglement avec {
+    -- date_appréciation: |2027-01-01| -- services_des_finances_publiques: faux }
+  assertion non avant.applicable et non avant.obligatoire
+  assertion premier_jour.obligatoire
+  assertion douane.applicable et non douane.obligatoire
+```
