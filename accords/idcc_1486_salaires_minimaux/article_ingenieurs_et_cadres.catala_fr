@@ -6,13 +6,14 @@
 
 Source : https://www.legifrance.gouv.fr/conv_coll/id/KALICONT000005635173
 
-**What this article computes.** SalaireMinimal donne le salaire minimal
-hiérarchique mensuel brut d'un ingénieur ou cadre selon le coefficient de sa
-position, et si une rémunération l'atteint. Versions : la grille de l'avenant
-n° 47 du 31 mars 2022 (en vigueur le 1er août 2022), puis celle de l'accord
-du 26 juin 2024 (1er janvier 2025). La position 2.1 a deux coefficients, 105
-et 115 : le coefficient désigne la ligne. Avant le 1er août 2022, pas de
-règle.
+**Salaire minimal hiérarchique d'un ingénieur ou cadre (IDCC 1486) selon son
+coefficient, et si une rémunération l'atteint.** SalaireMinimal donne le
+salaire minimal hiérarchique mensuel brut d'un ingénieur ou cadre selon le
+coefficient de sa position, et si une rémunération l'atteint. Versions : la
+grille de l'avenant n° 47 du 31 mars 2022 (en vigueur le 1er août 2022), puis
+celle de l'accord du 26 juin 2024 (1er janvier 2025). La position 2.1 a deux
+coefficients, 105 et 115 : le coefficient désigne la ligne. Avant le 1er août
+2022, pas de règle.
 
 SalaireMinimalDeLaCatégorie donne le salaire minimal de la grille de la
 catégorie du salarié : celle des ETAM (article ETAM des salaires minimaux)
