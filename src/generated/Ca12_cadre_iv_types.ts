@@ -111,6 +111,14 @@ export const LigneDuVehicule = {
   Ligne70C: (v: R.Unit): LigneDuVehicule => R.inj("Ligne70C", v, 1),
 } as const
 
+export type FormulaireDesTaxesSurLesVehicules =
+  | R.Enum<"Declaration3517S", R.Unit>
+  | R.Enum<"Annexe3310A", R.Unit>;
+export const FormulaireDesTaxesSurLesVehicules = {
+  Declaration3517S: (v: R.Unit): FormulaireDesTaxesSurLesVehicules => R.inj("Declaration3517S", v, 0),
+  Annexe3310A: (v: R.Unit): FormulaireDesTaxesSurLesVehicules => R.inj("Annexe3310A", v, 1),
+} as const
+
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
 }

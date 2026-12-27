@@ -413,6 +413,35 @@ champ d'application LigneDeTaxeSurLaPublicitéImprimée:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application DéclarationDesTaxesSurLesVéhicules:
+  entrée millésime contenu entier
+  entrée régime_simplifié contenu booléen
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iv.DéclarationDesTaxesSurLesVéhicules
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iv.DéclarationDesTaxesSurLesVéhicules
+  résultat formulaire contenu Ca12_cadre_iv_types.FormulaireDesTaxesSurLesVéhicules
+```
+
+```catala
+champ d'application DéclarationDesTaxesSurLesVéhicules:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iv.DéclarationDesTaxesSurLesVéhicules avec {
+      -- régime_simplifié: régime_simplifié
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iv.DéclarationDesTaxesSurLesVéhicules avec {
+      -- régime_simplifié: régime_simplifié
+    }) sinon Absent
+  définition formulaire égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.formulaire
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.formulaire
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -766,4 +795,39 @@ champ d'application TestLigneDeTaxeSurLaPublicitéImprimée:
   }
   assertion d_2026.ligne = m_2026.ligne
   assertion d_2026.code = m_2026.code
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDesTaxesSurLesVéhicules:
+  résultat d_2025 contenu DéclarationDesTaxesSurLesVéhicules
+  résultat m_2025 contenu Ca12_2025_cadre_iv.DéclarationDesTaxesSurLesVéhicules
+  résultat d_2026 contenu DéclarationDesTaxesSurLesVéhicules
+  résultat m_2026 contenu Ca12_2026_cadre_iv.DéclarationDesTaxesSurLesVéhicules
+  résultat d_2026_réel contenu DéclarationDesTaxesSurLesVéhicules
+
+champ d'application TestDéclarationDesTaxesSurLesVéhicules:
+  définition d_2025 égal à résultat de DéclarationDesTaxesSurLesVéhicules avec {
+    -- millésime: 2025
+    -- régime_simplifié: vrai
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iv.DéclarationDesTaxesSurLesVéhicules avec {
+    -- régime_simplifié: vrai
+  }
+  assertion d_2025.formulaire = m_2025.formulaire
+  définition d_2026 égal à résultat de DéclarationDesTaxesSurLesVéhicules avec {
+    -- millésime: 2026
+    -- régime_simplifié: vrai
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iv.DéclarationDesTaxesSurLesVéhicules avec {
+    -- régime_simplifié: vrai
+  }
+  assertion d_2026.formulaire = m_2026.formulaire
+  assertion d_2026.formulaire sous forme Déclaration3517S
+  # Régime réel normal ou non redevable : l'annexe 3310 A.
+  définition d_2026_réel égal à résultat de DéclarationDesTaxesSurLesVéhicules avec {
+    -- millésime: 2026
+    -- régime_simplifié: faux
+  }
+  assertion d_2026_réel.formulaire sous forme Annexe3310A
 ```
