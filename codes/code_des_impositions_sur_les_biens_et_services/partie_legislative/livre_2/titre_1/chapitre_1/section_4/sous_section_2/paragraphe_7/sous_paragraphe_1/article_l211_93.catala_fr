@@ -6,15 +6,16 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 4 : Lieu des opérations ; Sous-section 2 : Prestations de services ; Paragraphe 7 : Autres services ; Sous-Paragraphe 1 : Dispositions générales_
 
-**What this article computes.** Le champ LieuPrestation dit si une prestation de
-services est située sur le territoire de taxation lorsque le destinataire est un particulier :
-elle l'est lorsque l'établissement fournisseur y est situé (article
-L211-30, module Cibs_l211_30). L'appelant ne l'utilise que pour les services qui
-relèvent du sous-paragraphe (article L211-91 : ni lieu d'exécution matérielle
-des paragraphes 2 à 6, ni services numériques).
-Succède au 2° de l'article 259 du code général des impôts. Les dérogations des
-articles L211-94 à L211-98 (fournisseur ou particulier en territoire tiers)
-ne sont pas calculées.
+**Lieu d'une prestation de services rendue à un particulier, d'après
+l'établissement fournisseur.** Le champ LieuPrestation dit si une prestation
+de services est située sur le territoire de taxation lorsque le destinataire
+est un particulier : elle l'est lorsque l'établissement fournisseur y est
+situé (article L211-30, module Cibs_l211_30). L'appelant ne l'utilise que pour
+les services qui relèvent du sous-paragraphe (article L211-91 : ni lieu
+d'exécution matérielle des paragraphes 2 à 6, ni services numériques). Succède
+au 2° de l'article 259 du code général des impôts. Les dérogations des
+articles L211-94 à L211-98 (fournisseur ou particulier en territoire tiers) ne
+sont pas calculées.
 
 ```catala-metadata
 déclaration énumération Texte:

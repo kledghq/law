@@ -4,8 +4,14 @@
 
 _PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 2 : Echéances déclaratives_
 
-**What this article computes.** The day, from the 15th to the 24th, of the échéance déclarative of the monthly or quarterly regime (scope JourLimite), from the place of filing, the legal form and the SIREN or the name. LieuDuCodePostal gives the place of filing of a postal code: Paris and the three départements of the inner ring (75, 92, 93, 94), or the other départements; reading: the département of an address is the first two digits of its postal code. Versions held: one section per version
-below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+**Jour limite de la déclaration mensuelle ou trimestrielle de TVA, selon le
+lieu de dépôt, la forme juridique et le SIREN ou le nom.** Le champ JourLimite
+donne un jour du 15 au 24 du mois. LieuDuCodePostal donne le lieu de dépôt
+d'un code postal : Paris et les trois départements de la petite couronne (75,
+92, 93, 94), ou les autres départements ; lecture retenue : le département
+d'une adresse est donné par les deux premiers chiffres de son code postal.
+Versions tenues : une section par version ci-dessous. Avant le 2025-01-01, pas
+de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

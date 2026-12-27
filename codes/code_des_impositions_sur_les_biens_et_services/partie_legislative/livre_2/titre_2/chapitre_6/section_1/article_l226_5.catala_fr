@@ -4,15 +4,15 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre VI : CONSTATATION DU DROIT À DÉDUCTION ; Section 1 : Existence et étendue de la déduction_
 
-**What this article computes.** The amount of a complement or a reduction
-of the right to deduct the tax on a good or service, when it becomes due under
-the regularisation rules (scope MontantRégularisation): the right determined
-by the downstream operations given the use up to that moment (an input),
-corrected by the positive or negative amounts found before for the same good
-or service (the deduction first found and the earlier complements or
-reductions, inputs). For a good not used, the amount follows article L226-3,
-not held here (output déterminé_par_l226_3). Versions held: one section per version
-below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+**Montant du complément ou de la minoration du droit à déduction lors d'une
+régularisation.** Le champ MontantRégularisation donne le droit déterminé par
+les opérations en aval compte tenu de l'utilisation jusqu'à ce moment (une
+entrée), corrigé des montants positifs ou négatifs constatés auparavant pour
+le même bien ou service (la déduction initiale et les compléments ou
+minorations antérieurs, des entrées). Pour un bien non utilisé, le montant
+suit l'article L226-3, non tenu ici (résultat déterminé_par_l226_3). Versions
+tenues : une section par version ci-dessous. Avant le 2027-01-01, pas de règle
+: TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

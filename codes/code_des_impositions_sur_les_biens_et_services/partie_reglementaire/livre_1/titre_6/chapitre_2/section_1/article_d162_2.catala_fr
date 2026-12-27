@@ -4,13 +4,13 @@
 
 _PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre II : RÉGIME SIMPLIFIÉ DE DÉCLARATION ; Section 1 : Effets du régime simplifié_
 
-**What this article computes.** The periods of the start and the end of the
-simplified regime when the exercice does not coincide with the calendar year:
-the first period, from 1 January to the closing of the exercice that year
-(scope PremièrePériode); the last one, from the opening of the exercice to
-31 December (scope DernièrePériode); the calendar year without any closing,
-an additional period (scope PériodeAdditionnelle). Versions held: one section per version
-below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+**Périodes de début et de fin du régime simplifié quand l'exercice ne coïncide
+pas avec l'année civile.** La première période va du 1er janvier à la clôture
+de l'exercice de cette année (champ PremièrePériode) ; la dernière, de
+l'ouverture de l'exercice au 31 décembre (champ DernièrePériode) ; l'année
+civile sans clôture est une période additionnelle (champ
+PériodeAdditionnelle). Versions tenues : une section par version ci-dessous.
+Avant le 2025-01-01, pas de règle : TexteApplicable donne AucunTexte.
 
 Lecture retenue. L'article vaut pour les redevables dont l'exercice comptable
 ne coïncide pas avec l'année civile : les champs ne le vérifient pas. L'échéance

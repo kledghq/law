@@ -4,8 +4,10 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 1 : Niveaux des taux_
 
-**What this article computes.** The levels of the VAT rates by territory (scope NiveauxTaux). Versions held: one section per version
-below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+**Niveaux des taux de TVA par territoire.** Le champ NiveauxTaux donne les
+taux normal, intermédiaire, réduit, très réduit et nul de chaque territoire.
+Versions tenues : une section par version ci-dessous. Avant le 2027-01-01, pas
+de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

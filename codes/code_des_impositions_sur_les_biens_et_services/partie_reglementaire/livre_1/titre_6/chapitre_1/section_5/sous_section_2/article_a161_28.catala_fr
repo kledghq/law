@@ -6,13 +6,14 @@
 
 _PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 2 : Echéances déclaratives_
 
-**What this article computes.** The échéance déclarative of a period (scope
-ÉchéanceDéclarative), from the regime (mensuel ou trimestriel, agricole,
-simplifié, annuel), the kind and last day of the period, the closing of the
-exercice and the day of article A161-29: the month after the period (April
-for a calendar year), the second working day of May, three months after the
-closing, the 5th or the 25th of a later month. Versions held: one section per version
-below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+**Échéance déclarative de TVA d'une période, selon le régime, la période et la
+clôture de l'exercice.** Le champ ÉchéanceDéclarative part du régime (mensuel
+ou trimestriel, agricole, simplifié, annuel), de la nature et du dernier jour
+de la période, de la clôture de l'exercice et du jour de l'article A161-29 :
+le mois suivant la période (avril pour une année civile), le deuxième jour
+ouvré de mai, trois mois après la clôture, le 5 ou le 25 d'un mois ultérieur.
+Versions tenues : une section par version ci-dessous. Avant le 2025-01-01, pas
+de règle : TexteApplicable donne AucunTexte.
 
 Lecture retenue. Dans le tableau publié, la cellule « Entre le 15 et le 24 du
 mois suivant, au jour mentionné à l'article A. 161-29 » couvre deux lignes :

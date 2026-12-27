@@ -4,8 +4,12 @@
 
 _PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 2 : Echéances déclaratives_
 
-**What this article computes.** The 24th as the day of the échéance déclarative when, in the period, VAT became due on an import or on petroleum products leaving suspension (scope Jour). Versions held: one section per version
-below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+**Le 24 comme jour limite de la déclaration de TVA d'une période avec une
+importation ou des produits pétroliers sortis de suspension.** Le champ Jour
+donne le 24 quand, dans la période, la TVA est devenue exigible sur une
+importation ou sur des produits pétroliers sortant d'un régime de suspension.
+Versions tenues : une section par version ci-dessous. Avant le 2025-01-01, pas
+de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:
