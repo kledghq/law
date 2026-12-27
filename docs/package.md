@@ -14,7 +14,7 @@ generated for, and the tests check that the installed one matches.
 | `@kledg/law/<Module>` | one Catala module: its scopes as functions, its enumerations and structures, and `versions` (an article with a `Texte` enumeration), `formulaire` (a part of a form of one millésime) or `formulaires` and `millesimesDisponibles` (a part held in several millésimes) |
 | `@kledg/law/valeurs` | the values of the rules and their conversions: `money`, `cents`, `date`, `isoDate`, `integer`, `int`, `decimal`, `decimalOf`, `percentOf`, `option`, `optional`, `present`, `absent`, `UNIT`, `CatalaError`, `textInForce`, and the types `Money`, `CDate`, `Decimal`, `Integer`, `Option` |
 | `@kledg/law/plan-comptable` | the PCG list of accounts, as data: `PCG_CLASSES`, `PCG_ACCOUNT_LIST`, `PCG_OPTIONAL_ACCOUNTS`, `PCG_CLASS_8_NAME`, `PCG_CLASS_8_ACCOUNTS`, `PCG_2019_ACCOUNT_LIST` |
-| `@kledg/law` | all of the above: each module as a namespace (`Cgi_219`), and the values; for Node, not for a browser bundle |
+| `@kledg/law` | each module as a namespace (`Cgi_219`), and everything of `@kledg/law/valeurs` (not the PCG list); for Node, not for a browser bundle |
 
 The test scopes of the modules, the Catala standard library and the
 OpenFisca comparison modules are not exported. Nothing else is: the package
@@ -68,11 +68,17 @@ committed:
   (linked to Légifrance), its tests, and the TypeScript functions it
   compiles to, with its import;
 - an index of the modules, searchable;
-- the TypeScript reference of the package (`@kledg/law/valeurs` and the
-  modules), by TypeDoc, under `/api/`.
+- under `/api/`, how the package is laid out (its subpaths, what a module
+  exports, why a browser imports by subpath) and the reference of
+  `@kledg/law/valeurs` and `@kledg/law/plan-comptable`: every export with
+  its TypeScript declaration and doc comment, read from `src/valeurs.ts` and
+  `src/plan-comptable.ts` with the TypeScript compiler, and the examples of
+  `scripts/site/api-examples.md`, which the test suite runs. An export
+  without a doc comment fails the build, as does one missing from the
+  groups of `API_PAGES` in `scripts/docs.mjs`.
 
 Vercel builds and deploys it from `main` (`vercel.json`). Its ignore step,
 `scripts/vercel-ignore.sh`, builds only on a release (when the version of
 `package.json` differs from the last deployment) or when the build of the
-site changed (`vercel.json`, that script, `scripts/docs.mjs`), so the site
+site changed (`vercel.json`, that script, `scripts/docs.mjs`, `scripts/site/`), so the site
 always matches the version on npm.

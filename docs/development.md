@@ -62,7 +62,7 @@ Dependabot keeps the actions of the workflows up to date
 | `pnpm test` | `vitest run --dir test`: every test, a few minutes |
 | `pnpm exec vitest run test/tva` | the tests of one folder |
 | `pnpm build` | the package, to `dist/` |
-| `pnpm reference` | the reference site, to `_site/` |
+| `pnpm reference` | `scripts/docs.mjs`: the reference site, to `_site/` (`--check-examples` also type checks its example calls) |
 | `pnpm modules` | `scripts/modules.mjs`: rewrites `src/modules` (`--check` to compare) |
 | `scripts/run.sh [file]` | the `#[test]` scopes of one module, or of all, in the Catala interpreter (Docker) |
 | `scripts/generate.sh` | compiles every module to `src/generated`, then `modules.mjs` and `manifest.json` (Docker) |
@@ -70,8 +70,9 @@ Dependabot keeps the actions of the workflows up to date
 
 ## Examples are tests
 
-Every ```` ```ts ```` block of README.md, CONTRIBUTING.md and `docs/*.md` is
-a test (`test/docs/examples.test.ts`, part of `pnpm test`): it must
+Every ```` ```ts ```` block of README.md, CONTRIBUTING.md, `docs/*.md` and
+`scripts/site/api-examples.md` (the examples of the API pages of the
+reference site) is a test (`test/docs/examples.test.ts`, part of `pnpm test`): it must
 type-check against the package, run, and give the values it announces. A
 documentation example cannot rot: a renamed scope or a new rate fails the
 suite.

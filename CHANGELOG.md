@@ -8,6 +8,9 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+### Changed
+- The reference site no longer uses TypeDoc, which needs a minimatch older than the 11.0.8 the security override requires: `scripts/docs.mjs` writes the API pages itself, how the package is laid out and the reference of `@kledg/law/valeurs` and `@kledg/law/plan-comptable` (every export with its signature, doc comment and an example); the module pages link their value types to it. The `typedoc` devDependency is gone.
+
 ## 0.61.0 - 2026-12-28
 
 ### Added
