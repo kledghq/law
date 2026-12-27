@@ -18,7 +18,12 @@ ou réduit pour les bureaux, diminué de 10 % dans les communes de la
 deuxième circonscription éligibles aux deux dotations ; la taxe, superficie
 multipliée par le tarif ; le dernier jour de la déclaration accompagnée du
 paiement, « avant le 1er mars de chaque année » (VII) ; et que la taxe
-n'est pas déductible du résultat imposable (IX).
+n'est pas déductible du résultat imposable (IX). Le champ Redevable dit si
+une personne est soumise à la taxe (II, premier alinéa : propriétaire ou
+titulaire d'un droit réel) et si elle l'acquitte (II, second alinéa :
+propriétaire, usufruitier, preneur à bail à construction, emphytéote ou
+titulaire d'une autorisation d'occupation temporaire constitutive d'un droit
+réel, qui dispose du local au 1er janvier de l'année d'imposition).
 
 La date d'appréciation est un jour de l'année d'imposition. Les règles sont
 celles de la rédaction en vigueur au 1er janvier de cette année ; les
@@ -100,6 +105,34 @@ déclaration champ d'application Taxe:
   résultat montant contenu argent
   résultat date_limite_déclaration contenu date
   résultat déductible contenu booléen
+
+déclaration énumération DroitSurLeLocal:
+  -- Propriétaire
+  -- Usufruitier
+  -- NuPropriétaire
+  -- PreneurÀBailÀConstruction
+  -- Emphytéote
+  # Autorisation d'occupation temporaire du domaine public constitutive
+  # d'un droit réel.
+  -- TitulaireAOTDroitRéel
+  # Un autre droit réel que ceux que le II nomme.
+  -- AutreDroitRéel
+  # Locataire ou occupant sans droit réel.
+  -- SansDroitRéel
+
+déclaration champ d'application Redevable:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Le droit de la personne sur le local taxable.
+  entrée droit contenu DroitSurLeLocal
+  # La personne dispose de ce droit au 1er janvier de l'année d'imposition.
+  entrée dispose_au_premier_janvier contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # II, premier alinéa : propriétaire ou titulaire d'un droit réel.
+  résultat soumis contenu booléen
+  # II, second alinéa : la personne qui acquitte la taxe.
+  résultat redevable contenu booléen
 ```
 
 ### Texte applicable
@@ -2124,6 +2157,42 @@ champ d'application Taxe:
   définition déductible égal à faux
 ```
 
+```catala
+champ d'application Redevable:
+  # La rédaction en vigueur au 1er janvier de l'année d'imposition (II :
+  # « au 1er janvier de l'année d'imposition »).
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+           Date.depuis_année_mois_jour de
+             (Date.accès_année de date_appréciation), 1, 1 }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # II, premier alinéa, le même dans toutes les rédactions tenues : « les
+  # personnes privées ou publiques qui sont propriétaires de locaux
+  # imposables ou titulaires d'un droit réel portant sur de tels locaux ».
+  définition soumis égal à
+    applicable et
+    (selon droit sous forme
+     -- SansDroitRéel: faux
+     -- n'importe quel: vrai)
+  # II, second alinéa : « La taxe est acquittée par le propriétaire,
+  # l'usufruitier, le preneur à bail à construction, l'emphytéote ou le
+  # titulaire d'une autorisation d'occupation temporaire du domaine public
+  # constitutive d'un droit réel qui dispose, au 1er janvier de l'année
+  # d'imposition, d'un local taxable. » Lecture : le nu-propriétaire ne
+  # dispose pas du local, l'usufruitier l'acquitte ; un autre droit réel
+  # n'est pas dans la liste.
+  définition redevable égal à
+    applicable et dispose_au_premier_janvier et
+    (selon droit sous forme
+     -- Propriétaire: vrai
+     -- Usufruitier: vrai
+     -- PreneurÀBailÀConstruction: vrai
+     -- Emphytéote: vrai
+     -- TitulaireAOTDroitRéel: vrai
+     -- n'importe quel: faux)
+```
+
 ### Tests
 
 ```catala
@@ -2136,6 +2205,57 @@ champ d'application TestAvant:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2024-06-01| }).texte
   assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRedevable:
+  résultat propriétaire contenu Redevable
+  résultat usufruitier contenu Redevable
+  résultat nu_propriétaire contenu Redevable
+  résultat emphytéote contenu Redevable
+  résultat locataire contenu Redevable
+  résultat cédé_avant contenu Redevable
+  résultat avant contenu Redevable
+  résultat premier_janvier_2025 contenu Redevable
+
+champ d'application TestRedevable:
+  # La société propriétaire de ses locaux au 1er janvier : redevable (ce que
+  # l'appelant retient aujourd'hui).
+  définition propriétaire égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-12-31| -- droit: Propriétaire
+    -- dispose_au_premier_janvier: vrai }
+  définition usufruitier égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-03-01| -- droit: Usufruitier
+    -- dispose_au_premier_janvier: vrai }
+  définition nu_propriétaire égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-03-01| -- droit: NuPropriétaire
+    -- dispose_au_premier_janvier: vrai }
+  définition emphytéote égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01| -- droit: Emphytéote
+    -- dispose_au_premier_janvier: vrai }
+  définition locataire égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-03-01| -- droit: SansDroitRéel
+    -- dispose_au_premier_janvier: vrai }
+  # Locaux acquis après le 1er janvier.
+  définition cédé_avant égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-03-01| -- droit: Propriétaire
+    -- dispose_au_premier_janvier: faux }
+  # Année 2024 : la rédaction au 1er janvier 2024 n'est pas tenue.
+  définition avant égal à résultat de Redevable avec {
+    -- date_appréciation: |2024-12-31| -- droit: Propriétaire
+    -- dispose_au_premier_janvier: vrai }
+  définition premier_janvier_2025 égal à résultat de Redevable avec {
+    -- date_appréciation: |2025-01-01| -- droit: Propriétaire
+    -- dispose_au_premier_janvier: vrai }
+  assertion propriétaire.redevable
+  assertion usufruitier.redevable
+  assertion nu_propriétaire.soumis et non nu_propriétaire.redevable
+  assertion emphytéote.redevable
+  assertion non locataire.soumis et non locataire.redevable
+  assertion non cédé_avant.redevable
+  assertion non avant.applicable et non avant.redevable
+  assertion premier_janvier_2025.redevable
 ```
 
 ```catala

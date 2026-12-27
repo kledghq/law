@@ -1,0 +1,208 @@
+> Module Loi_2026_534_36
+
+> Usage de Lpf_l102_b
+
+## LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales, article 36
+
+_Titre IER : AMÉLIORER LA DÉTECTION DE LA FRAUDE FISCALE ET SOCIALE ; Chapitre Ier : Mettre en commun et exploiter les informations nécessaires à la lutte contre la fraude_
+
+**Application dans le temps du délai de conservation de dix ans de
+l'article L. 102 B du livre des procédures fiscales.** Le II applique le
+délai de l'article L. 102 B dans sa rédaction du 1er janvier 2027 (dix ans)
+« aux documents et aux pièces dont le délai de conservation expire après le
+1er janvier 2027 ». Le champ Conservation donne, pour un document établi (ou
+la dernière opération d'un livre ou registre) à une date, le délai de
+conservation et ses fins, d'après l'article L. 102 B (module Lpf_l102_b) :
+celui de la rédaction en vigueur à la date du document, ou celui de la
+rédaction du 1er janvier 2027 quand le premier expire après le 1er janvier
+2027. Une seule rédaction, en vigueur depuis le 27 juin 2026
+(LEGIARTI000054312311). Avant, pas de règle : le champ donne le délai de la
+rédaction de l'article L. 102 B en vigueur à la date du document.
+
+Lectures retenues. La date d'appréciation est le jour où l'on lit le délai
+(le jour où l'on se demande jusqu'à quand garder le document) : elle dit si
+l'article est en vigueur ; la date du document est celle que l'article
+L. 102 B prend pour point de départ. Le délai « expire après le 1er janvier
+2027 » quand sa fin, selon la rédaction en vigueur à la date du document,
+est postérieure au 1er janvier 2027. Le document garde son point de départ et
+prend la durée de la nouvelle rédaction ; sous forme informatique, il est
+conservé pendant tout ce délai, comme cette rédaction le dit. Le délai des
+registres du dernier alinéa du I (dix ans à compter du 31 décembre de l'année
+de l'opération) est celui de l'article L. 102 B, inchangé. Pour un document
+antérieur à la première rédaction tenue de l'article L. 102 B (31 mars 2017),
+pas de règle : le champ n'a pas de valeur.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi202653436_2026_06_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Conservation:
+  # Jour où le délai est lu.
+  entrée date_appréciation contenu date
+  # Date de la dernière opération mentionnée sur le livre ou le registre, ou
+  # date à laquelle le document ou la pièce a été établi.
+  entrée date_du_document contenu date
+  interne texte contenu Texte
+  interne propre contenu Lpf_l102_b.Conservation
+  interne nouvelle contenu Lpf_l102_b.Conservation
+  # L'article s'applique au document : son délai propre expire après le 1er
+  # janvier 2027.
+  résultat transition contenu booléen
+  # Rédaction de l'article L. 102 B dont le délai s'applique.
+  résultat texte_l102_b contenu Lpf_l102_b.Texte
+  résultat durée_années contenu entier
+  résultat fin_de_conservation contenu date
+  résultat fin_de_forme_informatique contenu date
+  résultat fin_de_conservation_des_registres contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2026-06-27|
+  conséquence égal à Loi202653436_2026_06_27
+```
+
+### Version à compter du 2026-06-27 | LEGIARTI000054312311
+
+I.- A modifié les dispositions suivantes :
+
+- Livre des procédures fiscales
+
+Art. L102 B
+
+II.- Le présent article s'applique aux documents et aux pièces dont le délai
+de conservation expire après le 1er janvier 2027.
+
+```catala
+champ d'application Conservation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition propre égal à
+    résultat de Lpf_l102_b.Conservation avec
+      { -- date_appréciation: date_du_document }
+  # La rédaction de l'article L. 102 B que le I a modifiée, celle du 1er
+  # janvier 2027.
+  définition nouvelle égal à
+    résultat de Lpf_l102_b.Conservation avec
+      { -- date_appréciation: |2027-01-01| }
+
+  # II : « dont le délai de conservation expire après le 1er janvier 2027 ».
+  # Un document établi à compter du 1er janvier 2027 relève déjà de la
+  # nouvelle rédaction.
+  définition transition égal à
+    texte sous forme Loi202653436_2026_06_27
+    et date_du_document < |2027-01-01|
+    et propre.fin_de_conservation > |2027-01-01|
+    et nouvelle.durée_années > propre.durée_années
+
+  définition texte_l102_b égal à
+    si transition alors
+      (résultat de Lpf_l102_b.TexteApplicable avec
+        { -- date_appréciation: |2027-01-01| }).texte
+    sinon
+      (résultat de Lpf_l102_b.TexteApplicable avec
+        { -- date_appréciation: date_du_document }).texte
+  définition durée_années égal à
+    si transition alors nouvelle.durée_années sinon propre.durée_années
+  définition fin_de_conservation égal à
+    si transition
+    alors Date.ajout_arrondi_inférieur de date_du_document,
+      (1 an * nouvelle.durée_années)
+    sinon propre.fin_de_conservation
+  # Nouvelle rédaction, I, alinéa 2 : « conservés sous cette forme pendant
+  # le délai prévu au premier alinéa ».
+  définition fin_de_forme_informatique égal à
+    si transition alors fin_de_conservation
+    sinon propre.fin_de_forme_informatique
+  définition fin_de_conservation_des_registres égal à
+    propre.fin_de_conservation_des_registres
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-06-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestConservation:
+  résultat facture_2023 contenu Conservation
+  résultat facture_2020 contenu Conservation
+  résultat facture_2021_fin contenu Conservation
+  résultat facture_2021_début contenu Conservation
+  résultat veille_2027 contenu Conservation
+  résultat facture_2027 contenu Conservation
+  résultat lu_avant_la_loi contenu Conservation
+
+champ d'application TestConservation:
+  # Facture du 15 mars 2023 : six ans jusqu'au 15 mars 2029, après le 1er
+  # janvier 2027, donc dix ans (ce que l'appelant retient aujourd'hui).
+  définition facture_2023 égal à résultat de Conservation avec {
+    -- date_appréciation: |2026-12-27| -- date_du_document: |2023-03-15| }
+  assertion facture_2023.transition
+  assertion facture_2023.texte_l102_b sous forme Lpf_l102_b.Texte.Lpfl102b_2027_01_01
+  assertion facture_2023.durée_années = 10
+  assertion facture_2023.fin_de_conservation = |2033-03-15|
+  assertion facture_2023.fin_de_forme_informatique = |2033-03-15|
+  assertion facture_2023.fin_de_conservation_des_registres = |2033-12-31|
+  # Facture du 1er juin 2020 : six ans jusqu'au 1er juin 2026, expiré
+  # avant : la rédaction de 2017.
+  définition facture_2020 égal à résultat de Conservation avec {
+    -- date_appréciation: |2026-12-27| -- date_du_document: |2020-06-01| }
+  assertion non facture_2020.transition
+  assertion facture_2020.texte_l102_b sous forme Lpf_l102_b.Texte.Lpfl102b_2017_03_31
+  assertion facture_2020.durée_années = 6
+  assertion facture_2020.fin_de_conservation = |2026-06-01|
+  assertion facture_2020.fin_de_forme_informatique = |2023-12-31|
+  # Pièce du 1er janvier 2021 : le délai expire le 1er janvier 2027, pas
+  # après.
+  définition facture_2021_fin égal à résultat de Conservation avec {
+    -- date_appréciation: |2026-12-27| -- date_du_document: |2021-01-01| }
+  assertion non facture_2021_fin.transition
+  assertion facture_2021_fin.fin_de_conservation = |2027-01-01|
+  # Pièce du 2 janvier 2021 : le délai expire le 2 janvier 2027.
+  définition facture_2021_début égal à résultat de Conservation avec {
+    -- date_appréciation: |2026-12-27| -- date_du_document: |2021-01-02| }
+  assertion facture_2021_début.transition
+  assertion facture_2021_début.fin_de_conservation = |2031-01-02|
+  assertion facture_2021_début.fin_de_forme_informatique = |2031-01-02|
+  définition veille_2027 égal à résultat de Conservation avec {
+    -- date_appréciation: |2027-06-30| -- date_du_document: |2026-12-31| }
+  assertion veille_2027.transition
+  assertion veille_2027.fin_de_conservation = |2036-12-31|
+  # Pièce de 2027 : la nouvelle rédaction directement.
+  définition facture_2027 égal à résultat de Conservation avec {
+    -- date_appréciation: |2027-06-30| -- date_du_document: |2027-01-01| }
+  assertion non facture_2027.transition
+  assertion facture_2027.durée_années = 10
+  assertion facture_2027.fin_de_conservation = |2037-01-01|
+  # Lu avant l'entrée en vigueur de l'article : la rédaction de la date du
+  # document.
+  définition lu_avant_la_loi égal à résultat de Conservation avec {
+    -- date_appréciation: |2026-06-26| -- date_du_document: |2023-03-15| }
+  assertion non lu_avant_la_loi.transition
+  assertion lu_avant_la_loi.durée_années = 6
+  assertion lu_avant_la_loi.fin_de_conservation = |2029-03-15|
+```

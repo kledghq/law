@@ -20,258 +20,276 @@ import * as stdlibFr from "./Stdlib_fr.js"
 import * as cgi1657 from "./Cgi_1657.js"
 import * as cgi1668 from "./Cgi_1668.js"
 
-const $P0 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 59, 12, 59, 17, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P1 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 73, 12, 73, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P2 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 74, 12, 74, 39, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P3 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 91, 11, 91, 23, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P4 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 102, 12, 102, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P5 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 103, 12, 103, 29, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P6 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 104, 12, 104, 27, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P7 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 105, 12, 105, 21, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P8 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 106, 12, 106, 16, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P9 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 107, 12, 107, 20, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P10 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 108, 12, 108, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P11 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 124, 12, 124, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P12 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 125, 12, 125, 30, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P13 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 126, 12, 126, 29, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P14 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 127, 12, 127, 17, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P15 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 128, 12, 128, 29, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P16 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 129, 12, 129, 35, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P17 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 130, 12, 130, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P18 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 131, 12, 131, 33, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P19 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 139, 27, 139, 37, ["Texte applicable", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P20 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 144, 22, 144, 45, ["Texte applicable", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P21 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 149, 22, 149, 45, ["Texte applicable", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P22 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 160, 48, 160, 53, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P23 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 161, 22, 161, 23, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P24 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 185, 5, 186, 57, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P25 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 187, 32, 187, 65, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P26 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 187, 37, 187, 42, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P27 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 190, 5, 192, 59, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P28 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 191, 37, 191, 62, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P29 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 192, 32, 192, 59, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P30 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 196, 5, 196, 74, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P31 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 196, 25, 196, 51, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P32 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 196, 44, 196, 51, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P33 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 201, 43, 201, 48, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P34 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 202, 22, 202, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P35 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 203, 42, 203, 47, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P36 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 204, 22, 204, 25, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P37 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 242, 36, 242, 41, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P38 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 243, 22, 243, 28, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P39 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 244, 51, 244, 56, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P40 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 245, 22, 245, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P41 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 246, 50, 246, 55, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P42 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 247, 22, 247, 25, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P43 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 248, 43, 248, 48, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P44 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 249, 22, 249, 35, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P45 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 274, 36, 274, 41, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P46 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 275, 22, 275, 28, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P47 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 276, 37, 276, 42, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P48 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 277, 22, 277, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P49 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 278, 45, 278, 50, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P50 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 279, 22, 279, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P51 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 312, 38, 312, 43, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P52 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 313, 22, 313, 26, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P53 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 349, 48, 349, 53, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P54 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 350, 22, 350, 23, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P55 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 372, 43, 372, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P56 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 373, 22, 373, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P57 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 374, 42, 374, 47, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P58 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 375, 22, 375, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P59 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 419, 36, 419, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P60 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 420, 22, 420, 28, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P61 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 421, 51, 421, 56, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P62 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 422, 22, 422, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P63 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 423, 50, 423, 55, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P64 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 424, 22, 424, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P65 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 425, 43, 425, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P66 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 426, 22, 426, 35, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P67 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 451, 36, 451, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P68 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 452, 22, 452, 28, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P69 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 453, 37, 453, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P70 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 454, 22, 454, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P71 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 455, 45, 455, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P72 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 456, 22, 456, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P73 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 489, 38, 489, 43, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P74 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 490, 22, 490, 26, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P75 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 518, 5, 519, 57, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P76 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 520, 32, 520, 65, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P77 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 520, 37, 520, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P78 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 523, 48, 523, 53, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P79 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 524, 22, 524, 23, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P80 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 525, 43, 525, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P81 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 526, 22, 526, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P82 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 527, 42, 527, 47, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P83 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 528, 22, 528, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P84 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 529, 36, 529, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P85 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 530, 22, 530, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P86 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 531, 51, 531, 56, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P87 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 532, 22, 532, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P88 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 533, 50, 533, 55, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P89 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 534, 22, 534, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P90 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 535, 43, 535, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P91 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 536, 22, 536, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P92 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 537, 36, 537, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P93 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 538, 22, 538, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P94 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 539, 37, 539, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P95 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 540, 22, 540, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P96 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 541, 45, 541, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P97 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 542, 22, 542, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P98 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 545, 5, 547, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P99 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 552, 5, 555, 54, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P100 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 555, 36, 555, 54, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P101 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 557, 5, 557, 55, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P102 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 562, 5, 565, 40, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P103 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 564, 32, 564, 44, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P104 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 565, 12, 565, 22, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P105 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 565, 26, 565, 39, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P106 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 569, 39, 569, 75, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P107 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 573, 5, 589, 17, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P108 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 575, 52, 575, 72, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P109 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 577, 8, 577, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P110 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 577, 17, 577, 68, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P111 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 577, 38, 577, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P112 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 577, 54, 577, 67, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P113 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 579, 14, 579, 24, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P114 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 579, 28, 579, 35, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P115 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 581, 11, 581, 21, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P116 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 581, 24, 581, 39, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P117 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 583, 11, 583, 17, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P118 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 583, 21, 583, 27, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P119 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 583, 30, 583, 36, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P120 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 583, 40, 583, 80, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P121 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 583, 42, 583, 52, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P122 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 583, 55, 583, 62, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P123 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 583, 66, 583, 79, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P124 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 584, 14, 584, 20, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P125 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 586, 37, 586, 47, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P126 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 586, 50, 586, 71, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P127 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 588, 8, 588, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P128 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 588, 17, 588, 63, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P129 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 588, 19, 588, 29, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P130 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 588, 32, 588, 45, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P131 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 588, 49, 588, 62, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P132 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 589, 11, 589, 17, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P133 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 594, 5, 597, 69, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P134 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 597, 19, 597, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P135 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 599, 5, 602, 53, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P136 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 606, 5, 607, 57, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P137 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 608, 32, 608, 65, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P138 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 608, 37, 608, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P139 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 609, 38, 609, 43, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P140 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 610, 22, 610, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P141 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 613, 40, 613, 71, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P142 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 613, 63, 613, 71, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P143 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 618, 5, 619, 63, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P144 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 621, 5, 623, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P145 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 627, 5, 629, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P146 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 630, 45, 630, 72, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P147 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 637, 5, 639, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P148 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 637, 27, 637, 35, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P149 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 637, 61, 637, 69, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P150 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 638, 30, 638, 38, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P151 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 638, 64, 638, 72, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P152 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 641, 5, 644, 46, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P153 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 658, 12, 658, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P154 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 662, 5, 663, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P155 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 664, 3, 664, 40, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P156 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 670, 12, 670, 24, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P157 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 671, 12, 671, 20, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P158 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 672, 12, 672, 25, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P159 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 673, 12, 673, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P160 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 674, 12, 674, 18, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P161 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 677, 34, 679, 48, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P162 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 680, 30, 682, 47, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P163 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 683, 35, 685, 48, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P164 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 686, 27, 688, 43, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P165 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 689, 28, 691, 47, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P166 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 692, 3, 692, 71, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P167 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 693, 3, 693, 67, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P168 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 694, 3, 694, 72, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P169 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 695, 3, 695, 64, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P170 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 696, 3, 696, 34, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P171 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 702, 12, 702, 28, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P172 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 703, 12, 703, 27, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P173 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 704, 12, 704, 32, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P174 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 705, 12, 705, 26, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P175 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 706, 12, 706, 25, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P176 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 707, 12, 707, 31, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P177 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 708, 12, 708, 21, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P178 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 709, 12, 709, 21, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P179 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 710, 12, 710, 18, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P180 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 711, 12, 711, 37, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P181 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 712, 12, 712, 25, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P182 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 713, 12, 713, 20, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P183 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 714, 12, 714, 27, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P184 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 715, 12, 715, 26, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P185 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 716, 12, 716, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P186 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 720, 38, 723, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P187 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 726, 37, 729, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P188 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 730, 42, 733, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P189 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 735, 36, 738, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P190 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 739, 35, 742, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P191 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 743, 41, 746, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P192 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 747, 31, 750, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P193 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 752, 31, 755, 64, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P194 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 756, 28, 759, 64, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P195 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 762, 47, 765, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P196 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 766, 35, 769, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P197 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 770, 30, 773, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P198 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 775, 37, 778, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P199 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 779, 36, 782, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P200 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 783, 27, 786, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P201 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 787, 3, 787, 39, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P202 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 788, 3, 788, 43, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P203 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 789, 3, 789, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P204 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 790, 3, 790, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P205 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 791, 3, 791, 44, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P206 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 792, 3, 792, 41, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P207 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 793, 3, 793, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P208 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 794, 3, 794, 53, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P209 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 795, 3, 795, 47, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P210 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 796, 3, 796, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P211 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 797, 3, 797, 49, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P212 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 798, 3, 798, 48, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P213 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 799, 3, 799, 42, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P214 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 800, 3, 800, 45, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P215 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 801, 3, 801, 44, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P216 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 802, 3, 802, 35, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P217 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 803, 3, 803, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P218 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 804, 3, 804, 32, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P219 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 805, 3, 805, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P220 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 806, 3, 806, 40, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P221 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 807, 3, 807, 31, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P222 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 808, 3, 808, 32, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P223 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 809, 3, 809, 42, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P224 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 810, 3, 810, 49, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P225 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 811, 3, 811, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P226 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 812, 3, 812, 49, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P227 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 813, 3, 813, 33, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P228 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 814, 3, 814, 37, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P229 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 820, 12, 820, 20, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P230 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 821, 12, 821, 23, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P231 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 822, 12, 822, 24, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P232 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 823, 12, 823, 27, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P233 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 824, 12, 824, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P234 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 827, 30, 830, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P235 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 831, 33, 834, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P236 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 835, 34, 838, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P237 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 840, 37, 843, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P238 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 844, 27, 847, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P239 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 848, 3, 848, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P240 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 849, 3, 849, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P241 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 850, 3, 850, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P242 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 851, 3, 851, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P243 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 852, 3, 852, 33, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P244 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 853, 3, 853, 44, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P245 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 854, 3, 854, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P246 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 855, 3, 855, 46, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P247 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 856, 3, 856, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P248 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 857, 3, 857, 55, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P249 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 858, 3, 858, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P250 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 859, 3, 859, 33, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
-const $P251 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 860, 3, 860, 30, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P0 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 62, 12, 62, 17, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P1 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 76, 12, 76, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P2 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 77, 12, 77, 39, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P3 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 94, 11, 94, 23, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P4 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 105, 12, 105, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P5 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 106, 12, 106, 29, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P6 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 107, 12, 107, 27, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P7 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 108, 12, 108, 21, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P8 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 109, 12, 109, 16, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P9 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 110, 12, 110, 20, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P10 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 111, 12, 111, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P11 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 127, 12, 127, 35, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P12 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 131, 12, 131, 41, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P13 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 132, 12, 132, 38, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P14 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 133, 12, 133, 22, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P15 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 134, 12, 134, 30, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P16 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 135, 12, 135, 29, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P17 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 136, 12, 136, 17, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P18 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 137, 12, 137, 29, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P19 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 138, 12, 138, 35, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P20 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 139, 12, 139, 24, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P21 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 140, 12, 140, 33, ["LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P22 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 148, 27, 148, 37, ["Texte applicable", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P23 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 153, 22, 153, 45, ["Texte applicable", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P24 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 158, 22, 158, 45, ["Texte applicable", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P25 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 169, 48, 169, 53, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P26 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 170, 22, 170, 23, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P27 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 194, 5, 195, 57, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P28 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 196, 32, 196, 65, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P29 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 196, 37, 196, 42, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P30 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 199, 5, 201, 59, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P31 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 200, 37, 200, 62, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P32 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 201, 32, 201, 59, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P33 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 205, 5, 205, 74, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P34 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 205, 25, 205, 51, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P35 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 205, 44, 205, 51, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P36 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 210, 43, 210, 48, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P37 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 211, 22, 211, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P38 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 212, 42, 212, 47, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P39 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 213, 22, 213, 25, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P40 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 251, 36, 251, 41, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P41 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 252, 22, 252, 28, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P42 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 253, 51, 253, 56, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P43 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 254, 22, 254, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P44 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 255, 50, 255, 55, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P45 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 256, 22, 256, 25, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P46 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 257, 43, 257, 48, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P47 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 258, 22, 258, 35, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P48 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 283, 36, 283, 41, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P49 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 284, 22, 284, 28, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P50 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 285, 37, 285, 42, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P51 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 286, 22, 286, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P52 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 287, 45, 287, 50, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P53 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 288, 22, 288, 37, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P54 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 321, 53, 321, 58, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P55 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 322, 22, 322, 26, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P56 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 338, 5, 338, 10, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P57 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 339, 22, 339, 26, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P58 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 341, 5, 341, 10, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P59 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 342, 22, 342, 33, ["Version du 2025-02-16 au 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P60 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 370, 48, 370, 53, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P61 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 371, 22, 371, 23, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P62 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 393, 43, 393, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P63 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 394, 22, 394, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P64 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 395, 42, 395, 47, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P65 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 396, 22, 396, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P66 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 440, 36, 440, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P67 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 441, 22, 441, 28, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P68 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 442, 51, 442, 56, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P69 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 443, 22, 443, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P70 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 444, 50, 444, 55, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P71 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 445, 22, 445, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P72 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 446, 43, 446, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P73 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 447, 22, 447, 35, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P74 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 472, 36, 472, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P75 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 473, 22, 473, 28, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P76 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 474, 37, 474, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P77 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 475, 22, 475, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P78 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 476, 45, 476, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P79 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 477, 22, 477, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P80 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 510, 53, 510, 58, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P81 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 511, 22, 511, 26, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P82 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 527, 5, 527, 10, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P83 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 528, 22, 528, 26, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P84 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 530, 5, 530, 10, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P85 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 531, 22, 531, 33, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P86 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 551, 5, 552, 57, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P87 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 553, 32, 553, 65, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P88 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 553, 37, 553, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P89 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 556, 48, 556, 53, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P90 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 557, 22, 557, 23, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P91 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 558, 43, 558, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P92 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 559, 22, 559, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P93 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 560, 42, 560, 47, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P94 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 561, 22, 561, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P95 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 562, 36, 562, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P96 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 563, 22, 563, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P97 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 564, 51, 564, 56, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P98 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 565, 22, 565, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P99 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 566, 50, 566, 55, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P100 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 567, 22, 567, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P101 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 568, 43, 568, 48, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P102 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 569, 22, 569, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P103 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 570, 36, 570, 41, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P104 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 571, 22, 571, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P105 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 572, 37, 572, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P106 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 573, 22, 573, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P107 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 574, 45, 574, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P108 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 575, 22, 575, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P109 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 578, 5, 580, 37, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P110 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 585, 5, 588, 54, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P111 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 588, 36, 588, 54, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P112 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 590, 5, 590, 55, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P113 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 595, 5, 598, 40, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P114 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 597, 32, 597, 44, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P115 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 598, 12, 598, 22, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P116 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 598, 26, 598, 39, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P117 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 602, 39, 602, 75, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P118 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 606, 5, 622, 17, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P119 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 608, 52, 608, 72, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P120 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 610, 8, 610, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P121 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 610, 17, 610, 68, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P122 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 610, 38, 610, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P123 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 610, 54, 610, 67, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P124 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 612, 14, 612, 24, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P125 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 612, 28, 612, 35, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P126 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 614, 11, 614, 21, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P127 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 614, 24, 614, 39, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P128 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 616, 11, 616, 17, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P129 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 616, 21, 616, 27, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P130 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 616, 30, 616, 36, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P131 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 616, 40, 616, 80, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P132 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 616, 42, 616, 52, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P133 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 616, 55, 616, 62, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P134 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 616, 66, 616, 79, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P135 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 617, 14, 617, 20, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P136 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 619, 37, 619, 47, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P137 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 619, 50, 619, 71, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P138 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 621, 8, 621, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P139 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 621, 17, 621, 63, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P140 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 621, 19, 621, 29, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P141 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 621, 32, 621, 45, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P142 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 621, 49, 621, 62, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P143 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 622, 11, 622, 17, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P144 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 627, 5, 630, 69, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P145 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 630, 19, 630, 50, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P146 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 632, 5, 635, 53, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P147 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 639, 5, 640, 57, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P148 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 641, 32, 641, 65, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P149 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 641, 37, 641, 42, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P150 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 642, 53, 642, 58, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P151 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 643, 22, 643, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P152 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 645, 5, 645, 10, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P153 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 646, 22, 646, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P154 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 648, 5, 648, 10, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P155 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 649, 22, 649, 25, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P156 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 652, 40, 652, 86, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P157 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 657, 5, 658, 63, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P158 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 660, 5, 662, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P159 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 666, 5, 668, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P160 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 669, 45, 669, 72, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P161 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 676, 5, 681, 14, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P162 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 683, 5, 686, 46, ["Version à compter du 2026-02-21", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P163 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 700, 12, 700, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P164 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 704, 5, 705, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P165 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 706, 3, 706, 40, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P166 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 712, 12, 712, 24, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P167 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 713, 12, 713, 20, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P168 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 714, 12, 714, 25, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P169 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 715, 12, 715, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P170 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 716, 12, 716, 18, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P171 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 719, 34, 721, 48, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P172 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 722, 30, 724, 47, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P173 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 725, 35, 727, 48, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P174 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 728, 27, 730, 43, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P175 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 731, 28, 733, 47, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P176 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 734, 3, 734, 71, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P177 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 735, 3, 735, 67, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P178 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 736, 3, 736, 72, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P179 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 737, 3, 737, 64, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P180 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 738, 3, 738, 34, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P181 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 744, 12, 744, 28, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P182 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 745, 12, 745, 27, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P183 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 746, 12, 746, 32, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P184 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 747, 12, 747, 26, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P185 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 748, 12, 748, 25, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P186 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 749, 12, 749, 31, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P187 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 750, 12, 750, 21, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P188 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 751, 12, 751, 21, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P189 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 752, 12, 752, 18, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P190 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 753, 12, 753, 37, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P191 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 754, 12, 754, 25, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P192 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 755, 12, 755, 20, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P193 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 756, 12, 756, 27, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P194 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 757, 12, 757, 26, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P195 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 758, 12, 758, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P196 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 762, 38, 765, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P197 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 768, 37, 771, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P198 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 772, 42, 775, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P199 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 777, 36, 780, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P200 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 781, 35, 784, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P201 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 785, 41, 788, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P202 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 789, 31, 792, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P203 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 794, 31, 797, 64, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P204 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 798, 28, 801, 64, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P205 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 804, 47, 807, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P206 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 808, 35, 811, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P207 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 812, 30, 815, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P208 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 817, 37, 820, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P209 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 821, 36, 824, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P210 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 825, 27, 828, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P211 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 829, 3, 829, 39, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P212 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 830, 3, 830, 43, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P213 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 831, 3, 831, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P214 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 832, 3, 832, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P215 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 833, 3, 833, 44, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P216 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 834, 3, 834, 41, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P217 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 835, 3, 835, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P218 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 836, 3, 836, 53, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P219 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 837, 3, 837, 47, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P220 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 838, 3, 838, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P221 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 839, 3, 839, 49, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P222 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 840, 3, 840, 48, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P223 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 841, 3, 841, 42, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P224 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 842, 3, 842, 45, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P225 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 843, 3, 843, 44, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P226 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 844, 3, 844, 35, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P227 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 845, 3, 845, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P228 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 846, 3, 846, 32, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P229 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 847, 3, 847, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P230 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 848, 3, 848, 40, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P231 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 849, 3, 849, 31, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P232 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 850, 3, 850, 32, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P233 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 851, 3, 851, 42, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P234 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 852, 3, 852, 49, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P235 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 853, 3, 853, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P236 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 854, 3, 854, 49, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P237 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 855, 3, 855, 33, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P238 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 856, 3, 856, 37, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P239 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 862, 12, 862, 20, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P240 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 863, 12, 863, 23, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P241 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 864, 12, 864, 24, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P242 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 865, 12, 865, 27, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P243 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 866, 12, 866, 17, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P244 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 869, 30, 872, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P245 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 873, 33, 876, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P246 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 877, 34, 880, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P247 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 882, 37, 885, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P248 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 886, 27, 889, 50, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P249 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 890, 3, 890, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P250 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 891, 3, 891, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P251 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 892, 3, 892, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P252 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 893, 3, 893, 60, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P253 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 894, 3, 894, 33, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P254 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 895, 3, 895, 44, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P255 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 896, 3, 896, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P256 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 897, 3, 897, 46, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P257 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 898, 3, 898, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P258 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 899, 3, 899, 55, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P259 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 900, 3, 900, 54, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P260 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 901, 3, 901, 33, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P261 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 902, 3, 902, 30, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P262 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 904, 3, 904, 55, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P263 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 905, 3, 905, 61, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P264 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 906, 3, 906, 65, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P265 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 907, 3, 907, 52, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P266 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 908, 3, 908, 58, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P267 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 909, 3, 909, 62, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P268 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 910, 3, 910, 48, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
+const $P269 = R.pos("codes/textes_non_codifies/lois/loi_2025_127/partie_1/titre_1/i_impots_et_ressources_autorises/b_mesures_fiscales/article_48.catala_fr", 911, 3, 911, 51, ["Tests", "LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 48"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -311,6 +329,9 @@ export interface ContributionExceptionnelle {
 }
 
 export interface VersementAnticipe {
+  readonly tauxVersementAnticipe: R.Decimal;
+  readonly seuilInsuffisanceProportion: R.Decimal;
+  readonly seuilInsuffisanceMontant: R.Money;
   readonly applicable: boolean;
   readonly versementAnticipe: R.Money;
   readonly dateLimiteSolde: R.CDate;
@@ -398,7 +419,7 @@ export interface TestContributionIn {
 export interface TestVersementAnticipeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -410,13 +431,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 2, 21)) >= 0)) {
-    texte1__1 = R.present([R.inj("Loi202512748_2026_02_21", R.UNIT, 2), loc[21]] as const);
+    texte1__1 = R.present([R.inj("Loi202512748_2026_02_21", R.UNIT, 2), loc[24]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 2, 16)) >= 0)) {
-      texte1 = R.present([R.inj("Loi202512748_2025_02_16", R.UNIT, 1), loc[20]] as const);
+      texte1 = R.present([R.inj("Loi202512748_2025_02_16", R.UNIT, 1), loc[23]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -426,7 +447,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[19]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[22]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -467,18 +488,18 @@ export function chiffreDAffaires(chiffreDAffairesIn: ChiffreDAffairesIn): Chiffr
   dureeExercice = chiffreDAffairesIn.dureeExerciceIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[24]] as const);
+  texte = R.present([result1.texte, loc[27]] as const);
   if (dureeExercice.tag === "MoisEntiers") {
     nbMois = dureeExercice.value;
-    prorata__1 = R.divRatRat(loc[28], R.decimalOfInteger(nbMois), R.Decimal.of("12"));
+    prorata__1 = R.divRatRat(loc[31], R.decimalOfInteger(nbMois), R.Decimal.of("12"));
   }
   else if (dureeExercice.tag === "Jours") {
     nbJours = dureeExercice.value;
-    prorata__1 = R.divRatRat(loc[29], R.decimalOfInteger(nbJours), R.Decimal.of("365"));
+    prorata__1 = R.divRatRat(loc[32], R.decimalOfInteger(nbJours), R.Decimal.of("365"));
   }
-  prorata = R.present([prorata__1, loc[27]] as const);
+  prorata = R.present([prorata__1, loc[30]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[29]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -493,7 +514,7 @@ export function chiffreDAffaires(chiffreDAffairesIn: ChiffreDAffairesIn): Chiffr
   else if (applicable1.tag === "Loi202512748_2026_02_21") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[25]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[28]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -503,17 +524,17 @@ export function chiffreDAffaires(chiffreDAffairesIn: ChiffreDAffairesIn): Chiffr
   }
   if (applicable) {
     if (prorata.tag === "Absent") {
-      R.error("NoValue", loc[32]);
+      R.error("NoValue", loc[35]);
     }
     else if (prorata.tag === "Present") {
       arg = prorata.value;
       chiffreAffairesDouzeMois1 = arg[0];
     }
-    chiffreAffairesDouzeMois__1 = R.divMonRat(loc[31], chiffreAffaires, chiffreAffairesDouzeMois1);
+    chiffreAffairesDouzeMois__1 = R.divMonRat(loc[34], chiffreAffaires, chiffreAffairesDouzeMois1);
   } else {
      chiffreAffairesDouzeMois__1 = chiffreAffaires;
   }
-  chiffreAffairesDouzeMois__2 = R.present([chiffreAffairesDouzeMois__1, loc[30]] as const);
+  chiffreAffairesDouzeMois__2 = R.present([chiffreAffairesDouzeMois__1, loc[33]] as const);
   if (chiffreAffairesDouzeMois__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -683,17 +704,17 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
   impotPrecedent = contributionExceptionnelleIn.impotPrecedentIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[75]] as const);
+  texte = R.present([result1.texte, loc[86]] as const);
   if ((chiffreAffaires > chiffreAffairesPrecedent)) {
     plusEleve__1 = chiffreAffaires;
   } else {
      plusEleve__1 = chiffreAffairesPrecedent;
   }
-  plusEleve = R.present([plusEleve__1, loc[98]] as const);
+  plusEleve = R.present([plusEleve__1, loc[109]] as const);
   arrondiTaux = (t: R.Decimal): R.Decimal => {
                   let arrondiTaux__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
                   let arg!: readonly [R.Decimal, R.SourcePosition];
-                  arrondiTaux__1 = R.present([R.divRatRat(loc[106], R.roundDecimal(R.mulRat(t, R.Decimal.of("10000"))), R.Decimal.of("10000")), loc[106]] as const);
+                  arrondiTaux__1 = R.present([R.divRatRat(loc[117], R.roundDecimal(R.mulRat(t, R.Decimal.of("10000"))), R.Decimal.of("10000")), loc[117]] as const);
                   if (arrondiTaux__1.tag === "Absent") {
                     R.error("NoValue", loc[3]);
                   }
@@ -703,7 +724,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
                   }
   };
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -719,12 +740,12 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     nombreDExercices1 = false;
   }
   if (nombreDExercices1) {
-    nombreDExercices__1 = R.present([BigInt(1), loc[23]] as const);
+    nombreDExercices__1 = R.present([BigInt(1), loc[26]] as const);
   } else {
      nombreDExercices__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[60]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -740,12 +761,12 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     nombreDExercices2 = true;
   }
   if (nombreDExercices2) {
-    nombreDExercices__2 = R.present([BigInt(2), loc[54]] as const);
+    nombreDExercices__2 = R.present([BigInt(2), loc[61]] as const);
   } else {
      nombreDExercices__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[89]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -761,13 +782,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     nombreDExercices3 = false;
   }
   if (nombreDExercices3) {
-    nombreDExercices__3 = R.present([BigInt(0), loc[79]] as const);
+    nombreDExercices__3 = R.present([BigInt(0), loc[90]] as const);
   } else {
      nombreDExercices__3 = R.absent;
   }
   nombreDExercices = R.handleExceptions([nombreDExercices__1, nombreDExercices__2, nombreDExercices__3]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[66]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -783,13 +804,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     tauxA1__1 = true;
   }
   if (tauxA1__1) {
-    tauxA1 = R.present([R.Decimal.of("103/500"), loc[60]] as const);
+    tauxA1 = R.present([R.Decimal.of("103/500"), loc[67]] as const);
   } else {
      tauxA1 = R.absent;
   }
   if (tauxA1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[37]);
+      R.error("NoValue", loc[40]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -805,7 +826,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       tauxA1__2 = false;
     }
     if (tauxA1__2) {
-      tauxA__1 = R.present([R.Decimal.of("103/500"), loc[38]] as const);
+      tauxA__1 = R.present([R.Decimal.of("103/500"), loc[41]] as const);
     } else {
        tauxA__1 = R.absent;
     }
@@ -815,7 +836,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     tauxA__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[84]);
+    R.error("NoValue", loc[95]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -831,13 +852,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     tauxA2 = false;
   }
   if (tauxA2) {
-    tauxA__2 = R.present([R.Decimal.of("0"), loc[85]] as const);
+    tauxA__2 = R.present([R.Decimal.of("0"), loc[96]] as const);
   } else {
      tauxA__2 = R.absent;
   }
   tauxA = R.handleExceptions([tauxA__1, tauxA__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[74]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -853,13 +874,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     tauxB1__1 = true;
   }
   if (tauxB1__1) {
-    tauxB1 = R.present([R.Decimal.of("103/250"), loc[68]] as const);
+    tauxB1 = R.present([R.Decimal.of("103/250"), loc[75]] as const);
   } else {
      tauxB1 = R.absent;
   }
   if (tauxB1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[45]);
+      R.error("NoValue", loc[48]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -875,7 +896,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       tauxB1__2 = false;
     }
     if (tauxB1__2) {
-      tauxB__1 = R.present([R.Decimal.of("103/250"), loc[46]] as const);
+      tauxB__1 = R.present([R.Decimal.of("103/250"), loc[49]] as const);
     } else {
        tauxB__1 = R.absent;
     }
@@ -885,7 +906,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     tauxB__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[103]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -901,13 +922,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     tauxB2 = false;
   }
   if (tauxB2) {
-    tauxB__2 = R.present([R.Decimal.of("0"), loc[93]] as const);
+    tauxB__2 = R.present([R.Decimal.of("0"), loc[104]] as const);
   } else {
      tauxB__2 = R.absent;
   }
   tauxB = R.handleExceptions([tauxB__1, tauxB__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[62]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -923,13 +944,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilPremier1__1 = true;
   }
   if (seuilPremier1__1) {
-    seuilPremier1 = R.present([BigInt(100000000000), loc[56]] as const);
+    seuilPremier1 = R.present([BigInt(100000000000), loc[63]] as const);
   } else {
      seuilPremier1 = R.absent;
   }
   if (seuilPremier1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[33]);
+      R.error("NoValue", loc[36]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -945,7 +966,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       seuilPremier1__2 = false;
     }
     if (seuilPremier1__2) {
-      seuilPremier__1 = R.present([BigInt(100000000000), loc[34]] as const);
+      seuilPremier__1 = R.present([BigInt(100000000000), loc[37]] as const);
     } else {
        seuilPremier__1 = R.absent;
     }
@@ -955,7 +976,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilPremier__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[91]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -971,13 +992,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilPremier2 = false;
   }
   if (seuilPremier2) {
-    seuilPremier__2 = R.present([BigInt(0), loc[81]] as const);
+    seuilPremier__2 = R.present([BigInt(0), loc[92]] as const);
   } else {
      seuilPremier__2 = R.absent;
   }
   seuilPremier = R.handleExceptions([seuilPremier__1, seuilPremier__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[64]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -993,12 +1014,12 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilSecond1 = true;
   }
   if (seuilSecond1) {
-    seuilSecond__1 = R.present([BigInt(150000000000), loc[58]] as const);
+    seuilSecond__1 = R.present([BigInt(150000000000), loc[65]] as const);
   } else {
      seuilSecond__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[82]);
+    R.error("NoValue", loc[93]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1014,13 +1035,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilSecond2__1 = false;
   }
   if (seuilSecond2__1) {
-    seuilSecond2 = R.present([BigInt(0), loc[83]] as const);
+    seuilSecond2 = R.present([BigInt(0), loc[94]] as const);
   } else {
      seuilSecond2 = R.absent;
   }
   if (seuilSecond2.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[35]);
+      R.error("NoValue", loc[38]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1036,7 +1057,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       seuilSecond2__2 = false;
     }
     if (seuilSecond2__2) {
-      seuilSecond__2 = R.present([BigInt(0), loc[36]] as const);
+      seuilSecond__2 = R.present([BigInt(0), loc[39]] as const);
     } else {
        seuilSecond__2 = R.absent;
     }
@@ -1047,7 +1068,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
   }
   seuilSecond = R.handleExceptions([seuilSecond__1, seuilSecond__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[68]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1063,13 +1084,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissagePremier1__1 = true;
   }
   if (seuilLissagePremier1__1) {
-    seuilLissagePremier1 = R.present([BigInt(110000000000), loc[62]] as const);
+    seuilLissagePremier1 = R.present([BigInt(110000000000), loc[69]] as const);
   } else {
      seuilLissagePremier1 = R.absent;
   }
   if (seuilLissagePremier1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[39]);
+      R.error("NoValue", loc[42]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1085,7 +1106,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       seuilLissagePremier1__2 = false;
     }
     if (seuilLissagePremier1__2) {
-      seuilLissagePremier__1 = R.present([BigInt(110000000000), loc[40]] as const);
+      seuilLissagePremier__1 = R.present([BigInt(110000000000), loc[43]] as const);
     } else {
        seuilLissagePremier__1 = R.absent;
     }
@@ -1095,7 +1116,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissagePremier__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[86]);
+    R.error("NoValue", loc[97]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1111,13 +1132,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissagePremier2 = false;
   }
   if (seuilLissagePremier2) {
-    seuilLissagePremier__2 = R.present([BigInt(0), loc[87]] as const);
+    seuilLissagePremier__2 = R.present([BigInt(0), loc[98]] as const);
   } else {
      seuilLissagePremier__2 = R.absent;
   }
   seuilLissagePremier = R.handleExceptions([seuilLissagePremier__1, seuilLissagePremier__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[70]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1133,12 +1154,12 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissageSecond1 = true;
   }
   if (seuilLissageSecond1) {
-    seuilLissageSecond__1 = R.present([BigInt(160000000000), loc[64]] as const);
+    seuilLissageSecond__1 = R.present([BigInt(160000000000), loc[71]] as const);
   } else {
      seuilLissageSecond__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[88]);
+    R.error("NoValue", loc[99]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1154,13 +1175,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissageSecond2__1 = false;
   }
   if (seuilLissageSecond2__1) {
-    seuilLissageSecond2 = R.present([BigInt(0), loc[89]] as const);
+    seuilLissageSecond2 = R.present([BigInt(0), loc[100]] as const);
   } else {
      seuilLissageSecond2 = R.absent;
   }
   if (seuilLissageSecond2.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[41]);
+      R.error("NoValue", loc[44]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1176,7 +1197,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       seuilLissageSecond2__2 = false;
     }
     if (seuilLissageSecond2__2) {
-      seuilLissageSecond__2 = R.present([BigInt(0), loc[42]] as const);
+      seuilLissageSecond__2 = R.present([BigInt(0), loc[45]] as const);
     } else {
        seuilLissageSecond__2 = R.absent;
     }
@@ -1187,7 +1208,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
   }
   seuilLissageSecond = R.handleExceptions([seuilLissageSecond__1, seuilLissageSecond__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[76]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1203,13 +1224,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilB1__1 = true;
   }
   if (seuilB1__1) {
-    seuilB1 = R.present([BigInt(300000000000), loc[70]] as const);
+    seuilB1 = R.present([BigInt(300000000000), loc[77]] as const);
   } else {
      seuilB1 = R.absent;
   }
   if (seuilB1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[47]);
+      R.error("NoValue", loc[50]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1225,7 +1246,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       seuilB1__2 = false;
     }
     if (seuilB1__2) {
-      seuilB__1 = R.present([BigInt(300000000000), loc[48]] as const);
+      seuilB__1 = R.present([BigInt(300000000000), loc[51]] as const);
     } else {
        seuilB__1 = R.absent;
     }
@@ -1235,7 +1256,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilB__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[105]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1251,13 +1272,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilB2 = false;
   }
   if (seuilB2) {
-    seuilB__2 = R.present([BigInt(0), loc[95]] as const);
+    seuilB__2 = R.present([BigInt(0), loc[106]] as const);
   } else {
      seuilB__2 = R.absent;
   }
   seuilB = R.handleExceptions([seuilB__1, seuilB__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[78]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1273,13 +1294,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissageB1__1 = true;
   }
   if (seuilLissageB1__1) {
-    seuilLissageB1 = R.present([BigInt(310000000000), loc[72]] as const);
+    seuilLissageB1 = R.present([BigInt(310000000000), loc[79]] as const);
   } else {
      seuilLissageB1 = R.absent;
   }
   if (seuilLissageB1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[49]);
+      R.error("NoValue", loc[52]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1295,7 +1316,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       seuilLissageB1__2 = false;
     }
     if (seuilLissageB1__2) {
-      seuilLissageB__1 = R.present([BigInt(310000000000), loc[50]] as const);
+      seuilLissageB__1 = R.present([BigInt(310000000000), loc[53]] as const);
     } else {
        seuilLissageB__1 = R.absent;
     }
@@ -1305,7 +1326,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissageB__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[107]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1321,13 +1342,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     seuilLissageB2 = false;
   }
   if (seuilLissageB2) {
-    seuilLissageB__2 = R.present([BigInt(0), loc[97]] as const);
+    seuilLissageB__2 = R.present([BigInt(0), loc[108]] as const);
   } else {
      seuilLissageB__2 = R.absent;
   }
   seuilLissageB = R.handleExceptions([seuilLissageB__1, seuilLissageB__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[72]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1343,13 +1364,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     ecartLissage1__1 = true;
   }
   if (ecartLissage1__1) {
-    ecartLissage1 = R.present([BigInt(10000000000), loc[66]] as const);
+    ecartLissage1 = R.present([BigInt(10000000000), loc[73]] as const);
   } else {
      ecartLissage1 = R.absent;
   }
   if (ecartLissage1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[43]);
+      R.error("NoValue", loc[46]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1365,7 +1386,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
       ecartLissage1__2 = false;
     }
     if (ecartLissage1__2) {
-      ecartLissage__1 = R.present([BigInt(10000000000), loc[44]] as const);
+      ecartLissage__1 = R.present([BigInt(10000000000), loc[47]] as const);
     } else {
        ecartLissage__1 = R.absent;
     }
@@ -1375,7 +1396,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     ecartLissage__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[90]);
+    R.error("NoValue", loc[101]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1391,13 +1412,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     ecartLissage2 = false;
   }
   if (ecartLissage2) {
-    ecartLissage__2 = R.present([BigInt(100), loc[91]] as const);
+    ecartLissage__2 = R.present([BigInt(100), loc[102]] as const);
   } else {
      ecartLissage__2 = R.absent;
   }
   ecartLissage = R.handleExceptions([ecartLissage__1, ecartLissage__2]);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[77]);
+    R.error("NoValue", loc[88]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1412,7 +1433,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
   else if (applicable1.tag === "Loi202512748_2026_02_21") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[76]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[87]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -1421,13 +1442,13 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     applicable = arg[0];
   }
   if (nombreDExercices.tag === "Absent") {
-    R.error("NoValue", loc[100]);
+    R.error("NoValue", loc[111]);
   }
   else if (nombreDExercices.tag === "Present") {
     arg = nombreDExercices.value;
     exerciceConcerne__1 = arg[0];
   }
-  exerciceConcerne__2 = R.present([(applicable && ((R.compareDate(dateAppreciation, R.date(2025, 12, 31)) >= 0) && ((exercicesClosAuparavant >= BigInt(0)) && (exercicesClosAuparavant < exerciceConcerne__1)))), loc[99]] as const);
+  exerciceConcerne__2 = R.present([(applicable && ((R.compareDate(dateAppreciation, R.date(2025, 12, 31)) >= 0) && ((exercicesClosAuparavant >= BigInt(0)) && (exercicesClosAuparavant < exerciceConcerne__1)))), loc[110]] as const);
   if (exerciceConcerne__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -1435,7 +1456,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     arg = exerciceConcerne__2.value;
     exerciceConcerne = arg[0];
   }
-  secondExercice__1 = R.present([(exerciceConcerne && (exercicesClosAuparavant === BigInt(1))), loc[101]] as const);
+  secondExercice__1 = R.present([(exerciceConcerne && (exercicesClosAuparavant === BigInt(1))), loc[112]] as const);
   if (secondExercice__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -1445,7 +1466,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
   }
   if (secondExercice) {
     if (seuilSecond.tag === "Absent") {
-      R.error("NoValue", loc[103]);
+      R.error("NoValue", loc[114]);
     }
     else if (seuilSecond.tag === "Present") {
       arg = seuilSecond.value;
@@ -1454,14 +1475,14 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     redevable__1 = (chiffreAffaires >= redevable1);
   } else {
      if (plusEleve.tag === "Absent") {
-       R.error("NoValue", loc[104]);
+       R.error("NoValue", loc[115]);
      }
      else if (plusEleve.tag === "Present") {
        arg = plusEleve.value;
        redevable1 = arg[0];
      }
      if (seuilPremier.tag === "Absent") {
-       R.error("NoValue", loc[105]);
+       R.error("NoValue", loc[116]);
      }
      else if (seuilPremier.tag === "Present") {
        arg = seuilPremier.value;
@@ -1469,7 +1490,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
      }
      redevable__1 = (redevable1 >= redevable1__1);
   }
-  redevable__2 = R.present([(exerciceConcerne && redevable__1), loc[102]] as const);
+  redevable__2 = R.present([(exerciceConcerne && redevable__1), loc[113]] as const);
   if (redevable__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -1481,7 +1502,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
     taux__1 = R.Decimal.of("0");
   } else {
      if (seuilLissageSecond.tag === "Absent") {
-       R.error("NoValue", loc[108]);
+       R.error("NoValue", loc[119]);
      }
      else if (seuilLissageSecond.tag === "Present") {
        arg = seuilLissageSecond.value;
@@ -1489,37 +1510,37 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
      }
      if ((secondExercice && (chiffreAffaires < taux1))) {
        if (tauxA.tag === "Absent") {
-         R.error("NoValue", loc[109]);
+         R.error("NoValue", loc[120]);
        }
        else if (tauxA.tag === "Present") {
          arg = tauxA.value;
          taux1__1 = arg[0];
        }
        if (seuilSecond.tag === "Absent") {
-         R.error("NoValue", loc[111]);
+         R.error("NoValue", loc[122]);
        }
        else if (seuilSecond.tag === "Present") {
          arg = seuilSecond.value;
          taux1__2 = arg[0];
        }
        if (ecartLissage.tag === "Absent") {
-         R.error("NoValue", loc[112]);
+         R.error("NoValue", loc[123]);
        }
        else if (ecartLissage.tag === "Present") {
          arg = ecartLissage.value;
          taux1__3 = arg[0];
        }
-       taux__1 = arrondiTaux(R.mulRat(taux1__1, R.divMonMon(loc[110], (chiffreAffaires - taux1__2), taux1__3)));
+       taux__1 = arrondiTaux(R.mulRat(taux1__1, R.divMonMon(loc[121], (chiffreAffaires - taux1__2), taux1__3)));
      } else {
         if (plusEleve.tag === "Absent") {
-          R.error("NoValue", loc[113]);
+          R.error("NoValue", loc[124]);
         }
         else if (plusEleve.tag === "Present") {
           arg = plusEleve.value;
           taux1__1 = arg[0];
         }
         if (seuilB.tag === "Absent") {
-          R.error("NoValue", loc[114]);
+          R.error("NoValue", loc[125]);
         }
         else if (seuilB.tag === "Present") {
           arg = seuilB.value;
@@ -1527,14 +1548,14 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
         }
         if ((taux1__1 >= taux1__2)) {
           if (plusEleve.tag === "Absent") {
-            R.error("NoValue", loc[115]);
+            R.error("NoValue", loc[126]);
           }
           else if (plusEleve.tag === "Present") {
             arg = plusEleve.value;
             taux1__3 = arg[0];
           }
           if (seuilLissageB.tag === "Absent") {
-            R.error("NoValue", loc[116]);
+            R.error("NoValue", loc[127]);
           }
           else if (seuilLissageB.tag === "Present") {
             arg = seuilLissageB.value;
@@ -1542,51 +1563,51 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
           }
           if ((taux1__3 < taux1__4)) {
             if (tauxA.tag === "Absent") {
-              R.error("NoValue", loc[117]);
+              R.error("NoValue", loc[128]);
             }
             else if (tauxA.tag === "Present") {
               arg = tauxA.value;
               taux1__5 = arg[0];
             }
             if (tauxB.tag === "Absent") {
-              R.error("NoValue", loc[118]);
+              R.error("NoValue", loc[129]);
             }
             else if (tauxB.tag === "Present") {
               arg = tauxB.value;
               taux1__6 = arg[0];
             }
             if (tauxA.tag === "Absent") {
-              R.error("NoValue", loc[119]);
+              R.error("NoValue", loc[130]);
             }
             else if (tauxA.tag === "Present") {
               arg = tauxA.value;
               taux1__7 = arg[0];
             }
             if (plusEleve.tag === "Absent") {
-              R.error("NoValue", loc[121]);
+              R.error("NoValue", loc[132]);
             }
             else if (plusEleve.tag === "Present") {
               arg = plusEleve.value;
               taux1__8 = arg[0];
             }
             if (seuilB.tag === "Absent") {
-              R.error("NoValue", loc[122]);
+              R.error("NoValue", loc[133]);
             }
             else if (seuilB.tag === "Present") {
               arg = seuilB.value;
               taux1__9 = arg[0];
             }
             if (ecartLissage.tag === "Absent") {
-              R.error("NoValue", loc[123]);
+              R.error("NoValue", loc[134]);
             }
             else if (ecartLissage.tag === "Present") {
               arg = ecartLissage.value;
               taux1__10 = arg[0];
             }
-            taux__1 = arrondiTaux(R.addRat(taux1__5, R.mulRat(R.subRat(taux1__6, taux1__7), R.divMonMon(loc[120], (taux1__8 - taux1__9), taux1__10))));
+            taux__1 = arrondiTaux(R.addRat(taux1__5, R.mulRat(R.subRat(taux1__6, taux1__7), R.divMonMon(loc[131], (taux1__8 - taux1__9), taux1__10))));
           } else {
              if (tauxB.tag === "Absent") {
-               R.error("NoValue", loc[124]);
+               R.error("NoValue", loc[135]);
              }
              else if (tauxB.tag === "Present") {
                arg = tauxB.value;
@@ -1595,14 +1616,14 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
           }
         } else {
            if (plusEleve.tag === "Absent") {
-             R.error("NoValue", loc[125]);
+             R.error("NoValue", loc[136]);
            }
            else if (plusEleve.tag === "Present") {
              arg = plusEleve.value;
              taux1__3 = arg[0];
            }
            if (seuilLissagePremier.tag === "Absent") {
-             R.error("NoValue", loc[126]);
+             R.error("NoValue", loc[137]);
            }
            else if (seuilLissagePremier.tag === "Present") {
              arg = seuilLissagePremier.value;
@@ -1610,37 +1631,37 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
            }
            if (((!secondExercice) && (taux1__3 < taux1__4))) {
              if (tauxA.tag === "Absent") {
-               R.error("NoValue", loc[127]);
+               R.error("NoValue", loc[138]);
              }
              else if (tauxA.tag === "Present") {
                arg = tauxA.value;
                taux1__5 = arg[0];
              }
              if (plusEleve.tag === "Absent") {
-               R.error("NoValue", loc[129]);
+               R.error("NoValue", loc[140]);
              }
              else if (plusEleve.tag === "Present") {
                arg = plusEleve.value;
                taux1__6 = arg[0];
              }
              if (seuilPremier.tag === "Absent") {
-               R.error("NoValue", loc[130]);
+               R.error("NoValue", loc[141]);
              }
              else if (seuilPremier.tag === "Present") {
                arg = seuilPremier.value;
                taux1__7 = arg[0];
              }
              if (ecartLissage.tag === "Absent") {
-               R.error("NoValue", loc[131]);
+               R.error("NoValue", loc[142]);
              }
              else if (ecartLissage.tag === "Present") {
                arg = ecartLissage.value;
                taux1__8 = arg[0];
              }
-             taux__1 = arrondiTaux(R.mulRat(taux1__5, R.divMonMon(loc[128], (taux1__6 - taux1__7), taux1__8)));
+             taux__1 = arrondiTaux(R.mulRat(taux1__5, R.divMonMon(loc[139], (taux1__6 - taux1__7), taux1__8)));
            } else {
               if (tauxA.tag === "Absent") {
-                R.error("NoValue", loc[132]);
+                R.error("NoValue", loc[143]);
               }
               else if (tauxA.tag === "Present") {
                 arg = tauxA.value;
@@ -1650,7 +1671,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
         }
      }
   }
-  taux__2 = R.present([taux__1, loc[107]] as const);
+  taux__2 = R.present([taux__1, loc[118]] as const);
   if (taux__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -1661,11 +1682,11 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
   if ((!redevable)) {
     assiette__1 = BigInt(0);
   } else {
-     result__1 = cgi1657.arrondiCotisation({ dateAppreciationIn: dateAppreciation, montantIn: R.divMonRat(loc[134], (impot + impotPrecedent), R.Decimal.of("2")) });
+     result__1 = cgi1657.arrondiCotisation({ dateAppreciationIn: dateAppreciation, montantIn: R.divMonRat(loc[145], (impot + impotPrecedent), R.Decimal.of("2")) });
      result1__1 = { montantArrondi: result__1.montantArrondi };
      assiette__1 = result1__1.montantArrondi;
   }
-  assiette__2 = R.present([assiette__1, loc[133]] as const);
+  assiette__2 = R.present([assiette__1, loc[144]] as const);
   if (assiette__2.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -1680,7 +1701,7 @@ export function contributionExceptionnelle(contributionExceptionnelleIn: Contrib
      result1__1 = { montantArrondi: result__1.montantArrondi };
      contribution__1 = result1__1.montantArrondi;
   }
-  contribution__2 = R.present([contribution__1, loc[135]] as const);
+  contribution__2 = R.present([contribution__1, loc[146]] as const);
   if (contribution__2.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -1700,25 +1721,47 @@ export function versementAnticipe(versementAnticipeIn: VersementAnticipeIn): Ver
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
-  let fraction!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let fraction__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let fraction1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let fraction1__1!: boolean;
-  let fraction11!: Texte;
+  let tauxVersementAnticipe!: R.Decimal;
+  let tauxVersementAnticipe__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxVersementAnticipe1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxVersementAnticipe1__1!: boolean;
+  let tauxVersementAnticipe11!: Texte;
   let arg!: any;
-  let fraction1__2!: boolean;
-  let fraction12!: Texte;
-  let x!: readonly [R.Decimal, R.SourcePosition];
-  let fraction__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let fraction2!: boolean;
-  let fraction2__1!: Texte;
+  let tauxVersementAnticipe1__2!: boolean;
+  let tauxVersementAnticipe12!: Texte;
+  let x!: any;
+  let tauxVersementAnticipe__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let tauxVersementAnticipe2!: boolean;
+  let tauxVersementAnticipe2__1!: Texte;
+  let tauxVersementAnticipe__3!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilInsuffisanceProportion!: R.Decimal;
+  let seuilInsuffisanceProportion__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilInsuffisanceProportion1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilInsuffisanceProportion1__1!: boolean;
+  let seuilInsuffisanceProportion11!: Texte;
+  let seuilInsuffisanceProportion1__2!: boolean;
+  let seuilInsuffisanceProportion12!: Texte;
+  let seuilInsuffisanceProportion__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilInsuffisanceProportion2!: boolean;
+  let seuilInsuffisanceProportion2__1!: Texte;
+  let seuilInsuffisanceProportion__3!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let seuilInsuffisanceMontant!: R.Money;
+  let seuilInsuffisanceMontant__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilInsuffisanceMontant1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilInsuffisanceMontant1__1!: boolean;
+  let seuilInsuffisanceMontant11!: Texte;
+  let seuilInsuffisanceMontant1__2!: boolean;
+  let seuilInsuffisanceMontant12!: Texte;
+  let seuilInsuffisanceMontant__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilInsuffisanceMontant2!: boolean;
+  let seuilInsuffisanceMontant2__1!: Texte;
+  let seuilInsuffisanceMontant__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let applicable!: boolean;
   let applicable__1!: boolean;
   let applicable1!: Texte;
   let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
   let versementAnticipe1!: R.Money;
-  let versementAnticipe1__1!: R.Decimal;
-  let versementAnticipe1__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let versementAnticipe1__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let dateLimiteSolde!: R.CDate;
   let result__1!: cgi1668.DateSolde;
   let result1__1!: cgi1668.DateSolde;
@@ -1733,10 +1776,6 @@ export function versementAnticipe(versementAnticipeIn: VersementAnticipeIn): Ver
   let dateLimiteRestitution__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
   let insuffisance!: R.Money;
   let insuffisance__1!: R.Money;
-  let insuffisance1!: R.Decimal;
-  let insuffisance1__1!: R.Decimal;
-  let insuffisance1__2!: R.Decimal;
-  let insuffisance1__3!: R.Decimal;
   let insuffisance__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let interetEtMajoration!: boolean;
   let interetEtMajoration__1!: R.Option<readonly [boolean, R.SourcePosition]>;
@@ -1747,79 +1786,240 @@ export function versementAnticipe(versementAnticipeIn: VersementAnticipeIn): Ver
   estimationParComptePrevisionnel = versementAnticipeIn.estimationParComptePrevisionnelIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[136]] as const);
+  texte = R.present([result1.texte, loc[147]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[80]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    fraction11 = arg[0];
+    tauxVersementAnticipe11 = arg[0];
   }
-  if (fraction11.tag === "AucunTexte") {
-    fraction1__1 = false;
+  if (tauxVersementAnticipe11.tag === "AucunTexte") {
+    tauxVersementAnticipe1__1 = false;
   }
-  else if (fraction11.tag === "Loi202512748_2025_02_16") {
-    fraction1__1 = false;
+  else if (tauxVersementAnticipe11.tag === "Loi202512748_2025_02_16") {
+    tauxVersementAnticipe1__1 = false;
   }
-  else if (fraction11.tag === "Loi202512748_2026_02_21") {
-    fraction1__1 = true;
+  else if (tauxVersementAnticipe11.tag === "Loi202512748_2026_02_21") {
+    tauxVersementAnticipe1__1 = true;
   }
-  if (fraction1__1) {
-    fraction1 = R.present([R.Decimal.of("49/50"), loc[74]] as const);
+  if (tauxVersementAnticipe1__1) {
+    tauxVersementAnticipe1 = R.present([R.Decimal.of("49/50"), loc[81]] as const);
   } else {
-     fraction1 = R.absent;
+     tauxVersementAnticipe1 = R.absent;
   }
-  if (fraction1.tag === "Absent") {
+  if (tauxVersementAnticipe1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[51]);
+      R.error("NoValue", loc[54]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
-      fraction12 = arg[0];
+      tauxVersementAnticipe12 = arg[0];
     }
-    if (fraction12.tag === "AucunTexte") {
-      fraction1__2 = false;
+    if (tauxVersementAnticipe12.tag === "AucunTexte") {
+      tauxVersementAnticipe1__2 = false;
     }
-    else if (fraction12.tag === "Loi202512748_2025_02_16") {
-      fraction1__2 = true;
+    else if (tauxVersementAnticipe12.tag === "Loi202512748_2025_02_16") {
+      tauxVersementAnticipe1__2 = true;
     }
-    else if (fraction12.tag === "Loi202512748_2026_02_21") {
-      fraction1__2 = false;
+    else if (tauxVersementAnticipe12.tag === "Loi202512748_2026_02_21") {
+      tauxVersementAnticipe1__2 = false;
     }
-    if (fraction1__2) {
-      fraction__1 = R.present([R.Decimal.of("49/50"), loc[52]] as const);
+    if (tauxVersementAnticipe1__2) {
+      tauxVersementAnticipe__1 = R.present([R.Decimal.of("49/50"), loc[55]] as const);
     } else {
-       fraction__1 = R.absent;
+       tauxVersementAnticipe__1 = R.absent;
     }
   }
-  else if (fraction1.tag === "Present") {
-    x = fraction1.value;
-    fraction__1 = R.present(x);
+  else if (tauxVersementAnticipe1.tag === "Present") {
+    x = tauxVersementAnticipe1.value;
+    tauxVersementAnticipe__1 = R.present(x);
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[139]);
+    R.error("NoValue", loc[150]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    fraction2__1 = arg[0];
+    tauxVersementAnticipe2__1 = arg[0];
   }
-  if (fraction2__1.tag === "AucunTexte") {
-    fraction2 = true;
+  if (tauxVersementAnticipe2__1.tag === "AucunTexte") {
+    tauxVersementAnticipe2 = true;
   }
-  else if (fraction2__1.tag === "Loi202512748_2025_02_16") {
-    fraction2 = false;
+  else if (tauxVersementAnticipe2__1.tag === "Loi202512748_2025_02_16") {
+    tauxVersementAnticipe2 = false;
   }
-  else if (fraction2__1.tag === "Loi202512748_2026_02_21") {
-    fraction2 = false;
+  else if (tauxVersementAnticipe2__1.tag === "Loi202512748_2026_02_21") {
+    tauxVersementAnticipe2 = false;
   }
-  if (fraction2) {
-    fraction__2 = R.present([R.Decimal.of("0"), loc[140]] as const);
+  if (tauxVersementAnticipe2) {
+    tauxVersementAnticipe__2 = R.present([R.Decimal.of("0"), loc[151]] as const);
   } else {
-     fraction__2 = R.absent;
+     tauxVersementAnticipe__2 = R.absent;
   }
-  fraction = R.handleExceptions([fraction__1, fraction__2]);
+  tauxVersementAnticipe__3 = R.handleExceptions([tauxVersementAnticipe__1, tauxVersementAnticipe__2]);
+  if (tauxVersementAnticipe__3.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (tauxVersementAnticipe__3.tag === "Present") {
+    arg = tauxVersementAnticipe__3.value;
+    tauxVersementAnticipe = arg[0];
+  }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[138]);
+    R.error("NoValue", loc[82]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilInsuffisanceProportion11 = arg[0];
+  }
+  if (seuilInsuffisanceProportion11.tag === "AucunTexte") {
+    seuilInsuffisanceProportion1__1 = false;
+  }
+  else if (seuilInsuffisanceProportion11.tag === "Loi202512748_2025_02_16") {
+    seuilInsuffisanceProportion1__1 = false;
+  }
+  else if (seuilInsuffisanceProportion11.tag === "Loi202512748_2026_02_21") {
+    seuilInsuffisanceProportion1__1 = true;
+  }
+  if (seuilInsuffisanceProportion1__1) {
+    seuilInsuffisanceProportion1 = R.present([R.Decimal.of("1/5"), loc[83]] as const);
+  } else {
+     seuilInsuffisanceProportion1 = R.absent;
+  }
+  if (seuilInsuffisanceProportion1.tag === "Absent") {
+    if (texte.tag === "Absent") {
+      R.error("NoValue", loc[56]);
+    }
+    else if (texte.tag === "Present") {
+      arg = texte.value;
+      seuilInsuffisanceProportion12 = arg[0];
+    }
+    if (seuilInsuffisanceProportion12.tag === "AucunTexte") {
+      seuilInsuffisanceProportion1__2 = false;
+    }
+    else if (seuilInsuffisanceProportion12.tag === "Loi202512748_2025_02_16") {
+      seuilInsuffisanceProportion1__2 = true;
+    }
+    else if (seuilInsuffisanceProportion12.tag === "Loi202512748_2026_02_21") {
+      seuilInsuffisanceProportion1__2 = false;
+    }
+    if (seuilInsuffisanceProportion1__2) {
+      seuilInsuffisanceProportion__1 = R.present([R.Decimal.of("1/5"), loc[57]] as const);
+    } else {
+       seuilInsuffisanceProportion__1 = R.absent;
+    }
+  }
+  else if (seuilInsuffisanceProportion1.tag === "Present") {
+    x = seuilInsuffisanceProportion1.value;
+    seuilInsuffisanceProportion__1 = R.present(x);
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[152]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilInsuffisanceProportion2__1 = arg[0];
+  }
+  if (seuilInsuffisanceProportion2__1.tag === "AucunTexte") {
+    seuilInsuffisanceProportion2 = true;
+  }
+  else if (seuilInsuffisanceProportion2__1.tag === "Loi202512748_2025_02_16") {
+    seuilInsuffisanceProportion2 = false;
+  }
+  else if (seuilInsuffisanceProportion2__1.tag === "Loi202512748_2026_02_21") {
+    seuilInsuffisanceProportion2 = false;
+  }
+  if (seuilInsuffisanceProportion2) {
+    seuilInsuffisanceProportion__2 = R.present([R.Decimal.of("0"), loc[153]] as const);
+  } else {
+     seuilInsuffisanceProportion__2 = R.absent;
+  }
+  seuilInsuffisanceProportion__3 = R.handleExceptions([seuilInsuffisanceProportion__1, seuilInsuffisanceProportion__2]);
+  if (seuilInsuffisanceProportion__3.tag === "Absent") {
+    R.error("NoValue", loc[12]);
+  }
+  else if (seuilInsuffisanceProportion__3.tag === "Present") {
+    arg = seuilInsuffisanceProportion__3.value;
+    seuilInsuffisanceProportion = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[84]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilInsuffisanceMontant11 = arg[0];
+  }
+  if (seuilInsuffisanceMontant11.tag === "AucunTexte") {
+    seuilInsuffisanceMontant1__1 = false;
+  }
+  else if (seuilInsuffisanceMontant11.tag === "Loi202512748_2025_02_16") {
+    seuilInsuffisanceMontant1__1 = false;
+  }
+  else if (seuilInsuffisanceMontant11.tag === "Loi202512748_2026_02_21") {
+    seuilInsuffisanceMontant1__1 = true;
+  }
+  if (seuilInsuffisanceMontant1__1) {
+    seuilInsuffisanceMontant1 = R.present([BigInt(120000000), loc[85]] as const);
+  } else {
+     seuilInsuffisanceMontant1 = R.absent;
+  }
+  if (seuilInsuffisanceMontant1.tag === "Absent") {
+    if (texte.tag === "Absent") {
+      R.error("NoValue", loc[58]);
+    }
+    else if (texte.tag === "Present") {
+      arg = texte.value;
+      seuilInsuffisanceMontant12 = arg[0];
+    }
+    if (seuilInsuffisanceMontant12.tag === "AucunTexte") {
+      seuilInsuffisanceMontant1__2 = false;
+    }
+    else if (seuilInsuffisanceMontant12.tag === "Loi202512748_2025_02_16") {
+      seuilInsuffisanceMontant1__2 = true;
+    }
+    else if (seuilInsuffisanceMontant12.tag === "Loi202512748_2026_02_21") {
+      seuilInsuffisanceMontant1__2 = false;
+    }
+    if (seuilInsuffisanceMontant1__2) {
+      seuilInsuffisanceMontant__1 = R.present([BigInt(120000000), loc[59]] as const);
+    } else {
+       seuilInsuffisanceMontant__1 = R.absent;
+    }
+  }
+  else if (seuilInsuffisanceMontant1.tag === "Present") {
+    x = seuilInsuffisanceMontant1.value;
+    seuilInsuffisanceMontant__1 = R.present(x);
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[154]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    seuilInsuffisanceMontant2__1 = arg[0];
+  }
+  if (seuilInsuffisanceMontant2__1.tag === "AucunTexte") {
+    seuilInsuffisanceMontant2 = true;
+  }
+  else if (seuilInsuffisanceMontant2__1.tag === "Loi202512748_2025_02_16") {
+    seuilInsuffisanceMontant2 = false;
+  }
+  else if (seuilInsuffisanceMontant2__1.tag === "Loi202512748_2026_02_21") {
+    seuilInsuffisanceMontant2 = false;
+  }
+  if (seuilInsuffisanceMontant2) {
+    seuilInsuffisanceMontant__2 = R.present([BigInt(0), loc[155]] as const);
+  } else {
+     seuilInsuffisanceMontant__2 = R.absent;
+  }
+  seuilInsuffisanceMontant__3 = R.handleExceptions([seuilInsuffisanceMontant__1, seuilInsuffisanceMontant__2]);
+  if (seuilInsuffisanceMontant__3.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (seuilInsuffisanceMontant__3.tag === "Present") {
+    arg = seuilInsuffisanceMontant__3.value;
+    seuilInsuffisanceMontant = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[149]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1834,34 +2034,27 @@ export function versementAnticipe(versementAnticipeIn: VersementAnticipeIn): Ver
   else if (applicable1.tag === "Loi202512748_2026_02_21") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[137]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[148]] as const);
   if (applicable__2.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[14]);
   }
   else if (applicable__2.tag === "Present") {
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  if (fraction.tag === "Absent") {
-    R.error("NoValue", loc[142]);
+  versementAnticipe1__1 = R.present([R.multMonRat(contributionEstimee, tauxVersementAnticipe), loc[156]] as const);
+  if (versementAnticipe1__1.tag === "Absent") {
+    R.error("NoValue", loc[15]);
   }
-  else if (fraction.tag === "Present") {
-    arg = fraction.value;
-    versementAnticipe1__1 = arg[0];
-  }
-  versementAnticipe1__2 = R.present([R.multMonRat(contributionEstimee, versementAnticipe1__1), loc[141]] as const);
-  if (versementAnticipe1__2.tag === "Absent") {
-    R.error("NoValue", loc[12]);
-  }
-  else if (versementAnticipe1__2.tag === "Present") {
-    arg = versementAnticipe1__2.value;
+  else if (versementAnticipe1__1.tag === "Present") {
+    arg = versementAnticipe1__1.value;
     versementAnticipe1 = arg[0];
   }
   result__1 = cgi1668.dateSolde({ dateAppreciationIn: dateAppreciation });
   result1__1 = { applicable: result__1.applicable, dateLimite: result__1.dateLimite };
-  dateLimiteSolde__1 = R.present([result1__1.dateLimite, loc[143]] as const);
+  dateLimiteSolde__1 = R.present([result1__1.dateLimite, loc[157]] as const);
   if (dateLimiteSolde__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[16]);
   }
   else if (dateLimiteSolde__1.tag === "Present") {
     arg = dateLimiteSolde__1.value;
@@ -1872,9 +2065,9 @@ export function versementAnticipe(versementAnticipeIn: VersementAnticipeIn): Ver
   } else {
      solde__1 = BigInt(0);
   }
-  solde__2 = R.present([solde__1, loc[144]] as const);
+  solde__2 = R.present([solde__1, loc[158]] as const);
   if (solde__2.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[17]);
   }
   else if (solde__2.tag === "Present") {
     arg = solde__2.value;
@@ -1885,72 +2078,44 @@ export function versementAnticipe(versementAnticipeIn: VersementAnticipeIn): Ver
   } else {
      excedentRestitue__1 = BigInt(0);
   }
-  excedentRestitue__2 = R.present([excedentRestitue__1, loc[145]] as const);
+  excedentRestitue__2 = R.present([excedentRestitue__1, loc[159]] as const);
   if (excedentRestitue__2.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[18]);
   }
   else if (excedentRestitue__2.tag === "Present") {
     arg = excedentRestitue__2.value;
     excedentRestitue = arg[0];
   }
-  dateLimiteRestitution__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[146], dateLimiteSolde, R.duration(0, 0, 30)), loc[146]] as const);
+  dateLimiteRestitution__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[160], dateLimiteSolde, R.duration(0, 0, 30)), loc[160]] as const);
   if (dateLimiteRestitution__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[19]);
   }
   else if (dateLimiteRestitution__1.tag === "Present") {
     arg = dateLimiteRestitution__1.value;
     dateLimiteRestitution = arg[0];
   }
-  if (fraction.tag === "Absent") {
-    R.error("NoValue", loc[148]);
-  }
-  else if (fraction.tag === "Present") {
-    arg = fraction.value;
-    insuffisance1 = arg[0];
-  }
-  if (fraction.tag === "Absent") {
-    R.error("NoValue", loc[149]);
-  }
-  else if (fraction.tag === "Present") {
-    arg = fraction.value;
-    insuffisance1__1 = arg[0];
-  }
-  if ((R.multMonRat(contributionDue, insuffisance1) > R.multMonRat(contributionEstimee, insuffisance1__1))) {
-    if (fraction.tag === "Absent") {
-      R.error("NoValue", loc[150]);
-    }
-    else if (fraction.tag === "Present") {
-      arg = fraction.value;
-      insuffisance1__2 = arg[0];
-    }
-    if (fraction.tag === "Absent") {
-      R.error("NoValue", loc[151]);
-    }
-    else if (fraction.tag === "Present") {
-      arg = fraction.value;
-      insuffisance1__3 = arg[0];
-    }
-    insuffisance__1 = (R.multMonRat(contributionDue, insuffisance1__2) - R.multMonRat(contributionEstimee, insuffisance1__3));
+  if ((R.multMonRat(contributionDue, tauxVersementAnticipe) > R.multMonRat(contributionEstimee, tauxVersementAnticipe))) {
+    insuffisance__1 = (R.multMonRat(contributionDue, tauxVersementAnticipe) - R.multMonRat(contributionEstimee, tauxVersementAnticipe));
   } else {
      insuffisance__1 = BigInt(0);
   }
-  insuffisance__2 = R.present([insuffisance__1, loc[147]] as const);
+  insuffisance__2 = R.present([insuffisance__1, loc[161]] as const);
   if (insuffisance__2.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[20]);
   }
   else if (insuffisance__2.tag === "Present") {
     arg = insuffisance__2.value;
     insuffisance = arg[0];
   }
-  interetEtMajoration__1 = R.present([(applicable && ((insuffisance > R.multMonRat(contributionDue, R.Decimal.of("1/5"))) && ((insuffisance > BigInt(120000000)) && (!estimationParComptePrevisionnel)))), loc[152]] as const);
+  interetEtMajoration__1 = R.present([(applicable && ((insuffisance > R.multMonRat(contributionDue, seuilInsuffisanceProportion)) && ((insuffisance > seuilInsuffisanceMontant) && (!estimationParComptePrevisionnel)))), loc[162]] as const);
   if (interetEtMajoration__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[21]);
   }
   else if (interetEtMajoration__1.tag === "Present") {
     arg = interetEtMajoration__1.value;
     interetEtMajoration = arg[0];
   }
-  return { applicable: applicable, versementAnticipe: versementAnticipe1, dateLimiteSolde: dateLimiteSolde, solde: solde, excedentRestitue: excedentRestitue, dateLimiteRestitution: dateLimiteRestitution, insuffisance: insuffisance, interetEtMajoration: interetEtMajoration };
+  return { tauxVersementAnticipe: tauxVersementAnticipe, seuilInsuffisanceProportion: seuilInsuffisanceProportion, seuilInsuffisanceMontant: seuilInsuffisanceMontant, applicable: applicable, versementAnticipe: versementAnticipe1, dateLimiteSolde: dateLimiteSolde, solde: solde, excedentRestitue: excedentRestitue, dateLimiteRestitution: dateLimiteRestitution, insuffisance: insuffisance, interetEtMajoration: interetEtMajoration };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -1962,9 +2127,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2025, 2, 15) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[154]] as const);
+  texte__1 = R.present([result1.texte, loc[164]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[153]);
+    R.error("NoValue", loc[163]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -1981,7 +2146,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[155]);
+    R.error("AssertionFailed", loc[165]);
   }
   return { texte: texte };
 }
@@ -2010,9 +2175,9 @@ export function testDouzeMois(testDouzeMoisIn: TestDouzeMoisIn): TestDouzeMois {
   let veille__1!: R.Option<readonly [ChiffreDAffaires, R.SourcePosition]>;
   result = chiffreDAffaires({ dateAppreciationIn: R.date(2025, 2, 16), chiffreAffairesIn: BigInt(120000000000), dureeExerciceIn: R.inj("MoisEntiers", BigInt(12), 0) });
   result1 = { applicable: result.applicable, chiffreAffairesDouzeMois: result.chiffreAffairesDouzeMois };
-  premierJour__1 = R.present([result1, loc[161]] as const);
+  premierJour__1 = R.present([result1, loc[171]] as const);
   if (premierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[156]);
+    R.error("NoValue", loc[166]);
   }
   else if (premierJour__1.tag === "Present") {
     arg = premierJour__1.value;
@@ -2020,9 +2185,9 @@ export function testDouzeMois(testDouzeMoisIn: TestDouzeMoisIn): TestDouzeMois {
   }
   result__1 = chiffreDAffaires({ dateAppreciationIn: R.date(2026, 12, 13), chiffreAffairesIn: BigInt(60000000000), dureeExerciceIn: R.inj("MoisEntiers", BigInt(6), 0) });
   result1__1 = { applicable: result__1.applicable, chiffreAffairesDouzeMois: result__1.chiffreAffairesDouzeMois };
-  sixMois__1 = R.present([result1__1, loc[162]] as const);
+  sixMois__1 = R.present([result1__1, loc[172]] as const);
   if (sixMois__1.tag === "Absent") {
-    R.error("NoValue", loc[157]);
+    R.error("NoValue", loc[167]);
   }
   else if (sixMois__1.tag === "Present") {
     arg = sixMois__1.value;
@@ -2030,9 +2195,9 @@ export function testDouzeMois(testDouzeMoisIn: TestDouzeMoisIn): TestDouzeMois {
   }
   result__2 = chiffreDAffaires({ dateAppreciationIn: R.date(2026, 12, 31), chiffreAffairesIn: BigInt(180000000000), dureeExerciceIn: R.inj("MoisEntiers", BigInt(18), 0) });
   result1__2 = { applicable: result__2.applicable, chiffreAffairesDouzeMois: result__2.chiffreAffairesDouzeMois };
-  dixHuitMois__1 = R.present([result1__2, loc[163]] as const);
+  dixHuitMois__1 = R.present([result1__2, loc[173]] as const);
   if (dixHuitMois__1.tag === "Absent") {
-    R.error("NoValue", loc[158]);
+    R.error("NoValue", loc[168]);
   }
   else if (dixHuitMois__1.tag === "Present") {
     arg = dixHuitMois__1.value;
@@ -2040,9 +2205,9 @@ export function testDouzeMois(testDouzeMoisIn: TestDouzeMoisIn): TestDouzeMois {
   }
   result__3 = chiffreDAffaires({ dateAppreciationIn: R.date(2026, 12, 31), chiffreAffairesIn: BigInt(73000000000), dureeExerciceIn: R.inj("Jours", BigInt(200), 1) });
   result1__3 = { applicable: result__3.applicable, chiffreAffairesDouzeMois: result__3.chiffreAffairesDouzeMois };
-  jours__1 = R.present([result1__3, loc[164]] as const);
+  jours__1 = R.present([result1__3, loc[174]] as const);
   if (jours__1.tag === "Absent") {
-    R.error("NoValue", loc[159]);
+    R.error("NoValue", loc[169]);
   }
   else if (jours__1.tag === "Present") {
     arg = jours__1.value;
@@ -2050,9 +2215,9 @@ export function testDouzeMois(testDouzeMoisIn: TestDouzeMoisIn): TestDouzeMois {
   }
   result__4 = chiffreDAffaires({ dateAppreciationIn: R.date(2025, 2, 15), chiffreAffairesIn: BigInt(60000000000), dureeExerciceIn: R.inj("MoisEntiers", BigInt(6), 0) });
   result1__4 = { applicable: result__4.applicable, chiffreAffairesDouzeMois: result__4.chiffreAffairesDouzeMois };
-  veille__1 = R.present([result1__4, loc[165]] as const);
+  veille__1 = R.present([result1__4, loc[175]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[160]);
+    R.error("NoValue", loc[170]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -2060,23 +2225,23 @@ export function testDouzeMois(testDouzeMoisIn: TestDouzeMoisIn): TestDouzeMois {
   }
   if ((!(premierJour.chiffreAffairesDouzeMois === BigInt(120000000000)))) {
     premierJour;
-    R.error("AssertionFailed", loc[166]);
+    R.error("AssertionFailed", loc[176]);
   }
   if ((!(sixMois.chiffreAffairesDouzeMois === BigInt(120000000000)))) {
     sixMois;
-    R.error("AssertionFailed", loc[167]);
+    R.error("AssertionFailed", loc[177]);
   }
   if ((!(dixHuitMois.chiffreAffairesDouzeMois === BigInt(120000000000)))) {
     dixHuitMois;
-    R.error("AssertionFailed", loc[168]);
+    R.error("AssertionFailed", loc[178]);
   }
   if ((!(jours.chiffreAffairesDouzeMois === BigInt(133225000000)))) {
     jours;
-    R.error("AssertionFailed", loc[169]);
+    R.error("AssertionFailed", loc[179]);
   }
   if ((!(!veille.applicable))) {
     veille;
-    R.error("AssertionFailed", loc[170]);
+    R.error("AssertionFailed", loc[180]);
   }
   return { premierJour: premierJour, sixMois: sixMois, dixHuitMois: dixHuitMois, jours: jours, veille: veille };
 }
@@ -2145,9 +2310,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   let avant__1!: R.Option<readonly [ContributionExceptionnelle, R.SourcePosition]>;
   result = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 12, 31), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(104500000000), chiffreAffairesPrecedentIn: BigInt(102000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(500000000) });
   result1 = { applicable: result.applicable, exerciceConcerne: result.exerciceConcerne, secondExercice: result.secondExercice, redevable: result.redevable, taux: result.taux, assiette: result.assiette, contribution: result.contribution };
-  premierExercice__1 = R.present([result1, loc[186]] as const);
+  premierExercice__1 = R.present([result1, loc[196]] as const);
   if (premierExercice__1.tag === "Absent") {
-    R.error("NoValue", loc[171]);
+    R.error("NoValue", loc[181]);
   }
   else if (premierExercice__1.tag === "Present") {
     arg = premierExercice__1.value;
@@ -2155,9 +2320,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__1 = contributionExceptionnelle({ dateAppreciationIn: R.date(2026, 12, 31), exercicesClosAuparavantIn: BigInt(1), chiffreAffairesIn: BigInt(155000000000), chiffreAffairesPrecedentIn: BigInt(193000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(900000000) });
   result1__1 = { applicable: result__1.applicable, exerciceConcerne: result__1.exerciceConcerne, secondExercice: result__1.secondExercice, redevable: result__1.redevable, taux: result__1.taux, assiette: result__1.assiette, contribution: result__1.contribution };
-  secondExercice__1 = R.present([result1__1, loc[187]] as const);
+  secondExercice__1 = R.present([result1__1, loc[197]] as const);
   if (secondExercice__1.tag === "Absent") {
-    R.error("NoValue", loc[172]);
+    R.error("NoValue", loc[182]);
   }
   else if (secondExercice__1.tag === "Present") {
     arg = secondExercice__1.value;
@@ -2165,9 +2330,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__2 = contributionExceptionnelle({ dateAppreciationIn: R.date(2026, 12, 31), exercicesClosAuparavantIn: BigInt(1), chiffreAffairesIn: BigInt(149999999999), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(900000000) });
   result1__2 = { applicable: result__2.applicable, exerciceConcerne: result__2.exerciceConcerne, secondExercice: result__2.secondExercice, redevable: result__2.redevable, taux: result__2.taux, assiette: result__2.assiette, contribution: result__2.contribution };
-  secondSousLeSeuil__1 = R.present([result1__2, loc[188]] as const);
+  secondSousLeSeuil__1 = R.present([result1__2, loc[198]] as const);
   if (secondSousLeSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[173]);
+    R.error("NoValue", loc[183]);
   }
   else if (secondSousLeSeuil__1.tag === "Present") {
     arg = secondSousLeSeuil__1.value;
@@ -2175,9 +2340,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__3 = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 12, 31), exercicesClosAuparavantIn: BigInt(1), chiffreAffairesIn: BigInt(200000000000), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(900000000) });
   result1__3 = { applicable: result__3.applicable, exerciceConcerne: result__3.exerciceConcerne, secondExercice: result__3.secondExercice, redevable: result__3.redevable, taux: result__3.taux, assiette: result__3.assiette, contribution: result__3.contribution };
-  secondEn2025__1 = R.present([result1__3, loc[189]] as const);
+  secondEn2025__1 = R.present([result1__3, loc[199]] as const);
   if (secondEn2025__1.tag === "Absent") {
-    R.error("NoValue", loc[174]);
+    R.error("NoValue", loc[184]);
   }
   else if (secondEn2025__1.tag === "Present") {
     arg = secondEn2025__1.value;
@@ -2185,9 +2350,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__4 = contributionExceptionnelle({ dateAppreciationIn: R.date(2026, 2, 20), exercicesClosAuparavantIn: BigInt(1), chiffreAffairesIn: BigInt(200000000000), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(900000000) });
   result1__4 = { applicable: result__4.applicable, exerciceConcerne: result__4.exerciceConcerne, secondExercice: result__4.secondExercice, redevable: result__4.redevable, taux: result__4.taux, assiette: result__4.assiette, contribution: result__4.contribution };
-  secondVeille__1 = R.present([result1__4, loc[190]] as const);
+  secondVeille__1 = R.present([result1__4, loc[200]] as const);
   if (secondVeille__1.tag === "Absent") {
-    R.error("NoValue", loc[175]);
+    R.error("NoValue", loc[185]);
   }
   else if (secondVeille__1.tag === "Present") {
     arg = secondVeille__1.value;
@@ -2195,9 +2360,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__5 = contributionExceptionnelle({ dateAppreciationIn: R.date(2026, 2, 21), exercicesClosAuparavantIn: BigInt(1), chiffreAffairesIn: BigInt(200000000000), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(900000000) });
   result1__5 = { applicable: result__5.applicable, exerciceConcerne: result__5.exerciceConcerne, secondExercice: result__5.secondExercice, redevable: result__5.redevable, taux: result__5.taux, assiette: result__5.assiette, contribution: result__5.contribution };
-  secondPremierJour__1 = R.present([result1__5, loc[191]] as const);
+  secondPremierJour__1 = R.present([result1__5, loc[201]] as const);
   if (secondPremierJour__1.tag === "Absent") {
-    R.error("NoValue", loc[176]);
+    R.error("NoValue", loc[186]);
   }
   else if (secondPremierJour__1.tag === "Present") {
     arg = secondPremierJour__1.value;
@@ -2205,9 +2370,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__6 = contributionExceptionnelle({ dateAppreciationIn: R.date(2027, 12, 31), exercicesClosAuparavantIn: BigInt(2), chiffreAffairesIn: BigInt(200000000000), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(900000000) });
   result1__6 = { applicable: result__6.applicable, exerciceConcerne: result__6.exerciceConcerne, secondExercice: result__6.secondExercice, redevable: result__6.redevable, taux: result__6.taux, assiette: result__6.assiette, contribution: result__6.contribution };
-  troisieme__1 = R.present([result1__6, loc[192]] as const);
+  troisieme__1 = R.present([result1__6, loc[202]] as const);
   if (troisieme__1.tag === "Absent") {
-    R.error("NoValue", loc[177]);
+    R.error("NoValue", loc[187]);
   }
   else if (troisieme__1.tag === "Present") {
     arg = troisieme__1.value;
@@ -2215,9 +2380,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__7 = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 12, 31), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(305000000000), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(40000000000), impotPrecedentIn: BigInt(30000000000) });
   result1__7 = { applicable: result__7.applicable, exerciceConcerne: result__7.exerciceConcerne, secondExercice: result__7.secondExercice, redevable: result__7.redevable, taux: result__7.taux, assiette: result__7.assiette, contribution: result__7.contribution };
-  lissageB__1 = R.present([result1__7, loc[193]] as const);
+  lissageB__1 = R.present([result1__7, loc[203]] as const);
   if (lissageB__1.tag === "Absent") {
-    R.error("NoValue", loc[178]);
+    R.error("NoValue", loc[188]);
   }
   else if (lissageB__1.tag === "Present") {
     arg = lissageB__1.value;
@@ -2225,9 +2390,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__8 = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 12, 31), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(90000000000), chiffreAffairesPrecedentIn: BigInt(310000000000), impotIn: BigInt(40000000000), impotPrecedentIn: BigInt(30000000000) });
   result1__8 = { applicable: result__8.applicable, exerciceConcerne: result__8.exerciceConcerne, secondExercice: result__8.secondExercice, redevable: result__8.redevable, taux: result__8.taux, assiette: result__8.assiette, contribution: result__8.contribution };
-  tauxB__1 = R.present([result1__8, loc[194]] as const);
+  tauxB__1 = R.present([result1__8, loc[204]] as const);
   if (tauxB__1.tag === "Absent") {
-    R.error("NoValue", loc[179]);
+    R.error("NoValue", loc[189]);
   }
   else if (tauxB__1.tag === "Present") {
     arg = tauxB__1.value;
@@ -2235,9 +2400,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__9 = contributionExceptionnelle({ dateAppreciationIn: R.date(2026, 12, 31), exercicesClosAuparavantIn: BigInt(1), chiffreAffairesIn: BigInt(152500000000), chiffreAffairesPrecedentIn: BigInt(350000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(900000000) });
   result1__9 = { applicable: result__9.applicable, exerciceConcerne: result__9.exerciceConcerne, secondExercice: result__9.secondExercice, redevable: result__9.redevable, taux: result__9.taux, assiette: result__9.assiette, contribution: result__9.contribution };
-  secondLissageAMalgreB__1 = R.present([result1__9, loc[195]] as const);
+  secondLissageAMalgreB__1 = R.present([result1__9, loc[205]] as const);
   if (secondLissageAMalgreB__1.tag === "Absent") {
-    R.error("NoValue", loc[180]);
+    R.error("NoValue", loc[190]);
   }
   else if (secondLissageAMalgreB__1.tag === "Present") {
     arg = secondLissageAMalgreB__1.value;
@@ -2245,9 +2410,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__10 = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 12, 31), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(99999999999), chiffreAffairesPrecedentIn: BigInt(80000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(500000000) });
   result1__10 = { applicable: result__10.applicable, exerciceConcerne: result__10.exerciceConcerne, secondExercice: result__10.secondExercice, redevable: result__10.redevable, taux: result__10.taux, assiette: result__10.assiette, contribution: result__10.contribution };
-  sousLeSeuil__1 = R.present([result1__10, loc[196]] as const);
+  sousLeSeuil__1 = R.present([result1__10, loc[206]] as const);
   if (sousLeSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[181]);
+    R.error("NoValue", loc[191]);
   }
   else if (sousLeSeuil__1.tag === "Present") {
     arg = sousLeSeuil__1.value;
@@ -2255,9 +2420,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__11 = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 12, 31), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(80000000000), chiffreAffairesPrecedentIn: BigInt(100000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(500000000) });
   result1__11 = { applicable: result__11.applicable, exerciceConcerne: result__11.exerciceConcerne, secondExercice: result__11.secondExercice, redevable: result__11.redevable, taux: result__11.taux, assiette: result__11.assiette, contribution: result__11.contribution };
-  auSeuil__1 = R.present([result1__11, loc[197]] as const);
+  auSeuil__1 = R.present([result1__11, loc[207]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[182]);
+    R.error("NoValue", loc[192]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
@@ -2265,9 +2430,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__12 = contributionExceptionnelle({ dateAppreciationIn: R.date(2026, 3, 31), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(101234567800), chiffreAffairesPrecedentIn: BigInt(90000000000), impotIn: BigInt(100000100), impotPrecedentIn: BigInt(0) });
   result1__12 = { applicable: result__12.applicable, exerciceConcerne: result__12.exerciceConcerne, secondExercice: result__12.secondExercice, redevable: result__12.redevable, taux: result__12.taux, assiette: result__12.assiette, contribution: result__12.contribution };
-  arrondiDuTaux__1 = R.present([result1__12, loc[198]] as const);
+  arrondiDuTaux__1 = R.present([result1__12, loc[208]] as const);
   if (arrondiDuTaux__1.tag === "Absent") {
-    R.error("NoValue", loc[183]);
+    R.error("NoValue", loc[193]);
   }
   else if (arrondiDuTaux__1.tag === "Present") {
     arg = arrondiDuTaux__1.value;
@@ -2275,9 +2440,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__13 = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 12, 30), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(200000000000), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(500000000) });
   result1__13 = { applicable: result__13.applicable, exerciceConcerne: result__13.exerciceConcerne, secondExercice: result__13.secondExercice, redevable: result__13.redevable, taux: result__13.taux, assiette: result__13.assiette, contribution: result__13.contribution };
-  clotureVeille__1 = R.present([result1__13, loc[199]] as const);
+  clotureVeille__1 = R.present([result1__13, loc[209]] as const);
   if (clotureVeille__1.tag === "Absent") {
-    R.error("NoValue", loc[184]);
+    R.error("NoValue", loc[194]);
   }
   else if (clotureVeille__1.tag === "Present") {
     arg = clotureVeille__1.value;
@@ -2285,9 +2450,9 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   result__14 = contributionExceptionnelle({ dateAppreciationIn: R.date(2025, 2, 15), exercicesClosAuparavantIn: BigInt(0), chiffreAffairesIn: BigInt(200000000000), chiffreAffairesPrecedentIn: BigInt(200000000000), impotIn: BigInt(525000000), impotPrecedentIn: BigInt(500000000) });
   result1__14 = { applicable: result__14.applicable, exerciceConcerne: result__14.exerciceConcerne, secondExercice: result__14.secondExercice, redevable: result__14.redevable, taux: result__14.taux, assiette: result__14.assiette, contribution: result__14.contribution };
-  avant__1 = R.present([result1__14, loc[200]] as const);
+  avant__1 = R.present([result1__14, loc[210]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[185]);
+    R.error("NoValue", loc[195]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -2295,115 +2460,115 @@ export function testContribution(testContributionIn: TestContributionIn): TestCo
   }
   if ((!premierExercice.redevable)) {
     premierExercice;
-    R.error("AssertionFailed", loc[201]);
+    R.error("AssertionFailed", loc[211]);
   }
   if ((!(R.compareRat(premierExercice.taux, R.Decimal.of("927/10000")) === 0))) {
     premierExercice;
-    R.error("AssertionFailed", loc[202]);
+    R.error("AssertionFailed", loc[212]);
   }
   if ((!(premierExercice.assiette === BigInt(512500000)))) {
     premierExercice;
-    R.error("AssertionFailed", loc[203]);
+    R.error("AssertionFailed", loc[213]);
   }
   if ((!(premierExercice.contribution === BigInt(47508800)))) {
     premierExercice;
-    R.error("AssertionFailed", loc[204]);
+    R.error("AssertionFailed", loc[214]);
   }
   if ((!secondExercice.secondExercice)) {
     secondExercice;
-    R.error("AssertionFailed", loc[205]);
+    R.error("AssertionFailed", loc[215]);
   }
   if ((!(R.compareRat(secondExercice.taux, R.Decimal.of("103/1000")) === 0))) {
     secondExercice;
-    R.error("AssertionFailed", loc[206]);
+    R.error("AssertionFailed", loc[216]);
   }
   if ((!(secondExercice.assiette === BigInt(712500000)))) {
     secondExercice;
-    R.error("AssertionFailed", loc[207]);
+    R.error("AssertionFailed", loc[217]);
   }
   if ((!(secondExercice.contribution === BigInt(73387500)))) {
     secondExercice;
-    R.error("AssertionFailed", loc[208]);
+    R.error("AssertionFailed", loc[218]);
   }
   if ((!(!secondSousLeSeuil.redevable))) {
     secondSousLeSeuil;
-    R.error("AssertionFailed", loc[209]);
+    R.error("AssertionFailed", loc[219]);
   }
   if ((!(secondSousLeSeuil.contribution === BigInt(0)))) {
     secondSousLeSeuil;
-    R.error("AssertionFailed", loc[210]);
+    R.error("AssertionFailed", loc[220]);
   }
   if ((!(!secondEn2025.exerciceConcerne))) {
     secondEn2025;
-    R.error("AssertionFailed", loc[211]);
+    R.error("AssertionFailed", loc[221]);
   }
   if ((!(!secondVeille.exerciceConcerne))) {
     secondVeille;
-    R.error("AssertionFailed", loc[212]);
+    R.error("AssertionFailed", loc[222]);
   }
   if ((!secondPremierJour.redevable)) {
     secondPremierJour;
-    R.error("AssertionFailed", loc[213]);
+    R.error("AssertionFailed", loc[223]);
   }
   if ((!(R.compareRat(secondPremierJour.taux, R.Decimal.of("103/500")) === 0))) {
     secondPremierJour;
-    R.error("AssertionFailed", loc[214]);
+    R.error("AssertionFailed", loc[224]);
   }
   if ((!(!troisieme.exerciceConcerne))) {
     troisieme;
-    R.error("AssertionFailed", loc[215]);
+    R.error("AssertionFailed", loc[225]);
   }
   if ((!(R.compareRat(lissageB.taux, R.Decimal.of("309/1000")) === 0))) {
     lissageB;
-    R.error("AssertionFailed", loc[216]);
+    R.error("AssertionFailed", loc[226]);
   }
   if ((!(lissageB.contribution === BigInt(10815000000)))) {
     lissageB;
-    R.error("AssertionFailed", loc[217]);
+    R.error("AssertionFailed", loc[227]);
   }
   if ((!(R.compareRat(tauxB.taux, R.Decimal.of("103/250")) === 0))) {
     tauxB;
-    R.error("AssertionFailed", loc[218]);
+    R.error("AssertionFailed", loc[228]);
   }
   if ((!(R.compareRat(secondLissageAMalgreB.taux, R.Decimal.of("103/2000")) === 0))) {
     secondLissageAMalgreB;
-    R.error("AssertionFailed", loc[219]);
+    R.error("AssertionFailed", loc[229]);
   }
   if ((!(!sousLeSeuil.redevable))) {
     sousLeSeuil;
-    R.error("AssertionFailed", loc[220]);
+    R.error("AssertionFailed", loc[230]);
   }
   if ((!auSeuil.redevable)) {
     auSeuil;
-    R.error("AssertionFailed", loc[221]);
+    R.error("AssertionFailed", loc[231]);
   }
   if ((!(R.compareRat(auSeuil.taux, R.Decimal.of("0")) === 0))) {
     auSeuil;
-    R.error("AssertionFailed", loc[222]);
+    R.error("AssertionFailed", loc[232]);
   }
   if ((!(R.compareRat(arrondiDuTaux.taux, R.Decimal.of("127/5000")) === 0))) {
     arrondiDuTaux;
-    R.error("AssertionFailed", loc[223]);
+    R.error("AssertionFailed", loc[233]);
   }
   if ((!(arrondiDuTaux.assiette === BigInt(50000100)))) {
     arrondiDuTaux;
-    R.error("AssertionFailed", loc[224]);
+    R.error("AssertionFailed", loc[234]);
   }
   if ((!(arrondiDuTaux.contribution === BigInt(1270000)))) {
     arrondiDuTaux;
-    R.error("AssertionFailed", loc[225]);
+    R.error("AssertionFailed", loc[235]);
   }
   if ((!(!clotureVeille.exerciceConcerne))) {
     clotureVeille;
-    R.error("AssertionFailed", loc[226]);
+    R.error("AssertionFailed", loc[236]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[227]);
+    R.error("AssertionFailed", loc[237]);
   }
   if ((!(avant.contribution === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[228]);
+    R.error("AssertionFailed", loc[238]);
   }
   return { premierExercice: premierExercice, secondExercice: secondExercice, secondSousLeSeuil: secondSousLeSeuil, secondEn2025: secondEn2025, secondVeille: secondVeille, secondPremierJour: secondPremierJour, troisieme: troisieme, lissageB: lissageB, tauxB: tauxB, secondLissageAMalgreB: secondLissageAMalgreB, sousLeSeuil: sousLeSeuil, auSeuil: auSeuil, arrondiDuTaux: arrondiDuTaux, clotureVeille: clotureVeille, avant: avant };
 }
@@ -2431,50 +2596,50 @@ export function testVersementAnticipe(testVersementAnticipeIn: TestVersementAnti
   let result1__4!: VersementAnticipe;
   let avant__1!: R.Option<readonly [VersementAnticipe, R.SourcePosition]>;
   result = versementAnticipe({ dateAppreciationIn: R.date(2026, 12, 31), contributionEstimeeIn: BigInt(1000000000), contributionDueIn: BigInt(900000000), versementPayeIn: BigInt(980000000), estimationParComptePrevisionnelIn: false });
-  result1 = { applicable: result.applicable, versementAnticipe: result.versementAnticipe, dateLimiteSolde: result.dateLimiteSolde, solde: result.solde, excedentRestitue: result.excedentRestitue, dateLimiteRestitution: result.dateLimiteRestitution, insuffisance: result.insuffisance, interetEtMajoration: result.interetEtMajoration };
-  excedent__1 = R.present([result1, loc[234]] as const);
+  result1 = { tauxVersementAnticipe: result.tauxVersementAnticipe, seuilInsuffisanceProportion: result.seuilInsuffisanceProportion, seuilInsuffisanceMontant: result.seuilInsuffisanceMontant, applicable: result.applicable, versementAnticipe: result.versementAnticipe, dateLimiteSolde: result.dateLimiteSolde, solde: result.solde, excedentRestitue: result.excedentRestitue, dateLimiteRestitution: result.dateLimiteRestitution, insuffisance: result.insuffisance, interetEtMajoration: result.interetEtMajoration };
+  excedent__1 = R.present([result1, loc[244]] as const);
   if (excedent__1.tag === "Absent") {
-    R.error("NoValue", loc[229]);
+    R.error("NoValue", loc[239]);
   }
   else if (excedent__1.tag === "Present") {
     arg = excedent__1.value;
     excedent = arg[0];
   }
   result__1 = versementAnticipe({ dateAppreciationIn: R.date(2025, 12, 31), contributionEstimeeIn: BigInt(200000000), contributionDueIn: BigInt(1000000000), versementPayeIn: BigInt(196000000), estimationParComptePrevisionnelIn: false });
-  result1__1 = { applicable: result__1.applicable, versementAnticipe: result__1.versementAnticipe, dateLimiteSolde: result__1.dateLimiteSolde, solde: result__1.solde, excedentRestitue: result__1.excedentRestitue, dateLimiteRestitution: result__1.dateLimiteRestitution, insuffisance: result__1.insuffisance, interetEtMajoration: result__1.interetEtMajoration };
-  insuffisant__1 = R.present([result1__1, loc[235]] as const);
+  result1__1 = { tauxVersementAnticipe: result__1.tauxVersementAnticipe, seuilInsuffisanceProportion: result__1.seuilInsuffisanceProportion, seuilInsuffisanceMontant: result__1.seuilInsuffisanceMontant, applicable: result__1.applicable, versementAnticipe: result__1.versementAnticipe, dateLimiteSolde: result__1.dateLimiteSolde, solde: result__1.solde, excedentRestitue: result__1.excedentRestitue, dateLimiteRestitution: result__1.dateLimiteRestitution, insuffisance: result__1.insuffisance, interetEtMajoration: result__1.interetEtMajoration };
+  insuffisant__1 = R.present([result1__1, loc[245]] as const);
   if (insuffisant__1.tag === "Absent") {
-    R.error("NoValue", loc[230]);
+    R.error("NoValue", loc[240]);
   }
   else if (insuffisant__1.tag === "Present") {
     arg = insuffisant__1.value;
     insuffisant = arg[0];
   }
   result__2 = versementAnticipe({ dateAppreciationIn: R.date(2025, 12, 31), contributionEstimeeIn: BigInt(200000000), contributionDueIn: BigInt(1000000000), versementPayeIn: BigInt(196000000), estimationParComptePrevisionnelIn: true });
-  result1__2 = { applicable: result__2.applicable, versementAnticipe: result__2.versementAnticipe, dateLimiteSolde: result__2.dateLimiteSolde, solde: result__2.solde, excedentRestitue: result__2.excedentRestitue, dateLimiteRestitution: result__2.dateLimiteRestitution, insuffisance: result__2.insuffisance, interetEtMajoration: result__2.interetEtMajoration };
-  previsionnel__1 = R.present([result1__2, loc[236]] as const);
+  result1__2 = { tauxVersementAnticipe: result__2.tauxVersementAnticipe, seuilInsuffisanceProportion: result__2.seuilInsuffisanceProportion, seuilInsuffisanceMontant: result__2.seuilInsuffisanceMontant, applicable: result__2.applicable, versementAnticipe: result__2.versementAnticipe, dateLimiteSolde: result__2.dateLimiteSolde, solde: result__2.solde, excedentRestitue: result__2.excedentRestitue, dateLimiteRestitution: result__2.dateLimiteRestitution, insuffisance: result__2.insuffisance, interetEtMajoration: result__2.interetEtMajoration };
+  previsionnel__1 = R.present([result1__2, loc[246]] as const);
   if (previsionnel__1.tag === "Absent") {
-    R.error("NoValue", loc[231]);
+    R.error("NoValue", loc[241]);
   }
   else if (previsionnel__1.tag === "Present") {
     arg = previsionnel__1.value;
     previsionnel = arg[0];
   }
   result__3 = versementAnticipe({ dateAppreciationIn: R.date(2026, 6, 30), contributionEstimeeIn: BigInt(390000000), contributionDueIn: BigInt(500000000), versementPayeIn: BigInt(382200000), estimationParComptePrevisionnelIn: false });
-  result1__3 = { applicable: result__3.applicable, versementAnticipe: result__3.versementAnticipe, dateLimiteSolde: result__3.dateLimiteSolde, solde: result__3.solde, excedentRestitue: result__3.excedentRestitue, dateLimiteRestitution: result__3.dateLimiteRestitution, insuffisance: result__3.insuffisance, interetEtMajoration: result__3.interetEtMajoration };
-  sousLeMillion__1 = R.present([result1__3, loc[237]] as const);
+  result1__3 = { tauxVersementAnticipe: result__3.tauxVersementAnticipe, seuilInsuffisanceProportion: result__3.seuilInsuffisanceProportion, seuilInsuffisanceMontant: result__3.seuilInsuffisanceMontant, applicable: result__3.applicable, versementAnticipe: result__3.versementAnticipe, dateLimiteSolde: result__3.dateLimiteSolde, solde: result__3.solde, excedentRestitue: result__3.excedentRestitue, dateLimiteRestitution: result__3.dateLimiteRestitution, insuffisance: result__3.insuffisance, interetEtMajoration: result__3.interetEtMajoration };
+  sousLeMillion__1 = R.present([result1__3, loc[247]] as const);
   if (sousLeMillion__1.tag === "Absent") {
-    R.error("NoValue", loc[232]);
+    R.error("NoValue", loc[242]);
   }
   else if (sousLeMillion__1.tag === "Present") {
     arg = sousLeMillion__1.value;
     sousLeMillion = arg[0];
   }
   result__4 = versementAnticipe({ dateAppreciationIn: R.date(2025, 2, 15), contributionEstimeeIn: BigInt(390000000), contributionDueIn: BigInt(500000000), versementPayeIn: BigInt(382200000), estimationParComptePrevisionnelIn: false });
-  result1__4 = { applicable: result__4.applicable, versementAnticipe: result__4.versementAnticipe, dateLimiteSolde: result__4.dateLimiteSolde, solde: result__4.solde, excedentRestitue: result__4.excedentRestitue, dateLimiteRestitution: result__4.dateLimiteRestitution, insuffisance: result__4.insuffisance, interetEtMajoration: result__4.interetEtMajoration };
-  avant__1 = R.present([result1__4, loc[238]] as const);
+  result1__4 = { tauxVersementAnticipe: result__4.tauxVersementAnticipe, seuilInsuffisanceProportion: result__4.seuilInsuffisanceProportion, seuilInsuffisanceMontant: result__4.seuilInsuffisanceMontant, applicable: result__4.applicable, versementAnticipe: result__4.versementAnticipe, dateLimiteSolde: result__4.dateLimiteSolde, solde: result__4.solde, excedentRestitue: result__4.excedentRestitue, dateLimiteRestitution: result__4.dateLimiteRestitution, insuffisance: result__4.insuffisance, interetEtMajoration: result__4.interetEtMajoration };
+  avant__1 = R.present([result1__4, loc[248]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[233]);
+    R.error("NoValue", loc[243]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -2482,55 +2647,87 @@ export function testVersementAnticipe(testVersementAnticipeIn: TestVersementAnti
   }
   if ((!(excedent.versementAnticipe === BigInt(980000000)))) {
     excedent;
-    R.error("AssertionFailed", loc[239]);
+    R.error("AssertionFailed", loc[249]);
   }
   if ((!(R.compareDate(excedent.dateLimiteSolde, R.date(2027, 5, 15)) === 0))) {
     excedent;
-    R.error("AssertionFailed", loc[240]);
+    R.error("AssertionFailed", loc[250]);
   }
   if ((!(excedent.excedentRestitue === BigInt(80000000)))) {
     excedent;
-    R.error("AssertionFailed", loc[241]);
+    R.error("AssertionFailed", loc[251]);
   }
   if ((!(R.compareDate(excedent.dateLimiteRestitution, R.date(2027, 6, 14)) === 0))) {
     excedent;
-    R.error("AssertionFailed", loc[242]);
+    R.error("AssertionFailed", loc[252]);
   }
   if ((!(excedent.solde === BigInt(0)))) {
     excedent;
-    R.error("AssertionFailed", loc[243]);
+    R.error("AssertionFailed", loc[253]);
   }
   if ((!(insuffisant.solde === BigInt(804000000)))) {
     insuffisant;
-    R.error("AssertionFailed", loc[244]);
+    R.error("AssertionFailed", loc[254]);
   }
   if ((!(insuffisant.insuffisance === BigInt(784000000)))) {
     insuffisant;
-    R.error("AssertionFailed", loc[245]);
+    R.error("AssertionFailed", loc[255]);
   }
   if ((!insuffisant.interetEtMajoration)) {
     insuffisant;
-    R.error("AssertionFailed", loc[246]);
+    R.error("AssertionFailed", loc[256]);
   }
   if ((!(!previsionnel.interetEtMajoration))) {
     previsionnel;
-    R.error("AssertionFailed", loc[247]);
+    R.error("AssertionFailed", loc[257]);
   }
   if ((!(sousLeMillion.insuffisance === BigInt(107800000)))) {
     sousLeMillion;
-    R.error("AssertionFailed", loc[248]);
+    R.error("AssertionFailed", loc[258]);
   }
   if ((!(!sousLeMillion.interetEtMajoration))) {
     sousLeMillion;
-    R.error("AssertionFailed", loc[249]);
+    R.error("AssertionFailed", loc[259]);
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[250]);
+    R.error("AssertionFailed", loc[260]);
   }
   if ((!(avant.solde === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[251]);
+    R.error("AssertionFailed", loc[261]);
+  }
+  if ((!(R.compareRat(insuffisant.tauxVersementAnticipe, R.Decimal.of("49/50")) === 0))) {
+    insuffisant;
+    R.error("AssertionFailed", loc[262]);
+  }
+  if ((!(R.compareRat(insuffisant.seuilInsuffisanceProportion, R.Decimal.of("1/5")) === 0))) {
+    insuffisant;
+    R.error("AssertionFailed", loc[263]);
+  }
+  if ((!(insuffisant.seuilInsuffisanceMontant === BigInt(120000000)))) {
+    insuffisant;
+    R.error("AssertionFailed", loc[264]);
+  }
+  if ((!(R.compareRat(excedent.tauxVersementAnticipe, R.Decimal.of("49/50")) === 0))) {
+    excedent;
+    R.error("AssertionFailed", loc[265]);
+  }
+  if ((!(R.compareRat(excedent.seuilInsuffisanceProportion, R.Decimal.of("1/5")) === 0))) {
+    excedent;
+    R.error("AssertionFailed", loc[266]);
+  }
+  if ((!(excedent.seuilInsuffisanceMontant === BigInt(120000000)))) {
+    excedent;
+    R.error("AssertionFailed", loc[267]);
+  }
+  if ((!(R.compareRat(avant.tauxVersementAnticipe, R.Decimal.of("0")) === 0))) {
+    avant;
+    R.error("AssertionFailed", loc[268]);
+  }
+  if ((!(avant.seuilInsuffisanceMontant === BigInt(0)))) {
+    avant;
+    R.error("AssertionFailed", loc[269]);
   }
   return { excedent: excedent, insuffisant: insuffisant, previsionnel: previsionnel, sousLeMillion: sousLeMillion, avant: avant };
 }
@@ -2541,9 +2738,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[153], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[163], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[153], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[163], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -3026,165 +3223,225 @@ export const __tests: Record<string, () => unknown> = {
     let testVersementAnticipe1!: TestVersementAnticipe;
     let testVersementAnticipeTest!: TestVersementAnticipe;
     testVersementAnticipe1 = testVersementAnticipe({  });
+    if ((!(R.compareRat(testVersementAnticipe1.excedent.tauxVersementAnticipe, R.Decimal.of("49/50")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_versement_anticipé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.excedent.seuilInsuffisanceProportion, R.Decimal.of("1/5")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_insuffisance_proportion: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testVersementAnticipe1.excedent.seuilInsuffisanceMontant === BigInt(120000000)))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[13], "Automatic test for seuil_insuffisance_montant: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testVersementAnticipe1.excedent.applicable === true))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.excedent.versementAnticipe === BigInt(980000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[12], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.excedent.dateLimiteSolde, R.date(2027, 5, 15)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.excedent.solde === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[14], "Automatic test for solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.excedent.excedentRestitue === BigInt(80000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[15], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.excedent.dateLimiteRestitution, R.date(2027, 6, 14)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.excedent.insuffisance === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[17], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.excedent.interetEtMajoration === false))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[18], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.insuffisant.tauxVersementAnticipe, R.Decimal.of("49/50")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_versement_anticipé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.insuffisant.seuilInsuffisanceProportion, R.Decimal.of("1/5")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_insuffisance_proportion: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testVersementAnticipe1.insuffisant.seuilInsuffisanceMontant === BigInt(120000000)))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[13], "Automatic test for seuil_insuffisance_montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.insuffisant.applicable === true))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.insuffisant.versementAnticipe === BigInt(196000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[12], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.insuffisant.dateLimiteSolde, R.date(2026, 5, 15)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.insuffisant.solde === BigInt(804000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[14], "Automatic test for solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.insuffisant.excedentRestitue === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[15], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.insuffisant.dateLimiteRestitution, R.date(2026, 6, 14)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.insuffisant.insuffisance === BigInt(784000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[17], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.insuffisant.interetEtMajoration === true))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[18], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.previsionnel.tauxVersementAnticipe, R.Decimal.of("49/50")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_versement_anticipé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.previsionnel.seuilInsuffisanceProportion, R.Decimal.of("1/5")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_insuffisance_proportion: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testVersementAnticipe1.previsionnel.seuilInsuffisanceMontant === BigInt(120000000)))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[13], "Automatic test for seuil_insuffisance_montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.previsionnel.applicable === true))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.previsionnel.versementAnticipe === BigInt(196000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[12], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.previsionnel.dateLimiteSolde, R.date(2026, 5, 15)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.previsionnel.solde === BigInt(804000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[14], "Automatic test for solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.previsionnel.excedentRestitue === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[15], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.previsionnel.dateLimiteRestitution, R.date(2026, 6, 14)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.previsionnel.insuffisance === BigInt(784000000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[17], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.previsionnel.interetEtMajoration === false))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[18], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.sousLeMillion.tauxVersementAnticipe, R.Decimal.of("49/50")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_versement_anticipé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.sousLeMillion.seuilInsuffisanceProportion, R.Decimal.of("1/5")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_insuffisance_proportion: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testVersementAnticipe1.sousLeMillion.seuilInsuffisanceMontant === BigInt(120000000)))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[13], "Automatic test for seuil_insuffisance_montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.sousLeMillion.applicable === true))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.sousLeMillion.versementAnticipe === BigInt(382200000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[12], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.sousLeMillion.dateLimiteSolde, R.date(2026, 10, 15)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.sousLeMillion.solde === BigInt(117800000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[14], "Automatic test for solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.sousLeMillion.excedentRestitue === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[15], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.sousLeMillion.dateLimiteRestitution, R.date(2026, 11, 14)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.sousLeMillion.insuffisance === BigInt(107800000)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[17], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.sousLeMillion.interetEtMajoration === false))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[18], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.avant.tauxVersementAnticipe, R.Decimal.of("0")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[11], "Automatic test for taux_versement_anticipé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersementAnticipe1.avant.seuilInsuffisanceProportion, R.Decimal.of("0")) === 0))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[12], "Automatic test for seuil_insuffisance_proportion: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testVersementAnticipe1.avant.seuilInsuffisanceMontant === BigInt(0)))) {
+      testVersementAnticipe1;
+      R.error("AssertionFailed", loc[13], "Automatic test for seuil_insuffisance_montant: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.avant.applicable === false))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[11], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.avant.versementAnticipe === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[12], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for versement_anticipé: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.avant.dateLimiteSolde, R.date(2025, 6, 15)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.avant.solde === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[14], "Automatic test for solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.avant.excedentRestitue === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[15], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[18], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testVersementAnticipe1.avant.dateLimiteRestitution, R.date(2025, 7, 15)) === 0))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[16], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.avant.insuffisance === BigInt(0)))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[17], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for insuffisance: inconsistency between interpreter and runtime detected");
     }
     if ((!(testVersementAnticipe1.avant.interetEtMajoration === false))) {
       testVersementAnticipe1;
-      R.error("AssertionFailed", loc[18], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for intérêt_et_majoration: inconsistency between interpreter and runtime detected");
     }
     testVersementAnticipeTest = testVersementAnticipe1;
     return testVersementAnticipeTest;

@@ -1,0 +1,160 @@
+> Module Cibs_d421_49_1
+
+## Code des impositions sur les biens et services, article D421-49-1
+
+_PARTIE RÉGLEMENTAIRE ; Livre IV : DISPOSITIFS SECTORIELS ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques_
+
+**Contenu de l'état récapitulatif des taxes sur l'affectation des véhicules
+à des fins économiques.** L'article L. 421-164 renvoie à un décret « les
+éléments pertinents pour la constatation de la taxe qui figurent sur l'état
+récapitulatif » ; le champ ÉlémentsDeLÉtat donne ceux que cet article fait
+apparaître pour chaque taxe, chaque véhicule et chaque année civile : les
+paramètres techniques du tarif (ou, pour la taxe annuelle incitative relative
+à l'acquisition de véhicules légers à faibles émissions, l'écart avec
+l'objectif cible et le taux annuel de renouvellement), les dates de première
+immatriculation et de première immatriculation en France (ou, pour cette
+taxe, la date d'intégration dans la flotte), les conditions et les périodes
+d'affectation, et, pour un véhicule exonéré ou exempté sur une partie de
+l'année seulement, le motif et la période de l'exonération ou de
+l'exemption. Une seule rédaction, en vigueur depuis le 3 août 2025
+(LEGIARTI000052036847). Avant, pas de règle : le champ n'a pas de valeur.
+
+Lecture retenue : la date d'appréciation est le jour où l'état est tenu à
+jour (au plus tard la date de la déclaration, article L. 421-164).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsd421491_2025_08_03
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Élément:
+  # Paramètres techniques intervenant dans la détermination du tarif.
+  -- ParamètresTechniquesDuTarif
+  # Écart avec l'objectif cible et taux annuel de renouvellement (article
+  # L. 421-132-2, 2° et 3°).
+  -- ÉcartObjectifEtTauxDeRenouvellement
+  -- DatePremièreImmatriculation
+  -- DatePremièreImmatriculationEnFrance
+  # Date d'intégration dans la flotte (article L. 421-99-1).
+  -- DateIntégrationDansLaFlotte
+  # Conditions de l'affectation à des fins économiques (articles L. 421-95
+  # ou L. 421-98).
+  -- ConditionsDAffectation
+  -- PériodesDAffectation
+  # Véhicule présenté distinctement par motif d'exonération ou d'exemption.
+  -- MotifDExonération
+  # Période pendant laquelle l'exonération ou l'exemption s'applique.
+  -- PériodeDExonération
+
+déclaration champ d'application ÉlémentsDeLÉtat:
+  entrée date_appréciation contenu date
+  # La taxe annuelle incitative relative à l'acquisition de véhicules légers
+  # à faibles émissions (faux pour les autres taxes).
+  entrée taxe_incitative contenu booléen
+  interne texte contenu Texte
+  résultat éléments contenu liste de Élément
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-08-03|
+  conséquence égal à Cibsd421491_2025_08_03
+```
+
+### Version à compter du 2025-08-03 | LEGIARTI000052036847
+
+L'état récapitulatif prévu à l'article L. 421-164 fait apparaître, pour chaque
+taxe, chaque véhicule et chaque année civile, les éléments suivants :
+
+1° Les paramètres techniques intervenant dans la détermination du ou des
+éléments suivants :
+
+a) Pour les taxes autres que celle mentionnée au b, le tarif ;
+
+b) Pour la taxe annuelle incitative relative à l'acquisition de véhicules
+légers à faibles émissions, l'écart avec l'objectif cible et le taux annuel de
+renouvellement mentionnés aux 2° et 3° de l'article L. 421-132-2 ;
+
+2° La date ou les dates suivantes :
+
+a) Pour les taxes autres que celle mentionnée au b, la date de première
+immatriculation et la date de première immatriculation en France ;
+
+b) Pour la taxe annuelle incitative relative à l'acquisition de véhicules
+légers à faibles émissions, la date d'intégration dans la flotte au sens du
+dernier alinéa de l'article L. 421-99-1 ;
+
+3° Les conditions de l'affectation du véhicule à des fins économiques parmi
+celles définies aux articles L. 421-95 ou L. 421-98, ainsi que les périodes
+d'affectation sur l'année civile.
+
+Lorsque, pour un véhicule donné, les conditions d'exonération ou d'exemption
+prévues à la
+
+section 3 du chapitre I er du titre II du livre IV de la partie législative du
+code des impositions sur les biens et services ne sont pas remplies sur la
+totalité d'une année civile, ce véhicule est présenté distinctement par motif
+d'exonération ou d'exemption avec l'indication de la période pendant laquelle
+l'exonération ou l'exemption trouve à s'appliquer.
+
+```catala
+champ d'application ÉlémentsDeLÉtat:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 1°, a) et b) ; 2°, a) et b) ; 3° ; dernier alinéa.
+  définition éléments sous condition texte sous forme Cibsd421491_2025_08_03
+  conséquence égal à
+    (si taxe_incitative alors
+       [ÉcartObjectifEtTauxDeRenouvellement; DateIntégrationDansLaFlotte]
+     sinon
+       [ParamètresTechniquesDuTarif; DatePremièreImmatriculation;
+        DatePremièreImmatriculationEnFrance])
+    ++ [ConditionsDAffectation; PériodesDAffectation; MotifDExonération;
+        PériodeDExonération]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-08-02| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉléments:
+  résultat autre contenu ÉlémentsDeLÉtat
+  résultat incitative contenu ÉlémentsDeLÉtat
+
+champ d'application TestÉléments:
+  définition autre égal à résultat de ÉlémentsDeLÉtat avec {
+    -- date_appréciation: |2025-08-03| -- taxe_incitative: faux }
+  définition incitative égal à résultat de ÉlémentsDeLÉtat avec {
+    -- date_appréciation: |2027-01-01| -- taxe_incitative: vrai }
+  assertion autre.éléments = [ParamètresTechniquesDuTarif;
+    DatePremièreImmatriculation; DatePremièreImmatriculationEnFrance;
+    ConditionsDAffectation; PériodesDAffectation; MotifDExonération;
+    PériodeDExonération]
+  assertion incitative.éléments = [ÉcartObjectifEtTauxDeRenouvellement;
+    DateIntégrationDansLaFlotte; ConditionsDAffectation;
+    PériodesDAffectation; MotifDExonération; PériodeDExonération]
+```

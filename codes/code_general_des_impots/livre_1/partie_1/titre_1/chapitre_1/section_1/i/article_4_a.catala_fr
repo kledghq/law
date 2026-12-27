@@ -1,0 +1,112 @@
+> Module Cgi_4_a
+
+## Code général des impôts, article 4 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section I : Dispositions générales ; I : Personnes imposables_
+
+**Personnes passibles de l'impôt sur le revenu, selon leur domicile
+fiscal.** Le champ Assujettissement dit si un revenu d'une personne est
+passible de l'impôt sur le revenu : tous ses revenus quand elle a son
+domicile fiscal en France (premier alinéa), ses seuls revenus de source
+française sinon (second alinéa). Une seule rédaction, en vigueur depuis le 1er
+juillet 1979 (LEGIARTI000006302200). Avant, pas de règle : TexteApplicable
+donne AucunTexte.
+
+Restent à l'appelant : le domicile fiscal (article 4 B) et la source du
+revenu (article 164 B : les revenus de valeurs mobilières françaises sont de
+source française, I, b), et les conventions fiscales, qui priment.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi4a_1979_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Assujettissement:
+  entrée date_appréciation contenu date
+  # La personne a son domicile fiscal en France (article 4 B).
+  entrée domicile_fiscal_en_france contenu booléen
+  # Le revenu est de source française (article 164 B).
+  entrée revenu_de_source_française contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat passible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |1979-07-01|
+  conséquence égal à Cgi4a_1979_07_01
+```
+
+### Version à compter du 1979-07-01 | LEGIARTI000006302200
+
+Les personnes qui ont en France leur domicile fiscal sont passibles de l'impôt
+sur le revenu en raison de l'ensemble de leurs revenus.
+
+Celles dont le domicile fiscal est situé hors de France sont passibles de cet
+impôt en raison de leurs seuls revenus de source française.
+
+```catala
+champ d'application Assujettissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cgi4a_1979_07_01
+  # « en raison de l'ensemble de leurs revenus » ; « en raison de leurs
+  # seuls revenus de source française ».
+  définition passible égal à
+    applicable et (domicile_fiscal_en_france ou revenu_de_source_française)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1979-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssujettissement:
+  résultat résident_étranger contenu Assujettissement
+  résultat non_résident_français contenu Assujettissement
+  résultat non_résident_étranger contenu Assujettissement
+  résultat avant contenu Assujettissement
+
+champ d'application TestAssujettissement:
+  définition résident_étranger égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-12-31| -- domicile_fiscal_en_france: vrai
+    -- revenu_de_source_française: faux }
+  définition non_résident_français égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2019-01-01| -- domicile_fiscal_en_france: faux
+    -- revenu_de_source_française: vrai }
+  définition non_résident_étranger égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2027-01-01| -- domicile_fiscal_en_france: faux
+    -- revenu_de_source_française: faux }
+  définition avant égal à résultat de Assujettissement avec {
+    -- date_appréciation: |1979-06-30| -- domicile_fiscal_en_france: vrai
+    -- revenu_de_source_française: vrai }
+  assertion résident_étranger.passible
+  assertion non_résident_français.passible
+  assertion non non_résident_étranger.passible
+  assertion non avant.applicable
+  assertion non avant.passible
+```

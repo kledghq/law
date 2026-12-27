@@ -3,11 +3,15 @@
 export {
   Categorie,
   Circonscription,
+  DroitSurLeLocal,
   Texte,
+  redevable,
   taxe,
   texteApplicable,
 } from '../generated/Cgi_231_ter.js'
 export type {
+  Redevable,
+  RedevableIn,
   Taxe,
   TaxeIn,
   TexteApplicable,
