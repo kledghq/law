@@ -1,0 +1,104 @@
+> Module Cibs_d161_10
+
+## Code des impositions sur les biens et services, article D161-10
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 3 : Souscription de la déclaration ; Sous-section 1 : Dispositions communes_
+
+**Souscription des déclarations par voie électronique.** Le champ
+SouscriptionDeLaDéclaration dit si une déclaration d'une imposition du code
+est souscrite par voie électronique (premier alinéa) ou, quand la situation
+particulière du déclarant le justifie, par voie postale ou dépôt dans la
+boîte aux lettres du service (second alinéa). Les situations particulières,
+fixées par arrêté, sont une entrée ; les dérogations propres à une
+imposition (par exemple l'article D422-21) sont dans l'article de cette
+imposition. Avant le 1er janvier 2025, pas de règle : TexteApplicable donne
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsd16110_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SouscriptionDeLaDéclaration:
+  entrée date_appréciation contenu date
+  # Situation particulière du déclarant, déterminée par arrêté.
+  entrée situation_particulière contenu booléen
+  interne texte contenu Texte
+  résultat voie_électronique contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsd16110_2025_01_01
+
+champ d'application SouscriptionDeLaDéclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049803666
+
+La déclaration est souscrite par voie électronique. Un arrêté du ministre
+chargé du budget et, le cas échéant, du ministre ayant autorité ou exerçant la
+tutelle sur le service ou l'organisme chargé de la gestion détermine les
+modalités de cette souscription.
+
+Par dérogation au premier alinéa, la déclaration est souscrite par voie
+postale ou mise à disposition du service ou de l'organisme chargé de la
+gestion des déclarations dans sa boîte aux lettres lorsque la situation
+particulière du déclarant le justifie. Un arrêté du ministre chargé du budget
+et, le cas échéant, du ministre ayant autorité ou exerçant la tutelle sur le
+service ou l'organisme chargé de la gestion détermine ces situations
+particulières.
+
+```catala
+champ d'application SouscriptionDeLaDéclaration:
+  # « La déclaration est souscrite par voie électronique » ; « Par
+  # dérogation [...] par voie postale [...] lorsque la situation
+  # particulière du déclarant le justifie ».
+  définition voie_électronique
+  sous condition texte sous forme Cibsd16110_2025_01_01
+  conséquence égal à non situation_particulière
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSouscription:
+  résultat électronique contenu SouscriptionDeLaDéclaration
+  résultat papier contenu SouscriptionDeLaDéclaration
+
+champ d'application TestSouscription:
+  définition électronique égal à résultat de SouscriptionDeLaDéclaration avec {
+    -- date_appréciation: |2025-01-01| -- situation_particulière: faux }
+  définition papier égal à résultat de SouscriptionDeLaDéclaration avec {
+    -- date_appréciation: |2027-01-01| -- situation_particulière: vrai }
+  assertion électronique.voie_électronique
+  assertion non papier.voie_électronique
+```
