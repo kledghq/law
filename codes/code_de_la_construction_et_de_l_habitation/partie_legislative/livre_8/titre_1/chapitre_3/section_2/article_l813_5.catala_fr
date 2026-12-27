@@ -4,14 +4,14 @@
 
 _Partie législative ; Livre VIII : AIDES PERSONNELLES AU LOGEMENT ; Titre Ier : Fonds national d'aide au logement ; Chapitre III : Dispositions financieres ; Section 2 : Dispositions propres au financement de l'allocation de logement sociale_
 
-**What this article computes.** ContributionFnal
-donne la contribution de l'employeur au Fonds national d'aide au logement
-(article L. 813-4) : 0,1 % de la part des revenus d'activité dans la limite
-du plafond de la sécurité sociale pour les employeurs de moins de cinquante
-salariés (moins de vingt jusqu'au 31 décembre 2019) et pour les employeurs
-agricoles et coopératives nommés au 1° ; 0,5 % de la totalité des revenus
-d'activité pour les autres (2°). L'assiette est celle des cotisations
-patronales d'assurance maladie.
+**Contribution de l'employeur au FNAL, selon son effectif et l'assiette des
+cotisations.** ContributionFnal donne la contribution de l'employeur au Fonds
+national d'aide au logement (article L. 813-4) : 0,1 % de la part des revenus
+d'activité dans la limite du plafond de la sécurité sociale pour les
+employeurs de moins de cinquante salariés (moins de vingt jusqu'au 31 décembre 2019)
+et pour les employeurs agricoles et coopératives nommés au 1° ; 0,5 % de la
+totalité des revenus d'activité pour les autres (2°). L'assiette est celle des
+cotisations patronales d'assurance maladie.
 
 L'effectif est une entrée : il se compte, franchissement de seuil compris,
 selon l'article L. 130-1 du code de la sécurité sociale. L'assiette plafonnée

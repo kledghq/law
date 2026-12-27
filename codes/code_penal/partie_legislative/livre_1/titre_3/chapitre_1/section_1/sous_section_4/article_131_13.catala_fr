@@ -4,12 +4,13 @@
 
 _Partie législative ; Livre Ier : Dispositions générales ; Titre III : Des peines ; Chapitre Ier : De la nature des peines ; Section 1 : Des peines applicables aux personnes physiques ; Sous-section 4 : Des peines contraventionnelles_
 
-**What this article computes.** Le champ AmendeContraventionnelle donne le
-montant maximal de l'amende d'une contravention selon sa classe (1 à 5),
-pour une personne physique ; pour la cinquième classe, 3 000 € en récidive
-lorsque le règlement le prévoit (l'appelant dit si c'est le cas). Le
-quintuple applicable aux personnes morales (article 131-41) n'est pas
-écrit ici. Avant le 2005-04-01 : AucunTexte.
+**Montant maximal de l'amende contraventionnelle selon la classe de la
+contravention et la récidive.** Le champ AmendeContraventionnelle donne le
+montant maximal de l'amende d'une contravention selon sa classe (1 à 5), pour
+une personne physique ; pour la cinquième classe, 3 000 € en récidive lorsque
+le règlement le prévoit (l'appelant dit si c'est le cas). Le quintuple
+applicable aux personnes morales (article 131-41) n'est pas écrit ici. Avant
+le 2005-04-01 : AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

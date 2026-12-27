@@ -4,19 +4,21 @@
 
 _Partie Arrêtés ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 1 : Du registre du commerce et des sociétés ; Sous-section 2 : De la tenue du registre et des effets attachés à l'immatriculation ; Paragraphe 3 : Des dépôts en annexe au registre ; Sous-paragraphe 1 : Des dépôts incombant aux personnes morales dont le siège est sur le territoire français ; Sous-sous-paragraphe 3 : Du dépôt des documents comptables_
 
-**What this article computes.** Le champ ModèleDeDéclaration donne, pour
-la catégorie d'entreprise qui use de l'article L232-25, le modèle type de
-déclaration à joindre au dépôt des comptes (article R123-111-1) et ce que
-le représentant légal y atteste, lu dans les annexes du livre Ier (partie
-Arrêtés) : annexe 1-5 (micro-entreprise : comptes annuels non publiés ;
-définition de l'article L123-16-1, hors L123-16-2, activité autre que la
-gestion de titres de participations et de valeurs mobilières), annexe 1-5-1
-(petite entreprise, depuis le 2016-06-11 : compte de résultat non publié ;
-définition de l'article L123-16, hors L123-16-2, hors groupe de l'article
-L233-16), annexe 1-5-2 (moyenne entreprise, depuis le 2019-11-23 : bilan et
-annexe publiés selon une présentation simplifiée ; mêmes attestations). Les
-renseignements du déclarant (dénomination, numéro RCS, représentant légal,
-date de clôture) sont à remplir. Avant le 2014-10-18 : AucunTexte.
+**Modèle de déclaration de confidentialité des comptes et attestations du
+représentant légal, selon la catégorie d'entreprise.** Le champ
+ModèleDeDéclaration donne, pour la catégorie d'entreprise qui use de l'article
+L232-25, le modèle type de déclaration à joindre au dépôt des comptes (article
+R123-111-1) et ce que le représentant légal y atteste, lu dans les annexes du
+livre Ier (partie Arrêtés) : annexe 1-5 (micro-entreprise : comptes annuels
+non publiés ; définition de l'article L123-16-1, hors L123-16-2, activité
+autre que la gestion de titres de participations et de valeurs mobilières),
+annexe 1-5-1 (petite entreprise, depuis le 2016-06-11 : compte de résultat non
+publié ; définition de l'article L123-16, hors L123-16-2, hors groupe de
+l'article L233-16), annexe 1-5-2 (moyenne entreprise, depuis le 2019-11-23 :
+bilan et annexe publiés selon une présentation simplifiée ; mêmes
+attestations). Les renseignements du déclarant (dénomination, numéro RCS,
+représentant légal, date de clôture) sont à remplir. Avant le 2014-10-18 :
+AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:
