@@ -17,8 +17,10 @@ describe('dispense of payment (CGI art. 293 B, I)', () => {
     expect(Cgi_293_b.dispensePaiement({ ...on('2026-12-31'), franchiseIn: false }).dispenseDuPaiement).toBe(false)
     expect(textInForce(Cgi_293_b, '2026-12-31')?.text?.source).toBe('LEGIARTI000052488142')
   })
-  it('has no rule before March 2025 nor from 2027', () => {
-    expect(textInForce(Cgi_293_b, '2025-02-28')).toBeNull()
+  it('dispenses under the earlier versions from 5 May 2017, and has no rule before nor from 2027', () => {
+    expect(textInForce(Cgi_293_b, '2025-02-28')?.version).toBe('Cgi293b2025_01_01')
+    expect(Cgi_293_b.dispensePaiement({ ...on('2019-01-01'), franchiseIn: true }).dispenseDuPaiement).toBe(true)
+    expect(textInForce(Cgi_293_b, '2017-05-04')).toBeNull()
     expect(textInForce(Cgi_293_b, '2027-01-01')).toBeNull()
   })
 })

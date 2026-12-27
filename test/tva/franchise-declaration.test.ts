@@ -55,7 +55,7 @@ describe('franchise en base: no VAT paid (CGI art. 293 B, I; CIBS L233-21)', () 
     expect(e.exonerationDerogatoire).toBe(true)
   })
   it('waives it under the versions from 5 May 2017, and has no rule before', () => {
-    expect(textInForce(Cgi_293_b, '2025-02-28')?.version).toBe('Cgi293b_2025_01_01')
+    expect(textInForce(Cgi_293_b, '2025-02-28')?.version).toBe('Cgi293b2025_01_01')
     expect(franchise293B('2019-01-01').dispenseDuPaiement).toBe(true)
     expect(franchise293B('2024-12-31', small, big).dispenseDuPaiement).toBe(false)
     expect(textInForce(Cgi_293_b, '2017-05-04')).toBeNull()
