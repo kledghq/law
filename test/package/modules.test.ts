@@ -47,7 +47,7 @@ describe('src/modules (scripts/modules.mjs)', () => {
 
   it('is the only subpath of the package with the values and the PCG list of accounts', () => {
     const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as { exports: Record<string, { types: string; default: string }> }
-    expect(Object.keys(pkg.exports)).toEqual(['.', './valeurs', './plan-comptable', './*'])
+    expect(Object.keys(pkg.exports)).toEqual(['.', './valeurs', './plan-comptable', './package.json', './*'])
     expect(pkg.exports['./*']).toEqual({ types: './dist/modules/*.d.ts', default: './dist/modules/*.js' })
   })
 
