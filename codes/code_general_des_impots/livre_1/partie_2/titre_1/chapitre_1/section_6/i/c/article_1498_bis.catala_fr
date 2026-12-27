@@ -1,0 +1,139 @@
+> Module Cgi_1498_bis
+
+## Code général des impôts, article 1498 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section VI : Règles d'évaluation de la valeur locative des biens imposables ; I : Évaluation des propriétés bâties ; C : Locaux commerciaux et biens divers_
+
+**Déclaration des loyers des locaux professionnels loués (DECLOYER).** Le
+champ DéclarationDesLoyers dit si un contribuable fait figurer, sur sa
+déclaration de résultats (articles 53 A, 96, 96 A, 223 et 302 septies A
+bis), les informations relatives à chacun des locaux de l'article 1498 dont
+il est locataire au 1er janvier de l'année de dépôt : il le fait pour
+chaque déclaration de résultats déposée dans l'année, sans dispense quand
+rien n'a changé (le texte n'en prévoit pas). Le jour du dépôt est celui de
+la déclaration de résultats, que l'appelant tient de ses règles ; le délai
+supplémentaire d'un dépôt en ligne et la liste des informations (fixée par
+arrêté) ne sont pas écrits ici. Lecture retenue : un sous-locataire est
+locataire du local qu'il occupe ; la domiciliation et l'occupation à titre
+gratuit, que le texte ne vise pas, sont laissées à l'appelant (entrée
+locataire). La date d'appréciation est le jour du dépôt. Une rédaction tenue,
+depuis le 1er janvier 2014 ; avant, aucune règle : TexteApplicable donne
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1498bis_2014_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéclarationDesLoyers:
+  # Jour du dépôt de la déclaration de résultats.
+  entrée date_appréciation contenu date
+  # Contribuable soumis aux obligations déclaratives des articles 53 A, 96,
+  # 96 A, 223 ou 302 septies A bis.
+  entrée déclaration_de_résultats contenu booléen
+  # Nombre de locaux de l'article 1498 dont il est locataire au 1er janvier
+  # de l'année de dépôt.
+  entrée locaux_loués_au_1er_janvier contenu entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat à_déclarer contenu booléen
+  # Les informations figurent sur la déclaration de résultats elle-même.
+  résultat sur_la_déclaration_de_résultats contenu booléen
+  # 1er janvier de l'année de dépôt, jour où la location est appréciée.
+  résultat jour_de_la_location contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi1498bis_2014_01_01
+```
+
+### Version à compter du 2014-01-01 | LEGIARTI000026292383
+
+Les contribuables soumis aux obligations déclaratives mentionnées aux articles
+53 A, 96,96 A, 223 et 302 septies A bis sont tenus de faire figurer sur les
+déclarations mentionnées aux mêmes articles les informations relatives à
+chacun des locaux mentionnés à l'article 1498 dont ils sont locataires au 1er
+janvier de l'année de dépôt de la déclaration. La liste des informations
+demandées est fixée par arrêté des ministres chargés de l'économie et du
+budget.
+
+```catala
+champ d'application DéclarationDesLoyers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Les contribuables soumis aux obligations déclaratives mentionnées aux
+  # articles 53 A, 96, 96 A, 223 et 302 septies A bis sont tenus de faire
+  # figurer sur les déclarations [...] les informations relatives à chacun
+  # des locaux mentionnés à l'article 1498 dont ils sont locataires au 1er
+  # janvier de l'année de dépôt de la déclaration. »
+  définition à_déclarer égal à
+    applicable et déclaration_de_résultats et locaux_loués_au_1er_janvier > 0
+  définition sur_la_déclaration_de_résultats égal à à_déclarer
+  définition jour_de_la_location égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation), 1, 1
+  assertion locaux_loués_au_1er_janvier >= 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDesLoyers:
+  résultat sasu contenu DéclarationDesLoyers
+  résultat sans_local contenu DéclarationDesLoyers
+  résultat sans_déclaration contenu DéclarationDesLoyers
+  résultat premier_jour contenu DéclarationDesLoyers
+  résultat avant contenu DéclarationDesLoyers
+
+champ d'application TestDéclarationDesLoyers:
+  # SASU à l'impôt sur les sociétés (article 223), un bureau loué au 1er
+  # janvier 2026, déclaration de résultats déposée le 19 mai 2026.
+  définition sasu égal à résultat de DéclarationDesLoyers avec {
+    -- date_appréciation: |2026-05-19| -- déclaration_de_résultats: vrai
+    -- locaux_loués_au_1er_janvier: 1 }
+  définition sans_local égal à résultat de DéclarationDesLoyers avec {
+    -- date_appréciation: |2026-05-19| -- déclaration_de_résultats: vrai
+    -- locaux_loués_au_1er_janvier: 0 }
+  définition sans_déclaration égal à résultat de DéclarationDesLoyers avec {
+    -- date_appréciation: |2026-05-19| -- déclaration_de_résultats: faux
+    -- locaux_loués_au_1er_janvier: 2 }
+  définition premier_jour égal à résultat de DéclarationDesLoyers avec {
+    -- date_appréciation: |2014-01-01| -- déclaration_de_résultats: vrai
+    -- locaux_loués_au_1er_janvier: 1 }
+  définition avant égal à résultat de DéclarationDesLoyers avec {
+    -- date_appréciation: |2013-12-31| -- déclaration_de_résultats: vrai
+    -- locaux_loués_au_1er_janvier: 1 }
+  assertion sasu.à_déclarer et sasu.sur_la_déclaration_de_résultats
+  assertion sasu.jour_de_la_location = |2026-01-01|
+  assertion non sans_local.à_déclarer
+  assertion non sans_déclaration.à_déclarer
+  assertion premier_jour.à_déclarer
+  assertion non avant.applicable et non avant.à_déclarer
+```
