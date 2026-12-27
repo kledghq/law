@@ -72,7 +72,7 @@ jobs:
       - name: Build and check the package
         run: |
           pnpm build
-          npm pack --dry-run
+          npm pack --dry-run --ignore-scripts
           node --input-type=module -e '
             const L = await import(process.cwd() + "/dist/index.js");
             const t = L.textInForce(L.Ccom_l441_10, "2026-01-10");

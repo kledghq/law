@@ -61,7 +61,7 @@ Dependabot keeps the actions of the workflows up to date
 | `pnpm typecheck` | `tsc --noEmit` on `src/` and `test/` |
 | `pnpm test` | `vitest run --dir test`: every test, a few minutes |
 | `pnpm exec vitest run test/tva` | the tests of one folder |
-| `pnpm build` | the package, to `dist/` |
+| `pnpm build` | `scripts/build.mjs`: the package, to `dist/` |
 | `pnpm reference` | `scripts/docs.mjs`: the reference site, to `_site/` (`--check-examples` also type checks its example calls) |
 | `pnpm modules` | `scripts/modules.mjs`: rewrites `src/modules` (`--check` to compare) |
 | `scripts/run.sh [file]` | the `#[test]` scopes of one module, or of all, in the Catala interpreter (Docker) |

@@ -6,8 +6,9 @@ name: ci
 #
 # - typescript: the npm package. The tests include
 #   test/package/manifest.test.ts, which checks that src/generated and
-#   manifest.json match the Catala sources. The built package is loaded by
-#   each of its subpath exports.
+#   manifest.json match the Catala sources, and test/package/pack.test.ts,
+#   which builds and packs the package, checks its size and loads each of
+#   its subpath exports by the package name.
 # - law: the checks of the law tree that need neither Docker nor the source
 #   databases (LEGI, KALI, the PDF lines of the ANC and of the forms), with
 #   the tools of kledghq/law-tools (main), which test and lint themselves.
@@ -56,37 +57,13 @@ jobs:
       - name: Build and pack the package
         run: |
           pnpm build
-          npm pack --dry-run
+          npm pack --dry-run --ignore-scripts
           node --input-type=module -e '
             const L = await import(process.cwd() + "/dist/index.js");
             const t = L.textInForce(L.Ccom_l441_10, "2026-01-10");
             if (!t) process.exit(1);
             const r = L.Ccom_l441_10.delaiMaximalPaiement({ dateAppreciationIn: L.date("2026-01-10"), facturePeriodiqueIn: false });
             console.log("package loads:", t.version, JSON.stringify(r, (k, v) => (typeof v === "bigint" ? v.toString() : v)));
-          '
-
-      # Each subpath of "exports" is imported by the package name: from the
-      # repository root, node resolves @kledg/law to this package (self-reference).
-      - name: Every subpath export loads
-        run: |
-          node --input-type=module -e '
-            const pkg = JSON.parse(await (await import("node:fs/promises")).readFile("package.json", "utf8"));
-            const fs = await import("node:fs");
-            // The pattern "./*" stands for every compiled module (dist/modules).
-            const modules = fs.readdirSync("dist/modules").filter((f) => f.endsWith(".js")).map((f) => "./" + f.slice(0, -3));
-            const subs = Object.keys(pkg.exports).flatMap((s) => (s === "./*" ? modules : [s]));
-            if (modules.length === 0) throw new Error("dist/modules is empty");
-            for (const sub of subs) {
-              const name = "@kledg/law" + sub.slice(1);
-              const n = Object.keys(await import(name)).length;
-              // A module of struct types only (the shared types of a form) has no
-              // value at run time: its source exports types and nothing else.
-              const src = "src/modules/" + sub.slice(2) + ".ts";
-              const typesOnly = fs.existsSync(src) && !/^export (?!type )/m.test(fs.readFileSync(src, "utf8"));
-              if (n === 0 && !typesOnly) throw new Error(name + " exports nothing");
-              if (!sub.match(/^\.\/[A-Z]/)) console.log(name, n);
-            }
-            console.log(modules.length, "modules");
           '
 
   law:
