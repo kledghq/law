@@ -1,59 +1,56 @@
 # The npm package
 
 The compiled Catala modules are published as
-[`@kledg/law`](https://www.npmjs.com/package/@kledg/law) (built to `dist/`,
-without the OpenFisca modules, which only the audit uses). It depends on
-[`@kledg/catala-runtime`](https://www.npmjs.com/package/@kledg/catala-runtime).
+[`@kledg/law`](https://www.npmjs.com/package/@kledg/law), built to `dist/`.
+It depends only on
+[`@kledg/catala-runtime`](https://www.npmjs.com/package/@kledg/catala-runtime),
+pinned in `package.json`; `manifest.json` records the version the code was
+generated for, and the tests check that the installed one matches.
 
-Each module is a subpath, named as its Catala file declares it
-(`> Module Cgi_219` is `@kledg/law/Cgi_219`), and a namespace of
-`@kledg/law`. It exports its scopes as functions, its enumerations and its
-structures, without its `#[test]` scopes; a module with a `Texte`
-enumeration also exports `versions`, the text each case stands for.
-A part of a tax form exports `formulaire` (its form, millésime, cerfa and
-notice); a part held in several millésimes also has a module without the
-year (`@kledg/law/Ca12_cadre_iii`), whose scopes take `millesimeIn`, with
-`millesimesDisponibles` and `formulaires` (the `formulaire` of each
-millésime).
-`scripts/modules.mjs` writes these public files (`src/modules/<Module>.ts`,
-re-exporting `src/generated/<Module>.ts`) and `src/modules.ts`, the
-namespaces; scripts/generate.sh runs it, and `test/package/modules.test.ts`
-fails when they are out of date. Never edit them by hand.
+## What it exports
 
-`@kledg/law/valeurs` holds the values of the rules and their conversions:
-`money` and `cents` (amounts, bigints of cents), `date` and `isoDate`
-(`CDate`), `integer` and `int`, `decimal`, `percentOf` and `decimalOf`
-(`Decimal`), `option`, `optional`, `present` and `absent` (options), `UNIT`
-for the enumeration cases without data, `CatalaError`, and
-`textInForce(module, day)`, the version of the text a module applies that
-day, or null before its first version.
+| Subpath | Holds |
+| --- | --- |
+| `@kledg/law/<Module>` | one Catala module: its scopes as functions, its enumerations and structures, and `versions` (an article with a `Texte` enumeration), `formulaire` (a part of a form of one millésime) or `formulaires` and `millesimesDisponibles` (a part held in several millésimes) |
+| `@kledg/law/valeurs` | the values of the rules and their conversions: `money`, `cents`, `date`, `isoDate`, `integer`, `int`, `decimal`, `decimalOf`, `percentOf`, `option`, `optional`, `present`, `absent`, `UNIT`, `CatalaError`, `textInForce`, and the types `Money`, `CDate`, `Decimal`, `Integer`, `Option` |
+| `@kledg/law/plan-comptable` | the PCG list of accounts, as data: `PCG_CLASSES`, `PCG_ACCOUNT_LIST`, `PCG_OPTIONAL_ACCOUNTS`, `PCG_CLASS_8_NAME`, `PCG_CLASS_8_ACCOUNTS`, `PCG_2019_ACCOUNT_LIST` |
+| `@kledg/law` | all of the above: each module as a namespace (`Cgi_219`), and the values; for Node, not for a browser bundle |
 
-```ts
-import { impotSurLesSocietes } from '@kledg/law/Cgi_219'
-import { date, money } from '@kledg/law/valeurs'
-```
+The test scopes of the modules, the Catala standard library and the
+OpenFisca comparison modules are not exported. Nothing else is: the package
+has no hand-written API on top of the modules (the `corporateTax`,
+`@kledg/law/tva`... of releases before 0.56 are gone). How to call a module:
+[Getting started](getting-started.md).
 
-`@kledg/law/plan-comptable` holds the list of accounts of the PCG as the
-text gives it (règlement ANC n° 2014-03, article 1121-1, and article 932-1
-as it read before règlement ANC n° 2022-06): `PCG_CLASSES`, `PCG_ACCOUNT_LIST`,
-`PCG_OPTIONAL_ACCOUNTS` and `PCG_2019_ACCOUNT_LIST`, each number with its
-label, and class 8, which the list does not hold (`PCG_CLASS_8_NAME` and
-`PCG_CLASS_8_ACCOUNTS`, from articles 1111-1, 1231-80, 1231-88 and 1231-89). `law-tools/sync/pcg_comptes.py` writes it from the text, next to the
-Catala module `Pcg_1121_1` that holds the same numbers.
+`scripts/modules.mjs` writes the public files, `src/modules/<Module>.ts`
+(re-exporting `src/generated/<Module>.ts` with the extra tables) and
+`src/modules.ts` (the namespaces); `scripts/generate.sh` runs it, and
+`test/package/modules.test.ts` fails when they are out of date. Never edit
+them by hand.
 
-Nothing else is exported: the hand-written API of the earlier releases
-(`corporateTax`, `@kledg/law/tva`...) is gone.
+The PCG list is written from the text by `law-tools/sync/pcg_comptes.py`
+(règlement ANC n° 2014-03, article 1121-1, and article 932-1 as it read
+before règlement ANC n° 2022-06; class 8 from articles 1111-1, 1231-80,
+1231-88 and 1231-89), next to the Catala module `Pcg_1121_1` that holds the
+same numbers.
+
+## Tests
 
 The tests are grouped by domain in `test/<domain>/` (`tva`, `paie`,
-`impot-societes`...) and call the modules as a caller of the package does;
-`test/package/` holds the package-wide tests (the `#[test]` scopes of every
-module, the subpaths, the manifest) and `test/transverse/` those that span
-several domains.
+`impot-societes`, `comptabilite`, `formulaires`...) and call the modules as a
+caller of the package does. `test/package/` holds the package-wide tests:
+the `#[test]` scopes of every module (`law.test.ts`), the subpaths and the
+public files (`modules.test.ts`), the manifest (`manifest.test.ts`).
+`test/transverse/` holds those that span several domains, and
+`test/docs/examples.test.ts` runs the examples of the documentation
+([Examples are tests](development.md#examples-are-tests)).
 
 ## Releasing
 
 1. Move the Unreleased entries of [CHANGELOG.md](../CHANGELOG.md) under a
-   new `## X.Y.Z` heading.
+   new `## X.Y.Z - yyyy-mm-dd` heading. A new rule or a new version of an
+   article is a minor release, a fix a patch; before 1.0.0 a breaking change
+   is a minor release, said so in the entry.
 2. Bump `version` in `package.json` and commit.
 3. Push a tag `vX.Y.Z`: the `publish` workflow runs the CI, checks that the
    tag matches `package.json` and that CHANGELOG.md has the section,
@@ -62,4 +59,20 @@ several domains.
 
 ## Reference site
 
-`pnpm reference` writes a static reference site to `_site` (not committed): one page per Catala module, with the law text and the rules interleaved, its scopes and their types, the versions held (linked to Légifrance), its tests and the TypeScript functions it compiles to, with its import; and the TypeScript reference of the package (the modules and `@kledg/law/valeurs`) by TypeDoc.
+[law.kledg.com](https://law.kledg.com) documents the published package.
+`node scripts/docs.mjs` (`pnpm reference`) writes it to `_site/`, not
+committed:
+
+- one page per Catala module, the law text and the rules interleaved as in
+  the source, its scopes with their inputs and results, the versions held
+  (linked to Légifrance), its tests, and the TypeScript functions it
+  compiles to, with its import;
+- an index of the modules, searchable;
+- the TypeScript reference of the package (`@kledg/law/valeurs` and the
+  modules), by TypeDoc, under `/api/`.
+
+Vercel builds and deploys it from `main` (`vercel.json`). Its ignore step,
+`scripts/vercel-ignore.sh`, builds only on a release (when the version of
+`package.json` differs from the last deployment) or when the build of the
+site changed (`vercel.json`, that script, `scripts/docs.mjs`), so the site
+always matches the version on npm.

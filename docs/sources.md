@@ -95,8 +95,13 @@ whether the Catala computes or describes them, with totals per form; the
 rule is in [formulaires/README.md](../formulaires/README.md#coverage), and
 `formulaires.py check` fails when the file is stale.
 
-Held: 3310-CA3-SD 2026 (cerfa n° 10963*31, notice n° 50449#29), cadre B and
-the rounding rule in Catala (`ca3Totals`).
+Held in Catala: 26 forms, in 236 modules. VAT: 3310-CA3-SD and its annex
+3310-A-SD, 3517-S-SD (CA12), 3519-SD, 3514-SD. Corporate tax: the liasse
+2050 to 2059, the 2033-SD, 2065-SD, 2571-SD, 2572-SD, 2573-SD, 2039-SD,
+2069-A-SD and 2069-RCI-SD. CVAE and CFE: 1329-AC-SD, 1329-DEF, 1330-CVAE-SD,
+1447-C-SD, 1447-M-SD. Others: DAS2-T-SD, 2561, 2777-SD, 2067-SD, 2494-SD,
+2502-SD, and the bilan pédagogique et financier of training bodies (cerfa
+10443, DGEFP).
 
 ### Agreements and texts of the social partners (accords/)
 
