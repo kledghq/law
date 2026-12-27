@@ -21,8 +21,8 @@ import * as cibsD161_27 from "./Cibs_d161_27.js"
 import * as travailL3133_1 from "./Travail_l3133_1.js"
 import * as cibsA161_28 from "./Cibs_a161_28.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 76, 12, 76, 20, ["Code des impositions sur les biens et services, article A161-28"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 78, 12, 78, 34, ["Code des impositions sur les biens et services, article A161-28"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 77, 12, 77, 20, ["Code des impositions sur les biens et services, article A161-28"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr", 79, 12, 79, 34, ["Code des impositions sur les biens et services, article A161-28"])
 const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 30, 12, 30, 17, ["Code des impositions sur les biens et services, article L433-70"])
 const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 35, 12, 35, 17, ["Code des impositions sur les biens et services, article L433-70"])
 const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_3/chapitre_3/section_4/sous_section_7/article_l433_70.catala_fr", 36, 12, 36, 24, ["Code des impositions sur les biens et services, article L433-70"])

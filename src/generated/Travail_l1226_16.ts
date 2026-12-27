@@ -18,19 +18,19 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 23, 12, 23, 17, ["Code du travail, article L1226-16"])
-const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 30, 12, 30, 25, ["Code du travail, article L1226-16"])
-const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 38, 27, 38, 37, ["Texte applicable", "Code du travail, article L1226-16"])
-const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 43, 22, 43, 47, ["Texte applicable", "Code du travail, article L1226-16"])
-const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 61, 5, 62, 57, ["Version à compter du 2008-05-01", "Code du travail, article L1226-16"])
-const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 63, 43, 63, 48, ["Version à compter du 2008-05-01", "Code du travail, article L1226-16"])
-const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 64, 22, 64, 46, ["Version à compter du 2008-05-01", "Code du travail, article L1226-16"])
-const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 72, 12, 72, 17, ["Tests", "Code du travail, article L1226-16"])
-const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 76, 5, 77, 52, ["Tests", "Code du travail, article L1226-16"])
-const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 78, 3, 78, 40, ["Tests", "Code du travail, article L1226-16"])
-const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 84, 12, 84, 13, ["Tests", "Code du travail, article L1226-16"])
-const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 87, 23, 90, 4, ["Tests", "Code du travail, article L1226-16"])
-const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 91, 3, 91, 43, ["Tests", "Code du travail, article L1226-16"])
+const $P0 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 24, 12, 24, 17, ["Code du travail, article L1226-16"])
+const $P1 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 31, 12, 31, 25, ["Code du travail, article L1226-16"])
+const $P2 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 39, 27, 39, 37, ["Texte applicable", "Code du travail, article L1226-16"])
+const $P3 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 44, 22, 44, 47, ["Texte applicable", "Code du travail, article L1226-16"])
+const $P4 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 62, 5, 63, 57, ["Version à compter du 2008-05-01", "Code du travail, article L1226-16"])
+const $P5 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 64, 43, 64, 48, ["Version à compter du 2008-05-01", "Code du travail, article L1226-16"])
+const $P6 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 65, 22, 65, 46, ["Version à compter du 2008-05-01", "Code du travail, article L1226-16"])
+const $P7 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 73, 12, 73, 17, ["Tests", "Code du travail, article L1226-16"])
+const $P8 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 77, 5, 78, 52, ["Tests", "Code du travail, article L1226-16"])
+const $P9 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 79, 3, 79, 40, ["Tests", "Code du travail, article L1226-16"])
+const $P10 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 85, 12, 85, 13, ["Tests", "Code du travail, article L1226-16"])
+const $P11 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 88, 23, 91, 4, ["Tests", "Code du travail, article L1226-16"])
+const $P12 = R.pos("codes/code_du_travail/partie_legislative/partie_1/livre_2/titre_2/chapitre_6/section_3/sous_section_4/article_l1226_16.catala_fr", 92, 3, 92, 43, ["Tests", "Code du travail, article L1226-16"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
