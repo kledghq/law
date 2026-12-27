@@ -4,14 +4,14 @@
 
 _Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre IV : Conséquences du licenciement ; Section 1 : Indemnité de licenciement_
 
-**What this article computes.** Le champ SalaireDeRéférence
-donne le salaire à prendre en considération pour l'indemnité de
-licenciement, selon la formule la plus avantageuse pour le salarié : la
-moyenne mensuelle des douze derniers mois précédant le licenciement, ou de
-l'ensemble des mois quand la durée de service est inférieure à douze mois
-(1°) ; ou le tiers des trois derniers mois, les primes et gratifications
-annuelles ou exceptionnelles versées pendant cette période n'étant prises
-en compte qu'à due proportion (2°).
+**Salaire de référence de l'indemnité de licenciement, selon la formule la
+plus avantageuse.** Le champ SalaireDeRéférence donne le salaire à prendre en
+considération pour l'indemnité de licenciement, selon la formule la plus
+avantageuse pour le salarié : la moyenne mensuelle des douze derniers mois
+précédant le licenciement, ou de l'ensemble des mois quand la durée de service
+est inférieure à douze mois (1°) ; ou le tiers des trois derniers mois, les
+primes et gratifications annuelles ou exceptionnelles versées pendant cette
+période n'étant prises en compte qu'à due proportion (2°).
 
 Lecture retenue : la proportion des primes annuelles ou exceptionnelles
 dépend de la période qu'elles rémunèrent ; l'appelant donne le total des

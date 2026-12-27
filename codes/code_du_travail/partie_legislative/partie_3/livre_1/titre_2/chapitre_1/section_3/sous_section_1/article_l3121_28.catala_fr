@@ -6,14 +6,15 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 1 : Temps de pause._
 
-**What this article computes.** Le champ
-HeuresSupplémentairesSemaine compte les heures supplémentaires d'une semaine :
-les heures de travail effectif accomplies au-delà de la durée légale
-hebdomadaire (35 heures, article L3121-27) ou de la durée considérée comme
-équivalente, quand le salarié relève d'un régime d'équivalence (article
-L3121-13). Le décompte se fait par semaine (article L3121-29) ; le décompte
-sur une période plus longue est à l'article L3121-41. Les heures de travail
-effectif sont une entrée : le champ ne dit pas quelles absences comptent.
+**Heures supplémentaires d'une semaine, au-delà de la durée légale ou de la
+durée équivalente.** Le champ HeuresSupplémentairesSemaine compte les heures
+supplémentaires d'une semaine : les heures de travail effectif accomplies
+au-delà de la durée légale hebdomadaire (35 heures, article L3121-27) ou de la
+durée considérée comme équivalente, quand le salarié relève d'un régime
+d'équivalence (article L3121-13). Le décompte se fait par semaine (article
+L3121-29) ; le décompte sur une période plus longue est à l'article L3121-41.
+Les heures de travail effectif sont une entrée : le champ ne dit pas quelles
+absences comptent.
 
 ```catala-metadata
 déclaration énumération Texte:

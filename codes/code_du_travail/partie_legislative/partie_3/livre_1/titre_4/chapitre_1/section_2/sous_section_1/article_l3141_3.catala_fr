@@ -4,15 +4,15 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre IV : Congés payés et autres congés ; Chapitre Ier : Congés payés ; Section 2 : Durée du congé. ; Sous-section 1 : Ordre public._
 
-**What this article computes.** Le champ CongéAcquis calcule
-la durée du congé payé acquis sur une période de référence : deux jours et
-demi ouvrables par mois de travail effectif chez le même employeur (alinéa
-1), auxquels s'ajoutent les jours acquis au titre des arrêts pour accident
-ou maladie non professionnels, que l'article L3141-5-1 compte à part (deux
-jours par mois, vingt-quatre au plus) ; le total ne peut excéder trente
-jours ouvrables (alinéa 2). Les mois de travail effectif, périodes
-assimilées comprises (articles L3141-4 et L3141-5, 1° à 6° et 8°), sont une
-entrée.
+**Congé payé acquis sur une période de référence, d'après les mois de travail
+effectif.** Le champ CongéAcquis calcule la durée du congé payé acquis sur une
+période de référence : deux jours et demi ouvrables par mois de travail
+effectif chez le même employeur (alinéa 1), auxquels s'ajoutent les jours
+acquis au titre des arrêts pour accident ou maladie non professionnels, que
+l'article L3141-5-1 compte à part (deux jours par mois, vingt-quatre au plus)
+; le total ne peut excéder trente jours ouvrables (alinéa 2). Les mois de
+travail effectif, périodes assimilées comprises (articles L3141-4 et L3141-5,
+1° à 6° et 8°), sont une entrée.
 
 Lecture retenue : le champ ne porte pas le résultat à l'entier supérieur,
 règle de l'article L3141-7 qui vaut pour le total de la période. Les jours

@@ -4,14 +4,15 @@
 
 _Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre II : Contrat d'apprentissage ; Chapitre II : Contrat de travail et conditions de travail ; Section 2 : Conditions de travail de l'apprenti ; Sous-section 2 : Salaire_
 
-**What this article computes.** Le champ SalaireApprenti
-donne le salaire minimum de l'apprenti en pourcentage du SMIC, selon son âge
-et l'année d'exécution du contrat : 27, 39 et 55 % de seize à dix-sept ans ;
-43, 51 et 67 % de dix-huit à vingt ans ; 53, 61 et 78 % de vingt et un à
-vingt-cinq ans ; 100 % à vingt-six ans et plus. À partir de vingt et un ans,
-le pourcentage s'applique au salaire minimum conventionnel de l'emploi
-occupé quand il est supérieur au SMIC. L'apprenti de moins de seize ans est
-payé comme celui de seize à dix-sept ans (article D6222-27).
+**Salaire minimum de l'apprenti en pourcentage du SMIC, selon l'âge et l'année
+du contrat.** Le champ SalaireApprenti donne le salaire minimum de l'apprenti
+en pourcentage du SMIC, selon son âge et l'année d'exécution du contrat : 27,
+39 et 55 % de seize à dix-sept ans ; 43, 51 et 67 % de dix-huit à vingt ans ;
+53, 61 et 78 % de vingt et un à vingt-cinq ans ; 100 % à vingt-six ans et
+plus. À partir de vingt et un ans, le pourcentage s'applique au salaire
+minimum conventionnel de l'emploi occupé quand il est supérieur au SMIC.
+L'apprenti de moins de seize ans est payé comme celui de seize à dix-sept ans
+(article D6222-27).
 
 Lecture retenue : l'âge donné est celui qui compte pour la paie, c'est-à-dire
 après application de l'article D6222-31 (le nouveau taux vaut à compter du

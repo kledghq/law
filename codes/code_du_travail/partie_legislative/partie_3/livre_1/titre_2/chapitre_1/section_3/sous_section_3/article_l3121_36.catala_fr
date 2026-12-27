@@ -4,11 +4,11 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 3 : Durées hebdomadaires maximales._
 
-**What this article computes.** Le champ
-MajorationLégale calcule, à défaut d'accord, la majoration de salaire des
-heures supplémentaires d'une semaine : 25 % pour chacune des huit premières,
-50 % pour les suivantes. Les heures supplémentaires de la semaine (article
-L3121-28) et le taux horaire sont des entrées.
+**Majoration légale des heures supplémentaires d'une semaine, 25 % puis 50
+%.** Le champ MajorationLégale calcule, à défaut d'accord, la majoration de
+salaire des heures supplémentaires d'une semaine : 25 % pour chacune des huit
+premières, 50 % pour les suivantes. Les heures supplémentaires de la semaine
+(article L3121-28) et le taux horaire sont des entrées.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; la majoration est
 calculée en une fois sur la semaine et arrondie au centime le plus proche,

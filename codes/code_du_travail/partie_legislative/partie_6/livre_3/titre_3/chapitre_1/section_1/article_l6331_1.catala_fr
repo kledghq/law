@@ -4,11 +4,12 @@
 
 _Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre III : Financement de la formation professionnelle continue ; Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue ; Section 1 : Obligation de financement._
 
-**What this article computes.** Contribution à la formation professionnelle
-de l'employeur de moins de onze salariés : 0,55 % du revenu d'activité retenu
-pour le calcul des cotisations sociales (article L. 242-1 du code de la
-sécurité sociale), les rémunérations des apprentis étant exonérées. Le champ
-Contribution donne l'assiette et le montant. Même taux dans OpenFisca
+**Contribution à la formation professionnelle de l'employeur de moins de onze
+salariés, 0,55 %.** Contribution à la formation professionnelle de l'employeur
+de moins de onze salariés : 0,55 % du revenu d'activité retenu pour le calcul
+des cotisations sociales (article L. 242-1 du code de la sécurité sociale),
+les rémunérations des apprentis étant exonérées. Le champ Contribution donne
+l'assiette et le montant. Même taux dans OpenFisca
 (contribution_unique_formation.contrib_formation_pro.moins_11_salaries).
 
 Jusqu'au 31 décembre 2021, les rémunérations exonérées de taxe sur les

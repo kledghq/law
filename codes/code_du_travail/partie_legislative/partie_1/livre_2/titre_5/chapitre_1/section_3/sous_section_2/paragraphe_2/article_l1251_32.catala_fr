@@ -4,13 +4,13 @@
 
 _Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; TITRE V : CONTRAT DE TRAVAIL TEMPORAIRE ET AUTRES CONTRATS DE MISE À DISPOSITION ; Chapitre Ier : Contrat de travail conclu avec une entreprise de travail temporaire ; Section 3 : Contrat de mission ; Sous-section 2 : Rupture anticipée, échéance du terme et renouvellement du contrat ; Paragraphe 2 : Echéance du terme du contrat._
 
-**What this article computes.** Le champ
-IndemnitéFinDeMission calcule l'indemnité de fin de mission du salarié
-temporaire : 10 % de la rémunération totale brute due au salarié (alinéa
-2). Elle s'ajoute à cette rémunération et est versée par l'entreprise de
-travail temporaire à l'issue de chaque mission, avec le dernier salaire
-(alinéa 3). Le champ ne dit pas si elle est due : les cas où elle ne l'est
-pas sont à l'article L1251-33.
+**Indemnité de fin de mission du salarié temporaire, 10 % de la rémunération
+brute.** Le champ IndemnitéFinDeMission calcule l'indemnité de fin de mission
+du salarié temporaire : 10 % de la rémunération totale brute due au salarié
+(alinéa 2). Elle s'ajoute à cette rémunération et est versée par l'entreprise
+de travail temporaire à l'issue de chaque mission, avec le dernier salaire
+(alinéa 3). Le champ ne dit pas si elle est due : les cas où elle ne l'est pas
+sont à l'article L1251-33.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; l'indemnité est
 arrondie au centime le plus proche.

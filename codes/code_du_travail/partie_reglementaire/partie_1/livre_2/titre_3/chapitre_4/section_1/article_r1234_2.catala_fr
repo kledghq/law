@@ -4,13 +4,13 @@
 
 _Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre IV : Conséquences du licenciement ; Section 1 : Indemnité de licenciement_
 
-**What this article computes.** Le champ IndemnitéMinimale
-calcule le minimum de l'indemnité légale de licenciement : un quart de mois
-de salaire par année d'ancienneté jusqu'à dix ans (1°), un tiers de mois par
-année à partir de dix ans (2°). En cas d'année incomplète, l'indemnité est
-calculée à proportion des mois complets (article R1234-1). Le salaire de
-référence est celui de l'article R1234-4 ; le droit à l'indemnité est à
-l'article L1234-9.
+**Minimum de l'indemnité légale de licenciement, en mois de salaire selon
+l'ancienneté.** Le champ IndemnitéMinimale calcule le minimum de l'indemnité
+légale de licenciement : un quart de mois de salaire par année d'ancienneté
+jusqu'à dix ans (1°), un tiers de mois par année à partir de dix ans (2°). En
+cas d'année incomplète, l'indemnité est calculée à proportion des mois
+complets (article R1234-1). Le salaire de référence est celui de l'article
+R1234-4 ; le droit à l'indemnité est à l'article L1234-9.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; l'indemnité est
 calculée en une fois et arrondie au centime le plus proche.

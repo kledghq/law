@@ -6,14 +6,14 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre IV : Paiement du salaire ; Chapitre Ier : Dispositions générales._
 
-**What this article computes.** Le champ ModeDePaiement dit si le mode de
-paiement du salaire d'un mois est conforme : en espèces, par chèque barré ou
-par virement (alinéa 1 ; depuis le 27 décembre 2022, à un compte dont le
-salarié est titulaire ou cotitulaire) ; en espèces au salarié qui le demande
-en dessous du montant mensuel fixé par décret (alinéa 3) ; par chèque barré
-ou par virement au-delà (alinéa 4). Le montant est celui du décret n° 85-1073
-du 7 octobre 1985, article 1er : 1 500 euros (Decret_85_1073_1, qui dit
-pourquoi).
+**Si le mode de paiement du salaire d'un mois est conforme, selon son
+montant.** Le champ ModeDePaiement dit si le mode de paiement du salaire d'un
+mois est conforme : en espèces, par chèque barré ou par virement (alinéa 1 ;
+depuis le 27 décembre 2022, à un compte dont le salarié est titulaire ou
+cotitulaire) ; en espèces au salarié qui le demande en dessous du montant
+mensuel fixé par décret (alinéa 3) ; par chèque barré ou par virement au-delà
+(alinéa 4). Le montant est celui du décret n° 85-1073 du 7 octobre 1985,
+article 1er : 1 500 euros (Decret_85_1073_1, qui dit pourquoi).
 
 Lectures retenues : le montant se compare au salaire du mois, tous
 versements du mois réunis (« montant mensuel »), pas à chaque versement ;

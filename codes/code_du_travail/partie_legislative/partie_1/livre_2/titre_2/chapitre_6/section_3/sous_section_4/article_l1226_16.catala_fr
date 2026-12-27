@@ -4,14 +4,15 @@
 
 _Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 3 : Accident du travail ou maladie professionnelle ; Sous-section 4 : Indemnités et sanctions._
 
-**What this article computes.** Le champ SalaireDeRéférence donne la base
-des indemnités de l'article L1226-14 (inaptitude d'origine professionnelle)
-et de l'article L1226-15 : le salaire moyen qu'aurait perçu le salarié au
-cours des trois derniers mois s'il avait continué à travailler au poste
-qu'il occupait avant la suspension du contrat (alinéa 1), soit le tiers de
-ce qu'il aurait perçu sur ces trois mois (entrée : taux personnel, primes,
-avantages de toute nature, indemnités et gratifications, alinéa 2).
-Lecture retenue : la moyenne est arrondie au centime le plus proche.
+**Salaire de référence des indemnités d'inaptitude d'origine
+professionnelle.** Le champ SalaireDeRéférence donne la base des indemnités de
+l'article L1226-14 (inaptitude d'origine professionnelle) et de l'article
+L1226-15 : le salaire moyen qu'aurait perçu le salarié au cours des trois
+derniers mois s'il avait continué à travailler au poste qu'il occupait avant
+la suspension du contrat (alinéa 1), soit le tiers de ce qu'il aurait perçu
+sur ces trois mois (entrée : taux personnel, primes, avantages de toute
+nature, indemnités et gratifications, alinéa 2). Lecture retenue : la moyenne
+est arrondie au centime le plus proche.
 
 ```catala-metadata
 déclaration énumération Texte:

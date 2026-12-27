@@ -4,15 +4,15 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre IV : Congés payés et autres congés ; Chapitre Ier : Congés payés ; Section 4 : Indemnités de congés. ; Sous-section unique : Ordre public._
 
-**What this article computes.** Le champ
-IndemnitéCongé calcule l'indemnité de congé payé : le dixième de la
-rémunération brute totale de la période de référence (I), ajusté à
-proportion de la durée du congé dû quand elle diffère de celle de l'article
-L3141-3, sans pouvoir être inférieure à la rémunération que le salarié
-aurait perçue s'il avait continué à travailler (II). Depuis le 24 avril
-2024, la rémunération associée aux arrêts pour accident ou maladie non
-professionnels (7° de l'article L3141-5) entre dans la base pour 80 % (I,
-4°) ; avant, ces périodes n'y entraient pas.
+**Indemnité de congé payé : le dixième de la rémunération ou le maintien de
+salaire.** Le champ IndemnitéCongé calcule l'indemnité de congé payé : le
+dixième de la rémunération brute totale de la période de référence (I), ajusté
+à proportion de la durée du congé dû quand elle diffère de celle de l'article
+L3141-3, sans pouvoir être inférieure à la rémunération que le salarié aurait
+perçue s'il avait continué à travailler (II). Depuis le 24 avril 2024, la
+rémunération associée aux arrêts pour accident ou maladie non professionnels
+(7° de l'article L3141-5) entre dans la base pour 80 % (I, 4°) ; avant, ces
+périodes n'y entraient pas.
 
 Entrées : la rémunération brute de la période, où l'appelant a déjà compté
 l'indemnité de congé de l'année précédente, les indemnités de contrepartie

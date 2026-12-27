@@ -6,12 +6,12 @@
 
 _Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre III : Détermination du salaire ; Chapitre Ier : Salaire minimum interprofessionnel de croissance ; Section 2 : Modalités de fixation ; Sous-section 1 : Garantie du pouvoir d'achat des salariés_
 
-**What this article computes.** Le champ ComplémentSmic
-calcule le complément dû au salarié de dix-huit ans révolus dont le salaire
-horaire contractuel est devenu inférieur au SMIC en vigueur : la différence
-entre le SMIC horaire et ce salaire horaire (celui de l'article D3231-6),
-pour chaque heure de travail effectif. Le SMIC horaire est une entrée : son
-montant est fixé par décret, hors du code.
+**Complément dû au salarié dont le salaire horaire est inférieur au SMIC.** Le
+champ ComplémentSmic calcule le complément dû au salarié de dix-huit ans
+révolus dont le salaire horaire contractuel est devenu inférieur au SMIC en
+vigueur : la différence entre le SMIC horaire et ce salaire horaire (celui de
+l'article D3231-6), pour chaque heure de travail effectif. Le SMIC horaire est
+une entrée : son montant est fixé par décret, hors du code.
 
 Lecture retenue : le texte vise les salariés de dix-huit ans révolus ; pour
 un salarié plus jeune le champ rend un complément nul et le dit par

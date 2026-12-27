@@ -4,13 +4,14 @@
 
 _Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre V : Protection du salaire ; Chapitre II : Saisies et cessions ; Section 1 : Dispositions communes_
 
-**What this article computes.** Le champ SommeLaissée applique
-la somme laissée dans tous les cas à la disposition du salarié dont la
-rémunération est saisie ou cédée : le montant forfaitaire du revenu de
-solidarité active pour un foyer d'une seule personne (article L262-2 du
-code de l'action sociale et des familles). La retenue demandée est réduite
-pour que la rémunération restante ne passe pas sous ce montant. Le montant
-forfaitaire, fixé par décret chaque année, est une entrée.
+**Somme laissée au salarié dont la rémunération est saisie, et retenue réduite
+en conséquence.** Le champ SommeLaissée applique la somme laissée dans tous
+les cas à la disposition du salarié dont la rémunération est saisie ou cédée :
+le montant forfaitaire du revenu de solidarité active pour un foyer d'une
+seule personne (article L262-2 du code de l'action sociale et des familles).
+La retenue demandée est réduite pour que la rémunération restante ne passe pas
+sous ce montant. Le montant forfaitaire, fixé par décret chaque année, est une
+entrée.
 
 Lecture retenue : l'article vise le prélèvement des créances d'aliments
 (second alinéa de l'article L3252-5) ; le même montant est la fraction

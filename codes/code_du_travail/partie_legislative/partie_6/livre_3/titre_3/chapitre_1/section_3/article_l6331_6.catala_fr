@@ -4,11 +4,12 @@
 
 _Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre III : Financement de la formation professionnelle continue ; Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue ; Section 3 : Employeurs de dix salariés et plus_
 
-**What this article computes.** Contribution dédiée au financement du compte
-personnel de formation des titulaires d'un contrat à durée déterminée
-(« CPF-CDD ») : 1 % du revenu d'activité retenu pour le calcul des
-cotisations sociales de ces salariés. Le champ Contribution donne le
-montant. Même taux dans OpenFisca (formation.toute_entreprise.cdd).
+**Contribution CPF-CDD, 1 % du revenu d'activité des titulaires d'un contrat à
+durée déterminée.** Contribution dédiée au financement du compte personnel de
+formation des titulaires d'un contrat à durée déterminée (« CPF-CDD ») : 1 %
+du revenu d'activité retenu pour le calcul des cotisations sociales de ces
+salariés. Le champ Contribution donne le montant. Même taux dans OpenFisca
+(formation.toute_entreprise.cdd).
 
 Les contrats qui n'y donnent pas lieu (emplois saisonniers du 3° de l'article
 L. 1242-2, contrats dont la liste est fixée par décret) sont écartés par

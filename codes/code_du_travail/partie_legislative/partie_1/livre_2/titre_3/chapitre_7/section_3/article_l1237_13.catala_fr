@@ -6,18 +6,19 @@
 
 _Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre VII : Autres cas de rupture ; Section 3 : Rupture conventionnelle._
 
-**What this article computes.** Deux champs. PlancherIndemnité
-dit si l'indemnité spécifique de rupture conventionnelle atteint son
-plancher : le montant de l'indemnité légale de licenciement de l'article
-L1234-9 (alinéa 1), donné en entrée (articles R1234-1 à R1234-4).
-DatesRupture donne le dernier jour du délai de rétractation, quinze jours
-calendaires à compter de la date de signature (alinéa 3), et le premier
-jour où le contrat peut être rompu, le lendemain de l'homologation (alinéa
-2). PlancherSelonAncienneté calcule ce plancher lui-même, depuis le 27
-septembre 2017 : le montant de l'indemnité légale de licenciement de
-l'article R1234-2 (un quart de mois par année jusqu'à dix ans, un tiers
-au-delà, à proportion des mois complets d'une année incomplète) sur le
-salaire de référence de l'article R1234-4, quelle que soit l'ancienneté.
+**Plancher de l'indemnité de rupture conventionnelle et dates du délai de
+rétractation et de la rupture.** PlancherIndemnité dit si l'indemnité
+spécifique de rupture conventionnelle atteint son plancher : le montant de
+l'indemnité légale de licenciement de l'article L1234-9 (alinéa 1), donné en
+entrée (articles R1234-1 à R1234-4). DatesRupture donne le dernier jour du
+délai de rétractation, quinze jours calendaires à compter de la date de
+signature (alinéa 3), et le premier jour où le contrat peut être rompu, le
+lendemain de l'homologation (alinéa 2). PlancherSelonAncienneté calcule ce
+plancher lui-même, depuis le 27 septembre 2017 : le montant de l'indemnité
+légale de licenciement de l'article R1234-2 (un quart de mois par année
+jusqu'à dix ans, un tiers au-delà, à proportion des mois complets d'une année
+incomplète) sur le salaire de référence de l'article R1234-4, quelle que soit
+l'ancienneté.
 
 Lecture retenue pour ce plancher : l'alinéa 1 renvoie au « montant » de
 l'indemnité de l'article L1234-9, pas à ses conditions ; la condition de

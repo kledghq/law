@@ -4,10 +4,10 @@
 
 _Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 2 : Durée légale et heures supplémentaires ; Sous-section 2 : Contingent annuel d'heures supplémentaires et dérogations ; Paragraphe 1 : Dispositions supplétives_
 
-**What this article computes.** Le champ ContingentAnnuel
-donne le contingent annuel d'heures supplémentaires à défaut d'accord : 220
-heures par salarié. Il ne s'applique pas au salarié en convention de forfait
-en heures sur l'année (article L3121-56).
+**Contingent annuel d'heures supplémentaires à défaut d'accord : 220 heures.**
+Le champ ContingentAnnuel donne le contingent annuel d'heures supplémentaires
+à défaut d'accord : 220 heures par salarié. Il ne s'applique pas au salarié en
+convention de forfait en heures sur l'année (article L3121-56).
 
 ```catala-metadata
 déclaration énumération Texte:
