@@ -78,5 +78,10 @@
     "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
+  },
+  "pnpm": {
+    "overrides": {
+      "minimatch": ">=11.0.8 <12.0.0"
+    }
   }
 }
