@@ -8,6 +8,16 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.64.0 - 2026-12-28
+
+### Added
+- `Ordonnance_2025_1247_49.franchise` answers from 2017-05-05: `Cgi_293_b` holds every version since then (ceilings, triennial updates, avocats, auteurs and artistes-interprètes, overseas). New inputs `chiffreAffairesPenultiemeAnneeIn`, `activiteOcculteIn`, `outreMerIn`; new results `franchiseOperationsMetiers`, `franchiseAutresOperations`, `effetAuPremierJourDuMois` (before 2025 the franchise ends on the first day of the month of the excess).
+- `Cgi_287.declarationDue` holds the versions from 2011.
+- `Cibs_l172_3.bornesDesAcomptes`, `Cibs_l454_34.faitGenerateur` and `Cibs_l454_29`.
+- `Ordonnance_2025_1247_49.taxeDetentionALaCessation`, with `Cgi_266`, `Cibs_l213_59` and `Cibs_l213_60`: goods held at cessation, a deemed supply taxed on their purchase value.
+- `Cgi_39.perteProbableCreance`: the probable loss on a doubtful receivable, excluding the VAT recoverable.
+- Online filing and payment: `Cgi_89_a.transmissionInformatique`, `Cgi_1681_sexies.modeDePaiement`, `Cibs_d161_10.declarationElectronique`, `Cibs_d171_2.telereglement`, `Ordonnance_2025_1247_49.declarationTVAElectronique` and `telereglementTVA`.
+
 ## 0.63.0 - 2026-12-28
 
 ### Added
