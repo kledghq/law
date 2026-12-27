@@ -6,17 +6,18 @@
 
 _Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 2; notice-50199_17.pdf, page 3._
 
-**What this part computes.** Le champ CadreG rend la ligne (5) : le nombre de
-stagiaires et d'apprentis et le nombre total d'heures qu'ils ont suivies dans
-les formations confiées à l'organisme par un autre organisme de formation
-(sous-traitance, prestation de service, honoraires), qui correspondent aux
-produits de la ligne 10 du cadre C. Lecture retenue : les heures sont
-arrondies au nombre entier le plus proche, comme au cadre E. Il dit aussi si
-le cadre est cohérent avec la ligne 10 du cadre C : « Ces données
-correspondent aux actions pour lesquelles vous avez indiqué des produits ligne
-10 du cadre C » ; lecture retenue, des produits à la ligne 10 demandent des
-stagiaires à la ligne (5), et des stagiaires à la ligne (5) des produits à la
-ligne 10.
+**Ligne (5) du cadre G du bilan pédagogique et financier (formations confiées
+par un autre organisme) et sa cohérence avec le cadre C.** Le champ CadreG
+rend la ligne (5) : le nombre de stagiaires et d'apprentis et le nombre total
+d'heures qu'ils ont suivies dans les formations confiées à l'organisme par un
+autre organisme de formation (sous-traitance, prestation de service,
+honoraires), qui correspondent aux produits de la ligne 10 du cadre C. Lecture
+retenue : les heures sont arrondies au nombre entier le plus proche, comme au
+cadre E. Il dit aussi si le cadre est cohérent avec la ligne 10 du cadre C : «
+Ces données correspondent aux actions pour lesquelles vous avez indiqué des
+produits ligne 10 du cadre C » ; lecture retenue, des produits à la ligne 10
+demandent des stagiaires à la ligne (5), et des stagiaires à la ligne (5) des
+produits à la ligne 10.
 
 ```catala-metadata
 déclaration champ d'application CadreG:

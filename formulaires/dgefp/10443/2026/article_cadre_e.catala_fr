@@ -6,13 +6,15 @@
 
 _Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 2; notice-50199_17.pdf, page 2._
 
-**What this part computes.** Le champ CadreE rend les deux lignes du cadre :
-le nombre de personnes de l'organisme et de personnes extérieures (contrats
-de sous-traitance, de prestation de service ou honoraires) dispensant des
-heures de formation, et le nombre d'heures qu'elles ont dispensées, arrondi
-au nombre entier le plus proche (notice). Le classement de chaque formateur
-sur l'une ou l'autre ligne (salarié, mis à disposition, bénévole, dirigeant
-indépendant ; sous-traitant) reste au déclarant.
+**Lignes du cadre E du bilan pédagogique et financier : personnes dispensant
+des heures de formation et heures dispensées.** Le champ CadreE rend les deux
+lignes du cadre : le nombre de personnes de l'organisme et de personnes
+extérieures (contrats de sous-traitance, de prestation de service ou
+honoraires) dispensant des heures de formation, et le nombre d'heures qu'elles
+ont dispensées, arrondi au nombre entier le plus proche (notice). Le
+classement de chaque formateur sur l'une ou l'autre ligne (salarié, mis à
+disposition, bénévole, dirigeant indépendant ; sous-traitant) reste au
+déclarant.
 
 ```catala-metadata
 déclaration champ d'application CadreE:

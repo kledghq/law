@@ -4,13 +4,14 @@
 
 _Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 1; notice-50199_17.pdf, page 2._
 
-**What this part computes.** Le champ CadreD rend les trois cases du cadre,
-arrondies à l'euro le plus proche (notice des cadres C et D) : le total des
-charges liées à l'activité de formation, dont les salaires des formateurs
+**Cases du cadre D du bilan pédagogique et financier (charges de l'activité de
+formation), arrondies à l'euro.** Le champ CadreD rend les trois cases du
+cadre, arrondies à l'euro le plus proche (notice des cadres C et D) : le total
+des charges liées à l'activité de formation, dont les salaires des formateurs
 (comptes 6411) et dont les achats de formation et honoraires de formation
 (comptes 604 et 6226). Le total des charges liées à la formation et la part
-des comptes 6411, 604 et 6226 qui se rapporte aux formateurs et à la
-formation restent au déclarant.
+des comptes 6411, 604 et 6226 qui se rapporte aux formateurs et à la formation
+restent au déclarant.
 
 Le champ ComptesDuCadreD donne les comptes que la notice nomme pour chaque
 ligne « dont » : 6411 pour les salaires des formateurs, 604 pour les achats

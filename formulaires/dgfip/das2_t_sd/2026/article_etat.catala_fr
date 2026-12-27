@@ -6,9 +6,10 @@
 
 _Cerfa n° 10144*31, impots.gouv.fr, retrieved 2026-12-14: das2_5607.pdf, pages 1 à 2._
 
-**What this part computes.** L'état DAS2-T-SD des sommes payées pendant
-l'année 2026 (articles 240 et 241 du CGI) et ses remarques, imprimées sur
-le formulaire, sans notice à part.
+**Colonnes, zones et montants à déclarer de l'état DAS2-T-SD des sommes payées
+en 2026 à des tiers.** L'état DAS2-T-SD des sommes payées pendant l'année 2026
+(articles 240 et 241 du CGI) et ses remarques, imprimées sur le formulaire,
+sans notice à part.
 
 - ColonnesDeLÉtat : l'année de versement (2026), les natures que la case
   « Nat. » des zones 4 et 5 distingue, dans l'ordre des remarques, les zones

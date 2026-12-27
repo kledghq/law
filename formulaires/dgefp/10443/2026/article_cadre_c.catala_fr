@@ -4,17 +4,19 @@
 
 _Cerfa n° 10443*17, notice n° 50199#17, formulaires.service-public.gouv.fr, retrieved 2026-12-13: cerfa-10443_17.pdf, page 1; notice-50199_17.pdf, page 1._
 
-**What this part computes.** Le champ CadreC prend les produits hors taxes
-de l'exercice par ligne du cadre (1, a à h, 3 à 11) et le chiffre d'affaires
-global ; il rend chaque ligne arrondie à l'euro le plus proche (notice), la
-ligne 2 (somme des lignes a à h), le total (lignes 1 à 11, la ligne 2 pour
-les lignes a à h) et la part du chiffre d'affaires réalisée dans la
-formation, en pourcentage entier, portée à 1 % quand elle est inférieure à
-1 % et que l'organisme a eu une activité de formation. Lecture retenue : le
-pourcentage « sans décimales » est arrondi à l'unité la plus proche ; le
-classement d'un produit dans une ligne (financeur, dispositif) reste au
-déclarant. La ligne 10 reçoit les produits venant d'un autre organisme de
-formation dont l'organisme est le sous-traitant.
+**Lignes du cadre C du bilan pédagogique et financier (produits de
+l'exercice), leur total et la part du chiffre d'affaires réalisée dans la
+formation.** Le champ CadreC prend les produits hors taxes de l'exercice par
+ligne du cadre (1, a à h, 3 à 11) et le chiffre d'affaires global ; il rend
+chaque ligne arrondie à l'euro le plus proche (notice), la ligne 2 (somme des
+lignes a à h), le total (lignes 1 à 11, la ligne 2 pour les lignes a à h) et
+la part du chiffre d'affaires réalisée dans la formation, en pourcentage
+entier, portée à 1 % quand elle est inférieure à 1 % et que l'organisme a eu
+une activité de formation. Lecture retenue : le pourcentage « sans décimales »
+est arrondi à l'unité la plus proche ; le classement d'un produit dans une
+ligne (financeur, dispositif) reste au déclarant. La ligne 10 reçoit les
+produits venant d'un autre organisme de formation dont l'organisme est le
+sous-traitant.
 
 ```catala-metadata
 déclaration champ d'application CadreC:
