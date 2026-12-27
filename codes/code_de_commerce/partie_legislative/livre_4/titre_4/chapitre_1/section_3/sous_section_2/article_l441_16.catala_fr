@@ -1,0 +1,343 @@
+> Module Ccom_l441_16
+
+## Code de commerce, article L441-16
+
+_Partie législative ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence. ; Section 3 : La facturation et les délais de paiement ; Sous-section 2 : Délais de paiement_
+
+**Amende administrative des délais de paiement.** Le champ `Amende` dit si
+un manquement est passible de l'amende administrative de l'article et en
+donne le maximum : 75 000 € pour une personne physique, deux millions
+d'euros pour une personne morale, portés à 150 000 € et quatre millions
+d'euros en cas de réitération dans les deux ans de la date à laquelle la
+première décision de sanction est devenue définitive. Deux rédactions : du
+26 avril 2019 (ordonnance n° 2019-359) et du 1er novembre 2021 (loi n°
+2021-1357), qui vise tout le II de l'article L. 441-11 et non plus certains
+de ses points. Avant le 26 avril 2019, aucun texte tenu ici : pas d'amende.
+
+La date d'appréciation est le jour du manquement. Le montant prononcé,
+au plus égal au maximum, reste à l'administration ; le champ n'en donne
+que le plafond. Lecture : la réitération court pour un manquement commis au
+plus tard le jour où l'on atteint deux ans après la date à laquelle la
+première décision est devenue définitive.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml44116_2019_04_26
+  -- Ccoml44116_2021_11_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Un point du II de l'article L. 441-11 : son numéro (1 pour 1°) et sa
+# lettre (0 sans lettre, 1 pour a, 2 pour b...).
+déclaration structure PointL441_11:
+  donnée numéro contenu entier
+  donnée lettre contenu entier
+
+déclaration énumération Manquement:
+  # a) Délais de paiement du I de l'article L. 441-10.
+  -- DélaiL441_10
+  # a) Délais de paiement d'un point du II de l'article L. 441-11.
+  -- DélaiL441_11 contenu PointL441_11
+  # a) Délai de l'article L. 441-12.
+  -- DélaiL441_12
+  # a) Délai de l'article L. 441-13.
+  -- DélaiL441_13
+  # b) Mentions du II de l'article L. 441-10 absentes des conditions de
+  # règlement.
+  -- MentionsAbsentes
+  # c) Taux ou conditions d'exigibilité des pénalités de retard non
+  # conformes au II de l'article L. 441-10.
+  -- PénalitésNonConformes
+  # d) Modalités de computation des délais convenues non respectées.
+  -- ComputationNonRespectée
+  # Clause ou pratique retardant abusivement le point de départ des délais.
+  -- RetardDuPointDeDépart
+
+déclaration champ d'application Amende:
+  # Jour du manquement.
+  entrée date_appréciation contenu date
+  entrée personne_morale contenu booléen
+  entrée manquement contenu Manquement
+  # Date à laquelle la première décision de sanction est devenue
+  # définitive, s'il y en a une.
+  entrée première_sanction_définitive contenu optionnel de date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat passible contenu booléen
+  résultat réitération contenu booléen
+  # Montant maximal de l'amende ; zéro si le manquement n'en est pas
+  # passible.
+  résultat plafond contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2019-04-26|
+  conséquence égal à Ccoml44116_2019_04_26
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-11-01|
+  conséquence égal à Ccoml44116_2021_11_01
+```
+
+```catala
+champ d'application Amende:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition réitération égal à
+    selon première_sanction_définitive sous forme
+    -- Absent: faux
+    -- Présent contenu d:
+      date_appréciation >= d et date_appréciation <= d + 2 an
+  définition passible égal à faux
+  définition plafond égal à 0 €
+```
+
+### Version du 2019-04-26 au 2021-11-01 | LEGIARTI000038411803
+
+Est passible d'une amende administrative dont le montant ne peut excéder 75
+000 € pour une personne physique et deux millions d'euros pour une personne
+morale, le fait de :
+
+a) Ne pas respecter les délais de paiement prévus au I de l'article L. 441-10,
+aux 1°, 2°, 3°, b du 4°, 5°, a et b du 6°, 7°, 8°, 9° et a et b du 10° du II
+de l'article L. 441-11, à l'article L. 441-12 et à l'article L. 441-13 ;
+
+b) Ne pas indiquer, dans les conditions de règlement fixées au I de l'article
+L. 441-1, les mentions prévues au II de l'article L. 441-10 ;
+
+c) Fixer un taux ou des conditions d'exigibilité des pénalités de retard non
+conformes aux prescriptions du II de l'article L. 441-10 ;
+
+d) Ne pas respecter les modalités de computation des délais de paiement
+convenues entre les parties conformément aux deuxième, troisième et quatrième
+alinéas du I de l'article L. 441-10.
+
+Sous les mêmes sanctions, sont interdites toutes clauses ou pratiques ayant
+pour effet de retarder abusivement le point de départ des délais de paiement
+mentionnés au présent article.
+
+Le maximum de l'amende encourue est porté à 150 000 € pour une personne
+physique et quatre millions d'euros pour une personne morale en cas de
+réitération du manquement dans un délai de deux ans à compter de la date à
+laquelle la première décision de sanction est devenue définitive.
+
+```catala
+champ d'application Amende:
+  # a) « aux 1°, 2°, 3°, b du 4°, 5°, a et b du 6°, 7°, 8°, 9° et a et b
+  # du 10° du II de l'article L. 441-11 » : tout le II sauf le a du 4°.
+  exception
+  définition passible sous condition texte sous forme Ccoml44116_2019_04_26
+  conséquence égal à
+    selon manquement sous forme
+    -- DélaiL441_11 contenu point:
+      point.numéro >= 1 et point.numéro <= 10
+      et non (point.numéro = 4 et point.lettre != 2)
+    -- n'importe quel: vrai
+
+  # « 75 000 € pour une personne physique et deux millions d'euros pour une
+  # personne morale » ; « 150 000 € [...] et quatre millions d'euros en cas
+  # de réitération ».
+  exception
+  définition plafond sous condition
+    texte sous forme Ccoml44116_2019_04_26 et passible
+  conséquence égal à
+    si personne_morale alors
+      (si réitération alors 4 000 000 € sinon 2 000 000 €)
+    sinon (si réitération alors 150 000 € sinon 75 000 €)
+```
+
+### Version à compter du 2021-11-01 | LEGIARTI000043750778
+
+Est passible d'une amende administrative dont le montant ne peut excéder 75
+000 € pour une personne physique et deux millions d'euros pour une personne
+morale, le fait de :
+
+a) Ne pas respecter les délais de paiement prévus au I de l'article L. 441-10,
+au II de l'article L. 441-11, à l'article L. 441-12 et à l'article L. 441-13 ;
+
+b) Ne pas indiquer, dans les conditions de règlement fixées au I de l'article
+L. 441-1, les mentions prévues au II de l'article L. 441-10 ;
+
+c) Fixer un taux ou des conditions d'exigibilité des pénalités de retard non
+conformes aux prescriptions du II de l'article L. 441-10 ;
+
+d) Ne pas respecter les modalités de computation des délais de paiement
+convenues entre les parties conformément aux deuxième, troisième et quatrième
+alinéas du I de l'article L. 441-10.
+
+Sous les mêmes sanctions, sont interdites toutes clauses ou pratiques ayant
+pour effet de retarder abusivement le point de départ des délais de paiement
+mentionnés au présent article.
+
+Le maximum de l'amende encourue est porté à 150 000 € pour une personne
+physique et quatre millions d'euros pour une personne morale en cas de
+réitération du manquement dans un délai de deux ans à compter de la date à
+laquelle la première décision de sanction est devenue définitive.
+
+```catala
+champ d'application Amende:
+  # a) « au II de l'article L. 441-11 » : tous ses points.
+  exception
+  définition passible sous condition texte sous forme Ccoml44116_2021_11_01
+  conséquence égal à
+    selon manquement sous forme
+    -- DélaiL441_11 contenu point: point.numéro >= 1 et point.numéro <= 10
+    -- n'importe quel: vrai
+
+  exception
+  définition plafond sous condition
+    texte sous forme Ccoml44116_2021_11_01 et passible
+  conséquence égal à
+    si personne_morale alors
+      (si réitération alors 4 000 000 € sinon 2 000 000 €)
+    sinon (si réitération alors 150 000 € sinon 75 000 €)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-04-25| }).texte
+  assertion texte sous forme AucunTexte
+#[test]
+déclaration champ d'application TestPersonneMorale:
+  résultat r contenu Amende
+
+champ d'application TestPersonneMorale:
+  # Une société qui dépasse le délai du I de L441-10 : deux millions d'euros
+  # au plus.
+  définition r égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-27|
+    -- personne_morale: vrai
+    -- manquement: DélaiL441_10
+    -- première_sanction_définitive: Absent
+  }
+  assertion r.applicable et r.passible et non r.réitération
+  assertion r.plafond = 2 000 000 €
+
+#[test]
+déclaration champ d'application TestPersonnePhysique:
+  résultat r contenu Amende
+
+champ d'application TestPersonnePhysique:
+  définition r égal à résultat de Amende avec {
+    -- date_appréciation: |2026-12-27|
+    -- personne_morale: faux
+    -- manquement: MentionsAbsentes
+    -- première_sanction_définitive: Absent
+  }
+  assertion r.plafond = 75 000 €
+
+#[test]
+déclaration champ d'application TestRéitération:
+  résultat dans_les_deux_ans contenu Amende
+  résultat dernier_jour contenu Amende
+  résultat après contenu Amende
+  résultat physique contenu Amende
+
+champ d'application TestRéitération:
+  définition dans_les_deux_ans égal à résultat de Amende avec {
+    -- date_appréciation: |2026-06-30|
+    -- personne_morale: vrai
+    -- manquement: PénalitésNonConformes
+    -- première_sanction_définitive: Présent contenu |2025-03-15|
+  }
+  définition dernier_jour égal à résultat de Amende avec {
+    -- date_appréciation: |2027-03-15|
+    -- personne_morale: vrai
+    -- manquement: PénalitésNonConformes
+    -- première_sanction_définitive: Présent contenu |2025-03-15|
+  }
+  définition après égal à résultat de Amende avec {
+    -- date_appréciation: |2027-03-16|
+    -- personne_morale: vrai
+    -- manquement: PénalitésNonConformes
+    -- première_sanction_définitive: Présent contenu |2025-03-15|
+  }
+  définition physique égal à résultat de Amende avec {
+    -- date_appréciation: |2026-06-30|
+    -- personne_morale: faux
+    -- manquement: ComputationNonRespectée
+    -- première_sanction_définitive: Présent contenu |2025-03-15|
+  }
+  assertion dans_les_deux_ans.réitération
+  assertion dans_les_deux_ans.plafond = 4 000 000 €
+  assertion dernier_jour.plafond = 4 000 000 €
+  assertion non après.réitération et après.plafond = 2 000 000 €
+  assertion physique.plafond = 150 000 €
+
+#[test]
+déclaration champ d'application TestQuatrièmePointLettreA:
+  résultat r2019 contenu Amende
+  résultat r2019_b contenu Amende
+  résultat r2021 contenu Amende
+
+champ d'application TestQuatrièmePointLettreA:
+  # Le a du 4° du II de L441-11 n'est visé qu'à partir du 1er novembre 2021.
+  définition r2019 égal à résultat de Amende avec {
+    -- date_appréciation: |2021-10-31|
+    -- personne_morale: vrai
+    -- manquement: DélaiL441_11 contenu PointL441_11 {
+         -- numéro: 4 -- lettre: 1 }
+    -- première_sanction_définitive: Absent
+  }
+  définition r2019_b égal à résultat de Amende avec {
+    -- date_appréciation: |2021-10-31|
+    -- personne_morale: vrai
+    -- manquement: DélaiL441_11 contenu PointL441_11 {
+         -- numéro: 4 -- lettre: 2 }
+    -- première_sanction_définitive: Absent
+  }
+  définition r2021 égal à résultat de Amende avec {
+    -- date_appréciation: |2021-11-01|
+    -- personne_morale: vrai
+    -- manquement: DélaiL441_11 contenu PointL441_11 {
+         -- numéro: 4 -- lettre: 1 }
+    -- première_sanction_définitive: Absent
+  }
+  assertion r2019.applicable et non r2019.passible et r2019.plafond = 0 €
+  assertion r2019_b.passible et r2019_b.plafond = 2 000 000 €
+  assertion r2021.passible et r2021.plafond = 2 000 000 €
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu Amende
+  résultat avant contenu Amende
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de Amende avec {
+    -- date_appréciation: |2019-04-26|
+    -- personne_morale: vrai
+    -- manquement: RetardDuPointDeDépart
+    -- première_sanction_définitive: Absent
+  }
+  définition avant égal à résultat de Amende avec {
+    -- date_appréciation: |2019-04-25|
+    -- personne_morale: vrai
+    -- manquement: DélaiL441_10
+    -- première_sanction_définitive: Absent
+  }
+  assertion r.passible et r.plafond = 2 000 000 €
+  assertion non avant.applicable et non avant.passible
+  assertion avant.plafond = 0 €
+```

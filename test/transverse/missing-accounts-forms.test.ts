@@ -217,7 +217,7 @@ describe('contribution complémentaire à la CVAE (loi n° 2025-127, art. 62)', 
 })
 
 describe('accounts named by their label (PCG art. 1121-1, 932-1)', () => {
-  const roles = ['FondsCommercial', 'DepreciationDuFondsCommercial', 'ProvisionsPourPertesDeChange', 'TitresDeParticipation', 'DepreciationDesTitresDeParticipation', 'Fournisseurs', 'Clients', 'SecuriteSociale', 'AutresOrganismesSociaux', 'AutresOrganismesFinanciers', 'VirementsInternes', 'PrimesDAssurances', 'ServicesBancaires', 'AutresFraisEtCommissionsSurPrestations', 'TaxeSurLeChiffreDAffairesNonRecuperable', 'AutresChargesDeGestion', 'InteretsBancaires', 'PertesDeChangeFinancieres', 'DotationsAuxProvisionsFinancieres', 'PrestationsDeServices', 'AutresProduitsDeGestion', 'GainsDeChangeFinanciers', 'ReprisesSurProvisionsFinancieres'] as const
+  const roles = ['FondsCommercial', 'DepreciationDuFondsCommercial', 'ProvisionsPourPertesDeChange', 'TitresDeParticipation', 'DepreciationDesTitresDeParticipation', 'Fournisseurs', 'Clients', 'SecuriteSociale', 'AutresOrganismesSociaux', 'AutresOrganismesFinanciers', 'VirementsInternes', 'PrimesDAssurances', 'ServicesBancaires', 'AutresFraisEtCommissionsSurPrestations', 'TaxeSurLeChiffreDAffairesNonRecuperable', 'AutresChargesDeGestion', 'InteretsBancaires', 'PertesDeChangeFinancieres', 'DotationsAuxProvisionsFinancieres', 'PrestationsDeServices', 'AutresProduitsDeGestion', 'GainsDeChangeFinanciers', 'ReprisesSurProvisionsFinancieres', 'AutresFormesDeParticipation', 'DiversComptesDebiteurs', 'DiversPourboiresDonsCourants', 'RemunerationsDuPersonnel'] as const
   type Role = (typeof roles)[number]
   const labels = new Map(PCG_ACCOUNT_LIST)
   const labels2019 = new Map(PCG_2019_ACCOUNT_LIST.map((a) => [a.account, a.label]))

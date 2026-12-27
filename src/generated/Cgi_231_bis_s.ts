@@ -18,19 +18,19 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 23, 12, 23, 17, ["Code général des impôts, article 231 bis S"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 30, 12, 30, 25, ["Code général des impôts, article 231 bis S"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 38, 27, 38, 37, ["Texte applicable", "Code général des impôts, article 231 bis S"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 43, 22, 43, 43, ["Texte applicable", "Code général des impôts, article 231 bis S"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 58, 5, 59, 57, ["Version à compter du 2008-05-01", "Code général des impôts, article 231 bis S"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 60, 43, 60, 48, ["Version à compter du 2008-05-01", "Code général des impôts, article 231 bis S"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 61, 22, 61, 34, ["Version à compter du 2008-05-01", "Code général des impôts, article 231 bis S"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 69, 12, 69, 17, ["Tests", "Code général des impôts, article 231 bis S"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 73, 5, 74, 52, ["Tests", "Code général des impôts, article 231 bis S"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 75, 3, 75, 40, ["Tests", "Code général des impôts, article 231 bis S"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 81, 12, 81, 13, ["Tests", "Code général des impôts, article 231 bis S"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 84, 23, 87, 4, ["Tests", "Code général des impôts, article 231 bis S"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 88, 3, 88, 43, ["Tests", "Code général des impôts, article 231 bis S"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 25, 12, 25, 17, ["Code général des impôts, article 231 bis S"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 32, 12, 32, 25, ["Code général des impôts, article 231 bis S"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 40, 27, 40, 37, ["Texte applicable", "Code général des impôts, article 231 bis S"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 45, 22, 45, 43, ["Texte applicable", "Code général des impôts, article 231 bis S"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 60, 5, 61, 57, ["Version à compter du 2008-05-01", "Code général des impôts, article 231 bis S"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 62, 43, 62, 48, ["Version à compter du 2008-05-01", "Code général des impôts, article 231 bis S"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 63, 22, 63, 34, ["Version à compter du 2008-05-01", "Code général des impôts, article 231 bis S"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 71, 12, 71, 17, ["Tests", "Code général des impôts, article 231 bis S"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 75, 5, 76, 52, ["Tests", "Code général des impôts, article 231 bis S"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 77, 3, 77, 40, ["Tests", "Code général des impôts, article 231 bis S"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 83, 12, 83, 13, ["Tests", "Code général des impôts, article 231 bis S"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 86, 23, 89, 4, ["Tests", "Code général des impôts, article 231 bis S"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231_bis_s.catala_fr", 90, 3, 90, 43, ["Tests", "Code général des impôts, article 231 bis S"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>

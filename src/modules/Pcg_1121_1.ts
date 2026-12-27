@@ -2,12 +2,15 @@
 // of the module, without its test scopes. Do not edit.
 export {
   NatureDesProduits,
+  Regularisation,
   Role,
   Texte,
   compteDuPlan,
   compteDuRole,
+  comptesDeRegularisation,
   natureDesVentes,
   planDeComptes,
+  regularisationDuCompte,
   texteApplicable,
 } from '../generated/Pcg_1121_1.js'
 export type {
@@ -15,10 +18,14 @@ export type {
   CompteDuPlanIn,
   CompteDuRole,
   CompteDuRoleIn,
+  ComptesDeRegularisation,
+  ComptesDeRegularisationIn,
   NatureDesVentes,
   NatureDesVentesIn,
   PlanDeComptes,
   PlanDeComptesIn,
+  RegularisationDuCompte,
+  RegularisationDuCompteIn,
   TexteApplicable,
   TexteApplicableIn,
 } from '../generated/Pcg_1121_1.js'
