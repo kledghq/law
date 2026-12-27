@@ -4,6 +4,8 @@
 
 > Usage de Cvae1329ac_2026_releve
 
+> Usage de Cvae1329ac_releve_types
+
 ## Formulaire n° 1329-AC-SD, relevé : Relevé d’acompte, par millésime
 
 Les champs d'application de cette partie du formulaire, pour le millésime
@@ -417,6 +419,24 @@ champ d'application LignesDuRelevé:
       -- Absent: impossible
 ```
 
+CasesDuRelevé : les cases du relevé du millésime donné, par leur lettre, avec le
+numéro de leur ligne et leur nature (module Cvae1329ac_releve_types).
+
+```catala-metadata
+déclaration champ d'application CasesDuRelevé:
+  entrée millésime contenu entier
+  résultat cases contenu liste de Cvae1329ac_releve_types.CaseDuRelevé
+```
+
+```catala
+champ d'application CasesDuRelevé:
+  assertion millésime = 2025 ou millésime = 2026
+  définition cases égal à
+    si millésime = 2025 alors (résultat de Cvae1329ac_2025_releve.CasesDuRelevé).cases
+    sinon si millésime = 2026 alors (résultat de Cvae1329ac_2026_releve.CasesDuRelevé).cases
+    sinon impossible
+```
+
 ### Tests
 
 ```catala
@@ -639,4 +659,21 @@ champ d'application TestLignesDuRelevé:
   assertion d_2026.ligne_16 = m_2026.ligne_16
   assertion d_2026.ligne_17 = m_2026.ligne_17
   assertion d_2026.ligne_18 = m_2026.ligne_18
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuRelevé:
+  résultat d_2025 contenu CasesDuRelevé
+  résultat d_2026 contenu CasesDuRelevé
+
+champ d'application TestCasesDuRelevé:
+  définition d_2025 égal à résultat de CasesDuRelevé avec { -- millésime: 2025 }
+  définition d_2026 égal à résultat de CasesDuRelevé avec { -- millésime: 2026 }
+  assertion d_2025.cases = (résultat de Cvae1329ac_2025_releve.CasesDuRelevé).cases
+  assertion d_2026.cases = (résultat de Cvae1329ac_2026_releve.CasesDuRelevé).cases
+  assertion existe c parmi d_2025.cases tel que
+    c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: Cvae1329ac_releve_types.CaseDuFormulaire.O -- ligne: Présent contenu 17 -- nature: Cvae1329ac_releve_types.NatureDeLaCase.Montant }
+  assertion existe c parmi d_2026.cases tel que
+    c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: Cvae1329ac_releve_types.CaseDuFormulaire.O -- ligne: Présent contenu 17 -- nature: Cvae1329ac_releve_types.NatureDeLaCase.CadreRéservé }
 ```

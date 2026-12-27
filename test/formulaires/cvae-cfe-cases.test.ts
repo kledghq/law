@@ -286,3 +286,32 @@ describe('1447-M-SD: motifs and cadres A1 to D3', () => {
     expect(r.exemptionValid).toBe(false)
   })
 })
+
+describe('1329-DEF and 1329-AC-SD: the boxes of each millésime, by letter', () => {
+  type Box = { caseDuFormulaire: { tag: string }; ligne: Parameters<typeof optional>[0]; nature: { tag: string } }
+  const layout = (cases: readonly Box[]) =>
+    cases.map((c) => {
+      const line = optional(c.ligne) as bigint | number | null
+      return [c.caseDuFormulaire.tag, line === null ? null : String(line).padStart(2, '0'), c.nature.tag]
+    })
+  const def = (millesime: number) => layout(Cvae1329def.casesDeLaDeclaration(y(millesime)).cases as readonly Box[])
+  const ac = (millesime: number) => layout(Cvae1329ac.casesDuReleve(y(millesime)).cases as readonly Box[])
+
+  it('gives the boxes of the 1329-DEF in the order of the form, with their line', () => {
+    expect(def(2025).map(([box]) => box)).toEqual(['Y', 'Z', 'A1', 'A2', 'A3', 'B', 'C', 'D0', 'D', 'E', 'F', 'G', 'H', 'I1', 'I2', 'I3', 'I4', 'J0', 'J1', 'J2', 'J3', 'J4', 'K0', 'K', 'L1', 'L2', 'L3', 'L4', 'M', 'N', 'O'])
+    expect(def(2025)).toContainEqual(['B', '04', 'Taux'])
+    expect(def(2025)).toContainEqual(['K0', null, 'CadreReserve'])
+    expect(def(2025)).toContainEqual(['L1', '20', 'Montant'])
+    expect(def(2024)).toContainEqual(['L1', '20', 'FraisDeGestion'])
+    expect(def(2024)).toContainEqual(['Y', '27', 'Montant'])
+  })
+
+  it('gives the boxes of the 1329-AC-SD, line 12 being box J', () => {
+    expect(ac(2025)).toContainEqual(['J', '12', 'Montant'])
+    expect(ac(2025)).toContainEqual(['Z', '19', 'Montant'])
+    expect(ac(2025)).toContainEqual(['AcompteDeJuin', null, 'CaseACocher'])
+    expect(ac(2025)).toContainEqual(['O', '17', 'Montant'])
+    expect(ac(2026)).toContainEqual(['O', '17', 'CadreReserve'])
+    expect(ac(2026)).toHaveLength(24)
+  })
+})

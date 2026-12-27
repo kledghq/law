@@ -42,57 +42,78 @@ import * as arrete2025_06_19_783186_1 from "./Arrete_2025_06_19_783186_1.js"
 import * as arrete2025_12_15_165408_1 from "./Arrete_2025_12_15_165408_1.js"
 import * as arrete2026_06_26_341315_1 from "./Arrete_2026_06_26_341315_1.js"
 
-const $P0 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 52, 12, 52, 17, ["Code monétaire et financier, article L313-2"])
-const $P1 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 69, 12, 69, 22, ["Code monétaire et financier, article L313-2"])
-const $P2 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 70, 12, 70, 26, ["Code monétaire et financier, article L313-2"])
-const $P3 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 71, 12, 71, 24, ["Code monétaire et financier, article L313-2"])
-const $P4 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 74, 12, 74, 29, ["Code monétaire et financier, article L313-2"])
-const $P5 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 76, 12, 76, 27, ["Code monétaire et financier, article L313-2"])
-const $P6 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 84, 27, 84, 37, ["Texte applicable", "Code monétaire et financier, article L313-2"])
-const $P7 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 89, 22, 89, 58, ["Texte applicable", "Code monétaire et financier, article L313-2"])
-const $P8 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 117, 5, 118, 57, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P9 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 121, 31, 266, 6, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P10 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 268, 5, 270, 56, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P11 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 268, 8, 268, 13, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P12 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 270, 25, 270, 34, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P13 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 272, 5, 274, 20, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P14 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 272, 11, 272, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P15 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 276, 5, 278, 33, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P16 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 276, 11, 276, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P17 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 280, 5, 282, 33, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P18 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 280, 11, 280, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P19 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 287, 5, 289, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P20 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 287, 11, 287, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P21 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 291, 5, 293, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P22 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 291, 11, 291, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
-const $P23 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 301, 12, 301, 17, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P24 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 305, 5, 306, 52, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P25 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 307, 3, 307, 40, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P26 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 313, 12, 313, 19, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P27 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 314, 12, 314, 19, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P28 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 315, 12, 315, 20, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P29 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 316, 12, 316, 19, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P30 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 317, 12, 317, 18, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P31 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 318, 12, 318, 20, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P32 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 319, 12, 319, 17, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P33 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 323, 29, 324, 41, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P34 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 326, 29, 327, 41, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P35 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 328, 30, 329, 41, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P36 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 331, 29, 332, 41, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P37 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 334, 28, 335, 41, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P38 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 337, 30, 338, 41, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P39 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 339, 27, 340, 41, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P40 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 341, 3, 341, 31, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P41 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 342, 3, 342, 83, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P42 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 343, 3, 343, 83, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P43 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 344, 3, 344, 50, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P44 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 345, 3, 345, 48, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P45 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 346, 3, 346, 46, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P46 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 347, 3, 347, 83, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P47 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 348, 3, 348, 81, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P48 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 349, 3, 350, 67, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P49 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 351, 3, 351, 70, ["Tests", "Code monétaire et financier, article L313-2"])
-const $P50 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 352, 3, 352, 33, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P0 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 53, 12, 53, 17, ["Code monétaire et financier, article L313-2"])
+const $P1 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 99, 12, 99, 22, ["Code monétaire et financier, article L313-2"])
+const $P2 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 101, 12, 101, 18, ["Code monétaire et financier, article L313-2"])
+const $P3 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 102, 12, 102, 26, ["Code monétaire et financier, article L313-2"])
+const $P4 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 103, 12, 103, 24, ["Code monétaire et financier, article L313-2"])
+const $P5 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 106, 12, 106, 29, ["Code monétaire et financier, article L313-2"])
+const $P6 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 108, 12, 108, 27, ["Code monétaire et financier, article L313-2"])
+const $P7 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 116, 27, 116, 37, ["Texte applicable", "Code monétaire et financier, article L313-2"])
+const $P8 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 121, 22, 121, 58, ["Texte applicable", "Code monétaire et financier, article L313-2"])
+const $P9 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 149, 5, 150, 57, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P10 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 153, 31, 298, 6, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P11 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 300, 5, 302, 56, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P12 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 300, 8, 300, 13, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P13 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 302, 25, 302, 34, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P14 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 304, 5, 306, 20, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P15 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 304, 11, 304, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P16 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 308, 5, 310, 27, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P17 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 308, 11, 308, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P18 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 312, 5, 314, 33, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P19 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 312, 11, 312, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P20 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 316, 5, 318, 33, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P21 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 316, 11, 316, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P22 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 323, 5, 325, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P23 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 323, 11, 323, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P24 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 327, 5, 329, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P25 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 327, 11, 327, 19, ["Version à compter du 2015-01-01", "Code monétaire et financier, article L313-2"])
+const $P26 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 337, 12, 337, 17, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P27 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 341, 5, 342, 52, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P28 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 343, 3, 343, 40, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P29 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 349, 12, 349, 19, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P30 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 350, 12, 350, 19, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P31 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 351, 12, 351, 20, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P32 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 352, 12, 352, 19, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P33 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 353, 12, 353, 18, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P34 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 354, 12, 354, 20, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P35 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 355, 12, 355, 17, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P36 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 359, 29, 360, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P37 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 362, 29, 363, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P38 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 364, 30, 365, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P39 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 367, 29, 368, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P40 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 370, 28, 371, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P41 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 373, 30, 374, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P42 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 375, 27, 376, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P43 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 377, 3, 377, 31, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P44 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 378, 3, 378, 83, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P45 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 379, 3, 379, 83, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P46 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 380, 3, 380, 50, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P47 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 381, 3, 381, 48, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P48 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 382, 3, 382, 46, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P49 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 383, 3, 383, 83, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P50 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 384, 3, 384, 81, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P51 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 385, 3, 386, 67, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P52 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 387, 3, 387, 70, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P53 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 388, 3, 388, 33, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P54 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 394, 12, 394, 23, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P55 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 395, 12, 395, 25, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P56 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 396, 12, 396, 21, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P57 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 400, 33, 401, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P58 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 403, 35, 404, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P59 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 407, 31, 408, 41, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P60 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 409, 3, 409, 69, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P61 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 410, 3, 410, 70, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P62 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 411, 3, 411, 67, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P63 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 412, 3, 412, 47, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P64 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 413, 3, 415, 42, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P65 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 416, 3, 418, 42, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P66 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 419, 3, 421, 42, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P67 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 422, 3, 424, 42, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P68 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 425, 3, 427, 42, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P69 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 428, 3, 430, 42, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P70 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 431, 3, 432, 72, ["Tests", "Code monétaire et financier, article L313-2"])
+const $P71 = R.pos("codes/code_monetaire_et_financier/partie_legislative/livre_3/titre_1/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l313_2.catala_fr", 433, 3, 434, 72, ["Tests", "Code monétaire et financier, article L313-2"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -102,11 +123,66 @@ export const Texte = {
   Monetaireetfinancierl3132_2015_01_01: (v: R.Unit): Texte => R.inj("Monetaireetfinancierl3132_2015_01_01", v, 1),
 } as const
 
+export type ArreteDuSemestre =
+  | R.Enum<"AucunArrete", R.Unit>
+  | R.Enum<"Arrete2014_12_23_964913_1", R.Unit>
+  | R.Enum<"Arrete2015_06_24_785042_1", R.Unit>
+  | R.Enum<"Arrete2015_12_23_691930_1", R.Unit>
+  | R.Enum<"Arrete2016_06_24_770232_1", R.Unit>
+  | R.Enum<"Arrete2016_12_29_735433_1", R.Unit>
+  | R.Enum<"Arrete2017_06_26_058592_1", R.Unit>
+  | R.Enum<"Arrete2017_12_28_336005_1", R.Unit>
+  | R.Enum<"Arrete2018_06_27_111972_1", R.Unit>
+  | R.Enum<"Arrete2018_12_21_883620_1", R.Unit>
+  | R.Enum<"Arrete2019_06_26_689341_1", R.Unit>
+  | R.Enum<"Arrete2019_12_23_667408_1", R.Unit>
+  | R.Enum<"Arrete2020_06_15_007291_1", R.Unit>
+  | R.Enum<"Arrete2020_12_21_738880_1", R.Unit>
+  | R.Enum<"Arrete2021_06_16_699419_1", R.Unit>
+  | R.Enum<"Arrete2021_12_26_571483_1", R.Unit>
+  | R.Enum<"Arrete2022_06_27_003556_1", R.Unit>
+  | R.Enum<"Arrete2022_12_26_829005_1", R.Unit>
+  | R.Enum<"Arrete2023_06_27_752803_1", R.Unit>
+  | R.Enum<"Arrete2023_12_21_659680_1", R.Unit>
+  | R.Enum<"Arrete2024_06_26_797659", R.Unit>
+  | R.Enum<"Arrete2024_12_17_793726_1", R.Unit>
+  | R.Enum<"Arrete2025_06_19_783186_1", R.Unit>
+  | R.Enum<"Arrete2025_12_15_165408_1", R.Unit>
+  | R.Enum<"Arrete2026_06_26_341315_1", R.Unit>;
+export const ArreteDuSemestre = {
+  AucunArrete: (v: R.Unit): ArreteDuSemestre => R.inj("AucunArrete", v, 0),
+  Arrete2014_12_23_964913_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2014_12_23_964913_1", v, 1),
+  Arrete2015_06_24_785042_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2015_06_24_785042_1", v, 2),
+  Arrete2015_12_23_691930_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2015_12_23_691930_1", v, 3),
+  Arrete2016_06_24_770232_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2016_06_24_770232_1", v, 4),
+  Arrete2016_12_29_735433_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2016_12_29_735433_1", v, 5),
+  Arrete2017_06_26_058592_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2017_06_26_058592_1", v, 6),
+  Arrete2017_12_28_336005_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2017_12_28_336005_1", v, 7),
+  Arrete2018_06_27_111972_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2018_06_27_111972_1", v, 8),
+  Arrete2018_12_21_883620_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2018_12_21_883620_1", v, 9),
+  Arrete2019_06_26_689341_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2019_06_26_689341_1", v, 10),
+  Arrete2019_12_23_667408_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2019_12_23_667408_1", v, 11),
+  Arrete2020_06_15_007291_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2020_06_15_007291_1", v, 12),
+  Arrete2020_12_21_738880_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2020_12_21_738880_1", v, 13),
+  Arrete2021_06_16_699419_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2021_06_16_699419_1", v, 14),
+  Arrete2021_12_26_571483_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2021_12_26_571483_1", v, 15),
+  Arrete2022_06_27_003556_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2022_06_27_003556_1", v, 16),
+  Arrete2022_12_26_829005_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2022_12_26_829005_1", v, 17),
+  Arrete2023_06_27_752803_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2023_06_27_752803_1", v, 18),
+  Arrete2023_12_21_659680_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2023_12_21_659680_1", v, 19),
+  Arrete2024_06_26_797659: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2024_06_26_797659", v, 20),
+  Arrete2024_12_17_793726_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2024_12_17_793726_1", v, 21),
+  Arrete2025_06_19_783186_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2025_06_19_783186_1", v, 22),
+  Arrete2025_12_15_165408_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2025_12_15_165408_1", v, 23),
+  Arrete2026_06_26_341315_1: (v: R.Unit): ArreteDuSemestre => R.inj("Arrete2026_06_26_341315_1", v, 24),
+} as const
+
 export interface TexteApplicable {
   readonly texte: Texte;
 }
 
 export interface TauxDuSemestre {
+  readonly arrete: ArreteDuSemestre;
   readonly enVigueur: boolean;
   readonly debutSemestre: R.CDate;
   readonly finSemestre: R.CDate;
@@ -116,6 +192,7 @@ export interface TauxDuSemestre {
 
 export interface TauxDeLInteretLegal {
   readonly enVigueur: boolean;
+  readonly arrete: ArreteDuSemestre;
   readonly debutSemestre: R.CDate;
   readonly finSemestre: R.CDate;
   readonly tauxParticuliers: R.Decimal;
@@ -136,6 +213,12 @@ export interface TestTauxDeLInteretLegal {
   readonly avant: TauxDeLInteretLegal;
 }
 
+export interface TestArreteDuSemestre {
+  readonly finS1_2024: TauxDeLInteretLegal;
+  readonly debutS2_2024: TauxDeLInteretLegal;
+  readonly mars2026: TauxDeLInteretLegal;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -150,7 +233,10 @@ export interface TestAvantIn {
 export interface TestTauxDeLInteretLegalIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50];
+export interface TestArreteDuSemestreIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -161,12 +247,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2015, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Monetaireetfinancierl3132_2015_01_01", R.UNIT, 1), loc[7]] as const);
+    texte1 = R.present([R.inj("Monetaireetfinancierl3132_2015_01_01", R.UNIT, 1), loc[8]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -272,6 +358,10 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
   let enVigueur1!: R.Option<TauxDuSemestre>;
   let t!: TauxDuSemestre;
   let enVigueur__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arrete!: ArreteDuSemestre;
+  let arrete__1!: ArreteDuSemestre;
+  let arrete1!: R.Option<TauxDuSemestre>;
+  let arrete__2!: R.Option<readonly [ArreteDuSemestre, R.SourcePosition]>;
   let debutSemestre!: R.CDate;
   let debutSemestre__1!: R.CDate;
   let debutSemestre1!: R.Option<TauxDuSemestre>;
@@ -291,7 +381,7 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
   dateAppreciation = tauxDeLInteretLegalIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[8]] as const);
+  texte = R.present([result1.texte, loc[9]] as const);
   result__1 = arrete2014_12_23_964913_1.tauxInteretLegal({ dateAppreciationIn: dateAppreciation });
   result1__1 = { applicable: result__1.applicable, debutSemestre: result__1.debutSemestre, finSemestre: result__1.finSemestre, enVigueur: result__1.enVigueur, tauxParticuliers: result__1.tauxParticuliers, tauxAutresCas: result__1.tauxAutresCas };
   a = result1__1;
@@ -364,9 +454,9 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
   result__24 = arrete2026_06_26_341315_1.tauxInteretLegal({ dateAppreciationIn: dateAppreciation });
   result1__24 = { applicable: result__24.applicable, debutSemestre: result__24.debutSemestre, finSemestre: result__24.finSemestre, enVigueur: result__24.enVigueur, tauxParticuliers: result__24.tauxParticuliers, tauxAutresCas: result__24.tauxAutresCas };
   a__23 = result1__24;
-  semestres = R.present([[{ enVigueur: a.enVigueur, debutSemestre: a.debutSemestre, finSemestre: a.finSemestre, tauxParticuliers: a.tauxParticuliers, tauxAutresCas: a.tauxAutresCas }, { enVigueur: a__1.enVigueur, debutSemestre: a__1.debutSemestre, finSemestre: a__1.finSemestre, tauxParticuliers: a__1.tauxParticuliers, tauxAutresCas: a__1.tauxAutresCas }, { enVigueur: a__2.enVigueur, debutSemestre: a__2.debutSemestre, finSemestre: a__2.finSemestre, tauxParticuliers: a__2.tauxParticuliers, tauxAutresCas: a__2.tauxAutresCas }, { enVigueur: a__3.enVigueur, debutSemestre: a__3.debutSemestre, finSemestre: a__3.finSemestre, tauxParticuliers: a__3.tauxParticuliers, tauxAutresCas: a__3.tauxAutresCas }, { enVigueur: a__4.enVigueur, debutSemestre: a__4.debutSemestre, finSemestre: a__4.finSemestre, tauxParticuliers: a__4.tauxParticuliers, tauxAutresCas: a__4.tauxAutresCas }, { enVigueur: a__5.enVigueur, debutSemestre: a__5.debutSemestre, finSemestre: a__5.finSemestre, tauxParticuliers: a__5.tauxParticuliers, tauxAutresCas: a__5.tauxAutresCas }, { enVigueur: a__6.enVigueur, debutSemestre: a__6.debutSemestre, finSemestre: a__6.finSemestre, tauxParticuliers: a__6.tauxParticuliers, tauxAutresCas: a__6.tauxAutresCas }, { enVigueur: a__7.enVigueur, debutSemestre: a__7.debutSemestre, finSemestre: a__7.finSemestre, tauxParticuliers: a__7.tauxParticuliers, tauxAutresCas: a__7.tauxAutresCas }, { enVigueur: a__8.enVigueur, debutSemestre: a__8.debutSemestre, finSemestre: a__8.finSemestre, tauxParticuliers: a__8.tauxParticuliers, tauxAutresCas: a__8.tauxAutresCas }, { enVigueur: a__9.enVigueur, debutSemestre: a__9.debutSemestre, finSemestre: a__9.finSemestre, tauxParticuliers: a__9.tauxParticuliers, tauxAutresCas: a__9.tauxAutresCas }, { enVigueur: a__10.enVigueur, debutSemestre: a__10.debutSemestre, finSemestre: a__10.finSemestre, tauxParticuliers: a__10.tauxParticuliers, tauxAutresCas: a__10.tauxAutresCas }, { enVigueur: a__11.enVigueur, debutSemestre: a__11.debutSemestre, finSemestre: a__11.finSemestre, tauxParticuliers: a__11.tauxParticuliers, tauxAutresCas: a__11.tauxAutresCas }, { enVigueur: a__12.enVigueur, debutSemestre: a__12.debutSemestre, finSemestre: a__12.finSemestre, tauxParticuliers: a__12.tauxParticuliers, tauxAutresCas: a__12.tauxAutresCas }, { enVigueur: a__13.enVigueur, debutSemestre: a__13.debutSemestre, finSemestre: a__13.finSemestre, tauxParticuliers: a__13.tauxParticuliers, tauxAutresCas: a__13.tauxAutresCas }, { enVigueur: a__14.enVigueur, debutSemestre: a__14.debutSemestre, finSemestre: a__14.finSemestre, tauxParticuliers: a__14.tauxParticuliers, tauxAutresCas: a__14.tauxAutresCas }, { enVigueur: a__15.enVigueur, debutSemestre: a__15.debutSemestre, finSemestre: a__15.finSemestre, tauxParticuliers: a__15.tauxParticuliers, tauxAutresCas: a__15.tauxAutresCas }, { enVigueur: a__16.enVigueur, debutSemestre: a__16.debutSemestre, finSemestre: a__16.finSemestre, tauxParticuliers: a__16.tauxParticuliers, tauxAutresCas: a__16.tauxAutresCas }, { enVigueur: a__17.enVigueur, debutSemestre: a__17.debutSemestre, finSemestre: a__17.finSemestre, tauxParticuliers: a__17.tauxParticuliers, tauxAutresCas: a__17.tauxAutresCas }, { enVigueur: a__18.enVigueur, debutSemestre: a__18.debutSemestre, finSemestre: a__18.finSemestre, tauxParticuliers: a__18.tauxParticuliers, tauxAutresCas: a__18.tauxAutresCas }, { enVigueur: a__19.enVigueur, debutSemestre: a__19.debutSemestre, finSemestre: a__19.finSemestre, tauxParticuliers: a__19.tauxParticuliers, tauxAutresCas: a__19.tauxAutresCas }, { enVigueur: a__20.enVigueur, debutSemestre: a__20.debutSemestre, finSemestre: a__20.finSemestre, tauxParticuliers: a__20.tauxParticuliers, tauxAutresCas: a__20.tauxAutresCas }, { enVigueur: a__21.enVigueur, debutSemestre: a__21.debutSemestre, finSemestre: a__21.finSemestre, tauxParticuliers: a__21.tauxParticuliers, tauxAutresCas: a__21.tauxAutresCas }, { enVigueur: a__22.enVigueur, debutSemestre: a__22.debutSemestre, finSemestre: a__22.finSemestre, tauxParticuliers: a__22.tauxParticuliers, tauxAutresCas: a__22.tauxAutresCas }, { enVigueur: a__23.enVigueur, debutSemestre: a__23.debutSemestre, finSemestre: a__23.finSemestre, tauxParticuliers: a__23.tauxParticuliers, tauxAutresCas: a__23.tauxAutresCas }], loc[9]] as const);
+  semestres = R.present([[{ arrete: R.inj("Arrete2014_12_23_964913_1", R.UNIT, 1), enVigueur: a.enVigueur, debutSemestre: a.debutSemestre, finSemestre: a.finSemestre, tauxParticuliers: a.tauxParticuliers, tauxAutresCas: a.tauxAutresCas }, { arrete: R.inj("Arrete2015_06_24_785042_1", R.UNIT, 2), enVigueur: a__1.enVigueur, debutSemestre: a__1.debutSemestre, finSemestre: a__1.finSemestre, tauxParticuliers: a__1.tauxParticuliers, tauxAutresCas: a__1.tauxAutresCas }, { arrete: R.inj("Arrete2015_12_23_691930_1", R.UNIT, 3), enVigueur: a__2.enVigueur, debutSemestre: a__2.debutSemestre, finSemestre: a__2.finSemestre, tauxParticuliers: a__2.tauxParticuliers, tauxAutresCas: a__2.tauxAutresCas }, { arrete: R.inj("Arrete2016_06_24_770232_1", R.UNIT, 4), enVigueur: a__3.enVigueur, debutSemestre: a__3.debutSemestre, finSemestre: a__3.finSemestre, tauxParticuliers: a__3.tauxParticuliers, tauxAutresCas: a__3.tauxAutresCas }, { arrete: R.inj("Arrete2016_12_29_735433_1", R.UNIT, 5), enVigueur: a__4.enVigueur, debutSemestre: a__4.debutSemestre, finSemestre: a__4.finSemestre, tauxParticuliers: a__4.tauxParticuliers, tauxAutresCas: a__4.tauxAutresCas }, { arrete: R.inj("Arrete2017_06_26_058592_1", R.UNIT, 6), enVigueur: a__5.enVigueur, debutSemestre: a__5.debutSemestre, finSemestre: a__5.finSemestre, tauxParticuliers: a__5.tauxParticuliers, tauxAutresCas: a__5.tauxAutresCas }, { arrete: R.inj("Arrete2017_12_28_336005_1", R.UNIT, 7), enVigueur: a__6.enVigueur, debutSemestre: a__6.debutSemestre, finSemestre: a__6.finSemestre, tauxParticuliers: a__6.tauxParticuliers, tauxAutresCas: a__6.tauxAutresCas }, { arrete: R.inj("Arrete2018_06_27_111972_1", R.UNIT, 8), enVigueur: a__7.enVigueur, debutSemestre: a__7.debutSemestre, finSemestre: a__7.finSemestre, tauxParticuliers: a__7.tauxParticuliers, tauxAutresCas: a__7.tauxAutresCas }, { arrete: R.inj("Arrete2018_12_21_883620_1", R.UNIT, 9), enVigueur: a__8.enVigueur, debutSemestre: a__8.debutSemestre, finSemestre: a__8.finSemestre, tauxParticuliers: a__8.tauxParticuliers, tauxAutresCas: a__8.tauxAutresCas }, { arrete: R.inj("Arrete2019_06_26_689341_1", R.UNIT, 10), enVigueur: a__9.enVigueur, debutSemestre: a__9.debutSemestre, finSemestre: a__9.finSemestre, tauxParticuliers: a__9.tauxParticuliers, tauxAutresCas: a__9.tauxAutresCas }, { arrete: R.inj("Arrete2019_12_23_667408_1", R.UNIT, 11), enVigueur: a__10.enVigueur, debutSemestre: a__10.debutSemestre, finSemestre: a__10.finSemestre, tauxParticuliers: a__10.tauxParticuliers, tauxAutresCas: a__10.tauxAutresCas }, { arrete: R.inj("Arrete2020_06_15_007291_1", R.UNIT, 12), enVigueur: a__11.enVigueur, debutSemestre: a__11.debutSemestre, finSemestre: a__11.finSemestre, tauxParticuliers: a__11.tauxParticuliers, tauxAutresCas: a__11.tauxAutresCas }, { arrete: R.inj("Arrete2020_12_21_738880_1", R.UNIT, 13), enVigueur: a__12.enVigueur, debutSemestre: a__12.debutSemestre, finSemestre: a__12.finSemestre, tauxParticuliers: a__12.tauxParticuliers, tauxAutresCas: a__12.tauxAutresCas }, { arrete: R.inj("Arrete2021_06_16_699419_1", R.UNIT, 14), enVigueur: a__13.enVigueur, debutSemestre: a__13.debutSemestre, finSemestre: a__13.finSemestre, tauxParticuliers: a__13.tauxParticuliers, tauxAutresCas: a__13.tauxAutresCas }, { arrete: R.inj("Arrete2021_12_26_571483_1", R.UNIT, 15), enVigueur: a__14.enVigueur, debutSemestre: a__14.debutSemestre, finSemestre: a__14.finSemestre, tauxParticuliers: a__14.tauxParticuliers, tauxAutresCas: a__14.tauxAutresCas }, { arrete: R.inj("Arrete2022_06_27_003556_1", R.UNIT, 16), enVigueur: a__15.enVigueur, debutSemestre: a__15.debutSemestre, finSemestre: a__15.finSemestre, tauxParticuliers: a__15.tauxParticuliers, tauxAutresCas: a__15.tauxAutresCas }, { arrete: R.inj("Arrete2022_12_26_829005_1", R.UNIT, 17), enVigueur: a__16.enVigueur, debutSemestre: a__16.debutSemestre, finSemestre: a__16.finSemestre, tauxParticuliers: a__16.tauxParticuliers, tauxAutresCas: a__16.tauxAutresCas }, { arrete: R.inj("Arrete2023_06_27_752803_1", R.UNIT, 18), enVigueur: a__17.enVigueur, debutSemestre: a__17.debutSemestre, finSemestre: a__17.finSemestre, tauxParticuliers: a__17.tauxParticuliers, tauxAutresCas: a__17.tauxAutresCas }, { arrete: R.inj("Arrete2023_12_21_659680_1", R.UNIT, 19), enVigueur: a__18.enVigueur, debutSemestre: a__18.debutSemestre, finSemestre: a__18.finSemestre, tauxParticuliers: a__18.tauxParticuliers, tauxAutresCas: a__18.tauxAutresCas }, { arrete: R.inj("Arrete2024_06_26_797659", R.UNIT, 20), enVigueur: a__19.enVigueur, debutSemestre: a__19.debutSemestre, finSemestre: a__19.finSemestre, tauxParticuliers: a__19.tauxParticuliers, tauxAutresCas: a__19.tauxAutresCas }, { arrete: R.inj("Arrete2024_12_17_793726_1", R.UNIT, 21), enVigueur: a__20.enVigueur, debutSemestre: a__20.debutSemestre, finSemestre: a__20.finSemestre, tauxParticuliers: a__20.tauxParticuliers, tauxAutresCas: a__20.tauxAutresCas }, { arrete: R.inj("Arrete2025_06_19_783186_1", R.UNIT, 22), enVigueur: a__21.enVigueur, debutSemestre: a__21.debutSemestre, finSemestre: a__21.finSemestre, tauxParticuliers: a__21.tauxParticuliers, tauxAutresCas: a__21.tauxAutresCas }, { arrete: R.inj("Arrete2025_12_15_165408_1", R.UNIT, 23), enVigueur: a__22.enVigueur, debutSemestre: a__22.debutSemestre, finSemestre: a__22.finSemestre, tauxParticuliers: a__22.tauxParticuliers, tauxAutresCas: a__22.tauxAutresCas }, { arrete: R.inj("Arrete2026_06_26_341315_1", R.UNIT, 24), enVigueur: a__23.enVigueur, debutSemestre: a__23.debutSemestre, finSemestre: a__23.finSemestre, tauxParticuliers: a__23.tauxParticuliers, tauxAutresCas: a__23.tauxAutresCas }], loc[10]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[12]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -385,7 +475,7 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
                       return t.enVigueur;
      };
      if (semestres.tag === "Absent") {
-       R.error("NoValue", loc[12]);
+       R.error("NoValue", loc[13]);
      }
      else if (semestres.tag === "Present") {
        arg = semestres.value;
@@ -393,9 +483,9 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
      }
      semestre__1 = listFr.premierElement(R.filter(semestre1__2, semestre1__3));
   }
-  semestre = R.present([semestre__1, loc[10]] as const);
+  semestre = R.present([semestre__1, loc[11]] as const);
   if (semestre.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[15]);
   }
   else if (semestre.tag === "Present") {
     arg = semestre.value;
@@ -408,7 +498,7 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
     t = enVigueur1.value;
     enVigueur__1 = true;
   }
-  enVigueur__2 = R.present([enVigueur__1, loc[13]] as const);
+  enVigueur__2 = R.present([enVigueur__1, loc[14]] as const);
   if (enVigueur__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -417,7 +507,29 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
     enVigueur = arg[0];
   }
   if (semestre.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[17]);
+  }
+  else if (semestre.tag === "Present") {
+    arg = semestre.value;
+    arrete1 = arg[0];
+  }
+  if (arrete1.tag === "Absent") {
+    arrete__1 = R.inj("AucunArrete", R.UNIT, 0);
+  }
+  else if (arrete1.tag === "Present") {
+    t = arrete1.value;
+    arrete__1 = t.arrete;
+  }
+  arrete__2 = R.present([arrete__1, loc[16]] as const);
+  if (arrete__2.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (arrete__2.tag === "Present") {
+    arg = arrete__2.value;
+    arrete = arg[0];
+  }
+  if (semestre.tag === "Absent") {
+    R.error("NoValue", loc[19]);
   }
   else if (semestre.tag === "Present") {
     arg = semestre.value;
@@ -430,16 +542,16 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
     t = debutSemestre1.value;
     debutSemestre__1 = t.debutSemestre;
   }
-  debutSemestre__2 = R.present([debutSemestre__1, loc[15]] as const);
+  debutSemestre__2 = R.present([debutSemestre__1, loc[18]] as const);
   if (debutSemestre__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[3]);
   }
   else if (debutSemestre__2.tag === "Present") {
     arg = debutSemestre__2.value;
     debutSemestre = arg[0];
   }
   if (semestre.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[21]);
   }
   else if (semestre.tag === "Present") {
     arg = semestre.value;
@@ -452,16 +564,16 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
     t = finSemestre1.value;
     finSemestre__1 = t.finSemestre;
   }
-  finSemestre__2 = R.present([finSemestre__1, loc[17]] as const);
+  finSemestre__2 = R.present([finSemestre__1, loc[20]] as const);
   if (finSemestre__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[4]);
   }
   else if (finSemestre__2.tag === "Present") {
     arg = finSemestre__2.value;
     finSemestre = arg[0];
   }
   if (semestre.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[23]);
   }
   else if (semestre.tag === "Present") {
     arg = semestre.value;
@@ -474,16 +586,16 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
     t = tauxParticuliers1.value;
     tauxParticuliers__1 = t.tauxParticuliers;
   }
-  tauxParticuliers__2 = R.present([tauxParticuliers__1, loc[19]] as const);
+  tauxParticuliers__2 = R.present([tauxParticuliers__1, loc[22]] as const);
   if (tauxParticuliers__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[5]);
   }
   else if (tauxParticuliers__2.tag === "Present") {
     arg = tauxParticuliers__2.value;
     tauxParticuliers = arg[0];
   }
   if (semestre.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[25]);
   }
   else if (semestre.tag === "Present") {
     arg = semestre.value;
@@ -496,15 +608,15 @@ export function tauxDeLInteretLegal(tauxDeLInteretLegalIn: TauxDeLInteretLegalIn
     t = tauxAutresCas1.value;
     tauxAutresCas__1 = t.tauxAutresCas;
   }
-  tauxAutresCas__2 = R.present([tauxAutresCas__1, loc[21]] as const);
+  tauxAutresCas__2 = R.present([tauxAutresCas__1, loc[24]] as const);
   if (tauxAutresCas__2.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[6]);
   }
   else if (tauxAutresCas__2.tag === "Present") {
     arg = tauxAutresCas__2.value;
     tauxAutresCas = arg[0];
   }
-  return { enVigueur: enVigueur, debutSemestre: debutSemestre, finSemestre: finSemestre, tauxParticuliers: tauxParticuliers, tauxAutresCas: tauxAutresCas };
+  return { enVigueur: enVigueur, arrete: arrete, debutSemestre: debutSemestre, finSemestre: finSemestre, tauxParticuliers: tauxParticuliers, tauxAutresCas: tauxAutresCas };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -516,9 +628,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2014, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[24]] as const);
+  texte__1 = R.present([result1.texte, loc[27]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[26]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -532,7 +644,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[28]);
   }
   return { texte: texte };
 }
@@ -570,70 +682,70 @@ export function testTauxDeLInteretLegal(testTauxDeLInteretLegalIn: TestTauxDeLIn
   let result__7!: TauxDeLInteretLegal;
   let result1__7!: TauxDeLInteretLegal;
   result = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2015, 1, 1) });
-  result1 = { enVigueur: result.enVigueur, debutSemestre: result.debutSemestre, finSemestre: result.finSemestre, tauxParticuliers: result.tauxParticuliers, tauxAutresCas: result.tauxAutresCas };
-  premier__1 = R.present([result1, loc[33]] as const);
+  result1 = { enVigueur: result.enVigueur, arrete: result.arrete, debutSemestre: result.debutSemestre, finSemestre: result.finSemestre, tauxParticuliers: result.tauxParticuliers, tauxAutresCas: result.tauxAutresCas };
+  premier__1 = R.present([result1, loc[36]] as const);
   if (premier__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[29]);
   }
   else if (premier__1.tag === "Present") {
     arg = premier__1.value;
     premier = arg[0];
   }
   result__1 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2026, 7, 1) });
-  result1__1 = { enVigueur: result__1.enVigueur, debutSemestre: result__1.debutSemestre, finSemestre: result__1.finSemestre, tauxParticuliers: result__1.tauxParticuliers, tauxAutresCas: result__1.tauxAutresCas };
-  s2_2026__1 = R.present([result1__1, loc[34]] as const);
+  result1__1 = { enVigueur: result__1.enVigueur, arrete: result__1.arrete, debutSemestre: result__1.debutSemestre, finSemestre: result__1.finSemestre, tauxParticuliers: result__1.tauxParticuliers, tauxAutresCas: result__1.tauxAutresCas };
+  s2_2026__1 = R.present([result1__1, loc[37]] as const);
   if (s2_2026__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[30]);
   }
   else if (s2_2026__1.tag === "Present") {
     arg = s2_2026__1.value;
     s2_2026 = arg[0];
   }
   result__2 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2026, 12, 31) });
-  result1__2 = { enVigueur: result__2.enVigueur, debutSemestre: result__2.debutSemestre, finSemestre: result__2.finSemestre, tauxParticuliers: result__2.tauxParticuliers, tauxAutresCas: result__2.tauxAutresCas };
-  fin2026__1 = R.present([result1__2, loc[35]] as const);
+  result1__2 = { enVigueur: result__2.enVigueur, arrete: result__2.arrete, debutSemestre: result__2.debutSemestre, finSemestre: result__2.finSemestre, tauxParticuliers: result__2.tauxParticuliers, tauxAutresCas: result__2.tauxAutresCas };
+  fin2026__1 = R.present([result1__2, loc[38]] as const);
   if (fin2026__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[31]);
   }
   else if (fin2026__1.tag === "Present") {
     arg = fin2026__1.value;
     fin2026 = arg[0];
   }
   result__3 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2026, 6, 30) });
-  result1__3 = { enVigueur: result__3.enVigueur, debutSemestre: result__3.debutSemestre, finSemestre: result__3.finSemestre, tauxParticuliers: result__3.tauxParticuliers, tauxAutresCas: result__3.tauxAutresCas };
-  s1_2026__1 = R.present([result1__3, loc[36]] as const);
+  result1__3 = { enVigueur: result__3.enVigueur, arrete: result__3.arrete, debutSemestre: result__3.debutSemestre, finSemestre: result__3.finSemestre, tauxParticuliers: result__3.tauxParticuliers, tauxAutresCas: result__3.tauxAutresCas };
+  s1_2026__1 = R.present([result1__3, loc[39]] as const);
   if (s1_2026__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[32]);
   }
   else if (s1_2026__1.tag === "Present") {
     arg = s1_2026__1.value;
     s1_2026 = arg[0];
   }
   result__4 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2018, 12, 31) });
-  result1__4 = { enVigueur: result__4.enVigueur, debutSemestre: result__4.debutSemestre, finSemestre: result__4.finSemestre, tauxParticuliers: result__4.tauxParticuliers, tauxAutresCas: result__4.tauxAutresCas };
-  veille__1 = R.present([result1__4, loc[37]] as const);
+  result1__4 = { enVigueur: result__4.enVigueur, arrete: result__4.arrete, debutSemestre: result__4.debutSemestre, finSemestre: result__4.finSemestre, tauxParticuliers: result__4.tauxParticuliers, tauxAutresCas: result__4.tauxAutresCas };
+  veille__1 = R.present([result1__4, loc[40]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[33]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
     veille = arg[0];
   }
   result__5 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2027, 1, 1) });
-  result1__5 = { enVigueur: result__5.enVigueur, debutSemestre: result__5.debutSemestre, finSemestre: result__5.finSemestre, tauxParticuliers: result__5.tauxParticuliers, tauxAutresCas: result__5.tauxAutresCas };
-  nonTenu__1 = R.present([result1__5, loc[38]] as const);
+  result1__5 = { enVigueur: result__5.enVigueur, arrete: result__5.arrete, debutSemestre: result__5.debutSemestre, finSemestre: result__5.finSemestre, tauxParticuliers: result__5.tauxParticuliers, tauxAutresCas: result__5.tauxAutresCas };
+  nonTenu__1 = R.present([result1__5, loc[41]] as const);
   if (nonTenu__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[34]);
   }
   else if (nonTenu__1.tag === "Present") {
     arg = nonTenu__1.value;
     nonTenu = arg[0];
   }
   result__6 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2014, 12, 31) });
-  result1__6 = { enVigueur: result__6.enVigueur, debutSemestre: result__6.debutSemestre, finSemestre: result__6.finSemestre, tauxParticuliers: result__6.tauxParticuliers, tauxAutresCas: result__6.tauxAutresCas };
-  avant__1 = R.present([result1__6, loc[39]] as const);
+  result1__6 = { enVigueur: result__6.enVigueur, arrete: result__6.arrete, debutSemestre: result__6.debutSemestre, finSemestre: result__6.finSemestre, tauxParticuliers: result__6.tauxParticuliers, tauxAutresCas: result__6.tauxAutresCas };
+  avant__1 = R.present([result1__6, loc[42]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[35]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -641,51 +753,1036 @@ export function testTauxDeLInteretLegal(testTauxDeLInteretLegalIn: TestTauxDeLIn
   }
   if ((!premier.enVigueur)) {
     premier;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[43]);
   }
   if ((!((R.compareRat(premier.tauxParticuliers, R.Decimal.of("203/5000")) === 0) && (R.compareRat(premier.tauxAutresCas, R.Decimal.of("93/10000")) === 0)))) {
     premier;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!((R.compareRat(s2_2026.tauxParticuliers, R.Decimal.of("171/2500")) === 0) && (R.compareRat(s2_2026.tauxAutresCas, R.Decimal.of("11/400")) === 0)))) {
     s2_2026;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!(R.compareDate(s2_2026.debutSemestre, R.date(2026, 7, 1)) === 0))) {
     s2_2026;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[46]);
   }
   if ((!(R.compareDate(s2_2026.finSemestre, R.date(2026, 12, 31)) === 0))) {
     s2_2026;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(R.compareRat(fin2026.tauxAutresCas, R.Decimal.of("11/400")) === 0))) {
     fin2026;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!((R.compareRat(s1_2026.tauxParticuliers, R.Decimal.of("667/10000")) === 0) && (R.compareRat(s1_2026.tauxAutresCas, R.Decimal.of("131/5000")) === 0)))) {
     s1_2026;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!((R.compareRat(veille.tauxParticuliers, R.Decimal.of("9/250")) === 0) && (R.compareRat(veille.tauxAutresCas, R.Decimal.of("11/1250")) === 0)))) {
     veille;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[50]);
   }
   result__7 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2019, 1, 1) });
-  result1__7 = { enVigueur: result__7.enVigueur, debutSemestre: result__7.debutSemestre, finSemestre: result__7.finSemestre, tauxParticuliers: result__7.tauxParticuliers, tauxAutresCas: result__7.tauxAutresCas };
+  result1__7 = { enVigueur: result__7.enVigueur, arrete: result__7.arrete, debutSemestre: result__7.debutSemestre, finSemestre: result__7.finSemestre, tauxParticuliers: result__7.tauxParticuliers, tauxAutresCas: result__7.tauxAutresCas };
   if ((!(R.compareRat(result1__7.tauxAutresCas, R.Decimal.of("43/5000")) === 0))) {
     tauxDeLInteretLegal;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!((!nonTenu.enVigueur) && (R.compareRat(nonTenu.tauxAutresCas, R.Decimal.of("0")) === 0)))) {
     nonTenu;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(!avant.enVigueur))) {
     avant;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[53]);
   }
   return { premier: premier, s2_2026: s2_2026, fin2026: fin2026, s1_2026: s1_2026, veille: veille, nonTenu: nonTenu, avant: avant };
+}
+
+export function testArreteDuSemestre(testArreteDuSemestreIn: TestArreteDuSemestreIn): TestArreteDuSemestre {
+  let finS1_2024!: TauxDeLInteretLegal;
+  let result!: TauxDeLInteretLegal;
+  let result1!: TauxDeLInteretLegal;
+  let finS1_2024__1!: R.Option<readonly [TauxDeLInteretLegal, R.SourcePosition]>;
+  let arg!: readonly [TauxDeLInteretLegal, R.SourcePosition];
+  let debutS2_2024!: TauxDeLInteretLegal;
+  let result__1!: TauxDeLInteretLegal;
+  let result1__1!: TauxDeLInteretLegal;
+  let debutS2_2024__1!: R.Option<readonly [TauxDeLInteretLegal, R.SourcePosition]>;
+  let mars2026!: TauxDeLInteretLegal;
+  let result__2!: TauxDeLInteretLegal;
+  let result1__2!: TauxDeLInteretLegal;
+  let mars2026__1!: R.Option<readonly [TauxDeLInteretLegal, R.SourcePosition]>;
+  let testArreteDuSemestre__1!: boolean;
+  let testArreteDuSemestre1!: ArreteDuSemestre;
+  let testArreteDuSemestre__2!: boolean;
+  let testArreteDuSemestre2!: ArreteDuSemestre;
+  let testArreteDuSemestre__3!: boolean;
+  let testArreteDuSemestre3!: ArreteDuSemestre;
+  let testArreteDuSemestre__4!: boolean;
+  let result__3!: TauxDeLInteretLegal;
+  let result1__3!: TauxDeLInteretLegal;
+  let testArreteDuSemestre4!: ArreteDuSemestre;
+  let testArreteDuSemestre__5!: boolean;
+  let result__4!: TauxDeLInteretLegal;
+  let result1__4!: TauxDeLInteretLegal;
+  let testArreteDuSemestre5!: ArreteDuSemestre;
+  let testArreteDuSemestre__6!: boolean;
+  let result__5!: TauxDeLInteretLegal;
+  let result1__5!: TauxDeLInteretLegal;
+  let testArreteDuSemestre6!: ArreteDuSemestre;
+  let testArreteDuSemestre__7!: boolean;
+  let result__6!: TauxDeLInteretLegal;
+  let result1__6!: TauxDeLInteretLegal;
+  let testArreteDuSemestre7!: ArreteDuSemestre;
+  let testArreteDuSemestre__8!: boolean;
+  let result__7!: TauxDeLInteretLegal;
+  let result1__7!: TauxDeLInteretLegal;
+  let testArreteDuSemestre8!: ArreteDuSemestre;
+  let testArreteDuSemestre__9!: boolean;
+  let result__8!: TauxDeLInteretLegal;
+  let result1__8!: TauxDeLInteretLegal;
+  let testArreteDuSemestre9!: ArreteDuSemestre;
+  let testArreteDuSemestre__10!: boolean;
+  let result__9!: TauxDeLInteretLegal;
+  let result1__9!: TauxDeLInteretLegal;
+  let testArreteDuSemestre10!: ArreteDuSemestre;
+  let testArreteDuSemestre__11!: boolean;
+  let result__10!: TauxDeLInteretLegal;
+  let result1__10!: TauxDeLInteretLegal;
+  let testArreteDuSemestre11!: ArreteDuSemestre;
+  result = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2024, 6, 30) });
+  result1 = { enVigueur: result.enVigueur, arrete: result.arrete, debutSemestre: result.debutSemestre, finSemestre: result.finSemestre, tauxParticuliers: result.tauxParticuliers, tauxAutresCas: result.tauxAutresCas };
+  finS1_2024__1 = R.present([result1, loc[57]] as const);
+  if (finS1_2024__1.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (finS1_2024__1.tag === "Present") {
+    arg = finS1_2024__1.value;
+    finS1_2024 = arg[0];
+  }
+  result__1 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2024, 7, 1) });
+  result1__1 = { enVigueur: result__1.enVigueur, arrete: result__1.arrete, debutSemestre: result__1.debutSemestre, finSemestre: result__1.finSemestre, tauxParticuliers: result__1.tauxParticuliers, tauxAutresCas: result__1.tauxAutresCas };
+  debutS2_2024__1 = R.present([result1__1, loc[58]] as const);
+  if (debutS2_2024__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (debutS2_2024__1.tag === "Present") {
+    arg = debutS2_2024__1.value;
+    debutS2_2024 = arg[0];
+  }
+  result__2 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2026, 3, 1) });
+  result1__2 = { enVigueur: result__2.enVigueur, arrete: result__2.arrete, debutSemestre: result__2.debutSemestre, finSemestre: result__2.finSemestre, tauxParticuliers: result__2.tauxParticuliers, tauxAutresCas: result__2.tauxAutresCas };
+  mars2026__1 = R.present([result1__2, loc[59]] as const);
+  if (mars2026__1.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (mars2026__1.tag === "Present") {
+    arg = mars2026__1.value;
+    mars2026 = arg[0];
+  }
+  testArreteDuSemestre1 = finS1_2024.arrete;
+  if (testArreteDuSemestre1.tag === "AucunArrete") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__1 = true;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  else if (testArreteDuSemestre1.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__1 = false;
+  }
+  if ((!testArreteDuSemestre__1)) {
+    finS1_2024;
+    R.error("AssertionFailed", loc[60]);
+  }
+  testArreteDuSemestre2 = debutS2_2024.arrete;
+  if (testArreteDuSemestre2.tag === "AucunArrete") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__2 = true;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  else if (testArreteDuSemestre2.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__2 = false;
+  }
+  if ((!testArreteDuSemestre__2)) {
+    debutS2_2024;
+    R.error("AssertionFailed", loc[61]);
+  }
+  testArreteDuSemestre3 = mars2026.arrete;
+  if (testArreteDuSemestre3.tag === "AucunArrete") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__3 = true;
+  }
+  else if (testArreteDuSemestre3.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__3 = false;
+  }
+  if ((!testArreteDuSemestre__3)) {
+    mars2026;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if ((!(R.compareRat(mars2026.tauxAutresCas, R.Decimal.of("131/5000")) === 0))) {
+    mars2026;
+    R.error("AssertionFailed", loc[63]);
+  }
+  result__3 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2015, 1, 1) });
+  result1__3 = { enVigueur: result__3.enVigueur, arrete: result__3.arrete, debutSemestre: result__3.debutSemestre, finSemestre: result__3.finSemestre, tauxParticuliers: result__3.tauxParticuliers, tauxAutresCas: result__3.tauxAutresCas };
+  testArreteDuSemestre4 = result1__3.arrete;
+  if (testArreteDuSemestre4.tag === "AucunArrete") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__4 = true;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  else if (testArreteDuSemestre4.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__4 = false;
+  }
+  if ((!testArreteDuSemestre__4)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[64]);
+  }
+  result__4 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2018, 12, 31) });
+  result1__4 = { enVigueur: result__4.enVigueur, arrete: result__4.arrete, debutSemestre: result__4.debutSemestre, finSemestre: result__4.finSemestre, tauxParticuliers: result__4.tauxParticuliers, tauxAutresCas: result__4.tauxAutresCas };
+  testArreteDuSemestre5 = result1__4.arrete;
+  if (testArreteDuSemestre5.tag === "AucunArrete") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__5 = true;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  else if (testArreteDuSemestre5.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__5 = false;
+  }
+  if ((!testArreteDuSemestre__5)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[65]);
+  }
+  result__5 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2019, 1, 1) });
+  result1__5 = { enVigueur: result__5.enVigueur, arrete: result__5.arrete, debutSemestre: result__5.debutSemestre, finSemestre: result__5.finSemestre, tauxParticuliers: result__5.tauxParticuliers, tauxAutresCas: result__5.tauxAutresCas };
+  testArreteDuSemestre6 = result1__5.arrete;
+  if (testArreteDuSemestre6.tag === "AucunArrete") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__6 = true;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  else if (testArreteDuSemestre6.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__6 = false;
+  }
+  if ((!testArreteDuSemestre__6)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[66]);
+  }
+  result__6 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2026, 6, 30) });
+  result1__6 = { enVigueur: result__6.enVigueur, arrete: result__6.arrete, debutSemestre: result__6.debutSemestre, finSemestre: result__6.finSemestre, tauxParticuliers: result__6.tauxParticuliers, tauxAutresCas: result__6.tauxAutresCas };
+  testArreteDuSemestre7 = result1__6.arrete;
+  if (testArreteDuSemestre7.tag === "AucunArrete") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__7 = true;
+  }
+  else if (testArreteDuSemestre7.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__7 = false;
+  }
+  if ((!testArreteDuSemestre__7)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[67]);
+  }
+  result__7 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2026, 7, 1) });
+  result1__7 = { enVigueur: result__7.enVigueur, arrete: result__7.arrete, debutSemestre: result__7.debutSemestre, finSemestre: result__7.finSemestre, tauxParticuliers: result__7.tauxParticuliers, tauxAutresCas: result__7.tauxAutresCas };
+  testArreteDuSemestre8 = result1__7.arrete;
+  if (testArreteDuSemestre8.tag === "AucunArrete") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__8 = false;
+  }
+  else if (testArreteDuSemestre8.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__8 = true;
+  }
+  if ((!testArreteDuSemestre__8)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[68]);
+  }
+  result__8 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1__8 = { enVigueur: result__8.enVigueur, arrete: result__8.arrete, debutSemestre: result__8.debutSemestre, finSemestre: result__8.finSemestre, tauxParticuliers: result__8.tauxParticuliers, tauxAutresCas: result__8.tauxAutresCas };
+  testArreteDuSemestre9 = result1__8.arrete;
+  if (testArreteDuSemestre9.tag === "AucunArrete") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__9 = false;
+  }
+  else if (testArreteDuSemestre9.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__9 = true;
+  }
+  if ((!testArreteDuSemestre__9)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[69]);
+  }
+  result__9 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2027, 1, 1) });
+  result1__9 = { enVigueur: result__9.enVigueur, arrete: result__9.arrete, debutSemestre: result__9.debutSemestre, finSemestre: result__9.finSemestre, tauxParticuliers: result__9.tauxParticuliers, tauxAutresCas: result__9.tauxAutresCas };
+  testArreteDuSemestre10 = result1__9.arrete;
+  if (testArreteDuSemestre10.tag === "AucunArrete") {
+    testArreteDuSemestre__10 = true;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  else if (testArreteDuSemestre10.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__10 = false;
+  }
+  if ((!testArreteDuSemestre__10)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[70]);
+  }
+  result__10 = tauxDeLInteretLegal({ dateAppreciationIn: R.date(2014, 12, 31) });
+  result1__10 = { enVigueur: result__10.enVigueur, arrete: result__10.arrete, debutSemestre: result__10.debutSemestre, finSemestre: result__10.finSemestre, tauxParticuliers: result__10.tauxParticuliers, tauxAutresCas: result__10.tauxAutresCas };
+  testArreteDuSemestre11 = result1__10.arrete;
+  if (testArreteDuSemestre11.tag === "AucunArrete") {
+    testArreteDuSemestre__11 = true;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2014_12_23_964913_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2015_06_24_785042_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2015_12_23_691930_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2016_06_24_770232_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2016_12_29_735433_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2017_06_26_058592_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2017_12_28_336005_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2018_06_27_111972_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2018_12_21_883620_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2019_06_26_689341_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2019_12_23_667408_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2020_06_15_007291_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2020_12_21_738880_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2021_06_16_699419_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2021_12_26_571483_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2022_06_27_003556_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2022_12_26_829005_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2023_06_27_752803_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2023_12_21_659680_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2024_06_26_797659") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2024_12_17_793726_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2025_06_19_783186_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2025_12_15_165408_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  else if (testArreteDuSemestre11.tag === "Arrete2026_06_26_341315_1") {
+    testArreteDuSemestre__11 = false;
+  }
+  if ((!testArreteDuSemestre__11)) {
+    tauxDeLInteretLegal;
+    R.error("AssertionFailed", loc[71]);
+  }
+  return { finS1_2024: finS1_2024, debutS2_2024: debutS2_2024, mars2026: mars2026 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -694,9 +1791,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[23], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[26], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[23], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -709,144 +1806,251 @@ export const __tests: Record<string, () => unknown> = {
       testTauxDeLInteretLegal1;
       R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[2], testTauxDeLInteretLegal1.premier.arrete, R.inj("Arrete2014_12_23_964913_1", R.UNIT, 1)))) {
+      testTauxDeLInteretLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.premier.debutSemestre, R.date(2015, 1, 1)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[2], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.premier.finSemestre, R.date(2015, 6, 30)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.premier.tauxParticuliers, R.Decimal.of("203/5000")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.premier.tauxAutresCas, R.Decimal.of("93/10000")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDeLInteretLegal1.s2_2026.enVigueur === true))) {
       testTauxDeLInteretLegal1;
       R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[2], testTauxDeLInteretLegal1.s2_2026.arrete, R.inj("Arrete2026_06_26_341315_1", R.UNIT, 24)))) {
+      testTauxDeLInteretLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.s2_2026.debutSemestre, R.date(2026, 7, 1)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[2], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.s2_2026.finSemestre, R.date(2026, 12, 31)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.s2_2026.tauxParticuliers, R.Decimal.of("171/2500")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.s2_2026.tauxAutresCas, R.Decimal.of("11/400")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDeLInteretLegal1.fin2026.enVigueur === true))) {
       testTauxDeLInteretLegal1;
       R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[2], testTauxDeLInteretLegal1.fin2026.arrete, R.inj("Arrete2026_06_26_341315_1", R.UNIT, 24)))) {
+      testTauxDeLInteretLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.fin2026.debutSemestre, R.date(2026, 7, 1)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[2], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.fin2026.finSemestre, R.date(2026, 12, 31)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.fin2026.tauxParticuliers, R.Decimal.of("171/2500")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.fin2026.tauxAutresCas, R.Decimal.of("11/400")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDeLInteretLegal1.s1_2026.enVigueur === true))) {
       testTauxDeLInteretLegal1;
       R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[2], testTauxDeLInteretLegal1.s1_2026.arrete, R.inj("Arrete2025_12_15_165408_1", R.UNIT, 23)))) {
+      testTauxDeLInteretLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.s1_2026.debutSemestre, R.date(2026, 1, 1)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[2], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.s1_2026.finSemestre, R.date(2026, 6, 30)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.s1_2026.tauxParticuliers, R.Decimal.of("667/10000")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.s1_2026.tauxAutresCas, R.Decimal.of("131/5000")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDeLInteretLegal1.veille.enVigueur === true))) {
       testTauxDeLInteretLegal1;
       R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[2], testTauxDeLInteretLegal1.veille.arrete, R.inj("Arrete2018_06_27_111972_1", R.UNIT, 8)))) {
+      testTauxDeLInteretLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.veille.debutSemestre, R.date(2018, 7, 1)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[2], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.veille.finSemestre, R.date(2018, 12, 31)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.veille.tauxParticuliers, R.Decimal.of("9/250")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.veille.tauxAutresCas, R.Decimal.of("11/1250")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDeLInteretLegal1.nonTenu.enVigueur === false))) {
       testTauxDeLInteretLegal1;
       R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[2], testTauxDeLInteretLegal1.nonTenu.arrete, R.inj("AucunArrete", R.UNIT, 0)))) {
+      testTauxDeLInteretLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.nonTenu.debutSemestre, R.date(2027, 1, 1)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[2], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.nonTenu.finSemestre, R.date(2027, 1, 1)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.nonTenu.tauxParticuliers, R.Decimal.of("0")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.nonTenu.tauxAutresCas, R.Decimal.of("0")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTauxDeLInteretLegal1.avant.enVigueur === false))) {
       testTauxDeLInteretLegal1;
       R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[2], testTauxDeLInteretLegal1.avant.arrete, R.inj("AucunArrete", R.UNIT, 0)))) {
+      testTauxDeLInteretLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.avant.debutSemestre, R.date(2014, 12, 31)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[2], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testTauxDeLInteretLegal1.avant.finSemestre, R.date(2014, 12, 31)) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[3], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.avant.tauxParticuliers, R.Decimal.of("0")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTauxDeLInteretLegal1.avant.tauxAutresCas, R.Decimal.of("0")) === 0))) {
       testTauxDeLInteretLegal1;
-      R.error("AssertionFailed", loc[5], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
     }
     testTauxDeLInteretLegalTest = testTauxDeLInteretLegal1;
     return testTauxDeLInteretLegalTest;
+  },
+  "TestArrêtéDuSemestre": () => {
+    let testArreteDuSemestre1!: TestArreteDuSemestre;
+    let testArreteDuSemestreTest!: TestArreteDuSemestre;
+    testArreteDuSemestre1 = testArreteDuSemestre({  });
+    if ((!(testArreteDuSemestre1.finS1_2024.enVigueur === true))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testArreteDuSemestre1.finS1_2024.arrete, R.inj("Arrete2023_12_21_659680_1", R.UNIT, 19)))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testArreteDuSemestre1.finS1_2024.debutSemestre, R.date(2024, 1, 1)) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testArreteDuSemestre1.finS1_2024.finSemestre, R.date(2024, 6, 30)) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArreteDuSemestre1.finS1_2024.tauxParticuliers, R.Decimal.of("801/10000")) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArreteDuSemestre1.finS1_2024.tauxAutresCas, R.Decimal.of("507/10000")) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArreteDuSemestre1.debutS2_2024.enVigueur === true))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testArreteDuSemestre1.debutS2_2024.arrete, R.inj("Arrete2024_06_26_797659", R.UNIT, 20)))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testArreteDuSemestre1.debutS2_2024.debutSemestre, R.date(2024, 7, 1)) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testArreteDuSemestre1.debutS2_2024.finSemestre, R.date(2024, 12, 31)) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArreteDuSemestre1.debutS2_2024.tauxParticuliers, R.Decimal.of("51/625")) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArreteDuSemestre1.debutS2_2024.tauxAutresCas, R.Decimal.of("123/2500")) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testArreteDuSemestre1.mars2026.enVigueur === true))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[1], "Automatic test for en_vigueur: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testArreteDuSemestre1.mars2026.arrete, R.inj("Arrete2025_12_15_165408_1", R.UNIT, 23)))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[2], "Automatic test for arrêté: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testArreteDuSemestre1.mars2026.debutSemestre, R.date(2026, 1, 1)) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[3], "Automatic test for début_semestre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testArreteDuSemestre1.mars2026.finSemestre, R.date(2026, 6, 30)) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[4], "Automatic test for fin_semestre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArreteDuSemestre1.mars2026.tauxParticuliers, R.Decimal.of("667/10000")) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux_particuliers: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testArreteDuSemestre1.mars2026.tauxAutresCas, R.Decimal.of("131/5000")) === 0))) {
+      testArreteDuSemestre1;
+      R.error("AssertionFailed", loc[6], "Automatic test for taux_autres_cas: inconsistency between interpreter and runtime detected");
+    }
+    testArreteDuSemestreTest = testArreteDuSemestre1;
+    return testArreteDuSemestreTest;
   },
 }
 

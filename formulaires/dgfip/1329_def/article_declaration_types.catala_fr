@@ -1,0 +1,69 @@
+> Module Cvae1329def_declaration_types
+
+## Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, types des millésimes
+
+Les énumérations et les structures de cette partie du formulaire, les mêmes
+pour chaque millésime tenu (2024 et 2025) : chaque module de millésime
+(Cvae1329def_2024_declaration, Cvae1329def_2025_declaration) les prend ici, de sorte
+qu'un champ d'application qui choisit le millésime (module de la partie, à
+côté de celui-ci) donne les mêmes types pour chacun.
+Les millésimes ont les mêmes cases ; seule la nature des cases L1 à L4
+diffère (frais de gestion en 2024, contribution complémentaire en 2025).
+
+```catala-metadata
+# Les cases de la déclaration, par leur lettre, dans l'ordre du formulaire.
+déclaration énumération CaseDuFormulaire:
+  -- Y
+  -- Z
+  -- A1
+  -- A2
+  -- A3
+  -- B
+  -- C
+  -- D0
+  -- D
+  -- E
+  -- F
+  -- G
+  -- H
+  -- I1
+  -- I2
+  -- I3
+  -- I4
+  -- J0
+  -- J1
+  -- J2
+  -- J3
+  -- J4
+  # Imprimée « KO ».
+  -- K0
+  -- K
+  -- L1
+  -- L2
+  -- L3
+  -- L4
+  -- M
+  -- N
+  -- O
+
+# Ce qu'une case porte.
+déclaration énumération NatureDeLaCase:
+  # Un montant.
+  -- Montant
+  # Un taux, en pourcentage (case B).
+  -- Taux
+  # Une case à cocher.
+  -- CaseÀCocher
+  # Un « CADRE RÉSERVÉ » : rien n'y est saisi.
+  -- CadreRéservé
+  # Un cadre « FRAIS DE GESTION » où « Aucun montant ne doit être
+  # mentionné ».
+  -- FraisDeGestion
+
+déclaration structure CaseDeLaDéclaration:
+  donnée case_du_formulaire contenu CaseDuFormulaire
+  # Le numéro imprimé de la ligne (1 pour « 01 ») ; Absent pour une case
+  # sans numéro.
+  donnée ligne contenu optionnel de entier
+  donnée nature contenu NatureDeLaCase
+```

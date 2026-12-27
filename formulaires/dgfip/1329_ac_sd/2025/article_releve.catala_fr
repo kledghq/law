@@ -1,5 +1,7 @@
 > Module Cvae1329ac_2025_releve
 
+> Usage de Cvae1329ac_releve_types
+
 ## Formulaire n° 1329-AC-SD 2025, relevé : Relevé d’acompte
 
 _Cerfa n° 14044*16, notice n° 51533#15, impots.gouv.fr, retrieved 2026-12-13: 1329-ac-sd_5113.pdf, pages 1 à 3; 1329-ac-sd_5114.pdf, pages 1 à 10._
@@ -1576,6 +1578,48 @@ champ d'application LignesDuRelevé:
   définition ligne_18 égal à relevé.cadre_p
 ```
 
+### Cases du relevé
+
+Le champ d'application CasesDuRelevé donne les cases du relevé, par leur lettre,
+dans l'ordre du formulaire ci-dessus, avec le numéro de leur ligne quand
+elle en a un et ce que chacune porte : un montant, le taux de la case B,
+une case à cocher, un cadre réservé.
+
+```catala-metadata
+déclaration champ d'application CasesDuRelevé:
+  résultat cases contenu liste de Cvae1329ac_releve_types.CaseDuRelevé
+```
+
+```catala
+champ d'application CasesDuRelevé:
+  définition cases égal à [
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: AcompteDeJuin -- ligne: Absent -- nature: CaseÀCocher };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: AcompteDeSeptembre -- ligne: Absent -- nature: CaseÀCocher };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: Z -- ligne: Présent contenu 19 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: A1 -- ligne: Présent contenu 1 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: A2 -- ligne: Présent contenu 2 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: A3 -- ligne: Présent contenu 3 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: B -- ligne: Présent contenu 4 -- nature: Taux };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: C -- ligne: Présent contenu 5 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: D0 -- ligne: Absent -- nature: CaseÀCocher };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: D -- ligne: Présent contenu 6 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: E -- ligne: Présent contenu 7 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: F -- ligne: Présent contenu 8 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: G -- ligne: Présent contenu 9 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: H -- ligne: Présent contenu 10 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: I -- ligne: Présent contenu 11 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: J -- ligne: Présent contenu 12 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: K -- ligne: Présent contenu 13 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: L -- ligne: Présent contenu 14 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: M0 -- ligne: Absent -- nature: CaseÀCocher };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: M -- ligne: Présent contenu 15 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: N0 -- ligne: Absent -- nature: CadreRéservé };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: N -- ligne: Présent contenu 16 -- nature: CadreRéservé };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: O -- ligne: Présent contenu 17 -- nature: Montant };
+    Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: P -- ligne: Présent contenu 18 -- nature: Montant }
+  ]
+```
+
 ### Tests
 
 ```catala
@@ -1844,4 +1888,22 @@ champ d'application TestLignesDuRelevé:
   assertion grand.ligne_03 = 0 €
   assertion grand.ligne_05 = 30 000 001 €
   assertion grand.ligne_06 = 51 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDuRelevé:
+  résultat r contenu CasesDuRelevé
+
+champ d'application TestCasesDuRelevé:
+  définition r égal à résultat de CasesDuRelevé
+  assertion nombre de r.cases = 24
+  assertion existe c parmi r.cases tel que
+    c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: AcompteDeJuin -- ligne: Absent -- nature: CaseÀCocher }
+  assertion existe c parmi r.cases tel que
+    c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: O -- ligne: Présent contenu 17 -- nature: Montant }
+  assertion existe c parmi r.cases tel que
+    c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: Z -- ligne: Présent contenu 19 -- nature: Montant }
+  assertion existe c parmi r.cases tel que
+    c = Cvae1329ac_releve_types.CaseDuRelevé { -- case_du_formulaire: J -- ligne: Présent contenu 12 -- nature: Montant }
 ```

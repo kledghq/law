@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import * as Ccom_l441_10 from '../../src/modules/Ccom_l441_10.js'
 import * as Cgi_39 from '../../src/modules/Cgi_39.js'
 import * as Monetaire_et_financier_l313_2 from '../../src/modules/Monetaire_et_financier_l313_2.js'
+import * as Modules from '../../src/modules.js'
 import { absent, date, decimal, int, isoDate, percentOf, present, textInForce } from '../../src/valeurs.js'
 
 const on = (day: string) => ({ dateAppreciationIn: date(day) })
@@ -42,6 +43,19 @@ describe('legalInterestRate (CMF L313-2, semester arrêtés)', () => {
   it('reads the 2023-H2 arrêté on 1 July 2023 (before its correction) and the 2022-H2 one before its publication', () => {
     expect(percentOf(legal('2023-07-01').tauxAutresCas)).toBe(4.22)
     expect(percentOf(legal('2022-07-01').tauxAutresCas)).toBe(0.77)
+  })
+
+  it('names the arrêté applied, whose module holds its text (the tag is the module name without its underscore after Arrete and its trailing one)', () => {
+    const r = legal('2026-03-01')
+    expect(r.arrete.tag).toBe('Arrete2025_12_15_165408_1')
+    expect(legal('2024-07-01').arrete.tag).toBe('Arrete2024_06_26_797659')
+    expect(legal('2027-01-01').arrete.tag).toBe('AucunArrete')
+    for (const [start] of ARRETES) {
+      const tag = legal(start).arrete.tag
+      const name = Object.keys(Modules).find((n) => n.replace(/^Arrete_/, 'Arrete').replace(/_$/, '') === tag) as keyof typeof Modules
+      const module = Modules[name] as { versions: Record<string, { url: string | null }> }
+      expect(Object.values(module.versions)[0]?.url).toMatch(/^https:\/\/www\.legifrance\.gouv\.fr\//)
+    }
   })
 })
 

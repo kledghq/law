@@ -1,5 +1,7 @@
 > Module Cvae1329def_2025_declaration
 
+> Usage de Cvae1329def_declaration_types
+
 ## Formulaire n° 1329-DEF 2025, déclaration : Liquidation et régularisation
 
 _Cerfa n° 14357*16, notice n° 51516#16, impots.gouv.fr, retrieved 2026-12-12: 1329-def_5225.pdf, pages 1 à 3; 1329-def_5417.pdf, pages 1 à 12._
@@ -1735,6 +1737,55 @@ champ d'application LignesDeLaDéclaration:
   définition ligne_26 égal à liquidation.cadre_o
 ```
 
+### Cases de la déclaration
+
+Le champ d'application CasesDeLaDéclaration donne les cases de la déclaration, par leur lettre,
+dans l'ordre du formulaire ci-dessus, avec le numéro de leur ligne quand
+elle en a un et ce que chacune porte : un montant, le taux de la case B,
+une case à cocher, un cadre réservé.
+
+```catala-metadata
+déclaration champ d'application CasesDeLaDéclaration:
+  résultat cases contenu liste de Cvae1329def_declaration_types.CaseDeLaDéclaration
+```
+
+```catala
+champ d'application CasesDeLaDéclaration:
+  définition cases égal à [
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: Y -- ligne: Présent contenu 27 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: Z -- ligne: Présent contenu 28 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: A1 -- ligne: Présent contenu 1 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: A2 -- ligne: Présent contenu 2 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: A3 -- ligne: Présent contenu 3 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: B -- ligne: Présent contenu 4 -- nature: Taux };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: C -- ligne: Présent contenu 5 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: D0 -- ligne: Absent -- nature: CaseÀCocher };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: D -- ligne: Présent contenu 6 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: E -- ligne: Présent contenu 7 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: F -- ligne: Présent contenu 8 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: G -- ligne: Présent contenu 9 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: H -- ligne: Présent contenu 10 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: I1 -- ligne: Présent contenu 11 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: I2 -- ligne: Présent contenu 12 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: I3 -- ligne: Présent contenu 13 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: I4 -- ligne: Présent contenu 14 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: J0 -- ligne: Absent -- nature: CaseÀCocher };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: J1 -- ligne: Présent contenu 15 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: J2 -- ligne: Présent contenu 16 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: J3 -- ligne: Présent contenu 17 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: J4 -- ligne: Présent contenu 18 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: K0 -- ligne: Absent -- nature: CadreRéservé };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: K -- ligne: Présent contenu 19 -- nature: CadreRéservé };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: L1 -- ligne: Présent contenu 20 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: L2 -- ligne: Présent contenu 21 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: L3 -- ligne: Présent contenu 22 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: L4 -- ligne: Présent contenu 23 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: M -- ligne: Présent contenu 24 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: N -- ligne: Présent contenu 25 -- nature: Montant };
+    Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: O -- ligne: Présent contenu 26 -- nature: Montant }
+  ]
+```
+
 ### Tests
 
 ```catala
@@ -1916,4 +1967,20 @@ champ d'application TestLignesDeLaDéclaration:
   assertion grand.ligne_03 = 0 €
   assertion grand.ligne_05 = 30 000 001 €
   assertion grand.ligne_06 = 51 000 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCasesDeLaDéclaration:
+  résultat r contenu CasesDeLaDéclaration
+
+champ d'application TestCasesDeLaDéclaration:
+  définition r égal à résultat de CasesDeLaDéclaration
+  assertion nombre de r.cases = 31
+  assertion existe c parmi r.cases tel que
+    c = Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: J0 -- ligne: Absent -- nature: CaseÀCocher }
+  assertion existe c parmi r.cases tel que
+    c = Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: L1 -- ligne: Présent contenu 20 -- nature: Montant }
+  assertion existe c parmi r.cases tel que
+    c = Cvae1329def_declaration_types.CaseDeLaDéclaration { -- case_du_formulaire: Z -- ligne: Présent contenu 28 -- nature: Montant }
 ```
