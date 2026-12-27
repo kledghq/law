@@ -1,0 +1,147 @@
+> Module Cibs_l172_3
+
+## Code des impositions sur les biens et services, article L172-3
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VII : PAIEMENT DE L'IMPÔT ; Chapitre II : ACOMPTES_
+
+**Bornes des acomptes fixés par décret.** Les décrets déterminent, pour
+chaque imposition, les redevables, les échéances, le nombre et le calcul des
+acomptes ; l'article les borne. Le champ BornesDesAcomptes donne, pour une
+imposition, la première échéance qu'un décret peut fixer (le premier jour de
+l'année civile qui précède la déclaration, puis, à compter du 16 février
+2025, la constatation de l'imposition) et le nombre maximal d'acomptes
+(douze). Le jour de référence (déclaration ou constatation) est une entrée ;
+les acomptes de chaque imposition sont dans le décret qui les fixe. Avant le
+1er janvier 2022, pas de règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl1723_2022_01_01
+  -- Cibsl1723_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BornesDesAcomptes:
+  entrée date_appréciation contenu date
+  # Jour de la déclaration (rédaction de 2022), puis de la constatation
+  # (rédaction de 2025) de l'imposition dont les acomptes sont versés.
+  entrée jour_de_référence contenu date
+  interne texte contenu Texte
+  résultat première_échéance_possible contenu date
+  résultat nombre_maximal_d_acomptes contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl1723_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cibsl1723_2025_02_16
+
+champ d'application BornesDesAcomptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version du 2022-01-01 au 2025-02-16 | LEGIARTI000044604057
+
+Des décrets déterminent, pour chaque imposition :
+
+1° Les catégories de redevables concernés ;
+
+2° Les échéances des acomptes, qui ne peuvent être antérieures au premier jour
+de l'année civile qui précède la déclaration ;
+
+3° Le nombre des acomptes, qui ne peut excéder douze ;
+
+4° Les règles de détermination des acomptes et, le cas échéant, les conditions
+dans lesquelles les redevables peuvent y déroger.
+
+```catala
+champ d'application BornesDesAcomptes:
+  # 2° : pas avant « le premier jour de l'année civile qui précède la
+  # déclaration ».
+  définition première_échéance_possible
+  sous condition texte sous forme Cibsl1723_2022_01_01
+  conséquence égal à
+    Date.premier_jour_de_l_année de (jour_de_référence - 1 an)
+  # 3° : « ne peut excéder douze ».
+  définition nombre_maximal_d_acomptes
+  sous condition texte sous forme Cibsl1723_2022_01_01
+  conséquence égal à 12
+```
+
+### Version à compter du 2025-02-16 | LEGIARTI000051214399
+
+Des décrets déterminent, pour chaque imposition :
+
+1° Les catégories de redevables concernés ;
+
+2° Les échéances des acomptes, qui ne peuvent être antérieures au premier jour
+de l'année civile qui précède la constatation ;
+
+3° Le nombre des acomptes, qui ne peut excéder douze ;
+
+4° Les règles de détermination des acomptes et, le cas échéant, les conditions
+dans lesquelles les redevables peuvent y déroger.
+
+```catala
+champ d'application BornesDesAcomptes:
+  # 2° : « qui précède la constatation ».
+  définition première_échéance_possible
+  sous condition texte sous forme Cibsl1723_2025_02_16
+  conséquence égal à
+    Date.premier_jour_de_l_année de (jour_de_référence - 1 an)
+  définition nombre_maximal_d_acomptes
+  sous condition texte sous forme Cibsl1723_2025_02_16
+  conséquence égal à 12
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBornes:
+  résultat veille contenu BornesDesAcomptes
+  résultat depuis contenu BornesDesAcomptes
+
+champ d'application TestBornes:
+  # Une imposition déclarée en mai 2025 : acomptes au plus tôt le 1er
+  # janvier 2024, douze au plus.
+  définition veille égal à résultat de BornesDesAcomptes avec {
+    -- date_appréciation: |2025-02-15| -- jour_de_référence: |2025-05-05| }
+  définition depuis égal à résultat de BornesDesAcomptes avec {
+    -- date_appréciation: |2025-02-16| -- jour_de_référence: |2026-01-01| }
+  assertion veille.première_échéance_possible = |2024-01-01|
+  assertion veille.nombre_maximal_d_acomptes = 12
+  assertion depuis.première_échéance_possible = |2025-01-01|
+  assertion depuis.nombre_maximal_d_acomptes = 12
+  assertion (résultat de TexteApplicable avec
+    { -- date_appréciation: |2025-02-16| }).texte sous forme Cibsl1723_2025_02_16
+```
