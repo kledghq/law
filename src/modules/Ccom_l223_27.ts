@@ -20,6 +20,36 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Ccoml22327_2000_09_21": {
+    "source": "LEGIARTI000006223180",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006223180",
+    "from": "2000-09-21",
+    "to": "2003-01-04"
+  },
+  "Ccoml22327_2003_01_04": {
+    "source": "LEGIARTI000006223181",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006223181",
+    "from": "2003-01-04",
+    "to": "2004-03-27"
+  },
+  "Ccoml22327_2004_03_27": {
+    "source": "LEGIARTI000006223182",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006223182",
+    "from": "2004-03-27",
+    "to": "2008-08-06"
+  },
+  "Ccoml22327_2008_08_06": {
+    "source": "LEGIARTI000019291712",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000019291712",
+    "from": "2008-08-06",
+    "to": "2012-03-24"
+  },
+  "Ccoml22327_2012_03_24": {
+    "source": "LEGIARTI000025576507",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025576507",
+    "from": "2012-03-24",
+    "to": "2017-05-06"
+  },
   "Ccoml22327_2017_05_06": {
     "source": "LEGIARTI000034584094",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034584094",
