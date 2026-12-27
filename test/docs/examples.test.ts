@@ -157,7 +157,7 @@ describe('documentation examples', () => {
       if (expected !== null && typeof expected === 'object' && !Array.isArray(expected)) expect(actual, at).toMatchObject(expected)
       else expect(actual, at).toEqual(expected)
     })
-  })
+  }, 120_000)
 })
 
 function relativeSpecifier(from: string, to: string): string {

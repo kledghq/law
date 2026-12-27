@@ -122,7 +122,7 @@ and the module says so in one of three ways:
 - `texteApplicable` answers `AucunTexte`, and `textInForce` gives `null`;
 - a scope that picks among several texts (a rate fixed by arrêté, the SMIC,
   the plafond de la sécurité sociale) has a result `applicable` or
-  `enVigueur`, false that day, and its amounts are zero;
+  `enVigueur`, false that day: its other results are then not a rule;
 - the other scopes throw a `CatalaError` of kind `NoValue`: no definition
   applies.
 

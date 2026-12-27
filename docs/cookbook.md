@@ -60,9 +60,9 @@ length of the exercice.
 
 ## IS instalment, form 2571
 
-The relevé d'acompte computes each line from the profit of the last
-exercice: A01 at 25 %, A02 at 15 %, the imputations, and the social
-contribution (B01, from 763 000 € of tax).
+The relevé d'acompte computes each line of the instalment from the profit
+of the reference exercice: A01 on the profit at the normal rate, A02 on the
+profit at the reduced rate, then the imputations (A17) and the amount to pay.
 
 ```ts
 import { releveDAcompte } from '@kledg/law/Acompte2571_releve'
@@ -130,10 +130,11 @@ const y2027 = onDay('2027-06-30')
 y2027.code.tag // => 'CodeDesImpositionsSurLesBiensEtServices'
 y2027.franchisee // => true
 y2027.dispenseDuPaiement // => true
-```
 
-Before 1 March 2025 neither text of the franchise is held: `code` is
-`AucunCode` and the module gives no ceiling of its own.
+// Before 1 March 2025 neither text is held: no code, no ceiling.
+onDay('2025-02-28').code.tag // => 'AucunCode'
+cents(onDay('2025-02-28').plafondPrincipal.anneeCivilePrecedente) // => 0
+```
 
 ## VAT rates of a day
 
