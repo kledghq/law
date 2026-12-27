@@ -4,6 +4,10 @@
 
 > Usage de Cvae1329def_2025_declaration
 
+> Usage de Cgi_1600
+
+> Usage de Loi_2025_127_62
+
 ## Formulaire n° 1329-DEF, déclaration : Liquidation et régularisation, par millésime
 
 Les champs d'application de cette partie du formulaire, pour le millésime
@@ -12,6 +16,13 @@ donné : 2024 ou 2025, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+
+Liquidation donne aussi les taux que chaque millésime imprime aux cadres J1
+(taux_taxe_additionnelle) et L1 (taux_contribution_complémentaire, Absent
+pour le millésime 2024, dont les cadres L sont des frais de gestion). Les
+tests les comparent aux taux des textes de l'année de la CVAE : CGI,
+art. 1600, III, 1 (Cgi_1600, TaxeAdditionnelleCvae) et loi n° 2025-127,
+art. 62, V, D (Loi_2025_127_62, ContributionComplémentaire).
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -63,6 +74,8 @@ déclaration champ d'application Liquidation:
   résultat cadre_o contenu argent
   résultat ligne_27 contenu argent
   résultat ligne_28 contenu argent
+  résultat taux_taxe_additionnelle contenu décimal
+  résultat taux_contribution_complémentaire contenu optionnel de décimal
 ```
 
 ```catala
@@ -253,6 +266,20 @@ champ d'application Liquidation:
     -- Absent:
       selon champ_2025 sous forme
       -- Présent contenu r: r.ligne_28
+      -- Absent: impossible
+  définition taux_taxe_additionnelle égal à
+    selon champ_2024 sous forme
+    -- Présent contenu r: r.taux_taxe_additionnelle
+    -- Absent:
+      selon champ_2025 sous forme
+      -- Présent contenu r: r.taux_taxe_additionnelle
+      -- Absent: impossible
+  définition taux_contribution_complémentaire égal à
+    selon champ_2024 sous forme
+    -- Présent contenu r: Absent
+    -- Absent:
+      selon champ_2025 sous forme
+      -- Présent contenu r: Présent contenu (r.taux_contribution_complémentaire)
       -- Absent: impossible
 ```
 
@@ -656,6 +683,10 @@ champ d'application TestLiquidation:
   assertion d_2025.cadre_o = m_2025.cadre_o
   assertion d_2025.ligne_27 = m_2025.ligne_27
   assertion d_2025.ligne_28 = m_2025.ligne_28
+  assertion d_2025.taux_taxe_additionnelle = m_2025.taux_taxe_additionnelle
+  assertion d_2025.taux_contribution_complémentaire = Présent contenu m_2025.taux_contribution_complémentaire
+  assertion d_2024.taux_taxe_additionnelle = m_2024.taux_taxe_additionnelle
+  assertion d_2024.taux_contribution_complémentaire = Absent
 ```
 
 ```catala
@@ -783,4 +814,64 @@ champ d'application TestLignesDeLaDéclaration:
   assertion d_2025.ligne_24 = m_2025.ligne_24
   assertion d_2025.ligne_25 = m_2025.ligne_25
   assertion d_2025.ligne_26 = m_2025.ligne_26
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxDesTextes:
+  résultat d_2024 contenu Liquidation
+  résultat d_2025 contenu Liquidation
+  résultat cgi_2024 contenu Cgi_1600.TaxeAdditionnelleCvae
+  résultat cgi_2025 contenu Cgi_1600.TaxeAdditionnelleCvae
+  résultat loi_2025 contenu Loi_2025_127_62.ContributionComplémentaire
+
+champ d'application TestTauxDesTextes:
+  # Les taux imprimés sont ceux des textes pour l'année de la CVAE : 9,23 %
+  # pour 2024, 13,84 % et 47,4 % pour 2025 (Cgi_1600 donne le taux en
+  # pourcentage : 9,23 vaut 9,23 %).
+  définition d_2024 égal à résultat de Liquidation avec {
+    -- millésime: 2024
+    -- chiffre_d_affaires_a1: 0 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 0 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- acomptes_cvae: 0 €
+    -- acomptes_taxe_additionnelle: 0 €
+    -- acompte_contribution_complémentaire: 0 €
+    -- case_j0: faux
+  }
+  définition d_2025 égal à résultat de Liquidation avec {
+    -- millésime: 2025
+    -- chiffre_d_affaires_a1: 0 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 0 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- acomptes_cvae: 0 €
+    -- acomptes_taxe_additionnelle: 0 €
+    -- acompte_contribution_complémentaire: 0 €
+    -- case_j0: faux
+  }
+  définition cgi_2024 égal à résultat de Cgi_1600.TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2024-01-01| -- cotisation: 0 € }
+  définition cgi_2025 égal à résultat de Cgi_1600.TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2025-01-01| -- cotisation: 0 € }
+  définition loi_2025 égal à résultat de Loi_2025_127_62.ContributionComplémentaire avec {
+    -- date_appréciation: |2026-05-05| -- année_cotisation: 2025 -- cotisation: 0 € }
+  assertion d_2024.taux_taxe_additionnelle = 9,23 %
+  assertion d_2024.taux_taxe_additionnelle * 100,0 = cgi_2024.taux
+  assertion d_2024.taux_contribution_complémentaire = Absent
+  assertion d_2025.taux_taxe_additionnelle = 13,84 %
+  assertion d_2025.taux_taxe_additionnelle * 100,0 = cgi_2025.taux
+  assertion d_2025.taux_contribution_complémentaire = Présent contenu 47,4 %
+  assertion d_2025.taux_contribution_complémentaire = Présent contenu loi_2025.taux
 ```

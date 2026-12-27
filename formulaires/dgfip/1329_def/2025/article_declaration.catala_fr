@@ -21,6 +21,8 @@ plus proche :
   63 € (CGI, art. 1586 septies) ; I3 solde, I4 excédent ;
 - J1, taxe additionnelle (I1 × 13,84 %, sauf case J0), J3, J4 ;
 - L1, contribution complémentaire temporaire (I1 × 47,4 %), L3, L4 ;
+- les taux imprimés aux cadres J1 et L1, en résultat
+  (taux_taxe_additionnelle, taux_contribution_complémentaire) ;
 - M, N, O, puis ligne 27 (25 − 26) ou ligne 28 (26 − 25).
 
 La valeur ajoutée, les exonérations, la réduction supplémentaire et les
@@ -74,6 +76,9 @@ déclaration champ d'application Liquidation:
   résultat cadre_o contenu argent
   résultat ligne_27 contenu argent
   résultat ligne_28 contenu argent
+  # Les taux que les cadres J1 et L1 impriment (13,84 % : 0,1384).
+  résultat taux_taxe_additionnelle contenu décimal
+  résultat taux_contribution_complémentaire contenu décimal
 ```
 
 ### Formulaire
@@ -1577,14 +1582,16 @@ champ d'application Liquidation:
   définition cadre_i4 égal à positif de (cadre_i2 - cadre_i1)
 
   # « Taxe additionnelle due (I1 x 13,84 %) »
+  définition taux_taxe_additionnelle égal à 13,84 %
   définition cadre_j1 égal à
-    si case_j0 alors 0 € sinon arrondi de (cadre_i1 * 13,84 %)
+    si case_j0 alors 0 € sinon arrondi de (cadre_i1 * taux_taxe_additionnelle)
   définition cadre_j2 égal à (arrondi de acomptes_taxe_additionnelle)
   définition cadre_j3 égal à positif de (cadre_j1 - cadre_j2)
   définition cadre_j4 égal à positif de (cadre_j2 - cadre_j1)
 
   # « Contribution complémentaire due (I1 x 47,4 %) »
-  définition cadre_l1 égal à arrondi de (cadre_i1 * 47,4 %)
+  définition taux_contribution_complémentaire égal à 47,4 %
+  définition cadre_l1 égal à arrondi de (cadre_i1 * taux_contribution_complémentaire)
   définition cadre_l2 égal à (arrondi de acompte_contribution_complémentaire)
   définition cadre_l3 égal à positif de (cadre_l1 - cadre_l2)
   définition cadre_l4 égal à positif de (cadre_l2 - cadre_l1)
@@ -1818,6 +1825,8 @@ champ d'application TestFranchise:
   # 64 € x 13,84 % = 8,86 € ; 64 € x 47,4 % = 30,34 €.
   assertion au_dessus.cadre_j1 = 9 €
   assertion au_dessus.cadre_l1 = 30 €
+  assertion au_dessus.taux_taxe_additionnelle = 13,84 %
+  assertion au_dessus.taux_contribution_complémentaire = 47,4 %
   assertion au_dessus.ligne_27 = 103 €
 
 #[test]
