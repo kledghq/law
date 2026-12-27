@@ -18,6 +18,9 @@ const franchise293B = (day: string, previous = small, current = small, waived = 
     renonciationIn: waived,
     chiffreAffairesAnneePrecedenteIn: previous,
     chiffreAffairesAnneeEnCoursIn: current,
+    chiffreAffairesPenultiemeAnneeIn: turnover(0),
+    activiteOcculteIn: false,
+    outreMerIn: false,
     debutActiviteIn: absent,
   })
 
@@ -51,8 +54,11 @@ describe('franchise en base: no VAT paid (CGI art. 293 B, I; CIBS L233-21)', () 
     const e = Cibs_l233_21.operationFranchisee({ dateAppreciationIn: date('2027-01-01'), soumiseALaFranchiseFrancaiseIn: r.franchisee })
     expect(e.exonerationDerogatoire).toBe(true)
   })
-  it('has no rule the day before 293 B', () => {
-    expect(textInForce(Cgi_293_b, '2025-02-28')).toBeNull()
+  it('waives it under the versions from 5 May 2017, and has no rule before', () => {
+    expect(textInForce(Cgi_293_b, '2025-02-28')?.version).toBe('Cgi293b_2025_01_01')
+    expect(franchise293B('2019-01-01').dispenseDuPaiement).toBe(true)
+    expect(franchise293B('2024-12-31', small, big).dispenseDuPaiement).toBe(false)
+    expect(textInForce(Cgi_293_b, '2017-05-04')).toBeNull()
     expect(textInForce(Cibs_l233_3, '2025-02-28')).toBeNull()
   })
 })
@@ -72,7 +78,12 @@ describe('declarationDue (CGI art. 287, 1 and 6, c)', () => {
     expect(returnDue('2027-01-01', true, true).declarationDue).toBe(false)
     expect(textInForce(Cgi_287, '2027-01-01')?.version).toBe('Cgi287_2027')
   })
-  it('has no rule before 2025', () => {
-    expect(returnDue('2024-12-31', true, false).applicable).toBe(false)
+  it('reads the versions from 2011: a redevable files, none when every operation is under the franchise', () => {
+    expect(returnDue('2024-12-31', true, false)).toMatchObject({ applicable: true, declarationDue: true })
+    expect(returnDue('2019-01-01', true, true)).toMatchObject({ applicable: true, declarationDue: false })
+    expect(returnDue('2021-12-31', false, false).declarationDue).toBe(false)
+  })
+  it('has no rule before 2011', () => {
+    expect(returnDue('2010-12-31', true, false)).toMatchObject({ applicable: false, declarationDue: false })
   })
 })

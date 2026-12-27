@@ -153,7 +153,7 @@ describe('franchise in the year the activity starts', () => {
     debutActiviteIn: start ? present(date(start)) : absent,
   })
   const cgi = (asOf: string, start: string, previous: number, current: number) =>
-    Cgi_293_b.entrepriseFranchisee({ ...input(asOf, start, previous, current), activiteIn: Cgi_293_b.Activite.Generale(null) })
+    Cgi_293_b.entrepriseFranchisee({ ...input(asOf, start, previous, current), chiffreAffairesPenultiemeAnneeIn: turnover(0), activiteOcculteIn: false, outreMerIn: false, activiteIn: Cgi_293_b.Activite.Generale(null) })
   const ceiling = (p: { anneeCivilePrecedente: bigint; anneeEnCours: bigint }) => ({ previousYear: cents(p.anneeCivilePrecedente), currentYear: cents(p.anneeEnCours) })
 
   it('adjusts the ceilings of the year of the start (CGI 293 D, III)', () => {
