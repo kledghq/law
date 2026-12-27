@@ -1,0 +1,116 @@
+> Module Cibs_l454_34
+
+## Code des impositions sur les biens et services, article L454-34
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE ; Chapitre IV : PUBLICITÉ ; Section 3 : Taxe sur la publicité diffusée au moyen de documents imprimés_
+
+**Fait générateur de la taxe sur la publicité imprimée.** Le champ
+FaitGénérateur donne le jour du fait générateur de la taxe due au titre des
+dépenses d'une année civile : l'achèvement de cette année, ou la cessation
+d'activité de l'entreprise quand elle intervient avant. Lecture retenue :
+l'achèvement de l'année civile est daté de son dernier jour, le 31 décembre ;
+une cessation postérieure à l'année est sans effet sur le fait générateur de
+cette année. Avant le 1er janvier 2024, pas de règle : TexteApplicable donne
+AucunTexte (la taxe relevait de l'article 302 bis MA du code général des
+impôts).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl45434_2024_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application FaitGénérateur:
+  entrée date_appréciation contenu date
+  # Année civile au cours de laquelle l'entreprise engage les dépenses.
+  entrée année_des_dépenses contenu entier
+  # Jour de la cessation d'activité de l'entreprise, le cas échéant.
+  entrée cessation contenu optionnel de date
+  interne texte contenu Texte
+  résultat fait_générateur contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cibsl45434_2024_01_01
+
+champ d'application FaitGénérateur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version à compter du 2024-01-01 | LEGIARTI000048626361
+
+Le fait générateur de la taxe est constitué par l'achèvement de l'année civile
+au cours de laquelle une entreprise engage des dépenses concourant aux
+finalités mentionnées à l'article L. 454-30 pour les besoins de la promotion
+de ses activités économiques.
+
+Toutefois, en cas de cessation d'activité d'une telle entreprise, il est
+constitué par cette cessation.
+
+```catala
+champ d'application FaitGénérateur:
+  # « l'achèvement de l'année civile au cours de laquelle une entreprise
+  # engage des dépenses » ; « en cas de cessation d'activité [...] il est
+  # constitué par cette cessation ».
+  définition fait_générateur
+  sous condition texte sous forme Cibsl45434_2024_01_01
+  conséquence égal à
+    soit fin_d_année égal à
+      Date.depuis_année_mois_jour de (année_des_dépenses, 12, 31) dans
+    selon cessation sous forme
+    -- Présent contenu jour_cessation:
+      si jour_cessation <= fin_d_année et Date.accès_année de jour_cessation = année_des_dépenses
+      alors jour_cessation sinon fin_d_année
+    -- Absent: fin_d_année
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+
+```catala
+#[test]
+déclaration champ d'application TestFaitGénérateur:
+  résultat année contenu FaitGénérateur
+  résultat cessation contenu FaitGénérateur
+  résultat cessation_après contenu FaitGénérateur
+
+champ d'application TestFaitGénérateur:
+  définition année égal à résultat de FaitGénérateur avec {
+    -- date_appréciation: |2025-12-31| -- année_des_dépenses: 2025
+    -- cessation: Absent }
+  définition cessation égal à résultat de FaitGénérateur avec {
+    -- date_appréciation: |2025-06-30| -- année_des_dépenses: 2025
+    -- cessation: Présent contenu |2025-06-30| }
+  définition cessation_après égal à résultat de FaitGénérateur avec {
+    -- date_appréciation: |2026-03-31| -- année_des_dépenses: 2025
+    -- cessation: Présent contenu |2026-03-31| }
+  assertion année.fait_générateur = |2025-12-31|
+  assertion cessation.fait_générateur = |2025-06-30|
+  assertion cessation_après.fait_générateur = |2025-12-31|
+```
