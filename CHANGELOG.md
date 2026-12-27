@@ -8,6 +8,20 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.63.0 - 2026-12-28
+
+### Added
+- `Cgi_199_ter_e.imputationDuCredit`: imputation of the family credit on the corporate tax (through art. 220 G), the excess refunded.
+- `Cgi_4_a.assujettissement` and `Cgi_158.beneficiaireDeLAbattement`: who benefits from the 40 % allowance on distributed income.
+- `Loi_2025_127_48.versementAnticipe` returns `tauxVersementAnticipe`, `seuilInsuffisanceProportion` and `seuilInsuffisanceMontant`.
+- `Cgi_231_ter.redevable`: the debtor of the tax on offices and commercial premises in Île-de-France.
+- `Loi_2026_534_36.conservation`: the transition of the retention periods of LPF L102 B.
+- `Cibs_l421_164.elementsDeLEtat` and `Cibs_d421_49_1`: the content of the yearly statement of vehicle taxes.
+- `Cgi_1467_a.periodeDeReference`: the reference period of the CFE base after a creation.
+- `Cgi_1647_d.cotisationMinimumSansLocal`: a company without premises pays the minimum contribution alone, and where.
+- `Ts2502_declaration.liquidationParSecteurs` (and in the 2025 and 2026 millésimes): the 2502 of an employer with several sectors.
+- `Cgian4_4_j.releveDesFraisGeneraux` returns `mieuxRemunerees` and `classement`.
+
 ## 0.62.0 - 2026-12-28
 
 ### Added
