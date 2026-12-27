@@ -29,6 +29,31 @@ export const Periodicite = {
   Mensuelle: (v: R.Unit): Periodicite => R.inj("Mensuelle", v, 2),
 } as const
 
+export interface ColonneDeSecteur {
+  readonly baseA: R.Money;
+  readonly baseA1: R.Money;
+  readonly baseA2: R.Money;
+  readonly baseB: R.Money;
+  readonly baseC: R.Money;
+  readonly pourcentageDImposition: R.Decimal;
+}
+
+export interface LignesDeColonne {
+  readonly ligneA: R.Money;
+  readonly ligneA1: R.Money;
+  readonly ligneA2: R.Money;
+  readonly ligneB: R.Money;
+  readonly ligneC: R.Money;
+  readonly ligneD0: R.Money;
+  readonly ligneD1: R.Money;
+  readonly ligneD2: R.Money;
+  readonly ligneE: R.Money;
+  readonly ligneF: R.Money;
+  readonly ligneG: R.Money;
+  readonly ligneH: R.Decimal;
+  readonly ligneI: R.Money;
+}
+
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
 }

@@ -3,6 +3,7 @@
 export {
   excedentDeVersement,
   liquidation,
+  liquidationParSecteurs,
   millesimesDisponibles,
 } from '../generated/Ts2502_declaration.js'
 export type {
@@ -10,6 +11,8 @@ export type {
   ExcedentDeVersementIn,
   Liquidation,
   LiquidationIn,
+  LiquidationParSecteurs,
+  LiquidationParSecteursIn,
   MillesimesDisponibles,
   MillesimesDisponiblesIn,
 } from '../generated/Ts2502_declaration.js'
