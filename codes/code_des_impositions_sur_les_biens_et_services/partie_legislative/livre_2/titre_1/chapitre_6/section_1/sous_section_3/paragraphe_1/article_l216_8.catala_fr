@@ -1,0 +1,140 @@
+> Module Cibs_l216_8
+
+## Code des impositions sur les biens et services, article L216-8
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre VI : CONSTATATION DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 1 : Éléments à constater ; Sous-section 3 : Echanges intra-européens ; Paragraphe 1 : Constatation en cas de manquements aux obligations formelles_
+
+**Livraison intra-européenne : cas où l'exonération ne peut être constatée.**
+Le champ ExclusionLivraisonIntraEuropéenne dit si l'exonération de la
+livraison intra-européenne de biens (article L213-13) est exclue : quand
+l'assujetti a manqué, sans justification valable, à renseigner l'opération
+dans l'état récapitulatif de ses échanges intra-européens (1°), ou quand le
+fournisseur sait ou ne peut ignorer que le destinataire n'a pas d'activité
+réelle (2°). La rédaction publiée pour le 1er septembre 2026 n'est jamais
+entrée en vigueur ; avant le 1er janvier 2027, ces cas sont à l'article 262
+ter, I, 1° du code général des impôts (module Cgi_262_ter).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2168_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExclusionLivraisonIntraEuropéenne:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # 1° : l'opération n'est pas renseignée dans l'état récapitulatif, sans
+  # justification valable fournie à l'administration.
+  entrée état_récapitulatif_manquant contenu booléen
+  # 2° : le fournisseur sait ou ne peut ignorer que le destinataire n'a pas
+  # d'activité réelle.
+  entrée destinataire_sans_activité_réelle contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonération_exclue contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2168_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053106588
+
+Aucune exonération de la livraison intra-européenne de biens ne peut être
+constatée en application de l'article L. 213-13 lorsque l'une des conditions
+suivantes est remplie :
+
+1° En cas de manquement non justifié auprès de l'administration à l'obligation
+de l'assujetti de renseigner l'opération concernée dans l'état récapitulatif
+de ses échanges intra-européens déposé dans les conditions prévues à l'article
+L. 216-54 ;
+
+2° Le fournisseur sait ou ne peut ignorer que l'entité présentée comme le
+destinataire n'a pas d'activité réelle.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525471
+
+Aucune exonération de la livraison intra-européenne de biens ne peut être
+constatée en application de l'article L. 213-13 lorsque l'une des conditions
+suivantes est remplie :
+
+1° L'assujetti a manqué, sans fournir de justification valable à
+l'administration, à son obligation de renseigner l'opération concernée dans
+l'état récapitulatif de ses échanges intra-européens déposé dans les
+conditions prévues à l'article L. 216-46 ;
+
+2° Le fournisseur sait ou ne peut ignorer que l'entité présentée comme le
+destinataire n'a pas d'activité réelle.
+
+```catala
+champ d'application ExclusionLivraisonIntraEuropéenne:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « lorsque l'une des conditions suivantes est remplie »
+  définition exonération_exclue égal à
+    texte sous forme Cibsl2168_2027_01_01
+    et (état_récapitulatif_manquant ou destinataire_sans_activité_réelle)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExclusion:
+  résultat état_manquant contenu booléen
+  résultat sans_activité contenu booléen
+  résultat aucune contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExclusion:
+  définition état_manquant égal à
+    (résultat de ExclusionLivraisonIntraEuropéenne avec {
+      -- date_appréciation: |2027-01-01|
+      -- état_récapitulatif_manquant: vrai
+      -- destinataire_sans_activité_réelle: faux }).exonération_exclue
+  définition sans_activité égal à
+    (résultat de ExclusionLivraisonIntraEuropéenne avec {
+      -- date_appréciation: |2027-06-30|
+      -- état_récapitulatif_manquant: faux
+      -- destinataire_sans_activité_réelle: vrai }).exonération_exclue
+  définition aucune égal à
+    (résultat de ExclusionLivraisonIntraEuropéenne avec {
+      -- date_appréciation: |2027-01-01|
+      -- état_récapitulatif_manquant: faux
+      -- destinataire_sans_activité_réelle: faux }).exonération_exclue
+  définition en_2026 égal à
+    (résultat de ExclusionLivraisonIntraEuropéenne avec {
+      -- date_appréciation: |2026-12-31|
+      -- état_récapitulatif_manquant: vrai
+      -- destinataire_sans_activité_réelle: vrai }).exonération_exclue
+  assertion état_manquant
+  assertion sans_activité
+  assertion non aucune
+  assertion non en_2026
+```

@@ -1,0 +1,721 @@
+> Module Cgi_262_ter
+
+## Code général des impôts, article 262 ter
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; III : Opérations exonérées_
+
+**Livraisons intracommunautaires exonérées (I, 1° et 2°).** Le champ
+LivraisonIntracommunautaire dit si une livraison de biens expédiés ou
+transportés vers un autre État membre est exonérée (I, 1°), ou un transfert
+de ses propres biens assimilé à une livraison (I, 2° : exonéré s'il l'aurait
+été à destination d'un tiers assujetti). Le destinataire est un autre
+assujetti ou une personne morale non assujettie ; depuis le 1er janvier
+2020, il est identifié à la TVA dans un autre État membre et a communiqué
+son numéro au fournisseur, et le fournisseur a déposé l'état récapitulatif
+de l'article 289 B, complet, ou justifie son manquement. L'exonération est
+exclue quand le fournisseur savait ou ne pouvait ignorer que le destinataire
+n'avait pas d'activité réelle, pour les livraisons des assujettis en
+franchise (article 293 B, et 293 B bis depuis le 1er janvier 2025), pour les
+livraisons de biens autres que des produits soumis à accise ou des moyens de
+transport neufs aux personnes du régime dérogatoire (article 258 A, I, 1°, a,
+puis 256 bis, I, 2°, a à c depuis le 1er juillet 2021), et pour les ventes
+des assujettis revendeurs sous le régime de la marge (article 297 A).
+Lectures retenues : pour un transfert, le destinataire est l'assujetti
+lui-même, identifié dans l'État d'arrivée, et le numéro est réputé
+communiqué ; les « alcools, boissons alcooliques, huiles minérales et tabacs
+manufacturés » des rédactions antérieures au 1er janvier 2022 sont les
+produits soumis à accise. Ne sont pas écrits : les livraisons en chaîne
+(1° bis), le stock sous contrat de dépôt (3°), les acquisitions
+intracommunautaires exonérées (II) et le III. À compter du 1er janvier 2027,
+la règle est aux articles L213-12, L213-13 et L216-8 du code des impositions
+sur les biens et services (modules Cibs_l213_13 et Cibs_l216_8).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi262ter_2007_01_01
+  -- Cgi262ter_2020_01_01
+  -- Cgi262ter_2021_07_01
+  -- Cgi262ter_2022_01_01
+  -- Cgi262ter_2025_01_01
+  -- Cgi262ter_2025_06_19
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LivraisonIntracommunautaire:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Biens expédiés ou transportés sur le territoire d'un autre État membre.
+  entrée expédiée_dans_un_autre_état_membre contenu booléen
+  # Transfert de ses propres biens assimilé à une livraison (III de
+  # l'article 256), I, 2°.
+  entrée transfert contenu booléen
+  # À destination d'un autre assujetti ou d'une personne morale non
+  # assujettie.
+  entrée destinataire_assujetti_ou_personne_morale contenu booléen
+  # Depuis le 1er janvier 2020 : identifié à la TVA dans un autre État
+  # membre que celui du départ, et a communiqué son numéro au fournisseur.
+  entrée destinataire_identifié_dans_un_autre_état_membre contenu booléen
+  entrée numéro_communiqué contenu booléen
+  # Depuis le 1er janvier 2020 : état récapitulatif non déposé ou
+  # incomplet, sans justification du manquement.
+  entrée état_récapitulatif_manquant contenu booléen
+  # Le fournisseur savait ou ne pouvait ignorer que le destinataire n'avait
+  # pas d'activité réelle.
+  entrée destinataire_sans_activité_réelle contenu booléen
+  # Fournisseur relevant de l'article 293 B (ou 293 B bis depuis 2025).
+  entrée fournisseur_en_franchise contenu booléen
+  # Destinataire du régime dérogatoire (article 258 A, I, 1°, a, puis
+  # 256 bis, I, 2°, a à c), et biens soumis à accise ou moyens de transport
+  # neufs.
+  entrée destinataire_du_régime_dérogatoire contenu booléen
+  entrée produit_soumis_à_accise_ou_moyen_de_transport_neuf contenu booléen
+  # Biens d'occasion, oeuvres d'art, objets de collection ou d'antiquité
+  # vendus par un assujetti revendeur qui applique l'article 297 A.
+  entrée revendeur_sous_régime_de_la_marge contenu booléen
+  interne texte contenu Texte
+  interne conditions_du_destinataire contenu booléen
+  interne exclue contenu booléen
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-01-01|
+  conséquence égal à Cgi262ter_2007_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi262ter_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi262ter_2021_07_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi262ter_2022_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi262ter_2025_01_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi262ter_2025_06_19
+
+  exception version_6
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2007-01-01 au 2020-01-01 | LEGIARTI000006304287
+
+I. – Sont exonérés de la taxe sur la valeur ajoutée :
+
+1° Les livraisons de biens expédiés ou transportés sur le territoire d'un
+autre Etat membre de la Communauté européenne à destination d'un autre
+assujetti ou d'une personne morale non assujettie.
+
+L'exonération ne s'applique pas lorsqu'il est démontré que le fournisseur
+savait ou ne pouvait ignorer que le destinataire présumé de l'expédition ou du
+transport n'avait pas d'activité réelle.
+
+L'exonération ne s'applique pas aux livraisons de biens effectuées par des
+assujettis visés à l'article 293 B et aux livraisons de biens, autres que des
+alcools, des boissons alcooliques, des huiles minérales et des tabacs
+manufacturés ou des moyens de transport neufs, expédiés ou transportés à
+destination des personnes mentionnées au a du 1° du I de l'article 258 A.
+
+L'exonération ne s'applique pas aux livraisons de biens d'occasion, d'oeuvres
+d'art, d'objets de collection ou d'antiquité effectuées par des assujettis
+revendeurs qui appliquent les dispositions de l'article 297 A.
+
+2° Les transferts assimilés aux livraisons mentionnées au III de l'article 256
+qui bénéficieraient de l'exonération prévue au 1° ci-dessus si elles avaient
+été effectuées à destination d'un tiers assujetti.
+
+II. – Sont également exonérées de la taxe sur la valeur ajoutée les
+acquisitions intracommunautaires de biens :
+
+1° Dont la livraison en France serait exonérée ;
+
+2° Dont l'importation serait exonérée en application du II de l'article 291 du
+code général des impôts ;
+
+3° Pour lesquelles l'acquéreur non établi en France et qui n'y réalise pas des
+livraisons de biens ou des prestations de services bénéficierait du droit à
+remboursement total en application du V de l'article 271 de la taxe qui serait
+due au titre de l'acquisition.
+
+```catala
+champ d'application LivraisonIntracommunautaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition conditions_du_destinataire égal à faux
+  # « à destination d'un autre assujetti ou d'une personne morale non
+  # assujettie »
+  exception
+  définition conditions_du_destinataire sous condition
+    texte sous forme Cgi262ter_2007_01_01
+  conséquence égal à
+    transfert ou destinataire_assujetti_ou_personne_morale
+  # Les trois alinéas « L'exonération ne s'applique pas », les mêmes dans
+  # toutes les rédactions tenues, aux renvois près (258 A puis 256 bis,
+  # 293 B puis 293 B et 293 B bis, alcools [...] puis produits soumis à
+  # accise).
+  définition exclue égal à
+    destinataire_sans_activité_réelle
+    ou fournisseur_en_franchise
+    ou (destinataire_du_régime_dérogatoire
+        et non produit_soumis_à_accise_ou_moyen_de_transport_neuf)
+    ou revendeur_sous_régime_de_la_marge
+  définition exonérée égal à
+    applicable et expédiée_dans_un_autre_état_membre
+    et conditions_du_destinataire et non exclue
+```
+
+### Version du 2020-01-01 au 2021-07-01 | LEGIARTI000041467600
+
+I. – Sont exonérés de la taxe sur la valeur ajoutée :
+
+1° Les livraisons de biens expédiés ou transportés sur le territoire d'un
+autre Etat membre de l'Union européenne à destination d'un autre assujetti ou
+d'une personne morale non assujettie qui est identifié aux fins de la taxe sur
+la valeur ajoutée dans un autre Etat membre que celui du départ de
+l'expédition ou du transport et a communiqué au fournisseur son numéro
+d'identification à la taxe sur la valeur ajoutée.
+
+L'exonération ne s'applique pas lorsque le fournisseur n'a pas déposé l'état
+récapitulatif mentionné à l'article 289 B ou lorsque l'état récapitulatif
+qu'il a souscrit ne contient pas les informations mentionnées au II du même
+article 289 B, à moins que celui-ci ne puisse dûment justifier son manquement
+à l'administration.
+
+L'exonération ne s'applique pas lorsqu'il est démontré que le fournisseur
+savait ou ne pouvait ignorer que le destinataire présumé de l'expédition ou du
+transport n'avait pas d'activité réelle.
+
+L'exonération ne s'applique pas aux livraisons de biens effectuées par des
+assujettis visés à l'article 293 B et aux livraisons de biens, autres que des
+alcools, des boissons alcooliques, des huiles minérales et des tabacs
+manufacturés ou des moyens de transport neufs, expédiés ou transportés à
+destination des personnes mentionnées au a du 1° du I de l'article 258 A.
+
+L'exonération ne s'applique pas aux livraisons de biens d'occasion, d'oeuvres
+d'art, d'objets de collection ou d'antiquité effectuées par des assujettis
+revendeurs qui appliquent les dispositions de l'article 297 A.
+
+1° bis En cas de livraisons successives des mêmes biens expédiés ou
+transportés sur le territoire d'un autre Etat membre de l'Union européenne
+directement du premier vendeur au dernier acquéreur dans la chaîne, la
+livraison mentionnée au 1° du présent article est réputée être celle effectuée
+à l'opérateur intermédiaire.
+
+Par dérogation, la livraison mentionnée au même 1° est réputée être celle
+effectuée par l'opérateur intermédiaire lorsqu'il a communiqué à son
+fournisseur le numéro individuel d'identification à la taxe sur la valeur
+ajoutée qui lui a été attribué conformément à l'article 286 ter.
+
+Pour l'application du présent 1° bis, est considéré comme un opérateur
+intermédiaire un assujetti dans la chaîne, autre que le premier vendeur, qui
+expédie ou transporte les biens soit lui-même, soit par l'intermédiaire d'un
+tiers agissant pour son compte.
+
+2° Les transferts assimilés aux livraisons mentionnées au III de l'article 256
+qui bénéficieraient de l'exonération prévue au 1° ci-dessus si elles avaient
+été effectuées à destination d'un tiers assujetti.
+
+3° Les livraisons de biens effectuées dans les conditions mentionnées au III
+bis de l'article 256, lors du transfert du pouvoir de disposer des biens comme
+un propriétaire dans les douze mois suivant l'arrivée des biens dans l'Etat
+membre vers lequel ils ont été expédiés ou transportés.
+
+II. – Sont également exonérées de la taxe sur la valeur ajoutée les
+acquisitions intracommunautaires de biens :
+
+1° Dont la livraison en France serait exonérée ;
+
+2° Dont l'importation serait exonérée en application du II de l'article 291 du
+code général des impôts ;
+
+3° Pour lesquelles l'acquéreur non établi en France et qui n'y réalise pas des
+livraisons de biens ou des prestations de services bénéficierait du droit à
+remboursement total en application du V de l'article 271 de la taxe qui serait
+due au titre de l'acquisition.
+
+```catala
+champ d'application LivraisonIntracommunautaire:
+  # « qui est identifié aux fins de la taxe sur la valeur ajoutée dans un
+  # autre Etat membre [...] et a communiqué au fournisseur son numéro » ;
+  # « L'exonération ne s'applique pas lorsque le fournisseur n'a pas déposé
+  # l'état récapitulatif [...] à moins que celui-ci ne puisse dûment
+  # justifier son manquement » : le même dans les rédactions suivantes.
+  exception
+  définition conditions_du_destinataire sous condition
+    non (texte sous forme AucunTexte)
+    et non (texte sous forme Cgi262ter_2007_01_01)
+  conséquence égal à
+    (transfert ou destinataire_assujetti_ou_personne_morale)
+    et destinataire_identifié_dans_un_autre_état_membre
+    et (transfert ou numéro_communiqué)
+    et non état_récapitulatif_manquant
+```
+
+### Version du 2021-07-01 au 2022-01-01 | LEGIARTI000041520975
+
+I. – Sont exonérés de la taxe sur la valeur ajoutée :
+
+1° Les livraisons de biens expédiés ou transportés sur le territoire d'un
+autre Etat membre de l'Union européenne à destination d'un autre assujetti ou
+d'une personne morale non assujettie qui est identifié aux fins de la taxe sur
+la valeur ajoutée dans un autre Etat membre que celui du départ de
+l'expédition ou du transport et a communiqué au fournisseur son numéro
+d'identification à la taxe sur la valeur ajoutée.
+
+L'exonération ne s'applique pas lorsque le fournisseur n'a pas déposé l'état
+récapitulatif mentionné à l'article 289 B ou lorsque l'état récapitulatif
+qu'il a souscrit ne contient pas les informations mentionnées au II du même
+article 289 B, à moins que celui-ci ne puisse dûment justifier son manquement
+à l'administration.
+
+L'exonération ne s'applique pas lorsqu'il est démontré que le fournisseur
+savait ou ne pouvait ignorer que le destinataire présumé de l'expédition ou du
+transport n'avait pas d'activité réelle.
+
+L'exonération ne s'applique pas aux livraisons de biens effectuées par des
+assujettis visés à l'article 293 B et aux livraisons de biens, autres que des
+alcools, des boissons alcooliques, des huiles minérales et des tabacs
+manufacturés ou des moyens de transport neufs, expédiés ou transportés à
+destination des personnes mentionnées aux a, b et c du 2° du I de l'article
+256 bis.
+
+L'exonération ne s'applique pas aux livraisons de biens d'occasion, d'oeuvres
+d'art, d'objets de collection ou d'antiquité effectuées par des assujettis
+revendeurs qui appliquent les dispositions de l'article 297 A.
+
+1° bis En cas de livraisons successives des mêmes biens expédiés ou
+transportés sur le territoire d'un autre Etat membre de l'Union européenne
+directement du premier vendeur au dernier acquéreur dans la chaîne, la
+livraison mentionnée au 1° du présent article est réputée être celle effectuée
+à l'opérateur intermédiaire.
+
+Par dérogation, la livraison mentionnée au même 1° est réputée être celle
+effectuée par l'opérateur intermédiaire lorsqu'il a communiqué à son
+fournisseur le numéro individuel d'identification à la taxe sur la valeur
+ajoutée qui lui a été attribué conformément à l'article 286 ter.
+
+Pour l'application du présent 1° bis, est considéré comme un opérateur
+intermédiaire un assujetti dans la chaîne, autre que le premier vendeur, qui
+expédie ou transporte les biens soit lui-même, soit par l'intermédiaire d'un
+tiers agissant pour son compte.
+
+2° Les transferts assimilés aux livraisons mentionnées au III de l'article 256
+qui bénéficieraient de l'exonération prévue au 1° ci-dessus si elles avaient
+été effectuées à destination d'un tiers assujetti.
+
+3° Les livraisons de biens effectuées dans les conditions mentionnées au III
+bis de l'article 256, lors du transfert du pouvoir de disposer des biens comme
+un propriétaire dans les douze mois suivant l'arrivée des biens dans l'Etat
+membre vers lequel ils ont été expédiés ou transportés.
+
+II. – Sont également exonérées de la taxe sur la valeur ajoutée les
+acquisitions intracommunautaires de biens :
+
+1° Dont la livraison en France serait exonérée ;
+
+2° Dont l'importation serait exonérée en application du II de l'article 291 du
+code général des impôts ;
+
+3° Pour lesquelles l'acquéreur non établi en France et qui n'y réalise pas des
+livraisons de biens ou des prestations de services bénéficierait du droit à
+remboursement total en application du V de l'article 271 de la taxe qui serait
+due au titre de l'acquisition.
+
+III.-Sont exonérées de la taxe sur la valeur ajoutée les livraisons de biens à
+destination des assujettis mentionnés au b du 2° du V de l'article 256.
+
+### Version du 2022-01-01 au 2025-01-01 | LEGIARTI000044873509
+
+I. – Sont exonérés de la taxe sur la valeur ajoutée :
+
+1° Les livraisons de biens expédiés ou transportés sur le territoire d'un
+autre Etat membre de l'Union européenne à destination d'un autre assujetti ou
+d'une personne morale non assujettie qui est identifié aux fins de la taxe sur
+la valeur ajoutée dans un autre Etat membre que celui du départ de
+l'expédition ou du transport et a communiqué au fournisseur son numéro
+d'identification à la taxe sur la valeur ajoutée.
+
+L'exonération ne s'applique pas lorsque le fournisseur n'a pas déposé l'état
+récapitulatif mentionné à l'article 289 B ou lorsque l'état récapitulatif
+qu'il a souscrit ne contient pas les informations mentionnées au II du même
+article 289 B, à moins que celui-ci ne puisse dûment justifier son manquement
+à l'administration.
+
+L'exonération ne s'applique pas lorsqu'il est démontré que le fournisseur
+savait ou ne pouvait ignorer que le destinataire présumé de l'expédition ou du
+transport n'avait pas d'activité réelle.
+
+L'exonération ne s'applique pas aux livraisons de biens effectuées par des
+assujettis visés à l'article 293 B et aux livraisons de biens, autres que des
+produits soumis à accise ou des moyens de transport neufs, expédiés ou
+transportés à destination des personnes mentionnées aux a, b et c du 2° du I
+de l'article 256 bis.
+
+L'exonération ne s'applique pas aux livraisons de biens d'occasion, d'oeuvres
+d'art, d'objets de collection ou d'antiquité effectuées par des assujettis
+revendeurs qui appliquent les dispositions de l'article 297 A.
+
+1° bis En cas de livraisons successives des mêmes biens expédiés ou
+transportés sur le territoire d'un autre Etat membre de l'Union européenne
+directement du premier vendeur au dernier acquéreur dans la chaîne, la
+livraison mentionnée au 1° du présent article est réputée être celle effectuée
+à l'opérateur intermédiaire.
+
+Par dérogation, la livraison mentionnée au même 1° est réputée être celle
+effectuée par l'opérateur intermédiaire lorsqu'il a communiqué à son
+fournisseur le numéro individuel d'identification à la taxe sur la valeur
+ajoutée qui lui a été attribué conformément à l'article 286 ter.
+
+Pour l'application du présent 1° bis, est considéré comme un opérateur
+intermédiaire un assujetti dans la chaîne, autre que le premier vendeur, qui
+expédie ou transporte les biens soit lui-même, soit par l'intermédiaire d'un
+tiers agissant pour son compte.
+
+2° Les transferts assimilés aux livraisons mentionnées au III de l'article 256
+qui bénéficieraient de l'exonération prévue au 1° ci-dessus si elles avaient
+été effectuées à destination d'un tiers assujetti.
+
+3° Les livraisons de biens effectuées dans les conditions mentionnées au III
+bis de l'article 256, lors du transfert du pouvoir de disposer des biens comme
+un propriétaire dans les douze mois suivant l'arrivée des biens dans l'Etat
+membre vers lequel ils ont été expédiés ou transportés.
+
+II. – Sont également exonérées de la taxe sur la valeur ajoutée les
+acquisitions intracommunautaires de biens :
+
+1° Dont la livraison en France serait exonérée ;
+
+2° Dont l'importation serait exonérée en application du II de l'article 291 du
+code général des impôts ;
+
+3° Pour lesquelles l'acquéreur non établi en France et qui n'y réalise pas des
+livraisons de biens ou des prestations de services bénéficierait du droit à
+remboursement total en application du V de l'article 271 de la taxe qui serait
+due au titre de l'acquisition.
+
+III.-Sont exonérées de la taxe sur la valeur ajoutée les livraisons de biens à
+destination des assujettis mentionnés au b du 2° du V de l'article 256.
+
+### Version du 2025-01-01 au 2025-06-19 | LEGIARTI000048826994
+
+I. – Sont exonérés de la taxe sur la valeur ajoutée :
+
+1° Les livraisons de biens expédiés ou transportés sur le territoire d'un
+autre Etat membre de l'Union européenne à destination d'un autre assujetti ou
+d'une personne morale non assujettie qui est identifié aux fins de la taxe sur
+la valeur ajoutée dans un autre Etat membre que celui du départ de
+l'expédition ou du transport et a communiqué au fournisseur son numéro
+d'identification à la taxe sur la valeur ajoutée.
+
+L'exonération ne s'applique pas lorsque le fournisseur n'a pas déposé l'état
+récapitulatif mentionné à l'article 289 B ou lorsque l'état récapitulatif
+qu'il a souscrit ne contient pas les informations mentionnées au II du même
+article 289 B, à moins que celui-ci ne puisse dûment justifier son manquement
+à l'administration.
+
+L'exonération ne s'applique pas lorsqu'il est démontré que le fournisseur
+savait ou ne pouvait ignorer que le destinataire présumé de l'expédition ou du
+transport n'avait pas d'activité réelle.
+
+L'exonération ne s'applique pas aux livraisons de biens effectuées par des
+assujettis relevant des articles 293 B ou 293 B bis et aux livraisons de
+biens, autres que des produits soumis à accise ou des moyens de transport
+neufs, expédiés ou transportés à destination des personnes mentionnées aux a,
+b et c du 2° du I de l'article 256 bis.
+
+L'exonération ne s'applique pas aux livraisons de biens d'occasion, d'oeuvres
+d'art, d'objets de collection ou d'antiquité effectuées par des assujettis
+revendeurs qui appliquent les dispositions de l'article 297 A.
+
+1° bis En cas de livraisons successives des mêmes biens expédiés ou
+transportés sur le territoire d'un autre Etat membre de l'Union européenne
+directement du premier vendeur au dernier acquéreur dans la chaîne, la
+livraison mentionnée au 1° du présent article est réputée être celle effectuée
+à l'opérateur intermédiaire.
+
+Par dérogation, la livraison mentionnée au même 1° est réputée être celle
+effectuée par l'opérateur intermédiaire lorsqu'il a communiqué à son
+fournisseur le numéro individuel d'identification à la taxe sur la valeur
+ajoutée qui lui a été attribué conformément à l'article 286 ter.
+
+Pour l'application du présent 1° bis, est considéré comme un opérateur
+intermédiaire un assujetti dans la chaîne, autre que le premier vendeur, qui
+expédie ou transporte les biens soit lui-même, soit par l'intermédiaire d'un
+tiers agissant pour son compte.
+
+2° Les transferts assimilés aux livraisons mentionnées au III de l'article 256
+qui bénéficieraient de l'exonération prévue au 1° ci-dessus si elles avaient
+été effectuées à destination d'un tiers assujetti.
+
+3° Les livraisons de biens effectuées dans les conditions mentionnées au III
+bis de l'article 256, lors du transfert du pouvoir de disposer des biens comme
+un propriétaire dans les douze mois suivant l'arrivée des biens dans l'Etat
+membre vers lequel ils ont été expédiés ou transportés.
+
+II. – Sont également exonérées de la taxe sur la valeur ajoutée les
+acquisitions intracommunautaires de biens :
+
+1° Dont la livraison en France serait exonérée ;
+
+2° Dont l'importation serait exonérée en application du II de l'article 291 du
+code général des impôts ;
+
+3° Pour lesquelles l'acquéreur non établi en France et qui n'y réalise pas des
+livraisons de biens ou des prestations de services bénéficierait du droit à
+remboursement total en application du V de l'article 271 de la taxe qui serait
+due au titre de l'acquisition.
+
+III.-Sont exonérées de la taxe sur la valeur ajoutée les livraisons de biens à
+destination des assujettis mentionnés au b du 2° du V de l'article 256.
+
+### Version du 2025-06-19 au 2027-01-01 | LEGIARTI000051764907
+
+I. – Sont exonérés de la taxe sur la valeur ajoutée :
+
+1° Les livraisons de biens expédiés ou transportés sur le territoire d'un
+autre Etat membre de l'Union européenne à destination d'un autre assujetti ou
+d'une personne morale non assujettie qui est identifié aux fins de la taxe sur
+la valeur ajoutée dans un autre Etat membre que celui du départ de
+l'expédition ou du transport et a communiqué au fournisseur son numéro
+d'identification à la taxe sur la valeur ajoutée.
+
+L'exonération ne s'applique pas lorsque le fournisseur n'a pas déposé l'état
+récapitulatif mentionné à l'article 289 B ou lorsque l'état récapitulatif
+qu'il a souscrit ne contient pas les informations mentionnées au II du même
+article 289 B, à moins que celui-ci ne puisse dûment justifier son manquement
+à l'administration.
+
+L'exonération ne s'applique pas lorsqu'il est démontré que le fournisseur
+savait ou ne pouvait ignorer que le destinataire présumé de l'expédition ou du
+transport n'avait pas d'activité réelle.
+
+L'exonération ne s'applique pas aux livraisons de biens effectuées par des
+assujettis relevant des articles 293 B ou 293 B bis et aux livraisons de
+biens, autres que des produits soumis à accise ou des moyens de transport
+neufs, expédiés ou transportés à destination des personnes mentionnées aux a,
+b et c du 2° du I de l'article 256 bis.
+
+L'exonération ne s'applique pas aux livraisons de biens d'occasion, d'oeuvres
+d'art, d'objets de collection ou d'antiquité effectuées par des assujettis
+revendeurs qui appliquent les dispositions de l'article 297 A.
+
+1° bis En cas de livraisons successives des mêmes biens expédiés ou
+transportés sur le territoire d'un autre Etat membre de l'Union européenne
+directement du premier vendeur au dernier acquéreur dans la chaîne, la
+livraison mentionnée au 1° du présent article est réputée être celle effectuée
+à l'opérateur intermédiaire.
+
+Par dérogation, la livraison mentionnée au même 1° est réputée être celle
+effectuée par l'opérateur intermédiaire lorsqu'il a communiqué à son
+fournisseur le numéro individuel d'identification à la taxe sur la valeur
+ajoutée qui lui a été attribué conformément à l'article 286 ter.
+
+Pour l'application du présent 1° bis, est considéré comme un opérateur
+intermédiaire un assujetti dans la chaîne, autre que le premier vendeur, qui
+expédie ou transporte les biens soit lui-même, soit par l'intermédiaire d'un
+tiers agissant pour son compte.
+
+2° Les transferts assimilés aux livraisons mentionnées au III de l'article 256
+qui bénéficieraient de l'exonération prévue au 1° ci-dessus si elles avaient
+été effectuées à destination d'un tiers assujetti.
+
+3° Les livraisons de biens effectuées dans les conditions mentionnées au III
+bis de l'article 256, lors du transfert du pouvoir de disposer des biens comme
+un propriétaire dans les douze mois suivant l'arrivée des biens dans l'Etat
+membre vers lequel ils ont été expédiés ou transportés.
+
+II. – Sont également exonérées de la taxe sur la valeur ajoutée les
+acquisitions intracommunautaires de biens :
+
+1° Dont la livraison en France serait exonérée ;
+
+2° Dont l'importation serait exonérée en application du II de l'article 291 ;
+
+3° Pour lesquelles l'acquéreur non établi en France et qui n'y réalise pas des
+livraisons de biens ou des prestations de services bénéficierait du droit à
+remboursement total en application du V de l'article 271 de la taxe qui serait
+due au titre de l'acquisition.
+
+III.-Sont exonérées de la taxe sur la valeur ajoutée les livraisons de biens à
+destination des assujettis mentionnés au b du 2° du V de l'article 256.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2006-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLivraisonIntracommunautaire:
+  résultat sans_numéro_2019 contenu booléen
+  résultat sans_numéro_2020 contenu booléen
+  résultat avec_numéro_2020 contenu booléen
+  résultat état_manquant contenu booléen
+  résultat transfert contenu booléen
+  résultat franchise contenu booléen
+  résultat particulier contenu booléen
+  résultat régime_dérogatoire contenu booléen
+  résultat accise contenu booléen
+  résultat marge contenu booléen
+  résultat fictif contenu booléen
+  résultat en_2027 contenu booléen
+
+champ d'application TestLivraisonIntracommunautaire:
+  définition sans_numéro_2019 égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2019-12-31| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: faux
+    -- numéro_communiqué: faux -- état_récapitulatif_manquant: vrai
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition sans_numéro_2020 égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2020-01-01| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: faux -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition avec_numéro_2020 égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2020-01-01| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition état_manquant égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2023-03-15| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: vrai
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition transfert égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2026-12-31| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: vrai -- destinataire_assujetti_ou_personne_morale: faux
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: faux -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition franchise égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2025-01-01| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: vrai
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition particulier égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2019-06-01| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: faux
+    -- destinataire_identifié_dans_un_autre_état_membre: faux
+    -- numéro_communiqué: faux -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition régime_dérogatoire égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2021-07-01| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: vrai
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition accise égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2022-01-01| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: vrai
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: vrai
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition marge égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2025-06-19| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: vrai }).exonérée
+  définition fictif égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2024-02-29| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: vrai -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  définition en_2027 égal à (résultat de LivraisonIntracommunautaire avec {
+    -- date_appréciation: |2027-01-01| -- expédiée_dans_un_autre_état_membre: vrai
+    -- transfert: faux -- destinataire_assujetti_ou_personne_morale: vrai
+    -- destinataire_identifié_dans_un_autre_état_membre: vrai
+    -- numéro_communiqué: vrai -- état_récapitulatif_manquant: faux
+    -- destinataire_sans_activité_réelle: faux -- fournisseur_en_franchise: faux
+    -- destinataire_du_régime_dérogatoire: faux
+    -- produit_soumis_à_accise_ou_moyen_de_transport_neuf: faux
+    -- revendeur_sous_régime_de_la_marge: faux }).exonérée
+  assertion sans_numéro_2019
+  assertion non sans_numéro_2020
+  assertion avec_numéro_2020
+  assertion non état_manquant
+  assertion transfert
+  assertion non franchise
+  assertion non particulier
+  assertion non régime_dérogatoire
+  assertion accise
+  assertion non marge
+  assertion non fictif
+  assertion non en_2027
+```
