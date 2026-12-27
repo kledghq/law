@@ -1,0 +1,195 @@
+> Module Cgi_111
+
+## Code général des impôts, article 111
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VII : Revenus des capitaux mobiliers ; 1 : Produits des actions et parts sociales - Revenus assimilés ; b : Calcul de la masse des revenus distribués_
+
+**Sommes mises à la disposition des associés présumées distribuées.** Le
+champ AvancesAuxAssociés dit si des sommes mises à la disposition d'un
+associé à titre d'avances, de prêts ou d'acomptes (a), par exemple le solde
+débiteur de son compte courant, sont considérées comme des revenus
+distribués, et pour quel montant : elles le sont « sauf preuve contraire »,
+que l'appelant dit apportée ou non. Les entrées sont le jour où la situation
+est appréciée, les sommes mises à disposition (zéro ou plus) et la preuve
+contraire. Non écrits ici : la restitution des impositions quand les sommes
+sont remboursées (second alinéa du a, annexe III, articles 49 bis à 49
+sexies), les b à e, la désignation des bénéficiaires et l'amende (articles
+117 et 1759, modules Cgi_117 et Cgi_1759). Deux rédactions tenues, depuis le
+31 mars 2001, qui donnent la même règle au a ; avant, aucune règle :
+TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi111_2001_03_31
+  -- Cgi111_2021_06_12
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AvancesAuxAssociés:
+  entrée date_appréciation contenu date
+  # Sommes mises à la disposition des associés, directement ou par personnes
+  # ou sociétés interposées, à titre d'avances, de prêts ou d'acomptes.
+  entrée sommes contenu argent
+  # La preuve contraire est apportée.
+  entrée preuve_contraire contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat présumées_distribuées contenu booléen
+  # Montant considéré comme revenu distribué : zéro sans présomption.
+  résultat revenus_distribués contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2001-03-31|
+  conséquence égal à Cgi111_2001_03_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi111_2021_06_12
+```
+
+### Calcul commun aux rédactions
+
+Le a est le même dans les deux rédactions tenues.
+
+```catala
+champ d'application AvancesAuxAssociés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Sauf preuve contraire, les sommes mises à la disposition des associés
+  # [...] à titre d'avances, de prêts ou d'acomptes ».
+  définition présumées_distribuées égal à
+    applicable et sommes > 0 € et non preuve_contraire
+  définition revenus_distribués égal à
+    si présumées_distribuées alors sommes sinon 0 €
+  assertion sommes >= 0 €
+```
+
+### Version du 2001-03-31 au 2021-06-12 | LEGIARTI000006307238
+
+Sont notamment considérés comme revenus distribués :
+
+a. Sauf preuve contraire, les sommes mises à la disposition des associés
+directement ou par personnes ou sociétés interposées à titre d'avances, de
+prêts ou d'acomptes.
+
+Nonobstant toutes dispositions contraires, lorsque ces sommes sont remboursées
+postérieurement au 1er janvier 1960, à la personne morale qui les avait
+versées, la fraction des impositions auxquelles leur attribution avait donné
+lieu est restituée aux bénéficiaires ou à leurs ayants cause dans des
+conditions et suivant des modalités fixées par décret (1) ;
+
+b. Les sommes ou valeurs attribuées aux porteurs de parts bénéficiaires ou de
+fondateur au titre de rachat de ces parts ;
+
+c. Les rémunérations et avantages occultes ;
+
+d. La fraction des rémunérations qui n'est pas déductible en vertu du 1° du 1
+de l'article 39 ;
+
+e. Les dépenses et charges dont la déduction pour l'assiette de l'impôt sur
+les sociétés est interdite en vertu des dispositions du premier alinéa et du c
+du 4 de l'article 39.
+
+(1) Annexe III, art. 49 bis à 49 sexies.
+
+### Version à compter du 2021-06-12 | LEGIARTI000043662702
+
+Sont notamment considérés comme revenus distribués :
+
+a. Sauf preuve contraire, les sommes mises à la disposition des associés
+directement ou par personnes ou sociétés interposées à titre d'avances, de
+prêts ou d'acomptes.
+
+Nonobstant toutes dispositions contraires, lorsque ces sommes sont remboursées
+postérieurement au 1er janvier 1960, à la personne morale qui les avait
+versées, la fraction des impositions auxquelles leur attribution avait donné
+lieu est restituée aux bénéficiaires ou à leurs ayants cause dans des
+conditions et suivant des modalités fixées par décret (1) ;
+
+b. Les sommes ou valeurs attribuées aux porteurs de parts bénéficiaires ou de
+fondateur au titre de rachat de ces parts ;
+
+c. Les rémunérations et avantages occultes ;
+
+d. La fraction des rémunérations qui n'est pas déductible en vertu du 1° du 1
+de l'article 39 ;
+
+e. Les dépenses et charges dont la déduction pour l'assiette de l'impôt sur
+les sociétés est interdite en vertu des dispositions du premier alinéa et du
+3° du 4 de l'article 39.
+
+(1) Annexe III, art. 49 bis à 49 sexies.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvances:
+  résultat compte_débiteur contenu AvancesAuxAssociés
+  résultat preuve contenu AvancesAuxAssociés
+  résultat nul contenu AvancesAuxAssociés
+  résultat veille_2021 contenu AvancesAuxAssociés
+  résultat premier_2001 contenu AvancesAuxAssociés
+  résultat avant contenu AvancesAuxAssociés
+  résultat grand contenu AvancesAuxAssociés
+
+champ d'application TestAvances:
+  définition compte_débiteur égal à résultat de AvancesAuxAssociés avec {
+    -- date_appréciation: |2026-12-31| -- sommes: 12 345,67 €
+    -- preuve_contraire: faux }
+  définition preuve égal à résultat de AvancesAuxAssociés avec {
+    -- date_appréciation: |2026-12-31| -- sommes: 12 345,67 €
+    -- preuve_contraire: vrai }
+  définition nul égal à résultat de AvancesAuxAssociés avec {
+    -- date_appréciation: |2026-12-31| -- sommes: 0 €
+    -- preuve_contraire: faux }
+  définition veille_2021 égal à résultat de AvancesAuxAssociés avec {
+    -- date_appréciation: |2021-06-11| -- sommes: 1 000 €
+    -- preuve_contraire: faux }
+  définition premier_2001 égal à résultat de AvancesAuxAssociés avec {
+    -- date_appréciation: |2001-03-31| -- sommes: 1 000 €
+    -- preuve_contraire: faux }
+  définition avant égal à résultat de AvancesAuxAssociés avec {
+    -- date_appréciation: |2001-03-30| -- sommes: 1 000 €
+    -- preuve_contraire: faux }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de AvancesAuxAssociés avec {
+    -- date_appréciation: |2021-06-12| -- sommes: 30 000 000 €
+    -- preuve_contraire: faux }
+  assertion compte_débiteur.applicable et compte_débiteur.présumées_distribuées
+  assertion compte_débiteur.revenus_distribués = 12 345,67 €
+  assertion non preuve.présumées_distribuées et preuve.revenus_distribués = 0 €
+  assertion non nul.présumées_distribuées et nul.revenus_distribués = 0 €
+  assertion veille_2021.présumées_distribuées
+  assertion premier_2001.présumées_distribuées
+  assertion non avant.applicable et non avant.présumées_distribuées
+  assertion avant.revenus_distribués = 0 €
+  assertion grand.revenus_distribués = 30 000 000 €
+```
