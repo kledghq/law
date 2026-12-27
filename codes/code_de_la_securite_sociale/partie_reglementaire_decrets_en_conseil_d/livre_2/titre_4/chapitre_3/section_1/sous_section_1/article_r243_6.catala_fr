@@ -4,15 +4,15 @@
 
 _Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 1 : Recouvrement ; Sous-section 1 : Recouvrement des cotisations assises sur les rémunérations payées aux travailleurs salariés et assimilés_
 
-**What this article computes.** ÉchéanceVersement donne l'échéance du
+**Échéance de versement des cotisations d'une période de travail, selon
+l'effectif et la date de la paie.** ÉchéanceVersement donne l'échéance du
 versement des cotisations assises sur les rémunérations d'une période de
 travail (II) : le 5 du mois suivant pour l'employeur d'au moins cinquante
 salariés dont la paie est effectuée au cours du même mois que la période de
 travail, le 15 de ce mois dans les autres cas. La déclaration sociale
-nominative est adressée au plus tard à ces dates (article R. 133-14, I,
-module Securite_sociale_r133_14, qui reporte l'échéance tombant un jour
-férié ou non ouvré). Rédaction du 1er janvier 2018 seule tenue : avant, pas
-de règle ici.
+nominative est adressée au plus tard à ces dates (article R. 133-14, I, module
+Securite_sociale_r133_14, qui reporte l'échéance tombant un jour férié ou non
+ouvré). Rédaction du 1er janvier 2018 seule tenue : avant, pas de règle ici.
 
 Lectures retenues. La date d'appréciation est un jour quelconque de la
 période de travail (le mois civil des rémunérations). L'effectif est celui

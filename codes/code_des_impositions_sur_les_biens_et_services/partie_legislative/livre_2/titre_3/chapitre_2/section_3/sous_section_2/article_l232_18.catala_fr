@@ -6,9 +6,10 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre II : PETITS ACTEURS DU COMMERCE INTRA-EUROPÉEN OU INTERNATIONAL ; Section 3 : Petits vendeurs à distance ; Sous-section 2 : Taxation au lieu de départ_
 
-**What this article computes.** Le champ LieuOpération dit si une vente à distance
-intra-européenne de biens ou une prestation de services numériques à un
-particulier d'un autre État membre (article L232-15) est située dans l'État
+**Si une vente à distance intra-européenne ou un service numérique est situé
+dans l'État membre du vendeur.** Le champ LieuOpération dit si une vente à
+distance intra-européenne de biens ou une prestation de services numériques à
+un particulier d'un autre État membre (article L232-15) est située dans l'État
 membre où le vendeur exerce son activité : c'est le cas lorsqu'il est un petit
 vendeur à distance (article L232-16, module Cibs_l232_16). Sinon l'opération
 est située au lieu de destination des biens (article L211-142) ou de résidence

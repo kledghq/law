@@ -4,13 +4,14 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
 
-**What this article computes.** Le champ Exonération donne la part exonérée
-de taxe sur les salaires d'une rémunération de la nature que vise l'article,
-la rémunération des salariés en contrat d'accompagnement dans l'emploi ou en
-contrat d'avenir (articles L. 5134-20 et L. 5134-35 du code du travail) :
-exonération totale. La nature de la somme est une qualification laissée à
-l'appelant : le champ reçoit une somme de cette nature et rend sa part
-exonérée, toute la somme.
+**Part d'une rémunération exonérée de taxe sur les salaires : contrats
+d'accompagnement dans l'emploi et contrats d'avenir.** Le champ Exonération
+donne la part exonérée de taxe sur les salaires d'une rémunération de la
+nature que vise l'article, la rémunération des salariés en contrat
+d'accompagnement dans l'emploi ou en contrat d'avenir (articles L. 5134-20 et
+L. 5134-35 du code du travail) : exonération totale. La nature de la somme est
+une qualification laissée à l'appelant : le champ reçoit une somme de cette
+nature et rend sa part exonérée, toute la somme.
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -4,15 +4,16 @@
 
 __
 
-**What this article computes.** PlafondSécuritéSociale donne les valeurs
-mensuelle (4 005 €) et journalière (220 €) du plafond de la sécurité sociale
-de l'article D. 242-17 du code de la sécurité sociale fixées par cet arrêté,
-pour les cotisations et contributions dues au titre des périodes courant à
-compter du 1er janvier 2026, la date d'appréciation étant un jour de la
-période d'activité ; le texte ne fixe pas de fin : l'API prend l'arrêté le
-plus récent. Les autres valeurs (annuelle, horaire...) se déduisent de la
-valeur mensuelle (article D. 242-19). Le texte est en vigueur à compter du
-2025-12-23 ; avant, pas de règle.
+**Valeurs du plafond de la sécurité sociale pour 2026.**
+PlafondSécuritéSociale donne les valeurs mensuelle (4 005 €) et journalière
+(220 €) du plafond de la sécurité sociale de l'article D. 242-17 du code de la
+sécurité sociale fixées par cet arrêté, pour les cotisations et contributions
+dues au titre des périodes courant à compter du 1er janvier 2026, la date
+d'appréciation étant un jour de la période d'activité ; le texte ne fixe pas
+de fin : le champ PlafondDuJour (module Securite_sociale_d242_19) prend
+l'arrêté le plus récent. Les autres valeurs (annuelle, horaire...) se
+déduisent de la valeur mensuelle (article D. 242-19). Le texte est en vigueur
+à compter du 2025-12-23 ; avant, pas de règle.
 
 ```catala-metadata
 déclaration énumération Texte:

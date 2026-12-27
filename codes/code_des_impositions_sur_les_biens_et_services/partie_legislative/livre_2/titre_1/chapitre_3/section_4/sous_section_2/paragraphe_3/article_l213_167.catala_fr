@@ -4,8 +4,11 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 2 : Alimentation et agriculture ; Paragraphe 3 : Production agricole et assimilée_
 
-**What this article computes.** The taux particuliers of live animals for small farmers (scope TauxParticuliers): 0,9 % in Corsica, 1,75 % in Guadeloupe, Martinique and La Réunion. Versions held: one section per version
-below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+**Taux particuliers de TVA des animaux de boucherie ou de charcuterie vivants
+vendus aux petits agriculteurs, en Corse et outre-mer.** Le champ
+TauxParticuliers donne 0,9 % en Corse, 1,75 % en Guadeloupe, en Martinique et
+à La Réunion. Versions tenues : une section par version ci-dessous. Avant le
+2027-01-01, pas de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

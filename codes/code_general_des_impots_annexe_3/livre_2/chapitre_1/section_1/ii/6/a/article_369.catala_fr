@@ -4,32 +4,36 @@
 
 _Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 6 : Taxe sur les salaires ; a : Remise au Trésor de la taxe sur les salaires_
 
-**What this article computes.** Payment and filing of the taxe sur les salaires. PériodicitéVersements:
-yearly, quarterly or monthly payments from the tax paid the year before
-(1: under 4 000 €, from 4 000 € to 10 000 €, above 10 000 €).
-DateLimiteVersement: the 15th day after the period (year, quarter or month)
-of the pay. DéclarationAnnuelle: 15 January of the following year (3), or,
-after a transfer or an end of business, sixty days, and after the death of
-the employer, six months, both capped at 15 January of the following year
-(4, b and c). DispenseDépôt: no relevé for the employer who expects the tax
-of the year not to exceed the franchise of CGI art. 1679 or the abattement of
-art. 1679 A, no annual return when it does not exceed them (5). Readings
-kept: "dans les quinze premiers jours" ends on the 15th; "dans les soixante
-jours" ends sixty days after the day of the event, "dans les six mois" on
-the same day six months later (the last day of the month when that day does
-not exist); the franchise and the abattement are inputs (modules Cgi_1679
-and Cgi_1679_a hold them), the abattement counted only for the employers
-art. 1679 A names. Days falling on a weekend or a holiday are not moved, and
-the relevé that goes with a monthly or quarterly payment (2) has no date of
-its own. RelevéDeVersement: whether a period carries the relevé of 2: each
-monthly or quarterly payment, never the annual payment of 1, a (made with
-the return of 3); not for a period ending on or after a transfer, an end of
-business or the death of the employer (4, b and c: the return of 3, filed
-then, carries the payment "y afférent"; a transfer of the seat, 4, a, only
-changes the comptable); and, from the doctrine (BOI-TPS-TS-40, § 260 and §
-270, from 24 June 2020), not for the last month or quarter of the year,
-whose payment goes with the annual return. Versions held: one section per version
-below. Before 2013-01-01, no rule: TexteApplicable gives AucunTexte.
+**Périodicité et dates de versement, déclaration annuelle et dispenses de la
+taxe sur les salaires.** Paiement et déclaration de la taxe sur les salaires.
+PériodicitéVersements : versements annuels, trimestriels ou mensuels selon la
+taxe payée l'année précédente (1 : moins de 4 000 €, de 4 000 € à 10 000 €,
+plus de 10 000 €). DateLimiteVersement : le 15e jour suivant la période
+(année, trimestre ou mois) des rémunérations. DéclarationAnnuelle : le 15
+janvier de l'année suivante (3), ou, après une cession ou une cessation,
+soixante jours, et après le décès de l'employeur, six mois, dans les deux cas
+au plus tard le 15 janvier de l'année suivante (4, b et c). DispenseDépôt :
+pas de relevé pour l'employeur qui prévoit que la taxe de l'année n'excédera
+pas la franchise de l'article 1679 du CGI ou l'abattement de l'article 1679 A,
+pas de déclaration annuelle quand elle ne les excède pas (5). Lectures
+retenues : « dans les quinze premiers jours » finit le 15 ; « dans les
+soixante jours » finit soixante jours après le jour de l'événement, « dans les
+six mois » le même quantième six mois plus tard (le dernier jour du mois quand
+ce quantième n'existe pas) ; la franchise et l'abattement sont des entrées
+(les modules Cgi_1679 et Cgi_1679_a les tiennent), l'abattement n'étant compté
+que pour les employeurs que nomme l'article 1679 A. Les jours tombant un
+samedi, un dimanche ou un jour férié ne sont pas reportés, et le relevé qui
+accompagne un versement mensuel ou trimestriel (2) n'a pas de date propre.
+RelevéDeVersement : si une période porte le relevé du 2 : chaque versement
+mensuel ou trimestriel, jamais le versement annuel du 1, a (fait avec la
+déclaration du 3) ; pas pour une période qui finit à la date d'une cession,
+d'une cessation ou du décès de l'employeur ou après (4, b et c : la
+déclaration du 3, déposée alors, porte le versement « y afférent » ; un
+transfert du siège, 4, a, ne change que le comptable) ; et, selon la doctrine
+(BOI-TPS-TS-40, § 260 et § 270, à compter du 24 juin 2020), pas pour le
+dernier mois ou trimestre de l'année, dont le versement accompagne la
+déclaration annuelle. Versions tenues : une section par version ci-dessous.
+Avant le 2013-01-01, pas de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

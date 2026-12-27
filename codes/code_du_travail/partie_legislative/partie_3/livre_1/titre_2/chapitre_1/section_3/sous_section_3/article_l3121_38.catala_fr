@@ -4,14 +4,14 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 3 : Durées hebdomadaires maximales._
 
-**What this article computes.** Le champ
-ContrepartieObligatoire calcule, à défaut d'accord, la contrepartie
-obligatoire sous forme de repos des heures supplémentaires accomplies
-au-delà du contingent annuel (article L3121-30) : 50 % de ces heures dans
-les entreprises de vingt salariés au plus, 100 % dans celles de plus de
-vingt salariés. Depuis le 1er janvier 2020 l'effectif et le franchissement
-du seuil se déterminent selon l'article L130-1 du code de la sécurité
-sociale : l'effectif est une entrée.
+**Contrepartie obligatoire en repos des heures au-delà du contingent annuel,
+selon l'effectif.** Le champ ContrepartieObligatoire calcule, à défaut
+d'accord, la contrepartie obligatoire sous forme de repos des heures
+supplémentaires accomplies au-delà du contingent annuel (article L3121-30) :
+50 % de ces heures dans les entreprises de vingt salariés au plus, 100 % dans
+celles de plus de vingt salariés. Depuis le 1er janvier 2020 l'effectif et le
+franchissement du seuil se déterminent selon l'article L130-1 du code de la
+sécurité sociale : l'effectif est une entrée.
 
 ```catala-metadata
 déclaration énumération Texte:

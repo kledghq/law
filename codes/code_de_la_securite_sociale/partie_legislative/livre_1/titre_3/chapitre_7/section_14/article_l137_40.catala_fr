@@ -4,12 +4,13 @@
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 7 : Recettes diverses ; Section 14 : Contribution de solidarité pour l'autonomie et contribution additionnelle de solidarité pour l'autonomie_
 
-**What this article computes.** ContributionSolidaritéAutonomie
-donne la contribution de solidarité pour l'autonomie due par l'employeur :
-0,3 % de l'assiette des cotisations patronales d'assurance maladie. Une seule
-rédaction, depuis le 1er janvier 2021 ; avant cette date la contribution
-était à l'article L. 14-10-4 du code de l'action sociale et des familles, qui
-n'est pas écrit ici.
+**Contribution de solidarité pour l'autonomie de l'employeur, 0,3 % de
+l'assiette des cotisations patronales d'assurance maladie.**
+ContributionSolidaritéAutonomie donne la contribution de solidarité pour
+l'autonomie due par l'employeur : 0,3 % de l'assiette des cotisations
+patronales d'assurance maladie. Une seule rédaction, depuis le 1er janvier
+2021 ; avant cette date la contribution était à l'article L. 14-10-4 du code
+de l'action sociale et des familles, qui n'est pas écrit ici.
 
 Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
 proche. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux égal.

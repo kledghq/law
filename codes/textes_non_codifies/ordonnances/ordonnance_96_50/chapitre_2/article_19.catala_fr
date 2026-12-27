@@ -4,16 +4,17 @@
 
 _CHAPITRE II : Des contributions pour le remboursement de la dette sociale._
 
-**What this article computes.** ContributionRemboursementDetteSociale
-donne la contribution pour le remboursement de la dette sociale (CRDS) sur
-les revenus d'activité et de remplacement (article 14) : 0,5 % de l'assiette
-donnée, qui est celle de la contribution sociale généralisée (articles
-L. 136-1-1 à L. 136-4 du code de la sécurité sociale, auxquels renvoie
-l'article 14). Le taux de 0,5 % des articles 14 à 17 est le même dans les
-deux rédactions tenues ; les taux de l'article 18 (ventes de métaux précieux
-et d'objets d'art) ne sont pas écrits. La CRDS n'est pas déductible du revenu
-imposable : aucun texte n'en admet la déduction (l'article 154 quinquies du
-code général des impôts ne vise que la contribution de l'article L. 136-1).
+**CRDS sur les revenus d'activité et de remplacement, 0,5 % de l'assiette
+donnée.** ContributionRemboursementDetteSociale donne la contribution pour le
+remboursement de la dette sociale (CRDS) sur les revenus d'activité et de
+remplacement (article 14) : 0,5 % de l'assiette donnée, qui est celle de la
+contribution sociale généralisée (articles L. 136-1-1 à L. 136-4 du code de la
+sécurité sociale, auxquels renvoie l'article 14). Le taux de 0,5 % des
+articles 14 à 17 est le même dans les deux rédactions tenues ; les taux de
+l'article 18 (ventes de métaux précieux et d'objets d'art) ne sont pas écrits.
+La CRDS n'est pas déductible du revenu imposable : aucun texte n'en admet la
+déduction (l'article 154 quinquies du code général des impôts ne vise que la
+contribution de l'article L. 136-1).
 
 Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
 proche. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux égal.

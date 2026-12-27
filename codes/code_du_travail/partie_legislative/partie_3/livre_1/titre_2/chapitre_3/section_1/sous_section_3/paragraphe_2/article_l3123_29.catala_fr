@@ -4,15 +4,15 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre III : Travail à temps partiel et travail intermittent ; Section 1 : Travail à temps partiel ; Sous-section 3 : Mise en oeuvre à la demande du salarié. ; Paragraphe 2 : Durée minimale de travail et heures complémentaires_
 
-**What this article computes.** Le champ
-MajorationHeuresComplémentaires calcule, à défaut de stipulation
-conventionnelle, la majoration des heures complémentaires d'un salarié à
-temps partiel : 10 % pour chacune des heures accomplies dans la limite du
-dixième des heures prévues au contrat, 25 % pour chacune des heures entre le
-dixième et le tiers. Les heures du contrat et les heures complémentaires
-sont comptées sur la même période (semaine ou mois). Les heures au-delà du
-tiers, que les articles L3123-20 et L3123-28 interdisent, sont rendues à
-part, sans taux : le texte n'en donne pas.
+**Majoration des heures complémentaires d'un salarié à temps partiel, 10 %
+puis 25 %.** Le champ MajorationHeuresComplémentaires calcule, à défaut de
+stipulation conventionnelle, la majoration des heures complémentaires d'un
+salarié à temps partiel : 10 % pour chacune des heures accomplies dans la
+limite du dixième des heures prévues au contrat, 25 % pour chacune des heures
+entre le dixième et le tiers. Les heures du contrat et les heures
+complémentaires sont comptées sur la même période (semaine ou mois). Les
+heures au-delà du tiers, que les articles L3123-20 et L3123-28 interdisent,
+sont rendues à part, sans taux : le texte n'en donne pas.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; la majoration est
 calculée en une fois sur la période et arrondie au centime le plus proche.

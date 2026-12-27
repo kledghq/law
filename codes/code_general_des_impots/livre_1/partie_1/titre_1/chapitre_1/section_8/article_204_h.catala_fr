@@ -4,12 +4,12 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section VIII : Prélèvement à la source de l'impôt sur le revenu_
 
-**What this article computes.** Taux par défaut du prélèvement à la source
-(« taux neutre », III) : le taux proportionnel que l'employeur applique quand
-l'administration ne lui a pas transmis de taux pour le salarié (ou sur option
-du salarié, IV), selon la base mensuelle de prélèvement et le domicile du
-contribuable : métropole (a), Guadeloupe, La Réunion et Martinique (b),
-Guyane et Mayotte (c).
+**Taux neutre du prélèvement à la source, selon la base mensuelle et le
+domicile du contribuable.** Taux par défaut (III) : le taux proportionnel que
+l'employeur applique quand l'administration ne lui a pas transmis de taux pour
+le salarié (ou sur option du salarié, IV), selon la base mensuelle de
+prélèvement et le domicile du contribuable : métropole (a), Guadeloupe, La
+Réunion et Martinique (b), Guyane et Mayotte (c).
 
 - GrilleApplicable donne la grille applicable à un revenu versé à une date.
   Les grilles changent avec la loi de finances de l'année : revenus perçus à

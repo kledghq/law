@@ -4,14 +4,15 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
 
-**What this article computes.** Le champ Exonération donne la part exonérée
-de taxe sur les salaires d'une rémunération de la nature que vise l'article,
-les rémunérations des personnels mis à la disposition d'un établissement
-d'enseignement supérieur consulaire de l'article L. 711-17 du code de
-commerce qui délivre, au nom de l'État, un diplôme de cinq années d'études
-après le baccalauréat : exonération totale. La nature de la somme est une
-qualification laissée à l'appelant : le champ reçoit une somme de cette
-nature et rend sa part exonérée, toute la somme.
+**Part d'une rémunération exonérée de taxe sur les salaires : personnels mis à
+la disposition d'un établissement d'enseignement supérieur consulaire.** Le
+champ Exonération donne la part exonérée de taxe sur les salaires d'une
+rémunération de la nature que vise l'article, les rémunérations des personnels
+mis à la disposition d'un établissement d'enseignement supérieur consulaire de
+l'article L. 711-17 du code de commerce qui délivre, au nom de l'État, un
+diplôme de cinq années d'études après le baccalauréat : exonération totale. La
+nature de la somme est une qualification laissée à l'appelant : le champ
+reçoit une somme de cette nature et rend sa part exonérée, toute la somme.
 
 ```catala-metadata
 déclaration énumération Texte:

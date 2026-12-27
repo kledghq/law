@@ -4,13 +4,15 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section I : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; I bis : Bénéfices industriels et commerciaux ; 6 : Amortissement dégressif des biens d'équipement_
 
-**What this article computes.** Whether a fixed asset may be depreciated by the declining method (scope
-AmortissementDégressifOuvert): it belongs to one of the listed categories, it
-was not already used when the company acquired it, and its normal duration of
-use is three years at least (last paragraph). Left to judgment: whether the
-asset belongs to a listed category (an input), and the normal duration of
-use. The coefficients are in CGI art. 39 A (module Cgi_39_a). Versions held: one section per version
-below. Before 1996-07-18, no rule: TexteApplicable gives AucunTexte.
+**Si une immobilisation peut être amortie selon le mode dégressif.** Le champ
+AmortissementDégressifOuvert vérifie les conditions : le bien appartient à
+l'une des catégories énumérées, il n'était pas déjà usagé lors de son
+acquisition par l'entreprise, et sa durée normale d'utilisation est d'au moins
+trois ans (dernier alinéa). Laissés à l'appréciation : l'appartenance du bien
+à une catégorie énumérée (une entrée) et sa durée normale d'utilisation. Les
+coefficients sont à l'article 39 A du CGI (module Cgi_39_a). Versions tenues :
+une section par version ci-dessous. Avant le 1996-07-18, pas de règle :
+TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -6,16 +6,17 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre V : PERSONNES SOUMISES AUX OBLIGATIONS FISCALES ; Section 1 : Redevables ; Sous-section 2 : Opérations fournies depuis l'étranger_
 
-**What this article computes.** Le champ Redevable dit si le destinataire est redevable
-de la taxe (autoliquidation) : l'opération est fournie depuis l'étranger
-(article L215-4, module Cibs_l215_4) à un assujetti ou à une personne morale
-non assujettie, sauf petit acquéreur non identifié en France (article
-L232-10). Sinon le redevable est celui qui effectue l'opération (article
-L215-2), sous réserve des cas particuliers des articles L215-7 à L215-12 et
-L231-38, qui ne sont pas calculés ici. Succède, à compter du 1er janvier
-2027, au second alinéa du 1 et au 2 de l'article 283 du code général des
-impôts (module Cgi_283) : la condition d'un numéro de TVA en France du
-destinataire a disparu.
+**Si le destinataire est redevable de la taxe (autoliquidation) sur une
+opération fournie depuis l'étranger.** Le champ Redevable dit si le
+destinataire est redevable de la taxe (autoliquidation) : l'opération est
+fournie depuis l'étranger (article L215-4, module Cibs_l215_4) à un assujetti
+ou à une personne morale non assujettie, sauf petit acquéreur non identifié en
+France (article L232-10). Sinon le redevable est celui qui effectue
+l'opération (article L215-2), sous réserve des cas particuliers des articles
+L215-7 à L215-12 et L231-38, qui ne sont pas calculés ici. Succède, à compter
+du 1er janvier 2027, au second alinéa du 1 et au 2 de l'article 283 du code
+général des impôts (module Cgi_283) : la condition d'un numéro de TVA en
+France du destinataire a disparu.
 
 ```catala-metadata
 déclaration énumération Texte:

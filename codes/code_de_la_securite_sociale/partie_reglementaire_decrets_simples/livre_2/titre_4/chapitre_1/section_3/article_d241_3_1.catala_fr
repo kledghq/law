@@ -4,14 +4,15 @@
 
 _Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 3 : Prestations familiales._
 
-**What this article computes.** CotisationAllocationsFamiliales
-donne le taux de la cotisation d'allocations familiales, 5,25 %, à la charge
-de l'employeur (article L. 241-6, 1°), et la cotisation sur l'assiette donnée.
-La réduction de 1,8 point (article L. 241-6-1, abrogé le 1er janvier 2026)
-est une entrée, en points : elle vient de Securite_sociale_l241_6_1. Les deux
-rédactions tenues ont le même taux ; celle de 2026 ne renvoie plus à
-l'article D. 241-3-2, abrogé. Le taux des travailleurs indépendants (article
-D. 613-1) n'est pas ici.
+**Taux de la cotisation patronale d'allocations familiales et cotisation sur
+l'assiette donnée.** CotisationAllocationsFamiliales donne le taux de la
+cotisation d'allocations familiales, 5,25 %, à la charge de l'employeur
+(article L. 241-6, 1°), et la cotisation sur l'assiette donnée. La réduction
+de 1,8 point (article L. 241-6-1, abrogé le 1er janvier 2026) est une entrée,
+en points : elle vient de Securite_sociale_l241_6_1. Les deux rédactions
+tenues ont le même taux ; celle de 2026 ne renvoie plus à l'article D.
+241-3-2, abrogé. Le taux des travailleurs indépendants (article D. 613-1)
+n'est pas ici.
 
 Le texte ne fixe pas d'arrondi : la cotisation est au centime le plus proche.
 Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux égal.

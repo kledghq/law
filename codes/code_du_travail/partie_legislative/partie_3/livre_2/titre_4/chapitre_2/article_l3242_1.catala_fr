@@ -25,14 +25,15 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre IV : Paiement du salaire ; Chapitre II : Mensualisation._
 
-**What this article computes.** Le champ Mensualisation
-calcule la rémunération mensuelle due pour un horaire équivalent à la durée
-légale hebdomadaire : la rémunération horaire multipliée par les 52/12 de
-cette durée (alinéa 2), soit 35 × 52 / 12 = 151,666… heures (151,67 sur les
-bulletins). Le SMIC mensuel s'obtient en donnant le SMIC horaire comme
-rémunération horaire : c'est aussi la rémunération mensuelle minimale de
-l'article L3232-3. La règle ne s'applique pas aux salariés à domicile,
-saisonniers, intermittents et temporaires (alinéa 4).
+**Rémunération mensuelle pour la durée légale, paiement mensuel et acompte, et
+SMIC d'un jour.** Le champ Mensualisation calcule la rémunération mensuelle
+due pour un horaire équivalent à la durée légale hebdomadaire : la
+rémunération horaire multipliée par les 52/12 de cette durée (alinéa 2), soit
+35 × 52 / 12 = 151,666… heures (151,67 sur les bulletins). Le SMIC mensuel
+s'obtient en donnant le SMIC horaire comme rémunération horaire : c'est aussi
+la rémunération mensuelle minimale de l'article L3232-3. La règle ne
+s'applique pas aux salariés à domicile, saisonniers, intermittents et
+temporaires (alinéa 4).
 
 Le champ PaiementMensuel applique l'alinéa 3 : la rémunération est payée une
 fois par mois, et un acompte d'une quinzaine, la moitié de la rémunération

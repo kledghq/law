@@ -4,10 +4,10 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 1 : Temps de pause._
 
-**What this article computes.** Le champ DuréeLégale donne
-la durée légale de travail effectif des salariés à temps complet : 35 heures
-par semaine. Les articles sur les heures supplémentaires (L3121-28) et la
-mensualisation (L3242-1) s'en servent.
+**Durée légale du travail effectif à temps complet : 35 heures par semaine.**
+Le champ DuréeLégale donne la durée légale de travail effectif des salariés à
+temps complet : 35 heures par semaine. Les articles sur les heures
+supplémentaires (L3121-28) et la mensualisation (L3242-1) s'en servent.
 
 ```catala-metadata
 déclaration énumération Texte:

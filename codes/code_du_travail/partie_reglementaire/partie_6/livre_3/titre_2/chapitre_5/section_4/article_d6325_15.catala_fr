@@ -4,13 +4,13 @@
 
 _Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre II : Dispositifs de formation professionnelle continue ; Chapitre V : Contrats de professionnalisation ; Section 4 : Salaire_
 
-**What this article computes.** Le champ
-SalaireProfessionnalisation donne le salaire minimum du titulaire d'un
-contrat de professionnalisation de moins de vingt-six ans, en pourcentage du
-SMIC : 55 % avant vingt et un ans et 70 % à partir de vingt et un ans
-(alinéa 1) ; 65 % et 80 % quand il est titulaire d'une qualification au
-moins égale à un baccalauréat professionnel ou d'un titre ou diplôme à
-finalité professionnelle de même niveau (alinéa 2).
+**Salaire minimum du titulaire d'un contrat de professionnalisation en
+pourcentage du SMIC.** Le champ SalaireProfessionnalisation donne le salaire
+minimum du titulaire d'un contrat de professionnalisation de moins de
+vingt-six ans, en pourcentage du SMIC : 55 % avant vingt et un ans et 70 % à
+partir de vingt et un ans (alinéa 1) ; 65 % et 80 % quand il est titulaire
+d'une qualification au moins égale à un baccalauréat professionnel ou d'un
+titre ou diplôme à finalité professionnelle de même niveau (alinéa 2).
 
 Lecture retenue : l'âge donné est celui qui compte pour la paie, après
 application de l'article D6325-16 (le nouveau montant vaut à compter du

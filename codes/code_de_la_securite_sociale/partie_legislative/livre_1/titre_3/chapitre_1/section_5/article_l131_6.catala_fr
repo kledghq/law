@@ -4,8 +4,9 @@
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 1er : Assiette et régime fiscal des cotisations ; Section 5 : Cotisations sur les revenus d'activité des travailleurs non salariés des professions non agricoles_
 
-**What this article computes.** Assiette des cotisations de sécurité sociale des travailleurs indépendants
-non agricoles (dont le gérant majoritaire de SARL), en deux champs.
+**Assiette des cotisations sociales d'un travailleur indépendant non agricole,
+dont la part des dividendes qui y entre.** Deux champs ; le gérant majoritaire
+de SARL en relève.
 
 PartDividendesAssujettie : jusqu'à la rédaction de 2022 (II, 3° puis III, 2°),
 la part des dividendes perçus par le travailleur indépendant, son conjoint ou

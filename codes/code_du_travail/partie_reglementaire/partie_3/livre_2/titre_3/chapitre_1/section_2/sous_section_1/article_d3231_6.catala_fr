@@ -4,16 +4,15 @@
 
 _Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre III : Détermination du salaire ; Chapitre Ier : Salaire minimum interprofessionnel de croissance ; Section 2 : Modalités de fixation ; Sous-section 1 : Garantie du pouvoir d'achat des salariés_
 
-**What this article computes.** Le champ SalaireHoraireComparé
-calcule le salaire horaire à comparer au SMIC (article D3231-5) : le salaire
-d'une heure de travail effectif, avantages en nature et majorations ayant
-le caractère de fait d'un complément de salaire compris (alinéa 1). Les
+**Salaire horaire à comparer au SMIC.** Le champ SalaireHoraireComparé calcule
+le salaire horaire à comparer au SMIC (article D3231-5) : le salaire d'une
+heure de travail effectif, avantages en nature et majorations ayant le
+caractère de fait d'un complément de salaire compris (alinéa 1). Les
 remboursements de frais, les majorations pour heures supplémentaires prévues
 par la loi et la prime de transport sont exclus (alinéa 2) : le champ les
 prend en entrée et les retire de la rémunération. Dire si une prime est un
-complément de salaire « de fait » relève de la jurisprudence : la
-rémunération donnée ne doit contenir que des éléments de cette nature, et
-les trois exclus.
+complément de salaire « de fait » relève de la jurisprudence : la rémunération
+donnée ne doit contenir que des éléments de cette nature, et les trois exclus.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; le salaire horaire
 est arrondi au centime le plus proche.

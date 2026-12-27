@@ -6,14 +6,15 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II bis : Dispositions communes aux impôts directs et aux taxes sur le chiffre d'affaires ; Chapitre I bis : Régimes simplifiés d'imposition ; 2° : Bénéfices industriels et commerciaux_
 
-**What this article computes.** Le régime simplifié d'imposition des bénéfices. SeuilsRégimeSimplifié donne
-les seuils de chiffre d'affaires du b du III lorsque l'article les fixe
-lui-même : à compter du 1er janvier 2027, 840 000 € pour les ventes de biens
-corporels, la restauration et la mise à disposition de logements, 254 000 €
-pour les autres activités (c du III). Avant, l'article renvoie au I de
-l'article 302 septies A (jusqu'en 2021) puis à l'article L. 162-4 du code des
-impositions sur les biens et services : seuils_fixés_par_l_article est faux
-et le seuil est une entrée de RégimeSimplifié.
+**Seuils et application du régime simplifié d'imposition des bénéfices, et
+dispense de bilan.** SeuilsRégimeSimplifié donne les seuils de chiffre
+d'affaires du b du III lorsque l'article les fixe lui-même : à compter du 1er
+janvier 2027, 840 000 € pour les ventes de biens corporels, la restauration et
+la mise à disposition de logements, 254 000 € pour les autres activités (c du
+III). Avant, l'article renvoie au I de l'article 302 septies A (jusqu'en 2021)
+puis à l'article L. 162-4 du code des impositions sur les biens et services :
+seuils_fixés_par_l_article est faux et le seuil est une entrée de
+RégimeSimplifié.
 
 RégimeSimplifié applique le b du III et le IV : le régime est ouvert lorsque
 le chiffre d'affaires de l'année civile précédente n'excède pas le seuil, et

@@ -4,13 +4,15 @@
 
 _Partie réglementaire - Décrets simples ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 3 : Modalités de calcul de l'assiette de la contribution sociale généralisée due sur les revenus d'activité des travailleurs indépendants_
 
-**What this article computes.** Le champ BornesAbattement donne le plancher
-(1,76 % du plafond annuel de la sécurité sociale, I) et le plafond (130 % de
-ce plafond, II) de l'abattement de 26 % de l'article L. 136-3, III, sur
-l'assiette des travailleurs indépendants. Le décret n° 2024-688 du 5 juillet
-2024 (article 6) n'applique l'article qu'aux cotisations et contributions
-dues au titre des périodes courant à compter du 1er janvier 2025 : avant, le
-champ dit « applicable : faux ».
+**Plancher et plafond de l'abattement de 26 % sur l'assiette de la CSG des
+travailleurs indépendants, en part du plafond de la sécurité sociale.** Le
+champ BornesAbattement donne le plancher (1,76 % du plafond annuel de la
+sécurité sociale, I) et le plafond (130 % de ce plafond, II) de l'abattement
+de 26 % de l'article L. 136-3, III, sur l'assiette des travailleurs
+indépendants. Le décret n° 2024-688 du 5 juillet 2024 (article 6) n'applique
+l'article qu'aux cotisations et contributions dues au titre des périodes
+courant à compter du 1er janvier 2025 : avant, le champ dit « applicable :
+faux ».
 
 Lecture retenue : la date d'appréciation est un jour de la période au titre de
 laquelle la contribution est due ; le plafond de la sécurité sociale de cette

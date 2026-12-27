@@ -4,13 +4,14 @@
 
 _Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre IV : Financement de l'apprentissage ; Chapitre Ier : Taxe d'apprentissage ; Section 1 : Principes._
 
-**What this article computes.** Exonération mensuelle de taxe d'apprentissage
-(IV, à compter du 1er janvier 2022) : l'employeur qui occupe au moins un
-apprenti est exonéré le mois où les rémunérations qu'il doit, telles
-qu'elles entrent dans l'assiette des cotisations (article L. 242-1 du code
-de la sécurité sociale), n'excèdent pas six fois le salaire minimum de
-croissance mensuel. Le champ ExonérationMensuelle le vérifie ; le SMIC
-mensuel de la période d'emploi est une entrée.
+**Exonération mensuelle de taxe d'apprentissage de l'employeur d'apprentis,
+d'après les rémunérations et le SMIC.** Exonération mensuelle de taxe
+d'apprentissage (IV, à compter du 1er janvier 2022) : l'employeur qui occupe
+au moins un apprenti est exonéré le mois où les rémunérations qu'il doit,
+telles qu'elles entrent dans l'assiette des cotisations (article L. 242-1 du
+code de la sécurité sociale), n'excèdent pas six fois le salaire minimum de
+croissance mensuel. Le champ ExonérationMensuelle le vérifie ; le SMIC mensuel
+de la période d'emploi est une entrée.
 
 Jusqu'au 31 décembre 2021, l'article renvoyait au code général des impôts
 (articles 1599 ter A et suivants) : pas de règle ici, règle_dans_ce_texte est

@@ -4,11 +4,11 @@
 
 _Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
 
-**What this article computes.** Le champ AssociéUnique dit, d'après le
-nombre d'associés inscrits, si la SARL ne comporte qu'une seule personne,
-alors dénommée « associé unique », qui « exerce les pouvoirs dévolus à
-l'assemblée des associés » (deuxième alinéa) : c'est l'EURL. Avant le
-2009-01-01 : AucunTexte.
+**Si la SARL n'a qu'un associé (EURL), d'après le nombre d'associés.** Le
+champ AssociéUnique dit, d'après le nombre d'associés inscrits, si la SARL ne
+comporte qu'une seule personne, alors dénommée « associé unique », qui «
+exerce les pouvoirs dévolus à l'assemblée des associés » (deuxième alinéa) :
+c'est l'EURL. Avant le 2009-01-01 : AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -6,15 +6,16 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I bis : Territorialité_
 
-**What this article computes.** Le champ LieuVenteÀDistance dit si une vente à distance
-de biens entre la France et un autre État membre est située en France.
-Depuis le 1er juillet 2021 : au départ de la France, elle cesse d'y être
-située lorsque le seuil de 10 000 € de l'article 259 D (module Cgi_259_d) est
-dépassé pendant l'année civile en cours ou l'a été pendant la précédente, ou
-sur option (1° du I) ; à destination de la France, elle y est située dans les
-mêmes cas (2° du I). Avant cette date, l'article ne traite que les ventes au
-départ de la France : le seuil est celui fixé par l'État membre d'arrivée
-(article 34 de la directive 2006/112/CE), passé en entrée.
+**Si une vente à distance de biens entre la France et un autre État membre est
+située en France.** Le champ LieuVenteÀDistance dit si une vente à distance de
+biens entre la France et un autre État membre est située en France. Depuis le
+1er juillet 2021 : au départ de la France, elle cesse d'y être située lorsque
+le seuil de 10 000 € de l'article 259 D (module Cgi_259_d) est dépassé pendant
+l'année civile en cours ou l'a été pendant la précédente, ou sur option (1° du
+I) ; à destination de la France, elle y est située dans les mêmes cas (2° du
+I). Avant cette date, l'article ne traite que les ventes au départ de la
+France : le seuil est celui fixé par l'État membre d'arrivée (article 34 de la
+directive 2006/112/CE), passé en entrée.
 
 Lecture retenue : le seuil ne profite qu'à l'assujetti établi dans un seul
 État membre (article 59 quater de la directive, « valeur totale prévue au 1 du

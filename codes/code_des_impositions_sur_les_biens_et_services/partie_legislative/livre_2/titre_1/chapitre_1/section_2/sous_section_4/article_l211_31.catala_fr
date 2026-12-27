@@ -4,13 +4,15 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 2 : Opérations relevant d'activités économiques ; Sous-section 4 : Lieux d'exercice d'une activité_
 
-**What this article computes.** Le champ ÉtablissementDestinataire dit si l'établissement
-destinataire d'une opération est situé sur le territoire de taxation : le siège des
-activités du destinataire ; par dérogation, l'établissement stable dont les moyens
-servent de manière autonome à l'opération ; en l'absence de siège ou
-d'établissement stable, le lieu de résidence. Le lieu des prestations de
-services en dépend (module Cibs_l211_92). Reprend, à compter du 1er janvier
-2027, l'ordre du 1° de l'article 259 du code général des impôts (module Cgi_259).
+**Si l'établissement destinataire d'une opération est situé sur le territoire
+de taxation.** Le champ ÉtablissementDestinataire dit si l'établissement
+destinataire d'une opération est situé sur le territoire de taxation : le
+siège des activités du destinataire ; par dérogation, l'établissement stable
+dont les moyens servent de manière autonome à l'opération ; en l'absence de
+siège ou d'établissement stable, le lieu de résidence. Le lieu des prestations
+de services en dépend (module Cibs_l211_92). Reprend, à compter du 1er janvier
+2027, l'ordre du 1° de l'article 259 du code général des impôts (module
+Cgi_259).
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -4,15 +4,17 @@
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
 
-**What this article computes.** Le champ AssietteContributionActivité
-calcule l'assiette de la CSG (et, par renvoi de l'ordonnance n° 96-50, de la
-CRDS) sur les revenus d'activité salariés ou assimilés, dont la rémunération
-d'un dirigeant assimilé salarié : réduction représentative de frais
-professionnels de 1,75 % sur la part du revenu brut inférieure à quatre fois
-le plafond de la sécurité sociale (I), aucune réduction au-delà ni sur les
-sommes que le 1° du I exclut (II de l'article L. 242-1 : contributions
-patronales de prévoyance et de retraite supplémentaire, notamment ; indemnités
-de mandat électif). Les deux rédactions donnent le même calcul.
+**Assiette de la CSG et de la CRDS sur les revenus d'activité, après la
+réduction de 1,75 % pour frais professionnels.** Le champ
+AssietteContributionActivité calcule l'assiette de la CSG (et, par renvoi de
+l'ordonnance n° 96-50, de la CRDS) sur les revenus d'activité salariés ou
+assimilés, dont la rémunération d'un dirigeant assimilé salarié : réduction
+représentative de frais professionnels de 1,75 % sur la part du revenu brut
+inférieure à quatre fois le plafond de la sécurité sociale (I), aucune
+réduction au-delà ni sur les sommes que le 1° du I exclut (II de l'article L.
+242-1 : contributions patronales de prévoyance et de retraite supplémentaire,
+notamment ; indemnités de mandat électif). Les deux rédactions donnent le même
+calcul.
 
 Lecture retenue : le plafond en entrée est celui de la période de paie (quatre
 plafonds mensuels pour une paie mensuelle, régularisés sur l'année par
@@ -24,7 +26,7 @@ Lecture retenue pour les champs ajoutés ci-dessous :
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
 
-**What this article computes.** AssietteCsg
+**Assiette de la CSG sur les revenus d'activité d'un salarié.** AssietteCsg
 donne l'assiette de la contribution sociale généralisée (et de la CRDS, qui
 suit les mêmes règles) sur les revenus d'activité d'un salarié (I) : les
 revenus bruts qui ouvrent droit à la réduction représentative de frais

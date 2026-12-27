@@ -4,14 +4,14 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 1 : Temps de pause._
 
-**What this article computes.** Le champ
-ImputationContingent impute sur le contingent annuel les heures
-supplémentaires de l'année accomplies au-delà de la durée légale, sans celles
-qui ouvrent droit au repos compensateur équivalent (article L3121-28) ni
-celles des travaux urgents (article L3132-4), et donne les heures au-delà du
-contingent, qui ouvrent droit à la contrepartie obligatoire sous forme de
-repos. Le contingent est une entrée : celui de l'accord (article L3121-33)
-ou, à défaut, 220 heures (article D3121-24).
+**Heures supplémentaires imputées sur le contingent annuel et heures au-delà
+du contingent.** Le champ ImputationContingent impute sur le contingent annuel
+les heures supplémentaires de l'année accomplies au-delà de la durée légale,
+sans celles qui ouvrent droit au repos compensateur équivalent (article
+L3121-28) ni celles des travaux urgents (article L3132-4), et donne les heures
+au-delà du contingent, qui ouvrent droit à la contrepartie obligatoire sous
+forme de repos. Le contingent est une entrée : celui de l'accord (article
+L3121-33) ou, à défaut, 220 heures (article D3121-24).
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -4,10 +4,11 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 1 : Dispositions générales ; Sous-section 4 : Autres dispositions_
 
-**What this article computes.** Le champ Redevable dit si le destinataire est redevable
-de la taxe sur des travaux immobiliers sous-traités : travaux immobiliers
-(1°), fournis par une entreprise sous-traitante au sens de la loi n° 75-1334
-du 31 décembre 1975 (2°), à un assujetti (3°), l'opération n'étant pas fournie
+**Si le destinataire est redevable de la taxe sur des travaux immobiliers
+sous-traités.** Le champ Redevable dit si le destinataire est redevable de la
+taxe sur des travaux immobiliers sous-traités : travaux immobiliers (1°),
+fournis par une entreprise sous-traitante au sens de la loi n° 75-1334 du 31
+décembre 1975 (2°), à un assujetti (3°), l'opération n'étant pas fournie
 depuis l'étranger (article L215-4 ; elle relève alors de l'article L215-5).
 Succède, à compter du 1er janvier 2027, au 2 nonies de l'article 283 du code
 général des impôts (module Cgi_283).

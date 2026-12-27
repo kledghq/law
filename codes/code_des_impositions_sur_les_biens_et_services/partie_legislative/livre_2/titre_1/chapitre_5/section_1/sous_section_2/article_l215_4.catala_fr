@@ -4,13 +4,14 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre V : PERSONNES SOUMISES AUX OBLIGATIONS FISCALES ; Section 1 : Redevables ; Sous-section 2 : Opérations fournies depuis l'étranger_
 
-**What this article computes.** Le champ OpérationFournieDepuisLÉtranger dit si une
-livraison de biens ou une prestation de services est « fournie depuis
-l'étranger » : elle est située sur l'un des trois territoires de taxation
-(1°), le siège des activités du fournisseur n'est sur aucun d'eux (2°), ni son
-établissement fournisseur lorsqu'il diffère du siège (3°). C'est la condition
-de l'autoliquidation de l'article L215-5 (module Cibs_l215_5), qui succède
-au second alinéa du 1 et au 2 de l'article 283 du code général des impôts.
+**Si une livraison de biens ou une prestation de services est fournie depuis
+l'étranger.** Le champ OpérationFournieDepuisLÉtranger dit si une livraison de
+biens ou une prestation de services est « fournie depuis l'étranger » : elle
+est située sur l'un des trois territoires de taxation (1°), le siège des
+activités du fournisseur n'est sur aucun d'eux (2°), ni son établissement
+fournisseur lorsqu'il diffère du siège (3°). C'est la condition de
+l'autoliquidation de l'article L215-5 (module Cibs_l215_5), qui succède au
+second alinéa du 1 et au 2 de l'article 283 du code général des impôts.
 
 ```catala-metadata
 déclaration énumération Texte:

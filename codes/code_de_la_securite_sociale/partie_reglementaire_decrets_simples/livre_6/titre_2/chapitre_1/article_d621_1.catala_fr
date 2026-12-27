@@ -4,10 +4,11 @@
 
 _Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 2 : Généralités relatives aux organisations autonomes d'assurance vieillesse ; Chapitre 1 : Dispositions institutionnelles_
 
-**What this article computes.** Le champ CotisationMaladie calcule la cotisation
-d'assurance maladie et maternité d'un travailleur indépendant qui n'est pas
-micro-entrepreneur (artisan, commerçant, gérant majoritaire ; depuis 2025,
-tout travailleur indépendant) :
+**Cotisation d'assurance maladie et maternité d'un travailleur indépendant
+selon son revenu et le plafond de la sécurité sociale.** Le champ
+CotisationMaladie calcule la cotisation d'assurance maladie et maternité d'un
+travailleur indépendant qui n'est pas micro-entrepreneur (artisan, commerçant,
+gérant majoritaire ; depuis 2025, tout travailleur indépendant) :
 - rédactions de 2018 à 2022 : taux de base de 7,20 %, 6,5 % sur la fraction
   des revenus au-delà de cinq plafonds annuels de la sécurité sociale,
   assiette d'au moins 40 % du plafond ;

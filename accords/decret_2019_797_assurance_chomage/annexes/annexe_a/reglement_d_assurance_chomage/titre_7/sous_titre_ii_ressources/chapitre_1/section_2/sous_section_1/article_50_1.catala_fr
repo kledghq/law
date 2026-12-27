@@ -6,15 +6,16 @@ _Annexes ; Annexe A ; RÈGLEMENT D'ASSURANCE CHÔMAGE ; Titre VII : LES CONTRIBU
 
 Source : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038829574
 
-**What this article computes.** TauxContribution donne le taux de la
-contribution d'assurance chômage à la charge des employeurs fixé par l'article
-50-1 du règlement d'assurance chômage annexé au décret n° 2019-797 du 26
-juillet 2019 : 4,05 %, pour les périodes d'emploi courant à compter du 1er
-novembre 2019, date d'entrée en vigueur de l'annexe A (article 5 du décret ;
-LEGI date la version du 29 juillet 2019, jour de la publication). À compter du
-1er mai 2025, l'article 50-1 du règlement général annexé à la convention du 15
-novembre 2024 le remplace (article 11 § 3 de cette convention), ce que le
-module Unedic_2024_reglement_50_1 applique. Les dérogations (ouvriers dockers
+**Taux de la contribution patronale d'assurance chômage du règlement de 2019
+(4,05 %).** TauxContribution donne le taux de la contribution d'assurance
+chômage à la charge des employeurs fixé par l'article 50-1 du règlement
+d'assurance chômage annexé au décret n° 2019-797 du 26 juillet 2019 : 4,05 %,
+pour les périodes d'emploi courant à compter du 1er novembre 2019, date
+d'entrée en vigueur de l'annexe A (article 5 du décret ; LEGI date la version
+du 29 juillet 2019, jour de la publication). À compter du 1er mai 2025,
+l'article 50-1 du règlement général annexé à la convention du 15 novembre 2024
+le remplace (article 11 § 3 de cette convention), ce que le module
+Unedic_2024_reglement_50_1 applique. Les dérogations (ouvriers dockers
 occasionnels, 4,55 %) et la modulation des articles 50-2 à 51 (bonus-malus) ne
 sont pas tenues.
 

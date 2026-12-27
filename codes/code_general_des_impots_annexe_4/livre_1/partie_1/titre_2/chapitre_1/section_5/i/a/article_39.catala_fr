@@ -7,27 +7,30 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Obligations des redevables ; I : Obligations générales ; A : Déclarations d'existence et comptabilité. Déclarations de recettes_
 
-**What this article computes.** The day of the month after the period by which the monthly or quarterly
-VAT return and its payment are due (scope JourLimite), until 31 December
-2024: from the 15th to the 24th by place of taxation, legal form and SIREN
-or name (1, 1°, b and c), the 19th for the taxpayers not established in
-France (e), the 24th for the summary return of a payment group (f), for the
-taxpayers liable to the VAT of petroleum products (g, from 16 January 2021)
-and for a return showing imports (2°, from 5 February 2022). From 1 January
-2025 the article refers to the section 5 of the regulatory part of the CIBS:
-the day is the one of CIBS art. A161-29, or the 24th of A161-30 when the VAT
-became due on an import or on petroleum products leaving a suspension
-(modules Cibs_a161_29, Cibs_a161_30). LieuDuCodePostal gives the place of
-taxation of a postal code (b: 75, 92, 93 and 94; c: the others), by the CIBS
-from 2025. Reading: from 2025 the 24th of the
-summary return of a payment group (f) is not in these articles and is no
-longer given; the taxpayers not established in France are the non-residents
-of A161-29. Not
-written: the 5th of May, August, November and February of the quarterly
-return of the simplified agricultural regime (a), the instalments of the
-simplified regime, due on the same days (d), and the move of a day falling on
-a weekend or a holiday (3°, article 199-0). Versions held: one section per version
-below. Before 2012-02-23, no rule: TexteApplicable gives AucunTexte.
+**Jour limite de la déclaration mensuelle ou trimestrielle de TVA et de son
+paiement, selon le lieu d'imposition, la forme juridique et le SIREN ou le
+nom.** Le champ JourLimite donne le jour du mois suivant la période auquel la
+déclaration mensuelle ou trimestrielle de TVA et son paiement sont dus,
+jusqu'au 31 décembre 2024 : du 15 au 24 selon le lieu d'imposition, la forme
+juridique et le SIREN ou le nom (1, 1°, b et c), le 19 pour les redevables non
+établis en France (e), le 24 pour la déclaration récapitulative d'un groupe de
+paiement (f), pour les redevables de la TVA sur les produits pétroliers (g, à
+compter du 16 janvier 2021) et pour une déclaration portant des importations
+(2°, à compter du 5 février 2022). À compter du 1er janvier 2025, l'article
+renvoie à la section 5 de la partie réglementaire du CIBS : le jour est celui
+de l'article A161-29, ou le 24 de l'article A161-30 quand la TVA est devenue
+exigible sur une importation ou sur des produits pétroliers sortant d'un
+régime de suspension (modules Cibs_a161_29, Cibs_a161_30). LieuDuCodePostal
+donne le lieu d'imposition d'un code postal (b : 75, 92, 93 et 94 ; c : les
+autres), par le CIBS à partir de 2025. Lecture retenue : à partir de 2025, le
+24 de la déclaration récapitulative d'un groupe de paiement (f) n'est pas dans
+ces articles et n'est plus donné ; les redevables non établis en France sont
+les non-résidents de l'article A161-29. Non écrits : le 5 mai, août, novembre
+et février de la déclaration trimestrielle du régime simplifié agricole (a),
+les acomptes du régime simplifié, dus aux mêmes jours (d), et le report d'un
+jour tombant un samedi, un dimanche ou un jour férié (3°, article 199-0).
+Versions tenues : une section par version ci-dessous. Avant le 2012-02-23, pas
+de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

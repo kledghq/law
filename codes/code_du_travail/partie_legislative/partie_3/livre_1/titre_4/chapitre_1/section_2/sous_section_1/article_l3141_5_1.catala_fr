@@ -4,15 +4,15 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre IV : Congés payés et autres congés ; Chapitre Ier : Congés payés ; Section 2 : Durée du congé. ; Sous-section 1 : Ordre public._
 
-**What this article computes.** Le champ
-CongéMaladieNonProfessionnelle calcule, depuis le 24 avril 2024, le congé
-acquis pendant les arrêts de travail pour accident ou maladie sans
-caractère professionnel (7° de l'article L3141-5) : deux jours ouvrables par
-mois, dans la limite de vingt-quatre jours ouvrables par période de
-référence. Avant cette date ces arrêts n'ouvraient droit à aucun congé dans
-le code : le champ ne donne rien. Les règles d'application dans le temps de
-la loi du 22 avril 2024 (article 37, rétroactivité au 1er décembre 2009)
-sont hors du code et ne sont pas traitées.
+**Congé payé acquis pendant les arrêts pour accident ou maladie non
+professionnels.** Le champ CongéMaladieNonProfessionnelle calcule, depuis le
+24 avril 2024, le congé acquis pendant les arrêts de travail pour accident ou
+maladie sans caractère professionnel (7° de l'article L3141-5) : deux jours
+ouvrables par mois, dans la limite de vingt-quatre jours ouvrables par période
+de référence. Avant cette date ces arrêts n'ouvraient droit à aucun congé dans
+le code : le champ ne donne rien. Les règles d'application dans le temps de la
+loi du 22 avril 2024 (article 37, rétroactivité au 1er décembre 2009) sont
+hors du code et ne sont pas traitées.
 
 ```catala-metadata
 déclaration énumération Texte:

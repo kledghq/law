@@ -6,12 +6,13 @@
 
 _Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre préliminaire : Décompte et déclaration des effectifs_
 
-**What this article computes.** Franchissement d'un seuil d'effectif salarié
-(II). Le champ FranchissementSeuil dit si un seuil (11, 20, 50, 250
-salariés...) s'applique à l'employeur une année donnée : le franchissement à
-la hausse n'est pris en compte que lorsque le seuil a été atteint ou dépassé
-pendant cinq années civiles consécutives ; une année sous le seuil fait
-courir à nouveau ce délai.
+**Si un seuil d'effectif salarié s'applique à l'employeur une année, après
+cinq années civiles consécutives de franchissement.** Franchissement d'un
+seuil d'effectif salarié (II). Le champ FranchissementSeuil dit si un seuil
+(11, 20, 50, 250 salariés...) s'applique à l'employeur une année donnée : le
+franchissement à la hausse n'est pris en compte que lorsque le seuil a été
+atteint ou dépassé pendant cinq années civiles consécutives ; une année sous
+le seuil fait courir à nouveau ce délai.
 
 Lecture retenue (celle du Bulletin officiel de la sécurité sociale,
 rubrique Effectif) : le seuil s'applique l'année N si l'effectif de l'année

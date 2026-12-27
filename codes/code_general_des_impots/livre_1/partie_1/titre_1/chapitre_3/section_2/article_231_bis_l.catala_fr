@@ -4,15 +4,16 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
 
-**What this article computes.** Le champ Exonération dit si les salaires
-versés aux personnes recrutées pour une manifestation de bienfaisance ou de
-soutien exonérée de TVA sont exonérés de taxe sur les salaires : quand
-l'employeur est l'un des organismes visés (article 261, 7, 1°, a et b, puis,
-au 1er janvier 2027, articles L. 213-104 à L. 213-106, L. 213-115 et
-L. 213-116 du CIBS) ou un organisme permanent à caractère social des
-collectivités locales et des entreprises, et que la personne est recrutée à
-l'occasion et pour la durée de la manifestation. Ces qualités sont des
-entrées.
+**Part d'une rémunération exonérée de taxe sur les salaires : salaires des
+personnes recrutées pour une manifestation de bienfaisance ou de soutien.** Le
+champ Exonération dit si les salaires versés aux personnes recrutées pour une
+manifestation de bienfaisance ou de soutien exonérée de TVA sont exonérés de
+taxe sur les salaires : quand l'employeur est l'un des organismes visés
+(article 261, 7, 1°, a et b, puis, au 1er janvier 2027, articles L. 213-104 à
+L. 213-106, L. 213-115 et L. 213-116 du CIBS) ou un organisme permanent à
+caractère social des collectivités locales et des entreprises, et que la
+personne est recrutée à l'occasion et pour la durée de la manifestation. Ces
+qualités sont des entrées.
 
 ```catala-metadata
 déclaration énumération Texte:

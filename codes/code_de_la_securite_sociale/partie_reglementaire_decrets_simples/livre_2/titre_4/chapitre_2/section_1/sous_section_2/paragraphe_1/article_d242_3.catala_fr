@@ -4,15 +4,16 @@
 
 _Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 1 : Cotisations assises sur les rémunérations ou gains versés aux travailleurs salariés ou assimilés ; Sous-section 2 : Dispositions propres à chaque branche ; Paragraphe 1 : Assurances maladie, maternité, invalidité et décès._
 
-**What this article computes.** CotisationMaladie
+**Taux de la cotisation d'assurance maladie du régime général, part employeur
+et part salarié, et cotisations sur l'assiette donnée.** CotisationMaladie
 donne le taux de la cotisation d'assurance maladie, maternité, invalidité et
 décès du régime général : 13 % à la charge de l'employeur sur la totalité des
 rémunérations (premier alinéa), et 5,50 % à la charge du salarié pour les
 seules personnes de l'article L. 131-9 (second alinéa), avec les cotisations
 sur l'assiette donnée. La réduction de 6 points du taux de l'employeur
 (article L. 241-2-1, abrogé le 1er janvier 2026) est une entrée, en points :
-elle vient de Securite_sociale_l241_2_1. Une seule rédaction depuis le 8 mars
-2018. La cotisation supplémentaire d'Alsace-Moselle n'est pas ici.
+elle vient de Securite_sociale_l241_2_1. Une seule rédaction depuis le 8 mars 2018.
+La cotisation supplémentaire d'Alsace-Moselle n'est pas ici.
 
 Le texte ne fixe pas d'arrondi : chaque cotisation est au centime le plus
 proche. Comparé à OpenFisca (test/openfisca/openfisca_comparaisons.catala_fr) : taux de 13 % égal.

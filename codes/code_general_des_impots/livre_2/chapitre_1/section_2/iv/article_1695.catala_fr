@@ -4,11 +4,12 @@
 
 _Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section II : Taxes sur le chiffre d'affaires et taxes assimilées ; IV : Dispositions applicables aux taxes à l'importation, aux produits pétroliers et à la sortie d'un régime d'entrepôt_
 
-**What this article computes.** Trois champs sur la TVA à l'importation. PerceptionImportation
-dit si la taxe est déclarée et perçue comme en matière de douane ou portée sur
-la déclaration de l'article 287 (autoliquidation) : toujours en douane
-jusqu'en 2014 ; sur option (2015) puis sur autorisation (2017) du II jusqu'au
-31 décembre 2021 ; depuis le 1er janvier 2022, en douane seulement lorsque le
+**Perception de la TVA à l'importation, en douane ou sur la déclaration, et
+option ou autorisation d'autoliquidation.** PerceptionImportation dit si la
+taxe est déclarée et perçue comme en matière de douane ou portée sur la
+déclaration de l'article 287 (autoliquidation) : toujours en douane jusqu'en
+2014 ; sur option (2015) puis sur autorisation (2017) du II jusqu'au 31
+décembre 2021 ; depuis le 1er janvier 2022, en douane seulement lorsque le
 redevable est une personne non assujettie et non identifiée (1° du I), donc
 sur la déclaration pour tous les autres, sans option. ÉligibilitéOption
 applique les conditions du II (2015 à 2021). PériodeOption donne la période

@@ -4,14 +4,14 @@
 
 _Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 4 : Conventions de forfait ; Sous-section 1 : Dispositions applicables aux cadres ; Paragraphe 1 : Cadres intéressés._
 
-**What this article computes.** Le champ
-HeuresSupplémentairesPériode compte les heures supplémentaires à l'issue
-d'une période de référence supérieure à la semaine : au-delà de 1 607 heures
-quand la période est annuelle (alinéa 3), au-delà d'une moyenne de 35 heures
-par semaine sur la période sinon (alinéa 4). Le nombre de semaines de la
-période est une entrée. La durée maximale de la période (alinéa 2 : trois
-ans par accord, neuf semaines par décision de l'employeur) n'est pas
-vérifiée, ni les heures déjà payées en cours de période au-delà d'une limite
+**Heures supplémentaires d'une période de référence supérieure à la semaine.**
+Le champ HeuresSupplémentairesPériode compte les heures supplémentaires à
+l'issue d'une période de référence supérieure à la semaine : au-delà de 1 607
+heures quand la période est annuelle (alinéa 3), au-delà d'une moyenne de 35
+heures par semaine sur la période sinon (alinéa 4). Le nombre de semaines de
+la période est une entrée. La durée maximale de la période (alinéa 2 : trois
+ans par accord, neuf semaines par décision de l'employeur) n'est pas vérifiée,
+ni les heures déjà payées en cours de période au-delà d'une limite
 hebdomadaire fixée par l'accord (article L3121-44).
 
 ```catala-metadata

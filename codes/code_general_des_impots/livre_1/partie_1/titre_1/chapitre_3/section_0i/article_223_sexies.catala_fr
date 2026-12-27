@@ -4,19 +4,19 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section 0I : Contribution exceptionnelle sur les hauts revenus._
 
-**What this article computes.** La contribution exceptionnelle sur les hauts revenus. Le champ
-ContributionHautsRevenus applique le barème du 1 du I au revenu fiscal de
-référence du foyer : 3 % de la fraction supérieure à 250 000 € et inférieure
-ou égale à 500 000 €, puis 4 % au-delà, pour un contribuable célibataire,
-veuf, séparé ou divorcé ; 3 % de 500 000 € à 1 000 000 €, puis 4 % au-delà,
-pour les contribuables soumis à imposition commune. Il applique aussi le
-lissage du 1 du II : lorsque le revenu de l'année atteint une fois et demie
-la moyenne des revenus des deux années précédentes, que chacun de ces deux
-revenus n'a pas excédé 250 000 € (500 000 € en imposition commune) et que le
-contribuable a été passible de l'impôt sur le revenu ces deux années pour
-plus de la moitié de ses revenus, le barème est appliqué à la moyenne
-augmentée de la moitié de l'excédent, et la cotisation est multipliée par
-deux.
+**Contribution exceptionnelle sur les hauts revenus, d'après le revenu fiscal
+de référence, avec le lissage.** Le champ ContributionHautsRevenus applique le
+barème du 1 du I au revenu fiscal de référence du foyer : 3 % de la fraction
+supérieure à 250 000 € et inférieure ou égale à 500 000 €, puis 4 % au-delà,
+pour un contribuable célibataire, veuf, séparé ou divorcé ; 3 % de 500 000 € à
+1 000 000 €, puis 4 % au-delà, pour les contribuables soumis à imposition
+commune. Il applique aussi le lissage du 1 du II : lorsque le revenu de
+l'année atteint une fois et demie la moyenne des revenus des deux années
+précédentes, que chacun de ces deux revenus n'a pas excédé 250 000 € (500 000
+€ en imposition commune) et que le contribuable a été passible de l'impôt sur
+le revenu ces deux années pour plus de la moitié de ses revenus, le barème est
+appliqué à la moyenne augmentée de la moitié de l'excédent, et la cotisation
+est multipliée par deux.
 
 Lecture retenue : la contribution est donnée au centime ; l'arrondi à l'euro
 des cotisations d'impôts directs (article 1657) est laissé à l'appelant.

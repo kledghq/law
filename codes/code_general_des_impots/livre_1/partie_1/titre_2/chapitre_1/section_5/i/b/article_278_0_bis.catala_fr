@@ -4,8 +4,19 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; B : Taux réduit_
 
-**What this article computes.** The taux réduit of 5,5 % (scope Taux); which goods and services it covers is not computed here, except the subscriptions of B (scope Abonnement): electricity of a maximum power of 36 kVA at most, energy distributed by networks (calorific) and natural gas, distributed by networks, until 31 July 2025; from 1 August 2025 (loi n° 2025-127 du 14 février 2025, article 20) only the subscriptions to calorific energy distributed by networks, electricity and natural gas subscriptions taking the normal rate (article 278). The maximum power is the sum of the powers subscribed by one subscriber on one site (an input). The supply of heat produced from renewable energy is not computed. Versions held: one section per version
-below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
+**Taux réduit de TVA de 5,5 % et taux des abonnements d'électricité, de gaz et
+de chaleur par réseau.** Le champ Taux donne le taux réduit de 5,5 % ; les
+biens et services auxquels il s'applique ne sont pas calculés ici, sauf les
+abonnements du B (champ Abonnement) : électricité d'une puissance maximale de
+36 kVA au plus, énergie calorifique et gaz naturel distribués par réseaux,
+jusqu'au 31 juillet 2025 ; à compter du 1er août 2025 (loi n° 2025-127 du 14
+février 2025, article 20), les seuls abonnements d'énergie calorifique
+distribuée par réseaux, les abonnements d'électricité et de gaz naturel
+prenant le taux normal (article 278). La puissance maximale est la somme des
+puissances souscrites par un abonné sur un site (une entrée). La fourniture de
+chaleur produite à partir d'énergies renouvelables n'est pas calculée.
+Versions tenues : une section par version ci-dessous. Avant le 2014-01-01, pas
+de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

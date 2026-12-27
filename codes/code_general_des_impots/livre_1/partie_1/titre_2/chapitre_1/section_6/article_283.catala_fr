@@ -4,15 +4,16 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VI : Redevables de la taxe_
 
-**What this article computes.** Le champ Redevable dit qui doit acquitter la taxe sur une
-opération imposable en France : celui qui la réalise (1, premier alinéa) ou
-son destinataire (autoliquidation : 1, second alinéa, et 2 à 2 decies), et si
-le vendeur reste solidairement tenu (2 bis, 2 ter, 2 quater). L'appelant
-classe l'opération (énumération Opération) et donne quatre faits : fournisseur
-établi en France, destinataire assujetti, destinataire identifié à la TVA en
-France, destinataire établi en France. Le champ SolidaritéFaçon applique le 5 :
-le donneur d'ordre est solidaire lorsque le façonnier réalise avec lui plus de
-50 % de son chiffre d'affaires de la période déclarée.
+**Redevable de la TVA sur une opération imposable en France, solidarité du
+vendeur et du donneur d'ordre.** Le champ Redevable dit qui doit acquitter la
+taxe sur une opération imposable en France : celui qui la réalise (1, premier
+alinéa) ou son destinataire (autoliquidation : 1, second alinéa, et 2 à 2
+decies), et si le vendeur reste solidairement tenu (2 bis, 2 ter, 2 quater).
+L'appelant classe l'opération (énumération Opération) et donne quatre faits :
+fournisseur établi en France, destinataire assujetti, destinataire identifié à
+la TVA en France, destinataire établi en France. Le champ SolidaritéFaçon
+applique le 5 : le donneur d'ordre est solidaire lorsque le façonnier réalise
+avec lui plus de 50 % de son chiffre d'affaires de la période déclarée.
 
 Lecture retenue : avant qu'une catégorie de certificats n'entre au second
 alinéa du 2 septies (garanties d'origine et de capacité en 2020, certificats

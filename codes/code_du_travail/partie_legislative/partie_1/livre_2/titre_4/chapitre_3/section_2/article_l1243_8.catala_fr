@@ -4,13 +4,13 @@
 
 _Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre IV : Contrat de travail à durée déterminée ; Chapitre III : Rupture anticipée, échéance du terme et renouvellement du contrat ; Section 2 : Echéance du terme du contrat et poursuite après échéance._
 
-**What this article computes.** Le champ
-IndemnitéFinDeContrat calcule l'indemnité de fin de contrat à durée
-déterminée, dite de précarité : 10 % de la rémunération totale brute versée
-au salarié (alinéa 2). Elle s'ajoute à cette rémunération et figure sur le
-dernier bulletin (alinéa 3). Le champ ne dit pas si elle est due : les cas
-où elle ne l'est pas sont à l'article L1243-10, et un accord peut la limiter
-à 6 % (article L1243-9).
+**Indemnité de fin de contrat à durée déterminée, 10 % de la rémunération
+brute.** Le champ IndemnitéFinDeContrat calcule l'indemnité de fin de contrat
+à durée déterminée, dite de précarité : 10 % de la rémunération totale brute
+versée au salarié (alinéa 2). Elle s'ajoute à cette rémunération et figure sur
+le dernier bulletin (alinéa 3). Le champ ne dit pas si elle est due : les cas
+où elle ne l'est pas sont à l'article L1243-10, et un accord peut la limiter à
+6 % (article L1243-9).
 
 Lecture retenue : le texte ne dit pas comment arrondir ; l'indemnité est
 arrondie au centime le plus proche.

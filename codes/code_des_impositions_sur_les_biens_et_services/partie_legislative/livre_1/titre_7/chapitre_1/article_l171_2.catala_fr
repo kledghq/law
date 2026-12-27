@@ -4,12 +4,12 @@
 
 _PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VII : PAIEMENT DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES_
 
-**What this article computes.** Le paiement des impositions constatées par déclaration. Le champ
+**Date de paiement des impositions constatées par déclaration.** Le champ
 PaiementDesImpositions donne la date à laquelle les montants dus sont
-acquittés : le jour du dépôt de la déclaration (premier alinéa), sauf
-lorsque la déclaration est la déclaration en douane, où le paiement suit les
-règles des droits de douane. À compter du 1er janvier 2027, cet article
-reprend pour la TVA la règle de l'article 1692 du code général des impôts.
+acquittés : le jour du dépôt de la déclaration (premier alinéa), sauf lorsque
+la déclaration est la déclaration en douane, où le paiement suit les règles
+des droits de douane. À compter du 1er janvier 2027, cet article reprend pour
+la TVA la règle de l'article 1692 du code général des impôts.
 
 Seule la rédaction du 1er janvier 2027 est tenue : les rédactions de 2022 à
 2026 ne s'appliquaient pas à la TVA. Laissé à l'appréciation : les échéances

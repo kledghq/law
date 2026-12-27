@@ -4,11 +4,12 @@
 
 _Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre V : Organismes de formation ; Chapitre II : Fonctionnement ; Section 5 : Bilan pédagogique et financier_
 
-**What this article computes.** Le champ ÉchéanceBilan donne
-la date avant laquelle le prestataire de formation déclaré adresse son bilan
-pédagogique et financier (article L6352-11) : « avant le 30 avril de chaque
-année », dans les trois rédactions tenues. Le champ rend le 30 avril de
-l'année du dépôt et le dernier jour utile, le 29 avril.
+**Date limite du bilan pédagogique et financier d'un prestataire de
+formation.** Le champ ÉchéanceBilan donne la date avant laquelle le
+prestataire de formation déclaré adresse son bilan pédagogique et financier
+(article L6352-11) : « avant le 30 avril de chaque année », dans les trois
+rédactions tenues. Le champ rend le 30 avril de l'année du dépôt et le dernier
+jour utile, le 29 avril.
 
 Lecture retenue : « avant le 30 avril » exclut le 30 ; le texte ne reporte
 pas l'échéance quand le 29 est un jour non ouvré. Le ministère prolonge

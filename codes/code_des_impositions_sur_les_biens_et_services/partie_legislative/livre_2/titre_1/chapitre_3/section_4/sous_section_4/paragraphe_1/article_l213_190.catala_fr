@@ -6,12 +6,17 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 4 : Energies, transports, environnement ; Paragraphe 1 : Energies_
 
-**What this article computes.** The taux particulier of petroleum products in Corsica, 13 % (scope TauxParticuliers); the version to come (date not yet set, 2222-02-22 in LEGI) no longer has it. TauxPartFixeChaleur gives the rate of the fixed part of
-the supply of heat by a network other than one mainly fed with renewable
-energy (the subscription): the taux réduit of article L213-151 in the
-territory, the taux très réduit in Corsica (« Biens mentionnés à chacune des
-deux lignes précédentes, en Corse »), in both versions. Versions held: one section per version
-below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+**Taux particulier de TVA des produits pétroliers en Corse et taux de la part
+fixe de la fourniture de chaleur par réseau.** Le champ TauxParticuliers donne
+le taux particulier des produits pétroliers en Corse, 13 % ; la version à
+venir (date non encore fixée, 2222-02-22 dans LEGI) ne le prévoit plus.
+TauxPartFixeChaleur donne le taux de la part fixe (l'abonnement) de la
+fourniture de chaleur par un réseau qui n'est pas alimenté majoritairement par
+des énergies renouvelables : le taux réduit de l'article L213-151 dans le
+territoire, le taux très réduit en Corse (« Biens mentionnés à chacune des
+deux lignes précédentes, en Corse »), dans les deux versions. Versions tenues
+: une section par version ci-dessous. Avant le 2027-01-01, pas de règle :
+TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

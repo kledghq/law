@@ -4,13 +4,15 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre VII : PAIEMENT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 2 : Solidarités de paiement ; Sous-section 2 : Solidarités en cas de manquements_
 
-**What this article computes.** Le champ SolidaritéFaçon dit si le destinataire d'une
-prestation de travail à façon est solidairement tenu au paiement de la taxe :
-plus de la moitié du volume d'affaires du façonnier sur la période déclarative
-est réalisée avec lui (premier alinéa) et il savait ou ne pouvait ignorer les
-manquements du façonnier (second alinéa). Succède, à compter du 1er janvier
-2027, au 5 de l'article 283 du code général des impôts (module Cgi_283), où
-c'était au donneur d'ordre d'établir qu'il n'en avait pas eu connaissance.
+**Si le destinataire d'une prestation de travail à façon est solidairement
+tenu au paiement de la taxe.** Le champ SolidaritéFaçon dit si le destinataire
+d'une prestation de travail à façon est solidairement tenu au paiement de la
+taxe : plus de la moitié du volume d'affaires du façonnier sur la période
+déclarative est réalisée avec lui (premier alinéa) et il savait ou ne pouvait
+ignorer les manquements du façonnier (second alinéa). Succède, à compter du
+1er janvier 2027, au 5 de l'article 283 du code général des impôts (module
+Cgi_283), où c'était au donneur d'ordre d'établir qu'il n'en avait pas eu
+connaissance.
 
 ```catala-metadata
 déclaration énumération Texte:

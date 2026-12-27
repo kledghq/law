@@ -8,13 +8,14 @@
 
 _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre II : FAIT GÉNÉRATEUR_
 
-**What this article computes.** When the right to deduct the tax on an
-upstream operation arises (scope DroitÀDéduction): when that tax becomes due
-under chapter IV of title I, here for a supply of goods (article L214-2), a
-supply of services (article L214-6, with the option for debits of article
-L214-9 exercised by the supplier) and a service supplied from abroad whose
-recipient is liable (article L214-7). Versions held: one section per version
-below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+**Moment où naît le droit à déduction de la taxe d'une opération en amont.**
+Le champ DroitÀDéduction applique la règle : le droit naît quand la taxe
+devient exigible selon le chapitre IV du titre Ier, ici pour une livraison de
+biens (article L214-2), une prestation de services (article L214-6, avec
+l'option pour les débits de l'article L214-9 exercée par le fournisseur) et un
+service fourni depuis l'étranger dont le destinataire est redevable (article
+L214-7). Versions tenues : une section par version ci-dessous. Avant le
+2027-01-01, pas de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

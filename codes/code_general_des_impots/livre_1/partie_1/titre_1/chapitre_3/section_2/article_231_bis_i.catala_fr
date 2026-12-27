@@ -4,10 +4,11 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
 
-**What this article computes.** Le champ Exonération donne la part
-exonérée de taxe sur les salaires de la rémunération d'un apprenti : toute
-la rémunération chez l'employeur qui emploie au plus dix salariés (1) ;
-ailleurs, la partie égale à 11 % du salaire minimum de croissance (3).
+**Part d'une rémunération exonérée de taxe sur les salaires : rémunération
+d'un apprenti, selon l'effectif.** Le champ Exonération donne la part exonérée
+de taxe sur les salaires de la rémunération d'un apprenti : toute la
+rémunération chez l'employeur qui emploie au plus dix salariés (1) ; ailleurs,
+la partie égale à 11 % du salaire minimum de croissance (3).
 
 Lectures retenues : l'effectif est une entrée (décimal, compté par
 l'appelant) ; le SMIC donné en entrée est celui de la période que couvre la

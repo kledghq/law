@@ -4,15 +4,15 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I bis : Territorialité_
 
-**What this article computes.** Deux champs pour les services de télécommunication, de
-radiodiffusion et de télévision et les services fournis par voie électronique
-(10°, 11° et 12° de l'article 259 B) rendus à des personnes non assujetties.
-Le champ Seuil donne le seuil de 10 000 € hors taxe et dit s'il est dépassé
-pendant l'année civile en cours ou l'a été pendant la précédente ; depuis le
-1er juillet 2021 la valeur comparée comprend aussi les ventes à distance
-intracommunautaires de biens, et l'article 258 A renvoie à ce seuil (module
-Cgi_258_a). Le champ LieuServiceNumérique dit si le service est situé en
-France.
+**Seuil de 10 000 € et lieu des services numériques rendus à des
+non-assujettis.** Pour les services de télécommunication, de radiodiffusion et
+de télévision et les services fournis par voie électronique (10°, 11° et 12°
+de l'article 259 B) rendus à des personnes non assujetties. Le champ Seuil
+donne le seuil de 10 000 € hors taxe et dit s'il est dépassé pendant l'année
+civile en cours ou l'a été pendant la précédente ; depuis le 1er juillet 2021
+la valeur comparée comprend aussi les ventes à distance intracommunautaires de
+biens, et l'article 258 A renvoie à ce seuil (module Cgi_258_a). Le champ
+LieuServiceNumérique dit si le service est situé en France.
 
 Lecture retenue : la rédaction de 2018 dit « établi dans un autre État
 membre » et « établi en France » ; elle est lue comme celles de 2021 (« un
