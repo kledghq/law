@@ -1,0 +1,145 @@
+> Module Ccom_r123_172
+
+## Code de commerce, article R123-172
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 1 : Des livres, documents et pièces comptables obligatoires._
+
+**Document décrivant les procédures et l'organisation comptables.** Une
+seule rédaction depuis le 27 mars 2007 (LEGIARTI000006257926). Le champ
+`DocumentDesProcédures` dit si le commerçant établit le document : dès lors
+qu'il est nécessaire à la compréhension du système de traitement et à la
+réalisation des contrôles, ce que l'appelant apprécie (une comptabilité
+tenue au moyen de systèmes informatisés, que l'on comprend et contrôle par
+lui, en est le cas ordinaire). Il donne aussi le dernier jour de sa
+conservation : celui de la présentation exigée des documents comptables
+auxquels il se rapporte, que l'appelant fournit (C. com. L123-22, LPF
+L102 B). La date d'appréciation est le jour examiné. Avant le 27 mars 2007,
+aucun texte tenu ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123172_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DocumentDesProcédures:
+  entrée date_appréciation contenu date
+  # Le document est nécessaire à la compréhension du système de traitement
+  # et à la réalisation des contrôles.
+  entrée nécessaire contenu booléen
+  # Dernier jour où la présentation des documents comptables auxquels il se
+  # rapporte est exigée.
+  entrée fin_présentation_des_documents contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat document_établi contenu booléen
+  # Dernier jour de sa conservation ; Absent sans texte.
+  résultat conservé_jusqu_au contenu optionnel de date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr123172_2007_03_27
+```
+
+```catala
+champ d'application DocumentDesProcédures:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition document_établi égal à faux
+  définition conservé_jusqu_au égal à Absent
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006257926
+
+Un document décrivant les procédures et l'organisation comptables est établi
+par le commerçant dès lors que le document est nécessaire à la compréhension
+du système de traitement et à la réalisation des contrôles.
+
+Ce document est conservé aussi longtemps qu'est exigée la présentation des
+documents comptables auxquels il se rapporte.
+
+```catala
+champ d'application DocumentDesProcédures:
+  # « est établi par le commerçant dès lors que le document est nécessaire à
+  # la compréhension du système de traitement et à la réalisation des
+  # contrôles ».
+  exception
+  définition document_établi
+  sous condition texte sous forme Ccomr123172_2007_03_27
+  conséquence égal à nécessaire
+
+  # « conservé aussi longtemps qu'est exigée la présentation des documents
+  # comptables auxquels il se rapporte ».
+  exception
+  définition conservé_jusqu_au
+  sous condition texte sous forme Ccomr123172_2007_03_27
+  conséquence égal à Présent contenu fin_présentation_des_documents
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestComptabilitéInformatisée:
+  résultat r contenu DocumentDesProcédures
+
+champ d'application TestComptabilitéInformatisée:
+  # Une comptabilité informatisée, comprise et contrôlée par le document ;
+  # les pièces de l'exercice 2026 sont présentées jusqu'au 31 décembre 2036.
+  définition r égal à résultat de DocumentDesProcédures avec {
+    -- date_appréciation: |2026-12-27|
+    -- nécessaire: vrai
+    -- fin_présentation_des_documents: |2036-12-31|
+  }
+  assertion r.applicable et r.document_établi
+  assertion r.conservé_jusqu_au = Présent contenu |2036-12-31|
+
+#[test]
+déclaration champ d'application TestNonNécessaire:
+  résultat r contenu DocumentDesProcédures
+
+champ d'application TestNonNécessaire:
+  définition r égal à résultat de DocumentDesProcédures avec {
+    -- date_appréciation: |2007-03-27|
+    -- nécessaire: faux
+    -- fin_présentation_des_documents: |2017-12-31|
+  }
+  assertion r.applicable et non r.document_établi
+
+#[test]
+déclaration champ d'application TestAvantLeTexte:
+  résultat r contenu DocumentDesProcédures
+
+champ d'application TestAvantLeTexte:
+  définition r égal à résultat de DocumentDesProcédures avec {
+    -- date_appréciation: |2007-03-26|
+    -- nécessaire: vrai
+    -- fin_présentation_des_documents: |2017-12-31|
+  }
+  assertion non r.applicable et non r.document_établi
+  assertion r.conservé_jusqu_au = Absent
+```
