@@ -450,17 +450,36 @@ déclaration champ d'application Franchise:
   entrée renonciation contenu booléen
   entrée chiffre_affaires_année_précédente contenu Cibs_l233_3.ChiffreAffaires
   entrée chiffre_affaires_année_en_cours contenu Cibs_l233_3.ChiffreAffaires
+  # Pénultième année, activité occulte, Guadeloupe, Martinique ou La Réunion :
+  # rédactions de l'article 293 B jusqu'au 31 décembre 2024 (module Cgi_293_b).
+  entrée chiffre_affaires_pénultième_année contenu Cibs_l233_3.ChiffreAffaires
+  entrée activité_occulte contenu booléen
+  entrée outre_mer contenu booléen
   entrée début_activité contenu optionnel de date
   interne cibs contenu booléen
   interne cgi contenu booléen
+  interne chiffre_affaires_cgi contenu Cgi_293_b.ChiffreAffaires
+    dépend de chiffre_affaires contenu Cibs_l233_3.ChiffreAffaires
+  # La réponse de l'article en vigueur ; Absent pour l'autre.
+  interne réponse_cibs contenu optionnel de Cibs_l233_3.EntrepriseFranchisée
+  interne réponse_cgi contenu optionnel de Cgi_293_b.EntrepriseFranchisée
   résultat code contenu CodeApplicable
   résultat plafond_principal contenu Cibs_l233_9.Plafond
   résultat plafond_secondaire contenu Cibs_l233_9.Plafond
   résultat dépassement_année_précédente contenu booléen
   résultat dépassement_année_en_cours contenu booléen
   résultat franchisée contenu booléen
+  # Franchises distinctes des opérations professionnelles et des autres
+  # opérations d'un avocat, auteur ou artiste-interprète (293 B, III et IV,
+  # jusqu'en 2024) ; sinon égales à `franchisée`.
+  résultat franchise_opérations_métiers contenu booléen
+  résultat franchise_autres_opérations contenu booléen
   # Dispense du paiement (293 B), puis exonération dérogatoire (L233-21).
   résultat dispense_du_paiement contenu booléen
+  # Taxe due à compter du premier jour du mois du dépassement de l'année en
+  # cours (293 B, II, 2 et V, jusqu'en 2024) ; faux ensuite (date du
+  # dépassement, 293 B, II, puis L233-3).
+  résultat effet_au_premier_jour_du_mois contenu booléen
 
 déclaration champ d'application PlafondAjustéFranchise:
   entrée date_appréciation contenu date
@@ -2026,9 +2045,13 @@ champ d'application RécupérationTaxeImpayé:
 
 #### Franchise en base
 
-Franchise : article 293 B (I, I bis et II), puis L233-3 (plafonds des
-articles L233-9 et L233-10) et L233-21 (exonération dérogatoire des
-opérations franchisées, qui prend la place de la dispense du paiement).
+Franchise : article 293 B (rédactions depuis le 5 mai 2017 : I à VII
+jusqu'en 2024, puis I, I bis et II), puis L233-3 (plafonds des articles
+L233-9 et L233-10) et L233-21 (exonération dérogatoire des opérations
+franchisées, qui prend la place de la dispense du paiement). La réponse de
+l'article en vigueur est calculée une fois (`réponse_cibs`, `réponse_cgi`) ;
+les entrées propres aux rédactions de l'article 293 B antérieures à 2025
+(pénultième année, activité occulte, outre-mer) sont sans effet ensuite.
 
 ```catala
 champ d'application Franchise:
@@ -2042,191 +2065,114 @@ champ d'application Franchise:
   définition code égal à
     si cibs alors CodeDesImpositionsSurLesBiensEtServices
     sinon (si cgi alors CodeGénéralDesImpôts sinon AucunCode)
+  définition chiffre_affaires_cgi de chiffre_affaires égal à
+    Cgi_293_b.ChiffreAffaires {
+      -- toutes_opérations: chiffre_affaires.toutes_opérations
+      -- prestations_de_services: chiffre_affaires.prestations_de_services
+      -- opérations_métiers: chiffre_affaires.opérations_métiers
+      -- autres_opérations: chiffre_affaires.autres_opérations }
+  définition réponse_cibs égal à
+    si cibs alors Présent contenu (résultat de Cibs_l233_3.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité: activité
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
+      -- début_activité: début_activité })
+    sinon Absent
+  définition réponse_cgi égal à
+    si cibs ou non cgi alors Absent
+    sinon Présent contenu (résultat de Cgi_293_b.EntrepriseFranchisée avec {
+      -- date_appréciation: date_appréciation
+      -- activité:
+        (selon activité sous forme
+         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
+         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
+           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
+      -- territoire: territoire
+      -- renonciation: renonciation
+      -- chiffre_affaires_pénultième_année:
+        chiffre_affaires_cgi de chiffre_affaires_pénultième_année
+      -- chiffre_affaires_année_précédente:
+        chiffre_affaires_cgi de chiffre_affaires_année_précédente
+      -- chiffre_affaires_année_en_cours:
+        chiffre_affaires_cgi de chiffre_affaires_année_en_cours
+      -- activité_occulte: activité_occulte
+      -- outre_mer: outre_mer
+      -- début_activité: début_activité })
+
   définition plafond_principal égal à
-    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité: activité
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
-      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
-      -- début_activité: début_activité } dans r.plafond_principal)
-    sinon si non cgi alors
-      Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € }
-    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité:
-        (selon activité sous forme
-         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
-         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
-           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
-      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
-      -- début_activité: début_activité } dans
-      Cibs_l233_9.Plafond {
-        -- année_civile_précédente: r.plafond_principal.année_civile_précédente
-        -- année_en_cours: r.plafond_principal.année_en_cours })
+    selon réponse_cibs sous forme
+    -- Présent contenu r: r.plafond_principal
+    -- Absent:
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: Cibs_l233_9.Plafond {
+         -- année_civile_précédente: r.plafond_principal.année_civile_précédente
+         -- année_en_cours: r.plafond_principal.année_en_cours }
+       -- Absent:
+         Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € })
   définition plafond_secondaire égal à
-    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité: activité
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
-      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
-      -- début_activité: début_activité } dans r.plafond_secondaire)
-    sinon si non cgi alors
-      Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € }
-    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité:
-        (selon activité sous forme
-         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
-         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
-           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
-      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
-      -- début_activité: début_activité } dans
-      Cibs_l233_9.Plafond {
-        -- année_civile_précédente: r.plafond_secondaire.année_civile_précédente
-        -- année_en_cours: r.plafond_secondaire.année_en_cours })
+    selon réponse_cibs sous forme
+    -- Présent contenu r: r.plafond_secondaire
+    -- Absent:
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: Cibs_l233_9.Plafond {
+         -- année_civile_précédente: r.plafond_secondaire.année_civile_précédente
+         -- année_en_cours: r.plafond_secondaire.année_en_cours }
+       -- Absent:
+         Cibs_l233_9.Plafond { -- année_civile_précédente: 0 € -- année_en_cours: 0 € })
   définition dépassement_année_précédente égal à
-    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité: activité
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
-      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
-      -- début_activité: début_activité } dans r.dépassement_année_précédente)
-    sinon si non cgi alors faux
-    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité:
-        (selon activité sous forme
-         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
-         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
-           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
-      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
-      -- début_activité: début_activité } dans r.dépassement_année_précédente)
+    selon réponse_cibs sous forme
+    -- Présent contenu r: r.dépassement_année_précédente
+    -- Absent:
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: r.dépassement_année_précédente
+       -- Absent: faux)
   définition dépassement_année_en_cours égal à
-    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité: activité
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
-      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
-      -- début_activité: début_activité } dans r.dépassement_année_en_cours)
-    sinon si non cgi alors faux
-    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité:
-        (selon activité sous forme
-         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
-         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
-           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
-      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
-      -- début_activité: début_activité } dans r.dépassement_année_en_cours)
+    selon réponse_cibs sous forme
+    -- Présent contenu r: r.dépassement_année_en_cours
+    -- Absent:
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: r.dépassement_année_en_cours
+       -- Absent: faux)
   définition franchisée égal à
-    si cibs alors (soit r égal à résultat de Cibs_l233_3.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité: activité
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: chiffre_affaires_année_précédente
-      -- chiffre_affaires_année_en_cours: chiffre_affaires_année_en_cours
-      -- début_activité: début_activité } dans r.franchisée)
-    sinon si non cgi alors faux
-    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité:
-        (selon activité sous forme
-         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
-         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
-           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
-      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
-      -- début_activité: début_activité } dans r.franchisée)
+    selon réponse_cibs sous forme
+    -- Présent contenu r: r.franchisée
+    -- Absent:
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: r.franchisée
+       -- Absent: faux)
+  # L233-3 : une seule qualification d'entreprise franchisée.
+  définition franchise_opérations_métiers égal à
+    selon réponse_cibs sous forme
+    -- Présent contenu r: r.franchisée
+    -- Absent:
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: r.franchise_opérations_métiers
+       -- Absent: faux)
+  définition franchise_autres_opérations égal à
+    selon réponse_cibs sous forme
+    -- Présent contenu r: r.franchisée
+    -- Absent:
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: r.franchise_autres_opérations
+       -- Absent: faux)
   définition dispense_du_paiement égal à
     si cibs alors
       (résultat de Cibs_l233_21.OpérationFranchisée avec {
         -- date_appréciation: date_appréciation
         -- soumise_à_la_franchise_française: franchisée
       }).exonération_dérogatoire
-    sinon si non cgi alors faux
-    sinon (soit r égal à résultat de Cgi_293_b.EntrepriseFranchisée avec {
-      -- date_appréciation: date_appréciation
-      -- activité:
-        (selon activité sous forme
-         -- Cibs_l233_3.Activité.Générale: Cgi_293_b.Activité.Générale
-         -- Cibs_l233_3.Activité.AvocatAuteurArtisteInterprète:
-           Cgi_293_b.Activité.AvocatAuteurArtisteInterprète)
-      -- territoire: territoire
-      -- renonciation: renonciation
-      -- chiffre_affaires_année_précédente: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_précédente.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_précédente.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_précédente.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_précédente.autres_opérations }
-      -- chiffre_affaires_année_en_cours: Cgi_293_b.ChiffreAffaires {
-        -- toutes_opérations: chiffre_affaires_année_en_cours.toutes_opérations
-        -- prestations_de_services: chiffre_affaires_année_en_cours.prestations_de_services
-        -- opérations_métiers: chiffre_affaires_année_en_cours.opérations_métiers
-        -- autres_opérations: chiffre_affaires_année_en_cours.autres_opérations }
-      -- début_activité: début_activité } dans r.dispense_du_paiement)
+    sinon
+      (selon réponse_cgi sous forme
+       -- Présent contenu r: r.dispense_du_paiement
+       -- Absent: faux)
+  # L233-3, dernier alinéa : à compter de la date du dépassement.
+  définition effet_au_premier_jour_du_mois égal à
+    selon réponse_cgi sous forme
+    -- Présent contenu r: r.effet_au_premier_jour_du_mois
+    -- Absent: faux
 ```
 
 Plafond de la première année : article 293 D, III, puis L233-13.
@@ -3539,6 +3485,10 @@ déclaration champ d'application TestFranchise:
 
 champ d'application TestFranchise:
   définition veille égal à résultat de Franchise avec {
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
     -- date_appréciation: |2026-12-31|
     -- activité: Cibs_l233_3.Activité.Générale
     -- territoire: vrai -- renonciation: faux
@@ -3550,6 +3500,10 @@ champ d'application TestFranchise:
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
     -- début_activité: Absent }
   définition janvier égal à résultat de Franchise avec {
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
     -- date_appréciation: |2027-01-01|
     -- activité: Cibs_l233_3.Activité.Générale
     -- territoire: vrai -- renonciation: faux
@@ -3562,6 +3516,10 @@ champ d'application TestFranchise:
     -- début_activité: Absent }
   # Plus de 2^31 centimes.
   définition dépassée égal à résultat de Franchise avec {
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
     -- date_appréciation: |2027-06-30|
     -- activité: Cibs_l233_3.Activité.Générale
     -- territoire: vrai -- renonciation: faux
@@ -3573,6 +3531,10 @@ champ d'application TestFranchise:
       -- opérations_métiers: 0 € -- autres_opérations: 0 € }
     -- début_activité: Absent }
   définition avant égal à résultat de Franchise avec {
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
     -- date_appréciation: |1990-01-01|
     -- activité: Cibs_l233_3.Activité.Générale
     -- territoire: vrai -- renonciation: faux
@@ -3589,6 +3551,85 @@ champ d'application TestFranchise:
   assertion janvier.franchisée et janvier.dispense_du_paiement
   assertion dépassée.dépassement_année_précédente et non dépassée.franchisée
   assertion avant.code sous forme AucunCode et non avant.franchisée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchiseAvant2025:
+  résultat r2019 contenu Franchise
+  résultat r2024 contenu Franchise
+  résultat r2025 contenu Franchise
+  résultat avant contenu Franchise
+
+champ d'application TestFranchiseAvant2025:
+  # Rédactions de l'article 293 B depuis le 5 mai 2017.
+  définition r2019 égal à résultat de Franchise avec {
+    -- date_appréciation: |2019-01-01|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 80 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition r2024 égal à résultat de Franchise avec {
+    -- date_appréciation: |2024-12-31|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 101 000,01 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition r2025 égal à résultat de Franchise avec {
+    -- date_appréciation: |2025-01-01|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 93 500,01 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  définition avant égal à résultat de Franchise avec {
+    -- date_appréciation: |2017-05-04|
+    -- activité: Cibs_l233_3.Activité.Générale
+    -- territoire: vrai -- renonciation: faux
+    -- chiffre_affaires_pénultième_année: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- activité_occulte: faux -- outre_mer: faux
+    -- chiffre_affaires_année_précédente: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: Cibs_l233_3.ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- début_activité: Absent }
+  assertion r2019.code sous forme CodeGénéralDesImpôts
+  assertion r2019.franchisée et r2019.dispense_du_paiement
+  assertion r2019.plafond_principal.année_civile_précédente = 91 000 €
+  assertion r2019.franchise_opérations_métiers et r2019.franchise_autres_opérations
+  assertion r2024.dépassement_année_en_cours et r2024.effet_au_premier_jour_du_mois
+  assertion r2025.dépassement_année_en_cours et non r2025.effet_au_premier_jour_du_mois
+  assertion avant.code sous forme AucunCode et non avant.dispense_du_paiement
 ```
 
 ```catala

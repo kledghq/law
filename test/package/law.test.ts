@@ -54,14 +54,21 @@ function franchise(day: string, previous: Turnover, current: Turnover, o: { lawy
     return Cibs_l233_3.entrepriseFranchisee({ ...input, activiteIn: o.lawyer ? A.AvocatAuteurArtisteInterprete(null) : A.Generale(null) })
   }
   const A = Cgi_293_b.Activite
-  return Cgi_293_b.entrepriseFranchisee({ ...input, activiteIn: o.lawyer ? A.AvocatAuteurArtisteInterprete(null) : A.Generale(null) })
+  return Cgi_293_b.entrepriseFranchisee({ ...input, chiffreAffairesPenultiemeAnneeIn: general(0), activiteOcculteIn: false, outreMerIn: false, activiteIn: o.lawyer ? A.AvocatAuteurArtisteInterprete(null) : A.Generale(null) })
 }
 
 describe('franchise en base (CGI art. 293 B; CIBS art. L233-3, L233-9 and L233-10)', () => {
-  it('has no rule before 2025-03-01, the first version held', () => {
-    expect(textInForce(Cgi_293_b, '2025-02-28')).toBeNull()
+  it('has no rule before 2017-05-05, the first version held', () => {
+    expect(textInForce(Cgi_293_b, '2017-05-04')).toBeNull()
+    expect(textInForce(Cgi_293_b, '2017-05-05')?.version).toBe('Cgi293b2017_05_05')
     expect(textInForce(Cibs_l233_3, '2025-02-28')).toBeNull()
     expect(textInForce(Cgi_293_b, '2025-03-01')?.version).toBe('Cgi293B')
+  })
+
+  it('reads the ceilings of 2019 to 2024, with the higher ceiling when the year before last stayed under the base one', () => {
+    const r = Cgi_293_b.entrepriseFranchisee({ ...on('2024-06-30'), activiteIn: Cgi_293_b.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesPenultiemeAnneeIn: general(9_000_000), chiffreAffairesAnneePrecedenteIn: general(9_500_000), chiffreAffairesAnneeEnCoursIn: general(0), activiteOcculteIn: false, outreMerIn: false, debutActiviteIn: absent })
+    expect(ceiling(r.plafondPrincipal)).toEqual({ previousYearCents: 10_100_000, currentYearCents: 10_100_000 })
+    expect(r).toMatchObject({ franchisee: true, effetAuPremierJourDuMois: true })
   })
 
   it('applies CGI 293 B up to 2026-12-31 and the CIBS from 2027-01-01, with the same ceilings', () => {
@@ -102,7 +109,7 @@ describe('franchise en base (CGI art. 293 B; CIBS art. L233-3, L233-9 and L233-1
   it('never guesses in the generated code either: the main scope fails without a version', () => {
     const zero = general(0)
     expect(() =>
-      Cgi_293_b.entrepriseFranchisee({ ...on('2024-06-01'), activiteIn: Cgi_293_b.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero, debutActiviteIn: absent }),
+      Cgi_293_b.entrepriseFranchisee({ ...on('2017-05-04'), activiteIn: Cgi_293_b.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesPenultiemeAnneeIn: zero, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero, activiteOcculteIn: false, outreMerIn: false, debutActiviteIn: absent }),
     ).toThrow(CatalaError)
   })
 })

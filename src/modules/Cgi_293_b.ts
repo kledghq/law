@@ -20,6 +20,42 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Cgi293b2017_05_05": {
+    "source": "LEGIARTI000034596900",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034596900",
+    "from": "2017-05-05",
+    "to": "2020-07-25"
+  },
+  "Cgi293b2020_07_25": {
+    "source": "LEGIARTI000042159618",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042159618",
+    "from": "2020-07-25",
+    "to": "2022-01-01"
+  },
+  "Cgi293b2022_01_01": {
+    "source": "LEGIARTI000044983927",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044983927",
+    "from": "2022-01-01",
+    "to": "2023-01-01"
+  },
+  "Cgi293b2023_01_01": {
+    "source": "LEGIARTI000045035275",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045035275",
+    "from": "2023-01-01",
+    "to": "2023-06-03"
+  },
+  "Cgi293b2023_06_03": {
+    "source": "LEGIARTI000047622718",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047622718",
+    "from": "2023-06-03",
+    "to": "2025-01-01"
+  },
+  "Cgi293b2025_01_01": {
+    "source": "LEGIARTI000048826700",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048826700",
+    "from": "2025-01-01",
+    "to": "2025-03-01"
+  },
   "Cgi293B": {
     "source": "LEGIARTI000052488142",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052488142",

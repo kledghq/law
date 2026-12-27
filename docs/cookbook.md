@@ -117,6 +117,10 @@ const onDay = (day: string) =>
     renonciationIn: false,
     chiffreAffairesAnneePrecedenteIn: services(3_000_000), // 30 000 €
     chiffreAffairesAnneeEnCoursIn: services(3_000_000),
+    // Read by the versions of CGI 293 B until 2024 only.
+    chiffreAffairesPenultiemeAnneeIn: services(3_000_000),
+    activiteOcculteIn: false,
+    outreMerIn: false,
     debutActiviteIn: absent,
   })
 
@@ -131,9 +135,16 @@ y2027.code.tag // => 'CodeDesImpositionsSurLesBiensEtServices'
 y2027.franchisee // => true
 y2027.dispenseDuPaiement // => true
 
-// Before 1 March 2025 neither text is held: no code, no ceiling.
-onDay('2025-02-28').code.tag // => 'AucunCode'
-cents(onDay('2025-02-28').plafondPrincipal.anneeCivilePrecedente) // => 0
+// 2024: CGI 293 B as it stood, the higher ceiling of the previous year
+// (the year before last stayed under 91 900 €); VAT due from the first
+// day of the month the current-year ceiling is passed.
+const y2024 = onDay('2024-06-30')
+cents(y2024.plafondPrincipal.anneeCivilePrecedente) // => 10_100_000
+y2024.effetAuPremierJourDuMois // => true
+
+// Before 5 May 2017 no text is held: no code, no ceiling.
+onDay('2017-05-04').code.tag // => 'AucunCode'
+cents(onDay('2017-05-04').plafondPrincipal.anneeCivilePrecedente) // => 0
 ```
 
 ## VAT rates of a day
