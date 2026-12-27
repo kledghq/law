@@ -1,0 +1,105 @@
+> Module Cibs_l211_73
+
+## Code des impositions sur les biens et services, article L211-73
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 4 : Lieu des opérations ; Sous-section 2 : Prestations de services ; Paragraphe 1 : Dispositions communes_
+
+**Prestation fournie pour des besoins étrangers aux activités.** Le champ
+BesoinsÉtrangers dit si le lieu d'une prestation de services fournie à un
+assujetti ou à une personne morale non assujettie, intégralement pour des
+besoins étrangers à l'exercice de ses activités, économiques ou non, est
+celui d'une prestation à un particulier : l'appelant dit si les besoins le
+sont intégralement. Une rédaction, en vigueur à compter du 1er janvier 2027 ; avant, aucune
+règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21173_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BesoinsÉtrangers:
+  # Jour de la prestation.
+  entrée date_appréciation contenu date
+  # La prestation est fournie intégralement pour des besoins étrangers à
+  # l'exercice des activités, économiques ou non économiques, du preneur.
+  entrée besoins_entièrement_étrangers contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat règles_d_un_particulier contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21173_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105111
+
+Le lieu de la prestation de services fournie à un assujetti, ou une personne
+morale non assujettie, intégralement pour des besoins étrangers à l'exercice
+de ses activités, économiques ou non économiques, est celui qui serait
+déterminé pour la même prestation de services fournie à un particulier.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526750
+
+Le lieu de la prestation de services fournie à un assujetti, ou une personne
+morale non assujettie, intégralement pour des besoins étrangers à l'exercice
+de ses activités, économiques ou non économiques, est celui qui serait
+déterminé pour la même prestation de services fournie à un particulier.
+
+```catala
+champ d'application BesoinsÉtrangers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « celui qui serait déterminé pour la même prestation de services fournie
+  # à un particulier »
+  définition règles_d_un_particulier égal à
+    applicable et besoins_entièrement_étrangers
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBesoins:
+  résultat privés contenu BesoinsÉtrangers
+  résultat professionnels contenu BesoinsÉtrangers
+  résultat avant contenu BesoinsÉtrangers
+
+champ d'application TestBesoins:
+  définition privés égal à résultat de BesoinsÉtrangers avec {
+    -- date_appréciation: |2027-01-01| -- besoins_entièrement_étrangers: vrai }
+  définition professionnels égal à résultat de BesoinsÉtrangers avec {
+    -- date_appréciation: |2027-01-01| -- besoins_entièrement_étrangers: faux }
+  définition avant égal à résultat de BesoinsÉtrangers avec {
+    -- date_appréciation: |2026-12-31| -- besoins_entièrement_étrangers: vrai }
+  assertion privés.règles_d_un_particulier
+  assertion non professionnels.règles_d_un_particulier
+  assertion non avant.applicable et non avant.règles_d_un_particulier
+```

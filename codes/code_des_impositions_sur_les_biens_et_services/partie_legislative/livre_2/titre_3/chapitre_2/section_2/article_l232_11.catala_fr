@@ -1,0 +1,135 @@
+> Module Cibs_l232_11
+
+## Code des impositions sur les biens et services, article L232-11
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre II : PETITS ACTEURS DU COMMERCE INTRA-EUROPÉEN OU INTERNATIONAL ; Section 2 : Petits acquéreurs non identifiés en France_
+
+**Personne morale non assujettie traitée comme un particulier.** Le champ
+Dérogation dit si le lieu d'une prestation de services fournie à une
+personne morale non assujettie est celui d'une prestation à un particulier,
+par dérogation à l'article L. 211-72 : quand elle n'exerce aucune activité
+en tant qu'assujetti (1°) et qu'elle est qualifiée de petit acquéreur non
+identifié en France (2°), deux faits que l'appelant donne. Le dernier alinéa
+(l'établissement destinataire au lieu de la résidence) n'est pas écrit ici.
+Une rédaction, en vigueur à compter du 1er janvier 2027 ; avant, aucune
+règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23211_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Dérogation:
+  # Jour de la prestation.
+  entrée date_appréciation contenu date
+  # 1° : la personne morale n'exerce aucune activité en tant qu'assujetti.
+  entrée aucune_activité_d_assujetti contenu booléen
+  # 2° : elle est qualifiée de petit acquéreur non identifié en France.
+  entrée petit_acquéreur_non_identifié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat règles_d_un_particulier contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23211_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053107379
+
+L'introduction d'un moyen de transport neuf sur le territoire de taxation en
+provenance du territoire d'un autre Etat membre de l'Union européenne donne
+lieu à la sollicitation d'un certificat qui atteste que les obligations
+fiscales sont remplies. Toutefois, le présent alinéa n'est pas applicable en
+cas de présence temporaire du bien sur le territoire de taxation au sens de
+l'article L. 211-139.
+
+Ce certificat est un préalable à l'obtention de toute autorisation
+administrative d'utiliser le moyen de transport sur le territoire de taxation.
+
+Un décret détermine la procédure applicable, les durées de conservation par le
+demandeur des justificatifs devant être joints à la demande de certificat et
+les situations dans lesquelles, compte tenu du nombre de certificats devant
+être sollicités par une même entité, la délivrance du certificat peut être
+remplacée par des obligations comptables particulières.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524636
+
+Par dérogation à l'article L. 211-72, le lieu de la prestation de services
+fournie à une personne morale non assujettie est celui qui serait déterminé
+pour la même prestation fournie à un particulier lorsque l'ensemble des
+conditions suivantes sont remplies :
+
+1° Cette personne morale n'exerce aucune activité en tant qu'assujetti ;
+
+2° Cette personne morale est qualifiée de petit acquéreur non identifié en
+France.
+
+A cette fin, lorsque le lieu de la prestation est déterminé en fonction du
+lieu de la résidence du particulier, il est retenu à la place le lieu de
+l'établissement destinataire de la prestation.
+
+```catala
+champ d'application Dérogation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « lorsque l'ensemble des conditions suivantes sont remplies »
+  définition règles_d_un_particulier égal à
+    applicable et aucune_activité_d_assujetti et petit_acquéreur_non_identifié
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDérogation:
+  résultat les_deux contenu Dérogation
+  résultat identifiée contenu Dérogation
+  résultat activité contenu Dérogation
+  résultat avant contenu Dérogation
+
+champ d'application TestDérogation:
+  définition les_deux égal à résultat de Dérogation avec {
+    -- date_appréciation: |2027-01-01| -- aucune_activité_d_assujetti: vrai
+    -- petit_acquéreur_non_identifié: vrai }
+  définition identifiée égal à résultat de Dérogation avec {
+    -- date_appréciation: |2027-01-01| -- aucune_activité_d_assujetti: vrai
+    -- petit_acquéreur_non_identifié: faux }
+  définition activité égal à résultat de Dérogation avec {
+    -- date_appréciation: |2027-01-01| -- aucune_activité_d_assujetti: faux
+    -- petit_acquéreur_non_identifié: vrai }
+  définition avant égal à résultat de Dérogation avec {
+    -- date_appréciation: |2026-12-31| -- aucune_activité_d_assujetti: vrai
+    -- petit_acquéreur_non_identifié: vrai }
+  assertion les_deux.règles_d_un_particulier
+  assertion non identifiée.règles_d_un_particulier
+  assertion non activité.règles_d_un_particulier
+  assertion non avant.applicable et non avant.règles_d_un_particulier
+```

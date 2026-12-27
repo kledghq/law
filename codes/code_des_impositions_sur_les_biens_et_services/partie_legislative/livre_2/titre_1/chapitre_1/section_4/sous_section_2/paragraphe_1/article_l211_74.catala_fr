@@ -1,0 +1,112 @@
+> Module Cibs_l211_74
+
+## Code des impositions sur les biens et services, article L211-74
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 4 : Lieu des opérations ; Sous-section 2 : Prestations de services ; Paragraphe 1 : Dispositions communes_
+
+**Particulier qualifié d'assujetti.** Le champ ParticulierAssujetti dit si
+le lieu d'une prestation de services fournie à un particulier qui est par
+ailleurs qualifié d'assujetti est déterminé comme pour un assujetti (premier
+alinéa) : il l'est, sauf quand les services sont intégralement utilisés pour
+des besoins étrangers à l'exercice de ses activités (second alinéa), que
+l'appelant dit. Une rédaction, en vigueur à compter du 1er janvier 2027 ; avant, aucune
+règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21174_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ParticulierAssujetti:
+  # Jour de la prestation.
+  entrée date_appréciation contenu date
+  # Les services sont intégralement utilisés pour des besoins étrangers à
+  # l'exercice par le particulier de ses activités.
+  entrée besoins_entièrement_étrangers contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat règles_d_un_assujetti contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21174_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105113
+
+Le lieu de la prestation de services fournie à un particulier qui, par
+ailleurs, est qualifié d'assujetti, est celui qui serait déterminé pour la
+même prestation de services fournie à un assujetti.
+
+Le premier alinéa n'est pas applicable lorsque les services sont intégralement
+utilisés pour les besoins étrangers à l'exercice par le particulier de ses
+activités, économiques ou non économiques.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526748
+
+Le lieu de la prestation de services fournie à un particulier qui, par
+ailleurs, est qualifié d'assujetti, est celui qui serait déterminé pour la
+même prestation de services fournie à un assujetti.
+
+Le premier alinéa n'est pas applicable lorsque les services sont intégralement
+utilisés pour des besoins étrangers à l'exercice par le particulier de ses
+activités, économiques ou non économiques.
+
+```catala
+champ d'application ParticulierAssujetti:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « celui qui serait déterminé pour la même prestation de services fournie
+  # à un assujetti » ; « Le premier alinéa n'est pas applicable lorsque les
+  # services sont intégralement utilisés pour des besoins étrangers ».
+  définition règles_d_un_assujetti égal à
+    applicable et non besoins_entièrement_étrangers
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParticulier:
+  résultat professionnel contenu ParticulierAssujetti
+  résultat privé contenu ParticulierAssujetti
+  résultat avant contenu ParticulierAssujetti
+
+champ d'application TestParticulier:
+  définition professionnel égal à résultat de ParticulierAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- besoins_entièrement_étrangers: faux }
+  définition privé égal à résultat de ParticulierAssujetti avec {
+    -- date_appréciation: |2027-01-01| -- besoins_entièrement_étrangers: vrai }
+  définition avant égal à résultat de ParticulierAssujetti avec {
+    -- date_appréciation: |2026-12-31| -- besoins_entièrement_étrangers: faux }
+  assertion professionnel.règles_d_un_assujetti
+  assertion non privé.règles_d_un_assujetti
+  assertion non avant.applicable et non avant.règles_d_un_assujetti
+```
