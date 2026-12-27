@@ -8,6 +8,14 @@ and as a GitHub release from its section of this file.
 
 ## Unreleased
 
+## 0.59.0 - 2026-12-28
+
+### Added
+- `Ca12_cadre_iii.CodeDeCase`, by millésime: the box codes of cadre III of the 3517-S-SD, now also for 2025 (`Ca12_2025_cadre_iii.CodeDeCase`). The line enum `LigneDuCadreIII` moves to the new module `Ca12_cadre_iii_types`; `Ca12_2026_cadre_iii` still exports it.
+- `Ca12_cadre_iv.DéclarationDesTaxesSurLesVéhicules`: the return that carries the vehicle taxes (the 3517-S under the simplified regime, otherwise the annex 3310-A), from the notice 3517-S-NOT-SD. Enum `FormulaireDesTaxesSurLesVéhicules` in `Ca12_cadre_iv_types`.
+- `Cvae1329def_declaration.Liquidation` also gives `taux_taxe_additionnelle` (CGI art. 1600, III) and `taux_contribution_complémentaire` (loi n° 2025-127, art. 62, V), the rates printed at J1 and L1.
+- `F2033_2033_b.ClassementDesTravaux` (2025, 2026): the line of the 2033-B-SD of works sold (214 or 218, with the export box 215 or 217), notice 2033-NOT-SD.
+
 ## 0.58.0 - 2026-12-27
 
 ### Added
