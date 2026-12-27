@@ -4,12 +4,13 @@
 
 _Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 6 : Taxe sur les salaires_
 
-**What this article computes.** Abattement de taxe sur les salaires des
-associations, fondations reconnues d'utilité publique, syndicats, mutuelles
-visées et, à compter du 31 décembre 2025, fonds de dotation : la taxe n'est
-exigible, au titre d'une année, que pour la partie de son montant dépassant
-une somme relevée chaque année. Le champ Abattement donne la somme de l'année
-des rémunérations (millésime) et la taxe exigible.
+**Abattement de taxe sur les salaires des associations et organismes visés, et
+taxe exigible.** Abattement de taxe sur les salaires des associations,
+fondations reconnues d'utilité publique, syndicats, mutuelles visées et, à
+compter du 31 décembre 2025, fonds de dotation : la taxe n'est exigible, au
+titre d'une année, que pour la partie de son montant dépassant une somme
+relevée chaque année. Le champ Abattement donne la somme de l'année des
+rémunérations (millésime) et la taxe exigible.
 
 La somme d'une année est écrite dans l'article en cours d'année (décret de
 mise à jour du code, en mai, juin ou juillet) : le champ lit la version en

@@ -6,13 +6,16 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; B : Taux réduit_
 
-**What this article computes.** The taux réduit of 10 % (scope Taux), called taux intermédiaire in the CIBS.
-TauxDesVentesDeRestauration gives the rate of a sale to be consumed on the
-premises (m) or of prepared food sold to take away or delivered for
-immediate consumption (n): 10 %, or the taux normal of art. 278 (module
-Cgi_278) for alcoholic drinks. Whether a sale is of that kind, and whether a
-drink is alcoholic, are inputs. Versions held: one section per version
-below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
+**Taux réduit de TVA de 10 % et taux des ventes de restauration.** Le champ
+Taux donne le taux réduit de 10 %, appelé taux intermédiaire dans le CIBS.
+TauxDesVentesDeRestauration donne le taux d'une vente à consommer sur place
+(m) ou de denrées préparées vendues à emporter ou à livrer pour une
+consommation immédiate (n) : 10 %, ou le taux normal de l'article 278 (module
+Cgi_278) pour les boissons alcooliques. La nature de la vente et le caractère
+alcoolique d'une boisson sont des entrées. Versions tenues : une section par
+version ci-dessous. Avant le 2014-01-01, pas de règle : TexteApplicable donne
+AucunTexte. À compter du 2027-01-01, l'article est abrogé : TexteApplicable
+donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

@@ -4,9 +4,10 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XXI : Mesures de publicité_
 
-**What this article computes.** Le rappel des dividendes dans les rapports et les propositions de résolution
-d'affectation du résultat. Le champ RappelDividendes donne le nombre
-d'exercices précédents à rappeler (trois), le taux de l'abattement de
+**Rappel des dividendes des trois exercices précédents et ventilation à
+mentionner.** Le rappel figure dans les rapports et les propositions de
+résolution d'affectation du résultat. Le champ RappelDividendes donne le
+nombre d'exercices précédents à rappeler (trois), le taux de l'abattement de
 l'article 158, 3, 2° que cite l'article (40 %) et, pour un exercice, la
 ventilation à mentionner : dividendes mis en distribution, revenus distribués
 éligibles à l'abattement, revenus distribués non éligibles (la différence).

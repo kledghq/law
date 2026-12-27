@@ -6,8 +6,19 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section VI : Etablissement de l'impôt_
 
-**What this article computes.** Versions held: one section per version
-below. Before 2020-01-01, no rule: TexteApplicable gives AucunTexte.
+**Imposition immédiate de l'impôt sur les sociétés en cas de cessation
+d'entreprise, et changement d'activité réelle.** Le champ ImpositionImmédiate
+dit si un événement (dissolution, transformation, apport, fusion, transfert
+hors de l'Union, sortie du taux normal, transfert dans l'Union, cas des 2 bis
+à 5) entraîne l'imposition dans les conditions des 1 et 3 de l'article 201, et
+donne les dates limites de déclaration et de paiement ainsi que, pour un
+transfert dans l'Union, le paiement fractionné (2, troisième alinéa, b : un
+cinquième, puis le solde en quatre fractions annuelles). Le champ
+ChangementDActivitéRéelle dit si l'adjonction, l'abandon ou le transfert d'une
+activité est un changement d'activité réelle (5, b) : variation de plus de 50
+% du chiffre d'affaires, ou de l'effectif moyen et de l'actif immobilisé brut.
+Versions tenues : une section par version ci-dessous. Avant le 2020-01-01, pas
+de règle : TexteApplicable donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:

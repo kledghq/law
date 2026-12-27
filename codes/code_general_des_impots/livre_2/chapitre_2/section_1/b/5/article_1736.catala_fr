@@ -4,9 +4,10 @@
 
 _Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 5 : Infractions commises par les tiers déclarants_
 
-**What this article computes.** L'amende pour défaut de déclaration des
-sommes versées à des tiers (1 du I) et celle du défaut de déclaration des
-comptes d'actifs numériques ouverts à l'étranger (X). Le champ
+**Amende pour défaut de déclaration des sommes versées à des tiers et des
+comptes d'actifs numériques à l'étranger.** L'amende pour défaut de
+déclaration des sommes versées à des tiers (1 du I) et celle du défaut de
+déclaration des comptes d'actifs numériques ouverts à l'étranger (X). Le champ
 AmendeSommesNonDéclarées donne l'amende de 50 % des sommes non déclarées en
 méconnaissance de l'article 240 (honoraires, commissions : DAS2), du 1 de
 l'article 242 ter et de l'article 242 ter B. L'amende n'est pas appliquée en

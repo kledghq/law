@@ -6,17 +6,18 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxe sur les salaires ; Section I : Taux majorés_
 
-**What this article computes.** Le champ TaxeDuMois donne la taxe sur les
-salaires d'un salarié pour un mois, celle des relevés mensuels et
-trimestriels (n° 2501) : le taux normal de l'article 231, 1 du CGI sur toute
-la rémunération du mois, plus la majoration de cet article : 4,25 % de la
-fraction comprise entre les douzièmes des deux limites des taux majorés de
-l'article 231, 2 bis, et 9,35 % de la fraction au-delà du douzième de la
-seconde (alinéas 1 à 3), soit 8,50 % et 13,60 % en tout. Les limites sont
-celles de l'année des rémunérations (Cgi_231.Seuils). Pour une rémunération
-payée pour une période de plus d'un mois, la taxe peut être calculée sur le
-paiement ramené au mois, puis multipliée par le nombre de mois de la période
-(alinéa 4) : période_en_mois, 1 pour un salaire mensuel.
+**Taxe sur les salaires d'un salarié pour un mois, taux normal et majorations
+compris.** Le champ TaxeDuMois donne la taxe sur les salaires d'un salarié
+pour un mois, celle des relevés mensuels et trimestriels (n° 2501) : le taux
+normal de l'article 231, 1 du CGI sur toute la rémunération du mois, plus la
+majoration de cet article : 4,25 % de la fraction comprise entre les douzièmes
+des deux limites des taux majorés de l'article 231, 2 bis, et 9,35 % de la
+fraction au-delà du douzième de la seconde (alinéas 1 à 3), soit 8,50 % et
+13,60 % en tout. Les limites sont celles de l'année des rémunérations
+(Cgi_231.Seuils). Pour une rémunération payée pour une période de plus d'un
+mois, la taxe peut être calculée sur le paiement ramené au mois, puis
+multipliée par le nombre de mois de la période (alinéa 4) : période_en_mois, 1
+pour un salaire mensuel.
 
 Lectures retenues : outre-mer, pas de majoration (article 231, 2 bis, second
 alinéa, et 5, dans Cgi_231.TaxeIndividuelle) ; chaque produit est arrondi

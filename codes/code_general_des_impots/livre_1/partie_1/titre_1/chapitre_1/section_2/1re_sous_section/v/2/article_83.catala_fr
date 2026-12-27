@@ -4,14 +4,15 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; V : Traitements, salaires, pensions et rentes viagères ; 2 : Détermination du revenu imposable_
 
-**What this article computes.** Le champ DéductionForfaitaire calcule la
-déduction forfaitaire de 10 % pour frais professionnels sur les traitements
-et salaires d'une personne (3°, deuxième et troisième alinéas), que l'article
-62 étend à la rémunération du gérant majoritaire : 10 % du revenu brut après
-défalcation des cotisations, dans la limite d'un plafond, et au moins un
-minimum sans excéder le revenu brut. Le plafond et le minimum sont ceux que
-chaque rédaction écrit (de 12 305 € et 430 € pour les rémunérations de 2017 à
-14 555 € et 509 € pour celles de 2025).
+**Déduction forfaitaire de 10 % pour frais professionnels sur les traitements
+et salaires, et part déductible de la prévoyance complémentaire.** Le champ
+DéductionForfaitaire calcule la déduction forfaitaire de 10 % pour frais
+professionnels sur les traitements et salaires d'une personne (3°, deuxième et
+troisième alinéas), que l'article 62 étend à la rémunération du gérant
+majoritaire : 10 % du revenu brut après défalcation des cotisations, dans la
+limite d'un plafond, et au moins un minimum sans excéder le revenu brut. Le
+plafond et le minimum sont ceux que chaque rédaction écrit (de 12 305 € et 430
+€ pour les rémunérations de 2017 à 14 555 € et 509 € pour celles de 2025).
 
 Le champ PrévoyanceComplémentaire applique le 1° quater, le même dans les
 quinze rédactions tenues pour ce qu'il calcule : les cotisations de

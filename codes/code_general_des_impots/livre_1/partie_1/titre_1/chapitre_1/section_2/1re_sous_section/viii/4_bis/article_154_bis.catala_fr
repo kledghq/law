@@ -4,10 +4,11 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 4 bis : Déduction de certaines cotisations sociales_
 
-**What this article computes.** Les plafonds de déduction des cotisations facultatives des non-salariés (II),
-identiques dans les rédactions tenues. Le champ PlafondsCotisations donne,
-pour un bénéfice imposable et un plafond annuel de la sécurité sociale
-(article L. 241-3 du code de la sécurité sociale) :
+**Plafonds de déduction des cotisations facultatives des non-salariés (II) et
+part déductible.** Les plafonds sont identiques dans les rédactions tenues. Le
+champ PlafondsCotisations donne, pour un bénéfice imposable et un plafond
+annuel de la sécurité sociale (article L. 241-3 du code de la sécurité
+sociale) :
 
 - pour l'assurance vieillesse (1°), le plus élevé de 10 % du bénéfice retenu
   dans la limite de huit plafonds, augmenté de 15 % de la fraction du bénéfice

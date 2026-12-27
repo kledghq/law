@@ -4,16 +4,17 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 4 quater : Déductibilité partielle de la contribution sociale généralisée_
 
-**What this article computes.** CsgDéductible
-donne la part de la contribution sociale généralisée sur les revenus
-d'activité et de remplacement admise en déduction du revenu imposable (I) :
-6,8 points sur les revenus d'activité (taux de 9,2 %) ; pour les revenus de
-remplacement du II de l'article L. 136-8 du code de la sécurité sociale,
-3,8 points quand elle est prélevée à 3,8 % ou 6,2 %, 4,2 points à 6,6 % et
-5,9 points à 8,3 %. Le reste de la contribution (2,4 points sur l'activité)
-n'est pas déductible et entre dans le net imposable. Les deux montants sont
-calculés sur l'assiette donnée. Le I est le même dans les quatre rédactions
-tenues ; le II (revenus du patrimoine imposés au barème) n'est pas écrit.
+**Part déductible du revenu imposable de la CSG sur les revenus d'activité et
+de remplacement.** CsgDéductible donne la part de la contribution sociale
+généralisée sur les revenus d'activité et de remplacement admise en déduction
+du revenu imposable (I) : 6,8 points sur les revenus d'activité (taux de 9,2
+%) ; pour les revenus de remplacement du II de l'article L. 136-8 du code de
+la sécurité sociale, 3,8 points quand elle est prélevée à 3,8 % ou 6,2 %, 4,2
+points à 6,6 % et 5,9 points à 8,3 %. Le reste de la contribution (2,4 points
+sur l'activité) n'est pas déductible et entre dans le net imposable. Les deux
+montants sont calculés sur l'assiette donnée. Le I est le même dans les quatre
+rédactions tenues ; le II (revenus du patrimoine imposés au barème) n'est pas
+écrit.
 
 Le texte ne fixe pas d'arrondi : chaque part est au centime le plus proche,
 calculée séparément (la somme des deux parts peut différer d'un centime de la
@@ -25,7 +26,7 @@ Lecture retenue pour les champs ajoutés ci-dessous :
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 4 quater : Déductibilité partielle de la contribution sociale généralisée_
 
-**What this article computes.** La part de CSG admise en déduction du revenu imposable. Le champ CsgDéductibleParRevenu
+**Points et montant déductibles pour une assiette de CSG.** Le champ CsgDéductibleParRevenu
 donne le nombre de points déductibles et le montant déductible pour une
 assiette de CSG : 6,8 points pour les revenus d'activité (I) et pour les
 revenus du patrimoine et de placement imposés au barème (II, déductibles du

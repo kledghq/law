@@ -4,13 +4,14 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XVIII : Déclaration des commissions, courtages, ristournes, honoraires, des droits d'auteur, des rémunérations d'associés et des parts de bénéfices_
 
-**What this article computes.** La date de la déclaration des commissions, courtages, ristournes, vacations,
-honoraires, gratifications et autres rémunérations versés à des tiers (DAS2).
-Le champ DéclarationHonoraires donne, pour une année civile de versement, la
-date limite de droit commun, le 31 janvier de l'année civile suivante (1,
-quatrième alinéa), et rappelle la dérogation : la déclaration peut être
-souscrite en même temps que la déclaration de résultats, dont la date est une
-entrée.
+**Date limite de la déclaration des honoraires et autres sommes versées à des
+tiers (DAS2).** La déclaration porte sur les commissions, courtages,
+ristournes, vacations, honoraires, gratifications et autres rémunérations
+versés à des tiers. Le champ DéclarationHonoraires donne, pour une année
+civile de versement, la date limite de droit commun, le 31 janvier de l'année
+civile suivante (1, quatrième alinéa), et rappelle la dérogation : la
+déclaration peut être souscrite en même temps que la déclaration de résultats,
+dont la date est une entrée.
 
 L'article ne fixe aucun seuil de montant par bénéficiaire, et l'article 41
 duovicies de l'annexe III, parfois cité, est abrogé depuis 2004 et portait

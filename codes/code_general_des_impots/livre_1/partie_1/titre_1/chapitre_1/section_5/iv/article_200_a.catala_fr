@@ -4,12 +4,13 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; IV : Imposition des gains nets réalisés à l'occasion de cessions de valeurs mobilières et de droits sociaux_
 
-**What this article computes.** Le champ ImpositionForfaitaire calcule
-l'impôt sur le revenu au taux forfaitaire de 12,8 % (1, B, 1°) sur le montant
-brut des revenus de capitaux mobiliers, dont les dividendes (1, A, 1°) : la
-part d'impôt sur le revenu du prélèvement forfaitaire unique. Il dit aussi si
-l'option globale pour le barème progressif du 2 est irrévocable : oui
-jusqu'à la rédaction du 21 février 2026, qui retire le mot.
+**Impôt sur le revenu au taux forfaitaire de 12,8 % sur les revenus de
+capitaux mobiliers.** Le champ ImpositionForfaitaire calcule l'impôt sur le
+revenu au taux forfaitaire de 12,8 % (1, B, 1°) sur le montant brut des
+revenus de capitaux mobiliers, dont les dividendes (1, A, 1°) : la part
+d'impôt sur le revenu du prélèvement forfaitaire unique. Il dit aussi si
+l'option globale pour le barème progressif du 2 est irrévocable : oui jusqu'à
+la rédaction du 21 février 2026, qui retire le mot.
 
 Hors du champ : les taux propres aux contrats d'assurance-vie (1, B, 2° et
 3°), les plus-values en report (2 ter), l'abattement de 50 % des gains

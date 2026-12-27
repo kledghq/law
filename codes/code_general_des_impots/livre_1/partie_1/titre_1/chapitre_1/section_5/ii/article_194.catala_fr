@@ -4,7 +4,8 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu_
 
-**What this article computes.** Le champ QuotientFamilial donne le nombre
+**Nombre de parts de quotient familial d'un foyer, selon sa situation de
+famille et ses enfants à charge.** Le champ QuotientFamilial donne le nombre
 de parts de quotient familial d'un foyer (I) et la majoration des
 contribuables célibataires ou divorcés qui vivent seuls (II), d'après sa
 situation de famille et ses enfants à charge, à titre exclusif ou principal

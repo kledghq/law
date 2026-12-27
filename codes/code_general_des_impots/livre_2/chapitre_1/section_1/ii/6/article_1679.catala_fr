@@ -4,11 +4,11 @@
 
 _Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 6 : Taxe sur les salaires_
 
-**What this article computes.** Franchise et décote de la taxe sur les
-salaires (second alinéa). Le champ Liquidation part du montant annuel de la
-taxe (après application du rapport d'assujettissement de l'article 231) : la
-taxe n'est pas due jusqu'à 1 200 € ; de plus de 1 200 € à 2 040 €, une décote
-des trois quarts de la différence entre 2 040 € et ce montant.
+**Franchise et décote de la taxe sur les salaires, d'après son montant annuel
+(second alinéa).** Le champ Liquidation part du montant annuel de la taxe
+(après application du rapport d'assujettissement de l'article 231) : la taxe
+n'est pas due jusqu'à 1 200 € ; de plus de 1 200 € à 2 040 €, une décote des
+trois quarts de la différence entre 2 040 € et ce montant.
 
 Lecture retenue : le texte ne dit pas comment arrondir ; la décote est le
 produit exact arrondi au centime le plus proche. La déclaration n° 2502

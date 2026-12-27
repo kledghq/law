@@ -4,14 +4,15 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxe sur les salaires ; Section I : Taux majorés_
 
-**What this article computes.** Le champ Régularisation donne, pour un
-salarié et une année civile, la majoration de taxe sur les salaires due à
-la régularisation annuelle (déclaration n° 2502) : 4,25 % de la fraction de
-la rémunération de l'année comprise entre les deux limites et 9,35 % de la
+**Majoration de taxe sur les salaires due à la régularisation annuelle, pour
+un salarié et une année.** Le champ Régularisation donne, pour un salarié et
+une année civile, la majoration de taxe sur les salaires due à la
+régularisation annuelle (déclaration n° 2502) : 4,25 % de la fraction de la
+rémunération de l'année comprise entre les deux limites et 9,35 % de la
 fraction qui excède la seconde, multipliés par le rapport entre la
 rémunération payée pendant la période d'application de la majoration et la
-rémunération de l'année (alinéa 2) ; sans dépasser les mêmes taux appliqués
-à la rémunération de cette période, ses fractions étant appréciées après
+rémunération de l'année (alinéa 2) ; sans dépasser les mêmes taux appliqués à
+la rémunération de cette période, ses fractions étant appréciées après
 ajustement à l'année (alinéas 3 à 5). Le taux normal de l'article 231, 1
 s'ajoute à cette majoration (Cgi_231).
 

@@ -4,17 +4,16 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
 
-**What this article computes.** Exonération de taxe sur les salaires des
-rémunérations versées par l'employeur membre d'un assujetti unique à la TVA.
-Le champ ExonérationMembre vérifie les deux conditions : l'employeur ne
-serait pas redevable de la taxe s'il n'était pas membre (1°, une entrée :
-voir Cgi_231, Assujettissement) ; le chiffre d'affaires de l'assujetti
-unique ouvrant droit à déduction est d'au moins 90 % de son chiffre
-d'affaires imposable à la TVA, l'année civile précédente ou, l'année de
-constitution de l'assujetti unique, cette année-là (2° et dernier alinéa :
+**Exonération de taxe sur les salaires de l'employeur membre d'un assujetti
+unique à la TVA.** Le champ ExonérationMembre vérifie les deux conditions :
+l'employeur ne serait pas redevable de la taxe s'il n'était pas membre (1°,
+une entrée : voir Cgi_231, Assujettissement) ; le chiffre d'affaires de
+l'assujetti unique ouvrant droit à déduction est d'au moins 90 % de son
+chiffre d'affaires imposable à la TVA, l'année civile précédente ou, l'année
+de constitution de l'assujetti unique, cette année-là (2° et dernier alinéa :
 l'appelant donne les chiffres de l'année qui convient). Il dit aussi le
-premier jour de l'article (`premier_jour`, le 16 février 2025, date d'effet
-de sa première rédaction, LEGIARTI000051203013), quelle que soit la date
+premier jour de l'article (`premier_jour`, le 16 février 2025, date d'effet de
+sa première rédaction, LEGIARTI000051203013), quelle que soit la date
 d'appréciation.
 
 ```catala-metadata

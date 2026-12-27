@@ -7,14 +7,17 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III ter : Obligations des redevables ; I : Régime simplifié d'imposition ; 2° : Entreprises dont l'exercice comptable ne coïncide pas avec l'année civile_
 
-**What this article computes.** For a company under the simplified regime
-whose exercice ends at the end of a month other than December: the last day
-to file the annual return of the exercice (1, scope DéclarationExercice:
-three months after the closing until 2024, the échéance of CIBS A161-28
-from 2025) and the months of the acomptes that this return determines, from
-the month of its last filing day (table of 2, scope AcomptesDéterminés: four
-quarterly acomptes until 2014, July and December from 2015). Versions held: one section per version
-below. Before 2011-12-31, no rule: TexteApplicable gives AucunTexte.
+**Date limite de la déclaration annuelle de TVA du régime simplifié et
+acomptes qu'elle détermine, pour un exercice clos en cours d'année.** Pour une
+entreprise au régime simplifié dont l'exercice se clôt à la fin d'un mois
+autre que décembre : le dernier jour de dépôt de la déclaration annuelle de
+l'exercice (1, champ DéclarationExercice : trois mois après la clôture
+jusqu'en 2024, l'échéance de l'article A161-28 du CIBS à partir de 2025) et
+les mois des acomptes que cette déclaration détermine, d'après le mois de son
+dernier jour de dépôt (tableau du 2, champ AcomptesDéterminés : quatre
+acomptes trimestriels jusqu'en 2014, juillet et décembre à partir de 2015).
+Versions tenues : une section par version ci-dessous. Avant le 2011-12-31, pas
+de règle : TexteApplicable donne AucunTexte.
 
 Lecture retenue. « Dans les trois mois qui suivent sa clôture » : une clôture
 le dernier jour d'un mois donne le dernier jour du troisième mois suivant (30

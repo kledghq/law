@@ -4,16 +4,17 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 4 : Fixation du bénéfice imposable ; A : Exploitants individuels ; a : Régime des micro-entreprises_
 
-**What this article computes.** Le régime micro-BIC. PlafondsMicro donne les plafonds de chiffre d'affaires
-du 1 (1°, 1° bis à compter du 31 décembre 2023, 2°), les taux d'abattement et
-l'abattement minimal de 305 €. RégimeMicro dit si les plafonds sont respectés
-l'année civile précédente ou la pénultième année (1, premier et cinquième
-alinéas : chiffre d'affaires global dans la limite du 1°, et chiffres
-d'affaires des catégories 1° bis et 2° dans leurs limites). BénéficeMicro
-calcule le résultat imposable : chiffre d'affaires diminué des abattements.
-ExclusionMicro applique les c et d du 2 (sociétés de personnes, sauf la SARL
-dont l'associé unique est une personne physique qui la dirige ; personnes
-morales passibles de l'impôt sur les sociétés).
+**Plafonds, régime et bénéfice imposable du micro-BIC, et exclusions du
+régime.** PlafondsMicro donne les plafonds de chiffre d'affaires du 1 (1°, 1°
+bis à compter du 31 décembre 2023, 2°), les taux d'abattement et l'abattement
+minimal de 305 €. RégimeMicro dit si les plafonds sont respectés l'année
+civile précédente ou la pénultième année (1, premier et cinquième alinéas :
+chiffre d'affaires global dans la limite du 1°, et chiffres d'affaires des
+catégories 1° bis et 2° dans leurs limites). BénéficeMicro calcule le résultat
+imposable : chiffre d'affaires diminué des abattements. ExclusionMicro
+applique les c et d du 2 (sociétés de personnes, sauf la SARL dont l'associé
+unique est une personne physique qui la dirige ; personnes morales passibles
+de l'impôt sur les sociétés).
 
 Lecture retenue. Les plafonds actualisés tous les trois ans s'appliquent dès
 le 1er janvier de la première année du triennat (2020, 2023, 2026), mais LEGI

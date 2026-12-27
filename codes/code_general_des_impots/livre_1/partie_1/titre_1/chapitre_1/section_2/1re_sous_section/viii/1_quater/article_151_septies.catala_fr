@@ -4,14 +4,14 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 1 quater : Plus-values réalisées dans le cadre d'une activité agricole, artisanale, commerciale ou libérale_
 
-**What this article computes.** L'exonération des plus-values professionnelles des petites entreprises (II).
-Le champ ExonérationPlusValue donne, pour une entreprise qui n'exerce qu'une
-catégorie d'activité, les deux seuils de recettes de sa catégorie, le taux
-d'exonération (totale jusqu'au premier seuil, nulle à partir du second,
-dégressive entre les deux : rapport entre l'écart au second seuil et la
-différence des deux seuils), et le montant exonéré de la plus-value nette.
-L'activité doit avoir été exercée pendant au moins cinq ans, sauf
-expropriation ou indemnité d'assurance (V).
+**Exonération des plus-values professionnelles des petites entreprises selon
+leurs recettes (II).** Le champ ExonérationPlusValue donne, pour une
+entreprise qui n'exerce qu'une catégorie d'activité, les deux seuils de
+recettes de sa catégorie, le taux d'exonération (totale jusqu'au premier
+seuil, nulle à partir du second, dégressive entre les deux : rapport entre
+l'écart au second seuil et la différence des deux seuils), et le montant
+exonéré de la plus-value nette. L'activité doit avoir été exercée pendant au
+moins cinq ans, sauf expropriation ou indemnité d'assurance (V).
 
 Seuils par rédaction : 250 000 € et 350 000 € (ventes, logement ; activités
 agricoles jusqu'au 30 décembre 2023), 90 000 € et 126 000 € (autres

@@ -4,13 +4,14 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I bis : Territorialité_
 
-**What this article computes.** Le champ LieuPrestation dit si une prestation de services
-est située en France par la règle générale : chez le preneur lorsqu'il est
-assujetti (1°), chez le prestataire sinon (2°). Dans les deux cas, on regarde
-l'établissement stable auquel (ou à partir duquel) le service est fourni, à
-défaut le siège de l'activité économique, à défaut le domicile ou la résidence
-habituelle. La qualité d'assujetti du preneur s'apprécie selon l'article
-259-0 ; c'est une entrée.
+**Lieu d'une prestation de services par la règle générale, selon que le
+preneur est assujetti ou non.** Le champ LieuPrestation dit si une prestation
+de services est située en France par la règle générale : chez le preneur
+lorsqu'il est assujetti (1°), chez le prestataire sinon (2°). Dans les deux
+cas, on regarde l'établissement stable auquel (ou à partir duquel) le service
+est fourni, à défaut le siège de l'activité économique, à défaut le domicile
+ou la résidence habituelle. La qualité d'assujetti du preneur s'apprécie selon
+l'article 259-0 ; c'est une entrée.
 
 Les dérogations des articles 259 A à 259 D (immeubles, transports,
 restauration, services électroniques, etc.) ne sont pas calculées ici :

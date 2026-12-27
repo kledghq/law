@@ -4,8 +4,12 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; I : Départements d'outre-mer_
 
-**What this article computes.** The taux particuliers of Guadeloupe, Martinique and La Réunion (scope TauxParticuliers): 1,05 % (a, opérations of art. 281 quater) and 1,75 % (b, art. 281 sexies). Versions held: one section per version
-below. Before 1993-01-01, no rule: TexteApplicable gives AucunTexte.
+**Taux particuliers de TVA en Guadeloupe, en Martinique et à La Réunion.** Le
+champ TauxParticuliers donne 1,05 % (a, opérations de l'article 281 quater) et
+1,75 % (b, article 281 sexies). Versions tenues : une section par version
+ci-dessous. Avant le 1993-01-01, pas de règle : TexteApplicable donne
+AucunTexte. À compter du 2027-01-01, l'article est abrogé : TexteApplicable
+donne AucunTexte.
 
 ```catala-metadata
 déclaration énumération Texte:
