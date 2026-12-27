@@ -1,5 +1,6 @@
 // The code examples of the documentation are tests: every ```ts block of
-// README.md, CONTRIBUTING.md and docs/*.md must type-check against the
+// README.md, CONTRIBUTING.md, docs/*.md and scripts/site/api-examples.md (the
+// examples of the API reference of the site) must type-check against the
 // package, run, and give the values its comments announce.
 //
 // The convention, documented in docs/development.md#examples-are-tests:
@@ -40,7 +41,7 @@ function docFiles(): string[] {
     .filter((f) => f.endsWith('.md'))
     .sort()
     .map((f) => join('docs', f))
-  return ['README.md', 'CONTRIBUTING.md', ...docs]
+  return ['README.md', 'CONTRIBUTING.md', ...docs, join('scripts', 'site', 'api-examples.md')]
 }
 
 function snippets(file: string): Snippet[] {
