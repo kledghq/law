@@ -1,0 +1,176 @@
+> Module Cgi_199_ter_u
+
+## Code général des impôts, article 199 ter U
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu ; 1° : Imputation des retenues à la source et crédits d'impôt_
+
+**Imputation et restitution du crédit d'impôt pour investissement outre-mer
+(premier alinéa).** Le champ ImputationDuCrédit impute le crédit défini à
+l'article 244 quater W sur l'impôt dû au titre de l'exercice au cours duquel
+l'événement prévu au IV de cet article est survenu, et donne l'excédent,
+restitué (« l'excédent est restitué »). Une seule rédaction, en vigueur
+depuis le 1er juillet 2014 (LEGIARTI000029042024). Avant, pas de règle :
+TexteApplicable donne AucunTexte.
+
+L'article vise l'impôt sur le revenu ; l'article 220 Z quater l'applique à
+l'impôt sur les sociétés (module Cgi_220_z_quater), comme l'article 220 G le
+fait pour l'article 199 ter E. La date d'appréciation est la date de clôture
+de l'exercice au cours duquel l'événement du IV de l'article 244 quater W est
+survenu (l'appelant dit lequel). L'impôt dû est celui qui reste après les
+imputations qui précèdent (l'appelant dit lesquelles) ; un montant négatif
+compte pour zéro. Non écrits : la créance cédée ou nantie avant la
+liquidation de l'impôt (deuxième et troisième alinéas), la reprise auprès de
+l'entreprise ou du cessionnaire (quatrième alinéa), le décret de la cession
+en cas de construction d'immeuble (dernier alinéa).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi199teru_2014_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ImputationDuCrédit:
+  # Date de clôture de l'exercice au cours duquel l'événement prévu au IV de
+  # l'article 244 quater W est survenu.
+  entrée date_appréciation contenu date
+  # Crédit d'impôt calculé selon l'article 244 quater W.
+  entrée crédit contenu argent
+  # Impôt dû au titre de cet exercice, avant imputation du crédit.
+  entrée impôt_dû contenu argent
+  interne texte contenu Texte
+  interne positif contenu argent dépend de montant contenu argent
+  résultat applicable contenu booléen
+  résultat crédit_imputé contenu argent
+  résultat impôt_restant contenu argent
+  résultat excédent_restitué contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-07-01|
+  conséquence égal à Cgi199teru_2014_07_01
+```
+
+### Version à compter du 2014-07-01 | LEGIARTI000029042024
+
+Le crédit d'impôt défini à l'article 244 quater W est imputé sur l'impôt sur
+le revenu dû par l'entreprise au titre de l'exercice au cours duquel
+l'événement prévu au IV du même article est survenu. Si le montant du crédit
+d'impôt excède l'impôt dû au titre dudit exercice, l'excédent est restitué.
+
+Le montant du crédit d'impôt avant imputation sur l'impôt sur le revenu
+constitue une créance sur l'Etat lorsque, en application du deuxième alinéa de
+l'article L. 313-23 du code monétaire et financier, cette créance a fait
+l'objet d'une cession ou d'un nantissement avant la liquidation de l'impôt sur
+le revenu sur lequel le crédit d'impôt correspondant s'impute, à la condition
+que l'administration en ait été préalablement informée.
+
+La créance est inaliénable et incessible, sauf dans les cas et les conditions
+prévus aux articles L. 313-23 à L. 313-35 du même code ; elle ne peut alors
+faire l'objet de plusieurs cessions ou nantissements partiels auprès d'un ou
+de plusieurs cessionnaires ou créanciers.
+
+Dans l'hypothèse où la créance a fait l'objet d'une cession ou d'un
+nantissement dans les conditions prévues au deuxième alinéa et que le crédit
+d'impôt fait l'objet d'une reprise dans les conditions prévues au VIII de
+l'article 244 quater W, la reprise est faite auprès :
+
+1° Des entreprises mentionnées au 1 du I du même article 244 quater W, à
+concurrence du prix de cession ou du nantissement de la créance ;
+
+2° Du cessionnaire ou du bénéficiaire du nantissement de la créance, à
+concurrence de la différence entre le montant du crédit d'impôt et le prix
+d'acquisition ou du nantissement de la créance.
+
+Un décret fixe les modalités de cession et de nantissement de la créance en
+cas de construction d'immeuble.
+
+```catala
+champ d'application ImputationDuCrédit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à texte sous forme Cgi199teru_2014_07_01
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « est imputé sur l'impôt [...] dû par l'entreprise au titre de l'exercice
+  # au cours duquel l'événement prévu au IV du même article est survenu »
+  définition crédit_imputé égal à
+    si non applicable alors 0 €
+    sinon si positif de crédit < positif de impôt_dû
+    alors positif de crédit
+    sinon positif de impôt_dû
+  définition impôt_restant égal à positif de impôt_dû - crédit_imputé
+  # « Si le montant du crédit d'impôt excède l'impôt dû au titre dudit
+  # exercice, l'excédent est restitué. »
+  définition excédent_restitué égal à
+    si applicable alors positif de crédit - crédit_imputé sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImputation:
+  résultat partielle contenu ImputationDuCrédit
+  résultat totale contenu ImputationDuCrédit
+  résultat sans_impôt contenu ImputationDuCrédit
+  résultat avant contenu ImputationDuCrédit
+  résultat premier_jour contenu ImputationDuCrédit
+  résultat grands_montants contenu ImputationDuCrédit
+
+champ d'application TestImputation:
+  # Crédit de 35 000 € sur un impôt de 11 250 € : 23 750 € restitués.
+  définition partielle égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 35 000 € -- impôt_dû: 11 250 € }
+  définition totale égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2019-12-31| -- crédit: 2 000 € -- impôt_dû: 5 000 € }
+  # Exercice en perte : tout le crédit est restitué.
+  définition sans_impôt égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2027-01-01| -- crédit: 2 000 € -- impôt_dû: -100 € }
+  définition avant égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2014-06-30| -- crédit: 2 000 € -- impôt_dû: 5 000 € }
+  définition premier_jour égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2014-07-01| -- crédit: 2 000 € -- impôt_dû: 500 € }
+  # Au-delà de 2^31 centimes.
+  définition grands_montants égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 45 000 000 €
+    -- impôt_dû: 30 000 000,01 € }
+  assertion partielle.applicable
+  assertion partielle.crédit_imputé = 11 250 €
+  assertion partielle.impôt_restant = 0 €
+  assertion partielle.excédent_restitué = 23 750 €
+  assertion totale.crédit_imputé = 2 000 €
+  assertion totale.impôt_restant = 3 000 €
+  assertion totale.excédent_restitué = 0 €
+  assertion sans_impôt.crédit_imputé = 0 €
+  assertion sans_impôt.excédent_restitué = 2 000 €
+  assertion non avant.applicable
+  assertion avant.crédit_imputé = 0 €
+  assertion avant.excédent_restitué = 0 €
+  assertion premier_jour.excédent_restitué = 1 500 €
+  assertion grands_montants.crédit_imputé = 30 000 000,01 €
+  assertion grands_montants.excédent_restitué = 14 999 999,99 €
+```

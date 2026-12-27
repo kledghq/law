@@ -62,6 +62,15 @@ société à responsabilité limitée (L223-26), l'associé unique (L223-31),
 l'assemblée générale ordinaire pour la société anonyme (L225-100), selon le
 champ RégimeApprobation pour la société par actions simplifiée.
 
+Versions tenues : toutes celles de LEGI depuis la recodification du 21
+septembre 2000 : du 21 septembre 2000 au 15 mai 2001 (LEGIARTI000006227039),
+du 16 mai 2001 au 31 décembre 2008 (LEGIARTI000006227040), où le dépôt des
+comptes ne vaut pas approbation (DépôtVautApprobation donne faux), puis
+celles de 2009 et de 2025. Avant le 21 septembre 2000, pas de règle :
+TexteApplicable donne AucunTexte. Les articles L221-7, L223-26, L223-31 et
+L225-100 sont aussi tenus depuis le 21 septembre 2000, sauf L221-7 (depuis
+le 22 décembre 2004).
+
 Lecture retenue. « Dans les six mois de la clôture » : le même jour du
 sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
 le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
@@ -70,6 +79,8 @@ février). La date d'appréciation est la date de clôture de l'exercice.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml2279_2000_09_21
+  -- Ccoml2279_2001_05_16
   -- Ccoml2279_2009_01_01
   -- Ccoml2279_2025_10_01
 
@@ -107,6 +118,8 @@ déclaration champ d'application DépôtVautApprobation:
   entrée associé_président contenu booléen
   entrée date_dépôt contenu date
   interne texte contenu Texte
+  # Rédactions antérieures au 1er janvier 2009 : sans la phrase du dépôt.
+  interne avant_2009 contenu booléen
   résultat date_limite contenu date
   résultat vaut_approbation contenu booléen
 
@@ -179,14 +192,68 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_premiere_version
-  définition texte sous condition date_appréciation >= |2009-01-01|
-  conséquence égal à Ccoml2279_2009_01_01
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml2279_2000_09_21
 
   étiquette version_2
   exception version_1
+  définition texte sous condition date_appréciation >= |2001-05-16|
+  conséquence égal à Ccoml2279_2001_05_16
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Ccoml2279_2009_01_01
+
+  étiquette version_4
+  exception version_3
   définition texte sous condition date_appréciation >= |2025-10-01|
   conséquence égal à Ccoml2279_2025_10_01
 ```
+
+### Version du 2000-09-21 au 2001-05-16 | LEGIARTI000006227039
+
+Les statuts déterminent les décisions qui doivent être prises collectivement
+par les associés dans les formes et conditions qu'ils prévoient.
+
+Toutefois, les attributions dévolues aux assemblées générales extraordinaires
+et ordinaires des sociétés anonymes, en matière d'augmentation,
+d'amortissement ou de réduction de capital, de fusion, de scission, de
+dissolution, de nomination de commissaires aux comptes, de comptes annuels et
+de bénéfices sont, dans les conditions prévues par les statuts, exercées
+collectivement par les associés.
+
+Dans les sociétés ne comprenant qu'un seul associé, le rapport de gestion, les
+comptes annuels et le cas échéant les comptes consolidés sont arrêtés par le
+président. L'associé unique approuve les comptes, après rapport du commissaire
+aux comptes, dans le délai de six mois à compter de la clôture de l'exercice.
+L'associé unique ne peut déléguer ses pouvoirs. Ses décisions sont
+répertoriées dans un registre.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
+
+### Version du 2001-05-16 au 2009-01-01 | LEGIARTI000006227040
+
+Les statuts déterminent les décisions qui doivent être prises collectivement
+par les associés dans les formes et conditions qu'ils prévoient.
+
+Toutefois, les attributions dévolues aux assemblées générales extraordinaires
+et ordinaires des sociétés anonymes, en matière d'augmentation,
+d'amortissement ou de réduction de capital, de fusion, de scission, de
+dissolution, de transformation en une société d'une autre forme, de nomination
+de commissaires aux comptes, de comptes annuels et de bénéfices sont, dans les
+conditions prévues par les statuts, exercées collectivement par les associés.
+
+Dans les sociétés ne comprenant qu'un seul associé, le rapport de gestion, les
+comptes annuels et le cas échéant les comptes consolidés sont arrêtés par le
+président. L'associé unique approuve les comptes, après rapport du commissaire
+aux comptes, dans le délai de six mois à compter de la clôture de l'exercice.
+L'associé unique ne peut déléguer ses pouvoirs. Ses décisions sont
+répertoriées dans un registre.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
 
 ### Version du 2009-01-01 au 2025-10-01 | LEGIARTI000019291762
 
@@ -290,11 +357,20 @@ champ d'application DépôtVautApprobation:
   # « Lorsque l'associé unique, personne physique, assume personnellement la
   # présidence de la société, le dépôt, dans le même délai, [...] vaut
   # approbation des comptes »
-  définition vaut_approbation sous condition non (texte sous forme AucunTexte)
+  définition vaut_approbation sous condition
+    non (texte sous forme AucunTexte ou avant_2009)
   conséquence égal à
     associé_unique et associé_personne_physique et associé_président
     et date_dépôt > date_appréciation
     et date_dépôt <= date_limite
+
+  # Rédactions du 21 septembre 2000 et du 16 mai 2001 : le dépôt ne vaut pas
+  # approbation.
+  définition vaut_approbation sous condition avant_2009
+  conséquence égal à faux
+  définition avant_2009 égal à
+    texte sous forme Ccoml2279_2000_09_21
+    ou texte sous forme Ccoml2279_2001_05_16
 ```
 
 ```catala
@@ -452,7 +528,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2008-12-31| }).texte
+      { -- date_appréciation: |2000-09-20| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -685,7 +761,7 @@ champ d'application TestFormeDeDécision:
     -- date_appréciation: |2026-12-13| -- associé_unique: vrai
     -- forme_prévue_par_les_statuts: faux }
   définition veille égal à résultat de FormeDeDécision avec {
-    -- date_appréciation: |2008-12-31| -- associé_unique: faux
+    -- date_appréciation: |2000-09-20| -- associé_unique: faux
     -- forme_prévue_par_les_statuts: vrai }
   assertion premier_jour.forme_permise
   assertion non sans_clause.forme_permise
@@ -736,7 +812,7 @@ champ d'application TestApprobationSelonLaForme:
     -- forme: Ccom_l232_10.FormeSociale.SociétéCivile
     -- associé_unique: faux }
   définition avant égal à résultat de ApprobationSelonLaForme avec {
-    -- date_appréciation: |2008-12-31|
+    -- date_appréciation: |2000-09-20|
     -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
     -- associé_unique: vrai }
   assertion sasu.article sous forme ArticleL227_9
@@ -757,4 +833,79 @@ champ d'application TestApprobationSelonLaForme:
   assertion snc.article sous forme ArticleL221_7
   assertion civile.article sous forme AucunArticle et non civile.applicable
   assertion non avant.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnciennesRédactions:
+  résultat veille_2009 contenu Texte
+  résultat veille_2001 contenu Texte
+  résultat dépôt_2005 contenu DépôtVautApprobation
+  résultat dépôt_2009 contenu DépôtVautApprobation
+  résultat sasu_2005 contenu ApprobationSelonLaForme
+  résultat sas_2001 contenu ApprobationSelonLaForme
+  résultat sarl_2010 contenu ApprobationSelonLaForme
+  résultat eurl_2003 contenu ApprobationSelonLaForme
+  résultat sa_2008 contenu ApprobationSelonLaForme
+  résultat régime_2007 contenu RégimeApprobation
+
+champ d'application TestAnciennesRédactions:
+  définition veille_2009 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion veille_2009 sous forme Ccoml2279_2001_05_16
+  définition veille_2001 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2001-05-15| }).texte
+  assertion veille_2001 sous forme Ccoml2279_2000_09_21
+  # Avant 2009, le dépôt des comptes ne vaut pas approbation.
+  définition dépôt_2005 égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2008-12-31| -- associé_unique: vrai
+    -- associé_personne_physique: vrai -- associé_président: vrai
+    -- date_dépôt: |2009-05-31| }
+  assertion dépôt_2005.date_limite = |2009-06-30|
+  assertion non dépôt_2005.vaut_approbation
+  définition dépôt_2009 égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2009-01-01| -- associé_unique: vrai
+    -- associé_personne_physique: vrai -- associé_président: vrai
+    -- date_dépôt: |2009-05-31| }
+  assertion dépôt_2009.vaut_approbation
+  définition sasu_2005 égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2005-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiéeUnipersonnelle
+    -- associé_unique: vrai }
+  assertion sasu_2005.applicable
+  assertion sasu_2005.organe sous forme AssociéUniqueDeLaSociété
+  assertion sasu_2005.date_limite = |2006-06-30|
+  définition sas_2001 égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2000-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- associé_unique: faux }
+  assertion sas_2001.organe sous forme CollectivitéDesAssociésSelonLesStatuts
+  assertion non sas_2001.délai_légal
+  # Exercice d'une SARL clos le 31 décembre 2010 : l'assemblée des associés
+  # (L223-26, rédaction du 22 décembre 2004).
+  définition sarl_2010 égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2010-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- associé_unique: faux }
+  assertion sarl_2010.applicable
+  assertion sarl_2010.organe sous forme AssembléeDesAssociés
+  assertion sarl_2010.date_limite = |2011-06-30|
+  assertion non sarl_2010.prolongeable_par_justice
+  définition eurl_2003 égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2003-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.EntrepriseUnipersonnelleÀResponsabilitéLimitée
+    -- associé_unique: vrai }
+  assertion eurl_2003.organe sous forme AssociéUniqueDeLaSociété
+  définition sa_2008 égal à résultat de ApprobationSelonLaForme avec {
+    -- date_appréciation: |2008-12-31|
+    -- forme: Ccom_l232_10.FormeSociale.SociétéAnonyme
+    -- associé_unique: faux }
+  assertion sa_2008.organe sous forme AssembléeGénéraleOrdinaire
+  assertion sa_2008.prolongeable_par_justice
+  définition régime_2007 égal à résultat de RégimeApprobation avec {
+    -- date_appréciation: |2007-12-31| -- associé_unique: vrai }
+  assertion régime_2007.registre_des_décisions
+  assertion régime_2007.délégation_interdite
 ```

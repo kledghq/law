@@ -57,7 +57,8 @@ describe('accountsApprovalDeadline', () => {
   it('gives the six months as a value, none for an SAS with several associés', () => {
     for (const form of forms) expect(int(approval(form, '2026-12-13').moisApresLaCloture)).toBe(6)
     expect(int(approval('SARL', '2012-03-24').moisApresLaCloture)).toBe(6)
-    expect(approval('SARL', '2012-03-23').applicable).toBe(false)
+    expect(int(approval('SARL', '2012-03-23').moisApresLaCloture)).toBe(6)
+    expect(approval('SARL', '2000-09-20').applicable).toBe(false)
     expect(approval('SAS', '2026-12-13').delaiLegal).toBe(false)
   })
 
@@ -104,10 +105,13 @@ describe('accountsApprovalDeadline', () => {
   it('has no rule before the first version held', () => {
     expect(approval('SNC', '2004-12-21').applicable).toBe(false)
     expect(textInForce(Ccom_l221_7, '2004-12-21')).toBeNull()
-    expect(approval('SARL', '2012-03-23').applicable).toBe(false)
-    expect(textInForce(Ccom_l223_26, '2012-03-23')).toBeNull()
-    expect(approval('SA', '2012-03-23').applicable).toBe(false)
-    expect(textInForce(Ccom_l225_100, '2012-03-23')).toBeNull()
+    expect(approval('SARL', '2000-09-20').applicable).toBe(false)
+    expect(textInForce(Ccom_l223_26, '2000-09-20')).toBeNull()
+    expect(approval('SA', '2000-09-20').applicable).toBe(false)
+    expect(textInForce(Ccom_l225_100, '2000-09-20')).toBeNull()
+    expect(source(Ccom_l223_26, '2012-03-23')).toBe('LEGIARTI000006223154')
+    expect(source(Ccom_l225_100, '2012-03-23')).toBe('LEGIARTI000006224729')
+    expect(source(Ccom_l223_31, '2008-08-05')).toBe('LEGIARTI000006223243')
   })
 })
 
@@ -398,8 +402,9 @@ describe('sasDecisionFormAllowed (C. com. L227-9, al. 1 and 3)', () => {
   it('lets the associé unique decide alone, recorded in a register', () => {
     expect(form('2026-12-13', true, false)).toMatchObject({ formePermise: true, registreDeLAssocieUnique: true })
   })
-  it('has no rule before 2009', () => {
-    expect(textInForce(Ccom_l227_9, '2008-12-31')).toBeNull()
+  it('has no rule before the recodification of 21 September 2000', () => {
+    expect(textInForce(Ccom_l227_9, '2008-12-31')?.version).toBe('Ccoml2279_2001_05_16')
+    expect(textInForce(Ccom_l227_9, '2000-09-20')).toBeNull()
   })
 })
 

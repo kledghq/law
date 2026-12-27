@@ -18,60 +18,87 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 36, 12, 36, 17, ["Code général des impôts, annexe II, article 23"])
-const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 56, 11, 56, 20, ["Code général des impôts, annexe II, article 23"])
-const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 57, 12, 57, 22, ["Code général des impôts, annexe II, article 23"])
-const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 58, 12, 58, 30, ["Code général des impôts, annexe II, article 23"])
-const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 59, 12, 59, 30, ["Code général des impôts, annexe II, article 23"])
-const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 60, 12, 60, 30, ["Code général des impôts, annexe II, article 23"])
-const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 61, 12, 61, 28, ["Code général des impôts, annexe II, article 23"])
-const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 62, 12, 62, 40, ["Code général des impôts, annexe II, article 23"])
-const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 63, 12, 63, 19, ["Code général des impôts, annexe II, article 23"])
-const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 71, 27, 71, 37, ["Texte applicable", "Code général des impôts, annexe II, article 23"])
-const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 76, 22, 76, 41, ["Texte applicable", "Code général des impôts, annexe II, article 23"])
-const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 106, 5, 107, 57, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 108, 32, 108, 65, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 108, 37, 108, 42, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 110, 5, 110, 54, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 114, 5, 114, 71, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 116, 5, 116, 73, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 118, 5, 122, 35, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 120, 9, 120, 76, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 126, 5, 127, 47, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 127, 11, 127, 47, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 129, 5, 130, 45, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 132, 5, 133, 29, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
-const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 141, 12, 141, 17, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 145, 5, 146, 52, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 147, 3, 147, 40, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 151, 12, 151, 19, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 152, 12, 152, 19, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 153, 12, 153, 20, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 154, 12, 154, 17, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 155, 12, 155, 18, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 160, 29, 164, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 165, 3, 165, 31, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 166, 3, 166, 43, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 167, 3, 167, 38, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 168, 29, 172, 57, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 173, 3, 173, 41, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 174, 3, 174, 53, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 176, 30, 180, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 181, 3, 181, 50, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 182, 3, 182, 39, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 184, 27, 188, 57, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 189, 3, 189, 41, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 190, 3, 190, 40, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 191, 28, 195, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 196, 3, 196, 34, ["Tests", "Code général des impôts, annexe II, article 23"])
-const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 197, 3, 197, 35, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P0 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 44, 12, 44, 17, ["Code général des impôts, annexe II, article 23"])
+const $P1 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 65, 11, 65, 20, ["Code général des impôts, annexe II, article 23"])
+const $P2 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 66, 12, 66, 22, ["Code général des impôts, annexe II, article 23"])
+const $P3 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 67, 12, 67, 30, ["Code général des impôts, annexe II, article 23"])
+const $P4 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 68, 12, 68, 30, ["Code général des impôts, annexe II, article 23"])
+const $P5 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 69, 12, 69, 30, ["Code général des impôts, annexe II, article 23"])
+const $P6 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 70, 12, 70, 28, ["Code général des impôts, annexe II, article 23"])
+const $P7 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 71, 12, 71, 40, ["Code général des impôts, annexe II, article 23"])
+const $P8 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 72, 12, 72, 19, ["Code général des impôts, annexe II, article 23"])
+const $P9 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 80, 27, 80, 37, ["Texte applicable", "Code général des impôts, annexe II, article 23"])
+const $P10 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 85, 22, 85, 41, ["Texte applicable", "Code général des impôts, annexe II, article 23"])
+const $P11 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 91, 22, 91, 32, ["Texte applicable", "Code général des impôts, annexe II, article 23"])
+const $P12 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 96, 22, 96, 41, ["Texte applicable", "Code général des impôts, annexe II, article 23"])
+const $P13 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 151, 5, 152, 57, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P14 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 153, 32, 153, 65, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P15 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 153, 37, 153, 42, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P16 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 155, 5, 155, 54, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P17 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 161, 5, 161, 71, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P18 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 163, 5, 163, 73, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P19 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 165, 5, 169, 35, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P20 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 167, 9, 167, 76, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P21 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 173, 5, 174, 47, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P22 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 174, 11, 174, 47, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P23 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 176, 5, 177, 45, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P24 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 179, 5, 180, 29, ["Version à compter du 2002-03-31", "Code général des impôts, annexe II, article 23"])
+const $P25 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 188, 12, 188, 17, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P26 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 192, 5, 193, 52, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P27 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 194, 3, 194, 40, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P28 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 198, 12, 198, 19, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P29 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 199, 12, 199, 19, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P30 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 200, 12, 200, 20, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P31 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 201, 12, 201, 17, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P32 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 202, 12, 202, 18, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P33 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 207, 29, 211, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P34 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 212, 3, 212, 31, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P35 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 213, 3, 213, 43, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P36 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 214, 3, 214, 38, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P37 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 215, 29, 219, 57, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P38 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 220, 3, 220, 41, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P39 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 221, 3, 221, 53, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P40 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 223, 30, 227, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P41 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 228, 3, 228, 50, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P42 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 229, 3, 229, 39, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P43 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 231, 27, 235, 57, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P44 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 236, 3, 236, 41, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P45 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 237, 3, 237, 40, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P46 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 238, 28, 242, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P47 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 243, 3, 243, 34, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P48 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 244, 3, 244, 35, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P49 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 250, 12, 250, 22, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P50 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 251, 12, 251, 24, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P51 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 252, 12, 252, 18, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P52 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 253, 12, 253, 23, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P53 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 254, 12, 254, 29, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P54 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 255, 12, 255, 25, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P55 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 256, 12, 256, 26, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P56 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 260, 5, 261, 52, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P57 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 263, 5, 264, 52, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P58 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 266, 5, 267, 52, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P59 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 269, 5, 270, 52, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P60 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 272, 5, 273, 52, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P61 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 274, 3, 274, 45, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P62 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 275, 3, 275, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P63 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 276, 3, 276, 41, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P64 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 277, 3, 277, 46, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P65 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 278, 3, 278, 61, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P66 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 282, 35, 286, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P67 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 287, 3, 287, 37, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P68 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 288, 3, 288, 49, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P69 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 289, 3, 289, 42, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P70 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 290, 36, 294, 56, ["Tests", "Code général des impôts, annexe II, article 23"])
+const $P71 = R.pos("codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_23.catala_fr", 295, 3, 295, 42, ["Tests", "Code général des impôts, annexe II, article 23"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
+  | R.Enum<"Cgian223_1979_07_01", R.Unit>
   | R.Enum<"Cgian223_2002_03_31", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
-  Cgian223_2002_03_31: (v: R.Unit): Texte => R.inj("Cgian223_2002_03_31", v, 1),
+  Cgian223_1979_07_01: (v: R.Unit): Texte => R.inj("Cgian223_1979_07_01", v, 1),
+  Cgian223_2002_03_31: (v: R.Unit): Texte => R.inj("Cgian223_2002_03_31", v, 2),
 } as const
 
 export interface TexteApplicable {
@@ -100,6 +127,16 @@ export interface TestAnnuites {
   readonly veille: AnnuiteDegressive;
 }
 
+export interface TestPremiereRedaction {
+  readonly avant1979: Texte;
+  readonly dernierJour: Texte;
+  readonly lacune: Texte;
+  readonly veille2002: Texte;
+  readonly premierJour2002: Texte;
+  readonly exercice1995: AnnuiteDegressive;
+  readonly dansLaLacune: AnnuiteDegressive;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -122,20 +159,47 @@ export interface TestAvantIn {
 export interface TestAnnuitesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46];
+export interface TestPremiereRedactionIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
   let texte!: Texte;
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2002, 3, 31)) >= 0)) {
-    texte1 = R.present([R.inj("Cgian223_2002_03_31", R.UNIT, 1), loc[10]] as const);
+    texte11 = R.present([R.inj("Cgian223_2002_03_31", R.UNIT, 2), loc[12]] as const);
   } else {
-     texte1 = R.absent;
+     texte11 = R.absent;
+  }
+  if (texte11.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2001, 5, 17)) >= 0)) {
+      texte1__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
+    } else {
+       texte1__1 = R.absent;
+    }
+  }
+  else if (texte11.tag === "Present") {
+    x = texte11.value;
+    texte1__1 = R.present(x);
+  }
+  if (texte1__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(1979, 7, 1)) >= 0)) {
+      texte1 = R.present([R.inj("Cgian223_1979_07_01", R.UNIT, 1), loc[10]] as const);
+    } else {
+       texte1 = R.absent;
+    }
+  }
+  else if (texte1__1.tag === "Present") {
+    x = texte1__1.value;
+    texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
     texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
@@ -199,11 +263,11 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
   optionLineaire = annuiteDegressiveIn.optionLineaireIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[11]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   rangMois = (d: R.CDate): R.Integer => {
                let rangMois__1!: R.Option<readonly [R.Integer, R.SourcePosition]>;
                let arg!: readonly [R.Integer, R.SourcePosition];
-               rangMois__1 = R.present([((dateFr.accesAnnee(d) * BigInt(12)) + dateFr.accesMois(d)), loc[14]] as const);
+               rangMois__1 = R.present([((dateFr.accesAnnee(d) * BigInt(12)) + dateFr.accesMois(d)), loc[16]] as const);
                if (rangMois__1.tag === "Absent") {
                  R.error("NoValue", loc[1]);
                }
@@ -213,7 +277,7 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
                }
   };
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -222,10 +286,13 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
   if (applicable1.tag === "AucunTexte") {
     applicable__1 = true;
   }
+  else if (applicable1.tag === "Cgian223_1979_07_01") {
+    applicable__1 = false;
+  }
   else if (applicable1.tag === "Cgian223_2002_03_31") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[12]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[14]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -233,7 +300,7 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  moisDeLaPeriode__1 = R.present([((rangMois(dateAppreciation) - rangMois(dateAcquisition)) + BigInt(1)), loc[15]] as const);
+  moisDeLaPeriode__1 = R.present([((rangMois(dateAppreciation) - rangMois(dateAcquisition)) + BigInt(1)), loc[17]] as const);
   if (moisDeLaPeriode__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -241,7 +308,7 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
     arg = moisDeLaPeriode__1.value;
     moisDeLaPeriode = arg[0];
   }
-  moisDeLExercice__1 = R.present([((rangMois(dateAppreciation) - rangMois(ouvertureExercice)) + BigInt(1)), loc[16]] as const);
+  moisDeLExercice__1 = R.present([((rangMois(dateAppreciation) - rangMois(ouvertureExercice)) + BigInt(1)), loc[18]] as const);
   if (moisDeLExercice__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -250,11 +317,11 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
     moisDeLExercice = arg[0];
   }
   if (premierExercice) {
-    annuiteDegressive1__1 = R.multMonRat(R.multMonRat(prixDeRevient, taux), R.divRatRat(loc[18], R.decimalOfInteger(moisDeLaPeriode), R.decimalOfInteger(moisDeLExercice)));
+    annuiteDegressive1__1 = R.multMonRat(R.multMonRat(prixDeRevient, taux), R.divRatRat(loc[20], R.decimalOfInteger(moisDeLaPeriode), R.decimalOfInteger(moisDeLExercice)));
   } else {
      annuiteDegressive1__1 = R.multMonRat(valeurResiduelle, taux);
   }
-  annuiteDegressive1__2 = R.present([annuiteDegressive1__1, loc[17]] as const);
+  annuiteDegressive1__2 = R.present([annuiteDegressive1__1, loc[19]] as const);
   if (annuiteDegressive1__2.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -265,9 +332,9 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
   if ((R.compareRat(anneesRestantes, R.Decimal.of("0")) <= 0)) {
     annuiteLineaire__1 = valeurResiduelle;
   } else {
-     annuiteLineaire__1 = R.divMonRat(loc[20], valeurResiduelle, anneesRestantes);
+     annuiteLineaire__1 = R.divMonRat(loc[22], valeurResiduelle, anneesRestantes);
   }
-  annuiteLineaire__2 = R.present([annuiteLineaire__1, loc[19]] as const);
+  annuiteLineaire__2 = R.present([annuiteLineaire__1, loc[21]] as const);
   if (annuiteLineaire__2.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -275,7 +342,7 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
     arg = annuiteLineaire__2.value;
     annuiteLineaire = arg[0];
   }
-  passageAuLineairePossible__1 = R.present([(applicable && ((!premierExercice) && (annuiteDegressive1 < annuiteLineaire))), loc[21]] as const);
+  passageAuLineairePossible__1 = R.present([(applicable && ((!premierExercice) && (annuiteDegressive1 < annuiteLineaire))), loc[23]] as const);
   if (passageAuLineairePossible__1.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -288,7 +355,7 @@ export function annuiteDegressive(annuiteDegressiveIn: AnnuiteDegressiveIn): Ann
   } else {
      annuite__1 = annuiteDegressive1;
   }
-  annuite__2 = R.present([annuite__1, loc[22]] as const);
+  annuite__2 = R.present([annuite__1, loc[24]] as const);
   if (annuite__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -308,9 +375,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2002, 3, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[24]] as const);
+  texte__1 = R.present([result1.texte, loc[26]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -319,12 +386,15 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   if (texte.tag === "AucunTexte") {
     testAvant__1 = true;
   }
+  else if (texte.tag === "Cgian223_1979_07_01") {
+    testAvant__1 = false;
+  }
   else if (texte.tag === "Cgian223_2002_03_31") {
     testAvant__1 = false;
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[25]);
+    R.error("AssertionFailed", loc[27]);
   }
   return { texte: texte };
 }
@@ -353,9 +423,9 @@ export function testAnnuites(testAnnuitesIn: TestAnnuitesIn): TestAnnuites {
   let veille__1!: R.Option<readonly [AnnuiteDegressive, R.SourcePosition]>;
   result = annuiteDegressive({ dateAppreciationIn: R.date(2002, 12, 31), prixDeRevientIn: BigInt(1000000), valeurResiduelleIn: BigInt(1000000), tauxIn: R.Decimal.of("7/20"), premierExerciceIn: true, dateAcquisitionIn: R.date(2002, 4, 15), ouvertureExerciceIn: R.date(2002, 1, 1), anneesRestantesIn: R.Decimal.of("5"), optionLineaireIn: true });
   result1 = { applicable: result.applicable, moisDeLaPeriode: result.moisDeLaPeriode, moisDeLExercice: result.moisDeLExercice, annuiteDegressive: result.annuiteDegressive, annuiteLineaire: result.annuiteLineaire, passageAuLineairePossible: result.passageAuLineairePossible, annuite: result.annuite };
-  premier__1 = R.present([result1, loc[31]] as const);
+  premier__1 = R.present([result1, loc[33]] as const);
   if (premier__1.tag === "Absent") {
-    R.error("NoValue", loc[26]);
+    R.error("NoValue", loc[28]);
   }
   else if (premier__1.tag === "Present") {
     arg = premier__1.value;
@@ -363,9 +433,9 @@ export function testAnnuites(testAnnuitesIn: TestAnnuitesIn): TestAnnuites {
   }
   result__1 = annuiteDegressive({ dateAppreciationIn: R.date(2026, 12, 13), prixDeRevientIn: BigInt(1000000), valeurResiduelleIn: BigInt(737500), tauxIn: R.Decimal.of("7/20"), premierExerciceIn: false, dateAcquisitionIn: R.date(2025, 4, 15), ouvertureExerciceIn: R.date(2026, 1, 1), anneesRestantesIn: R.Decimal.of("17/4"), optionLineaireIn: true });
   result1__1 = { applicable: result__1.applicable, moisDeLaPeriode: result__1.moisDeLaPeriode, moisDeLExercice: result__1.moisDeLExercice, annuiteDegressive: result__1.annuiteDegressive, annuiteLineaire: result__1.annuiteLineaire, passageAuLineairePossible: result__1.passageAuLineairePossible, annuite: result__1.annuite };
-  suivant__1 = R.present([result1__1, loc[35]] as const);
+  suivant__1 = R.present([result1__1, loc[37]] as const);
   if (suivant__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[29]);
   }
   else if (suivant__1.tag === "Present") {
     arg = suivant__1.value;
@@ -373,9 +443,9 @@ export function testAnnuites(testAnnuitesIn: TestAnnuitesIn): TestAnnuites {
   }
   result__2 = annuiteDegressive({ dateAppreciationIn: R.date(2026, 12, 13), prixDeRevientIn: BigInt(1000000), valeurResiduelleIn: BigInt(200000), tauxIn: R.Decimal.of("7/20"), premierExerciceIn: false, dateAcquisitionIn: R.date(2022, 4, 15), ouvertureExerciceIn: R.date(2026, 1, 1), anneesRestantesIn: R.Decimal.of("2"), optionLineaireIn: true });
   result1__2 = { applicable: result__2.applicable, moisDeLaPeriode: result__2.moisDeLaPeriode, moisDeLExercice: result__2.moisDeLExercice, annuiteDegressive: result__2.annuiteDegressive, annuiteLineaire: result__2.annuiteLineaire, passageAuLineairePossible: result__2.passageAuLineairePossible, annuite: result__2.annuite };
-  lineaire__1 = R.present([result1__2, loc[38]] as const);
+  lineaire__1 = R.present([result1__2, loc[40]] as const);
   if (lineaire__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[30]);
   }
   else if (lineaire__1.tag === "Present") {
     arg = lineaire__1.value;
@@ -383,9 +453,9 @@ export function testAnnuites(testAnnuitesIn: TestAnnuitesIn): TestAnnuites {
   }
   result__3 = annuiteDegressive({ dateAppreciationIn: R.date(2002, 3, 31), prixDeRevientIn: BigInt(4000000000), valeurResiduelleIn: BigInt(4000000000), tauxIn: R.Decimal.of("9/40"), premierExerciceIn: true, dateAcquisitionIn: R.date(2002, 1, 10), ouvertureExerciceIn: R.date(2001, 4, 1), anneesRestantesIn: R.Decimal.of("10"), optionLineaireIn: false });
   result1__3 = { applicable: result__3.applicable, moisDeLaPeriode: result__3.moisDeLaPeriode, moisDeLExercice: result__3.moisDeLExercice, annuiteDegressive: result__3.annuiteDegressive, annuiteLineaire: result__3.annuiteLineaire, passageAuLineairePossible: result__3.passageAuLineairePossible, annuite: result__3.annuite };
-  grand__1 = R.present([result1__3, loc[41]] as const);
+  grand__1 = R.present([result1__3, loc[43]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[31]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -393,9 +463,9 @@ export function testAnnuites(testAnnuitesIn: TestAnnuitesIn): TestAnnuites {
   }
   result__4 = annuiteDegressive({ dateAppreciationIn: R.date(2002, 3, 30), prixDeRevientIn: BigInt(1000000), valeurResiduelleIn: BigInt(200000), tauxIn: R.Decimal.of("7/20"), premierExerciceIn: false, dateAcquisitionIn: R.date(1999, 4, 15), ouvertureExerciceIn: R.date(2001, 4, 1), anneesRestantesIn: R.Decimal.of("2"), optionLineaireIn: true });
   result1__4 = { applicable: result__4.applicable, moisDeLaPeriode: result__4.moisDeLaPeriode, moisDeLExercice: result__4.moisDeLExercice, annuiteDegressive: result__4.annuiteDegressive, annuiteLineaire: result__4.annuiteLineaire, passageAuLineairePossible: result__4.passageAuLineairePossible, annuite: result__4.annuite };
-  veille__1 = R.present([result1__4, loc[44]] as const);
+  veille__1 = R.present([result1__4, loc[46]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[32]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -403,49 +473,238 @@ export function testAnnuites(testAnnuitesIn: TestAnnuitesIn): TestAnnuites {
   }
   if ((!premier.applicable)) {
     premier;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(premier.moisDeLaPeriode === BigInt(9)))) {
     premier;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[35]);
   }
   if ((!(premier.annuite === BigInt(262500)))) {
     premier;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!(suivant.annuite === BigInt(258125)))) {
     suivant;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(!suivant.passageAuLineairePossible))) {
     suivant;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!lineaire.passageAuLineairePossible)) {
     lineaire;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[41]);
   }
   if ((!(lineaire.annuite === BigInt(100000)))) {
     lineaire;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[42]);
   }
   if ((!(grand.moisDeLaPeriode === BigInt(3)))) {
     grand;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!(grand.annuite === BigInt(225000000)))) {
     grand;
-    R.error("AssertionFailed", loc[43]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!(!veille.applicable))) {
     veille;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(veille.annuite === BigInt(70000)))) {
     veille;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[48]);
   }
   return { premier: premier, suivant: suivant, lineaire: lineaire, grand: grand, veille: veille };
+}
+
+export function testPremiereRedaction(testPremiereRedactionIn: TestPremiereRedactionIn): TestPremiereRedaction {
+  let avant1979!: Texte;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let avant1979__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let arg!: any;
+  let dernierJour!: Texte;
+  let result__1!: TexteApplicable;
+  let result1__1!: TexteApplicable;
+  let dernierJour__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let lacune!: Texte;
+  let result__2!: TexteApplicable;
+  let result1__2!: TexteApplicable;
+  let lacune__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let veille2002!: Texte;
+  let result__3!: TexteApplicable;
+  let result1__3!: TexteApplicable;
+  let veille2002__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let premierJour2002!: Texte;
+  let result__4!: TexteApplicable;
+  let result1__4!: TexteApplicable;
+  let premierJour2002__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let exercice1995!: AnnuiteDegressive;
+  let result__5!: AnnuiteDegressive;
+  let result1__5!: AnnuiteDegressive;
+  let exercice1995__1!: R.Option<readonly [AnnuiteDegressive, R.SourcePosition]>;
+  let dansLaLacune!: AnnuiteDegressive;
+  let result__6!: AnnuiteDegressive;
+  let result1__6!: AnnuiteDegressive;
+  let dansLaLacune__1!: R.Option<readonly [AnnuiteDegressive, R.SourcePosition]>;
+  let testPremiereRedaction__1!: boolean;
+  let testPremiereRedaction__2!: boolean;
+  let testPremiereRedaction__3!: boolean;
+  let testPremiereRedaction__4!: boolean;
+  let testPremiereRedaction__5!: boolean;
+  result = texteApplicable({ dateAppreciationIn: R.date(1979, 6, 30) });
+  result1 = { texte: result.texte };
+  avant1979__1 = R.present([result1.texte, loc[56]] as const);
+  if (avant1979__1.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (avant1979__1.tag === "Present") {
+    arg = avant1979__1.value;
+    avant1979 = arg[0];
+  }
+  result__1 = texteApplicable({ dateAppreciationIn: R.date(2001, 5, 16) });
+  result1__1 = { texte: result__1.texte };
+  dernierJour__1 = R.present([result1__1.texte, loc[57]] as const);
+  if (dernierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[50]);
+  }
+  else if (dernierJour__1.tag === "Present") {
+    arg = dernierJour__1.value;
+    dernierJour = arg[0];
+  }
+  result__2 = texteApplicable({ dateAppreciationIn: R.date(2001, 5, 17) });
+  result1__2 = { texte: result__2.texte };
+  lacune__1 = R.present([result1__2.texte, loc[58]] as const);
+  if (lacune__1.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (lacune__1.tag === "Present") {
+    arg = lacune__1.value;
+    lacune = arg[0];
+  }
+  result__3 = texteApplicable({ dateAppreciationIn: R.date(2002, 3, 30) });
+  result1__3 = { texte: result__3.texte };
+  veille2002__1 = R.present([result1__3.texte, loc[59]] as const);
+  if (veille2002__1.tag === "Absent") {
+    R.error("NoValue", loc[52]);
+  }
+  else if (veille2002__1.tag === "Present") {
+    arg = veille2002__1.value;
+    veille2002 = arg[0];
+  }
+  result__4 = texteApplicable({ dateAppreciationIn: R.date(2002, 3, 31) });
+  result1__4 = { texte: result__4.texte };
+  premierJour2002__1 = R.present([result1__4.texte, loc[60]] as const);
+  if (premierJour2002__1.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (premierJour2002__1.tag === "Present") {
+    arg = premierJour2002__1.value;
+    premierJour2002 = arg[0];
+  }
+  result__5 = annuiteDegressive({ dateAppreciationIn: R.date(1995, 12, 31), prixDeRevientIn: BigInt(1000000), valeurResiduelleIn: BigInt(1000000), tauxIn: R.Decimal.of("3/10"), premierExerciceIn: true, dateAcquisitionIn: R.date(1995, 10, 10), ouvertureExerciceIn: R.date(1995, 1, 1), anneesRestantesIn: R.Decimal.of("5"), optionLineaireIn: false });
+  result1__5 = { applicable: result__5.applicable, moisDeLaPeriode: result__5.moisDeLaPeriode, moisDeLExercice: result__5.moisDeLExercice, annuiteDegressive: result__5.annuiteDegressive, annuiteLineaire: result__5.annuiteLineaire, passageAuLineairePossible: result__5.passageAuLineairePossible, annuite: result__5.annuite };
+  exercice1995__1 = R.present([result1__5, loc[66]] as const);
+  if (exercice1995__1.tag === "Absent") {
+    R.error("NoValue", loc[54]);
+  }
+  else if (exercice1995__1.tag === "Present") {
+    arg = exercice1995__1.value;
+    exercice1995 = arg[0];
+  }
+  result__6 = annuiteDegressive({ dateAppreciationIn: R.date(2001, 12, 31), prixDeRevientIn: BigInt(1000000), valeurResiduelleIn: BigInt(1000000), tauxIn: R.Decimal.of("3/10"), premierExerciceIn: true, dateAcquisitionIn: R.date(2001, 10, 10), ouvertureExerciceIn: R.date(2001, 1, 1), anneesRestantesIn: R.Decimal.of("5"), optionLineaireIn: false });
+  result1__6 = { applicable: result__6.applicable, moisDeLaPeriode: result__6.moisDeLaPeriode, moisDeLExercice: result__6.moisDeLExercice, annuiteDegressive: result__6.annuiteDegressive, annuiteLineaire: result__6.annuiteLineaire, passageAuLineairePossible: result__6.passageAuLineairePossible, annuite: result__6.annuite };
+  dansLaLacune__1 = R.present([result1__6, loc[70]] as const);
+  if (dansLaLacune__1.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (dansLaLacune__1.tag === "Present") {
+    arg = dansLaLacune__1.value;
+    dansLaLacune = arg[0];
+  }
+  if (avant1979.tag === "AucunTexte") {
+    testPremiereRedaction__1 = true;
+  }
+  else if (avant1979.tag === "Cgian223_1979_07_01") {
+    testPremiereRedaction__1 = false;
+  }
+  else if (avant1979.tag === "Cgian223_2002_03_31") {
+    testPremiereRedaction__1 = false;
+  }
+  if ((!testPremiereRedaction__1)) {
+    avant1979;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if (dernierJour.tag === "AucunTexte") {
+    testPremiereRedaction__2 = false;
+  }
+  else if (dernierJour.tag === "Cgian223_1979_07_01") {
+    testPremiereRedaction__2 = true;
+  }
+  else if (dernierJour.tag === "Cgian223_2002_03_31") {
+    testPremiereRedaction__2 = false;
+  }
+  if ((!testPremiereRedaction__2)) {
+    dernierJour;
+    R.error("AssertionFailed", loc[62]);
+  }
+  if (lacune.tag === "AucunTexte") {
+    testPremiereRedaction__3 = true;
+  }
+  else if (lacune.tag === "Cgian223_1979_07_01") {
+    testPremiereRedaction__3 = false;
+  }
+  else if (lacune.tag === "Cgian223_2002_03_31") {
+    testPremiereRedaction__3 = false;
+  }
+  if ((!testPremiereRedaction__3)) {
+    lacune;
+    R.error("AssertionFailed", loc[63]);
+  }
+  if (veille2002.tag === "AucunTexte") {
+    testPremiereRedaction__4 = true;
+  }
+  else if (veille2002.tag === "Cgian223_1979_07_01") {
+    testPremiereRedaction__4 = false;
+  }
+  else if (veille2002.tag === "Cgian223_2002_03_31") {
+    testPremiereRedaction__4 = false;
+  }
+  if ((!testPremiereRedaction__4)) {
+    veille2002;
+    R.error("AssertionFailed", loc[64]);
+  }
+  if (premierJour2002.tag === "AucunTexte") {
+    testPremiereRedaction__5 = false;
+  }
+  else if (premierJour2002.tag === "Cgian223_1979_07_01") {
+    testPremiereRedaction__5 = false;
+  }
+  else if (premierJour2002.tag === "Cgian223_2002_03_31") {
+    testPremiereRedaction__5 = true;
+  }
+  if ((!testPremiereRedaction__5)) {
+    premierJour2002;
+    R.error("AssertionFailed", loc[65]);
+  }
+  if ((!exercice1995.applicable)) {
+    exercice1995;
+    R.error("AssertionFailed", loc[67]);
+  }
+  if ((!(exercice1995.moisDeLaPeriode === BigInt(3)))) {
+    exercice1995;
+    R.error("AssertionFailed", loc[68]);
+  }
+  if ((!(exercice1995.annuite === BigInt(75000)))) {
+    exercice1995;
+    R.error("AssertionFailed", loc[69]);
+  }
+  if ((!(!dansLaLacune.applicable))) {
+    dansLaLacune;
+    R.error("AssertionFailed", loc[71]);
+  }
+  return { avant1979: avant1979, dernierJour: dernierJour, lacune: lacune, veille2002: veille2002, premierJour2002: premierJour2002, exercice1995: exercice1995, dansLaLacune: dansLaLacune };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -454,9 +713,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[23], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[25], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[23], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -607,6 +866,89 @@ export const __tests: Record<string, () => unknown> = {
     }
     testAnnuitesTest = testAnnuites1;
     return testAnnuitesTest;
+  },
+  "TestPremièreRédaction": () => {
+    let testPremiereRedaction1!: TestPremiereRedaction;
+    let testPremiereRedactionTest!: TestPremiereRedaction;
+    testPremiereRedaction1 = testPremiereRedaction({  });
+    if ((!R.eq(loc[49], testPremiereRedaction1.avant1979, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[49], "Automatic test for avant_1979: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[50], testPremiereRedaction1.dernierJour, R.inj("Cgian223_1979_07_01", R.UNIT, 1)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[50], "Automatic test for dernier_jour: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[51], testPremiereRedaction1.lacune, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[51], "Automatic test for lacune: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[52], testPremiereRedaction1.veille2002, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[52], "Automatic test for veille_2002: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[53], testPremiereRedaction1.premierJour2002, R.inj("Cgian223_2002_03_31", R.UNIT, 2)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[53], "Automatic test for premier_jour_2002: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.exercice1995.applicable === true))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.exercice1995.moisDeLaPeriode === BigInt(3)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[3], "Automatic test for mois_de_la_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.exercice1995.moisDeLExercice === BigInt(12)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[4], "Automatic test for mois_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.exercice1995.annuiteDegressive === BigInt(75000)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[5], "Automatic test for annuité_dégressive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.exercice1995.annuiteLineaire === BigInt(200000)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[6], "Automatic test for annuité_linéaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.exercice1995.passageAuLineairePossible === false))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[7], "Automatic test for passage_au_linéaire_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.exercice1995.annuite === BigInt(75000)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[8], "Automatic test for annuité: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.dansLaLacune.applicable === false))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[2], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.dansLaLacune.moisDeLaPeriode === BigInt(3)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[3], "Automatic test for mois_de_la_période: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.dansLaLacune.moisDeLExercice === BigInt(12)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[4], "Automatic test for mois_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.dansLaLacune.annuiteDegressive === BigInt(75000)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[5], "Automatic test for annuité_dégressive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.dansLaLacune.annuiteLineaire === BigInt(200000)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[6], "Automatic test for annuité_linéaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.dansLaLacune.passageAuLineairePossible === false))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[7], "Automatic test for passage_au_linéaire_possible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPremiereRedaction1.dansLaLacune.annuite === BigInt(75000)))) {
+      testPremiereRedaction1;
+      R.error("AssertionFailed", loc[8], "Automatic test for annuité: inconsistency between interpreter and runtime detected");
+    }
+    testPremiereRedactionTest = testPremiereRedaction1;
+    return testPremiereRedactionTest;
   },
 }
 

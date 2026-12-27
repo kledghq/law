@@ -19,6 +19,14 @@ moitié des parts, ou le dixième des parts s'ils sont au moins le dixième des
 associés, peuvent demander une assemblée ; ceux qui détiennent le vingtième
 des parts peuvent faire inscrire des points à l'ordre du jour.
 
+Versions tenues : toutes celles de LEGI depuis la recodification du 21
+septembre 2000. Dans les rédactions antérieures au 6 août 2008, pas de
+participation par un moyen de télécommunication (ParticipationÀDistance
+donne faux) ; antérieures au 24 mars 2012, le quart des parts et des
+associés au lieu du dixième ; antérieures au 6 mai 2017, pas d'inscription
+de points à l'ordre du jour (peut_inscrire_des_points est faux). Avant le 21
+septembre 2000, pas de règle : TexteApplicable donne AucunTexte.
+
 Lectures retenues : « détenant la moitié », « le dixième », « le vingtième »
 se lisent « au moins ». Restent à l'appréciation : les formes et délais de
 convocation (décret), le droit d'opposition statutaire à la participation à
@@ -27,6 +35,11 @@ distance, la nullité d'une assemblée irrégulièrement convoquée.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml22327_2000_09_21
+  -- Ccoml22327_2003_01_04
+  -- Ccoml22327_2004_03_27
+  -- Ccoml22327_2008_08_06
+  -- Ccoml22327_2012_03_24
   -- Ccoml22327_2017_05_06
   -- Ccoml22327_2019_07_21
   -- Ccoml22327_2024_09_14
@@ -62,6 +75,8 @@ déclaration champ d'application DemandeAssociés:
   entrée demandeurs contenu entier
   entrée associés contenu entier
   interne texte contenu Texte
+  # Rédactions de 2000 à 2008 : le quart au lieu du dixième.
+  interne ancien_quart contenu booléen
   résultat peut_demander_assemblée contenu booléen
   résultat peut_inscrire_des_points contenu booléen
 ```
@@ -75,19 +90,203 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_premiere_version
-  définition texte sous condition date_appréciation >= |2017-05-06|
-  conséquence égal à Ccoml22327_2017_05_06
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml22327_2000_09_21
 
   étiquette version_2
   exception version_1
-  définition texte sous condition date_appréciation >= |2019-07-21|
-  conséquence égal à Ccoml22327_2019_07_21
+  définition texte sous condition date_appréciation >= |2003-01-04|
+  conséquence égal à Ccoml22327_2003_01_04
 
   étiquette version_3
   exception version_2
+  définition texte sous condition date_appréciation >= |2004-03-27|
+  conséquence égal à Ccoml22327_2004_03_27
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2008-08-06|
+  conséquence égal à Ccoml22327_2008_08_06
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Ccoml22327_2012_03_24
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2017-05-06|
+  conséquence égal à Ccoml22327_2017_05_06
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml22327_2019_07_21
+
+  étiquette version_8
+  exception version_7
   définition texte sous condition date_appréciation >= |2024-09-14|
   conséquence égal à Ccoml22327_2024_09_14
 ```
+
+### Version du 2000-09-21 au 2003-01-04 | LEGIARTI000006223180
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler qu'à l'exception de celles prévues au premier alinéa de l'article L.
+223-26 toutes les décisions ou certaines d'entre elles peuvent être prises par
+consultation écrite des associés ou pourront résulter du consentement de tous
+les associés exprimés dans un acte.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le quart des associés, le quart des parts
+sociales, peuvent demander la réunion d'une assemblée. Toute clause contraire
+est réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
+
+### Version du 2003-01-04 au 2004-03-27 | LEGIARTI000006223181
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler qu'à l'exception de celles prévues au premier alinéa de l'article L.
+223-26 toutes les décisions ou certaines d'entre elles peuvent être prises par
+consultation écrite des associés ou pourront résulter du consentement de tous
+les associés exprimé dans un acte.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le quart des associés, le quart des parts
+sociales, peuvent demander la réunion d'une assemblée. Toute clause contraire
+est réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
+
+### Version du 2004-03-27 au 2008-08-06 | LEGIARTI000006223182
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler qu'à l'exception de celles prévues au premier alinéa de l'article L.
+223-26 toutes les décisions ou certaines d'entre elles peuvent être prises par
+consultation écrite des associés ou pourront résulter du consentement de tous
+les associés exprimé dans un acte.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un. L'assemblée ne peut
+se tenir avant l'expiration du délai de communication des documents mentionnés
+à l'article L. 223-26.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le quart des associés, le quart des parts
+sociales, peuvent demander la réunion d'une assemblée. Toute clause contraire
+est réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+En cas de décès du gérant unique, le commissaire aux comptes ou tout associé
+convoque l'assemblée des associés à seule fin de procéder au remplacement du
+gérant. Cette convocation a lieu dans les formes et délais prévus par décret
+en Conseil d'Etat.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
+
+### Version du 2008-08-06 au 2012-03-24 | LEGIARTI000019291712
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler qu'à l'exception de celles prévues au premier alinéa de l'article L.
+223-26 toutes les décisions ou certaines d'entre elles peuvent être prises par
+consultation écrite des associés ou pourront résulter du consentement de tous
+les associés exprimé dans un acte.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un.L'assemblée ne peut
+se tenir avant l'expiration du délai de communication des documents mentionnés
+à l'article L. 223-26.
+
+Hors les cas où l'assemblée délibère sur les opérations mentionnées aux
+articles L. 232-1 et L. 233-16 et lorsque les statuts le prévoient, sont
+réputés présents pour le calcul du quorum et de la majorité les associés qui
+participent à l'assemblée par visioconférence ou par des moyens de
+télécommunication permettant leur identification et dont la nature et les
+conditions d'application sont déterminées par décret en Conseil d'Etat. Les
+statuts peuvent prévoir un droit d'opposition à l'utilisation de ces moyens au
+profit d'un nombre déterminé d'associés et pour une délibération déterminée.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le quart des associés, le quart des parts
+sociales, peuvent demander la réunion d'une assemblée. Toute clause contraire
+est réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+En cas de décès du gérant unique, le commissaire aux comptes ou tout associé
+convoque l'assemblée des associés à seule fin de procéder au remplacement du
+gérant. Cette convocation a lieu dans les formes et délais prévus par décret
+en Conseil d'Etat.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
+
+### Version du 2012-03-24 au 2017-05-06 | LEGIARTI000025576507
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler qu'à l'exception de celles prévues au premier alinéa de l'article L.
+223-26 toutes les décisions ou certaines d'entre elles peuvent être prises par
+consultation écrite des associés ou pourront résulter du consentement de tous
+les associés exprimé dans un acte.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un.L'assemblée ne peut
+se tenir avant l'expiration du délai de communication des documents mentionnés
+à l'article L. 223-26.
+
+Hors les cas où l'assemblée délibère sur les opérations mentionnées aux
+articles L. 232-1 et L. 233-16 et lorsque les statuts le prévoient, sont
+réputés présents pour le calcul du quorum et de la majorité les associés qui
+participent à l'assemblée par visioconférence ou par des moyens de
+télécommunication permettant leur identification et dont la nature et les
+conditions d'application sont déterminées par décret en Conseil d'Etat. Les
+statuts peuvent prévoir un droit d'opposition à l'utilisation de ces moyens au
+profit d'un nombre déterminé d'associés et pour une délibération déterminée.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le dixième des associés, le dixième des parts
+sociales, peuvent demander la réunion d'une assemblée. Toute clause contraire
+est réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+En cas de décès du gérant unique, le commissaire aux comptes ou tout associé
+convoque l'assemblée des associés à seule fin de procéder au remplacement du
+gérant. Cette convocation a lieu dans les formes et délais prévus par décret
+en Conseil d'Etat.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
 
 ### Version du 2017-05-06 au 2019-07-21 | LEGIARTI000034584094
 
@@ -243,10 +442,11 @@ champ d'application ConsultationÉcrite:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 
-  # Premier alinéa, rédactions de 2017 et de 2019 : « à l'exception de celles
+  # Premier alinéa, rédactions de 2000 à 2019 : « à l'exception de celles
   # prévues au premier alinéa de l'article L. 223-26 ».
   définition permise sous condition
-    texte sous forme Ccoml22327_2017_05_06 ou texte sous forme Ccoml22327_2019_07_21
+    non (texte sous forme AucunTexte)
+    et non (texte sous forme Ccoml22327_2024_09_14)
   conséquence égal à statuts_le_stipulent et non approbation_des_comptes
 
   # Premier alinéa, rédaction de 2024 : l'exception a disparu.
@@ -258,9 +458,21 @@ champ d'application ParticipationÀDistance:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
 
-  # Troisième alinéa, inchangé sur ce point dans les trois rédactions.
-  définition comptée sous condition non (texte sous forme AucunTexte)
+  # Troisième alinéa, inchangé sur ce point depuis la rédaction de 2008.
+  définition comptée sous condition
+    non (texte sous forme AucunTexte ou texte sous forme Ccoml22327_2000_09_21
+      ou texte sous forme Ccoml22327_2003_01_04
+      ou texte sous forme Ccoml22327_2004_03_27)
   conséquence égal à statuts_le_prévoient et non délibération_sur_les_comptes
+
+  # Rédactions de 2000 à 2004 : pas de participation par un moyen de
+  # télécommunication, « Les décisions sont prises en assemblée » ; aucun
+  # associé n'est réputé présent.
+  définition comptée sous condition
+    texte sous forme Ccoml22327_2000_09_21
+    ou texte sous forme Ccoml22327_2003_01_04
+    ou texte sous forme Ccoml22327_2004_03_27
+  conséquence égal à faux
 
 champ d'application DemandeAssociés:
   définition texte égal à
@@ -268,16 +480,39 @@ champ d'application DemandeAssociés:
       { -- date_appréciation: date_appréciation }).texte
 
   # Quatrième alinéa : la moitié des parts, ou le dixième des parts pour au
-  # moins le dixième des associés.
-  définition peut_demander_assemblée sous condition non (texte sous forme AucunTexte)
+  # moins le dixième des associés (depuis la rédaction de 2012).
+  définition peut_demander_assemblée sous condition
+    non (texte sous forme AucunTexte ou ancien_quart)
   conséquence égal à
     parts_totales > 0 et
     (parts_des_demandeurs * 2 >= parts_totales
      ou (demandeurs * 10 >= associés et parts_des_demandeurs * 10 >= parts_totales))
 
-  # Cinquième alinéa : le vingtième des parts.
-  définition peut_inscrire_des_points sous condition non (texte sous forme AucunTexte)
+  # Rédactions de 2000 à 2008 : « la moitié des parts sociales ou détenant,
+  # s'ils représentent au moins le quart des associés, le quart des parts
+  # sociales ».
+  définition peut_demander_assemblée sous condition ancien_quart
+  conséquence égal à
+    parts_totales > 0 et
+    (parts_des_demandeurs * 2 >= parts_totales
+     ou (demandeurs * 4 >= associés et parts_des_demandeurs * 4 >= parts_totales))
+
+  # Cinquième alinéa : le vingtième des parts (depuis la rédaction de 2017).
+  définition peut_inscrire_des_points sous condition
+    non (texte sous forme AucunTexte ou ancien_quart
+      ou texte sous forme Ccoml22327_2012_03_24)
   conséquence égal à parts_totales > 0 et parts_des_demandeurs * 20 >= parts_totales
+
+  # Rédactions de 2000 à 2012 : l'article ne donne pas ce droit.
+  définition peut_inscrire_des_points sous condition
+    ancien_quart ou texte sous forme Ccoml22327_2012_03_24
+  conséquence égal à faux
+
+  définition ancien_quart égal à
+    texte sous forme Ccoml22327_2000_09_21
+    ou texte sous forme Ccoml22327_2003_01_04
+    ou texte sous forme Ccoml22327_2004_03_27
+    ou texte sous forme Ccoml22327_2008_08_06
 ```
 
 ### Tests
@@ -290,7 +525,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2017-05-05| }).texte
+      { -- date_appréciation: |2000-09-20| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -470,4 +705,63 @@ champ d'application TestVingtième:
   }
   assertion non r.peut_inscrire_des_points
   assertion non r.peut_demander_assemblée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnciennesRédactions:
+  résultat veille_2017 contenu Texte
+  résultat comptes_2010 contenu ConsultationÉcrite
+  résultat autre_2001 contenu ConsultationÉcrite
+  résultat distance_2005 contenu ParticipationÀDistance
+  résultat distance_2008 contenu ParticipationÀDistance
+  résultat quart_2011 contenu DemandeAssociés
+  résultat dixième_2011 contenu DemandeAssociés
+  résultat dixième_2012 contenu DemandeAssociés
+  résultat vingtième_2017_veille contenu DemandeAssociés
+
+champ d'application TestAnciennesRédactions:
+  définition veille_2017 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-05-05| }).texte
+  assertion veille_2017 sous forme Ccoml22327_2012_03_24
+  # Exercice clos le 31 décembre 2009, approuvé en 2010 : pas de
+  # consultation écrite pour les comptes.
+  définition comptes_2010 égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2010-06-30| -- statuts_le_stipulent: vrai
+    -- approbation_des_comptes: vrai }
+  assertion non comptes_2010.permise
+  définition autre_2001 égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2001-06-30| -- statuts_le_stipulent: vrai
+    -- approbation_des_comptes: faux }
+  assertion autre_2001.permise
+  définition distance_2005 égal à résultat de ParticipationÀDistance avec {
+    -- date_appréciation: |2008-08-05| -- statuts_le_prévoient: vrai
+    -- délibération_sur_les_comptes: faux }
+  assertion non distance_2005.comptée
+  définition distance_2008 égal à résultat de ParticipationÀDistance avec {
+    -- date_appréciation: |2008-08-06| -- statuts_le_prévoient: vrai
+    -- délibération_sur_les_comptes: faux }
+  assertion distance_2008.comptée
+  # 25 parts sur 100, 3 associés sur 10 : le quart suffit jusqu'au 23 mars
+  # 2012.
+  définition quart_2011 égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2012-03-23| -- parts_des_demandeurs: 25
+    -- parts_totales: 100 -- demandeurs: 3 -- associés: 10 }
+  assertion quart_2011.peut_demander_assemblée
+  assertion non quart_2011.peut_inscrire_des_points
+  # 10 parts sur 100, 1 associé sur 10 : le dixième ne suffit pas avant 2012.
+  définition dixième_2011 égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2012-03-23| -- parts_des_demandeurs: 10
+    -- parts_totales: 100 -- demandeurs: 1 -- associés: 10 }
+  assertion non dixième_2011.peut_demander_assemblée
+  définition dixième_2012 égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2012-03-24| -- parts_des_demandeurs: 10
+    -- parts_totales: 100 -- demandeurs: 1 -- associés: 10 }
+  assertion dixième_2012.peut_demander_assemblée
+  assertion non dixième_2012.peut_inscrire_des_points
+  définition vingtième_2017_veille égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2017-05-05| -- parts_des_demandeurs: 5
+    -- parts_totales: 100 -- demandeurs: 1 -- associés: 10 }
+  assertion non vingtième_2017_veille.peut_inscrire_des_points
 ```

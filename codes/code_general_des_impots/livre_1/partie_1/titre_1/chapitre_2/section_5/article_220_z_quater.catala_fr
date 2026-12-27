@@ -1,0 +1,161 @@
+> Module Cgi_220_z_quater
+
+> Usage de Cgi_199_ter_u
+
+## Code général des impôts, article 220 Z quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section V : Calcul de l'impôt_
+
+**Imputation du crédit d'impôt pour investissement outre-mer sur l'impôt sur
+les sociétés.** Le champ ImputationDuCrédit impute le crédit de l'article 244
+quater W sur l'impôt sur les sociétés dû par l'entreprise « dans les
+conditions prévues à l'article 199 ter U » (module Cgi_199_ter_u) : sur
+l'impôt de l'exercice au cours duquel l'événement prévu au IV de l'article 244
+quater W est survenu, l'excédent restitué. Une seule rédaction, en vigueur
+depuis le 1er juillet 2014 (LEGIARTI000028403869). Avant, pas de règle :
+TexteApplicable donne AucunTexte, et le champ n'impute rien (applicable est
+faux).
+
+Lectures retenues : la date d'appréciation est la date de clôture de
+l'exercice au cours duquel l'événement est survenu ; l'impôt sur les sociétés
+dû est celui qui reste après les imputations qui précèdent (l'appelant dit
+lesquelles, par exemple la réduction d'impôt mécénat de l'article 220 E et
+le crédit d'impôt recherche de l'article 220 B) ; un montant négatif compte
+pour zéro. Les autres alinéas de l'article 199 ter U (créance cédée ou
+nantie, reprise) ne sont pas écrits.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi220zquater_2014_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ImputationDuCrédit:
+  # Date de clôture de l'exercice au titre duquel le crédit s'impute (celle
+  # que donne l'article 199 ter U).
+  entrée date_appréciation contenu date
+  # Crédit d'impôt calculé selon l'article 244 quater W.
+  entrée crédit contenu argent
+  # Impôt sur les sociétés dû au titre de cet exercice, avant imputation du
+  # crédit.
+  entrée impôt_sur_les_sociétés_dû contenu argent
+  interne texte contenu Texte
+  interne imputation contenu Cgi_199_ter_u.ImputationDuCrédit
+  # Le présent article et l'article 199 ter U ont une rédaction ce jour-là.
+  résultat applicable contenu booléen
+  résultat crédit_imputé contenu argent
+  résultat impôt_restant contenu argent
+  résultat excédent_restitué contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2014-07-01|
+  conséquence égal à Cgi220zquater_2014_07_01
+```
+
+### Version à compter du 2014-07-01 | LEGIARTI000028403869
+
+Le crédit d'impôt défini à l'article 244 quater W est imputé sur l'impôt sur
+les sociétés dû par l'entreprise, dans les conditions prévues à l'article 199
+ter U.
+
+```catala
+champ d'application ImputationDuCrédit:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « est imputé sur l'impôt sur les sociétés dû par l'entreprise[,] dans les
+  # conditions prévues à l'article 199 ter U »
+  définition imputation égal à résultat de Cgi_199_ter_u.ImputationDuCrédit avec {
+    -- date_appréciation: date_appréciation
+    -- crédit: crédit
+    -- impôt_dû: impôt_sur_les_sociétés_dû }
+  définition applicable égal à
+    texte sous forme Cgi220zquater_2014_07_01 et imputation.applicable
+  définition crédit_imputé égal à
+    si applicable alors imputation.crédit_imputé sinon 0 €
+  définition impôt_restant égal à
+    si applicable alors imputation.impôt_restant
+    sinon si impôt_sur_les_sociétés_dû > 0 € alors impôt_sur_les_sociétés_dû
+    sinon 0 €
+  définition excédent_restitué égal à
+    si applicable alors imputation.excédent_restitué sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImputation:
+  résultat partielle contenu ImputationDuCrédit
+  résultat totale contenu ImputationDuCrédit
+  résultat en_perte contenu ImputationDuCrédit
+  résultat veille contenu ImputationDuCrédit
+  résultat premier_jour contenu ImputationDuCrédit
+  résultat grands_montants contenu ImputationDuCrédit
+
+champ d'application TestImputation:
+  # Machine à La Réunion, base de 100 000 € à 35 % : crédit de 35 000 €, sur
+  # un impôt sur les sociétés de 11 250 € (bénéfice de 62 000 € en 2026) :
+  # 11 250 € imputés, 23 750 € restitués, rien à payer.
+  définition partielle égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 35 000 €
+    -- impôt_sur_les_sociétés_dû: 11 250 € }
+  assertion partielle.applicable
+  assertion partielle.crédit_imputé = 11 250 €
+  assertion partielle.impôt_restant = 0 €
+  assertion partielle.excédent_restitué = 23 750 €
+  définition totale égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2019-12-31| -- crédit: 2 000 €
+    -- impôt_sur_les_sociétés_dû: 5 000 € }
+  assertion totale.crédit_imputé = 2 000 €
+  assertion totale.impôt_restant = 3 000 €
+  assertion totale.excédent_restitué = 0 €
+  définition en_perte égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2027-01-01| -- crédit: 2 000 €
+    -- impôt_sur_les_sociétés_dû: -100 € }
+  assertion en_perte.crédit_imputé = 0 €
+  assertion en_perte.impôt_restant = 0 €
+  assertion en_perte.excédent_restitué = 2 000 €
+  définition veille égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2014-06-30| -- crédit: 2 000 €
+    -- impôt_sur_les_sociétés_dû: 5 000 € }
+  assertion non veille.applicable
+  assertion veille.crédit_imputé = 0 €
+  assertion veille.impôt_restant = 5 000 €
+  assertion veille.excédent_restitué = 0 €
+  définition premier_jour égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2014-07-01| -- crédit: 2 000 €
+    -- impôt_sur_les_sociétés_dû: 500 € }
+  assertion premier_jour.applicable
+  assertion premier_jour.excédent_restitué = 1 500 €
+  # Au-delà de 2^31 centimes.
+  définition grands_montants égal à résultat de ImputationDuCrédit avec {
+    -- date_appréciation: |2026-12-31| -- crédit: 45 000 000 €
+    -- impôt_sur_les_sociétés_dû: 30 000 000,01 € }
+  assertion grands_montants.crédit_imputé = 30 000 000,01 €
+  assertion grands_montants.excédent_restitué = 14 999 999,99 €
+```

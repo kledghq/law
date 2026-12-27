@@ -1,0 +1,222 @@
+> Module Loi_90_1258_1
+
+> Usage de Ccom_l232_10
+
+## Loi n° 90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales., article 1
+
+_Titre Ier : Exercice sous forme de sociétés d'exercice libéral des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé._
+
+**Forme du livre II du code de commerce qui régit une société d'exercice
+libéral (premier alinéa).** Le champ FormeDuLivreII dit si une société
+d'exercice libéral (à responsabilité limitée, à forme anonyme, par actions
+simplifiée, en commandite par actions) est « régie par les dispositions du
+livre II du code de commerce, sous réserve des dispositions du titre Ier de
+la présente loi », et donne la forme de ce livre dont elle suit les règles :
+la société à responsabilité limitée, la société anonyme, la société par
+actions simplifiée, la société en commandite par actions. Un appelant
+applique alors l'article du livre II de cette forme (par exemple l'article
+L227-9-1, commissaire aux comptes d'une société par actions simplifiée).
+
+Versions tenues : celles en vigueur depuis le 1er janvier 2019, du 2 avril
+2016 au 30 juin 2022 (LEGIARTI000032364574) et du 1er juillet 2022 au 31 août
+2024 (LEGIARTI000032646863) ; elles ont le même premier alinéa. L'article
+est abrogé le 1er septembre 2024 par l'ordonnance n° 2023-77 du 8 février
+2023 : à partir de ce jour, pas de règle ici (TexteApplicable donne
+AucunTexte, applicable est faux), le régime étant celui de l'ordonnance, que
+la base LEGI tenue ne contient pas. Avant le 2 avril 2016, pas de règle.
+
+Lectures retenues : la réserve des dispositions du titre Ier n'est pas
+écrite (l'appelant dit si une disposition de ce titre déroge à l'article du
+livre II qu'il applique) ; les sociétés pluriprofessionnelles du titre IV bis
+(troisième alinéa) ne sont pas distinguées. La date d'appréciation est le
+jour où la règle du livre II s'applique (la clôture de l'exercice pour les
+comptes et le commissaire aux comptes).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi9012581_2016_04_02
+  -- Loi9012581_2022_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération FormeDExerciceLibéral:
+  -- SociétéDExerciceLibéralÀResponsabilitéLimitée
+  -- SociétéDExerciceLibéralÀFormeAnonyme
+  -- SociétéDExerciceLibéralParActionsSimplifiée
+  -- SociétéDExerciceLibéralEnCommanditeParActions
+
+déclaration champ d'application FormeDuLivreII:
+  entrée date_appréciation contenu date
+  entrée forme contenu FormeDExerciceLibéral
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur ce jour-là.
+  résultat applicable contenu booléen
+  # « régies par les dispositions du livre II du code de commerce »
+  résultat régie_par_le_livre_ii contenu booléen
+  # La forme du livre II dont la société suit les règles (absente sans
+  # rédaction en vigueur).
+  résultat forme_du_livre_ii contenu optionnel de Ccom_l232_10.FormeSociale
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2016-04-02|
+  conséquence égal à Loi9012581_2016_04_02
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-07-01|
+  conséquence égal à Loi9012581_2022_07_01
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-09-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2016-04-02 au 2022-07-01 | LEGIARTI000032364574
+
+Il peut être constitué, pour l'exercice d'une profession libérale soumise à un
+statut législatif ou réglementaire ou dont le titre est protégé, des sociétés
+à responsabilité limitée, des sociétés anonymes, des sociétés par actions
+simplifiées ou des sociétés en commandite par actions régies par la les
+dispositions du livre II du code de commerce, sous réserve des dispositions du
+titre Ier de la présente loi.
+
+Ces sociétés peuvent également, dans des conditions fixées par décret en
+Conseil d'Etat, avoir pour objet l'exercice en commun de plusieurs des
+professions libérales définies au premier alinéa.
+
+Les sociétés constituées pour l'exercice en commun des professions d'avocat,
+d'avocat au Conseil d'Etat et à la Cour de cassation, de commissaire-priseur
+judiciaire, d'huissier de justice, de notaire, d'administrateur judiciaire, de
+mandataire judiciaire, de conseil en propriété industrielle et
+d'expert-comptable sont régies par les dispositions du titre IV bis.
+
+Elles ne peuvent accomplir les actes d'une profession déterminée que par
+l'intermédiaire d'un de leurs membres ayant qualité pour exercer cette
+profession.
+
+### Version du 2022-07-01 au 2024-09-01 | LEGIARTI000032646863
+
+Il peut être constitué, pour l'exercice d'une profession libérale soumise à un
+statut législatif ou réglementaire ou dont le titre est protégé, des sociétés
+à responsabilité limitée, des sociétés anonymes, des sociétés par actions
+simplifiées ou des sociétés en commandite par actions régies par la les
+dispositions du livre II du code de commerce, sous réserve des dispositions du
+titre Ier de la présente loi.
+
+Ces sociétés peuvent également, dans des conditions fixées par décret en
+Conseil d'Etat, avoir pour objet l'exercice en commun de plusieurs des
+professions libérales définies au premier alinéa.
+
+Les sociétés constituées pour l'exercice en commun des professions d'avocat,
+d'avocat au Conseil d'Etat et à la Cour de cassation, de commissaire de
+justice, de notaire, d'administrateur judiciaire, de mandataire judiciaire, de
+conseil en propriété industrielle et d'expert-comptable sont régies par les
+dispositions du titre IV bis.
+
+Elles ne peuvent accomplir les actes d'une profession déterminée que par
+l'intermédiaire d'un de leurs membres ayant qualité pour exercer cette
+profession.
+
+```catala
+champ d'application FormeDuLivreII:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Premier alinéa, le même dans les deux rédactions : « des sociétés à
+  # responsabilité limitée, des sociétés anonymes, des sociétés par actions
+  # simplifiées ou des sociétés en commandite par actions régies par la les
+  # dispositions du livre II du code de commerce »
+  définition régie_par_le_livre_ii égal à applicable
+  définition forme_du_livre_ii égal à
+    si non applicable alors Absent
+    sinon Présent contenu (selon forme sous forme
+    -- SociétéDExerciceLibéralÀResponsabilitéLimitée:
+      Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- SociétéDExerciceLibéralÀFormeAnonyme: Ccom_l232_10.FormeSociale.SociétéAnonyme
+    -- SociétéDExerciceLibéralParActionsSimplifiée:
+      Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- SociétéDExerciceLibéralEnCommanditeParActions:
+      Ccom_l232_10.FormeSociale.SociétéEnCommanditeParActions)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-04-01| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFormes:
+  résultat selas_2023 contenu FormeDuLivreII
+  résultat selarl_2019 contenu FormeDuLivreII
+  résultat selas_veille contenu FormeDuLivreII
+  résultat selas_abrogée contenu FormeDuLivreII
+  résultat selafa_avant contenu FormeDuLivreII
+  résultat changement contenu Texte
+  résultat veille_du_changement contenu Texte
+
+champ d'application TestFormes:
+  # Exercice clos le 31 décembre 2023 : la SELAS suit les règles de la
+  # société par actions simplifiée.
+  définition selas_2023 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2023-12-31|
+    -- forme: SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_2023.applicable
+  assertion selas_2023.régie_par_le_livre_ii
+  assertion selon selas_2023.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéParActionsSimplifiée
+    -- Absent: faux
+  définition selarl_2019 égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2019-01-01|
+    -- forme: SociétéDExerciceLibéralÀResponsabilitéLimitée }
+  assertion selon selarl_2019.forme_du_livre_ii sous forme
+    -- Présent contenu f:
+      f sous forme Ccom_l232_10.FormeSociale.SociétéÀResponsabilitéLimitée
+    -- Absent: faux
+  définition selas_veille égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2024-08-31|
+    -- forme: SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion selas_veille.régie_par_le_livre_ii
+  # Abrogé le 1er septembre 2024 (ordonnance n° 2023-77) : pas de règle.
+  définition selas_abrogée égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2024-09-01|
+    -- forme: SociétéDExerciceLibéralParActionsSimplifiée }
+  assertion non selas_abrogée.applicable
+  assertion non selas_abrogée.régie_par_le_livre_ii
+  assertion selas_abrogée.forme_du_livre_ii sous forme Absent
+  définition selafa_avant égal à résultat de FormeDuLivreII avec {
+    -- date_appréciation: |2016-04-01|
+    -- forme: SociétéDExerciceLibéralÀFormeAnonyme }
+  assertion non selafa_avant.applicable
+  définition changement égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-07-01| }).texte
+  définition veille_du_changement égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-06-30| }).texte
+  assertion changement sous forme Loi9012581_2022_07_01
+  assertion veille_du_changement sous forme Loi9012581_2016_04_02
+```

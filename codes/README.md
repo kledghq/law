@@ -1,6 +1,6 @@
 # Codes
 
-Articles in force on 2026-12-27 or later. Written by `python3 -I law-tools/sync/law.py sync`: do not edit.
+Articles in force on 2026-12-28 or later. Written by `python3 -I law-tools/sync/law.py sync`: do not edit.
 
 - [Arrêté du 10 décembre 2002 relatif à l'évaluation des avantages en nature en vue du calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_10_417638/README.md): 0 article
 - [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
@@ -161,7 +161,7 @@ Articles in force on 2026-12-27 or later. Written by `python3 -I law-tools/sync/
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 236 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 239 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 21 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 15 in Catala

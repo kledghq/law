@@ -13,8 +13,8 @@ donne AucunTexte.
 
 L'article vise l'impôt sur le revenu ; l'article 220 G l'applique à l'impôt
 sur les sociétés (« est imputé sur l'impôt sur les sociétés dû par
-l'entreprise dans les conditions prévues à l'article 199 ter E »), comme
-l'article 220 B le fait pour l'article 199 ter B (module Cgi_199_ter_b).
+l'entreprise dans les conditions prévues à l'article 199 ter E » ;
+module Cgi_220_g), comme l'article 220 B le fait pour l'article 199 ter B (module Cgi_199_ter_b).
 Lecture retenue : pour l'impôt sur les sociétés, « l'année au cours de
 laquelle l'entreprise a engagé les dépenses » est l'exercice de ces dépenses,
 et la date d'appréciation la date de clôture de cet exercice. L'impôt dû est

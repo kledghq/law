@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales](../README.md)
 
-41 articles, 3 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
+41 articles, 5 in Catala. Written by `python3 -I law-tools/sync/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -32,7 +32,7 @@
 - [Article 220 D](article_220_d.md)
 - [Article 220 E](article_220_e.catala_fr): in Catala, module Cgi_220_e
 - [Article 220 F](article_220_f.md)
-- [Article 220 G](article_220_g.md)
+- [Article 220 G](article_220_g.catala_fr): in Catala, module Cgi_220_g
 - [Article 220 K](article_220_k.md)
 - [Article 220 M](article_220_m.md)
 - [Article 220 P](article_220_p.md)
@@ -45,7 +45,7 @@
 - [Article 220 Z](article_220_z.md)
 - [Article 220 Z bis](article_220_z_bis.md)
 - [Article 220 Z octies](article_220_z_octies.md)
-- [Article 220 Z quater](article_220_z_quater.md)
+- [Article 220 Z quater](article_220_z_quater.catala_fr): in Catala, module Cgi_220_z_quater
 - [Article 220 Z quinquies](article_220_z_quinquies.md)
 - [Article 220 Z septies](article_220_z_septies.md)
 - [Article 220 Z sexies](article_220_z_sexies.md)
