@@ -4,6 +4,7 @@ export {
   LigneAbonnementsEtActes,
   arrondiFiscal,
   contributionEauxMinerales,
+  declarationDesTaxesSurLesVehicules,
   ligneDeTaxeSurLaPubliciteImprimee,
   ligneDeTaxeSurLesVehicules,
   prelevementJeux,
@@ -19,6 +20,8 @@ export {
 export type {
   ContributionEauxMinerales,
   ContributionEauxMineralesIn,
+  DeclarationDesTaxesSurLesVehicules,
+  DeclarationDesTaxesSurLesVehiculesIn,
   LigneDeTaxeSurLaPubliciteImprimee,
   LigneDeTaxeSurLaPubliciteImprimeeIn,
   LigneDeTaxeSurLesVehicules,
@@ -43,6 +46,7 @@ export type {
   TaxesAssimileesIn,
 } from '../generated/Ca12_2026_cadre_iv.js'
 export {
+  FormulaireDesTaxesSurLesVehicules,
   LigneATaux,
   LigneDuVehicule,
   LigneJeux,

@@ -7,6 +7,7 @@ export {
   contributionBoissonsNonAlcooliques,
   contributionEauxMinerales,
   contributionRenteInframarginale,
+  declarationDesTaxesSurLesVehicules,
   ligneDeTaxeSurLaPubliciteImprimee,
   ligneDeTaxeSurLesVehicules,
   prelevementJeux,
@@ -27,6 +28,8 @@ export type {
   ContributionEauxMineralesIn,
   ContributionRenteInframarginale,
   ContributionRenteInframarginaleIn,
+  DeclarationDesTaxesSurLesVehicules,
+  DeclarationDesTaxesSurLesVehiculesIn,
   LigneDeTaxeSurLaPubliciteImprimee,
   LigneDeTaxeSurLaPubliciteImprimeeIn,
   LigneDeTaxeSurLesVehicules,
@@ -49,6 +52,7 @@ export type {
   TaxesAssimileesIn,
 } from '../generated/Ca12_2025_cadre_iv.js'
 export {
+  FormulaireDesTaxesSurLesVehicules,
   LigneATaux,
   LigneDuVehicule,
   LigneJeux,

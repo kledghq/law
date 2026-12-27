@@ -1,5 +1,7 @@
 > Module Ca12_2025_cadre_iii
 
+> Usage de Ca12_cadre_iii_types
+
 ## Formulaire n° 3517-S-SD 2025, cadre III : TVA nette
 
 _Cerfa n° 11417*26, notice n° 51306#17, impots.gouv.fr, retrieved 2026-12-13: 3517-s-sd_4911.pdf, page 3; 3517-s-sd_4980.pdf, page 6._
@@ -26,6 +28,12 @@ mêmes lignes et mêmes opérations (lignes 28 à 35). Les codes des lignes 28,
 29, 30 et 35 (8900, 0705, 0018, 0020) sont lus, dans le PDF de 2025, avec le
 texte du cadre IV.
 
+CodeDeCase donne le code de chaque ligne du cadre (28 : 8900, 29 : 0705,
+30 : 0018, 35 : 0020). Lecture retenue : le PDF de 2025 (3517-s-sd_4911.pdf,
+page 3) imprime ces quatre codes dans la colonne « Taxe », à la hauteur des
+lignes 28, 29, 30 et 35 du cadre III ; son texte les donne, détachés, en tête
+de celui du cadre IV (Ca12_2025_cadre_iv, CodeDuRésultatNet).
+
 ```catala-metadata
 déclaration champ d'application TvaNette:
   # Totaux des cadres I et II, en euros entiers.
@@ -40,6 +48,11 @@ déclaration champ d'application TvaNette:
   résultat ligne_33 contenu argent
   résultat ligne_34 contenu argent
   résultat ligne_35 contenu argent
+
+déclaration champ d'application CodeDeCase:
+  entrée ligne contenu Ca12_cadre_iii_types.LigneDuCadreIII
+  # Le code imprimé à côté de la ligne, sans ses zéros de tête (0705 : 705).
+  résultat code contenu entier
 ```
 
 ### Formulaire
@@ -136,6 +149,19 @@ champ d'application TvaNette:
   définition ligne_35 égal à ligne_29 + ligne_34
 ```
 
+```catala
+champ d'application CodeDeCase:
+  # Les codes que le formulaire imprime dans la colonne « Taxe », à la hauteur
+  # de chaque ligne : « 8900 », « 0705 », « 0018 », « 0020 ».
+  définition code égal à
+    selon ligne sous forme
+    -- Ligne28: 8900
+    -- Ligne29: 705
+    # 30, acomptes payés (Tot. 1 + Tot. 2) : case 0018.
+    -- Ligne30: 18
+    -- Ligne35: 20
+```
+
 ### Tests
 
 ```catala
@@ -207,4 +233,23 @@ champ d'application TestNéant:
   assertion r.ligne_33 = 0 €
   assertion r.ligne_34 = 0 €
   assertion r.ligne_35 = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodesDuCadreIII:
+  résultat l28 contenu CodeDeCase
+  résultat l29 contenu CodeDeCase
+  résultat l30 contenu CodeDeCase
+  résultat l35 contenu CodeDeCase
+
+champ d'application TestCodesDuCadreIII:
+  définition l28 égal à résultat de CodeDeCase avec { -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne28 }
+  définition l29 égal à résultat de CodeDeCase avec { -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne29 }
+  définition l30 égal à résultat de CodeDeCase avec { -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne30 }
+  définition l35 égal à résultat de CodeDeCase avec { -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne35 }
+  assertion l28.code = 8900
+  assertion l29.code = 705
+  assertion l30.code = 18
+  assertion l35.code = 20
 ```

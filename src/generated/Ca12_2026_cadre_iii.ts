@@ -17,65 +17,54 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as ca12CadreIiiTypes from "./Ca12_cadre_iii_types.js"
 
-const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 35, 12, 35, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 36, 12, 36, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 37, 12, 37, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 38, 12, 38, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 39, 12, 39, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 51, 12, 51, 16, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 128, 30, 128, 88, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 129, 30, 129, 88, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 133, 5, 133, 72, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 137, 5, 138, 14, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 142, 5, 142, 70, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 145, 30, 145, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 152, 5, 157, 19, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 165, 12, 165, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 168, 23, 173, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 174, 3, 174, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 175, 3, 175, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 176, 3, 176, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 177, 3, 177, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 178, 3, 178, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 179, 3, 179, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 183, 12, 183, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 187, 23, 192, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 193, 3, 193, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 194, 3, 194, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 195, 3, 195, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 196, 3, 196, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 200, 12, 200, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 204, 23, 209, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 210, 3, 210, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 211, 3, 211, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 212, 3, 212, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 213, 3, 213, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 214, 3, 214, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 218, 12, 218, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 222, 23, 227, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 228, 3, 228, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 229, 3, 229, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 230, 3, 230, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 234, 12, 234, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 235, 12, 235, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 238, 25, 238, 74, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 239, 25, 239, 74, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 240, 3, 240, 28, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 241, 3, 241, 26, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
-
-export type LigneDuCadreIII =
-  | R.Enum<"Ligne28", R.Unit>
-  | R.Enum<"Ligne29", R.Unit>
-  | R.Enum<"Ligne30", R.Unit>
-  | R.Enum<"Ligne35", R.Unit>;
-export const LigneDuCadreIII = {
-  Ligne28: (v: R.Unit): LigneDuCadreIII => R.inj("Ligne28", v, 0),
-  Ligne29: (v: R.Unit): LigneDuCadreIII => R.inj("Ligne29", v, 1),
-  Ligne30: (v: R.Unit): LigneDuCadreIII => R.inj("Ligne30", v, 2),
-  Ligne35: (v: R.Unit): LigneDuCadreIII => R.inj("Ligne35", v, 3),
-} as const
+const $P0 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 37, 12, 37, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P1 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 38, 12, 38, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P2 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 39, 12, 39, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P3 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 40, 12, 40, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P4 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 41, 12, 41, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P5 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 42, 12, 42, 20, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P6 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 47, 12, 47, 16, ["Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P7 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 124, 30, 124, 88, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P8 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 125, 30, 125, 88, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P9 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 129, 5, 129, 72, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P10 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 133, 5, 134, 14, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P11 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 138, 5, 138, 70, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P12 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 141, 30, 141, 49, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P13 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 148, 5, 153, 19, ["Notice", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P14 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 161, 12, 161, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P15 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 164, 23, 169, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P16 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 170, 3, 170, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P17 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 171, 3, 171, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P18 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 172, 3, 172, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P19 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 173, 3, 173, 38, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P20 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 174, 3, 174, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P21 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 175, 3, 175, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P22 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 179, 12, 179, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P23 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 183, 23, 188, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P24 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 189, 3, 189, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P25 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 190, 3, 190, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P26 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 191, 3, 191, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P27 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 192, 3, 192, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P28 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 196, 12, 196, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P29 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 200, 23, 205, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P30 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 206, 3, 206, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P31 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 207, 3, 207, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P32 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 208, 3, 208, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P33 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 209, 3, 209, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P34 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 210, 3, 210, 33, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P35 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 214, 12, 214, 13, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P36 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 218, 23, 223, 4, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P37 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 224, 3, 224, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P38 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 225, 3, 225, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P39 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 226, 3, 226, 29, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P40 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 230, 12, 230, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P41 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 231, 12, 231, 15, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P42 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 234, 25, 234, 111, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P43 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 235, 25, 235, 111, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P44 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 236, 3, 236, 28, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
+const $P45 = R.pos("formulaires/dgfip/3517_s_sd/2026/article_cadre_iii.catala_fr", 237, 3, 237, 26, ["Tests", "Formulaire n° 3517-S-SD 2026, cadre III : TVA nette"])
 
 export interface TvaNette {
   readonly ligne28: R.Money;
@@ -119,7 +108,7 @@ export interface TvaNetteIn {
 }
 
 export interface CodeDeCaseIn {
-  readonly ligneIn: LigneDuCadreIII;
+  readonly ligneIn: ca12CadreIiiTypes.LigneDuCadreIII;
 }
 
 export interface TestSoldeDuIn {
@@ -237,7 +226,7 @@ export function tvaNette(tvaNetteIn: TvaNetteIn): TvaNette {
 }
 
 export function codeDeCase(codeDeCaseIn: CodeDeCaseIn): CodeDeCase {
-  let ligne!: LigneDuCadreIII;
+  let ligne!: ca12CadreIiiTypes.LigneDuCadreIII;
   let code!: R.Integer;
   let code__1!: R.Integer;
   let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
@@ -598,3 +587,4 @@ export const __tests: Record<string, () => unknown> = {
   },
 }
 
+export * from './Ca12_cadre_iii_types.js'

@@ -4,6 +4,7 @@ export {
   casesDesListes,
   casesDont,
   casesDuTableau,
+  classementDesTravaux,
   exonerationsEtAbattements,
   formulaireDeposeAuTitreDeLIR,
   ligneDuRetraitement,
@@ -17,6 +18,8 @@ export type {
   CasesDontIn,
   CasesDuTableau,
   CasesDuTableauIn,
+  ClassementDesTravaux,
+  ClassementDesTravauxIn,
   ExonerationsEtAbattements,
   ExonerationsEtAbattementsIn,
   FormulaireDeposeAuTitreDeLIR,
@@ -37,6 +40,7 @@ export {
   LigneDuTableau,
   Retraitement,
   RoleDeLaCase,
+  RubriqueDesTravaux,
 } from '../generated/F2033_2033_b_types.js'
 export type {
   CaseDuTableau,

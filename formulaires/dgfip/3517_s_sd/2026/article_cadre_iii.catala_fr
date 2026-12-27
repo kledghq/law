@@ -1,5 +1,7 @@
 > Module Ca12_2026_cadre_iii
 
+> Usage de Ca12_cadre_iii_types
+
 ## Formulaire n° 3517-S-SD 2026, cadre III : TVA nette
 
 _Cerfa n° 11417*27, notice n° 51306#18, impots.gouv.fr, retrieved 2026-12-12: 3517-s-sd_5291.pdf, page 3; 3517-s-sd_5424.pdf, pages 5 à 6._
@@ -39,14 +41,8 @@ déclaration champ d'application TvaNette:
   résultat ligne_34 contenu argent
   résultat ligne_35 contenu argent
 
-déclaration énumération LigneDuCadreIII:
-  -- Ligne28
-  -- Ligne29
-  -- Ligne30
-  -- Ligne35
-
 déclaration champ d'application CodeDeCase:
-  entrée ligne contenu LigneDuCadreIII
+  entrée ligne contenu Ca12_cadre_iii_types.LigneDuCadreIII
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
 ```
@@ -235,8 +231,8 @@ déclaration champ d'application TestCodesDuCadreIII:
   résultat l35 contenu CodeDeCase
 
 champ d'application TestCodesDuCadreIII:
-  définition l28 égal à résultat de CodeDeCase avec { -- ligne: Ligne28 }
-  définition l35 égal à résultat de CodeDeCase avec { -- ligne: Ligne35 }
+  définition l28 égal à résultat de CodeDeCase avec { -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne28 }
+  définition l35 égal à résultat de CodeDeCase avec { -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne35 }
   assertion l28.code = 8900
   assertion l35.code = 20
 ```

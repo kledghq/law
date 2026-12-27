@@ -1,5 +1,7 @@
 > Module Ca12_cadre_iii
 
+> Usage de Ca12_cadre_iii_types
+
 > Usage de Ca12_2025_cadre_iii
 
 > Usage de Ca12_2026_cadre_iii
@@ -12,6 +14,8 @@ donné : 2025 ou 2026, chacun pris au module de son millésime
 entrées et les mêmes résultats. Seul le champ du millésime donné est
 calculé ; un autre millésime est une erreur. MillésimesDisponibles donne
 les millésimes tenus.
+Les énumérations et les structures de ces champs sont celles du module
+Ca12_cadre_iii_types, que chaque millésime prend.
 
 ```catala-metadata
 déclaration champ d'application MillésimesDisponibles:
@@ -101,6 +105,35 @@ champ d'application TvaNette:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application CodeDeCase:
+  entrée millésime contenu entier
+  entrée ligne contenu Ca12_cadre_iii_types.LigneDuCadreIII
+  interne champ_2025 contenu optionnel de Ca12_2025_cadre_iii.CodeDeCase
+  interne champ_2026 contenu optionnel de Ca12_2026_cadre_iii.CodeDeCase
+  résultat code contenu entier
+```
+
+```catala
+champ d'application CodeDeCase:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de Ca12_2025_cadre_iii.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de Ca12_2026_cadre_iii.CodeDeCase avec {
+      -- ligne: ligne
+    }) sinon Absent
+  définition code égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.code
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.code
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -160,4 +193,39 @@ champ d'application TestTvaNette:
   assertion d_2026.ligne_33 = m_2026.ligne_33
   assertion d_2026.ligne_34 = m_2026.ligne_34
   assertion d_2026.ligne_35 = m_2026.ligne_35
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCodeDeCase:
+  résultat d_2025 contenu CodeDeCase
+  résultat m_2025 contenu Ca12_2025_cadre_iii.CodeDeCase
+  résultat d_2026 contenu CodeDeCase
+  résultat m_2026 contenu Ca12_2026_cadre_iii.CodeDeCase
+  résultat d_2026_l29 contenu CodeDeCase
+
+champ d'application TestCodeDeCase:
+  définition d_2025 égal à résultat de CodeDeCase avec {
+    -- millésime: 2025
+    -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne28
+  }
+  définition m_2025 égal à résultat de Ca12_2025_cadre_iii.CodeDeCase avec {
+    -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne28
+  }
+  assertion d_2025.code = m_2025.code
+  assertion d_2025.code = 8900
+  définition d_2026 égal à résultat de CodeDeCase avec {
+    -- millésime: 2026
+    -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne28
+  }
+  définition m_2026 égal à résultat de Ca12_2026_cadre_iii.CodeDeCase avec {
+    -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne28
+  }
+  assertion d_2026.code = m_2026.code
+  # Ligne 29, crédit de TVA : case 0705.
+  définition d_2026_l29 égal à résultat de CodeDeCase avec {
+    -- millésime: 2026
+    -- ligne: Ca12_cadre_iii_types.LigneDuCadreIII.Ligne29
+  }
+  assertion d_2026_l29.code = 705
 ```

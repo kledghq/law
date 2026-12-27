@@ -1333,6 +1333,54 @@ champ d'application ExonérationsEtAbattements:
     + arrondi_de de ligne_993
 ```
 
+### Classement des travaux
+
+Le champ d'application ClassementDesTravaux dit sur quelle ligne de la
+production vendue vont les travaux vendus (compte 704) : la ligne 214
+(« Production vendue Biens », dont export case 215) ou la ligne 218
+(« Services », dont export case 217). La notice du tableau range à la ligne
+218 « le montant des travaux, études et prestations de services exécutés » et
+à la ligne 214 « Le montant des ventes de biens produits ou transformés par
+l’entreprise ». Lecture retenue : elle ne dit pas où vont les travaux d'une
+entreprise qui fournit aussi les matériaux ; la notice du tableau n° 2052-SD
+(2032-NOT-SD 2025, 2032-not-sd_5014.pdf), pour la même rubrique « Production vendue de biens », y range « les
+travaux effectués par les entreprises qui fournissent à la fois la
+main-d'œuvre, les matériaux ou matières premières entrant à titre principal
+dans les ouvrages exécutés » : ces travaux vont ligne 214, les autres ligne
+218, comme au tableau n° 2052-SD (cases FD et FE, FG et FH). Savoir si
+l'entreprise fournit main-d'œuvre et matériaux reste au déclarant.
+
+```catala-metadata
+déclaration champ d'application ClassementDesTravaux:
+  entrée fournit_main_d_œuvre_et_matériaux contenu booléen
+  résultat rubrique contenu F2033_2033_b_types.RubriqueDesTravaux
+  # La ligne de la rubrique (214 ou 218).
+  résultat ligne contenu F2033_2033_b_types.CaseDuFormulaire
+  # Sa case « dont export et livraisons intracommunautaires » (215 ou 217).
+  résultat case_dont_export contenu F2033_2033_b_types.CaseDuFormulaire
+```
+
+```catala
+champ d'application ClassementDesTravaux:
+  # Ligne 218 : « le montant des travaux, études et prestations de services
+  # exécutés » ; ligne 214, lecture retenue : les travaux de l'entreprise qui
+  # fournit main-d'œuvre et matériaux (notice du tableau n° 2052-SD).
+  définition rubrique égal à
+    si fournit_main_d_œuvre_et_matériaux alors ProductionVendueDeBiens
+    sinon ProductionVendueDeServices
+
+  # « Production vendue { Biens dont export et livraisons
+  # intracommunautaires 214 », « Services * | 217 | 218 ».
+  définition ligne égal à
+    selon rubrique sous forme
+    -- ProductionVendueDeBiens: Case214
+    -- ProductionVendueDeServices: Case218
+  définition case_dont_export égal à
+    selon rubrique sous forme
+    -- ProductionVendueDeBiens: Case215
+    -- ProductionVendueDeServices: Case217
+```
+
 ### Cases des listes
 
 Le champ d'application CasesDesListes donne les cases que les champs
@@ -1678,4 +1726,25 @@ champ d'application TestCasesDesListes:
   assertion nombre de r.déductions = 3
   assertion r.réintégrations = [Case316; Case318; Case322; Case324; Case330; Case251; Case998; Case999]
   assertion r.déductions = [Case997; Case342; Case350]
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClassementDesTravaux:
+  résultat bâtiment contenu ClassementDesTravaux
+  résultat main_d_œuvre_seule contenu ClassementDesTravaux
+
+champ d'application TestClassementDesTravaux:
+  # Une entreprise du bâtiment qui fournit les matériaux : ligne 214 ; une
+  # autre : ligne 218.
+  définition bâtiment égal à résultat de ClassementDesTravaux avec {
+    -- fournit_main_d_œuvre_et_matériaux: vrai }
+  définition main_d_œuvre_seule égal à résultat de ClassementDesTravaux avec {
+    -- fournit_main_d_œuvre_et_matériaux: faux }
+  assertion bâtiment.rubrique = ProductionVendueDeBiens
+  assertion bâtiment.ligne = Case214
+  assertion bâtiment.case_dont_export = Case215
+  assertion main_d_œuvre_seule.rubrique = ProductionVendueDeServices
+  assertion main_d_œuvre_seule.ligne = Case218
+  assertion main_d_œuvre_seule.case_dont_export = Case217
 ```

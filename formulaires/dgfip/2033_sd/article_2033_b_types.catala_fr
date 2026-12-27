@@ -72,6 +72,12 @@ déclaration énumération LigneDuTableau:
   -- Ligne330
   -- Ligne350
 
+# Rubrique des travaux vendus (compte 704) : production vendue de biens (ligne
+# 214) ou de services (ligne 218).
+déclaration énumération RubriqueDesTravaux:
+  -- ProductionVendueDeBiens
+  -- ProductionVendueDeServices
+
 déclaration énumération LigneDont:
   -- Ligne247
   -- Ligne346

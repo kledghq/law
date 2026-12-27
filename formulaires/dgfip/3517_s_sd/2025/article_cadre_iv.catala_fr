@@ -79,6 +79,20 @@ Le champ LigneDeTaxeSurLaPublicitéImprimée donne la ligne et le code de case
 de la taxe sur la publicité imprimée : ligne 47, case 4213, dont le champ
 TaxeÀTaux calcule le montant (Ligne47).
 
+Le champ DéclarationDesTaxesSurLesVéhicules dit sur quelle déclaration un
+redevable déclare ces deux taxes. La notice (3517-s-sd_4980.pdf, page 1) : « La
+déclaration n° 3517-S CA12 doit être utilisée par les redevables de la taxe
+sur la valeur ajoutée et/ou des taxes assimilées soumis au régime simplifié
+de déclaration (RSD). » ; au cadre IV : « Indiquez le montant des taxes dues
+au titre de l’année ou de l’exercice clôturé. » Un redevable soumis à ce
+régime les déclare donc lignes 70B et 70C de cette déclaration. Lecture
+retenue pour les autres : la notice renvoie celui qui sort du régime à « une
+déclaration modèle n° 3310 CA3 », dont l'annexe n° 3310 A porte les mêmes
+taxes (lignes 117 et 118, module A3310_taxes) ; celle-ci est déposée avec la
+3310-CA3 ou, pour qui n'est pas redevable de la TVA, isolément (notice de
+l'annexe, « IMPORTANT », champ DépôtDeLAnnexe d'A3310_taxes). Savoir si le
+redevable est soumis au régime simplifié reste à l'appelant.
+
 ```catala-metadata
 déclaration champ d'application TaxesAssimilées:
   # Montant de la taxe de chaque ligne servie, lignes 36 à 94, avant arrondi.
@@ -169,6 +183,10 @@ déclaration champ d'application LigneDeTaxeSurLaPublicitéImprimée:
   # Parmi les lignes dont le formulaire imprime le taux.
   résultat ligne contenu Ca12_cadre_iv_types.LigneÀTaux
   résultat code contenu entier
+déclaration champ d'application DéclarationDesTaxesSurLesVéhicules:
+  # Le redevable est soumis au régime simplifié de déclaration (RSD).
+  entrée régime_simplifié contenu booléen
+  résultat formulaire contenu Ca12_cadre_iv_types.FormulaireDesTaxesSurLesVéhicules
 ```
 
 ### Formulaire
@@ -1022,13 +1040,23 @@ champ d'application LigneDeTaxeSurLaPublicitéImprimée:
   # 302 bis MA) | Base imposable | 4213 »
   définition ligne égal à Ligne47
   définition code égal à 4213
+
+champ d'application DéclarationDesTaxesSurLesVéhicules:
+  # « La déclaration n° 3517-S CA12 doit être utilisée par les redevables
+  # [...] des taxes assimilées soumis au régime simplifié de déclaration
+  # (RSD) » ; les autres : l'annexe n° 3310 A (lecture retenue).
+  définition formulaire égal à
+    si régime_simplifié alors Ca12_cadre_iv_types.FormulaireDesTaxesSurLesVéhicules.Déclaration3517S
+    sinon Ca12_cadre_iv_types.FormulaireDesTaxesSurLesVéhicules.Annexe3310A
 ```
 
 ### Codes du résultat net
 
 La page du cadre IV porte, en tête, les codes des lignes du résultat de la
 liquidation du cadre III (Ca12_2025_cadre_iii) : le champ d'application
-CodeDuRésultatNet les donne.
+CodeDuRésultatNet les donne. Les mêmes codes sont donnés par ligne du
+cadre III, avec ses types communs aux millésimes, par CodeDeCase de
+Ca12_2025_cadre_iii (et de Ca12_cadre_iii, pour le millésime donné).
 
 ```catala-metadata
 déclaration énumération LigneDuRésultatNet:
@@ -1290,4 +1318,21 @@ déclaration champ d'application TestCodeDuRésultatNet:
 champ d'application TestCodeDuRésultatNet:
   définition r égal à résultat de CodeDuRésultatNet avec { -- ligne: Ligne29 }
   assertion r.code = 705
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDesTaxesSurLesVéhicules:
+  résultat simplifié contenu DéclarationDesTaxesSurLesVéhicules
+  résultat autre contenu DéclarationDesTaxesSurLesVéhicules
+
+champ d'application TestDéclarationDesTaxesSurLesVéhicules:
+  # Régime simplifié : lignes 70B et 70C de la 3517-S ; réel normal ou non
+  # redevable de la TVA : annexe 3310 A.
+  définition simplifié égal à résultat de DéclarationDesTaxesSurLesVéhicules avec {
+    -- régime_simplifié: vrai }
+  définition autre égal à résultat de DéclarationDesTaxesSurLesVéhicules avec {
+    -- régime_simplifié: faux }
+  assertion simplifié.formulaire sous forme Déclaration3517S
+  assertion autre.formulaire sous forme Annexe3310A
 ```

@@ -19,7 +19,8 @@ plus proche :
   chiffre d'affaires du cadre A1 est inférieur à 2 000 000 € ;
 - I1 = F − G − H, qui n'est pas due quand elle n'excède pas 63 € (CGI,
   art. 1586 septies) ; I3 solde, I4 excédent ;
-- J1, taxe additionnelle (I1 × 9,23 %, sauf case J0), J3, J4 ;
+- J1, taxe additionnelle (I1 × 9,23 %, sauf case J0), J3, J4 ; le taux
+  imprimé, en résultat (taux_taxe_additionnelle) ;
 - L1 à L4, frais de gestion, toujours nuls ;
 - M, N, O, puis ligne 27 (25 − 26) ou ligne 28 (26 − 25).
 
@@ -91,6 +92,8 @@ déclaration champ d'application Liquidation:
   résultat cadre_o contenu argent
   résultat ligne_27 contenu argent
   résultat ligne_28 contenu argent
+  # Le taux de la taxe additionnelle que le cadre J1 imprime (9,23 % : 0,0923).
+  résultat taux_taxe_additionnelle contenu décimal
 ```
 
 ### Formulaire
@@ -1470,8 +1473,9 @@ champ d'application Liquidation:
   définition cadre_i4 égal à positif de (cadre_i2 - cadre_i1)
 
   # « Taxe additionnelle due (I1 x 9,23 %) »
+  définition taux_taxe_additionnelle égal à 9,23 %
   définition cadre_j1 égal à
-    si case_j0 alors 0 € sinon arrondi de (cadre_i1 * 9,23 %)
+    si case_j0 alors 0 € sinon arrondi de (cadre_i1 * taux_taxe_additionnelle)
   définition cadre_j2 égal à (arrondi de acomptes_taxe_additionnelle)
   définition cadre_j3 égal à positif de (cadre_j1 - cadre_j2)
   définition cadre_j4 égal à positif de (cadre_j2 - cadre_j1)
@@ -1656,6 +1660,7 @@ champ d'application TestGrandeEntreprise:
   # 44 800 000 € x 9,23 % = 4 135 040 €.
   assertion r.cadre_j1 = 4 135 040 €
   assertion r.cadre_j3 = 135 040 €
+  assertion r.taux_taxe_additionnelle = 9,23 %
   assertion r.cadre_l1 = 0 €
   assertion r.cadre_m = 48 000 000 €
   assertion r.cadre_n = 935 040 €

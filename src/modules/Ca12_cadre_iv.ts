@@ -2,6 +2,7 @@
 // of the module, without its test scopes. Do not edit.
 export {
   contributionEauxMinerales,
+  declarationDesTaxesSurLesVehicules,
   ligneDeTaxeSurLaPubliciteImprimee,
   ligneDeTaxeSurLesVehicules,
   millesimesDisponibles,
@@ -17,6 +18,8 @@ export {
 export type {
   ContributionEauxMinerales,
   ContributionEauxMineralesIn,
+  DeclarationDesTaxesSurLesVehicules,
+  DeclarationDesTaxesSurLesVehiculesIn,
   LigneDeTaxeSurLaPubliciteImprimee,
   LigneDeTaxeSurLaPubliciteImprimeeIn,
   LigneDeTaxeSurLesVehicules,

@@ -72,4 +72,11 @@ déclaration énumération TaxeSurLesVéhiculesDeTourisme:
 déclaration énumération LigneDuVéhicule:
   -- Ligne70B
   -- Ligne70C
+
+# La déclaration qui porte les taxes sur les véhicules de tourisme.
+déclaration énumération FormulaireDesTaxesSurLesVéhicules:
+  # Lignes 70B et 70C de la déclaration n° 3517-S CA12 / CA12E.
+  -- Déclaration3517S
+  # Lignes 117 et 118 de l'annexe n° 3310 A.
+  -- Annexe3310A
 ```

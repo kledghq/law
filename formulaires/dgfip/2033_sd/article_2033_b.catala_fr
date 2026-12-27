@@ -506,6 +506,51 @@ champ d'application CasesDesListes:
       -- Absent: impossible
 ```
 
+```catala-metadata
+déclaration champ d'application ClassementDesTravaux:
+  entrée millésime contenu entier
+  entrée fournit_main_d_œuvre_et_matériaux contenu booléen
+  interne champ_2025 contenu optionnel de F2033_2025_2033_b.ClassementDesTravaux
+  interne champ_2026 contenu optionnel de F2033_2026_2033_b.ClassementDesTravaux
+  résultat rubrique contenu F2033_2033_b_types.RubriqueDesTravaux
+  résultat ligne contenu F2033_2033_b_types.CaseDuFormulaire
+  résultat case_dont_export contenu F2033_2033_b_types.CaseDuFormulaire
+```
+
+```catala
+champ d'application ClassementDesTravaux:
+  assertion millésime = 2025 ou millésime = 2026
+  définition champ_2025 égal à
+    si millésime = 2025 alors Présent contenu (résultat de F2033_2025_2033_b.ClassementDesTravaux avec {
+      -- fournit_main_d_œuvre_et_matériaux: fournit_main_d_œuvre_et_matériaux
+    }) sinon Absent
+  définition champ_2026 égal à
+    si millésime = 2026 alors Présent contenu (résultat de F2033_2026_2033_b.ClassementDesTravaux avec {
+      -- fournit_main_d_œuvre_et_matériaux: fournit_main_d_œuvre_et_matériaux
+    }) sinon Absent
+  définition rubrique égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.rubrique
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.rubrique
+      -- Absent: impossible
+  définition ligne égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.ligne
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.ligne
+      -- Absent: impossible
+  définition case_dont_export égal à
+    selon champ_2025 sous forme
+    -- Présent contenu r: r.case_dont_export
+    -- Absent:
+      selon champ_2026 sous forme
+      -- Présent contenu r: r.case_dont_export
+      -- Absent: impossible
+```
+
 ### Tests
 
 ```catala
@@ -888,4 +933,43 @@ champ d'application TestCasesDesListes:
   assertion d_2026.charges_d_exploitation = m_2026.charges_d_exploitation
   assertion d_2026.réintégrations = m_2026.réintégrations
   assertion d_2026.déductions = m_2026.déductions
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClassementDesTravaux:
+  résultat d_2025 contenu ClassementDesTravaux
+  résultat m_2025 contenu F2033_2025_2033_b.ClassementDesTravaux
+  résultat d_2026 contenu ClassementDesTravaux
+  résultat m_2026 contenu F2033_2026_2033_b.ClassementDesTravaux
+  résultat services_2026 contenu ClassementDesTravaux
+
+champ d'application TestClassementDesTravaux:
+  définition d_2025 égal à résultat de ClassementDesTravaux avec {
+    -- millésime: 2025
+    -- fournit_main_d_œuvre_et_matériaux: vrai
+  }
+  définition m_2025 égal à résultat de F2033_2025_2033_b.ClassementDesTravaux avec {
+    -- fournit_main_d_œuvre_et_matériaux: vrai
+  }
+  assertion d_2025.rubrique = m_2025.rubrique
+  assertion d_2025.ligne = m_2025.ligne
+  assertion d_2025.case_dont_export = m_2025.case_dont_export
+  définition d_2026 égal à résultat de ClassementDesTravaux avec {
+    -- millésime: 2026
+    -- fournit_main_d_œuvre_et_matériaux: vrai
+  }
+  définition m_2026 égal à résultat de F2033_2026_2033_b.ClassementDesTravaux avec {
+    -- fournit_main_d_œuvre_et_matériaux: vrai
+  }
+  assertion d_2026.rubrique = m_2026.rubrique
+  assertion d_2026.ligne = m_2026.ligne
+  assertion d_2026.case_dont_export = m_2026.case_dont_export
+  # Les travaux d'une entreprise du bâtiment : ligne 214 ; d'une autre : 218.
+  assertion d_2026.ligne = F2033_2033_b_types.CaseDuFormulaire.Case214
+  définition services_2026 égal à résultat de ClassementDesTravaux avec {
+    -- millésime: 2026
+    -- fournit_main_d_œuvre_et_matériaux: faux
+  }
+  assertion services_2026.ligne = F2033_2033_b_types.CaseDuFormulaire.Case218
 ```

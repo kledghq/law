@@ -79,6 +79,14 @@ export const LigneDuTableau = {
   Ligne350: (v: R.Unit): LigneDuTableau => R.inj("Ligne350", v, 5),
 } as const
 
+export type RubriqueDesTravaux =
+  | R.Enum<"ProductionVendueDeBiens", R.Unit>
+  | R.Enum<"ProductionVendueDeServices", R.Unit>;
+export const RubriqueDesTravaux = {
+  ProductionVendueDeBiens: (v: R.Unit): RubriqueDesTravaux => R.inj("ProductionVendueDeBiens", v, 0),
+  ProductionVendueDeServices: (v: R.Unit): RubriqueDesTravaux => R.inj("ProductionVendueDeServices", v, 1),
+} as const
+
 export type LigneDont =
   | R.Enum<"Ligne247", R.Unit>
   | R.Enum<"Ligne346", R.Unit>;
