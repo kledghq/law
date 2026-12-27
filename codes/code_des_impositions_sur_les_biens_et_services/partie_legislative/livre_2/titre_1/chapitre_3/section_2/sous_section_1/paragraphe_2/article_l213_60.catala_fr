@@ -1,0 +1,107 @@
+> Module Cibs_l213_60
+
+## Code des impositions sur les biens et services, article L213-60
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 2 : Base d'imposition ; Sous-section 1 : Eléments constitutifs ; Paragraphe 2 : Opérations assimilées aux opérations effectuées à titre onéreux_
+
+**Valeur d'achat diminuée des éléments grevés d'une taxe non déductible.**
+Le champ ValeurRetirée donne la valeur d'achat d'une opération assimilée,
+diminuée de la valeur des éléments constituant le bien qui sont grevés d'une
+taxe intégralement non déductible que l'assujetti supporte (article L221-11)
+; jamais négative. Une rédaction, à compter du 1er janvier 2027 (LEGI tient
+une rédaction du 1er septembre 2026 qui n'est jamais entrée en vigueur) ;
+avant, pas de règle : TexteApplicable donne AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21360_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ValeurRetirée:
+  entrée date_appréciation contenu date
+  entrée valeur_d_achat contenu argent
+  # Valeur des éléments constituant le bien grevés d'une taxe intégralement
+  # non déductible que l'assujetti supporte.
+  entrée valeur_éléments_non_déductibles contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat valeur contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21360_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105626
+
+Est retirée de la valeur d'achat la valeur des éléments constituant le bien
+qui sont grevés d'une taxe intégralement non déductible que l'assujetti
+supporte au sens de l'article L. 211-108.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526324
+
+Est retirée de la valeur d'achat la valeur des éléments constituant le bien
+qui sont grevés d'une taxe intégralement non déductible que l'assujetti
+supporte au sens de l'article L. 221-11.
+
+```catala
+champ d'application ValeurRetirée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Est retirée de la valeur d'achat la valeur des éléments [...] »
+  définition valeur égal à
+    si non applicable alors 0 €
+    sinon si valeur_éléments_non_déductibles >= valeur_d_achat alors 0 €
+    sinon valeur_d_achat - valeur_éléments_non_déductibles
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeur:
+  résultat avant contenu ValeurRetirée
+  résultat retirée contenu ValeurRetirée
+  résultat entier_retiré contenu ValeurRetirée
+
+champ d'application TestValeur:
+  définition avant égal à résultat de ValeurRetirée avec {
+    -- date_appréciation: |2026-12-31| -- valeur_d_achat: 1 000 €
+    -- valeur_éléments_non_déductibles: 100 € }
+  définition retirée égal à résultat de ValeurRetirée avec {
+    -- date_appréciation: |2027-01-01| -- valeur_d_achat: 25 000 000 €
+    -- valeur_éléments_non_déductibles: 100 € }
+  définition entier_retiré égal à résultat de ValeurRetirée avec {
+    -- date_appréciation: |2027-01-01| -- valeur_d_achat: 1 000 €
+    -- valeur_éléments_non_déductibles: 1 200 € }
+  assertion non avant.applicable et avant.valeur = 0 €
+  assertion retirée.valeur = 24 999 900 €
+  assertion entier_retiré.valeur = 0 €
+```
