@@ -1,0 +1,171 @@
+> Module Cgi_1467_a
+
+> Usage de Cgi_1478
+
+## Code général des impôts, article 1467 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section V : Taxe professionnelle ; III : Base d'imposition_
+
+**Période de référence de la CFE (et de la cotisation minimum).** Le champ
+PériodeDeRéférence donne, pour une année d'imposition, l'année de la période
+de référence : l'avant-dernière année précédant celle de l'imposition (N-2),
+ou, sous la réserve du II de l'article 1478, la première année d'activité
+pour les deux années suivant celle de la création d'un établissement. Le
+chiffre d'affaires de la cotisation minimum se prend sur la même période
+(article 1647 D, I, 1 : « la période de référence définie à l'article
+1467 A »), ramené à douze mois par le champ BaseMinimum de l'article 1647 D.
+Une seule version, du 2011-01-01 ; avant, pas de règle : TexteApplicable
+donne AucunTexte.
+
+La date d'appréciation est le 1er janvier de l'année d'imposition.
+
+Lectures retenues : la réserve du II de l'article 1478 (« Pour les deux
+années suivant celle de la création, la base d'imposition est calculée
+d'après les biens [...] dont le redevable a disposé au 31 décembre de la
+première année d'activité ») fait de la première année d'activité la
+période de référence de ces deux années, y compris pour le chiffre
+d'affaires de la cotisation minimum ; l'année de la création, où la
+cotisation n'est pas due (II, premier alinéa), et les années qui la
+précèdent ont la même année de référence, l'année de la création. Avant
+la première rédaction de l'article 1478 tenue (2012-01-01), la réserve
+n'est pas appliquée.
+
+Reste à l'appréciation : le dernier exercice de douze mois clos au cours de
+l'année N-2 quand l'exercice ne coïncide pas avec l'année civile (l'année
+donnée est celle de sa clôture), les réserves des III, IV et VI de
+l'article 1478 (énergie électrique, changement d'exploitant, organismes
+devenant imposables).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1467a_2011_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PériodeDeRéférence:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Année de la création de l'établissement, absente si l'établissement
+  # existait avant les années en cause.
+  entrée année_création contenu optionnel de entier
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat année_imposition contenu entier
+  # Vrai quand la réserve du II de l'article 1478 s'applique (création).
+  résultat première_année_d_activité contenu booléen
+  # Année civile de la période de référence (ou année de clôture du dernier
+  # exercice de douze mois).
+  résultat année_de_référence contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1467a_2011_01_01
+```
+
+### Version à compter du 2011-01-01 | LEGIARTI000023380825
+
+Sous réserve des II, III IV et VI de l'article 1478, la période de référence
+retenue pour déterminer les bases de cotisation foncière des entreprises est
+l'avant-dernière année précédant celle de l'imposition ou le dernier exercice
+de douze mois clos au cours de cette même année lorsque cet exercice ne
+coïncide pas avec l'année civile.
+
+```catala
+champ d'application PériodeDeRéférence:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition année_imposition égal à Date.accès_année de date_appréciation
+  # « Sous réserve des II [...] de l'article 1478 » : II, deuxième alinéa,
+  # « Pour les deux années suivant celle de la création [...] au 31 décembre
+  # de la première année d'activité » ; l'année de la création et celles
+  # d'avant n'ont pas d'autre période.
+  définition première_année_d_activité égal à
+    selon année_création sous forme
+    -- Absent: faux
+    -- Présent contenu création:
+      non ((résultat de Cgi_1478.TexteApplicable avec
+              { -- date_appréciation: date_appréciation }).texte
+            sous forme Cgi_1478.Texte.AucunTexte)
+      et année_imposition <= création + 2
+  définition année_de_référence
+  sous condition texte sous forme Cgi1467a_2011_01_01
+  conséquence égal à
+    selon année_création sous forme
+    -- Présent contenu création:
+      si première_année_d_activité alors création
+      # « l'avant-dernière année précédant celle de l'imposition ».
+      sinon année_imposition - 2
+    -- Absent: année_imposition - 2
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPériode:
+  résultat ordinaire contenu PériodeDeRéférence
+  résultat création contenu PériodeDeRéférence
+  résultat première contenu PériodeDeRéférence
+  résultat deuxième contenu PériodeDeRéférence
+  résultat troisième contenu PériodeDeRéférence
+  résultat en_2019 contenu PériodeDeRéférence
+  résultat en_2011 contenu PériodeDeRéférence
+
+champ d'application TestPériode:
+  définition ordinaire égal à résultat de PériodeDeRéférence avec
+    { -- date_appréciation: |2026-01-01| -- année_création: Absent }
+  assertion ordinaire.applicable
+  assertion ordinaire.année_de_référence = 2024
+  assertion non ordinaire.première_année_d_activité
+  # Établissement créé en 2025 : pas de CFE en 2025, puis la base et le
+  # chiffre d'affaires de 2025 pour 2026 et 2027, N-2 à partir de 2028.
+  définition création égal à résultat de PériodeDeRéférence avec
+    { -- date_appréciation: |2025-01-01| -- année_création: Présent contenu 2025 }
+  assertion création.année_de_référence = 2025
+  définition première égal à résultat de PériodeDeRéférence avec
+    { -- date_appréciation: |2026-01-01| -- année_création: Présent contenu 2025 }
+  assertion première.première_année_d_activité
+  assertion première.année_de_référence = 2025
+  définition deuxième égal à résultat de PériodeDeRéférence avec
+    { -- date_appréciation: |2027-01-01| -- année_création: Présent contenu 2025 }
+  assertion deuxième.première_année_d_activité
+  assertion deuxième.année_de_référence = 2025
+  définition troisième égal à résultat de PériodeDeRéférence avec
+    { -- date_appréciation: |2028-01-01| -- année_création: Présent contenu 2025 }
+  assertion non troisième.première_année_d_activité
+  assertion troisième.année_de_référence = 2026
+  définition en_2019 égal à résultat de PériodeDeRéférence avec
+    { -- date_appréciation: |2019-01-01| -- année_création: Présent contenu 2018 }
+  assertion en_2019.année_de_référence = 2018
+  # Avant la première rédaction tenue de l'article 1478 : N-2.
+  définition en_2011 égal à résultat de PériodeDeRéférence avec
+    { -- date_appréciation: |2011-01-01| -- année_création: Présent contenu 2010 }
+  assertion non en_2011.première_année_d_activité
+  assertion en_2011.année_de_référence = 2009
+```
