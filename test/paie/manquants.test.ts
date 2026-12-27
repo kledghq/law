@@ -165,8 +165,9 @@ describe('taxe sur les salaires', () => {
     expect(r.seuilsConnus).toBe(true)
     expect(cents(r.majoration)).toBe(11_777)
     expect(cents(r.seuilBas)).toBe(922_900)
-    // No version of the article in force in 2022.
-    expect(textInForce(Cgian2_143, '2022-12-31')).toBeNull()
+    // The version of 2022 holds the limits of that year; none before 23 June 2018.
+    expect(cents(regularisation(2022).seuilBas)).toBe(813_300)
+    expect(textInForce(Cgian2_143, '2018-06-22')).toBeNull()
   })
   it('sums the bases of distinct sectors (BOI-TPS-TS-20-30, § 190 and § 200)', () => {
     const r = Cgi_231.assietteParSecteurs({

@@ -14,6 +14,36 @@ export type {
 
 /** The version of the text each case of Texte stands for, from the Catala file. */
 export const versions = {
+  "Cgian2143_2018_06_23": {
+    "source": "LEGIARTI000037094701",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037094701",
+    "from": "2018-06-23",
+    "to": "2019-06-08"
+  },
+  "Cgian2143_2019_06_08": {
+    "source": "LEGIARTI000038668454",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038668454",
+    "from": "2019-06-08",
+    "to": "2020-07-25"
+  },
+  "Cgian2143_2020_07_25": {
+    "source": "LEGIARTI000042160667",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160667",
+    "from": "2020-07-25",
+    "to": "2021-06-12"
+  },
+  "Cgian2143_2021_06_12": {
+    "source": "LEGIARTI000043663207",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043663207",
+    "from": "2021-06-12",
+    "to": "2022-05-07"
+  },
+  "Cgian2143_2022_05_07": {
+    "source": "LEGIARTI000045766061",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045766061",
+    "from": "2022-05-07",
+    "to": "2023-06-03"
+  },
   "Cgian2143_2023_06_03": {
     "source": "LEGIARTI000047623550",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047623550",
