@@ -28,156 +28,195 @@ const $P6 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/
 const $P7 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 99, 12, 99, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
 const $P8 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 100, 12, 100, 18, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
 const $P9 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 103, 12, 103, 37, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P10 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 201, 12, 201, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P11 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 202, 12, 202, 18, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P12 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 203, 12, 203, 25, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P13 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 211, 27, 211, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P14 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 216, 22, 216, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P15 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 222, 22, 222, 38, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P16 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 228, 22, 228, 32, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P17 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 232, 5, 233, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P18 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 234, 32, 234, 65, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P19 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 234, 37, 234, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P20 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 235, 37, 235, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P21 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 236, 22, 236, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P22 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 239, 5, 242, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P23 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 240, 33, 240, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P24 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 240, 49, 240, 64, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P25 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 241, 33, 241, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P26 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 241, 54, 241, 74, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P27 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 242, 19, 242, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P28 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 245, 28, 246, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P29 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 247, 29, 248, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P30 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 249, 31, 250, 70, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P31 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 251, 32, 251, 41, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P32 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 251, 32, 251, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P33 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 252, 44, 252, 50, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P34 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 252, 44, 252, 85, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P35 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 253, 45, 253, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P36 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 253, 45, 253, 87, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P37 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 254, 47, 254, 56, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P38 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 254, 47, 254, 91, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P39 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 271, 5, 316, 53, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P40 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 317, 26, 320, 4, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P41 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 321, 32, 321, 36, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P42 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 321, 32, 321, 47, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P43 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 322, 35, 322, 39, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P44 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 322, 35, 322, 65, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P45 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2343, 37, 2343, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P46 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2344, 22, 2428, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P47 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2429, 37, 2429, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P48 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2430, 22, 2514, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P49 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2519, 3, 2529, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P50 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2531, 3, 2577, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P51 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2584, 5, 2585, 57, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P52 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2586, 32, 2586, 65, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P53 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2586, 37, 2586, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P54 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2596, 28, 2596, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P55 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2601, 5, 2611, 26, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P56 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2613, 47, 2613, 59, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P57 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2621, 12, 2621, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P58 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2624, 23, 2627, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P59 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2628, 3, 2628, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P60 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2629, 3, 2629, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P61 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2630, 3, 2630, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P62 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2631, 3, 2631, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P63 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2635, 12, 2635, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P64 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2638, 23, 2641, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P65 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2642, 3, 2642, 37, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P66 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2643, 3, 2643, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P67 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2644, 3, 2644, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P68 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2648, 12, 2648, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P69 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2651, 23, 2654, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P70 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2655, 3, 2655, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P71 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2656, 3, 2656, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P72 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2660, 12, 2660, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P73 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2663, 23, 2666, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P74 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2667, 3, 2667, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P75 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2668, 3, 2668, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P76 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2672, 12, 2672, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P77 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2675, 23, 2678, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P78 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2679, 3, 2679, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P79 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2680, 3, 2680, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P80 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2684, 12, 2684, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P81 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2687, 23, 2690, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P82 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2691, 3, 2691, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P83 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2692, 3, 2692, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P84 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2693, 3, 2693, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P85 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2697, 12, 2697, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P86 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2700, 23, 2703, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P87 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2704, 3, 2704, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P88 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2705, 3, 2705, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P89 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2709, 12, 2709, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P90 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2712, 23, 2715, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P91 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2716, 3, 2716, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P92 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2717, 3, 2717, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P93 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2721, 12, 2721, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P94 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2722, 12, 2722, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P95 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2723, 12, 2723, 21, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P96 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2724, 12, 2724, 26, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P97 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2727, 28, 2728, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P98 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2729, 29, 2730, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P99 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2731, 31, 2732, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P100 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2733, 36, 2734, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P101 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2735, 3, 2735, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P102 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2736, 3, 2736, 55, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P103 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2737, 3, 2737, 57, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P104 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2738, 3, 2738, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P105 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2741, 12, 2741, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P106 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2742, 12, 2742, 24, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P107 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2743, 12, 2743, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P108 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2744, 12, 2744, 20, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P109 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2745, 12, 2745, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P110 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2746, 12, 2746, 31, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P111 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2747, 12, 2747, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P112 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2748, 12, 2748, 26, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P113 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2749, 12, 2749, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P114 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2752, 27, 2753, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P115 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2754, 3, 2754, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P116 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2755, 3, 2755, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P117 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2755, 13, 2755, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P118 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2756, 34, 2757, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P119 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2758, 3, 2758, 47, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P120 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2758, 13, 2758, 47, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P121 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2759, 29, 2760, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P122 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2761, 3, 2761, 50, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P123 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2761, 13, 2761, 50, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P124 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2762, 30, 2763, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P125 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2764, 3, 2764, 51, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P126 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2764, 13, 2764, 51, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P127 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2765, 3, 2765, 51, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P128 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2766, 29, 2767, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P129 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2768, 3, 2768, 45, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P130 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2768, 13, 2768, 45, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P131 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2769, 41, 2770, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P132 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2771, 3, 2771, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P133 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2771, 13, 2771, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P134 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2772, 3, 2772, 58, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P135 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2773, 35, 2774, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P136 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2775, 3, 2775, 56, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P137 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2775, 13, 2775, 56, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P138 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2776, 36, 2777, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P139 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2778, 3, 2778, 52, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P140 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2778, 13, 2778, 52, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P141 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2779, 28, 2780, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P142 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2781, 3, 2781, 43, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P143 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2781, 13, 2781, 43, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P144 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2785, 12, 2785, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P145 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2786, 12, 2786, 23, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P146 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2789, 27, 2790, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P147 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2791, 3, 2791, 33, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P148 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2792, 33, 2793, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P149 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2794, 3, 2794, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P150 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2798, 12, 2798, 22, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P151 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2799, 12, 2799, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P152 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2800, 12, 2800, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P153 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2805, 5, 2810, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P154 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2811, 3, 2811, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P155 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2811, 13, 2811, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P156 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2812, 27, 2813, 80, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P157 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2814, 3, 2814, 32, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P158 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2815, 28, 2816, 66, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
-const $P159 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2817, 3, 2817, 34, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P10 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 209, 12, 209, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P11 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 210, 12, 210, 18, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P12 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 211, 12, 211, 25, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P13 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 227, 12, 227, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P14 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 230, 12, 230, 27, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P15 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 233, 12, 233, 31, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P16 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 242, 12, 242, 22, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P17 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 243, 12, 243, 26, ["PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P18 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 251, 27, 251, 37, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P19 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 256, 22, 256, 39, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P20 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 262, 22, 262, 38, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P21 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 268, 22, 268, 32, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P22 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 272, 5, 273, 57, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P23 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 274, 32, 274, 65, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P24 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 274, 37, 274, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P25 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 275, 37, 275, 42, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P26 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 276, 22, 276, 24, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P27 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 279, 5, 282, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P28 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 280, 33, 280, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P29 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 280, 49, 280, 64, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P30 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 281, 33, 281, 40, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P31 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 281, 54, 281, 74, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P32 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 282, 19, 282, 26, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P33 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 285, 28, 286, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P34 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 287, 29, 288, 67, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P35 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 289, 31, 290, 70, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P36 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 291, 32, 291, 41, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P37 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 291, 32, 291, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P38 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 292, 44, 292, 50, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P39 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 292, 44, 292, 85, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P40 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 293, 45, 293, 52, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P41 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 293, 45, 293, 87, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P42 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 294, 47, 294, 56, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P43 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 294, 47, 294, 91, ["Texte applicable", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P44 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 311, 5, 360, 37, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P45 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 361, 26, 364, 4, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P46 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 365, 32, 365, 36, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P47 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 365, 32, 365, 47, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P48 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 366, 35, 366, 39, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P49 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 366, 35, 366, 65, ["Comptes nommés par leur intitulé", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P50 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 397, 5, 398, 57, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P51 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 399, 32, 399, 65, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P52 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 399, 37, 399, 42, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P53 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 401, 5, 404, 13, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P54 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 406, 5, 409, 13, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P55 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 413, 5, 414, 50, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P56 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 415, 32, 415, 39, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P57 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 415, 32, 415, 50, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P58 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 417, 5, 422, 31, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P59 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 417, 48, 417, 55, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P60 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 420, 7, 420, 14, ["Charges à payer et produits à recevoir", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P61 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2443, 37, 2443, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P62 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2444, 22, 2528, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P63 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2529, 37, 2529, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P64 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2530, 22, 2614, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P65 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2619, 3, 2629, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P66 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2631, 3, 2677, 4, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P67 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2684, 5, 2685, 57, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P68 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2686, 32, 2686, 65, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P69 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2686, 37, 2686, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P70 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2696, 28, 2696, 42, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P71 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2701, 5, 2711, 26, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P72 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2713, 47, 2713, 59, ["Version en vigueur au 2019-01-01", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P73 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2721, 12, 2721, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P74 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2724, 23, 2727, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P75 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2728, 3, 2728, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P76 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2729, 3, 2729, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P77 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2730, 3, 2730, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P78 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2731, 3, 2731, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P79 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2735, 12, 2735, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P80 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2738, 23, 2741, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P81 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2742, 3, 2742, 37, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P82 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2743, 3, 2743, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P83 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2744, 3, 2744, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P84 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2748, 12, 2748, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P85 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2751, 23, 2754, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P86 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2755, 3, 2755, 41, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P87 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2756, 3, 2756, 38, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P88 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2760, 12, 2760, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P89 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2763, 23, 2766, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P90 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2767, 3, 2767, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P91 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2768, 3, 2768, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P92 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2772, 12, 2772, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P93 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2775, 23, 2778, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P94 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2779, 3, 2779, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P95 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2780, 3, 2780, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P96 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2784, 12, 2784, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P97 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2787, 23, 2790, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P98 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2791, 3, 2791, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P99 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2792, 3, 2792, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P100 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2793, 3, 2793, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P101 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2797, 12, 2797, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P102 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2800, 23, 2803, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P103 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2804, 3, 2804, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P104 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2805, 3, 2805, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P105 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2809, 12, 2809, 13, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P106 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2812, 23, 2815, 4, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P107 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2816, 3, 2816, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P108 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2817, 3, 2817, 44, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P109 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2821, 12, 2821, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P110 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2822, 12, 2822, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P111 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2823, 12, 2823, 21, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P112 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2824, 12, 2824, 26, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P113 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2827, 28, 2828, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P114 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2829, 29, 2830, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P115 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2831, 31, 2832, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P116 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2833, 36, 2834, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P117 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2835, 3, 2835, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P118 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2836, 3, 2836, 55, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P119 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2837, 3, 2837, 57, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P120 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2838, 3, 2838, 62, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P121 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2841, 12, 2841, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P122 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2842, 12, 2842, 24, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P123 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2843, 12, 2843, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P124 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2844, 12, 2844, 20, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P125 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2845, 12, 2845, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P126 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2846, 12, 2846, 31, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P127 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2847, 12, 2847, 25, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P128 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2848, 12, 2848, 26, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P129 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2849, 12, 2849, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P130 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2852, 27, 2853, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P131 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2854, 3, 2854, 29, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P132 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2855, 3, 2855, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P133 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2855, 13, 2855, 40, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P134 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2856, 34, 2857, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P135 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2858, 3, 2858, 47, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P136 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2858, 13, 2858, 47, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P137 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2859, 29, 2860, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P138 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2861, 3, 2861, 50, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P139 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2861, 13, 2861, 50, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P140 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2862, 30, 2863, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P141 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2864, 3, 2864, 51, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P142 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2864, 13, 2864, 51, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P143 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2865, 3, 2865, 51, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P144 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2866, 29, 2867, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P145 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2868, 3, 2868, 45, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P146 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2868, 13, 2868, 45, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P147 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2869, 41, 2870, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P148 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2871, 3, 2871, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P149 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2871, 13, 2871, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P150 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2872, 3, 2872, 58, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P151 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2873, 35, 2874, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P152 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2875, 3, 2875, 56, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P153 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2875, 13, 2875, 56, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P154 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2876, 36, 2877, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P155 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2878, 3, 2878, 52, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P156 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2878, 13, 2878, 52, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P157 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2879, 28, 2880, 77, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P158 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2881, 3, 2881, 43, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P159 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2881, 13, 2881, 43, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P160 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2885, 12, 2885, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P161 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2886, 12, 2886, 23, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P162 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2889, 27, 2890, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P163 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2891, 3, 2891, 33, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P164 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2892, 33, 2893, 74, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P165 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2894, 3, 2894, 42, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P166 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2898, 12, 2898, 22, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P167 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2899, 12, 2899, 18, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P168 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2900, 12, 2900, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P169 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2905, 5, 2910, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P170 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2911, 3, 2911, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P171 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2911, 13, 2911, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P172 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2912, 27, 2913, 80, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P173 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2914, 3, 2914, 32, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P174 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2915, 28, 2916, 66, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P175 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2917, 3, 2917, 34, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P176 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2921, 12, 2921, 22, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P177 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2922, 12, 2922, 19, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P178 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2923, 12, 2923, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P179 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2924, 12, 2924, 23, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P180 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2925, 12, 2925, 30, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P181 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2926, 12, 2926, 17, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P182 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2929, 29, 2930, 43, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P183 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2932, 5, 2934, 83, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P184 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2935, 3, 2935, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P185 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2935, 13, 2935, 28, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P186 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2936, 27, 2937, 43, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P187 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2938, 3, 2938, 67, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P188 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2938, 37, 2938, 67, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P189 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2940, 33, 2941, 81, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P190 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2942, 3, 2942, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P191 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2942, 13, 2942, 54, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P192 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2943, 40, 2944, 81, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P193 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2945, 3, 2945, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P194 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2945, 13, 2945, 65, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P195 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2946, 27, 2947, 75, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P196 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2948, 3, 2948, 33, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P197 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2949, 3, 2949, 56, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
+const $P198 = R.pos("normes/anc/reglement_2014_03_2019/livre_4/titre_9/chapitre_3/section_2/article_932_1.catala_fr", 2949, 13, 2949, 56, ["Tests", "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019, article 932-1"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -256,7 +295,11 @@ export type Role =
   | R.Enum<"ReprisesSurProvisionsReglementeesStocks", R.Unit>
   | R.Enum<"ReprisesSurAutresProvisionsReglementees", R.Unit>
   | R.Enum<"ReprisesSurProvisionsExceptionnelles", R.Unit>
-  | R.Enum<"ReprisesSurDepreciationsExceptionnelles", R.Unit>;
+  | R.Enum<"ReprisesSurDepreciationsExceptionnelles", R.Unit>
+  | R.Enum<"AutresFormesDeParticipation", R.Unit>
+  | R.Enum<"DiversComptesDebiteurs", R.Unit>
+  | R.Enum<"DiversPourboiresDonsCourants", R.Unit>
+  | R.Enum<"RemunerationsDuPersonnel", R.Unit>;
 export const Role = {
   FondsCommercial: (v: R.Unit): Role => R.inj("FondsCommercial", v, 0),
   DepreciationDuFondsCommercial: (v: R.Unit): Role => R.inj("DepreciationDuFondsCommercial", v, 1),
@@ -303,6 +346,20 @@ export const Role = {
   ReprisesSurAutresProvisionsReglementees: (v: R.Unit): Role => R.inj("ReprisesSurAutresProvisionsReglementees", v, 42),
   ReprisesSurProvisionsExceptionnelles: (v: R.Unit): Role => R.inj("ReprisesSurProvisionsExceptionnelles", v, 43),
   ReprisesSurDepreciationsExceptionnelles: (v: R.Unit): Role => R.inj("ReprisesSurDepreciationsExceptionnelles", v, 44),
+  AutresFormesDeParticipation: (v: R.Unit): Role => R.inj("AutresFormesDeParticipation", v, 45),
+  DiversComptesDebiteurs: (v: R.Unit): Role => R.inj("DiversComptesDebiteurs", v, 46),
+  DiversPourboiresDonsCourants: (v: R.Unit): Role => R.inj("DiversPourboiresDonsCourants", v, 47),
+  RemunerationsDuPersonnel: (v: R.Unit): Role => R.inj("RemunerationsDuPersonnel", v, 48),
+} as const
+
+export type Regularisation =
+  | R.Enum<"ChargeAPayer", R.Unit>
+  | R.Enum<"ProduitARecevoir", R.Unit>
+  | R.Enum<"AucuneRegularisation", R.Unit>;
+export const Regularisation = {
+  ChargeAPayer: (v: R.Unit): Regularisation => R.inj("ChargeAPayer", v, 0),
+  ProduitARecevoir: (v: R.Unit): Regularisation => R.inj("ProduitARecevoir", v, 1),
+  AucuneRegularisation: (v: R.Unit): Regularisation => R.inj("AucuneRegularisation", v, 2),
 } as const
 
 export interface TexteApplicable {
@@ -331,6 +388,17 @@ export interface CompteDuRole {
   readonly applicable: boolean;
   readonly numero: R.Integer;
   readonly dansLaListe: boolean;
+}
+
+export interface ComptesDeRegularisation {
+  readonly applicable: boolean;
+  readonly chargesAPayer: readonly (R.Integer)[];
+  readonly produitsARecevoir: readonly (R.Integer)[];
+}
+
+export interface RegularisationDuCompte {
+  readonly applicable: boolean;
+  readonly regularisation: Regularisation;
 }
 
 export interface TestCapitalSouscrit {
@@ -395,6 +463,15 @@ export interface TestComptesDesRoles {
   readonly fonds: CompteDuRole;
 }
 
+export interface TestComptesDeRegularisation {
+  readonly horsListe: readonly (R.Integer)[];
+  readonly comptes: ComptesDeRegularisation;
+  readonly apres: ComptesDeRegularisation;
+  readonly congesEtat: RegularisationDuCompte;
+  readonly produitsPersonnel: RegularisationDuCompte;
+  readonly avant: RegularisationDuCompte;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -418,6 +495,15 @@ export interface NatureDesVentesIn {
 export interface CompteDuRoleIn {
   readonly dateAppreciationIn: R.CDate;
   readonly roleIn: Role;
+}
+
+export interface ComptesDeRegularisationIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
+export interface RegularisationDuCompteIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly debutsDuNumeroIn: readonly (R.Integer)[];
 }
 
 export interface TestCapitalSouscritIn {
@@ -456,7 +542,10 @@ export interface TestNatureDesVentesDatesIn {
 export interface TestComptesDesRolesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159];
+export interface TestComptesDeRegularisationIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -469,13 +558,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2025, 1, 1)) >= 0)) {
-    texte11 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[16]] as const);
+    texte11 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[21]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 1, 1)) >= 0)) {
-      texte1__1 = R.present([R.inj("Reglement2020_05", R.UNIT, 2), loc[15]] as const);
+      texte1__1 = R.present([R.inj("Reglement2020_05", R.UNIT, 2), loc[20]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -486,7 +575,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Consolidation2019", R.UNIT, 1), loc[14]] as const);
+      texte1 = R.present([R.inj("Consolidation2019", R.UNIT, 1), loc[19]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -496,7 +585,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[13]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[18]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -544,9 +633,9 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
   systeme = planDeComptesIn.systemeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[17]] as const);
+  texte = R.present([result1.texte, loc[22]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -562,12 +651,12 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
     comptes1 = false;
   }
   if (comptes1) {
-    comptes__1 = R.present([[], loc[21]] as const);
+    comptes__1 = R.present([[], loc[26]] as const);
   } else {
      comptes__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[45]);
+    R.error("NoValue", loc[61]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -583,12 +672,12 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
     comptes2 = false;
   }
   if (comptes2) {
-    comptes__2 = R.present([[BigInt(10), BigInt(101), BigInt(1011), BigInt(1012), BigInt(1013), BigInt(10131), BigInt(10132), BigInt(1018), BigInt(102), BigInt(104), BigInt(1041), BigInt(1042), BigInt(1043), BigInt(1044), BigInt(1045), BigInt(105), BigInt(1051), BigInt(1052), BigInt(1053), BigInt(1055), BigInt(1057), BigInt(1058), BigInt(106), BigInt(1061), BigInt(10611), BigInt(10612), BigInt(1062), BigInt(1063), BigInt(1064), BigInt(10641), BigInt(10643), BigInt(10648), BigInt(1068), BigInt(10681), BigInt(10688), BigInt(107), BigInt(108), BigInt(109), BigInt(11), BigInt(110), BigInt(119), BigInt(12), BigInt(120), BigInt(129), BigInt(13), BigInt(131), BigInt(1311), BigInt(1312), BigInt(1313), BigInt(1314), BigInt(1315), BigInt(1316), BigInt(1317), BigInt(1318), BigInt(138), BigInt(139), BigInt(1391), BigInt(13911), BigInt(13912), BigInt(13913), BigInt(13914), BigInt(13915), BigInt(13916), BigInt(13917), BigInt(13918), BigInt(1398), BigInt(14), BigInt(142), BigInt(1423), BigInt(1424), BigInt(143), BigInt(1431), BigInt(1432), BigInt(144), BigInt(145), BigInt(146), BigInt(147), BigInt(148), BigInt(15), BigInt(151), BigInt(1511), BigInt(1512), BigInt(1513), BigInt(1514), BigInt(1515), BigInt(1516), BigInt(1518), BigInt(153), BigInt(154), BigInt(155), BigInt(156), BigInt(157), BigInt(1572), BigInt(158), BigInt(1581), BigInt(16), BigInt(161), BigInt(162), BigInt(163), BigInt(164), BigInt(165), BigInt(1651), BigInt(1655), BigInt(166), BigInt(1661), BigInt(1662), BigInt(167), BigInt(1671), BigInt(1674), BigInt(1675), BigInt(168), BigInt(1681), BigInt(1685), BigInt(1687), BigInt(1688), BigInt(16881), BigInt(16883), BigInt(16884), BigInt(16885), BigInt(16886), BigInt(16887), BigInt(16888), BigInt(169), BigInt(17), BigInt(171), BigInt(174), BigInt(178), BigInt(1781), BigInt(1788), BigInt(18), BigInt(181), BigInt(186), BigInt(187), BigInt(188), BigInt(20), BigInt(201), BigInt(2011), BigInt(2012), BigInt(20121), BigInt(20122), BigInt(2013), BigInt(203), BigInt(205), BigInt(206), BigInt(207), BigInt(208), BigInt(2081), BigInt(21), BigInt(211), BigInt(2111), BigInt(2112), BigInt(2113), BigInt(2114), BigInt(2115), BigInt(21151), BigInt(21155), BigInt(21158), BigInt(211581), BigInt(211588), BigInt(2116), BigInt(212), BigInt(213), BigInt(2131), BigInt(21311), BigInt(21315), BigInt(21318), BigInt(213181), BigInt(213188), BigInt(2135), BigInt(21351), BigInt(21355), BigInt(21358), BigInt(213581), BigInt(213588), BigInt(2138), BigInt(21381), BigInt(21382), BigInt(21383), BigInt(21384), BigInt(21385), BigInt(214), BigInt(215), BigInt(2151), BigInt(21511), BigInt(21514), BigInt(2153), BigInt(21531), BigInt(21534), BigInt(2154), BigInt(2155), BigInt(2157), BigInt(218), BigInt(2181), BigInt(2182), BigInt(2183), BigInt(2184), BigInt(2185), BigInt(2186), BigInt(2187), BigInt(22), BigInt(23), BigInt(231), BigInt(2312), BigInt(2313), BigInt(2315), BigInt(2318), BigInt(232), BigInt(237), BigInt(238), BigInt(2382), BigInt(2383), BigInt(2385), BigInt(2388), BigInt(25), BigInt(26), BigInt(261), BigInt(2611), BigInt(2618), BigInt(266), BigInt(2661), BigInt(267), BigInt(2671), BigInt(2674), BigInt(2675), BigInt(2676), BigInt(2677), BigInt(2678), BigInt(268), BigInt(2681), BigInt(2688), BigInt(269), BigInt(27), BigInt(271), BigInt(2711), BigInt(2718), BigInt(272), BigInt(2721), BigInt(2722), BigInt(273), BigInt(274), BigInt(2741), BigInt(2742), BigInt(2743), BigInt(2748), BigInt(275), BigInt(2751), BigInt(2755), BigInt(276), BigInt(2761), BigInt(2768), BigInt(27682), BigInt(27684), BigInt(27685), BigInt(27688), BigInt(277), BigInt(2771), BigInt(2772), BigInt(278), BigInt(279), BigInt(28), BigInt(280), BigInt(2801), BigInt(2803), BigInt(2805), BigInt(2807), BigInt(2808), BigInt(28081), BigInt(281), BigInt(2812), BigInt(2813), BigInt(2814), BigInt(2815), BigInt(2818), BigInt(28187), BigInt(282), BigInt(29), BigInt(290), BigInt(2905), BigInt(2906), BigInt(2907), BigInt(2908), BigInt(29081), BigInt(291), BigInt(29187), BigInt(292), BigInt(293), BigInt(2931), BigInt(2932), BigInt(296), BigInt(2961), BigInt(2966), BigInt(2967), BigInt(2968), BigInt(297), BigInt(2971), BigInt(2972), BigInt(2973), BigInt(2974), BigInt(2975), BigInt(2976), BigInt(29787), BigInt(31), BigInt(311), BigInt(312), BigInt(317), BigInt(32), BigInt(321), BigInt(3211), BigInt(3212), BigInt(322), BigInt(3221), BigInt(3222), BigInt(3223), BigInt(3224), BigInt(3225), BigInt(326), BigInt(3261), BigInt(3265), BigInt(3267), BigInt(33), BigInt(331), BigInt(3311), BigInt(3312), BigInt(335), BigInt(3351), BigInt(3352), BigInt(34), BigInt(341), BigInt(3411), BigInt(3412), BigInt(345), BigInt(3451), BigInt(3452), BigInt(35), BigInt(351), BigInt(3511), BigInt(3512), BigInt(355), BigInt(3551), BigInt(3552), BigInt(358), BigInt(3581), BigInt(3585), BigInt(3586), BigInt(36), BigInt(37), BigInt(371), BigInt(372), BigInt(38), BigInt(39), BigInt(391), BigInt(3911), BigInt(3912), BigInt(3917), BigInt(392), BigInt(3921), BigInt(3922), BigInt(3926), BigInt(393), BigInt(3931), BigInt(3935), BigInt(394), BigInt(3941), BigInt(3945), BigInt(395), BigInt(3951), BigInt(3955), BigInt(397), BigInt(3971), BigInt(3972), BigInt(40), BigInt(400), BigInt(401), BigInt(4011), BigInt(4017), BigInt(403), BigInt(404), BigInt(4041), BigInt(4047), BigInt(405), BigInt(408), BigInt(4081), BigInt(4084), BigInt(4088), BigInt(409), BigInt(4091), BigInt(4096), BigInt(4097), BigInt(40971), BigInt(40974), BigInt(4098), BigInt(41), BigInt(410), BigInt(411), BigInt(4111), BigInt(4117), BigInt(413), BigInt(416), BigInt(418), BigInt(4181), BigInt(4188), BigInt(419), BigInt(4191), BigInt(4196), BigInt(4197), BigInt(4198), BigInt(42), BigInt(421), BigInt(422), BigInt(424), BigInt(4246), BigInt(4248), BigInt(425), BigInt(426), BigInt(427), BigInt(428), BigInt(4282), BigInt(4284), BigInt(4286), BigInt(4287), BigInt(43), BigInt(431), BigInt(437), BigInt(438), BigInt(4382), BigInt(4386), BigInt(4387), BigInt(44), BigInt(441), BigInt(4411), BigInt(4417), BigInt(4418), BigInt(4419), BigInt(442), BigInt(4421), BigInt(4422), BigInt(4423), BigInt(4424), BigInt(4425), BigInt(443), BigInt(4431), BigInt(4438), BigInt(444), BigInt(445), BigInt(4452), BigInt(4455), BigInt(44551), BigInt(44558), BigInt(4456), BigInt(44562), BigInt(44563), BigInt(44566), BigInt(44567), BigInt(44568), BigInt(4457), BigInt(44571), BigInt(44578), BigInt(4458), BigInt(44581), BigInt(44582), BigInt(44583), BigInt(44584), BigInt(44586), BigInt(44587), BigInt(446), BigInt(447), BigInt(448), BigInt(4482), BigInt(4486), BigInt(4487), BigInt(449), BigInt(45), BigInt(451), BigInt(455), BigInt(4551), BigInt(4558), BigInt(456), BigInt(4561), BigInt(45611), BigInt(45615), BigInt(4562), BigInt(45621), BigInt(45625), BigInt(4563), BigInt(4564), BigInt(4566), BigInt(4567), BigInt(457), BigInt(458), BigInt(4581), BigInt(4588), BigInt(46), BigInt(462), BigInt(464), BigInt(465), BigInt(467), BigInt(468), BigInt(4686), BigInt(4687), BigInt(47), BigInt(471), BigInt(472), BigInt(473), BigInt(474), BigInt(4746), BigInt(4747), BigInt(475), BigInt(476), BigInt(4761), BigInt(4762), BigInt(4768), BigInt(477), BigInt(4771), BigInt(4772), BigInt(4778), BigInt(478), BigInt(47861), BigInt(47862), BigInt(47871), BigInt(47872), BigInt(48), BigInt(481), BigInt(4816), BigInt(486), BigInt(487), BigInt(4871), BigInt(488), BigInt(4886), BigInt(4887), BigInt(49), BigInt(491), BigInt(495), BigInt(4951), BigInt(4955), BigInt(4958), BigInt(496), BigInt(4962), BigInt(4965), BigInt(4967), BigInt(50), BigInt(501), BigInt(502), BigInt(5021), BigInt(5022), BigInt(503), BigInt(5031), BigInt(5035), BigInt(504), BigInt(505), BigInt(506), BigInt(5061), BigInt(5065), BigInt(507), BigInt(508), BigInt(5081), BigInt(5082), BigInt(5088), BigInt(509), BigInt(51), BigInt(511), BigInt(5111), BigInt(5112), BigInt(5113), BigInt(5114), BigInt(512), BigInt(5121), BigInt(5124), BigInt(514), BigInt(515), BigInt(516), BigInt(517), BigInt(518), BigInt(5181), BigInt(5188), BigInt(519), BigInt(5191), BigInt(5193), BigInt(5198), BigInt(52), BigInt(521), BigInt(522), BigInt(523), BigInt(53), BigInt(531), BigInt(5311), BigInt(5314), BigInt(532), BigInt(533), BigInt(54), BigInt(58), BigInt(59), BigInt(590), BigInt(5903), BigInt(5904), BigInt(5906), BigInt(5908), BigInt(60), BigInt(601), BigInt(6011), BigInt(6012), BigInt(6017), BigInt(602), BigInt(6021), BigInt(60211), BigInt(60212), BigInt(6022), BigInt(60221), BigInt(60222), BigInt(60223), BigInt(60224), BigInt(60225), BigInt(6026), BigInt(60261), BigInt(60265), BigInt(60267), BigInt(604), BigInt(605), BigInt(606), BigInt(6061), BigInt(6063), BigInt(6064), BigInt(6068), BigInt(607), BigInt(6071), BigInt(6072), BigInt(608), BigInt(609), BigInt(6091), BigInt(6092), BigInt(6094), BigInt(6095), BigInt(6096), BigInt(6097), BigInt(6098), BigInt(603), BigInt(6031), BigInt(6032), BigInt(6037), BigInt(61), BigInt(611), BigInt(612), BigInt(6122), BigInt(6125), BigInt(613), BigInt(6132), BigInt(6135), BigInt(6136), BigInt(614), BigInt(615), BigInt(6152), BigInt(6155), BigInt(6156), BigInt(616), BigInt(6161), BigInt(6162), BigInt(6163), BigInt(61636), BigInt(61637), BigInt(61638), BigInt(6164), BigInt(6165), BigInt(617), BigInt(618), BigInt(6181), BigInt(6183), BigInt(6185), BigInt(619), BigInt(62), BigInt(621), BigInt(6211), BigInt(6214), BigInt(622), BigInt(6221), BigInt(6222), BigInt(6224), BigInt(6225), BigInt(6226), BigInt(6227), BigInt(6228), BigInt(623), BigInt(6231), BigInt(6232), BigInt(6233), BigInt(6234), BigInt(6235), BigInt(6236), BigInt(6237), BigInt(6238), BigInt(624), BigInt(6241), BigInt(6242), BigInt(6243), BigInt(6244), BigInt(6247), BigInt(6248), BigInt(625), BigInt(6251), BigInt(6255), BigInt(6256), BigInt(6257), BigInt(626), BigInt(627), BigInt(6271), BigInt(6272), BigInt(6275), BigInt(6276), BigInt(6278), BigInt(628), BigInt(6281), BigInt(6284), BigInt(629), BigInt(63), BigInt(631), BigInt(6311), BigInt(6312), BigInt(6313), BigInt(6314), BigInt(6318), BigInt(633), BigInt(6331), BigInt(6332), BigInt(6333), BigInt(6334), BigInt(6335), BigInt(6338), BigInt(635), BigInt(6351), BigInt(63511), BigInt(63512), BigInt(63513), BigInt(63514), BigInt(6352), BigInt(6353), BigInt(6354), BigInt(63541), BigInt(6358), BigInt(637), BigInt(6371), BigInt(6372), BigInt(6374), BigInt(6378), BigInt(64), BigInt(641), BigInt(6411), BigInt(6412), BigInt(6413), BigInt(6414), BigInt(6415), BigInt(644), BigInt(645), BigInt(6451), BigInt(6452), BigInt(6453), BigInt(6454), BigInt(6458), BigInt(646), BigInt(647), BigInt(6471), BigInt(6472), BigInt(6473), BigInt(6474), BigInt(6475), BigInt(648), BigInt(65), BigInt(651), BigInt(6511), BigInt(6516), BigInt(6518), BigInt(653), BigInt(654), BigInt(6541), BigInt(6544), BigInt(655), BigInt(6551), BigInt(6555), BigInt(656), BigInt(658), BigInt(66), BigInt(661), BigInt(6611), BigInt(66116), BigInt(66117), BigInt(6612), BigInt(6615), BigInt(6616), BigInt(6617), BigInt(6618), BigInt(66181), BigInt(66188), BigInt(664), BigInt(665), BigInt(666), BigInt(667), BigInt(668), BigInt(67), BigInt(671), BigInt(6711), BigInt(6712), BigInt(6713), BigInt(6714), BigInt(6715), BigInt(6717), BigInt(6718), BigInt(672), BigInt(674), BigInt(6741), BigInt(6742), BigInt(675), BigInt(6751), BigInt(6752), BigInt(6756), BigInt(6758), BigInt(678), BigInt(6781), BigInt(6782), BigInt(6783), BigInt(6788), BigInt(68), BigInt(681), BigInt(6811), BigInt(68111), BigInt(68112), BigInt(6812), BigInt(6815), BigInt(6816), BigInt(68161), BigInt(68162), BigInt(6817), BigInt(68173), BigInt(68174), BigInt(686), BigInt(6861), BigInt(6865), BigInt(6866), BigInt(68662), BigInt(68665), BigInt(6868), BigInt(687), BigInt(6871), BigInt(6872), BigInt(68725), BigInt(6873), BigInt(6874), BigInt(6875), BigInt(6876), BigInt(69), BigInt(691), BigInt(695), BigInt(6951), BigInt(6952), BigInt(6954), BigInt(696), BigInt(698), BigInt(6981), BigInt(6989), BigInt(699), BigInt(70), BigInt(701), BigInt(7011), BigInt(7012), BigInt(702), BigInt(703), BigInt(704), BigInt(7041), BigInt(7042), BigInt(705), BigInt(706), BigInt(707), BigInt(7071), BigInt(7072), BigInt(708), BigInt(7081), BigInt(7082), BigInt(7083), BigInt(7084), BigInt(7085), BigInt(7086), BigInt(7087), BigInt(7088), BigInt(709), BigInt(7091), BigInt(7092), BigInt(7094), BigInt(7095), BigInt(7096), BigInt(7097), BigInt(7098), BigInt(71), BigInt(713), BigInt(7133), BigInt(71331), BigInt(71335), BigInt(7134), BigInt(71341), BigInt(71345), BigInt(7135), BigInt(71351), BigInt(71355), BigInt(71358), BigInt(72), BigInt(721), BigInt(722), BigInt(74), BigInt(75), BigInt(751), BigInt(7511), BigInt(7516), BigInt(7518), BigInt(752), BigInt(753), BigInt(754), BigInt(755), BigInt(7551), BigInt(7555), BigInt(756), BigInt(758), BigInt(76), BigInt(761), BigInt(7611), BigInt(7612), BigInt(7616), BigInt(7617), BigInt(762), BigInt(7621), BigInt(7626), BigInt(7627), BigInt(763), BigInt(7631), BigInt(7638), BigInt(764), BigInt(765), BigInt(766), BigInt(767), BigInt(768), BigInt(77), BigInt(771), BigInt(7711), BigInt(7713), BigInt(7714), BigInt(7715), BigInt(7717), BigInt(7718), BigInt(772), BigInt(774), BigInt(7741), BigInt(7742), BigInt(775), BigInt(7751), BigInt(7752), BigInt(7756), BigInt(7758), BigInt(777), BigInt(778), BigInt(7781), BigInt(7782), BigInt(7783), BigInt(7788), BigInt(78), BigInt(781), BigInt(7811), BigInt(78111), BigInt(78112), BigInt(7815), BigInt(7816), BigInt(78161), BigInt(78162), BigInt(7817), BigInt(78173), BigInt(78174), BigInt(786), BigInt(7865), BigInt(7866), BigInt(78662), BigInt(78665), BigInt(787), BigInt(7872), BigInt(78725), BigInt(78726), BigInt(78727), BigInt(7873), BigInt(7874), BigInt(7875), BigInt(7876), BigInt(79), BigInt(791), BigInt(796), BigInt(797)], loc[46]] as const);
+    comptes__2 = R.present([[BigInt(10), BigInt(101), BigInt(1011), BigInt(1012), BigInt(1013), BigInt(10131), BigInt(10132), BigInt(1018), BigInt(102), BigInt(104), BigInt(1041), BigInt(1042), BigInt(1043), BigInt(1044), BigInt(1045), BigInt(105), BigInt(1051), BigInt(1052), BigInt(1053), BigInt(1055), BigInt(1057), BigInt(1058), BigInt(106), BigInt(1061), BigInt(10611), BigInt(10612), BigInt(1062), BigInt(1063), BigInt(1064), BigInt(10641), BigInt(10643), BigInt(10648), BigInt(1068), BigInt(10681), BigInt(10688), BigInt(107), BigInt(108), BigInt(109), BigInt(11), BigInt(110), BigInt(119), BigInt(12), BigInt(120), BigInt(129), BigInt(13), BigInt(131), BigInt(1311), BigInt(1312), BigInt(1313), BigInt(1314), BigInt(1315), BigInt(1316), BigInt(1317), BigInt(1318), BigInt(138), BigInt(139), BigInt(1391), BigInt(13911), BigInt(13912), BigInt(13913), BigInt(13914), BigInt(13915), BigInt(13916), BigInt(13917), BigInt(13918), BigInt(1398), BigInt(14), BigInt(142), BigInt(1423), BigInt(1424), BigInt(143), BigInt(1431), BigInt(1432), BigInt(144), BigInt(145), BigInt(146), BigInt(147), BigInt(148), BigInt(15), BigInt(151), BigInt(1511), BigInt(1512), BigInt(1513), BigInt(1514), BigInt(1515), BigInt(1516), BigInt(1518), BigInt(153), BigInt(154), BigInt(155), BigInt(156), BigInt(157), BigInt(1572), BigInt(158), BigInt(1581), BigInt(16), BigInt(161), BigInt(162), BigInt(163), BigInt(164), BigInt(165), BigInt(1651), BigInt(1655), BigInt(166), BigInt(1661), BigInt(1662), BigInt(167), BigInt(1671), BigInt(1674), BigInt(1675), BigInt(168), BigInt(1681), BigInt(1685), BigInt(1687), BigInt(1688), BigInt(16881), BigInt(16883), BigInt(16884), BigInt(16885), BigInt(16886), BigInt(16887), BigInt(16888), BigInt(169), BigInt(17), BigInt(171), BigInt(174), BigInt(178), BigInt(1781), BigInt(1788), BigInt(18), BigInt(181), BigInt(186), BigInt(187), BigInt(188), BigInt(20), BigInt(201), BigInt(2011), BigInt(2012), BigInt(20121), BigInt(20122), BigInt(2013), BigInt(203), BigInt(205), BigInt(206), BigInt(207), BigInt(208), BigInt(2081), BigInt(21), BigInt(211), BigInt(2111), BigInt(2112), BigInt(2113), BigInt(2114), BigInt(2115), BigInt(21151), BigInt(21155), BigInt(21158), BigInt(211581), BigInt(211588), BigInt(2116), BigInt(212), BigInt(213), BigInt(2131), BigInt(21311), BigInt(21315), BigInt(21318), BigInt(213181), BigInt(213188), BigInt(2135), BigInt(21351), BigInt(21355), BigInt(21358), BigInt(213581), BigInt(213588), BigInt(2138), BigInt(21381), BigInt(21382), BigInt(21383), BigInt(21384), BigInt(21385), BigInt(214), BigInt(215), BigInt(2151), BigInt(21511), BigInt(21514), BigInt(2153), BigInt(21531), BigInt(21534), BigInt(2154), BigInt(2155), BigInt(2157), BigInt(218), BigInt(2181), BigInt(2182), BigInt(2183), BigInt(2184), BigInt(2185), BigInt(2186), BigInt(2187), BigInt(22), BigInt(23), BigInt(231), BigInt(2312), BigInt(2313), BigInt(2315), BigInt(2318), BigInt(232), BigInt(237), BigInt(238), BigInt(2382), BigInt(2383), BigInt(2385), BigInt(2388), BigInt(25), BigInt(26), BigInt(261), BigInt(2611), BigInt(2618), BigInt(266), BigInt(2661), BigInt(267), BigInt(2671), BigInt(2674), BigInt(2675), BigInt(2676), BigInt(2677), BigInt(2678), BigInt(268), BigInt(2681), BigInt(2688), BigInt(269), BigInt(27), BigInt(271), BigInt(2711), BigInt(2718), BigInt(272), BigInt(2721), BigInt(2722), BigInt(273), BigInt(274), BigInt(2741), BigInt(2742), BigInt(2743), BigInt(2748), BigInt(275), BigInt(2751), BigInt(2755), BigInt(276), BigInt(2761), BigInt(2768), BigInt(27682), BigInt(27684), BigInt(27685), BigInt(27688), BigInt(277), BigInt(2771), BigInt(2772), BigInt(278), BigInt(279), BigInt(28), BigInt(280), BigInt(2801), BigInt(2803), BigInt(2805), BigInt(2807), BigInt(2808), BigInt(28081), BigInt(281), BigInt(2812), BigInt(2813), BigInt(2814), BigInt(2815), BigInt(2818), BigInt(28187), BigInt(282), BigInt(29), BigInt(290), BigInt(2905), BigInt(2906), BigInt(2907), BigInt(2908), BigInt(29081), BigInt(291), BigInt(29187), BigInt(292), BigInt(293), BigInt(2931), BigInt(2932), BigInt(296), BigInt(2961), BigInt(2966), BigInt(2967), BigInt(2968), BigInt(297), BigInt(2971), BigInt(2972), BigInt(2973), BigInt(2974), BigInt(2975), BigInt(2976), BigInt(29787), BigInt(31), BigInt(311), BigInt(312), BigInt(317), BigInt(32), BigInt(321), BigInt(3211), BigInt(3212), BigInt(322), BigInt(3221), BigInt(3222), BigInt(3223), BigInt(3224), BigInt(3225), BigInt(326), BigInt(3261), BigInt(3265), BigInt(3267), BigInt(33), BigInt(331), BigInt(3311), BigInt(3312), BigInt(335), BigInt(3351), BigInt(3352), BigInt(34), BigInt(341), BigInt(3411), BigInt(3412), BigInt(345), BigInt(3451), BigInt(3452), BigInt(35), BigInt(351), BigInt(3511), BigInt(3512), BigInt(355), BigInt(3551), BigInt(3552), BigInt(358), BigInt(3581), BigInt(3585), BigInt(3586), BigInt(36), BigInt(37), BigInt(371), BigInt(372), BigInt(38), BigInt(39), BigInt(391), BigInt(3911), BigInt(3912), BigInt(3917), BigInt(392), BigInt(3921), BigInt(3922), BigInt(3926), BigInt(393), BigInt(3931), BigInt(3935), BigInt(394), BigInt(3941), BigInt(3945), BigInt(395), BigInt(3951), BigInt(3955), BigInt(397), BigInt(3971), BigInt(3972), BigInt(40), BigInt(400), BigInt(401), BigInt(4011), BigInt(4017), BigInt(403), BigInt(404), BigInt(4041), BigInt(4047), BigInt(405), BigInt(408), BigInt(4081), BigInt(4084), BigInt(4088), BigInt(409), BigInt(4091), BigInt(4096), BigInt(4097), BigInt(40971), BigInt(40974), BigInt(4098), BigInt(41), BigInt(410), BigInt(411), BigInt(4111), BigInt(4117), BigInt(413), BigInt(416), BigInt(418), BigInt(4181), BigInt(4188), BigInt(419), BigInt(4191), BigInt(4196), BigInt(4197), BigInt(4198), BigInt(42), BigInt(421), BigInt(422), BigInt(424), BigInt(4246), BigInt(4248), BigInt(425), BigInt(426), BigInt(427), BigInt(428), BigInt(4282), BigInt(4284), BigInt(4286), BigInt(4287), BigInt(43), BigInt(431), BigInt(437), BigInt(438), BigInt(4382), BigInt(4386), BigInt(4387), BigInt(44), BigInt(441), BigInt(4411), BigInt(4417), BigInt(4418), BigInt(4419), BigInt(442), BigInt(4421), BigInt(4422), BigInt(4423), BigInt(4424), BigInt(4425), BigInt(443), BigInt(4431), BigInt(4438), BigInt(444), BigInt(445), BigInt(4452), BigInt(4455), BigInt(44551), BigInt(44558), BigInt(4456), BigInt(44562), BigInt(44563), BigInt(44566), BigInt(44567), BigInt(44568), BigInt(4457), BigInt(44571), BigInt(44578), BigInt(4458), BigInt(44581), BigInt(44582), BigInt(44583), BigInt(44584), BigInt(44586), BigInt(44587), BigInt(446), BigInt(447), BigInt(448), BigInt(4482), BigInt(4486), BigInt(4487), BigInt(449), BigInt(45), BigInt(451), BigInt(455), BigInt(4551), BigInt(4558), BigInt(456), BigInt(4561), BigInt(45611), BigInt(45615), BigInt(4562), BigInt(45621), BigInt(45625), BigInt(4563), BigInt(4564), BigInt(4566), BigInt(4567), BigInt(457), BigInt(458), BigInt(4581), BigInt(4588), BigInt(46), BigInt(462), BigInt(464), BigInt(465), BigInt(467), BigInt(468), BigInt(4686), BigInt(4687), BigInt(47), BigInt(471), BigInt(472), BigInt(473), BigInt(474), BigInt(4746), BigInt(4747), BigInt(475), BigInt(476), BigInt(4761), BigInt(4762), BigInt(4768), BigInt(477), BigInt(4771), BigInt(4772), BigInt(4778), BigInt(478), BigInt(47861), BigInt(47862), BigInt(47871), BigInt(47872), BigInt(48), BigInt(481), BigInt(4816), BigInt(486), BigInt(487), BigInt(4871), BigInt(488), BigInt(4886), BigInt(4887), BigInt(49), BigInt(491), BigInt(495), BigInt(4951), BigInt(4955), BigInt(4958), BigInt(496), BigInt(4962), BigInt(4965), BigInt(4967), BigInt(50), BigInt(501), BigInt(502), BigInt(5021), BigInt(5022), BigInt(503), BigInt(5031), BigInt(5035), BigInt(504), BigInt(505), BigInt(506), BigInt(5061), BigInt(5065), BigInt(507), BigInt(508), BigInt(5081), BigInt(5082), BigInt(5088), BigInt(509), BigInt(51), BigInt(511), BigInt(5111), BigInt(5112), BigInt(5113), BigInt(5114), BigInt(512), BigInt(5121), BigInt(5124), BigInt(514), BigInt(515), BigInt(516), BigInt(517), BigInt(518), BigInt(5181), BigInt(5188), BigInt(519), BigInt(5191), BigInt(5193), BigInt(5198), BigInt(52), BigInt(521), BigInt(522), BigInt(523), BigInt(53), BigInt(531), BigInt(5311), BigInt(5314), BigInt(532), BigInt(533), BigInt(54), BigInt(58), BigInt(59), BigInt(590), BigInt(5903), BigInt(5904), BigInt(5906), BigInt(5908), BigInt(60), BigInt(601), BigInt(6011), BigInt(6012), BigInt(6017), BigInt(602), BigInt(6021), BigInt(60211), BigInt(60212), BigInt(6022), BigInt(60221), BigInt(60222), BigInt(60223), BigInt(60224), BigInt(60225), BigInt(6026), BigInt(60261), BigInt(60265), BigInt(60267), BigInt(604), BigInt(605), BigInt(606), BigInt(6061), BigInt(6063), BigInt(6064), BigInt(6068), BigInt(607), BigInt(6071), BigInt(6072), BigInt(608), BigInt(609), BigInt(6091), BigInt(6092), BigInt(6094), BigInt(6095), BigInt(6096), BigInt(6097), BigInt(6098), BigInt(603), BigInt(6031), BigInt(6032), BigInt(6037), BigInt(61), BigInt(611), BigInt(612), BigInt(6122), BigInt(6125), BigInt(613), BigInt(6132), BigInt(6135), BigInt(6136), BigInt(614), BigInt(615), BigInt(6152), BigInt(6155), BigInt(6156), BigInt(616), BigInt(6161), BigInt(6162), BigInt(6163), BigInt(61636), BigInt(61637), BigInt(61638), BigInt(6164), BigInt(6165), BigInt(617), BigInt(618), BigInt(6181), BigInt(6183), BigInt(6185), BigInt(619), BigInt(62), BigInt(621), BigInt(6211), BigInt(6214), BigInt(622), BigInt(6221), BigInt(6222), BigInt(6224), BigInt(6225), BigInt(6226), BigInt(6227), BigInt(6228), BigInt(623), BigInt(6231), BigInt(6232), BigInt(6233), BigInt(6234), BigInt(6235), BigInt(6236), BigInt(6237), BigInt(6238), BigInt(624), BigInt(6241), BigInt(6242), BigInt(6243), BigInt(6244), BigInt(6247), BigInt(6248), BigInt(625), BigInt(6251), BigInt(6255), BigInt(6256), BigInt(6257), BigInt(626), BigInt(627), BigInt(6271), BigInt(6272), BigInt(6275), BigInt(6276), BigInt(6278), BigInt(628), BigInt(6281), BigInt(6284), BigInt(629), BigInt(63), BigInt(631), BigInt(6311), BigInt(6312), BigInt(6313), BigInt(6314), BigInt(6318), BigInt(633), BigInt(6331), BigInt(6332), BigInt(6333), BigInt(6334), BigInt(6335), BigInt(6338), BigInt(635), BigInt(6351), BigInt(63511), BigInt(63512), BigInt(63513), BigInt(63514), BigInt(6352), BigInt(6353), BigInt(6354), BigInt(63541), BigInt(6358), BigInt(637), BigInt(6371), BigInt(6372), BigInt(6374), BigInt(6378), BigInt(64), BigInt(641), BigInt(6411), BigInt(6412), BigInt(6413), BigInt(6414), BigInt(6415), BigInt(644), BigInt(645), BigInt(6451), BigInt(6452), BigInt(6453), BigInt(6454), BigInt(6458), BigInt(646), BigInt(647), BigInt(6471), BigInt(6472), BigInt(6473), BigInt(6474), BigInt(6475), BigInt(648), BigInt(65), BigInt(651), BigInt(6511), BigInt(6516), BigInt(6518), BigInt(653), BigInt(654), BigInt(6541), BigInt(6544), BigInt(655), BigInt(6551), BigInt(6555), BigInt(656), BigInt(658), BigInt(66), BigInt(661), BigInt(6611), BigInt(66116), BigInt(66117), BigInt(6612), BigInt(6615), BigInt(6616), BigInt(6617), BigInt(6618), BigInt(66181), BigInt(66188), BigInt(664), BigInt(665), BigInt(666), BigInt(667), BigInt(668), BigInt(67), BigInt(671), BigInt(6711), BigInt(6712), BigInt(6713), BigInt(6714), BigInt(6715), BigInt(6717), BigInt(6718), BigInt(672), BigInt(674), BigInt(6741), BigInt(6742), BigInt(675), BigInt(6751), BigInt(6752), BigInt(6756), BigInt(6758), BigInt(678), BigInt(6781), BigInt(6782), BigInt(6783), BigInt(6788), BigInt(68), BigInt(681), BigInt(6811), BigInt(68111), BigInt(68112), BigInt(6812), BigInt(6815), BigInt(6816), BigInt(68161), BigInt(68162), BigInt(6817), BigInt(68173), BigInt(68174), BigInt(686), BigInt(6861), BigInt(6865), BigInt(6866), BigInt(68662), BigInt(68665), BigInt(6868), BigInt(687), BigInt(6871), BigInt(6872), BigInt(68725), BigInt(6873), BigInt(6874), BigInt(6875), BigInt(6876), BigInt(69), BigInt(691), BigInt(695), BigInt(6951), BigInt(6952), BigInt(6954), BigInt(696), BigInt(698), BigInt(6981), BigInt(6989), BigInt(699), BigInt(70), BigInt(701), BigInt(7011), BigInt(7012), BigInt(702), BigInt(703), BigInt(704), BigInt(7041), BigInt(7042), BigInt(705), BigInt(706), BigInt(707), BigInt(7071), BigInt(7072), BigInt(708), BigInt(7081), BigInt(7082), BigInt(7083), BigInt(7084), BigInt(7085), BigInt(7086), BigInt(7087), BigInt(7088), BigInt(709), BigInt(7091), BigInt(7092), BigInt(7094), BigInt(7095), BigInt(7096), BigInt(7097), BigInt(7098), BigInt(71), BigInt(713), BigInt(7133), BigInt(71331), BigInt(71335), BigInt(7134), BigInt(71341), BigInt(71345), BigInt(7135), BigInt(71351), BigInt(71355), BigInt(71358), BigInt(72), BigInt(721), BigInt(722), BigInt(74), BigInt(75), BigInt(751), BigInt(7511), BigInt(7516), BigInt(7518), BigInt(752), BigInt(753), BigInt(754), BigInt(755), BigInt(7551), BigInt(7555), BigInt(756), BigInt(758), BigInt(76), BigInt(761), BigInt(7611), BigInt(7612), BigInt(7616), BigInt(7617), BigInt(762), BigInt(7621), BigInt(7626), BigInt(7627), BigInt(763), BigInt(7631), BigInt(7638), BigInt(764), BigInt(765), BigInt(766), BigInt(767), BigInt(768), BigInt(77), BigInt(771), BigInt(7711), BigInt(7713), BigInt(7714), BigInt(7715), BigInt(7717), BigInt(7718), BigInt(772), BigInt(774), BigInt(7741), BigInt(7742), BigInt(775), BigInt(7751), BigInt(7752), BigInt(7756), BigInt(7758), BigInt(777), BigInt(778), BigInt(7781), BigInt(7782), BigInt(7783), BigInt(7788), BigInt(78), BigInt(781), BigInt(7811), BigInt(78111), BigInt(78112), BigInt(7815), BigInt(7816), BigInt(78161), BigInt(78162), BigInt(7817), BigInt(78173), BigInt(78174), BigInt(786), BigInt(7865), BigInt(7866), BigInt(78662), BigInt(78665), BigInt(787), BigInt(7872), BigInt(78725), BigInt(78726), BigInt(78727), BigInt(7873), BigInt(7874), BigInt(7875), BigInt(7876), BigInt(79), BigInt(791), BigInt(796), BigInt(797)], loc[62]] as const);
   } else {
      comptes__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[63]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -604,15 +693,15 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
     comptes3 = true;
   }
   if (comptes3) {
-    comptes__3 = R.present([[BigInt(10), BigInt(101), BigInt(1011), BigInt(1012), BigInt(1013), BigInt(10131), BigInt(10132), BigInt(1018), BigInt(102), BigInt(104), BigInt(1041), BigInt(1042), BigInt(1043), BigInt(1044), BigInt(1045), BigInt(105), BigInt(1051), BigInt(1052), BigInt(1053), BigInt(1055), BigInt(1057), BigInt(1058), BigInt(106), BigInt(1061), BigInt(10611), BigInt(10612), BigInt(1062), BigInt(1063), BigInt(1064), BigInt(10641), BigInt(10643), BigInt(10648), BigInt(1068), BigInt(10681), BigInt(10688), BigInt(107), BigInt(108), BigInt(109), BigInt(11), BigInt(110), BigInt(119), BigInt(12), BigInt(120), BigInt(129), BigInt(13), BigInt(131), BigInt(1311), BigInt(1312), BigInt(1313), BigInt(1314), BigInt(1315), BigInt(1316), BigInt(1317), BigInt(1318), BigInt(138), BigInt(139), BigInt(1391), BigInt(13911), BigInt(13912), BigInt(13913), BigInt(13914), BigInt(13915), BigInt(13916), BigInt(13917), BigInt(13918), BigInt(1398), BigInt(14), BigInt(142), BigInt(1423), BigInt(1424), BigInt(143), BigInt(1431), BigInt(1432), BigInt(144), BigInt(145), BigInt(146), BigInt(147), BigInt(148), BigInt(15), BigInt(151), BigInt(1511), BigInt(1512), BigInt(1513), BigInt(1514), BigInt(1515), BigInt(1516), BigInt(1518), BigInt(153), BigInt(154), BigInt(155), BigInt(156), BigInt(157), BigInt(1572), BigInt(158), BigInt(1581), BigInt(16), BigInt(161), BigInt(162), BigInt(163), BigInt(164), BigInt(165), BigInt(1651), BigInt(1655), BigInt(166), BigInt(1661), BigInt(1662), BigInt(167), BigInt(1671), BigInt(1674), BigInt(1675), BigInt(168), BigInt(1681), BigInt(1685), BigInt(1687), BigInt(1688), BigInt(16881), BigInt(16883), BigInt(16884), BigInt(16885), BigInt(16886), BigInt(16887), BigInt(16888), BigInt(169), BigInt(17), BigInt(171), BigInt(174), BigInt(178), BigInt(1781), BigInt(1788), BigInt(18), BigInt(181), BigInt(186), BigInt(187), BigInt(188), BigInt(20), BigInt(201), BigInt(2011), BigInt(2012), BigInt(20121), BigInt(20122), BigInt(2013), BigInt(203), BigInt(205), BigInt(206), BigInt(207), BigInt(208), BigInt(2081), BigInt(21), BigInt(211), BigInt(2111), BigInt(2112), BigInt(2113), BigInt(2114), BigInt(2115), BigInt(21151), BigInt(21155), BigInt(21158), BigInt(211581), BigInt(211588), BigInt(2116), BigInt(212), BigInt(213), BigInt(2131), BigInt(21311), BigInt(21315), BigInt(21318), BigInt(213181), BigInt(213188), BigInt(2135), BigInt(21351), BigInt(21355), BigInt(21358), BigInt(213581), BigInt(213588), BigInt(2138), BigInt(21381), BigInt(21382), BigInt(21383), BigInt(21384), BigInt(21385), BigInt(214), BigInt(215), BigInt(2151), BigInt(21511), BigInt(21514), BigInt(2153), BigInt(21531), BigInt(21534), BigInt(2154), BigInt(2155), BigInt(2157), BigInt(218), BigInt(2181), BigInt(2182), BigInt(2183), BigInt(2184), BigInt(2185), BigInt(2186), BigInt(2187), BigInt(22), BigInt(23), BigInt(231), BigInt(2312), BigInt(2313), BigInt(2315), BigInt(2318), BigInt(232), BigInt(237), BigInt(238), BigInt(2382), BigInt(2383), BigInt(2385), BigInt(2388), BigInt(25), BigInt(26), BigInt(261), BigInt(2611), BigInt(2618), BigInt(266), BigInt(2661), BigInt(267), BigInt(2671), BigInt(2674), BigInt(2675), BigInt(2676), BigInt(2677), BigInt(2678), BigInt(268), BigInt(2681), BigInt(2688), BigInt(269), BigInt(27), BigInt(271), BigInt(2711), BigInt(2718), BigInt(272), BigInt(2721), BigInt(2722), BigInt(273), BigInt(274), BigInt(2741), BigInt(2742), BigInt(2743), BigInt(2748), BigInt(275), BigInt(2751), BigInt(2755), BigInt(276), BigInt(2761), BigInt(2768), BigInt(27682), BigInt(27684), BigInt(27685), BigInt(27688), BigInt(277), BigInt(2771), BigInt(2772), BigInt(278), BigInt(279), BigInt(28), BigInt(280), BigInt(2801), BigInt(2803), BigInt(2805), BigInt(2807), BigInt(2808), BigInt(28081), BigInt(281), BigInt(2812), BigInt(2813), BigInt(2814), BigInt(2815), BigInt(2818), BigInt(28187), BigInt(282), BigInt(29), BigInt(290), BigInt(2905), BigInt(2906), BigInt(2907), BigInt(2908), BigInt(29081), BigInt(291), BigInt(29187), BigInt(292), BigInt(293), BigInt(2931), BigInt(2932), BigInt(296), BigInt(2961), BigInt(2966), BigInt(2967), BigInt(2968), BigInt(297), BigInt(2971), BigInt(2972), BigInt(2973), BigInt(2974), BigInt(2975), BigInt(2976), BigInt(29787), BigInt(31), BigInt(311), BigInt(312), BigInt(317), BigInt(32), BigInt(321), BigInt(3211), BigInt(3212), BigInt(322), BigInt(3221), BigInt(3222), BigInt(3223), BigInt(3224), BigInt(3225), BigInt(326), BigInt(3261), BigInt(3265), BigInt(3267), BigInt(33), BigInt(331), BigInt(3311), BigInt(3312), BigInt(335), BigInt(3351), BigInt(3352), BigInt(34), BigInt(341), BigInt(3411), BigInt(3412), BigInt(345), BigInt(3451), BigInt(3452), BigInt(35), BigInt(351), BigInt(3511), BigInt(3512), BigInt(355), BigInt(3551), BigInt(3552), BigInt(358), BigInt(3581), BigInt(3585), BigInt(3586), BigInt(36), BigInt(37), BigInt(371), BigInt(372), BigInt(38), BigInt(39), BigInt(391), BigInt(3911), BigInt(3912), BigInt(3917), BigInt(392), BigInt(3921), BigInt(3922), BigInt(3926), BigInt(393), BigInt(3931), BigInt(3935), BigInt(394), BigInt(3941), BigInt(3945), BigInt(395), BigInt(3951), BigInt(3955), BigInt(397), BigInt(3971), BigInt(3972), BigInt(40), BigInt(400), BigInt(401), BigInt(4011), BigInt(4017), BigInt(403), BigInt(404), BigInt(4041), BigInt(4047), BigInt(405), BigInt(408), BigInt(4081), BigInt(4084), BigInt(4088), BigInt(409), BigInt(4091), BigInt(4096), BigInt(4097), BigInt(40971), BigInt(40974), BigInt(4098), BigInt(41), BigInt(410), BigInt(411), BigInt(4111), BigInt(4117), BigInt(413), BigInt(416), BigInt(418), BigInt(4181), BigInt(4188), BigInt(419), BigInt(4191), BigInt(4196), BigInt(4197), BigInt(4198), BigInt(42), BigInt(421), BigInt(422), BigInt(424), BigInt(4246), BigInt(4248), BigInt(425), BigInt(426), BigInt(427), BigInt(428), BigInt(4282), BigInt(4284), BigInt(4286), BigInt(4287), BigInt(43), BigInt(431), BigInt(437), BigInt(438), BigInt(4382), BigInt(4386), BigInt(4387), BigInt(44), BigInt(441), BigInt(4411), BigInt(4417), BigInt(4418), BigInt(4419), BigInt(442), BigInt(4421), BigInt(4422), BigInt(4423), BigInt(4424), BigInt(4425), BigInt(443), BigInt(4431), BigInt(4438), BigInt(444), BigInt(445), BigInt(4452), BigInt(4455), BigInt(44551), BigInt(44558), BigInt(4456), BigInt(44562), BigInt(44563), BigInt(44566), BigInt(44567), BigInt(44568), BigInt(4457), BigInt(44571), BigInt(44578), BigInt(4458), BigInt(44581), BigInt(44582), BigInt(44583), BigInt(44584), BigInt(44586), BigInt(44587), BigInt(446), BigInt(447), BigInt(448), BigInt(4482), BigInt(4486), BigInt(4487), BigInt(449), BigInt(45), BigInt(451), BigInt(455), BigInt(4551), BigInt(4558), BigInt(456), BigInt(4561), BigInt(45611), BigInt(45615), BigInt(4562), BigInt(45621), BigInt(45625), BigInt(4563), BigInt(4564), BigInt(4566), BigInt(4567), BigInt(457), BigInt(458), BigInt(4581), BigInt(4588), BigInt(46), BigInt(462), BigInt(464), BigInt(465), BigInt(467), BigInt(468), BigInt(4686), BigInt(4687), BigInt(47), BigInt(471), BigInt(472), BigInt(473), BigInt(474), BigInt(4746), BigInt(4747), BigInt(475), BigInt(476), BigInt(4761), BigInt(4762), BigInt(4768), BigInt(477), BigInt(4771), BigInt(4772), BigInt(4778), BigInt(478), BigInt(4786), BigInt(47861), BigInt(47862), BigInt(4787), BigInt(47871), BigInt(47872), BigInt(48), BigInt(481), BigInt(4816), BigInt(486), BigInt(487), BigInt(4871), BigInt(488), BigInt(4886), BigInt(4887), BigInt(49), BigInt(491), BigInt(495), BigInt(4951), BigInt(4955), BigInt(4958), BigInt(496), BigInt(4962), BigInt(4965), BigInt(4967), BigInt(50), BigInt(501), BigInt(502), BigInt(5021), BigInt(5022), BigInt(503), BigInt(5031), BigInt(5035), BigInt(504), BigInt(505), BigInt(506), BigInt(5061), BigInt(5065), BigInt(507), BigInt(508), BigInt(5081), BigInt(5082), BigInt(5088), BigInt(509), BigInt(51), BigInt(511), BigInt(5111), BigInt(5112), BigInt(5113), BigInt(5114), BigInt(512), BigInt(5121), BigInt(5124), BigInt(514), BigInt(515), BigInt(516), BigInt(517), BigInt(518), BigInt(5181), BigInt(5188), BigInt(519), BigInt(5191), BigInt(5193), BigInt(5198), BigInt(52), BigInt(521), BigInt(522), BigInt(523), BigInt(524), BigInt(53), BigInt(531), BigInt(5311), BigInt(5314), BigInt(532), BigInt(533), BigInt(54), BigInt(58), BigInt(59), BigInt(590), BigInt(5903), BigInt(5904), BigInt(5906), BigInt(5908), BigInt(60), BigInt(601), BigInt(6011), BigInt(6012), BigInt(6017), BigInt(602), BigInt(6021), BigInt(60211), BigInt(60212), BigInt(6022), BigInt(60221), BigInt(60222), BigInt(60223), BigInt(60224), BigInt(60225), BigInt(6026), BigInt(60261), BigInt(60265), BigInt(60267), BigInt(604), BigInt(605), BigInt(606), BigInt(6061), BigInt(6063), BigInt(6064), BigInt(6068), BigInt(607), BigInt(6071), BigInt(6072), BigInt(608), BigInt(609), BigInt(6091), BigInt(6092), BigInt(6094), BigInt(6095), BigInt(6096), BigInt(6097), BigInt(6098), BigInt(603), BigInt(6031), BigInt(6032), BigInt(6037), BigInt(61), BigInt(611), BigInt(612), BigInt(6122), BigInt(6125), BigInt(613), BigInt(6132), BigInt(6135), BigInt(6136), BigInt(614), BigInt(615), BigInt(6152), BigInt(6155), BigInt(6156), BigInt(616), BigInt(6161), BigInt(6162), BigInt(6163), BigInt(61636), BigInt(61637), BigInt(61638), BigInt(6164), BigInt(6165), BigInt(617), BigInt(618), BigInt(6181), BigInt(6183), BigInt(6185), BigInt(619), BigInt(62), BigInt(621), BigInt(6211), BigInt(6214), BigInt(622), BigInt(6221), BigInt(6222), BigInt(6224), BigInt(6225), BigInt(6226), BigInt(6227), BigInt(6228), BigInt(623), BigInt(6231), BigInt(6232), BigInt(6233), BigInt(6234), BigInt(6235), BigInt(6236), BigInt(6237), BigInt(6238), BigInt(624), BigInt(6241), BigInt(6242), BigInt(6243), BigInt(6244), BigInt(6247), BigInt(6248), BigInt(625), BigInt(6251), BigInt(6255), BigInt(6256), BigInt(6257), BigInt(626), BigInt(627), BigInt(6271), BigInt(6272), BigInt(6275), BigInt(6276), BigInt(6278), BigInt(628), BigInt(6281), BigInt(6284), BigInt(629), BigInt(63), BigInt(631), BigInt(6311), BigInt(6312), BigInt(6313), BigInt(6314), BigInt(6318), BigInt(633), BigInt(6331), BigInt(6332), BigInt(6333), BigInt(6334), BigInt(6335), BigInt(6338), BigInt(635), BigInt(6351), BigInt(63511), BigInt(63512), BigInt(63513), BigInt(63514), BigInt(6352), BigInt(6353), BigInt(6354), BigInt(63541), BigInt(6358), BigInt(637), BigInt(6371), BigInt(6372), BigInt(6374), BigInt(6378), BigInt(64), BigInt(641), BigInt(6411), BigInt(6412), BigInt(6413), BigInt(6414), BigInt(6415), BigInt(644), BigInt(645), BigInt(6451), BigInt(6452), BigInt(6453), BigInt(6454), BigInt(6458), BigInt(646), BigInt(647), BigInt(6471), BigInt(6472), BigInt(6473), BigInt(6474), BigInt(6475), BigInt(648), BigInt(65), BigInt(651), BigInt(6511), BigInt(6516), BigInt(6518), BigInt(653), BigInt(654), BigInt(6541), BigInt(6544), BigInt(655), BigInt(6551), BigInt(6555), BigInt(656), BigInt(658), BigInt(66), BigInt(661), BigInt(6611), BigInt(66116), BigInt(66117), BigInt(6612), BigInt(6615), BigInt(6616), BigInt(6617), BigInt(6618), BigInt(66181), BigInt(66188), BigInt(664), BigInt(665), BigInt(666), BigInt(667), BigInt(668), BigInt(67), BigInt(671), BigInt(6711), BigInt(6712), BigInt(6713), BigInt(6714), BigInt(6715), BigInt(6717), BigInt(6718), BigInt(672), BigInt(674), BigInt(6741), BigInt(6742), BigInt(675), BigInt(6751), BigInt(6752), BigInt(6756), BigInt(6758), BigInt(678), BigInt(6781), BigInt(6782), BigInt(6783), BigInt(6788), BigInt(68), BigInt(681), BigInt(6811), BigInt(68111), BigInt(68112), BigInt(6812), BigInt(6815), BigInt(6816), BigInt(68161), BigInt(68162), BigInt(6817), BigInt(68173), BigInt(68174), BigInt(686), BigInt(6861), BigInt(6865), BigInt(6866), BigInt(68662), BigInt(68665), BigInt(6868), BigInt(687), BigInt(6871), BigInt(6872), BigInt(68725), BigInt(6873), BigInt(6874), BigInt(6875), BigInt(6876), BigInt(69), BigInt(691), BigInt(695), BigInt(6951), BigInt(6952), BigInt(6954), BigInt(696), BigInt(698), BigInt(6981), BigInt(6989), BigInt(699), BigInt(70), BigInt(701), BigInt(7011), BigInt(7012), BigInt(702), BigInt(703), BigInt(704), BigInt(7041), BigInt(7042), BigInt(705), BigInt(706), BigInt(707), BigInt(7071), BigInt(7072), BigInt(708), BigInt(7081), BigInt(7082), BigInt(7083), BigInt(7084), BigInt(7085), BigInt(7086), BigInt(7087), BigInt(7088), BigInt(709), BigInt(7091), BigInt(7092), BigInt(7094), BigInt(7095), BigInt(7096), BigInt(7097), BigInt(7098), BigInt(71), BigInt(713), BigInt(7133), BigInt(71331), BigInt(71335), BigInt(7134), BigInt(71341), BigInt(71345), BigInt(7135), BigInt(71351), BigInt(71355), BigInt(71358), BigInt(72), BigInt(721), BigInt(722), BigInt(74), BigInt(75), BigInt(751), BigInt(7511), BigInt(7516), BigInt(7518), BigInt(752), BigInt(753), BigInt(754), BigInt(755), BigInt(7551), BigInt(7555), BigInt(756), BigInt(758), BigInt(76), BigInt(761), BigInt(7611), BigInt(7612), BigInt(7616), BigInt(7617), BigInt(762), BigInt(7621), BigInt(7626), BigInt(7627), BigInt(763), BigInt(7631), BigInt(7638), BigInt(764), BigInt(765), BigInt(766), BigInt(767), BigInt(768), BigInt(77), BigInt(771), BigInt(7711), BigInt(7713), BigInt(7714), BigInt(7715), BigInt(7717), BigInt(7718), BigInt(772), BigInt(774), BigInt(7741), BigInt(7742), BigInt(775), BigInt(7751), BigInt(7752), BigInt(7756), BigInt(7758), BigInt(777), BigInt(778), BigInt(7781), BigInt(7782), BigInt(7783), BigInt(7788), BigInt(78), BigInt(781), BigInt(7811), BigInt(78111), BigInt(78112), BigInt(7815), BigInt(7816), BigInt(78161), BigInt(78162), BigInt(7817), BigInt(78173), BigInt(78174), BigInt(786), BigInt(7865), BigInt(7866), BigInt(78662), BigInt(78665), BigInt(787), BigInt(7872), BigInt(78725), BigInt(78726), BigInt(78727), BigInt(7873), BigInt(7874), BigInt(7875), BigInt(7876), BigInt(79), BigInt(791), BigInt(796), BigInt(797)], loc[48]] as const);
+    comptes__3 = R.present([[BigInt(10), BigInt(101), BigInt(1011), BigInt(1012), BigInt(1013), BigInt(10131), BigInt(10132), BigInt(1018), BigInt(102), BigInt(104), BigInt(1041), BigInt(1042), BigInt(1043), BigInt(1044), BigInt(1045), BigInt(105), BigInt(1051), BigInt(1052), BigInt(1053), BigInt(1055), BigInt(1057), BigInt(1058), BigInt(106), BigInt(1061), BigInt(10611), BigInt(10612), BigInt(1062), BigInt(1063), BigInt(1064), BigInt(10641), BigInt(10643), BigInt(10648), BigInt(1068), BigInt(10681), BigInt(10688), BigInt(107), BigInt(108), BigInt(109), BigInt(11), BigInt(110), BigInt(119), BigInt(12), BigInt(120), BigInt(129), BigInt(13), BigInt(131), BigInt(1311), BigInt(1312), BigInt(1313), BigInt(1314), BigInt(1315), BigInt(1316), BigInt(1317), BigInt(1318), BigInt(138), BigInt(139), BigInt(1391), BigInt(13911), BigInt(13912), BigInt(13913), BigInt(13914), BigInt(13915), BigInt(13916), BigInt(13917), BigInt(13918), BigInt(1398), BigInt(14), BigInt(142), BigInt(1423), BigInt(1424), BigInt(143), BigInt(1431), BigInt(1432), BigInt(144), BigInt(145), BigInt(146), BigInt(147), BigInt(148), BigInt(15), BigInt(151), BigInt(1511), BigInt(1512), BigInt(1513), BigInt(1514), BigInt(1515), BigInt(1516), BigInt(1518), BigInt(153), BigInt(154), BigInt(155), BigInt(156), BigInt(157), BigInt(1572), BigInt(158), BigInt(1581), BigInt(16), BigInt(161), BigInt(162), BigInt(163), BigInt(164), BigInt(165), BigInt(1651), BigInt(1655), BigInt(166), BigInt(1661), BigInt(1662), BigInt(167), BigInt(1671), BigInt(1674), BigInt(1675), BigInt(168), BigInt(1681), BigInt(1685), BigInt(1687), BigInt(1688), BigInt(16881), BigInt(16883), BigInt(16884), BigInt(16885), BigInt(16886), BigInt(16887), BigInt(16888), BigInt(169), BigInt(17), BigInt(171), BigInt(174), BigInt(178), BigInt(1781), BigInt(1788), BigInt(18), BigInt(181), BigInt(186), BigInt(187), BigInt(188), BigInt(20), BigInt(201), BigInt(2011), BigInt(2012), BigInt(20121), BigInt(20122), BigInt(2013), BigInt(203), BigInt(205), BigInt(206), BigInt(207), BigInt(208), BigInt(2081), BigInt(21), BigInt(211), BigInt(2111), BigInt(2112), BigInt(2113), BigInt(2114), BigInt(2115), BigInt(21151), BigInt(21155), BigInt(21158), BigInt(211581), BigInt(211588), BigInt(2116), BigInt(212), BigInt(213), BigInt(2131), BigInt(21311), BigInt(21315), BigInt(21318), BigInt(213181), BigInt(213188), BigInt(2135), BigInt(21351), BigInt(21355), BigInt(21358), BigInt(213581), BigInt(213588), BigInt(2138), BigInt(21381), BigInt(21382), BigInt(21383), BigInt(21384), BigInt(21385), BigInt(214), BigInt(215), BigInt(2151), BigInt(21511), BigInt(21514), BigInt(2153), BigInt(21531), BigInt(21534), BigInt(2154), BigInt(2155), BigInt(2157), BigInt(218), BigInt(2181), BigInt(2182), BigInt(2183), BigInt(2184), BigInt(2185), BigInt(2186), BigInt(2187), BigInt(22), BigInt(23), BigInt(231), BigInt(2312), BigInt(2313), BigInt(2315), BigInt(2318), BigInt(232), BigInt(237), BigInt(238), BigInt(2382), BigInt(2383), BigInt(2385), BigInt(2388), BigInt(25), BigInt(26), BigInt(261), BigInt(2611), BigInt(2618), BigInt(266), BigInt(2661), BigInt(267), BigInt(2671), BigInt(2674), BigInt(2675), BigInt(2676), BigInt(2677), BigInt(2678), BigInt(268), BigInt(2681), BigInt(2688), BigInt(269), BigInt(27), BigInt(271), BigInt(2711), BigInt(2718), BigInt(272), BigInt(2721), BigInt(2722), BigInt(273), BigInt(274), BigInt(2741), BigInt(2742), BigInt(2743), BigInt(2748), BigInt(275), BigInt(2751), BigInt(2755), BigInt(276), BigInt(2761), BigInt(2768), BigInt(27682), BigInt(27684), BigInt(27685), BigInt(27688), BigInt(277), BigInt(2771), BigInt(2772), BigInt(278), BigInt(279), BigInt(28), BigInt(280), BigInt(2801), BigInt(2803), BigInt(2805), BigInt(2807), BigInt(2808), BigInt(28081), BigInt(281), BigInt(2812), BigInt(2813), BigInt(2814), BigInt(2815), BigInt(2818), BigInt(28187), BigInt(282), BigInt(29), BigInt(290), BigInt(2905), BigInt(2906), BigInt(2907), BigInt(2908), BigInt(29081), BigInt(291), BigInt(29187), BigInt(292), BigInt(293), BigInt(2931), BigInt(2932), BigInt(296), BigInt(2961), BigInt(2966), BigInt(2967), BigInt(2968), BigInt(297), BigInt(2971), BigInt(2972), BigInt(2973), BigInt(2974), BigInt(2975), BigInt(2976), BigInt(29787), BigInt(31), BigInt(311), BigInt(312), BigInt(317), BigInt(32), BigInt(321), BigInt(3211), BigInt(3212), BigInt(322), BigInt(3221), BigInt(3222), BigInt(3223), BigInt(3224), BigInt(3225), BigInt(326), BigInt(3261), BigInt(3265), BigInt(3267), BigInt(33), BigInt(331), BigInt(3311), BigInt(3312), BigInt(335), BigInt(3351), BigInt(3352), BigInt(34), BigInt(341), BigInt(3411), BigInt(3412), BigInt(345), BigInt(3451), BigInt(3452), BigInt(35), BigInt(351), BigInt(3511), BigInt(3512), BigInt(355), BigInt(3551), BigInt(3552), BigInt(358), BigInt(3581), BigInt(3585), BigInt(3586), BigInt(36), BigInt(37), BigInt(371), BigInt(372), BigInt(38), BigInt(39), BigInt(391), BigInt(3911), BigInt(3912), BigInt(3917), BigInt(392), BigInt(3921), BigInt(3922), BigInt(3926), BigInt(393), BigInt(3931), BigInt(3935), BigInt(394), BigInt(3941), BigInt(3945), BigInt(395), BigInt(3951), BigInt(3955), BigInt(397), BigInt(3971), BigInt(3972), BigInt(40), BigInt(400), BigInt(401), BigInt(4011), BigInt(4017), BigInt(403), BigInt(404), BigInt(4041), BigInt(4047), BigInt(405), BigInt(408), BigInt(4081), BigInt(4084), BigInt(4088), BigInt(409), BigInt(4091), BigInt(4096), BigInt(4097), BigInt(40971), BigInt(40974), BigInt(4098), BigInt(41), BigInt(410), BigInt(411), BigInt(4111), BigInt(4117), BigInt(413), BigInt(416), BigInt(418), BigInt(4181), BigInt(4188), BigInt(419), BigInt(4191), BigInt(4196), BigInt(4197), BigInt(4198), BigInt(42), BigInt(421), BigInt(422), BigInt(424), BigInt(4246), BigInt(4248), BigInt(425), BigInt(426), BigInt(427), BigInt(428), BigInt(4282), BigInt(4284), BigInt(4286), BigInt(4287), BigInt(43), BigInt(431), BigInt(437), BigInt(438), BigInt(4382), BigInt(4386), BigInt(4387), BigInt(44), BigInt(441), BigInt(4411), BigInt(4417), BigInt(4418), BigInt(4419), BigInt(442), BigInt(4421), BigInt(4422), BigInt(4423), BigInt(4424), BigInt(4425), BigInt(443), BigInt(4431), BigInt(4438), BigInt(444), BigInt(445), BigInt(4452), BigInt(4455), BigInt(44551), BigInt(44558), BigInt(4456), BigInt(44562), BigInt(44563), BigInt(44566), BigInt(44567), BigInt(44568), BigInt(4457), BigInt(44571), BigInt(44578), BigInt(4458), BigInt(44581), BigInt(44582), BigInt(44583), BigInt(44584), BigInt(44586), BigInt(44587), BigInt(446), BigInt(447), BigInt(448), BigInt(4482), BigInt(4486), BigInt(4487), BigInt(449), BigInt(45), BigInt(451), BigInt(455), BigInt(4551), BigInt(4558), BigInt(456), BigInt(4561), BigInt(45611), BigInt(45615), BigInt(4562), BigInt(45621), BigInt(45625), BigInt(4563), BigInt(4564), BigInt(4566), BigInt(4567), BigInt(457), BigInt(458), BigInt(4581), BigInt(4588), BigInt(46), BigInt(462), BigInt(464), BigInt(465), BigInt(467), BigInt(468), BigInt(4686), BigInt(4687), BigInt(47), BigInt(471), BigInt(472), BigInt(473), BigInt(474), BigInt(4746), BigInt(4747), BigInt(475), BigInt(476), BigInt(4761), BigInt(4762), BigInt(4768), BigInt(477), BigInt(4771), BigInt(4772), BigInt(4778), BigInt(478), BigInt(4786), BigInt(47861), BigInt(47862), BigInt(4787), BigInt(47871), BigInt(47872), BigInt(48), BigInt(481), BigInt(4816), BigInt(486), BigInt(487), BigInt(4871), BigInt(488), BigInt(4886), BigInt(4887), BigInt(49), BigInt(491), BigInt(495), BigInt(4951), BigInt(4955), BigInt(4958), BigInt(496), BigInt(4962), BigInt(4965), BigInt(4967), BigInt(50), BigInt(501), BigInt(502), BigInt(5021), BigInt(5022), BigInt(503), BigInt(5031), BigInt(5035), BigInt(504), BigInt(505), BigInt(506), BigInt(5061), BigInt(5065), BigInt(507), BigInt(508), BigInt(5081), BigInt(5082), BigInt(5088), BigInt(509), BigInt(51), BigInt(511), BigInt(5111), BigInt(5112), BigInt(5113), BigInt(5114), BigInt(512), BigInt(5121), BigInt(5124), BigInt(514), BigInt(515), BigInt(516), BigInt(517), BigInt(518), BigInt(5181), BigInt(5188), BigInt(519), BigInt(5191), BigInt(5193), BigInt(5198), BigInt(52), BigInt(521), BigInt(522), BigInt(523), BigInt(524), BigInt(53), BigInt(531), BigInt(5311), BigInt(5314), BigInt(532), BigInt(533), BigInt(54), BigInt(58), BigInt(59), BigInt(590), BigInt(5903), BigInt(5904), BigInt(5906), BigInt(5908), BigInt(60), BigInt(601), BigInt(6011), BigInt(6012), BigInt(6017), BigInt(602), BigInt(6021), BigInt(60211), BigInt(60212), BigInt(6022), BigInt(60221), BigInt(60222), BigInt(60223), BigInt(60224), BigInt(60225), BigInt(6026), BigInt(60261), BigInt(60265), BigInt(60267), BigInt(604), BigInt(605), BigInt(606), BigInt(6061), BigInt(6063), BigInt(6064), BigInt(6068), BigInt(607), BigInt(6071), BigInt(6072), BigInt(608), BigInt(609), BigInt(6091), BigInt(6092), BigInt(6094), BigInt(6095), BigInt(6096), BigInt(6097), BigInt(6098), BigInt(603), BigInt(6031), BigInt(6032), BigInt(6037), BigInt(61), BigInt(611), BigInt(612), BigInt(6122), BigInt(6125), BigInt(613), BigInt(6132), BigInt(6135), BigInt(6136), BigInt(614), BigInt(615), BigInt(6152), BigInt(6155), BigInt(6156), BigInt(616), BigInt(6161), BigInt(6162), BigInt(6163), BigInt(61636), BigInt(61637), BigInt(61638), BigInt(6164), BigInt(6165), BigInt(617), BigInt(618), BigInt(6181), BigInt(6183), BigInt(6185), BigInt(619), BigInt(62), BigInt(621), BigInt(6211), BigInt(6214), BigInt(622), BigInt(6221), BigInt(6222), BigInt(6224), BigInt(6225), BigInt(6226), BigInt(6227), BigInt(6228), BigInt(623), BigInt(6231), BigInt(6232), BigInt(6233), BigInt(6234), BigInt(6235), BigInt(6236), BigInt(6237), BigInt(6238), BigInt(624), BigInt(6241), BigInt(6242), BigInt(6243), BigInt(6244), BigInt(6247), BigInt(6248), BigInt(625), BigInt(6251), BigInt(6255), BigInt(6256), BigInt(6257), BigInt(626), BigInt(627), BigInt(6271), BigInt(6272), BigInt(6275), BigInt(6276), BigInt(6278), BigInt(628), BigInt(6281), BigInt(6284), BigInt(629), BigInt(63), BigInt(631), BigInt(6311), BigInt(6312), BigInt(6313), BigInt(6314), BigInt(6318), BigInt(633), BigInt(6331), BigInt(6332), BigInt(6333), BigInt(6334), BigInt(6335), BigInt(6338), BigInt(635), BigInt(6351), BigInt(63511), BigInt(63512), BigInt(63513), BigInt(63514), BigInt(6352), BigInt(6353), BigInt(6354), BigInt(63541), BigInt(6358), BigInt(637), BigInt(6371), BigInt(6372), BigInt(6374), BigInt(6378), BigInt(64), BigInt(641), BigInt(6411), BigInt(6412), BigInt(6413), BigInt(6414), BigInt(6415), BigInt(644), BigInt(645), BigInt(6451), BigInt(6452), BigInt(6453), BigInt(6454), BigInt(6458), BigInt(646), BigInt(647), BigInt(6471), BigInt(6472), BigInt(6473), BigInt(6474), BigInt(6475), BigInt(648), BigInt(65), BigInt(651), BigInt(6511), BigInt(6516), BigInt(6518), BigInt(653), BigInt(654), BigInt(6541), BigInt(6544), BigInt(655), BigInt(6551), BigInt(6555), BigInt(656), BigInt(658), BigInt(66), BigInt(661), BigInt(6611), BigInt(66116), BigInt(66117), BigInt(6612), BigInt(6615), BigInt(6616), BigInt(6617), BigInt(6618), BigInt(66181), BigInt(66188), BigInt(664), BigInt(665), BigInt(666), BigInt(667), BigInt(668), BigInt(67), BigInt(671), BigInt(6711), BigInt(6712), BigInt(6713), BigInt(6714), BigInt(6715), BigInt(6717), BigInt(6718), BigInt(672), BigInt(674), BigInt(6741), BigInt(6742), BigInt(675), BigInt(6751), BigInt(6752), BigInt(6756), BigInt(6758), BigInt(678), BigInt(6781), BigInt(6782), BigInt(6783), BigInt(6788), BigInt(68), BigInt(681), BigInt(6811), BigInt(68111), BigInt(68112), BigInt(6812), BigInt(6815), BigInt(6816), BigInt(68161), BigInt(68162), BigInt(6817), BigInt(68173), BigInt(68174), BigInt(686), BigInt(6861), BigInt(6865), BigInt(6866), BigInt(68662), BigInt(68665), BigInt(6868), BigInt(687), BigInt(6871), BigInt(6872), BigInt(68725), BigInt(6873), BigInt(6874), BigInt(6875), BigInt(6876), BigInt(69), BigInt(691), BigInt(695), BigInt(6951), BigInt(6952), BigInt(6954), BigInt(696), BigInt(698), BigInt(6981), BigInt(6989), BigInt(699), BigInt(70), BigInt(701), BigInt(7011), BigInt(7012), BigInt(702), BigInt(703), BigInt(704), BigInt(7041), BigInt(7042), BigInt(705), BigInt(706), BigInt(707), BigInt(7071), BigInt(7072), BigInt(708), BigInt(7081), BigInt(7082), BigInt(7083), BigInt(7084), BigInt(7085), BigInt(7086), BigInt(7087), BigInt(7088), BigInt(709), BigInt(7091), BigInt(7092), BigInt(7094), BigInt(7095), BigInt(7096), BigInt(7097), BigInt(7098), BigInt(71), BigInt(713), BigInt(7133), BigInt(71331), BigInt(71335), BigInt(7134), BigInt(71341), BigInt(71345), BigInt(7135), BigInt(71351), BigInt(71355), BigInt(71358), BigInt(72), BigInt(721), BigInt(722), BigInt(74), BigInt(75), BigInt(751), BigInt(7511), BigInt(7516), BigInt(7518), BigInt(752), BigInt(753), BigInt(754), BigInt(755), BigInt(7551), BigInt(7555), BigInt(756), BigInt(758), BigInt(76), BigInt(761), BigInt(7611), BigInt(7612), BigInt(7616), BigInt(7617), BigInt(762), BigInt(7621), BigInt(7626), BigInt(7627), BigInt(763), BigInt(7631), BigInt(7638), BigInt(764), BigInt(765), BigInt(766), BigInt(767), BigInt(768), BigInt(77), BigInt(771), BigInt(7711), BigInt(7713), BigInt(7714), BigInt(7715), BigInt(7717), BigInt(7718), BigInt(772), BigInt(774), BigInt(7741), BigInt(7742), BigInt(775), BigInt(7751), BigInt(7752), BigInt(7756), BigInt(7758), BigInt(777), BigInt(778), BigInt(7781), BigInt(7782), BigInt(7783), BigInt(7788), BigInt(78), BigInt(781), BigInt(7811), BigInt(78111), BigInt(78112), BigInt(7815), BigInt(7816), BigInt(78161), BigInt(78162), BigInt(7817), BigInt(78173), BigInt(78174), BigInt(786), BigInt(7865), BigInt(7866), BigInt(78662), BigInt(78665), BigInt(787), BigInt(7872), BigInt(78725), BigInt(78726), BigInt(78727), BigInt(7873), BigInt(7874), BigInt(7875), BigInt(7876), BigInt(79), BigInt(791), BigInt(796), BigInt(797)], loc[64]] as const);
   } else {
      comptes__3 = R.absent;
   }
   comptes = R.handleExceptions([comptes__1, comptes__2, comptes__3]);
-  comptesEnGras = R.present([[BigInt(101), BigInt(105), BigInt(1061), BigInt(1063), BigInt(1064), BigInt(1068), BigInt(108), BigInt(12), BigInt(145), BigInt(146), BigInt(147), BigInt(148), BigInt(15), BigInt(16), BigInt(20), BigInt(201), BigInt(206), BigInt(207), BigInt(208), BigInt(21), BigInt(23), BigInt(27), BigInt(280), BigInt(281), BigInt(290), BigInt(291), BigInt(297), BigInt(31), BigInt(32), BigInt(33), BigInt(34), BigInt(35), BigInt(37), BigInt(391), BigInt(392), BigInt(393), BigInt(394), BigInt(395), BigInt(397), BigInt(400), BigInt(409), BigInt(410), BigInt(419), BigInt(421), BigInt(428), BigInt(43), BigInt(444), BigInt(445), BigInt(447), BigInt(45), BigInt(455), BigInt(46), BigInt(47), BigInt(481), BigInt(486), BigInt(487), BigInt(491), BigInt(496), BigInt(50), BigInt(51), BigInt(53), BigInt(54), BigInt(58), BigInt(590), BigInt(60), BigInt(603), BigInt(61), BigInt(62), BigInt(63), BigInt(641), BigInt(644), BigInt(645), BigInt(646), BigInt(65), BigInt(66), BigInt(67), BigInt(681), BigInt(686), BigInt(687), BigInt(691), BigInt(695), BigInt(699), BigInt(701), BigInt(706), BigInt(707), BigInt(708), BigInt(709), BigInt(713), BigInt(72), BigInt(74), BigInt(75), BigInt(753), BigInt(754), BigInt(755), BigInt(76), BigInt(77), BigInt(781), BigInt(786), BigInt(787), BigInt(79)], loc[49]] as const);
-  comptesEnItaliques = R.present([[BigInt(1011), BigInt(1012), BigInt(1013), BigInt(10131), BigInt(10132), BigInt(1018), BigInt(1041), BigInt(1042), BigInt(1043), BigInt(1044), BigInt(1045), BigInt(1051), BigInt(1052), BigInt(1053), BigInt(1055), BigInt(1057), BigInt(1058), BigInt(10611), BigInt(10612), BigInt(10641), BigInt(10643), BigInt(10648), BigInt(10681), BigInt(10688), BigInt(110), BigInt(119), BigInt(120), BigInt(129), BigInt(1311), BigInt(1312), BigInt(1313), BigInt(1314), BigInt(1315), BigInt(1316), BigInt(1317), BigInt(1318), BigInt(13911), BigInt(13912), BigInt(13913), BigInt(13914), BigInt(13915), BigInt(13916), BigInt(13917), BigInt(13918), BigInt(1423), BigInt(1424), BigInt(1431), BigInt(1432), BigInt(1511), BigInt(1512), BigInt(1513), BigInt(1514), BigInt(1515), BigInt(1516), BigInt(1518), BigInt(1572), BigInt(1581), BigInt(1651), BigInt(1655), BigInt(166), BigInt(1661), BigInt(1662), BigInt(1681), BigInt(1685), BigInt(1687), BigInt(1688), BigInt(16881), BigInt(16883), BigInt(16884), BigInt(16885), BigInt(16886), BigInt(16887), BigInt(16888), BigInt(1781), BigInt(1788), BigInt(181), BigInt(186), BigInt(187), BigInt(188), BigInt(2011), BigInt(2012), BigInt(20121), BigInt(20122), BigInt(2013), BigInt(21151), BigInt(21155), BigInt(21158), BigInt(211581), BigInt(211588), BigInt(21311), BigInt(21315), BigInt(21318), BigInt(213181), BigInt(213188), BigInt(21351), BigInt(21355), BigInt(21358), BigInt(213581), BigInt(213588), BigInt(21381), BigInt(21382), BigInt(21383), BigInt(21384), BigInt(21385), BigInt(21511), BigInt(21514), BigInt(21531), BigInt(21534), BigInt(2312), BigInt(2313), BigInt(2315), BigInt(2318), BigInt(2382), BigInt(2383), BigInt(2385), BigInt(2611), BigInt(2618), BigInt(2661), BigInt(2671), BigInt(2674), BigInt(2675), BigInt(2676), BigInt(2677), BigInt(2678), BigInt(2681), BigInt(2688), BigInt(2711), BigInt(2718), BigInt(2721), BigInt(2722), BigInt(2741), BigInt(2742), BigInt(2743), BigInt(2748), BigInt(2751), BigInt(2755), BigInt(2761), BigInt(2768), BigInt(27682), BigInt(27684), BigInt(27685), BigInt(27688), BigInt(2771), BigInt(2772), BigInt(3211), BigInt(3212), BigInt(3221), BigInt(3222), BigInt(3223), BigInt(3224), BigInt(3225), BigInt(3261), BigInt(3265), BigInt(3267), BigInt(3311), BigInt(3312), BigInt(3351), BigInt(3352), BigInt(3411), BigInt(3412), BigInt(3451), BigInt(3452), BigInt(3511), BigInt(3512), BigInt(3551), BigInt(3552), BigInt(3581), BigInt(3585), BigInt(3586), BigInt(371), BigInt(372), BigInt(3911), BigInt(3912), BigInt(3917), BigInt(3921), BigInt(3922), BigInt(3926), BigInt(3931), BigInt(3935), BigInt(3941), BigInt(3945), BigInt(3951), BigInt(3955), BigInt(3971), BigInt(3972), BigInt(4011), BigInt(4017), BigInt(4041), BigInt(4047), BigInt(4081), BigInt(4084), BigInt(4088), BigInt(40971), BigInt(40974), BigInt(4111), BigInt(4117), BigInt(4181), BigInt(4188), BigInt(4246), BigInt(4248), BigInt(4282), BigInt(4284), BigInt(4286), BigInt(4287), BigInt(4382), BigInt(4386), BigInt(4387), BigInt(4411), BigInt(4417), BigInt(4418), BigInt(4419), BigInt(4424), BigInt(4425), BigInt(44551), BigInt(44558), BigInt(44562), BigInt(44563), BigInt(44566), BigInt(44567), BigInt(44568), BigInt(44571), BigInt(44578), BigInt(44581), BigInt(44582), BigInt(44583), BigInt(44584), BigInt(44586), BigInt(44587), BigInt(4482), BigInt(4486), BigInt(4487), BigInt(4551), BigInt(4558), BigInt(4561), BigInt(45611), BigInt(45615), BigInt(4562), BigInt(45621), BigInt(45625), BigInt(4563), BigInt(4564), BigInt(4566), BigInt(4567), BigInt(4581), BigInt(4588), BigInt(462), BigInt(464), BigInt(465), BigInt(467), BigInt(468), BigInt(4686), BigInt(4687), BigInt(4746), BigInt(4747), BigInt(4761), BigInt(4762), BigInt(4768), BigInt(4771), BigInt(4772), BigInt(4778), BigInt(4786), BigInt(47861), BigInt(47862), BigInt(4787), BigInt(47871), BigInt(47872), BigInt(4816), BigInt(4886), BigInt(4887), BigInt(4962), BigInt(4965), BigInt(4967), BigInt(5021), BigInt(5022), BigInt(5031), BigInt(5035), BigInt(5061), BigInt(5065), BigInt(5081), BigInt(5082), BigInt(5088), BigInt(5111), BigInt(5112), BigInt(5113), BigInt(5114), BigInt(5121), BigInt(5124), BigInt(5181), BigInt(5188), BigInt(5191), BigInt(5193), BigInt(5198), BigInt(521), BigInt(522), BigInt(523), BigInt(524), BigInt(5311), BigInt(5314), BigInt(532), BigInt(533), BigInt(6011), BigInt(6012), BigInt(6017), BigInt(60211), BigInt(60212), BigInt(60221), BigInt(60222), BigInt(60223), BigInt(60224), BigInt(60225), BigInt(60261), BigInt(60265), BigInt(60267), BigInt(6061), BigInt(6063), BigInt(6064), BigInt(6068), BigInt(6071), BigInt(6072), BigInt(6091), BigInt(6092), BigInt(6094), BigInt(6095), BigInt(6096), BigInt(6097), BigInt(6098), BigInt(6132), BigInt(6135), BigInt(6136), BigInt(6152), BigInt(6155), BigInt(6156), BigInt(6161), BigInt(6162), BigInt(6163), BigInt(61636), BigInt(61637), BigInt(61638), BigInt(6164), BigInt(6165), BigInt(6181), BigInt(6183), BigInt(6185), BigInt(6211), BigInt(6214), BigInt(6221), BigInt(6222), BigInt(6224), BigInt(6225), BigInt(6226), BigInt(6227), BigInt(6228), BigInt(6231), BigInt(6232), BigInt(6233), BigInt(6234), BigInt(6235), BigInt(6236), BigInt(6237), BigInt(6238), BigInt(6241), BigInt(6242), BigInt(6243), BigInt(6244), BigInt(6247), BigInt(6248), BigInt(6251), BigInt(6255), BigInt(6256), BigInt(6257), BigInt(6271), BigInt(6272), BigInt(6275), BigInt(6276), BigInt(6278), BigInt(6281), BigInt(6284), BigInt(6311), BigInt(6312), BigInt(6313), BigInt(6314), BigInt(6318), BigInt(6331), BigInt(6332), BigInt(6333), BigInt(6334), BigInt(6335), BigInt(6338), BigInt(6351), BigInt(63511), BigInt(63512), BigInt(63513), BigInt(63514), BigInt(6352), BigInt(6353), BigInt(6354), BigInt(63541), BigInt(6371), BigInt(6372), BigInt(6374), BigInt(6378), BigInt(6411), BigInt(6412), BigInt(6413), BigInt(6414), BigInt(6415), BigInt(6451), BigInt(6452), BigInt(6453), BigInt(6454), BigInt(6458), BigInt(6471), BigInt(6472), BigInt(6473), BigInt(6474), BigInt(6475), BigInt(6511), BigInt(6516), BigInt(6518), BigInt(6541), BigInt(6544), BigInt(6551), BigInt(6555), BigInt(6611), BigInt(66116), BigInt(66117), BigInt(6612), BigInt(6615), BigInt(6616), BigInt(6617), BigInt(6618), BigInt(66181), BigInt(66188), BigInt(6711), BigInt(6712), BigInt(6713), BigInt(6714), BigInt(6715), BigInt(6717), BigInt(6718), BigInt(6741), BigInt(6742), BigInt(6751), BigInt(6752), BigInt(6756), BigInt(6758), BigInt(6781), BigInt(6782), BigInt(6783), BigInt(6788), BigInt(68111), BigInt(68112), BigInt(68161), BigInt(68162), BigInt(68173), BigInt(68174), BigInt(68662), BigInt(68665), BigInt(68725), BigInt(6951), BigInt(6952), BigInt(6954), BigInt(7011), BigInt(7012), BigInt(7071), BigInt(7072), BigInt(7081), BigInt(7082), BigInt(7083), BigInt(7084), BigInt(7085), BigInt(7086), BigInt(7087), BigInt(7088), BigInt(7091), BigInt(7092), BigInt(7094), BigInt(7095), BigInt(7096), BigInt(7097), BigInt(7098), BigInt(71331), BigInt(71335), BigInt(71341), BigInt(71345), BigInt(71351), BigInt(71355), BigInt(71358), BigInt(7511), BigInt(7516), BigInt(7518), BigInt(7551), BigInt(7555), BigInt(7611), BigInt(7612), BigInt(7616), BigInt(7617), BigInt(7621), BigInt(7626), BigInt(7627), BigInt(7631), BigInt(7638), BigInt(7711), BigInt(7713), BigInt(7714), BigInt(7715), BigInt(7717), BigInt(7718), BigInt(7741), BigInt(7742), BigInt(7751), BigInt(7752), BigInt(7756), BigInt(7758), BigInt(7781), BigInt(7782), BigInt(7783), BigInt(7788), BigInt(78111), BigInt(78112), BigInt(78161), BigInt(78162), BigInt(78173), BigInt(78174), BigInt(78662), BigInt(78665), BigInt(78725), BigInt(78726), BigInt(78727)], loc[50]] as const);
+  comptesEnGras = R.present([[BigInt(101), BigInt(105), BigInt(1061), BigInt(1063), BigInt(1064), BigInt(1068), BigInt(108), BigInt(12), BigInt(145), BigInt(146), BigInt(147), BigInt(148), BigInt(15), BigInt(16), BigInt(20), BigInt(201), BigInt(206), BigInt(207), BigInt(208), BigInt(21), BigInt(23), BigInt(27), BigInt(280), BigInt(281), BigInt(290), BigInt(291), BigInt(297), BigInt(31), BigInt(32), BigInt(33), BigInt(34), BigInt(35), BigInt(37), BigInt(391), BigInt(392), BigInt(393), BigInt(394), BigInt(395), BigInt(397), BigInt(400), BigInt(409), BigInt(410), BigInt(419), BigInt(421), BigInt(428), BigInt(43), BigInt(444), BigInt(445), BigInt(447), BigInt(45), BigInt(455), BigInt(46), BigInt(47), BigInt(481), BigInt(486), BigInt(487), BigInt(491), BigInt(496), BigInt(50), BigInt(51), BigInt(53), BigInt(54), BigInt(58), BigInt(590), BigInt(60), BigInt(603), BigInt(61), BigInt(62), BigInt(63), BigInt(641), BigInt(644), BigInt(645), BigInt(646), BigInt(65), BigInt(66), BigInt(67), BigInt(681), BigInt(686), BigInt(687), BigInt(691), BigInt(695), BigInt(699), BigInt(701), BigInt(706), BigInt(707), BigInt(708), BigInt(709), BigInt(713), BigInt(72), BigInt(74), BigInt(75), BigInt(753), BigInt(754), BigInt(755), BigInt(76), BigInt(77), BigInt(781), BigInt(786), BigInt(787), BigInt(79)], loc[65]] as const);
+  comptesEnItaliques = R.present([[BigInt(1011), BigInt(1012), BigInt(1013), BigInt(10131), BigInt(10132), BigInt(1018), BigInt(1041), BigInt(1042), BigInt(1043), BigInt(1044), BigInt(1045), BigInt(1051), BigInt(1052), BigInt(1053), BigInt(1055), BigInt(1057), BigInt(1058), BigInt(10611), BigInt(10612), BigInt(10641), BigInt(10643), BigInt(10648), BigInt(10681), BigInt(10688), BigInt(110), BigInt(119), BigInt(120), BigInt(129), BigInt(1311), BigInt(1312), BigInt(1313), BigInt(1314), BigInt(1315), BigInt(1316), BigInt(1317), BigInt(1318), BigInt(13911), BigInt(13912), BigInt(13913), BigInt(13914), BigInt(13915), BigInt(13916), BigInt(13917), BigInt(13918), BigInt(1423), BigInt(1424), BigInt(1431), BigInt(1432), BigInt(1511), BigInt(1512), BigInt(1513), BigInt(1514), BigInt(1515), BigInt(1516), BigInt(1518), BigInt(1572), BigInt(1581), BigInt(1651), BigInt(1655), BigInt(166), BigInt(1661), BigInt(1662), BigInt(1681), BigInt(1685), BigInt(1687), BigInt(1688), BigInt(16881), BigInt(16883), BigInt(16884), BigInt(16885), BigInt(16886), BigInt(16887), BigInt(16888), BigInt(1781), BigInt(1788), BigInt(181), BigInt(186), BigInt(187), BigInt(188), BigInt(2011), BigInt(2012), BigInt(20121), BigInt(20122), BigInt(2013), BigInt(21151), BigInt(21155), BigInt(21158), BigInt(211581), BigInt(211588), BigInt(21311), BigInt(21315), BigInt(21318), BigInt(213181), BigInt(213188), BigInt(21351), BigInt(21355), BigInt(21358), BigInt(213581), BigInt(213588), BigInt(21381), BigInt(21382), BigInt(21383), BigInt(21384), BigInt(21385), BigInt(21511), BigInt(21514), BigInt(21531), BigInt(21534), BigInt(2312), BigInt(2313), BigInt(2315), BigInt(2318), BigInt(2382), BigInt(2383), BigInt(2385), BigInt(2611), BigInt(2618), BigInt(2661), BigInt(2671), BigInt(2674), BigInt(2675), BigInt(2676), BigInt(2677), BigInt(2678), BigInt(2681), BigInt(2688), BigInt(2711), BigInt(2718), BigInt(2721), BigInt(2722), BigInt(2741), BigInt(2742), BigInt(2743), BigInt(2748), BigInt(2751), BigInt(2755), BigInt(2761), BigInt(2768), BigInt(27682), BigInt(27684), BigInt(27685), BigInt(27688), BigInt(2771), BigInt(2772), BigInt(3211), BigInt(3212), BigInt(3221), BigInt(3222), BigInt(3223), BigInt(3224), BigInt(3225), BigInt(3261), BigInt(3265), BigInt(3267), BigInt(3311), BigInt(3312), BigInt(3351), BigInt(3352), BigInt(3411), BigInt(3412), BigInt(3451), BigInt(3452), BigInt(3511), BigInt(3512), BigInt(3551), BigInt(3552), BigInt(3581), BigInt(3585), BigInt(3586), BigInt(371), BigInt(372), BigInt(3911), BigInt(3912), BigInt(3917), BigInt(3921), BigInt(3922), BigInt(3926), BigInt(3931), BigInt(3935), BigInt(3941), BigInt(3945), BigInt(3951), BigInt(3955), BigInt(3971), BigInt(3972), BigInt(4011), BigInt(4017), BigInt(4041), BigInt(4047), BigInt(4081), BigInt(4084), BigInt(4088), BigInt(40971), BigInt(40974), BigInt(4111), BigInt(4117), BigInt(4181), BigInt(4188), BigInt(4246), BigInt(4248), BigInt(4282), BigInt(4284), BigInt(4286), BigInt(4287), BigInt(4382), BigInt(4386), BigInt(4387), BigInt(4411), BigInt(4417), BigInt(4418), BigInt(4419), BigInt(4424), BigInt(4425), BigInt(44551), BigInt(44558), BigInt(44562), BigInt(44563), BigInt(44566), BigInt(44567), BigInt(44568), BigInt(44571), BigInt(44578), BigInt(44581), BigInt(44582), BigInt(44583), BigInt(44584), BigInt(44586), BigInt(44587), BigInt(4482), BigInt(4486), BigInt(4487), BigInt(4551), BigInt(4558), BigInt(4561), BigInt(45611), BigInt(45615), BigInt(4562), BigInt(45621), BigInt(45625), BigInt(4563), BigInt(4564), BigInt(4566), BigInt(4567), BigInt(4581), BigInt(4588), BigInt(462), BigInt(464), BigInt(465), BigInt(467), BigInt(468), BigInt(4686), BigInt(4687), BigInt(4746), BigInt(4747), BigInt(4761), BigInt(4762), BigInt(4768), BigInt(4771), BigInt(4772), BigInt(4778), BigInt(4786), BigInt(47861), BigInt(47862), BigInt(4787), BigInt(47871), BigInt(47872), BigInt(4816), BigInt(4886), BigInt(4887), BigInt(4962), BigInt(4965), BigInt(4967), BigInt(5021), BigInt(5022), BigInt(5031), BigInt(5035), BigInt(5061), BigInt(5065), BigInt(5081), BigInt(5082), BigInt(5088), BigInt(5111), BigInt(5112), BigInt(5113), BigInt(5114), BigInt(5121), BigInt(5124), BigInt(5181), BigInt(5188), BigInt(5191), BigInt(5193), BigInt(5198), BigInt(521), BigInt(522), BigInt(523), BigInt(524), BigInt(5311), BigInt(5314), BigInt(532), BigInt(533), BigInt(6011), BigInt(6012), BigInt(6017), BigInt(60211), BigInt(60212), BigInt(60221), BigInt(60222), BigInt(60223), BigInt(60224), BigInt(60225), BigInt(60261), BigInt(60265), BigInt(60267), BigInt(6061), BigInt(6063), BigInt(6064), BigInt(6068), BigInt(6071), BigInt(6072), BigInt(6091), BigInt(6092), BigInt(6094), BigInt(6095), BigInt(6096), BigInt(6097), BigInt(6098), BigInt(6132), BigInt(6135), BigInt(6136), BigInt(6152), BigInt(6155), BigInt(6156), BigInt(6161), BigInt(6162), BigInt(6163), BigInt(61636), BigInt(61637), BigInt(61638), BigInt(6164), BigInt(6165), BigInt(6181), BigInt(6183), BigInt(6185), BigInt(6211), BigInt(6214), BigInt(6221), BigInt(6222), BigInt(6224), BigInt(6225), BigInt(6226), BigInt(6227), BigInt(6228), BigInt(6231), BigInt(6232), BigInt(6233), BigInt(6234), BigInt(6235), BigInt(6236), BigInt(6237), BigInt(6238), BigInt(6241), BigInt(6242), BigInt(6243), BigInt(6244), BigInt(6247), BigInt(6248), BigInt(6251), BigInt(6255), BigInt(6256), BigInt(6257), BigInt(6271), BigInt(6272), BigInt(6275), BigInt(6276), BigInt(6278), BigInt(6281), BigInt(6284), BigInt(6311), BigInt(6312), BigInt(6313), BigInt(6314), BigInt(6318), BigInt(6331), BigInt(6332), BigInt(6333), BigInt(6334), BigInt(6335), BigInt(6338), BigInt(6351), BigInt(63511), BigInt(63512), BigInt(63513), BigInt(63514), BigInt(6352), BigInt(6353), BigInt(6354), BigInt(63541), BigInt(6371), BigInt(6372), BigInt(6374), BigInt(6378), BigInt(6411), BigInt(6412), BigInt(6413), BigInt(6414), BigInt(6415), BigInt(6451), BigInt(6452), BigInt(6453), BigInt(6454), BigInt(6458), BigInt(6471), BigInt(6472), BigInt(6473), BigInt(6474), BigInt(6475), BigInt(6511), BigInt(6516), BigInt(6518), BigInt(6541), BigInt(6544), BigInt(6551), BigInt(6555), BigInt(6611), BigInt(66116), BigInt(66117), BigInt(6612), BigInt(6615), BigInt(6616), BigInt(6617), BigInt(6618), BigInt(66181), BigInt(66188), BigInt(6711), BigInt(6712), BigInt(6713), BigInt(6714), BigInt(6715), BigInt(6717), BigInt(6718), BigInt(6741), BigInt(6742), BigInt(6751), BigInt(6752), BigInt(6756), BigInt(6758), BigInt(6781), BigInt(6782), BigInt(6783), BigInt(6788), BigInt(68111), BigInt(68112), BigInt(68161), BigInt(68162), BigInt(68173), BigInt(68174), BigInt(68662), BigInt(68665), BigInt(68725), BigInt(6951), BigInt(6952), BigInt(6954), BigInt(7011), BigInt(7012), BigInt(7071), BigInt(7072), BigInt(7081), BigInt(7082), BigInt(7083), BigInt(7084), BigInt(7085), BigInt(7086), BigInt(7087), BigInt(7088), BigInt(7091), BigInt(7092), BigInt(7094), BigInt(7095), BigInt(7096), BigInt(7097), BigInt(7098), BigInt(71331), BigInt(71335), BigInt(71341), BigInt(71345), BigInt(71351), BigInt(71355), BigInt(71358), BigInt(7511), BigInt(7516), BigInt(7518), BigInt(7551), BigInt(7555), BigInt(7611), BigInt(7612), BigInt(7616), BigInt(7617), BigInt(7621), BigInt(7626), BigInt(7627), BigInt(7631), BigInt(7638), BigInt(7711), BigInt(7713), BigInt(7714), BigInt(7715), BigInt(7717), BigInt(7718), BigInt(7741), BigInt(7742), BigInt(7751), BigInt(7752), BigInt(7756), BigInt(7758), BigInt(7781), BigInt(7782), BigInt(7783), BigInt(7788), BigInt(78111), BigInt(78112), BigInt(78161), BigInt(78162), BigInt(78173), BigInt(78174), BigInt(78662), BigInt(78665), BigInt(78725), BigInt(78726), BigInt(78727)], loc[66]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -627,7 +716,7 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
   else if (applicable1.tag === "Reglement2020_05") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[18]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[23]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -644,7 +733,7 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
                                                    return (c === x__1);
                           };
                           if (comptesEnGras.tag === "Absent") {
-                            R.error("NoValue", loc[24]);
+                            R.error("NoValue", loc[29]);
                           }
                           else if (comptesEnGras.tag === "Present") {
                             arg = comptesEnGras.value;
@@ -653,7 +742,7 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
                           return (R.find(comptesDuSysteme1__1, comptesDuSysteme1__2).tag === "Present");
     };
     if (comptes.tag === "Absent") {
-      R.error("NoValue", loc[23]);
+      R.error("NoValue", loc[28]);
     }
     else if (comptes.tag === "Present") {
       arg = comptes.value;
@@ -670,7 +759,7 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
                                                    return (c === x__1);
                           };
                           if (comptesEnItaliques.tag === "Absent") {
-                            R.error("NoValue", loc[26]);
+                            R.error("NoValue", loc[31]);
                           }
                           else if (comptesEnItaliques.tag === "Present") {
                             arg = comptesEnItaliques.value;
@@ -679,7 +768,7 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
                           return (!(R.find(comptesDuSysteme1__1, comptesDuSysteme1__2).tag === "Present"));
     };
     if (comptes.tag === "Absent") {
-      R.error("NoValue", loc[25]);
+      R.error("NoValue", loc[30]);
     }
     else if (comptes.tag === "Present") {
       arg = comptes.value;
@@ -689,14 +778,14 @@ export function planDeComptes(planDeComptesIn: PlanDeComptesIn): PlanDeComptes {
   }
   else if (systeme.tag === "Developpe") {
     if (comptes.tag === "Absent") {
-      R.error("NoValue", loc[27]);
+      R.error("NoValue", loc[32]);
     }
     else if (comptes.tag === "Present") {
       arg = comptes.value;
       comptesDuSysteme__1 = arg[0];
     }
   }
-  comptesDuSysteme__2 = R.present([comptesDuSysteme__1, loc[22]] as const);
+  comptesDuSysteme__2 = R.present([comptesDuSysteme__1, loc[27]] as const);
   if (comptesDuSysteme__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -739,21 +828,21 @@ export function compteDuPlan(compteDuPlanIn: CompteDuPlanIn): CompteDuPlan {
   numero = compteDuPlanIn.numeroIn;
   result = planDeComptes({ dateAppreciationIn: dateAppreciation, systemeIn: R.inj("Abrege", R.UNIT, 0) });
   result1 = { applicable: result.applicable, comptesDuSysteme: result.comptesDuSysteme };
-  abrege = R.present([result1, loc[28]] as const);
+  abrege = R.present([result1, loc[33]] as const);
   result__1 = planDeComptes({ dateAppreciationIn: dateAppreciation, systemeIn: R.inj("DeBase", R.UNIT, 1) });
   result1__1 = { applicable: result__1.applicable, comptesDuSysteme: result__1.comptesDuSysteme };
-  deBase = R.present([result1__1, loc[29]] as const);
+  deBase = R.present([result1__1, loc[34]] as const);
   result__2 = planDeComptes({ dateAppreciationIn: dateAppreciation, systemeIn: R.inj("Developpe", R.UNIT, 2) });
   result1__2 = { applicable: result__2.applicable, comptesDuSysteme: result__2.comptesDuSysteme };
-  developpe = R.present([result1__2, loc[30]] as const);
+  developpe = R.present([result1__2, loc[35]] as const);
   if (developpe.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[36]);
   }
   else if (developpe.tag === "Present") {
     arg = developpe.value;
     applicable__1 = arg[0];
   }
-  applicable__2 = R.present([applicable__1.applicable, loc[32]] as const);
+  applicable__2 = R.present([applicable__1.applicable, loc[37]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -765,13 +854,13 @@ export function compteDuPlan(compteDuPlanIn: CompteDuPlanIn): CompteDuPlan {
                              return (numero === x);
   };
   if (abrege.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[38]);
   }
   else if (abrege.tag === "Present") {
     arg = abrege.value;
     dansLeSystemeAbrege__2 = arg[0];
   }
-  dansLeSystemeAbrege__3 = R.present([(R.find(dansLeSystemeAbrege__1, dansLeSystemeAbrege__2.comptesDuSysteme).tag === "Present"), loc[34]] as const);
+  dansLeSystemeAbrege__3 = R.present([(R.find(dansLeSystemeAbrege__1, dansLeSystemeAbrege__2.comptesDuSysteme).tag === "Present"), loc[39]] as const);
   if (dansLeSystemeAbrege__3.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -783,13 +872,13 @@ export function compteDuPlan(compteDuPlanIn: CompteDuPlanIn): CompteDuPlan {
                              return (numero === x__1);
   };
   if (deBase.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[40]);
   }
   else if (deBase.tag === "Present") {
     arg = deBase.value;
     dansLeSystemeDeBase__2 = arg[0];
   }
-  dansLeSystemeDeBase__3 = R.present([(R.find(dansLeSystemeDeBase__1, dansLeSystemeDeBase__2.comptesDuSysteme).tag === "Present"), loc[36]] as const);
+  dansLeSystemeDeBase__3 = R.present([(R.find(dansLeSystemeDeBase__1, dansLeSystemeDeBase__2.comptesDuSysteme).tag === "Present"), loc[41]] as const);
   if (dansLeSystemeDeBase__3.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -801,13 +890,13 @@ export function compteDuPlan(compteDuPlanIn: CompteDuPlanIn): CompteDuPlan {
                                 return (numero === x__2);
   };
   if (developpe.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[42]);
   }
   else if (developpe.tag === "Present") {
     arg = developpe.value;
     dansLeSystemeDeveloppe__2 = arg[0];
   }
-  dansLeSystemeDeveloppe__3 = R.present([(R.find(dansLeSystemeDeveloppe__1, dansLeSystemeDeveloppe__2.comptesDuSysteme).tag === "Present"), loc[38]] as const);
+  dansLeSystemeDeveloppe__3 = R.present([(R.find(dansLeSystemeDeveloppe__1, dansLeSystemeDeveloppe__2.comptesDuSysteme).tag === "Present"), loc[43]] as const);
   if (dansLeSystemeDeveloppe__3.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -842,9 +931,9 @@ export function natureDesVentes(natureDesVentesIn: NatureDesVentesIn): NatureDes
   subdivision = natureDesVentesIn.subdivisionIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[51]] as const);
+  texte = R.present([result1.texte, loc[67]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[69]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -859,7 +948,7 @@ export function natureDesVentes(natureDesVentesIn: NatureDesVentesIn): NatureDes
   else if (applicable1.tag === "Reglement2020_05") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[52]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[68]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -889,12 +978,12 @@ export function natureDesVentes(natureDesVentesIn: NatureDesVentesIn): NatureDes
           }
        }
     }
-    nature1 = R.present([nature1__1, loc[55]] as const);
+    nature1 = R.present([nature1__1, loc[71]] as const);
   } else {
      nature1 = R.absent;
   }
   if (nature1.tag === "Absent") {
-    nature__1 = R.present([R.inj("HorsDuCompte70", R.UNIT, 3), loc[54]] as const);
+    nature__1 = R.present([R.inj("HorsDuCompte70", R.UNIT, 3), loc[70]] as const);
   }
   else if (nature1.tag === "Present") {
     x = nature1.value;
@@ -907,7 +996,7 @@ export function natureDesVentes(natureDesVentesIn: NatureDesVentesIn): NatureDes
     arg = nature__1.value;
     nature = arg[0];
   }
-  rabaisRemisesRistournes__1 = R.present([(racine === BigInt(709)), loc[56]] as const);
+  rabaisRemisesRistournes__1 = R.present([(racine === BigInt(709)), loc[72]] as const);
   if (rabaisRemisesRistournes__1.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -1071,7 +1160,19 @@ export function compteDuRole(compteDuRoleIn: CompteDuRoleIn): CompteDuRole {
   else if (role.tag === "ReprisesSurDepreciationsExceptionnelles") {
     numero__1 = BigInt(7876);
   }
-  numero__2 = R.present([numero__1, loc[39]] as const);
+  else if (role.tag === "AutresFormesDeParticipation") {
+    numero__1 = BigInt(266);
+  }
+  else if (role.tag === "DiversComptesDebiteurs") {
+    numero__1 = BigInt(467);
+  }
+  else if (role.tag === "DiversPourboiresDonsCourants") {
+    numero__1 = BigInt(6238);
+  }
+  else if (role.tag === "RemunerationsDuPersonnel") {
+    numero__1 = BigInt(641);
+  }
+  numero__2 = R.present([numero__1, loc[44]] as const);
   if (numero__2.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -1081,15 +1182,15 @@ export function compteDuRole(compteDuRoleIn: CompteDuRoleIn): CompteDuRole {
   }
   result = compteDuPlan({ dateAppreciationIn: dateAppreciation, numeroIn: numero });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  plan = R.present([result1, loc[40]] as const);
+  plan = R.present([result1, loc[45]] as const);
   if (plan.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[46]);
   }
   else if (plan.tag === "Present") {
     arg = plan.value;
     applicable__1 = arg[0];
   }
-  applicable__2 = R.present([applicable__1.applicable, loc[42]] as const);
+  applicable__2 = R.present([applicable__1.applicable, loc[47]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -1098,13 +1199,13 @@ export function compteDuRole(compteDuRoleIn: CompteDuRoleIn): CompteDuRole {
     applicable = arg[0];
   }
   if (plan.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[48]);
   }
   else if (plan.tag === "Present") {
     arg = plan.value;
     dansLaListe__1 = arg[0];
   }
-  dansLaListe__2 = R.present([dansLaListe__1.dansLeSystemeDeveloppe, loc[44]] as const);
+  dansLaListe__2 = R.present([dansLaListe__1.dansLeSystemeDeveloppe, loc[49]] as const);
   if (dansLaListe__2.tag === "Absent") {
     R.error("NoValue", loc[12]);
   }
@@ -1115,6 +1216,166 @@ export function compteDuRole(compteDuRoleIn: CompteDuRoleIn): CompteDuRole {
   return { applicable: applicable, numero: numero, dansLaListe: dansLaListe };
 }
 
+export function comptesDeRegularisation(comptesDeRegularisationIn: ComptesDeRegularisationIn): ComptesDeRegularisation {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let chargesAPayer!: readonly (R.Integer)[];
+  let chargesAPayer__1!: readonly (R.Integer)[];
+  let chargesAPayer__2!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let produitsARecevoir!: readonly (R.Integer)[];
+  let produitsARecevoir__1!: readonly (R.Integer)[];
+  let produitsARecevoir__2!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  dateAppreciation = comptesDeRegularisationIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[50]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[52]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Consolidation2019") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Reglement2020_05") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[51]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    chargesAPayer__1 = [BigInt(1688), BigInt(1788), BigInt(408), BigInt(4198), BigInt(4282), BigInt(4286), BigInt(4382), BigInt(4386), BigInt(4482), BigInt(4486), BigInt(4558), BigInt(4686), BigInt(5181), BigInt(5198)];
+  } else {
+     chargesAPayer__1 = [];
+  }
+  chargesAPayer__2 = R.present([chargesAPayer__1, loc[53]] as const);
+  if (chargesAPayer__2.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (chargesAPayer__2.tag === "Present") {
+    arg = chargesAPayer__2.value;
+    chargesAPayer = arg[0];
+  }
+  if (applicable) {
+    produitsARecevoir__1 = [BigInt(2678), BigInt(2688), BigInt(2768), BigInt(4098), BigInt(418), BigInt(4287), BigInt(4387), BigInt(4438), BigInt(4487), BigInt(4687), BigInt(5088), BigInt(5188)];
+  } else {
+     produitsARecevoir__1 = [];
+  }
+  produitsARecevoir__2 = R.present([produitsARecevoir__1, loc[54]] as const);
+  if (produitsARecevoir__2.tag === "Absent") {
+    R.error("NoValue", loc[15]);
+  }
+  else if (produitsARecevoir__2.tag === "Present") {
+    arg = produitsARecevoir__2.value;
+    produitsARecevoir = arg[0];
+  }
+  return { applicable: applicable, chargesAPayer: chargesAPayer, produitsARecevoir: produitsARecevoir };
+}
+
+export function regularisationDuCompte(regularisationDuCompteIn: RegularisationDuCompteIn): RegularisationDuCompte {
+  let dateAppreciation!: R.CDate;
+  let debutsDuNumero!: readonly (R.Integer)[];
+  let comptes!: R.Option<readonly [ComptesDeRegularisation, R.SourcePosition]>;
+  let result!: ComptesDeRegularisation;
+  let result1!: ComptesDeRegularisation;
+  let applicable!: boolean;
+  let applicable__1!: ComptesDeRegularisation;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let regularisation!: Regularisation;
+  let regularisation__1!: Regularisation;
+  let regularisation1!: ((a0: R.Integer) => boolean);
+  let regularisation1__3!: ((a0: R.Integer) => boolean);
+  let regularisation__2!: R.Option<readonly [Regularisation, R.SourcePosition]>;
+  dateAppreciation = regularisationDuCompteIn.dateAppreciationIn;
+  debutsDuNumero = regularisationDuCompteIn.debutsDuNumeroIn;
+  result = comptesDeRegularisation({ dateAppreciationIn: dateAppreciation });
+  result1 = { applicable: result.applicable, chargesAPayer: result.chargesAPayer, produitsARecevoir: result.produitsARecevoir };
+  comptes = R.present([result1, loc[55]] as const);
+  if (comptes.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (comptes.tag === "Present") {
+    arg = comptes.value;
+    applicable__1 = arg[0];
+  }
+  applicable__2 = R.present([applicable__1.applicable, loc[57]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  regularisation1 = (d: R.Integer): boolean => {
+                      let regularisation1__1!: ((a0: R.Integer) => boolean);
+                      let regularisation1__2!: ComptesDeRegularisation;
+                      let arg!: readonly [ComptesDeRegularisation, R.SourcePosition];
+                      regularisation1__1 = (x: R.Integer): boolean => {
+                                             return (d === x);
+                      };
+                      if (comptes.tag === "Absent") {
+                        R.error("NoValue", loc[59]);
+                      }
+                      else if (comptes.tag === "Present") {
+                        arg = comptes.value;
+                        regularisation1__2 = arg[0];
+                      }
+                      return (R.find(regularisation1__1, regularisation1__2.chargesAPayer).tag === "Present");
+  };
+  if ((R.find(regularisation1, debutsDuNumero).tag === "Present")) {
+    regularisation__1 = R.inj("ChargeAPayer", R.UNIT, 0);
+  } else {
+     regularisation1__3 = (d__1: R.Integer): boolean => {
+                            let regularisation13!: ((a0: R.Integer) => boolean);
+                            let regularisation13__1!: ComptesDeRegularisation;
+                            let arg!: readonly [ComptesDeRegularisation, R.SourcePosition];
+                            regularisation13 = (x__1: R.Integer): boolean => {
+                                                 return (d__1 === x__1);
+                            };
+                            if (comptes.tag === "Absent") {
+                              R.error("NoValue", loc[60]);
+                            }
+                            else if (comptes.tag === "Present") {
+                              arg = comptes.value;
+                              regularisation13__1 = arg[0];
+                            }
+                            return (R.find(regularisation13, regularisation13__1.produitsARecevoir).tag === "Present");
+     };
+     if ((R.find(regularisation1__3, debutsDuNumero).tag === "Present")) {
+       regularisation__1 = R.inj("ProduitARecevoir", R.UNIT, 1);
+     } else {
+        regularisation__1 = R.inj("AucuneRegularisation", R.UNIT, 2);
+     }
+  }
+  regularisation__2 = R.present([regularisation__1, loc[58]] as const);
+  if (regularisation__2.tag === "Absent") {
+    R.error("NoValue", loc[17]);
+  }
+  else if (regularisation__2.tag === "Present") {
+    arg = regularisation__2.value;
+    regularisation = arg[0];
+  }
+  return { applicable: applicable, regularisation: regularisation };
+}
+
 export function testCapitalSouscrit(testCapitalSouscritIn: TestCapitalSouscritIn): TestCapitalSouscrit {
   let r!: CompteDuPlan;
   let result!: CompteDuPlan;
@@ -1123,9 +1384,9 @@ export function testCapitalSouscrit(testCapitalSouscritIn: TestCapitalSouscritIn
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2023, 1, 1), numeroIn: BigInt(1013) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[58]] as const);
+  r__1 = R.present([result1, loc[74]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[73]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1133,19 +1394,19 @@ export function testCapitalSouscrit(testCapitalSouscritIn: TestCapitalSouscritIn
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[75]);
   }
   if ((!(!r.dansLeSystemeAbrege))) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(!r.dansLeSystemeDeBase))) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[77]);
   }
   if ((!r.dansLeSystemeDeveloppe)) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[78]);
   }
   return { r: r };
 }
@@ -1158,9 +1419,9 @@ export function testCapitalEnGras(testCapitalEnGrasIn: TestCapitalEnGrasIn): Tes
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2019, 1, 1), numeroIn: BigInt(101) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[64]] as const);
+  r__1 = R.present([result1, loc[80]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[79]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1168,15 +1429,15 @@ export function testCapitalEnGras(testCapitalEnGrasIn: TestCapitalEnGrasIn): Tes
   }
   if ((!r.dansLeSystemeAbrege)) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[81]);
   }
   if ((!r.dansLeSystemeDeBase)) {
     r;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[82]);
   }
   if ((!r.dansLeSystemeDeveloppe)) {
     r;
-    R.error("AssertionFailed", loc[67]);
+    R.error("AssertionFailed", loc[83]);
   }
   return { r: r };
 }
@@ -1189,9 +1450,9 @@ export function testReserveIndisponible(testReserveIndisponibleIn: TestReserveIn
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2020, 7, 1), numeroIn: BigInt(1062) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[69]] as const);
+  r__1 = R.present([result1, loc[85]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[84]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1199,11 +1460,11 @@ export function testReserveIndisponible(testReserveIndisponibleIn: TestReserveIn
   }
   if ((!(!r.dansLeSystemeAbrege))) {
     r;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!r.dansLeSystemeDeBase)) {
     r;
-    R.error("AssertionFailed", loc[71]);
+    R.error("AssertionFailed", loc[87]);
   }
   return { r: r };
 }
@@ -1216,9 +1477,9 @@ export function testJetonsEmpruntesAvant2021(testJetonsEmpruntesAvant2021In: Tes
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2020, 12, 31), numeroIn: BigInt(524) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[73]] as const);
+  r__1 = R.present([result1, loc[89]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[88]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1226,11 +1487,11 @@ export function testJetonsEmpruntesAvant2021(testJetonsEmpruntesAvant2021In: Tes
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[74]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(!r.dansLeSystemeDeveloppe))) {
     r;
-    R.error("AssertionFailed", loc[75]);
+    R.error("AssertionFailed", loc[91]);
   }
   return { r: r };
 }
@@ -1243,9 +1504,9 @@ export function testJetonsEmpruntes2021(testJetonsEmpruntes2021In: TestJetonsEmp
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2021, 1, 1), numeroIn: BigInt(524) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[77]] as const);
+  r__1 = R.present([result1, loc[93]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[76]);
+    R.error("NoValue", loc[92]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1253,11 +1514,11 @@ export function testJetonsEmpruntes2021(testJetonsEmpruntes2021In: TestJetonsEmp
   }
   if ((!r.dansLeSystemeDeveloppe)) {
     r;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!(!r.dansLeSystemeDeBase))) {
     r;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[95]);
   }
   return { r: r };
 }
@@ -1270,9 +1531,9 @@ export function testDernierExercice(testDernierExerciceIn: TestDernierExerciceIn
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2024, 12, 31), numeroIn: BigInt(6714) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[81]] as const);
+  r__1 = R.present([result1, loc[97]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[96]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1280,15 +1541,15 @@ export function testDernierExercice(testDernierExerciceIn: TestDernierExerciceIn
   }
   if ((!r.applicable)) {
     r;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[98]);
   }
   if ((!(!r.dansLeSystemeDeBase))) {
     r;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[99]);
   }
   if ((!r.dansLeSystemeDeveloppe)) {
     r;
-    R.error("AssertionFailed", loc[84]);
+    R.error("AssertionFailed", loc[100]);
   }
   return { r: r };
 }
@@ -1301,9 +1562,9 @@ export function testACompterDe2025(testACompterDe2025In: TestACompterDe2025In): 
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2025, 1, 1), numeroIn: BigInt(6714) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[86]] as const);
+  r__1 = R.present([result1, loc[102]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[85]);
+    R.error("NoValue", loc[101]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1311,11 +1572,11 @@ export function testACompterDe2025(testACompterDe2025In: TestACompterDe2025In): 
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[103]);
   }
   if ((!(!r.dansLeSystemeDeveloppe))) {
     r;
-    R.error("AssertionFailed", loc[88]);
+    R.error("AssertionFailed", loc[104]);
   }
   return { r: r };
 }
@@ -1328,9 +1589,9 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
   let arg!: readonly [CompteDuPlan, R.SourcePosition];
   result = compteDuPlan({ dateAppreciationIn: R.date(2018, 12, 31), numeroIn: BigInt(101) });
   result1 = { applicable: result.applicable, dansLeSystemeAbrege: result.dansLeSystemeAbrege, dansLeSystemeDeBase: result.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result.dansLeSystemeDeveloppe };
-  r__1 = R.present([result1, loc[90]] as const);
+  r__1 = R.present([result1, loc[106]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[105]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1338,11 +1599,11 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
   }
   if ((!(!r.applicable))) {
     r;
-    R.error("AssertionFailed", loc[91]);
+    R.error("AssertionFailed", loc[107]);
   }
   if ((!(!r.dansLeSystemeDeveloppe))) {
     r;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[108]);
   }
   return { r: r };
 }
@@ -1367,9 +1628,9 @@ export function testNombreDeComptes(testNombreDeComptesIn: TestNombreDeComptesIn
   let developpe2019__1!: R.Option<readonly [PlanDeComptes, R.SourcePosition]>;
   result = planDeComptes({ dateAppreciationIn: R.date(2024, 1, 1), systemeIn: R.inj("Abrege", R.UNIT, 0) });
   result1 = { applicable: result.applicable, comptesDuSysteme: result.comptesDuSysteme };
-  abrege__1 = R.present([result1, loc[97]] as const);
+  abrege__1 = R.present([result1, loc[113]] as const);
   if (abrege__1.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[109]);
   }
   else if (abrege__1.tag === "Present") {
     arg = abrege__1.value;
@@ -1377,9 +1638,9 @@ export function testNombreDeComptes(testNombreDeComptesIn: TestNombreDeComptesIn
   }
   result__1 = planDeComptes({ dateAppreciationIn: R.date(2024, 1, 1), systemeIn: R.inj("DeBase", R.UNIT, 1) });
   result1__1 = { applicable: result__1.applicable, comptesDuSysteme: result__1.comptesDuSysteme };
-  deBase__1 = R.present([result1__1, loc[98]] as const);
+  deBase__1 = R.present([result1__1, loc[114]] as const);
   if (deBase__1.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[110]);
   }
   else if (deBase__1.tag === "Present") {
     arg = deBase__1.value;
@@ -1387,9 +1648,9 @@ export function testNombreDeComptes(testNombreDeComptesIn: TestNombreDeComptesIn
   }
   result__2 = planDeComptes({ dateAppreciationIn: R.date(2024, 1, 1), systemeIn: R.inj("Developpe", R.UNIT, 2) });
   result1__2 = { applicable: result__2.applicable, comptesDuSysteme: result__2.comptesDuSysteme };
-  developpe__1 = R.present([result1__2, loc[99]] as const);
+  developpe__1 = R.present([result1__2, loc[115]] as const);
   if (developpe__1.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[111]);
   }
   else if (developpe__1.tag === "Present") {
     arg = developpe__1.value;
@@ -1397,9 +1658,9 @@ export function testNombreDeComptes(testNombreDeComptesIn: TestNombreDeComptesIn
   }
   result__3 = planDeComptes({ dateAppreciationIn: R.date(2019, 1, 1), systemeIn: R.inj("Developpe", R.UNIT, 2) });
   result1__3 = { applicable: result__3.applicable, comptesDuSysteme: result__3.comptesDuSysteme };
-  developpe2019__1 = R.present([result1__3, loc[100]] as const);
+  developpe2019__1 = R.present([result1__3, loc[116]] as const);
   if (developpe2019__1.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[112]);
   }
   else if (developpe2019__1.tag === "Present") {
     arg = developpe2019__1.value;
@@ -1407,19 +1668,19 @@ export function testNombreDeComptes(testNombreDeComptesIn: TestNombreDeComptesIn
   }
   if ((!(R.length(abrege.comptesDuSysteme) === BigInt(100)))) {
     abrege;
-    R.error("AssertionFailed", loc[101]);
+    R.error("AssertionFailed", loc[117]);
   }
   if ((!(R.length(deBase.comptesDuSysteme) === BigInt(461)))) {
     deBase;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[118]);
   }
   if ((!(R.length(developpe.comptesDuSysteme) === BigInt(990)))) {
     developpe;
-    R.error("AssertionFailed", loc[103]);
+    R.error("AssertionFailed", loc[119]);
   }
   if ((!(R.length(developpe2019.comptesDuSysteme) === BigInt(987)))) {
     developpe2019;
-    R.error("AssertionFailed", loc[104]);
+    R.error("AssertionFailed", loc[120]);
   }
   return { abrege: abrege, deBase: deBase, developpe: developpe, developpe2019: developpe2019 };
 }
@@ -1464,9 +1725,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   let banque__1!: R.Option<readonly [NatureDesVentes, R.SourcePosition]>;
   result = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(701), subdivisionIn: BigInt(0) });
   result1 = { applicable: result.applicable, nature: result.nature, rabaisRemisesRistournes: result.rabaisRemisesRistournes };
-  finis__1 = R.present([result1, loc[114]] as const);
+  finis__1 = R.present([result1, loc[130]] as const);
   if (finis__1.tag === "Absent") {
-    R.error("NoValue", loc[105]);
+    R.error("NoValue", loc[121]);
   }
   else if (finis__1.tag === "Present") {
     arg = finis__1.value;
@@ -1474,9 +1735,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__1 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(707), subdivisionIn: BigInt(7071) });
   result1__1 = { applicable: result__1.applicable, nature: result__1.nature, rabaisRemisesRistournes: result__1.rabaisRemisesRistournes };
-  marchandises__1 = R.present([result1__1, loc[118]] as const);
+  marchandises__1 = R.present([result1__1, loc[134]] as const);
   if (marchandises__1.tag === "Absent") {
-    R.error("NoValue", loc[106]);
+    R.error("NoValue", loc[122]);
   }
   else if (marchandises__1.tag === "Present") {
     arg = marchandises__1.value;
@@ -1484,9 +1745,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__2 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(704), subdivisionIn: BigInt(0) });
   result1__2 = { applicable: result__2.applicable, nature: result__2.nature, rabaisRemisesRistournes: result__2.rabaisRemisesRistournes };
-  travaux__1 = R.present([result1__2, loc[121]] as const);
+  travaux__1 = R.present([result1__2, loc[137]] as const);
   if (travaux__1.tag === "Absent") {
-    R.error("NoValue", loc[107]);
+    R.error("NoValue", loc[123]);
   }
   else if (travaux__1.tag === "Present") {
     arg = travaux__1.value;
@@ -1494,9 +1755,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__3 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(706), subdivisionIn: BigInt(7061) });
   result1__3 = { applicable: result__3.applicable, nature: result__3.nature, rabaisRemisesRistournes: result__3.rabaisRemisesRistournes };
-  services__1 = R.present([result1__3, loc[124]] as const);
+  services__1 = R.present([result1__3, loc[140]] as const);
   if (services__1.tag === "Absent") {
-    R.error("NoValue", loc[108]);
+    R.error("NoValue", loc[124]);
   }
   else if (services__1.tag === "Present") {
     arg = services__1.value;
@@ -1504,9 +1765,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__4 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(708), subdivisionIn: BigInt(7083) });
   result1__4 = { applicable: result__4.applicable, nature: result__4.nature, rabaisRemisesRistournes: result__4.rabaisRemisesRistournes };
-  annexes__1 = R.present([result1__4, loc[128]] as const);
+  annexes__1 = R.present([result1__4, loc[144]] as const);
   if (annexes__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[125]);
   }
   else if (annexes__1.tag === "Present") {
     arg = annexes__1.value;
@@ -1514,9 +1775,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__5 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(709), subdivisionIn: BigInt(7097) });
   result1__5 = { applicable: result__5.applicable, nature: result__5.nature, rabaisRemisesRistournes: result__5.rabaisRemisesRistournes };
-  rabaisMarchandises__1 = R.present([result1__5, loc[131]] as const);
+  rabaisMarchandises__1 = R.present([result1__5, loc[147]] as const);
   if (rabaisMarchandises__1.tag === "Absent") {
-    R.error("NoValue", loc[110]);
+    R.error("NoValue", loc[126]);
   }
   else if (rabaisMarchandises__1.tag === "Present") {
     arg = rabaisMarchandises__1.value;
@@ -1524,9 +1785,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__6 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(709), subdivisionIn: BigInt(7095) });
   result1__6 = { applicable: result__6.applicable, nature: result__6.nature, rabaisRemisesRistournes: result__6.rabaisRemisesRistournes };
-  rabaisEtudes__1 = R.present([result1__6, loc[135]] as const);
+  rabaisEtudes__1 = R.present([result1__6, loc[151]] as const);
   if (rabaisEtudes__1.tag === "Absent") {
-    R.error("NoValue", loc[111]);
+    R.error("NoValue", loc[127]);
   }
   else if (rabaisEtudes__1.tag === "Present") {
     arg = rabaisEtudes__1.value;
@@ -1534,9 +1795,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__7 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(709), subdivisionIn: BigInt(7098) });
   result1__7 = { applicable: result__7.applicable, nature: result__7.nature, rabaisRemisesRistournes: result__7.rabaisRemisesRistournes };
-  rabaisAnnexes__1 = R.present([result1__7, loc[138]] as const);
+  rabaisAnnexes__1 = R.present([result1__7, loc[154]] as const);
   if (rabaisAnnexes__1.tag === "Absent") {
-    R.error("NoValue", loc[112]);
+    R.error("NoValue", loc[128]);
   }
   else if (rabaisAnnexes__1.tag === "Present") {
     arg = rabaisAnnexes__1.value;
@@ -1544,9 +1805,9 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   result__8 = natureDesVentes({ dateAppreciationIn: R.date(2019, 1, 1), racineIn: BigInt(512), subdivisionIn: BigInt(5121) });
   result1__8 = { applicable: result__8.applicable, nature: result__8.nature, rabaisRemisesRistournes: result__8.rabaisRemisesRistournes };
-  banque__1 = R.present([result1__8, loc[141]] as const);
+  banque__1 = R.present([result1__8, loc[157]] as const);
   if (banque__1.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[129]);
   }
   else if (banque__1.tag === "Present") {
     arg = banque__1.value;
@@ -1554,51 +1815,51 @@ export function testNatureDesVentes(testNatureDesVentesIn: TestNatureDesVentesIn
   }
   if ((!finis.applicable)) {
     finis;
-    R.error("AssertionFailed", loc[115]);
+    R.error("AssertionFailed", loc[131]);
   }
-  if ((!R.eq(loc[117], finis.nature, R.inj("VenteDeBiens", R.UNIT, 0)))) {
+  if ((!R.eq(loc[133], finis.nature, R.inj("VenteDeBiens", R.UNIT, 0)))) {
     finis;
-    R.error("AssertionFailed", loc[116]);
+    R.error("AssertionFailed", loc[132]);
   }
-  if ((!R.eq(loc[120], marchandises.nature, R.inj("VenteDeBiens", R.UNIT, 0)))) {
+  if ((!R.eq(loc[136], marchandises.nature, R.inj("VenteDeBiens", R.UNIT, 0)))) {
     marchandises;
-    R.error("AssertionFailed", loc[119]);
+    R.error("AssertionFailed", loc[135]);
   }
-  if ((!R.eq(loc[123], travaux.nature, R.inj("PrestationDeServices", R.UNIT, 1)))) {
+  if ((!R.eq(loc[139], travaux.nature, R.inj("PrestationDeServices", R.UNIT, 1)))) {
     travaux;
-    R.error("AssertionFailed", loc[122]);
+    R.error("AssertionFailed", loc[138]);
   }
-  if ((!R.eq(loc[126], services.nature, R.inj("PrestationDeServices", R.UNIT, 1)))) {
+  if ((!R.eq(loc[142], services.nature, R.inj("PrestationDeServices", R.UNIT, 1)))) {
     services;
-    R.error("AssertionFailed", loc[125]);
+    R.error("AssertionFailed", loc[141]);
   }
   if ((!(!services.rabaisRemisesRistournes))) {
     services;
-    R.error("AssertionFailed", loc[127]);
+    R.error("AssertionFailed", loc[143]);
   }
-  if ((!R.eq(loc[130], annexes.nature, R.inj("SelonLOperation", R.UNIT, 2)))) {
+  if ((!R.eq(loc[146], annexes.nature, R.inj("SelonLOperation", R.UNIT, 2)))) {
     annexes;
-    R.error("AssertionFailed", loc[129]);
+    R.error("AssertionFailed", loc[145]);
   }
-  if ((!R.eq(loc[133], rabaisMarchandises.nature, R.inj("VenteDeBiens", R.UNIT, 0)))) {
+  if ((!R.eq(loc[149], rabaisMarchandises.nature, R.inj("VenteDeBiens", R.UNIT, 0)))) {
     rabaisMarchandises;
-    R.error("AssertionFailed", loc[132]);
+    R.error("AssertionFailed", loc[148]);
   }
   if ((!rabaisMarchandises.rabaisRemisesRistournes)) {
     rabaisMarchandises;
-    R.error("AssertionFailed", loc[134]);
+    R.error("AssertionFailed", loc[150]);
   }
-  if ((!R.eq(loc[137], rabaisEtudes.nature, R.inj("PrestationDeServices", R.UNIT, 1)))) {
+  if ((!R.eq(loc[153], rabaisEtudes.nature, R.inj("PrestationDeServices", R.UNIT, 1)))) {
     rabaisEtudes;
-    R.error("AssertionFailed", loc[136]);
+    R.error("AssertionFailed", loc[152]);
   }
-  if ((!R.eq(loc[140], rabaisAnnexes.nature, R.inj("SelonLOperation", R.UNIT, 2)))) {
+  if ((!R.eq(loc[156], rabaisAnnexes.nature, R.inj("SelonLOperation", R.UNIT, 2)))) {
     rabaisAnnexes;
-    R.error("AssertionFailed", loc[139]);
+    R.error("AssertionFailed", loc[155]);
   }
-  if ((!R.eq(loc[143], banque.nature, R.inj("HorsDuCompte70", R.UNIT, 3)))) {
+  if ((!R.eq(loc[159], banque.nature, R.inj("HorsDuCompte70", R.UNIT, 3)))) {
     banque;
-    R.error("AssertionFailed", loc[142]);
+    R.error("AssertionFailed", loc[158]);
   }
   return { finis: finis, marchandises: marchandises, travaux: travaux, services: services, annexes: annexes, rabaisMarchandises: rabaisMarchandises, rabaisEtudes: rabaisEtudes, rabaisAnnexes: rabaisAnnexes, banque: banque };
 }
@@ -1615,9 +1876,9 @@ export function testNatureDesVentesDates(testNatureDesVentesDatesIn: TestNatureD
   let aujourdHui__1!: R.Option<readonly [NatureDesVentes, R.SourcePosition]>;
   result = natureDesVentes({ dateAppreciationIn: R.date(2018, 12, 31), racineIn: BigInt(706), subdivisionIn: BigInt(0) });
   result1 = { applicable: result.applicable, nature: result.nature, rabaisRemisesRistournes: result.rabaisRemisesRistournes };
-  avant__1 = R.present([result1, loc[146]] as const);
+  avant__1 = R.present([result1, loc[162]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[144]);
+    R.error("NoValue", loc[160]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -1625,9 +1886,9 @@ export function testNatureDesVentesDates(testNatureDesVentesDatesIn: TestNatureD
   }
   result__1 = natureDesVentes({ dateAppreciationIn: R.date(2026, 12, 13), racineIn: BigInt(706), subdivisionIn: BigInt(0) });
   result1__1 = { applicable: result__1.applicable, nature: result__1.nature, rabaisRemisesRistournes: result__1.rabaisRemisesRistournes };
-  aujourdHui__1 = R.present([result1__1, loc[148]] as const);
+  aujourdHui__1 = R.present([result1__1, loc[164]] as const);
   if (aujourdHui__1.tag === "Absent") {
-    R.error("NoValue", loc[145]);
+    R.error("NoValue", loc[161]);
   }
   else if (aujourdHui__1.tag === "Present") {
     arg = aujourdHui__1.value;
@@ -1635,11 +1896,11 @@ export function testNatureDesVentesDates(testNatureDesVentesDatesIn: TestNatureD
   }
   if ((!(!avant.applicable))) {
     avant;
-    R.error("AssertionFailed", loc[147]);
+    R.error("AssertionFailed", loc[163]);
   }
   if ((!(aujourdHui.applicable === false))) {
     aujourdHui;
-    R.error("AssertionFailed", loc[149]);
+    R.error("AssertionFailed", loc[165]);
   }
   return { avant: avant, aujourdHui: aujourdHui };
 }
@@ -1672,9 +1933,9 @@ export function testComptesDesRoles(testComptesDesRolesIn: TestComptesDesRolesIn
                    result1__1 = { applicable: result__1.applicable, numero: result__1.numero, dansLaListe: result__1.dansLaListe };
                    return (!result1__1.dansLaListe);
   };
-  horsListe__3 = R.present([R.map(horsListe__1, R.filter(horsListe__2, [R.inj("FondsCommercial", R.UNIT, 0), R.inj("DepreciationDuFondsCommercial", R.UNIT, 1), R.inj("ProvisionsPourPertesDeChange", R.UNIT, 2), R.inj("TitresDeParticipation", R.UNIT, 3), R.inj("DepreciationDesTitresDeParticipation", R.UNIT, 4), R.inj("Fournisseurs", R.UNIT, 5), R.inj("Clients", R.UNIT, 6), R.inj("SecuriteSociale", R.UNIT, 7), R.inj("AutresOrganismesSociaux", R.UNIT, 8), R.inj("AutresOrganismesFinanciers", R.UNIT, 9), R.inj("VirementsInternes", R.UNIT, 10), R.inj("PrimesDAssurances", R.UNIT, 11), R.inj("ServicesBancaires", R.UNIT, 12), R.inj("AutresFraisEtCommissionsSurPrestations", R.UNIT, 13), R.inj("TaxeSurLeChiffreDAffairesNonRecuperable", R.UNIT, 14), R.inj("AutresChargesDeGestion", R.UNIT, 15), R.inj("InteretsBancaires", R.UNIT, 16), R.inj("PertesDeChangeFinancieres", R.UNIT, 17), R.inj("DotationsAuxProvisionsFinancieres", R.UNIT, 18), R.inj("PrestationsDeServices", R.UNIT, 19), R.inj("AutresProduitsDeGestion", R.UNIT, 20), R.inj("GainsDeChangeFinanciers", R.UNIT, 21), R.inj("ReprisesSurProvisionsFinancieres", R.UNIT, 22), R.inj("ProvisionsReglementees", R.UNIT, 23), R.inj("AmortissementsDerogatoires", R.UNIT, 24), R.inj("EtatImpotsSurLesBenefices", R.UNIT, 25), R.inj("EtatTaxesSurLeChiffreDAffaires", R.UNIT, 26), R.inj("DotationsAuxProvisionsDExploitation", R.UNIT, 27), R.inj("DotationsPourDepreciationsDesImmobilisations", R.UNIT, 28), R.inj("DotationsPourDepreciationsDesActifsCirculants", R.UNIT, 29), R.inj("DotationsPourDepreciationDesElementsFinanciers", R.UNIT, 30), R.inj("DotationsAuxProvisionsReglementeesImmobilisations", R.UNIT, 31), R.inj("DotationsAuxProvisionsReglementeesStocks", R.UNIT, 32), R.inj("DotationsAuxAutresProvisionsReglementees", R.UNIT, 33), R.inj("DotationsAuxProvisionsExceptionnelles", R.UNIT, 34), R.inj("DotationsPourDepreciationsExceptionnelles", R.UNIT, 35), R.inj("ReprisesSurProvisionsDExploitation", R.UNIT, 36), R.inj("ReprisesSurDepreciationsDesImmobilisations", R.UNIT, 37), R.inj("ReprisesSurDepreciationsDesActifsCirculants", R.UNIT, 38), R.inj("ReprisesSurDepreciationsDesElementsFinanciers", R.UNIT, 39), R.inj("ReprisesSurProvisionsReglementeesImmobilisations", R.UNIT, 40), R.inj("ReprisesSurProvisionsReglementeesStocks", R.UNIT, 41), R.inj("ReprisesSurAutresProvisionsReglementees", R.UNIT, 42), R.inj("ReprisesSurProvisionsExceptionnelles", R.UNIT, 43), R.inj("ReprisesSurDepreciationsExceptionnelles", R.UNIT, 44)])), loc[153]] as const);
+  horsListe__3 = R.present([R.map(horsListe__1, R.filter(horsListe__2, [R.inj("FondsCommercial", R.UNIT, 0), R.inj("DepreciationDuFondsCommercial", R.UNIT, 1), R.inj("ProvisionsPourPertesDeChange", R.UNIT, 2), R.inj("TitresDeParticipation", R.UNIT, 3), R.inj("DepreciationDesTitresDeParticipation", R.UNIT, 4), R.inj("Fournisseurs", R.UNIT, 5), R.inj("Clients", R.UNIT, 6), R.inj("SecuriteSociale", R.UNIT, 7), R.inj("AutresOrganismesSociaux", R.UNIT, 8), R.inj("AutresOrganismesFinanciers", R.UNIT, 9), R.inj("VirementsInternes", R.UNIT, 10), R.inj("PrimesDAssurances", R.UNIT, 11), R.inj("ServicesBancaires", R.UNIT, 12), R.inj("AutresFraisEtCommissionsSurPrestations", R.UNIT, 13), R.inj("TaxeSurLeChiffreDAffairesNonRecuperable", R.UNIT, 14), R.inj("AutresChargesDeGestion", R.UNIT, 15), R.inj("InteretsBancaires", R.UNIT, 16), R.inj("PertesDeChangeFinancieres", R.UNIT, 17), R.inj("DotationsAuxProvisionsFinancieres", R.UNIT, 18), R.inj("PrestationsDeServices", R.UNIT, 19), R.inj("AutresProduitsDeGestion", R.UNIT, 20), R.inj("GainsDeChangeFinanciers", R.UNIT, 21), R.inj("ReprisesSurProvisionsFinancieres", R.UNIT, 22), R.inj("ProvisionsReglementees", R.UNIT, 23), R.inj("AmortissementsDerogatoires", R.UNIT, 24), R.inj("EtatImpotsSurLesBenefices", R.UNIT, 25), R.inj("EtatTaxesSurLeChiffreDAffaires", R.UNIT, 26), R.inj("DotationsAuxProvisionsDExploitation", R.UNIT, 27), R.inj("DotationsPourDepreciationsDesImmobilisations", R.UNIT, 28), R.inj("DotationsPourDepreciationsDesActifsCirculants", R.UNIT, 29), R.inj("DotationsPourDepreciationDesElementsFinanciers", R.UNIT, 30), R.inj("DotationsAuxProvisionsReglementeesImmobilisations", R.UNIT, 31), R.inj("DotationsAuxProvisionsReglementeesStocks", R.UNIT, 32), R.inj("DotationsAuxAutresProvisionsReglementees", R.UNIT, 33), R.inj("DotationsAuxProvisionsExceptionnelles", R.UNIT, 34), R.inj("DotationsPourDepreciationsExceptionnelles", R.UNIT, 35), R.inj("ReprisesSurProvisionsDExploitation", R.UNIT, 36), R.inj("ReprisesSurDepreciationsDesImmobilisations", R.UNIT, 37), R.inj("ReprisesSurDepreciationsDesActifsCirculants", R.UNIT, 38), R.inj("ReprisesSurDepreciationsDesElementsFinanciers", R.UNIT, 39), R.inj("ReprisesSurProvisionsReglementeesImmobilisations", R.UNIT, 40), R.inj("ReprisesSurProvisionsReglementeesStocks", R.UNIT, 41), R.inj("ReprisesSurAutresProvisionsReglementees", R.UNIT, 42), R.inj("ReprisesSurProvisionsExceptionnelles", R.UNIT, 43), R.inj("ReprisesSurDepreciationsExceptionnelles", R.UNIT, 44), R.inj("AutresFormesDeParticipation", R.UNIT, 45), R.inj("DiversComptesDebiteurs", R.UNIT, 46), R.inj("DiversPourboiresDonsCourants", R.UNIT, 47), R.inj("RemunerationsDuPersonnel", R.UNIT, 48)])), loc[169]] as const);
   if (horsListe__3.tag === "Absent") {
-    R.error("NoValue", loc[150]);
+    R.error("NoValue", loc[166]);
   }
   else if (horsListe__3.tag === "Present") {
     arg = horsListe__3.value;
@@ -1682,9 +1943,9 @@ export function testComptesDesRoles(testComptesDesRolesIn: TestComptesDesRolesIn
   }
   result__2 = compteDuRole({ dateAppreciationIn: R.date(2018, 12, 31), roleIn: R.inj("FondsCommercial", R.UNIT, 0) });
   result1__2 = { applicable: result__2.applicable, numero: result__2.numero, dansLaListe: result__2.dansLaListe };
-  veille__1 = R.present([result1__2, loc[158]] as const);
+  veille__1 = R.present([result1__2, loc[174]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[151]);
+    R.error("NoValue", loc[167]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -1692,27 +1953,144 @@ export function testComptesDesRoles(testComptesDesRolesIn: TestComptesDesRolesIn
   }
   result__3 = compteDuRole({ dateAppreciationIn: R.date(2026, 12, 13), roleIn: R.inj("DepreciationDuFondsCommercial", R.UNIT, 1) });
   result1__3 = { applicable: result__3.applicable, numero: result__3.numero, dansLaListe: result__3.dansLaListe };
-  fonds__1 = R.present([result1__3, loc[156]] as const);
+  fonds__1 = R.present([result1__3, loc[172]] as const);
   if (fonds__1.tag === "Absent") {
-    R.error("NoValue", loc[152]);
+    R.error("NoValue", loc[168]);
   }
   else if (fonds__1.tag === "Present") {
     arg = fonds__1.value;
     fonds = arg[0];
   }
-  if ((!R.eq(loc[155], horsListe, []))) {
+  if ((!R.eq(loc[171], horsListe, []))) {
     horsListe;
-    R.error("AssertionFailed", loc[154]);
+    R.error("AssertionFailed", loc[170]);
   }
   if ((!(fonds.numero === BigInt(2907)))) {
     fonds;
-    R.error("AssertionFailed", loc[157]);
+    R.error("AssertionFailed", loc[173]);
   }
   if ((!(!veille.applicable))) {
     veille;
-    R.error("AssertionFailed", loc[159]);
+    R.error("AssertionFailed", loc[175]);
   }
   return { horsListe: horsListe, veille: veille, fonds: fonds };
+}
+
+export function testComptesDeRegularisation(testComptesDeRegularisationIn: TestComptesDeRegularisationIn): TestComptesDeRegularisation {
+  let comptes!: ComptesDeRegularisation;
+  let result!: ComptesDeRegularisation;
+  let result1!: ComptesDeRegularisation;
+  let comptes__1!: R.Option<readonly [ComptesDeRegularisation, R.SourcePosition]>;
+  let arg!: any;
+  let horsListe!: readonly (R.Integer)[];
+  let horsListe__1!: ((a0: R.Integer) => boolean);
+  let horsListe__2!: R.Option<readonly [readonly (R.Integer)[], R.SourcePosition]>;
+  let apres!: ComptesDeRegularisation;
+  let result__2!: ComptesDeRegularisation;
+  let result1__2!: ComptesDeRegularisation;
+  let apres__1!: R.Option<readonly [ComptesDeRegularisation, R.SourcePosition]>;
+  let congesEtat!: RegularisationDuCompte;
+  let result__3!: RegularisationDuCompte;
+  let result1__3!: RegularisationDuCompte;
+  let congesEtat__1!: R.Option<readonly [RegularisationDuCompte, R.SourcePosition]>;
+  let produitsPersonnel!: RegularisationDuCompte;
+  let result__4!: RegularisationDuCompte;
+  let result1__4!: RegularisationDuCompte;
+  let produitsPersonnel__1!: R.Option<readonly [RegularisationDuCompte, R.SourcePosition]>;
+  let avant!: RegularisationDuCompte;
+  let result__5!: RegularisationDuCompte;
+  let result1__5!: RegularisationDuCompte;
+  let avant__1!: R.Option<readonly [RegularisationDuCompte, R.SourcePosition]>;
+  result = comptesDeRegularisation({ dateAppreciationIn: R.date(2024, 12, 31) });
+  result1 = { applicable: result.applicable, chargesAPayer: result.chargesAPayer, produitsARecevoir: result.produitsARecevoir };
+  comptes__1 = R.present([result1, loc[182]] as const);
+  if (comptes__1.tag === "Absent") {
+    R.error("NoValue", loc[177]);
+  }
+  else if (comptes__1.tag === "Present") {
+    arg = comptes__1.value;
+    comptes = arg[0];
+  }
+  horsListe__1 = (c: R.Integer): boolean => {
+                   let result__1!: CompteDuPlan;
+                   let result1__1!: CompteDuPlan;
+                   result__1 = compteDuPlan({ dateAppreciationIn: R.date(2019, 1, 1), numeroIn: c });
+                   result1__1 = { applicable: result__1.applicable, dansLeSystemeAbrege: result__1.dansLeSystemeAbrege, dansLeSystemeDeBase: result__1.dansLeSystemeDeBase, dansLeSystemeDeveloppe: result__1.dansLeSystemeDeveloppe };
+                   return (!result1__1.dansLeSystemeDeveloppe);
+  };
+  horsListe__2 = R.present([R.filter(horsListe__1, R.concat(comptes.chargesAPayer, comptes.produitsARecevoir)), loc[183]] as const);
+  if (horsListe__2.tag === "Absent") {
+    R.error("NoValue", loc[176]);
+  }
+  else if (horsListe__2.tag === "Present") {
+    arg = horsListe__2.value;
+    horsListe = arg[0];
+  }
+  result__2 = comptesDeRegularisation({ dateAppreciationIn: R.date(2025, 1, 1) });
+  result1__2 = { applicable: result__2.applicable, chargesAPayer: result__2.chargesAPayer, produitsARecevoir: result__2.produitsARecevoir };
+  apres__1 = R.present([result1__2, loc[186]] as const);
+  if (apres__1.tag === "Absent") {
+    R.error("NoValue", loc[178]);
+  }
+  else if (apres__1.tag === "Present") {
+    arg = apres__1.value;
+    apres = arg[0];
+  }
+  result__3 = regularisationDuCompte({ dateAppreciationIn: R.date(2019, 1, 1), debutsDuNumeroIn: [BigInt(4482), BigInt(448), BigInt(44), BigInt(4)] });
+  result1__3 = { applicable: result__3.applicable, regularisation: result__3.regularisation };
+  congesEtat__1 = R.present([result1__3, loc[189]] as const);
+  if (congesEtat__1.tag === "Absent") {
+    R.error("NoValue", loc[179]);
+  }
+  else if (congesEtat__1.tag === "Present") {
+    arg = congesEtat__1.value;
+    congesEtat = arg[0];
+  }
+  result__4 = regularisationDuCompte({ dateAppreciationIn: R.date(2024, 1, 1), debutsDuNumeroIn: [BigInt(4287), BigInt(428), BigInt(42), BigInt(4)] });
+  result1__4 = { applicable: result__4.applicable, regularisation: result__4.regularisation };
+  produitsPersonnel__1 = R.present([result1__4, loc[192]] as const);
+  if (produitsPersonnel__1.tag === "Absent") {
+    R.error("NoValue", loc[180]);
+  }
+  else if (produitsPersonnel__1.tag === "Present") {
+    arg = produitsPersonnel__1.value;
+    produitsPersonnel = arg[0];
+  }
+  result__5 = regularisationDuCompte({ dateAppreciationIn: R.date(2018, 12, 31), debutsDuNumeroIn: [BigInt(408), BigInt(40), BigInt(4)] });
+  result1__5 = { applicable: result__5.applicable, regularisation: result__5.regularisation };
+  avant__1 = R.present([result1__5, loc[195]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[181]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!R.eq(loc[185], horsListe, []))) {
+    horsListe;
+    R.error("AssertionFailed", loc[184]);
+  }
+  if ((!((!apres.applicable) && R.eq(loc[188], apres.produitsARecevoir, [])))) {
+    apres;
+    R.error("AssertionFailed", loc[187]);
+  }
+  if ((!R.eq(loc[191], congesEtat.regularisation, R.inj("ChargeAPayer", R.UNIT, 0)))) {
+    congesEtat;
+    R.error("AssertionFailed", loc[190]);
+  }
+  if ((!R.eq(loc[194], produitsPersonnel.regularisation, R.inj("ProduitARecevoir", R.UNIT, 1)))) {
+    produitsPersonnel;
+    R.error("AssertionFailed", loc[193]);
+  }
+  if ((!(!avant.applicable))) {
+    avant;
+    R.error("AssertionFailed", loc[196]);
+  }
+  if ((!R.eq(loc[198], avant.regularisation, R.inj("AucuneRegularisation", R.UNIT, 2)))) {
+    avant;
+    R.error("AssertionFailed", loc[197]);
+  }
+  return { horsListe: horsListe, comptes: comptes, apres: apres, congesEtat: congesEtat, produitsPersonnel: produitsPersonnel, avant: avant };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -2090,9 +2468,9 @@ export const __tests: Record<string, () => unknown> = {
     let testComptesDesRoles1!: TestComptesDesRoles;
     let testComptesDesRolesTest!: TestComptesDesRoles;
     testComptesDesRoles1 = testComptesDesRoles({  });
-    if ((!R.eq(loc[150], testComptesDesRoles1.horsListe, []))) {
+    if ((!R.eq(loc[166], testComptesDesRoles1.horsListe, []))) {
       testComptesDesRoles1;
-      R.error("AssertionFailed", loc[150], "Automatic test for hors_liste: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[166], "Automatic test for hors_liste: inconsistency between interpreter and runtime detected");
     }
     if ((!(testComptesDesRoles1.veille.applicable === false))) {
       testComptesDesRoles1;
@@ -2120,6 +2498,65 @@ export const __tests: Record<string, () => unknown> = {
     }
     testComptesDesRolesTest = testComptesDesRoles1;
     return testComptesDesRolesTest;
+  },
+  "TestComptesDeRégularisation": () => {
+    let testComptesDeRegularisation1!: TestComptesDeRegularisation;
+    let testComptesDeRegularisationTest!: TestComptesDeRegularisation;
+    testComptesDeRegularisation1 = testComptesDeRegularisation({  });
+    if ((!R.eq(loc[176], testComptesDeRegularisation1.horsListe, []))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[176], "Automatic test for hors_liste: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesDeRegularisation1.comptes.applicable === true))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testComptesDeRegularisation1.comptes.chargesAPayer, [BigInt(1688), BigInt(1788), BigInt(408), BigInt(4198), BigInt(4282), BigInt(4286), BigInt(4382), BigInt(4386), BigInt(4482), BigInt(4486), BigInt(4558), BigInt(4686), BigInt(5181), BigInt(5198)]))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[14], "Automatic test for charges_à_payer: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testComptesDeRegularisation1.comptes.produitsARecevoir, [BigInt(2678), BigInt(2688), BigInt(2768), BigInt(4098), BigInt(418), BigInt(4287), BigInt(4387), BigInt(4438), BigInt(4487), BigInt(4687), BigInt(5088), BigInt(5188)]))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[15], "Automatic test for produits_à_recevoir: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesDeRegularisation1.apres.applicable === false))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[13], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[14], testComptesDeRegularisation1.apres.chargesAPayer, []))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[14], "Automatic test for charges_à_payer: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[15], testComptesDeRegularisation1.apres.produitsARecevoir, []))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[15], "Automatic test for produits_à_recevoir: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesDeRegularisation1.congesEtat.applicable === true))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testComptesDeRegularisation1.congesEtat.regularisation, R.inj("ChargeAPayer", R.UNIT, 0)))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[17], "Automatic test for régularisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesDeRegularisation1.produitsPersonnel.applicable === true))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testComptesDeRegularisation1.produitsPersonnel.regularisation, R.inj("ProduitARecevoir", R.UNIT, 1)))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[17], "Automatic test for régularisation: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testComptesDeRegularisation1.avant.applicable === false))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[16], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[17], testComptesDeRegularisation1.avant.regularisation, R.inj("AucuneRegularisation", R.UNIT, 2)))) {
+      testComptesDeRegularisation1;
+      R.error("AssertionFailed", loc[17], "Automatic test for régularisation: inconsistency between interpreter and runtime detected");
+    }
+    testComptesDeRegularisationTest = testComptesDeRegularisation1;
+    return testComptesDeRegularisationTest;
   },
 }
 

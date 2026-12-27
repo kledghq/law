@@ -193,6 +193,14 @@ déclaration énumération Rôle:
   -- ReprisesSurProvisionsExceptionnelles
   # 7876 « Reprises sur dépréciations exceptionnelles »
   -- ReprisesSurDépréciationsExceptionnelles
+  # 266 « Autres formes de participation »
+  -- AutresFormesDeParticipation
+  # 467 « Autres comptes débiteurs ou créditeurs »
+  -- DiversComptesDébiteurs
+  # 6238 « Divers (pourboires, dons courants, …) »
+  -- DiversPourboiresDonsCourants
+  # 641 « Rémunérations du personnel »
+  -- RémunérationsDuPersonnel
 
 déclaration champ d'application CompteDuRôle:
   entrée date_appréciation contenu date
@@ -201,6 +209,38 @@ déclaration champ d'application CompteDuRôle:
   résultat applicable contenu booléen
   résultat numéro contenu entier
   résultat dans_la_liste contenu booléen
+
+déclaration énumération Régularisation:
+  # L'intitulé nomme une charge à payer : charges à payer, factures non
+  # parvenues, avoirs à établir, intérêts courus sur une dette.
+  -- ChargeÀPayer
+  # L'intitulé nomme un produit à recevoir : produits à recevoir, produits
+  # non encore facturés, avoirs non encore reçus, intérêts courus sur une
+  # créance.
+  -- ProduitÀRecevoir
+  -- AucuneRégularisation
+
+déclaration champ d'application ComptesDeRégularisation:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Comptes de la liste qui enregistrent des charges à payer, leurs
+  # subdivisions comprises.
+  résultat charges_à_payer contenu liste de entier
+  # Comptes de la liste qui enregistrent des produits à recevoir, leurs
+  # subdivisions comprises.
+  résultat produits_à_recevoir contenu liste de entier
+
+déclaration champ d'application RégularisationDuCompte:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  # Le numéro du compte et ses débuts, du plus long au plus court (428600,
+  # 42860, 4286, 428, 42, 4).
+  entrée débuts_du_numéro contenu liste de entier
+  interne comptes contenu ComptesDeRégularisation
+  résultat applicable contenu booléen
+  résultat régularisation contenu Régularisation
 ```
 
 ### Texte applicable
@@ -260,9 +300,9 @@ Le champ d'application `CompteDuRôle` donne le numéro du compte de la liste
 qui porte un intitulé (énumération `Rôle`, chaque cas avec l'intitulé
 qu'il recopie de la liste ci-dessus), les mêmes rôles que le module
 Pcg_1121_1 pour les exercices ouverts de 2019 à 2024 : les numéros sont les
-mêmes, les intitulés de 658 (« Charges diverses de gestion courante ») et
-758 (« Produits divers de gestion courante ») diffèrent de ceux de la liste
-de 2025. À compter du 1er janvier 2025, `applicable` est faux (module
+mêmes, les intitulés de 658 (« Charges diverses de gestion courante »), 758
+(« Produits divers de gestion courante ») et 467 (« Autres comptes débiteurs
+ou créditeurs ») diffèrent de ceux de la liste de 2025. À compter du 1er janvier 2025, `applicable` est faux (module
 Pcg_1121_1).
 
 ```catala
@@ -314,12 +354,72 @@ champ d'application CompteDuRôle:
     -- ReprisesSurAutresProvisionsRéglementées: 7874
     -- ReprisesSurProvisionsExceptionnelles: 7875
     -- ReprisesSurDépréciationsExceptionnelles: 7876
+    -- AutresFormesDeParticipation: 266
+    -- DiversComptesDébiteurs: 467
+    -- DiversPourboiresDonsCourants: 6238
+    -- RémunérationsDuPersonnel: 641
   définition plan égal à résultat de CompteDuPlan avec {
     -- date_appréciation: date_appréciation
     -- numéro: numéro
   }
   définition applicable égal à plan.applicable
   définition dans_la_liste égal à plan.dans_le_système_développé
+```
+
+### Charges à payer et produits à recevoir
+
+Comme dans le module Pcg_1121_1, `ComptesDeRégularisation` donne les comptes
+de la liste dont l'intitulé nomme une charge à payer ou un produit à
+recevoir, et `RégularisationDuCompte` le groupe d'un compte d'après ses
+premiers chiffres. Lecture des intitulés de cette liste, où 428, 438, 448 et
+468 sont « Charges à payer et produits à recevoir » et se partagent entre
+leurs subdivisions :
+
+- charges à payer : 408 « Fournisseurs - Factures non parvenues » (4088
+  compris), 4198 « [...] avoirs à établir », 4282 et 4286, 4382 et 4386, 4482
+  « Charges fiscales sur congés à payer » et 4486 « Charges à payer », 4686
+  « Charges à payer », et les intérêts courus des dettes : 1688, 1788, 4558,
+  5181 « Intérêts courus à payer » et 5198 ;
+- produits à recevoir : 418 « Clients - Produits non encore facturés » (4181
+  et 4188), 4098 « [...] avoirs non encore reçus », 4287, 4387, 4487 et 4687
+  « Produits à recevoir », et les intérêts courus des créances : 2678, 2688,
+  2768, 4438, 5088 et 5188.
+
+Le compte 4482 est une charge à payer dans cette liste et un produit à
+recevoir dans celle de 2025. Ne sont dans aucun groupe : 4588 (opérations
+faites en commun), 44586 et 44587 (taxes sur factures non parvenues ou à
+établir), 467 (« Autres comptes débiteurs ou créditeurs »), 413 et 403
+(effets), 441 (subventions à recevoir).
+
+```catala
+champ d'application ComptesDeRégularisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition charges_à_payer égal à
+    si applicable alors [
+      1688; 1788; 408; 4198; 4282; 4286; 4382; 4386; 4482; 4486; 4558;
+      4686; 5181; 5198 ]
+    sinon []
+  définition produits_à_recevoir égal à
+    si applicable alors [
+      2678; 2688; 2768; 4098; 418; 4287; 4387; 4438; 4487; 4687; 5088;
+      5188 ]
+    sinon []
+
+champ d'application RégularisationDuCompte:
+  définition comptes égal à
+    résultat de ComptesDeRégularisation avec
+      { -- date_appréciation: date_appréciation }
+  définition applicable égal à comptes.applicable
+  définition régularisation égal à
+    si existe d parmi débuts_du_numéro tel que comptes.charges_à_payer contient d
+    alors ChargeÀPayer
+    sinon si existe d parmi débuts_du_numéro tel que
+      comptes.produits_à_recevoir contient d
+    alors ProduitÀRecevoir
+    sinon AucuneRégularisation
 ```
 
 ### Version en vigueur au 2019-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG_2019.pdf, page 171
@@ -2803,7 +2903,7 @@ champ d'application TestComptesDesRôles:
   # Chaque rôle nomme un compte de la liste.
   définition hors_liste égal à
     transforme chaque c parmi
-      (liste de r parmi [FondsCommercial; DépréciationDuFondsCommercial; ProvisionsPourPertesDeChange; TitresDeParticipation; DépréciationDesTitresDeParticipation; Fournisseurs; Clients; SécuritéSociale; AutresOrganismesSociaux; AutresOrganismesFinanciers; VirementsInternes; PrimesDAssurances; ServicesBancaires; AutresFraisEtCommissionsSurPrestations; TaxeSurLeChiffreDAffairesNonRécupérable; AutresChargesDeGestion; IntérêtsBancaires; PertesDeChangeFinancières; DotationsAuxProvisionsFinancières; PrestationsDeServices; AutresProduitsDeGestion; GainsDeChangeFinanciers; ReprisesSurProvisionsFinancières; ProvisionsRéglementées; AmortissementsDérogatoires; ÉtatImpôtsSurLesBénéfices; ÉtatTaxesSurLeChiffreDAffaires; DotationsAuxProvisionsDExploitation; DotationsPourDépréciationsDesImmobilisations; DotationsPourDépréciationsDesActifsCirculants; DotationsPourDépréciationDesÉlémentsFinanciers; DotationsAuxProvisionsRéglementéesImmobilisations; DotationsAuxProvisionsRéglementéesStocks; DotationsAuxAutresProvisionsRéglementées; DotationsAuxProvisionsExceptionnelles; DotationsPourDépréciationsExceptionnelles; ReprisesSurProvisionsDExploitation; ReprisesSurDépréciationsDesImmobilisations; ReprisesSurDépréciationsDesActifsCirculants; ReprisesSurDépréciationsDesÉlémentsFinanciers; ReprisesSurProvisionsRéglementéesImmobilisations; ReprisesSurProvisionsRéglementéesStocks; ReprisesSurAutresProvisionsRéglementées; ReprisesSurProvisionsExceptionnelles; ReprisesSurDépréciationsExceptionnelles]
+      (liste de r parmi [FondsCommercial; DépréciationDuFondsCommercial; ProvisionsPourPertesDeChange; TitresDeParticipation; DépréciationDesTitresDeParticipation; Fournisseurs; Clients; SécuritéSociale; AutresOrganismesSociaux; AutresOrganismesFinanciers; VirementsInternes; PrimesDAssurances; ServicesBancaires; AutresFraisEtCommissionsSurPrestations; TaxeSurLeChiffreDAffairesNonRécupérable; AutresChargesDeGestion; IntérêtsBancaires; PertesDeChangeFinancières; DotationsAuxProvisionsFinancières; PrestationsDeServices; AutresProduitsDeGestion; GainsDeChangeFinanciers; ReprisesSurProvisionsFinancières; ProvisionsRéglementées; AmortissementsDérogatoires; ÉtatImpôtsSurLesBénéfices; ÉtatTaxesSurLeChiffreDAffaires; DotationsAuxProvisionsDExploitation; DotationsPourDépréciationsDesImmobilisations; DotationsPourDépréciationsDesActifsCirculants; DotationsPourDépréciationDesÉlémentsFinanciers; DotationsAuxProvisionsRéglementéesImmobilisations; DotationsAuxProvisionsRéglementéesStocks; DotationsAuxAutresProvisionsRéglementées; DotationsAuxProvisionsExceptionnelles; DotationsPourDépréciationsExceptionnelles; ReprisesSurProvisionsDExploitation; ReprisesSurDépréciationsDesImmobilisations; ReprisesSurDépréciationsDesActifsCirculants; ReprisesSurDépréciationsDesÉlémentsFinanciers; ReprisesSurProvisionsRéglementéesImmobilisations; ReprisesSurProvisionsRéglementéesStocks; ReprisesSurAutresProvisionsRéglementées; ReprisesSurProvisionsExceptionnelles; ReprisesSurDépréciationsExceptionnelles; AutresFormesDeParticipation; DiversComptesDébiteurs; DiversPourboiresDonsCourants; RémunérationsDuPersonnel]
        tel que non (résultat de CompteDuRôle avec {
          -- date_appréciation: |2019-01-01| -- rôle: r }).dans_la_liste)
     en (résultat de CompteDuRôle avec {
@@ -2815,4 +2915,36 @@ champ d'application TestComptesDesRôles:
   définition veille égal à résultat de CompteDuRôle avec {
     -- date_appréciation: |2018-12-31| -- rôle: FondsCommercial }
   assertion non veille.applicable
+
+#[test]
+déclaration champ d'application TestComptesDeRégularisation:
+  résultat hors_liste contenu liste de entier
+  résultat comptes contenu ComptesDeRégularisation
+  résultat après contenu ComptesDeRégularisation
+  résultat congés_état contenu RégularisationDuCompte
+  résultat produits_personnel contenu RégularisationDuCompte
+  résultat avant contenu RégularisationDuCompte
+
+champ d'application TestComptesDeRégularisation:
+  définition comptes égal à résultat de ComptesDeRégularisation avec
+    { -- date_appréciation: |2024-12-31| }
+  définition hors_liste égal à
+    liste de c parmi (comptes.charges_à_payer ++ comptes.produits_à_recevoir)
+    tel que non (résultat de CompteDuPlan avec {
+      -- date_appréciation: |2019-01-01| -- numéro: c }).dans_le_système_développé
+  assertion hors_liste = []
+  définition après égal à résultat de ComptesDeRégularisation avec
+    { -- date_appréciation: |2025-01-01| }
+  assertion non après.applicable et après.produits_à_recevoir = []
+  # 4482 : charge à payer dans cette liste.
+  définition congés_état égal à résultat de RégularisationDuCompte avec {
+    -- date_appréciation: |2019-01-01| -- débuts_du_numéro: [4482; 448; 44; 4] }
+  assertion congés_état.régularisation = ChargeÀPayer
+  définition produits_personnel égal à résultat de RégularisationDuCompte avec {
+    -- date_appréciation: |2024-01-01| -- débuts_du_numéro: [4287; 428; 42; 4] }
+  assertion produits_personnel.régularisation = ProduitÀRecevoir
+  définition avant égal à résultat de RégularisationDuCompte avec {
+    -- date_appréciation: |2018-12-31| -- débuts_du_numéro: [408; 40; 4] }
+  assertion non avant.applicable
+  assertion avant.régularisation = AucuneRégularisation
 ```
