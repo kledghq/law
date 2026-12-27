@@ -21,9 +21,19 @@ sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
 le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
 février). La date d'appréciation est la date de clôture de l'exercice.
 
+Versions tenues : toutes celles de LEGI depuis la recodification du 21
+septembre 2000 : du 21 septembre 2000 au 2 août 2005 (LEGIARTI000006223242),
+où le dépôt des comptes ne vaut pas approbation ; du 3 août 2005 au 5 août
+2008 (LEGIARTI000006223243), où le dépôt vaut approbation et comprend le
+rapport de gestion ; depuis le 6 août 2008 (LEGIARTI000019291719). Le délai
+de six mois, la délégation interdite et le registre sont dans toutes. Avant
+le 21 septembre 2000, pas de règle : TexteApplicable donne AucunTexte.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml22331_2000_09_21
+  -- Ccoml22331_2005_08_03
   -- Ccoml22331_2008_08_06
 
 déclaration champ d'application TexteApplicable:
@@ -71,9 +81,56 @@ champ d'application TexteApplicable:
 
   étiquette version_1
   exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml22331_2000_09_21
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2005-08-03|
+  conséquence égal à Ccoml22331_2005_08_03
+
+  étiquette version_3
+  exception version_2
   définition texte sous condition date_appréciation >= |2008-08-06|
   conséquence égal à Ccoml22331_2008_08_06
 ```
+
+### Version du 2000-09-21 au 2005-08-03 | LEGIARTI000006223242
+
+Les trois premiers alinéas de l'article L. 223-26 et les articles L. 223-27 à
+L. 223-30 ne sont pas applicables aux sociétés ne comprenant qu'un seul
+associé.
+
+Dans ce cas, le rapport de gestion, l'inventaire et les comptes annuels sont
+établis par le gérant. L'associé unique approuve les comptes, le cas échéant
+après rapport des commissaires aux comptes, dans le délai de six mois à
+compter de la clôture de l'exercice.
+
+L'associé unique ne peut déléguer ses pouvoirs. Ses décisions, prises au lieu
+et place de l'assemblée, sont répertoriées dans un registre.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
+
+### Version du 2005-08-03 au 2008-08-06 | LEGIARTI000006223243
+
+Les trois premiers alinéas de l'article L. 223-26 et les articles L. 223-27 à
+L. 223-30 ne sont pas applicables aux sociétés ne comprenant qu'un seul
+associé.
+
+Dans ce cas, le rapport de gestion, l'inventaire et les comptes annuels sont
+établis par le gérant. L'associé unique approuve les comptes, le cas échéant
+après rapport des commissaires aux comptes, dans le délai de six mois à
+compter de la clôture de l'exercice. Lorsque l'associé unique est seul gérant
+de la société, le dépôt au registre du commerce et des sociétés, dans le même
+délai, du rapport de gestion, de l'inventaire et des comptes annuels, dûment
+signés, vaut approbation des comptes.
+
+L'associé unique ne peut déléguer ses pouvoirs. Ses décisions, prises au lieu
+et place de l'assemblée, sont répertoriées dans un registre.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
 
 ### Version à compter du 2008-08-06 | LEGIARTI000019291719
 
@@ -125,11 +182,20 @@ champ d'application DépôtVautApprobation:
 
   # « Lorsque l'associé unique est seul gérant de la société, le dépôt [...],
   # dans le même délai, [...] vaut approbation des comptes »
-  définition vaut_approbation sous condition non (texte sous forme AucunTexte)
+  # Rédaction du 3 août 2005 : le dépôt « du rapport de gestion, de
+  # l'inventaire et des comptes annuels, dûment signés, vaut approbation des
+  # comptes » (l'appelant dit que le dépôt les comprend).
+  définition vaut_approbation sous condition
+    non (texte sous forme AucunTexte ou texte sous forme Ccoml22331_2000_09_21)
   conséquence égal à
     associé_unique_seul_gérant
     et date_dépôt > date_appréciation
     et date_dépôt <= date_limite
+
+  # Rédaction du 21 septembre 2000 : le dépôt ne vaut pas approbation.
+  définition vaut_approbation sous condition
+    texte sous forme Ccoml22331_2000_09_21
+  conséquence égal à faux
 
 champ d'application RégimeApprobation:
   définition texte égal à
@@ -152,7 +218,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2008-08-05| }).texte
+      { -- date_appréciation: |2000-09-20| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -284,10 +350,39 @@ champ d'application TestRégimeApprobation:
   définition r égal à résultat de RégimeApprobation avec
     { -- date_appréciation: |2008-08-06| }
   définition avant égal à résultat de RégimeApprobation avec
-    { -- date_appréciation: |2008-08-05| }
+    { -- date_appréciation: |2000-09-20| }
   assertion r.établis_par_le_gérant et r.délégation_interdite
   assertion r.registre_des_décisions
   assertion r.délai_mois = 6
   assertion non avant.applicable
   assertion non avant.délégation_interdite
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnciennesRédactions:
+  résultat veille_2008 contenu Texte
+  résultat dépôt_2004 contenu DépôtVautApprobation
+  résultat dépôt_2006 contenu DépôtVautApprobation
+  résultat régime_2001 contenu RégimeApprobation
+
+champ d'application TestAnciennesRédactions:
+  définition veille_2008 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-08-05| }).texte
+  assertion veille_2008 sous forme Ccoml22331_2005_08_03
+  définition dépôt_2004 égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2004-12-31| -- associé_unique_seul_gérant: vrai
+    -- date_dépôt: |2005-05-31| }
+  assertion dépôt_2004.date_limite = |2005-06-30|
+  assertion non dépôt_2004.vaut_approbation
+  définition dépôt_2006 égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2005-12-31| -- associé_unique_seul_gérant: vrai
+    -- date_dépôt: |2006-06-30| }
+  assertion dépôt_2006.vaut_approbation
+  définition régime_2001 égal à résultat de RégimeApprobation avec {
+    -- date_appréciation: |2001-12-31| }
+  assertion régime_2001.applicable
+  assertion régime_2001.délai_mois = 6
+  assertion régime_2001.registre_des_décisions
 ```

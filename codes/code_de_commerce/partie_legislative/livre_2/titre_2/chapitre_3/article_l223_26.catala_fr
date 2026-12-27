@@ -15,8 +15,10 @@ champ RégimeApprobation dit qui approuve et comment : les associés réunis en
 assemblée, sur des documents établis par les gérants, dans un délai de six
 mois (délai_mois) ; toutes les rédactions tenues portent ces mots.
 
-Rédactions tenues depuis celle en vigueur le 1er janvier 2014, vérifiées le
-13 décembre 2026 dans la base LEGI : du 24 mars 2012 au 2 août 2014
+Rédactions tenues : toutes celles de LEGI depuis la recodification du 21
+septembre 2000 : du 21 septembre 2000 au 21 décembre 2004
+(LEGIARTI000006223153), du 22 décembre 2004 au 23 mars 2012
+(LEGIARTI000006223154), du 24 mars 2012 au 2 août 2014
 (LEGIARTI000025576512), du 3 août 2014 au 13 juillet 2017
 (LEGIARTI000029329309), puis celles de 2017 et 2025. Le délai de six mois
 est le même dans toutes ; la réserve de « prolongation de ce délai par
@@ -31,6 +33,8 @@ février). La date d'appréciation est la date de clôture de l'exercice.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml22326_2000_09_21
+  -- Ccoml22326_2004_12_22
   -- Ccoml22326_2012_03_24
   -- Ccoml22326_2014_08_03
   -- Ccoml22326_2017_07_14
@@ -70,26 +74,90 @@ champ d'application TexteApplicable:
   étiquette avant_premiere_version
   définition texte égal à AucunTexte
 
-  étiquette version_0a
-  exception avant_premiere_version
-  définition texte sous condition date_appréciation >= |2012-03-24|
-  conséquence égal à Ccoml22326_2012_03_24
-
-  étiquette version_0b
-  exception version_0a
-  définition texte sous condition date_appréciation >= |2014-08-03|
-  conséquence égal à Ccoml22326_2014_08_03
-
   étiquette version_1
-  exception version_0b
-  définition texte sous condition date_appréciation >= |2017-07-14|
-  conséquence égal à Ccoml22326_2017_07_14
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml22326_2000_09_21
 
   étiquette version_2
   exception version_1
+  définition texte sous condition date_appréciation >= |2004-12-22|
+  conséquence égal à Ccoml22326_2004_12_22
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Ccoml22326_2012_03_24
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2014-08-03|
+  conséquence égal à Ccoml22326_2014_08_03
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2017-07-14|
+  conséquence égal à Ccoml22326_2017_07_14
+
+  étiquette version_6
+  exception version_5
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Ccoml22326_2025_01_01
 ```
+
+### Version du 2000-09-21 au 2004-12-22 | LEGIARTI000006223153
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants, sont soumis à l'approbation des associés réunis en assemblée, dans le
+délai de six mois à compter de la clôture de l'exercice.
+
+A cette fin, les documents visés à l'alinéa précédent, le texte des
+résolutions proposées ainsi que le cas échéant, le rapport des commissaires
+aux comptes, les comptes consolidés et le rapport sur la gestion du groupe
+sont communiqués aux associés dans les conditions et délais déterminés par
+décret en Conseil d'Etat. Toute délibération, prise en violation des
+dispositions du présent alinéa et du décret pris pour son application, peut
+être annulée.
+
+A compter de la communication prévue à l'alinéa précédent, tout associé a la
+faculté de poser par écrit des questions auxquelles le gérant est tenu de
+répondre au cours de l'assemblée.
+
+L'associé peut, en outre, et à toute époque, obtenir communication, dans les
+conditions fixées par décret en Conseil d'Etat, des documents sociaux
+déterminés par ledit décret et concernant les trois derniers exercices.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application, est réputée non écrite.
+
+### Version du 2004-12-22 au 2012-03-24 | LEGIARTI000006223154
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants, sont soumis à l'approbation des associés réunis en assemblée, dans le
+délai de six mois à compter de la clôture de l'exercice.
+
+A cette fin, les documents visés à l'alinéa précédent, le texte des
+résolutions proposées ainsi que le cas échéant, le rapport des commissaires
+aux comptes, les comptes consolidés et le rapport sur la gestion du groupe
+sont communiqués aux associés dans les conditions et délais déterminés par
+décret en Conseil d'Etat. Toute délibération, prise en violation des
+dispositions du présent alinéa et du décret pris pour son application, peut
+être annulée.
+
+A compter de la communication prévue à l'alinéa précédent, tout associé a la
+faculté de poser par écrit des questions auxquelles le gérant est tenu de
+répondre au cours de l'assemblée.
+
+L'associé peut, en outre, et à toute époque, obtenir communication, dans les
+conditions fixées par décret en Conseil d'Etat, des documents sociaux
+déterminés par ledit décret et concernant les trois derniers exercices.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application, est réputée non écrite.
+
+Les troisième à sixième alinéas de l'article L. 225-100 et l'article L.
+225-100-1 s'appliquent au rapport de gestion. Le cas échéant, l'article L.
+225-100-2 s'applique au rapport consolidé de gestion.
 
 ### Version du 2012-03-24 au 2014-08-03 | LEGIARTI000025576512
 
@@ -240,9 +308,12 @@ champ d'application DélaiApprobation:
   # depuis la rédaction du 3 août 2014.
   définition prolongeable_par_justice sous condition
     non (texte sous forme AucunTexte)
-  conséquence égal à non (texte sous forme Ccoml22326_2012_03_24)
+  conséquence égal à
+    non (texte sous forme Ccoml22326_2000_09_21
+      ou texte sous forme Ccoml22326_2004_12_22
+      ou texte sous forme Ccoml22326_2012_03_24)
 
-# Les quatre rédactions tenues portent ces mots au premier alinéa.
+# Toutes les rédactions tenues portent ces mots au premier alinéa.
 champ d'application RégimeApprobation:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -263,7 +334,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2012-03-23| }).texte
+      { -- date_appréciation: |2000-09-20| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -435,10 +506,39 @@ champ d'application TestRégimeApprobation:
   définition ancien égal à résultat de RégimeApprobation avec
     { -- date_appréciation: |2013-12-31| }
   définition avant égal à résultat de RégimeApprobation avec
-    { -- date_appréciation: |2012-03-23| }
+    { -- date_appréciation: |2000-09-20| }
   assertion r.en_assemblée et r.établis_par_les_gérants
   assertion r.délai_mois = 6
   assertion ancien.délai_mois = 6
   assertion non avant.applicable
   assertion avant.délai_mois = 0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnciennesRédactions:
+  résultat veille_2012 contenu Texte
+  résultat premier_jour contenu Texte
+  résultat clôture_2008 contenu DélaiApprobation
+  résultat régime_2001 contenu RégimeApprobation
+
+champ d'application TestAnciennesRédactions:
+  définition veille_2012 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-03-23| }).texte
+  assertion veille_2012 sous forme Ccoml22326_2004_12_22
+  définition premier_jour égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-21| }).texte
+  assertion premier_jour sous forme Ccoml22326_2000_09_21
+  # Exercice clos le 31 décembre 2008 : approbation au plus tard le 30 juin
+  # 2009, sans réserve de prolongation dans le texte.
+  définition clôture_2008 égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2008-12-31| }
+  assertion clôture_2008.date_limite = |2009-06-30|
+  assertion non clôture_2008.prolongeable_par_justice
+  définition régime_2001 égal à résultat de RégimeApprobation avec {
+    -- date_appréciation: |2001-12-31| }
+  assertion régime_2001.en_assemblée
+  assertion régime_2001.délai_mois = 6
 ```
