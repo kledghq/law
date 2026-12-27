@@ -3,6 +3,7 @@
 export {
   Texte,
   abattementDividendes,
+  beneficiaireDeLAbattement,
   eligibiliteAbattement,
   testParametres,
   texteApplicable,
@@ -10,6 +11,8 @@ export {
 export type {
   AbattementDividendes,
   AbattementDividendesIn,
+  BeneficiaireDeLAbattement,
+  BeneficiaireDeLAbattementIn,
   EligibiliteAbattement,
   EligibiliteAbattementIn,
   TestParametres,
