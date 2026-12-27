@@ -1,0 +1,116 @@
+> Module Cibs_l213_89
+
+## Code des impositions sur les biens et services, article L213-89
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 3 : Exonérations dérogatoires ; Sous-section 2 : Activités économiques d'intérêt général ; Paragraphe 2 : Enseignement et formation ; Sous-Paragraphe 1 : Enseignement scolaire et assimilé_
+
+**Enseignement et formation professionnelle agricoles.** Le champ Exonération
+dit si un enseignement ou une formation professionnelle agricole est exonéré
+: dispensé par un établissement ou un organisme mentionné au premier alinéa
+de l'article L. 800-1 du code rural et de la pêche maritime, public
+(organisme_public) ou privé (organisme_privé_mentionné). La rédaction publiée
+pour le 1er septembre 2026 n'est jamais entrée en vigueur ; avant le 1er
+janvier 2027, la règle est à l'article 261, 4, 4°, a, troisième alinéa du
+code général des impôts (module Cgi_261, champ ExonérationDeLEnseignement).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21389_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Date de l'opération (fait générateur).
+  entrée date_appréciation contenu date
+  # Enseignement ou formation professionnelle agricole.
+  entrée enseignement_agricole contenu booléen
+  entrée organisme_public contenu booléen
+  # Établissement ou organisme privé mentionné au premier alinéa de
+  # l'article L. 800-1 du code rural et de la pêche maritime.
+  entrée organisme_privé_mentionné contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_premiere_version
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_premiere_version
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21389_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105728
+
+Est exonéré l'enseignement ou la formation professionnelle agricole dispensé
+par un établissement ou un organisme mentionné au premier alinéa de l'article
+L. 800-1 du code rural et de la pêche maritime.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526220
+
+Est exonéré l'enseignement ou la formation professionnelle agricole dispensé
+par un établissement ou un organisme mentionné au premier alinéa de l'article
+L. 800-1 du code rural et de la pêche maritime.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « dispensé par un établissement ou un organisme mentionné au premier
+  # alinéa de l'article L. 800-1 du code rural et de la pêche maritime »
+  définition exonérée égal à
+    texte sous forme Cibsl21389_2027_01_01
+    et enseignement_agricole et (organisme_public ou organisme_privé_mentionné)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat public contenu booléen
+  résultat privé contenu booléen
+  résultat autre contenu booléen
+  résultat en_2026 contenu booléen
+
+champ d'application TestExonération:
+  définition public égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- enseignement_agricole: vrai
+    -- organisme_public: vrai -- organisme_privé_mentionné: faux }).exonérée
+  définition privé égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- enseignement_agricole: vrai
+    -- organisme_public: faux -- organisme_privé_mentionné: vrai }).exonérée
+  définition autre égal à (résultat de Exonération avec {
+    -- date_appréciation: |2027-01-01| -- enseignement_agricole: vrai
+    -- organisme_public: faux -- organisme_privé_mentionné: faux }).exonérée
+  définition en_2026 égal à (résultat de Exonération avec {
+    -- date_appréciation: |2026-12-31| -- enseignement_agricole: vrai
+    -- organisme_public: vrai -- organisme_privé_mentionné: vrai }).exonérée
+  assertion public
+  assertion privé
+  assertion non autre
+  assertion non en_2026
+```
