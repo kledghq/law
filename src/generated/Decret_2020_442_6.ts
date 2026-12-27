@@ -18,45 +18,51 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 34, 12, 34, 17, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P1 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 64, 12, 64, 17, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P2 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 65, 12, 65, 19, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P3 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 66, 12, 66, 19, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P4 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 67, 12, 67, 35, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P5 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 75, 27, 75, 37, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P6 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 80, 22, 80, 47, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P7 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 85, 22, 85, 47, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P8 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 90, 22, 90, 47, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P9 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 96, 5, 97, 57, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P10 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 99, 5, 119, 24, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P11 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 121, 5, 121, 67, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P12 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 123, 5, 125, 61, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P13 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 197, 12, 197, 17, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P14 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 201, 5, 202, 52, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P15 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 203, 3, 203, 40, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P16 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 207, 12, 207, 18, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P17 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 208, 12, 208, 23, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P18 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 209, 12, 209, 23, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P19 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 210, 12, 210, 19, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P20 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 211, 12, 211, 16, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P21 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 212, 12, 212, 17, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P22 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 215, 28, 223, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P23 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 224, 33, 238, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P24 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 239, 33, 247, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P25 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 248, 29, 262, 47, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P26 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 263, 26, 271, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P27 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 272, 27, 280, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P28 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 281, 3, 281, 38, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P29 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 282, 3, 282, 40, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P30 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 283, 3, 283, 42, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P31 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 284, 3, 284, 67, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P32 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 285, 3, 285, 38, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P33 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 286, 3, 286, 54, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P34 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 287, 3, 288, 19, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P35 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 287, 13, 288, 19, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P36 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 289, 3, 289, 63, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P37 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 290, 3, 290, 40, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
-const $P38 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 291, 3, 291, 32, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P0 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 35, 12, 35, 17, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P1 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 65, 12, 65, 17, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P2 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 66, 12, 66, 19, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P3 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 67, 12, 67, 19, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P4 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 68, 12, 68, 35, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P5 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 71, 12, 71, 31, ["Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P6 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 79, 27, 79, 37, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P7 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 84, 22, 84, 47, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P8 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 89, 22, 89, 47, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P9 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 94, 22, 94, 47, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P10 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 100, 5, 101, 57, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P11 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 103, 5, 123, 24, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P12 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 125, 5, 125, 67, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P13 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 128, 5, 128, 75, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P14 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 130, 5, 132, 61, ["Texte applicable", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P15 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 204, 12, 204, 17, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P16 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 208, 5, 209, 52, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P17 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 210, 3, 210, 40, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P18 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 214, 12, 214, 18, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P19 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 215, 12, 215, 23, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P20 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 216, 12, 216, 23, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P21 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 217, 12, 217, 19, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P22 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 218, 12, 218, 16, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P23 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 219, 12, 219, 17, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P24 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 222, 28, 230, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P25 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 231, 33, 245, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P26 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 246, 33, 254, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P27 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 255, 29, 269, 47, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P28 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 270, 26, 278, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P29 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 279, 27, 287, 45, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P30 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 288, 3, 288, 38, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P31 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 289, 3, 289, 40, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P32 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 290, 3, 290, 42, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P33 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 291, 3, 291, 67, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P34 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 292, 3, 292, 38, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P35 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 293, 3, 293, 54, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P36 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 294, 3, 295, 19, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P37 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 294, 13, 295, 19, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P38 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 296, 3, 296, 63, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P39 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 297, 3, 297, 40, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P40 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 298, 3, 298, 32, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P41 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 299, 3, 299, 62, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P42 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 299, 13, 299, 62, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P43 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 300, 3, 300, 47, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
+const $P44 = R.pos("codes/textes_non_codifies/decrets/decret_2020_442/chapitre_3/article_6.catala_fr", 300, 13, 300, 47, ["Tests", "Décret n° 2020-442 du 16 avril 2020 relatif aux composantes de la taxe générale sur les activités polluantes, article 6"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -95,6 +101,7 @@ export interface Acompte {
   readonly valeurs: readonly (ValeurDeComposante)[];
   readonly acompte: R.Money;
   readonly acompteSansMinoration: R.Money;
+  readonly margeDeMinoration: R.Option<R.Decimal>;
 }
 
 export interface TestAvant {
@@ -126,7 +133,7 @@ export interface TestAvantIn {
 export interface TestAcompteIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -139,13 +146,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 3, 31)) >= 0)) {
-    texte11 = R.present([R.inj("Decret20204426_2026_03_31", R.UNIT, 3), loc[8]] as const);
+    texte11 = R.present([R.inj("Decret20204426_2026_03_31", R.UNIT, 3), loc[9]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 4, 18)) >= 0)) {
-      texte1__1 = R.present([R.inj("Decret20204426_2021_04_18", R.UNIT, 2), loc[7]] as const);
+      texte1__1 = R.present([R.inj("Decret20204426_2021_04_18", R.UNIT, 2), loc[8]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -156,7 +163,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 4, 19)) >= 0)) {
-      texte1 = R.present([R.inj("Decret20204426_2020_04_19", R.UNIT, 1), loc[6]] as const);
+      texte1 = R.present([R.inj("Decret20204426_2020_04_19", R.UNIT, 1), loc[7]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -166,7 +173,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -207,12 +214,16 @@ export function acompte(acompteIn: AcompteIn): Acompte {
   let acompteSansMinoration1__1!: ((a0: ValeurDeComposante) => R.Money);
   let acompteSansMinoration1__2!: R.Option<R.Money>;
   let acompteSansMinoration__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let margeDeMinoration!: R.Option<R.Decimal>;
+  let margeDeMinoration__1!: R.Option<R.Decimal>;
+  let margeDeMinoration1!: boolean;
+  let margeDeMinoration__2!: R.Option<readonly [R.Option<R.Decimal>, R.SourcePosition]>;
   dateAppreciation = acompteIn.dateAppreciationIn;
   tauxDu1Bis = acompteIn.tauxDu1BisIn;
   composantes = acompteIn.composantesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[9]] as const);
+  texte__1 = R.present([result1.texte, loc[10]] as const);
   if (texte__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -263,7 +274,7 @@ export function acompte(acompteIn: AcompteIn): Acompte {
                        verse = valeur;
                     }
                  }
-                 admise = ((!c.minoree) || (c.montantFinalementDu <= R.multMonRat(c.valeurMinoree, R.Decimal.of("6/5"))));
+                 admise = ((!c.minoree) || (c.montantFinalementDu <= R.multMonRat(c.valeurMinoree, R.addRat(R.Decimal.of("1"), R.Decimal.of("1/5")))));
                  if ((compte && ((!admise) && (valeur > verse)))) {
                    valeurs1 = (valeur - verse);
                  } else {
@@ -271,7 +282,7 @@ export function acompte(acompteIn: AcompteIn): Acompte {
                  }
                  return { valeur: valeur, compteDansLAcompte: compte, verse: verse, minorationAdmise: admise, baseDesPenalites: valeurs1 };
   };
-  valeurs__2 = R.present([R.map(valeurs__1, composantes), loc[10]] as const);
+  valeurs__2 = R.present([R.map(valeurs__1, composantes), loc[11]] as const);
   if (valeurs__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -293,7 +304,7 @@ export function acompte(acompteIn: AcompteIn): Acompte {
     x = acompte11__2.value;
     acompte1__1 = x;
   }
-  acompte1__2 = R.present([acompte1__1, loc[11]] as const);
+  acompte1__2 = R.present([acompte1__1, loc[12]] as const);
   if (acompte1__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -319,7 +330,7 @@ export function acompte(acompteIn: AcompteIn): Acompte {
     x = acompteSansMinoration1__2.value;
     acompteSansMinoration__1 = x;
   }
-  acompteSansMinoration__2 = R.present([acompteSansMinoration__1, loc[12]] as const);
+  acompteSansMinoration__2 = R.present([acompteSansMinoration__1, loc[14]] as const);
   if (acompteSansMinoration__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -327,7 +338,32 @@ export function acompte(acompteIn: AcompteIn): Acompte {
     arg = acompteSansMinoration__2.value;
     acompteSansMinoration = arg[0];
   }
-  return { texte: texte, valeurs: valeurs, acompte: acompte1, acompteSansMinoration: acompteSansMinoration };
+  if (texte.tag === "AucunTexte") {
+    margeDeMinoration1 = true;
+  }
+  else if (texte.tag === "Decret20204426_2020_04_19") {
+    margeDeMinoration1 = false;
+  }
+  else if (texte.tag === "Decret20204426_2021_04_18") {
+    margeDeMinoration1 = false;
+  }
+  else if (texte.tag === "Decret20204426_2026_03_31") {
+    margeDeMinoration1 = false;
+  }
+  if (margeDeMinoration1) {
+    margeDeMinoration__1 = R.absent;
+  } else {
+     margeDeMinoration__1 = R.present(R.Decimal.of("1/5"));
+  }
+  margeDeMinoration__2 = R.present([margeDeMinoration__1, loc[13]] as const);
+  if (margeDeMinoration__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (margeDeMinoration__2.tag === "Present") {
+    arg = margeDeMinoration__2.value;
+    margeDeMinoration = arg[0];
+  }
+  return { texte: texte, valeurs: valeurs, acompte: acompte1, acompteSansMinoration: acompteSansMinoration, margeDeMinoration: margeDeMinoration };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -339,9 +375,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2020, 4, 18) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[14]] as const);
+  texte__1 = R.present([result1.texte, loc[16]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[15]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -361,7 +397,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[17]);
   }
   return { texte: texte };
 }
@@ -398,60 +434,60 @@ export function testAcompte(testAcompteIn: TestAcompteIn): TestAcompte {
   let testAcompte__3!: boolean;
   let testAcompte3!: Texte;
   result = acompte({ dateAppreciationIn: R.date(2025, 10, 24), tauxDu1BisIn: R.Decimal.of("1/50"), composantesIn: [{ montantAnneePrecedente: BigInt(1000000), porteSurLesHuiles: false, minoree: false, valeurMinoree: BigInt(0), montantFinalementDu: BigInt(0) }] });
-  result1 = { texte: result.texte, valeurs: result.valeurs, acompte: result.acompte, acompteSansMinoration: result.acompteSansMinoration };
-  simple__1 = R.present([result1, loc[22]] as const);
+  result1 = { texte: result.texte, valeurs: result.valeurs, acompte: result.acompte, acompteSansMinoration: result.acompteSansMinoration, margeDeMinoration: result.margeDeMinoration };
+  simple__1 = R.present([result1, loc[24]] as const);
   if (simple__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[18]);
   }
   else if (simple__1.tag === "Present") {
     arg = simple__1.value;
     simple = arg[0];
   }
   result__1 = acompte({ dateAppreciationIn: R.date(2020, 10, 24), tauxDu1BisIn: R.Decimal.of("0"), composantesIn: [{ montantAnneePrecedente: BigInt(100000), porteSurLesHuiles: true, minoree: false, valeurMinoree: BigInt(0), montantFinalementDu: BigInt(0) }, { montantAnneePrecedente: BigInt(50000), porteSurLesHuiles: false, minoree: false, valeurMinoree: BigInt(0), montantFinalementDu: BigInt(0) }] });
-  result1__1 = { texte: result__1.texte, valeurs: result__1.valeurs, acompte: result__1.acompte, acompteSansMinoration: result__1.acompteSansMinoration };
-  huiles2020__1 = R.present([result1__1, loc[23]] as const);
+  result1__1 = { texte: result__1.texte, valeurs: result__1.valeurs, acompte: result__1.acompte, acompteSansMinoration: result__1.acompteSansMinoration, margeDeMinoration: result__1.margeDeMinoration };
+  huiles2020__1 = R.present([result1__1, loc[25]] as const);
   if (huiles2020__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[19]);
   }
   else if (huiles2020__1.tag === "Present") {
     arg = huiles2020__1.value;
     huiles2020 = arg[0];
   }
   result__2 = acompte({ dateAppreciationIn: R.date(2021, 4, 18), tauxDu1BisIn: R.Decimal.of("0"), composantesIn: [{ montantAnneePrecedente: BigInt(100000), porteSurLesHuiles: true, minoree: false, valeurMinoree: BigInt(0), montantFinalementDu: BigInt(0) }] });
-  result1__2 = { texte: result__2.texte, valeurs: result__2.valeurs, acompte: result__2.acompte, acompteSansMinoration: result__2.acompteSansMinoration };
-  huiles2022__1 = R.present([result1__2, loc[24]] as const);
+  result1__2 = { texte: result__2.texte, valeurs: result__2.valeurs, acompte: result__2.acompte, acompteSansMinoration: result__2.acompteSansMinoration, margeDeMinoration: result__2.margeDeMinoration };
+  huiles2022__1 = R.present([result1__2, loc[26]] as const);
   if (huiles2022__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[20]);
   }
   else if (huiles2022__1.tag === "Present") {
     arg = huiles2022__1.value;
     huiles2022 = arg[0];
   }
   result__3 = acompte({ dateAppreciationIn: R.date(2026, 10, 24), tauxDu1BisIn: R.Decimal.of("0"), composantesIn: [{ montantAnneePrecedente: BigInt(100000), porteSurLesHuiles: false, minoree: true, valeurMinoree: BigInt(50000), montantFinalementDu: BigInt(60100) }, { montantAnneePrecedente: BigInt(100000), porteSurLesHuiles: false, minoree: true, valeurMinoree: BigInt(50000), montantFinalementDu: BigInt(60000) }] });
-  result1__3 = { texte: result__3.texte, valeurs: result__3.valeurs, acompte: result__3.acompte, acompteSansMinoration: result__3.acompteSansMinoration };
-  minoree__1 = R.present([result1__3, loc[25]] as const);
+  result1__3 = { texte: result__3.texte, valeurs: result__3.valeurs, acompte: result__3.acompte, acompteSansMinoration: result__3.acompteSansMinoration, margeDeMinoration: result__3.margeDeMinoration };
+  minoree__1 = R.present([result1__3, loc[27]] as const);
   if (minoree__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[21]);
   }
   else if (minoree__1.tag === "Present") {
     arg = minoree__1.value;
     minoree = arg[0];
   }
   result__4 = acompte({ dateAppreciationIn: R.date(2026, 10, 24), tauxDu1BisIn: R.Decimal.of("3/200"), composantesIn: [{ montantAnneePrecedente: BigInt(3000000000), porteSurLesHuiles: false, minoree: false, valeurMinoree: BigInt(0), montantFinalementDu: BigInt(0) }] });
-  result1__4 = { texte: result__4.texte, valeurs: result__4.valeurs, acompte: result__4.acompte, acompteSansMinoration: result__4.acompteSansMinoration };
-  gros__1 = R.present([result1__4, loc[26]] as const);
+  result1__4 = { texte: result__4.texte, valeurs: result__4.valeurs, acompte: result__4.acompte, acompteSansMinoration: result__4.acompteSansMinoration, margeDeMinoration: result__4.margeDeMinoration };
+  gros__1 = R.present([result1__4, loc[28]] as const);
   if (gros__1.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[22]);
   }
   else if (gros__1.tag === "Present") {
     arg = gros__1.value;
     gros = arg[0];
   }
   result__5 = acompte({ dateAppreciationIn: R.date(2020, 4, 18), tauxDu1BisIn: R.Decimal.of("0"), composantesIn: [{ montantAnneePrecedente: BigInt(100000), porteSurLesHuiles: false, minoree: false, valeurMinoree: BigInt(0), montantFinalementDu: BigInt(0) }] });
-  result1__5 = { texte: result__5.texte, valeurs: result__5.valeurs, acompte: result__5.acompte, acompteSansMinoration: result__5.acompteSansMinoration };
-  avant__1 = R.present([result1__5, loc[27]] as const);
+  result1__5 = { texte: result__5.texte, valeurs: result__5.valeurs, acompte: result__5.acompte, acompteSansMinoration: result__5.acompteSansMinoration, margeDeMinoration: result__5.margeDeMinoration };
+  avant__1 = R.present([result1__5, loc[29]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[23]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -459,15 +495,15 @@ export function testAcompte(testAcompteIn: TestAcompteIn): TestAcompte {
   }
   if ((!(simple.acompte === BigInt(1020000)))) {
     simple;
-    R.error("AssertionFailed", loc[28]);
+    R.error("AssertionFailed", loc[30]);
   }
   if ((!(huiles2020.acompte === BigInt(50000)))) {
     huiles2020;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[31]);
   }
   if ((!(huiles2022.acompte === BigInt(100000)))) {
     huiles2022;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[32]);
   }
   testAcompte1 = huiles2022.texte;
   if (testAcompte1.tag === "AucunTexte") {
@@ -484,22 +520,22 @@ export function testAcompte(testAcompteIn: TestAcompteIn): TestAcompte {
   }
   if ((!testAcompte__1)) {
     huiles2022;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[33]);
   }
   if ((!(minoree.acompte === BigInt(100000)))) {
     minoree;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[34]);
   }
   if ((!(minoree.acompteSansMinoration === BigInt(200000)))) {
     minoree;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[35]);
   }
   testAcompte__2 = (v: ValeurDeComposante): R.Money => {
                      return v.baseDesPenalites;
   };
-  if ((!R.eq(loc[35], R.map(testAcompte__2, minoree.valeurs), [BigInt(50000), BigInt(0)]))) {
+  if ((!R.eq(loc[37], R.map(testAcompte__2, minoree.valeurs), [BigInt(50000), BigInt(0)]))) {
     minoree;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[36]);
   }
   testAcompte3 = minoree.texte;
   if (testAcompte3.tag === "AucunTexte") {
@@ -516,15 +552,23 @@ export function testAcompte(testAcompteIn: TestAcompteIn): TestAcompte {
   }
   if ((!testAcompte__3)) {
     minoree;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[38]);
   }
   if ((!(gros.acompte === BigInt(3045000000)))) {
     gros;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[39]);
   }
   if ((!(avant.acompte === BigInt(0)))) {
     avant;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!R.eq(loc[42], simple.margeDeMinoration, R.present(R.Decimal.of("1/5"))))) {
+    simple;
+    R.error("AssertionFailed", loc[41]);
+  }
+  if ((!R.eq(loc[44], avant.margeDeMinoration, R.absent))) {
+    avant;
+    R.error("AssertionFailed", loc[43]);
   }
   return { simple: simple, huiles2020: huiles2020, huiles2022: huiles2022, minoree: minoree, gros: gros, avant: avant };
 }
@@ -535,9 +579,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[15], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -562,6 +606,10 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[4], "Automatic test for acompte_sans_minoration: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[5], testAcompte1.simple.margeDeMinoration, R.present(R.Decimal.of("1/5"))))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[5], "Automatic test for marge_de_minoration: inconsistency between interpreter and runtime detected");
+    }
     if ((!R.eq(loc[1], testAcompte1.huiles2020.texte, R.inj("Decret20204426_2020_04_19", R.UNIT, 1)))) {
       testAcompte1;
       R.error("AssertionFailed", loc[1], "Automatic test for texte: inconsistency between interpreter and runtime detected");
@@ -577,6 +625,10 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testAcompte1.huiles2020.acompteSansMinoration === BigInt(50000)))) {
       testAcompte1;
       R.error("AssertionFailed", loc[4], "Automatic test for acompte_sans_minoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testAcompte1.huiles2020.margeDeMinoration, R.present(R.Decimal.of("1/5"))))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[5], "Automatic test for marge_de_minoration: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[1], testAcompte1.huiles2022.texte, R.inj("Decret20204426_2021_04_18", R.UNIT, 2)))) {
       testAcompte1;
@@ -594,6 +646,10 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[4], "Automatic test for acompte_sans_minoration: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[5], testAcompte1.huiles2022.margeDeMinoration, R.present(R.Decimal.of("1/5"))))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[5], "Automatic test for marge_de_minoration: inconsistency between interpreter and runtime detected");
+    }
     if ((!R.eq(loc[1], testAcompte1.minoree.texte, R.inj("Decret20204426_2026_03_31", R.UNIT, 3)))) {
       testAcompte1;
       R.error("AssertionFailed", loc[1], "Automatic test for texte: inconsistency between interpreter and runtime detected");
@@ -609,6 +665,10 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testAcompte1.minoree.acompteSansMinoration === BigInt(200000)))) {
       testAcompte1;
       R.error("AssertionFailed", loc[4], "Automatic test for acompte_sans_minoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testAcompte1.minoree.margeDeMinoration, R.present(R.Decimal.of("1/5"))))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[5], "Automatic test for marge_de_minoration: inconsistency between interpreter and runtime detected");
     }
     if ((!R.eq(loc[1], testAcompte1.gros.texte, R.inj("Decret20204426_2026_03_31", R.UNIT, 3)))) {
       testAcompte1;
@@ -626,6 +686,10 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[4], "Automatic test for acompte_sans_minoration: inconsistency between interpreter and runtime detected");
     }
+    if ((!R.eq(loc[5], testAcompte1.gros.margeDeMinoration, R.present(R.Decimal.of("1/5"))))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[5], "Automatic test for marge_de_minoration: inconsistency between interpreter and runtime detected");
+    }
     if ((!R.eq(loc[1], testAcompte1.avant.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAcompte1;
       R.error("AssertionFailed", loc[1], "Automatic test for texte: inconsistency between interpreter and runtime detected");
@@ -641,6 +705,10 @@ export const __tests: Record<string, () => unknown> = {
     if ((!(testAcompte1.avant.acompteSansMinoration === BigInt(0)))) {
       testAcompte1;
       R.error("AssertionFailed", loc[4], "Automatic test for acompte_sans_minoration: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testAcompte1.avant.margeDeMinoration, R.absent))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[5], "Automatic test for marge_de_minoration: inconsistency between interpreter and runtime detected");
     }
     testAcompteTest = testAcompte1;
     return testAcompteTest;
