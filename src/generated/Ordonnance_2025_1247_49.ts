@@ -952,204 +952,208 @@ const $P841 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/
 const $P842 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3347, 12, 3347, 26, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
 const $P843 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3348, 12, 3348, 27, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
 const $P844 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3349, 12, 3349, 24, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P845 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3352, 35, 3354, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P846 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3355, 36, 3357, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P847 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3358, 34, 3360, 85, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P848 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3361, 36, 3363, 85, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P849 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3364, 37, 3366, 85, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P850 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3367, 36, 3368, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P851 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3369, 37, 3370, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P852 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3371, 34, 3372, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P853 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3373, 3, 3373, 63, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P854 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3374, 3, 3374, 83, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P855 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3375, 3, 3375, 53, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P856 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3376, 3, 3376, 36, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P857 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3377, 3, 3377, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P858 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3378, 3, 3378, 35, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P859 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3379, 3, 3379, 84, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P860 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3380, 3, 3380, 92, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P861 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3381, 3, 3381, 65, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P862 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3382, 3, 3382, 93, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P863 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3383, 3, 3383, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P864 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3384, 3, 3384, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P865 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3390, 12, 3390, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P866 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3391, 12, 3391, 23, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P867 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3392, 12, 3392, 25, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P868 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3393, 12, 3393, 28, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P869 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3394, 12, 3394, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P870 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3395, 12, 3395, 25, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P871 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3396, 12, 3396, 28, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P872 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3397, 12, 3397, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P873 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3398, 12, 3398, 36, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P874 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3401, 38, 3405, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P875 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3406, 39, 3410, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P876 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3411, 46, 3415, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P877 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3416, 3, 3416, 66, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P878 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3417, 3, 3417, 80, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P879 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3418, 3, 3418, 83, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P880 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3419, 3, 3419, 86, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P881 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3420, 3, 3420, 82, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P882 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3421, 3, 3421, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P883 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3422, 3, 3422, 61, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P884 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3423, 3, 3423, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P885 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3424, 3, 3424, 39, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P886 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3425, 3, 3425, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P887 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3425, 13, 3425, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P888 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3426, 3, 3426, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P889 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3427, 3, 3427, 42, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P890 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3428, 3, 3428, 84, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P891 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3428, 47, 3428, 84, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P892 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3429, 32, 3433, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P893 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3434, 33, 3438, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P894 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3439, 35, 3443, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P895 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3444, 38, 3448, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P896 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3449, 39, 3453, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P897 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3454, 35, 3458, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P898 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3459, 3, 3459, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P899 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3460, 3, 3460, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P900 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3461, 3, 3461, 80, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P901 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3462, 3, 3462, 66, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P902 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3463, 3, 3463, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P903 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3464, 3, 3464, 49, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P904 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3465, 3, 3465, 50, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P905 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3466, 3, 3466, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P906 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3472, 12, 3472, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P907 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3473, 12, 3473, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P908 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3474, 12, 3474, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P909 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3477, 28, 3481, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P910 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3482, 29, 3486, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P911 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3487, 39, 3491, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P912 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3492, 3, 3492, 77, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P913 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3493, 3, 3493, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P914 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3494, 3, 3494, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P915 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3495, 3, 3497, 33, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P916 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3495, 13, 3497, 33, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P917 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3498, 3, 3498, 37, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P918 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3499, 3, 3499, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P919 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3500, 3, 3500, 56, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P920 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3501, 3, 3501, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P921 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3507, 12, 3507, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P922 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3508, 12, 3508, 24, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P923 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3509, 12, 3509, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P924 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3510, 12, 3510, 16, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P925 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3511, 12, 3511, 20, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P926 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3512, 12, 3512, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P927 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3513, 12, 3513, 27, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P928 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3514, 12, 3514, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P929 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3515, 12, 3515, 23, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P930 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3516, 12, 3516, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P931 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3517, 12, 3517, 24, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P932 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3518, 12, 3518, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P933 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3519, 12, 3519, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P934 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3520, 12, 3520, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P935 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3521, 12, 3521, 26, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P936 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3522, 12, 3522, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P937 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3525, 28, 3527, 37, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P938 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3528, 34, 3531, 36, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P939 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3532, 32, 3534, 61, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P940 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3535, 26, 3539, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P941 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3540, 30, 3544, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P942 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3545, 31, 3548, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P943 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3549, 37, 3552, 38, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P944 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3553, 31, 3556, 70, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P945 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3557, 33, 3559, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P946 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3560, 31, 3562, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P947 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3563, 34, 3565, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P948 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3566, 28, 3570, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P949 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3571, 28, 3573, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P950 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3574, 29, 3576, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P951 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3577, 36, 3581, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P952 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3582, 28, 3586, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P953 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3587, 3, 3587, 68, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P954 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3588, 3, 3588, 77, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P955 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3589, 3, 3589, 49, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P956 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3590, 3, 3590, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P957 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3591, 3, 3591, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P958 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3592, 3, 3592, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P959 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3593, 3, 3593, 54, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P960 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3594, 3, 3594, 83, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P961 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3595, 3, 3595, 50, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P962 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3596, 3, 3596, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P963 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3597, 3, 3597, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P964 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3598, 3, 3598, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P965 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3599, 3, 3599, 45, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P966 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3600, 3, 3600, 68, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P967 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3601, 3, 3601, 53, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P968 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3602, 3, 3602, 42, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P969 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3603, 3, 3603, 70, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P970 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3609, 12, 3609, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P971 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3610, 12, 3610, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P972 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3611, 12, 3611, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P973 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3614, 28, 3615, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P974 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3616, 29, 3617, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P975 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3618, 27, 3619, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P976 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3620, 3, 3620, 56, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P977 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3621, 3, 3621, 37, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P978 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3622, 3, 3622, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P979 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3622, 13, 3622, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P980 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3623, 3, 3623, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P981 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3624, 3, 3624, 38, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P982 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3625, 3, 3625, 65, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P983 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3625, 13, 3625, 65, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P984 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3626, 3, 3626, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P985 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3627, 3, 3627, 72, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P986 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3627, 44, 3627, 72, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P987 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3633, 12, 3633, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P988 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3634, 12, 3634, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P989 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3635, 12, 3635, 34, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P990 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3636, 12, 3636, 31, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P991 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3637, 12, 3637, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P992 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3640, 28, 3642, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P993 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3643, 29, 3645, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P994 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3646, 44, 3648, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P995 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3649, 41, 3651, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P996 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3652, 27, 3654, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P997 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3655, 3, 3655, 56, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P998 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3656, 3, 3656, 68, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P999 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3657, 3, 3657, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1000 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3658, 3, 3658, 70, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1001 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3659, 3, 3659, 52, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1002 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3660, 3, 3660, 53, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1003 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3661, 3, 3661, 74, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1004 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3667, 12, 3667, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1005 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3668, 12, 3668, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1006 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3669, 12, 3669, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1007 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3672, 29, 3673, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1008 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3674, 29, 3675, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1009 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3676, 27, 3677, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1010 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3678, 3, 3678, 57, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1011 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3679, 3, 3679, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1012 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3679, 13, 3679, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1013 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3680, 3, 3680, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1014 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3681, 3, 3681, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1015 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3681, 13, 3681, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1016 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3682, 3, 3682, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1017 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3682, 48, 3682, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1018 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3688, 12, 3688, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1019 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3689, 12, 3689, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1020 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3690, 12, 3690, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1021 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3691, 12, 3691, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1022 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3692, 12, 3692, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1023 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3693, 12, 3693, 30, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1024 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3696, 27, 3698, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1025 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3699, 3, 3699, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1026 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3700, 3, 3700, 25, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1027 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3703, 32, 3705, 80, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1028 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3706, 3, 3706, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1029 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3707, 3, 3707, 62, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1030 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3708, 3, 3708, 46, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P845 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3350, 12, 3350, 24, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P846 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3353, 35, 3355, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P847 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3356, 36, 3358, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P848 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3359, 34, 3361, 85, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P849 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3362, 36, 3364, 85, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P850 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3365, 37, 3367, 85, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P851 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3368, 36, 3369, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P852 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3370, 37, 3371, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P853 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3372, 34, 3373, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P854 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3374, 34, 3375, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P855 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3376, 3, 3376, 63, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P856 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3377, 3, 3377, 83, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P857 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3378, 3, 3378, 53, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P858 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3379, 3, 3379, 36, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P859 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3380, 3, 3380, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P860 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3381, 3, 3381, 35, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P861 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3382, 3, 3382, 84, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P862 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3383, 3, 3383, 92, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P863 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3384, 3, 3384, 65, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P864 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3385, 3, 3385, 93, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P865 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3386, 3, 3386, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P866 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3388, 3, 3388, 62, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P867 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3389, 3, 3389, 90, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P868 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3390, 3, 3390, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P869 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3396, 12, 3396, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P870 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3397, 12, 3397, 23, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P871 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3398, 12, 3398, 25, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P872 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3399, 12, 3399, 28, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P873 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3400, 12, 3400, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P874 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3401, 12, 3401, 25, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P875 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3402, 12, 3402, 28, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P876 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3403, 12, 3403, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P877 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3404, 12, 3404, 36, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P878 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3407, 38, 3411, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P879 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3412, 39, 3416, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P880 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3417, 46, 3421, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P881 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3422, 3, 3422, 66, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P882 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3423, 3, 3423, 80, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P883 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3424, 3, 3424, 83, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P884 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3425, 3, 3425, 86, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P885 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3426, 3, 3426, 82, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P886 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3427, 3, 3427, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P887 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3428, 3, 3428, 61, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P888 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3429, 3, 3429, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P889 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3430, 3, 3430, 39, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P890 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3431, 3, 3431, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P891 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3431, 13, 3431, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P892 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3432, 3, 3432, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P893 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3433, 3, 3433, 42, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P894 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3434, 3, 3434, 84, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P895 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3434, 47, 3434, 84, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P896 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3435, 32, 3439, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P897 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3440, 33, 3444, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P898 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3445, 35, 3449, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P899 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3450, 38, 3454, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P900 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3455, 39, 3459, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P901 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3460, 35, 3464, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P902 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3465, 3, 3465, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P903 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3466, 3, 3466, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P904 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3467, 3, 3467, 80, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P905 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3468, 3, 3468, 66, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P906 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3469, 3, 3469, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P907 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3470, 3, 3470, 49, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P908 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3471, 3, 3471, 50, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P909 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3472, 3, 3472, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P910 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3478, 12, 3478, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P911 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3479, 12, 3479, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P912 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3480, 12, 3480, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P913 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3483, 28, 3487, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P914 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3488, 29, 3492, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P915 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3493, 39, 3497, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P916 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3498, 3, 3498, 77, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P917 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3499, 3, 3499, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P918 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3500, 3, 3500, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P919 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3501, 3, 3503, 33, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P920 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3501, 13, 3503, 33, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P921 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3504, 3, 3504, 37, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P922 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3505, 3, 3505, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P923 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3506, 3, 3506, 56, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P924 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3507, 3, 3507, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P925 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3513, 12, 3513, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P926 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3514, 12, 3514, 24, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P927 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3515, 12, 3515, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P928 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3516, 12, 3516, 16, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P929 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3517, 12, 3517, 20, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P930 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3518, 12, 3518, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P931 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3519, 12, 3519, 27, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P932 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3520, 12, 3520, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P933 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3521, 12, 3521, 23, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P934 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3522, 12, 3522, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P935 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3523, 12, 3523, 24, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P936 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3524, 12, 3524, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P937 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3525, 12, 3525, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P938 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3526, 12, 3526, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P939 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3527, 12, 3527, 26, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P940 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3528, 12, 3528, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P941 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3531, 28, 3533, 37, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P942 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3534, 34, 3537, 36, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P943 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3538, 32, 3540, 61, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P944 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3541, 26, 3545, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P945 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3546, 30, 3550, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P946 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3551, 31, 3554, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P947 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3555, 37, 3558, 38, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P948 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3559, 31, 3562, 70, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P949 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3563, 33, 3565, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P950 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3566, 31, 3568, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P951 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3569, 34, 3571, 29, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P952 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3572, 28, 3576, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P953 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3577, 28, 3579, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P954 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3580, 29, 3582, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P955 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3583, 36, 3587, 21, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P956 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3588, 28, 3592, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P957 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3593, 3, 3593, 68, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P958 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3594, 3, 3594, 77, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P959 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3595, 3, 3595, 49, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P960 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3596, 3, 3596, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P961 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3597, 3, 3597, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P962 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3598, 3, 3598, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P963 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3599, 3, 3599, 54, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P964 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3600, 3, 3600, 83, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P965 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3601, 3, 3601, 50, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P966 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3602, 3, 3602, 48, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P967 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3603, 3, 3603, 51, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P968 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3604, 3, 3604, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P969 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3605, 3, 3605, 45, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P970 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3606, 3, 3606, 68, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P971 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3607, 3, 3607, 53, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P972 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3608, 3, 3608, 42, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P973 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3609, 3, 3609, 70, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P974 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3615, 12, 3615, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P975 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3616, 12, 3616, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P976 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3617, 12, 3617, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P977 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3620, 28, 3621, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P978 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3622, 29, 3623, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P979 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3624, 27, 3625, 81, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P980 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3626, 3, 3626, 56, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P981 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3627, 3, 3627, 37, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P982 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3628, 3, 3628, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P983 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3628, 13, 3628, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P984 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3629, 3, 3629, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P985 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3630, 3, 3630, 38, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P986 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3631, 3, 3631, 65, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P987 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3631, 13, 3631, 65, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P988 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3632, 3, 3632, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P989 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3633, 3, 3633, 72, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P990 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3633, 44, 3633, 72, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P991 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3639, 12, 3639, 18, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P992 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3640, 12, 3640, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P993 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3641, 12, 3641, 34, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P994 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3642, 12, 3642, 31, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P995 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3643, 12, 3643, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P996 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3646, 28, 3648, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P997 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3649, 29, 3651, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P998 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3652, 44, 3654, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P999 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3655, 41, 3657, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1000 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3658, 27, 3660, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1001 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3661, 3, 3661, 56, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1002 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3662, 3, 3662, 68, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1003 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3663, 3, 3663, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1004 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3664, 3, 3664, 70, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1005 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3665, 3, 3665, 52, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1006 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3666, 3, 3666, 53, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1007 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3667, 3, 3667, 74, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1008 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3673, 12, 3673, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1009 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3674, 12, 3674, 19, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1010 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3675, 12, 3675, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1011 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3678, 29, 3679, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1012 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3680, 29, 3681, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1013 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3682, 27, 3683, 43, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1014 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3684, 3, 3684, 57, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1015 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3685, 3, 3685, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1016 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3685, 13, 3685, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1017 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3686, 3, 3686, 76, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1018 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3687, 3, 3687, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1019 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3687, 13, 3687, 64, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1020 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3688, 3, 3688, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1021 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3688, 48, 3688, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1022 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3694, 12, 3694, 17, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1023 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3695, 12, 3695, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1024 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3696, 12, 3696, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1025 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3697, 12, 3697, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1026 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3698, 12, 3698, 22, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1027 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3699, 12, 3699, 30, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1028 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3702, 27, 3704, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1029 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3705, 3, 3705, 44, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1030 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3706, 3, 3706, 25, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
 const $P1031 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3709, 32, 3711, 80, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1032 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3712, 3, 3712, 79, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1033 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3713, 3, 3713, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1034 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3714, 3, 3714, 49, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1035 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3716, 32, 3718, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1036 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3719, 3, 3719, 82, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1037 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3720, 32, 3722, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1038 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3723, 3, 3723, 26, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1039 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3724, 3, 3724, 42, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1040 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3725, 3, 3728, 61, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1041 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3730, 40, 3732, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
-const $P1042 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3733, 3, 3736, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1032 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3712, 3, 3712, 60, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1033 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3713, 3, 3713, 62, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1034 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3714, 3, 3714, 46, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1035 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3715, 32, 3717, 80, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1036 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3718, 3, 3718, 79, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1037 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3719, 3, 3719, 59, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1038 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3720, 3, 3720, 49, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1039 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3722, 32, 3724, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1040 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3725, 3, 3725, 82, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1041 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3726, 32, 3728, 55, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1042 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3729, 3, 3729, 26, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1043 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3730, 3, 3730, 42, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1044 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3731, 3, 3734, 61, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1045 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3736, 40, 3738, 75, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
+const $P1046 = R.pos("codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/chapitre_4/article_49.catala_fr", 3739, 3, 3742, 71, ["Tests", "Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services, article 49"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -1601,6 +1605,7 @@ export interface TestFranchiseMontants {
   readonly mentionVeille: MentionFranchise;
   readonly mentionJanvier: MentionFranchise;
   readonly mention2024: MentionFranchise;
+  readonly mention1999: MentionFranchise;
 }
 
 export interface TestRegularisation {
@@ -1949,7 +1954,7 @@ export interface TestPaiementGuichetUniqueIn {
 export interface TestRegistreDesBiensCirculantIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478, $P479, $P480, $P481, $P482, $P483, $P484, $P485, $P486, $P487, $P488, $P489, $P490, $P491, $P492, $P493, $P494, $P495, $P496, $P497, $P498, $P499, $P500, $P501, $P502, $P503, $P504, $P505, $P506, $P507, $P508, $P509, $P510, $P511, $P512, $P513, $P514, $P515, $P516, $P517, $P518, $P519, $P520, $P521, $P522, $P523, $P524, $P525, $P526, $P527, $P528, $P529, $P530, $P531, $P532, $P533, $P534, $P535, $P536, $P537, $P538, $P539, $P540, $P541, $P542, $P543, $P544, $P545, $P546, $P547, $P548, $P549, $P550, $P551, $P552, $P553, $P554, $P555, $P556, $P557, $P558, $P559, $P560, $P561, $P562, $P563, $P564, $P565, $P566, $P567, $P568, $P569, $P570, $P571, $P572, $P573, $P574, $P575, $P576, $P577, $P578, $P579, $P580, $P581, $P582, $P583, $P584, $P585, $P586, $P587, $P588, $P589, $P590, $P591, $P592, $P593, $P594, $P595, $P596, $P597, $P598, $P599, $P600, $P601, $P602, $P603, $P604, $P605, $P606, $P607, $P608, $P609, $P610, $P611, $P612, $P613, $P614, $P615, $P616, $P617, $P618, $P619, $P620, $P621, $P622, $P623, $P624, $P625, $P626, $P627, $P628, $P629, $P630, $P631, $P632, $P633, $P634, $P635, $P636, $P637, $P638, $P639, $P640, $P641, $P642, $P643, $P644, $P645, $P646, $P647, $P648, $P649, $P650, $P651, $P652, $P653, $P654, $P655, $P656, $P657, $P658, $P659, $P660, $P661, $P662, $P663, $P664, $P665, $P666, $P667, $P668, $P669, $P670, $P671, $P672, $P673, $P674, $P675, $P676, $P677, $P678, $P679, $P680, $P681, $P682, $P683, $P684, $P685, $P686, $P687, $P688, $P689, $P690, $P691, $P692, $P693, $P694, $P695, $P696, $P697, $P698, $P699, $P700, $P701, $P702, $P703, $P704, $P705, $P706, $P707, $P708, $P709, $P710, $P711, $P712, $P713, $P714, $P715, $P716, $P717, $P718, $P719, $P720, $P721, $P722, $P723, $P724, $P725, $P726, $P727, $P728, $P729, $P730, $P731, $P732, $P733, $P734, $P735, $P736, $P737, $P738, $P739, $P740, $P741, $P742, $P743, $P744, $P745, $P746, $P747, $P748, $P749, $P750, $P751, $P752, $P753, $P754, $P755, $P756, $P757, $P758, $P759, $P760, $P761, $P762, $P763, $P764, $P765, $P766, $P767, $P768, $P769, $P770, $P771, $P772, $P773, $P774, $P775, $P776, $P777, $P778, $P779, $P780, $P781, $P782, $P783, $P784, $P785, $P786, $P787, $P788, $P789, $P790, $P791, $P792, $P793, $P794, $P795, $P796, $P797, $P798, $P799, $P800, $P801, $P802, $P803, $P804, $P805, $P806, $P807, $P808, $P809, $P810, $P811, $P812, $P813, $P814, $P815, $P816, $P817, $P818, $P819, $P820, $P821, $P822, $P823, $P824, $P825, $P826, $P827, $P828, $P829, $P830, $P831, $P832, $P833, $P834, $P835, $P836, $P837, $P838, $P839, $P840, $P841, $P842, $P843, $P844, $P845, $P846, $P847, $P848, $P849, $P850, $P851, $P852, $P853, $P854, $P855, $P856, $P857, $P858, $P859, $P860, $P861, $P862, $P863, $P864, $P865, $P866, $P867, $P868, $P869, $P870, $P871, $P872, $P873, $P874, $P875, $P876, $P877, $P878, $P879, $P880, $P881, $P882, $P883, $P884, $P885, $P886, $P887, $P888, $P889, $P890, $P891, $P892, $P893, $P894, $P895, $P896, $P897, $P898, $P899, $P900, $P901, $P902, $P903, $P904, $P905, $P906, $P907, $P908, $P909, $P910, $P911, $P912, $P913, $P914, $P915, $P916, $P917, $P918, $P919, $P920, $P921, $P922, $P923, $P924, $P925, $P926, $P927, $P928, $P929, $P930, $P931, $P932, $P933, $P934, $P935, $P936, $P937, $P938, $P939, $P940, $P941, $P942, $P943, $P944, $P945, $P946, $P947, $P948, $P949, $P950, $P951, $P952, $P953, $P954, $P955, $P956, $P957, $P958, $P959, $P960, $P961, $P962, $P963, $P964, $P965, $P966, $P967, $P968, $P969, $P970, $P971, $P972, $P973, $P974, $P975, $P976, $P977, $P978, $P979, $P980, $P981, $P982, $P983, $P984, $P985, $P986, $P987, $P988, $P989, $P990, $P991, $P992, $P993, $P994, $P995, $P996, $P997, $P998, $P999, $P1000, $P1001, $P1002, $P1003, $P1004, $P1005, $P1006, $P1007, $P1008, $P1009, $P1010, $P1011, $P1012, $P1013, $P1014, $P1015, $P1016, $P1017, $P1018, $P1019, $P1020, $P1021, $P1022, $P1023, $P1024, $P1025, $P1026, $P1027, $P1028, $P1029, $P1030, $P1031, $P1032, $P1033, $P1034, $P1035, $P1036, $P1037, $P1038, $P1039, $P1040, $P1041, $P1042];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247, $P248, $P249, $P250, $P251, $P252, $P253, $P254, $P255, $P256, $P257, $P258, $P259, $P260, $P261, $P262, $P263, $P264, $P265, $P266, $P267, $P268, $P269, $P270, $P271, $P272, $P273, $P274, $P275, $P276, $P277, $P278, $P279, $P280, $P281, $P282, $P283, $P284, $P285, $P286, $P287, $P288, $P289, $P290, $P291, $P292, $P293, $P294, $P295, $P296, $P297, $P298, $P299, $P300, $P301, $P302, $P303, $P304, $P305, $P306, $P307, $P308, $P309, $P310, $P311, $P312, $P313, $P314, $P315, $P316, $P317, $P318, $P319, $P320, $P321, $P322, $P323, $P324, $P325, $P326, $P327, $P328, $P329, $P330, $P331, $P332, $P333, $P334, $P335, $P336, $P337, $P338, $P339, $P340, $P341, $P342, $P343, $P344, $P345, $P346, $P347, $P348, $P349, $P350, $P351, $P352, $P353, $P354, $P355, $P356, $P357, $P358, $P359, $P360, $P361, $P362, $P363, $P364, $P365, $P366, $P367, $P368, $P369, $P370, $P371, $P372, $P373, $P374, $P375, $P376, $P377, $P378, $P379, $P380, $P381, $P382, $P383, $P384, $P385, $P386, $P387, $P388, $P389, $P390, $P391, $P392, $P393, $P394, $P395, $P396, $P397, $P398, $P399, $P400, $P401, $P402, $P403, $P404, $P405, $P406, $P407, $P408, $P409, $P410, $P411, $P412, $P413, $P414, $P415, $P416, $P417, $P418, $P419, $P420, $P421, $P422, $P423, $P424, $P425, $P426, $P427, $P428, $P429, $P430, $P431, $P432, $P433, $P434, $P435, $P436, $P437, $P438, $P439, $P440, $P441, $P442, $P443, $P444, $P445, $P446, $P447, $P448, $P449, $P450, $P451, $P452, $P453, $P454, $P455, $P456, $P457, $P458, $P459, $P460, $P461, $P462, $P463, $P464, $P465, $P466, $P467, $P468, $P469, $P470, $P471, $P472, $P473, $P474, $P475, $P476, $P477, $P478, $P479, $P480, $P481, $P482, $P483, $P484, $P485, $P486, $P487, $P488, $P489, $P490, $P491, $P492, $P493, $P494, $P495, $P496, $P497, $P498, $P499, $P500, $P501, $P502, $P503, $P504, $P505, $P506, $P507, $P508, $P509, $P510, $P511, $P512, $P513, $P514, $P515, $P516, $P517, $P518, $P519, $P520, $P521, $P522, $P523, $P524, $P525, $P526, $P527, $P528, $P529, $P530, $P531, $P532, $P533, $P534, $P535, $P536, $P537, $P538, $P539, $P540, $P541, $P542, $P543, $P544, $P545, $P546, $P547, $P548, $P549, $P550, $P551, $P552, $P553, $P554, $P555, $P556, $P557, $P558, $P559, $P560, $P561, $P562, $P563, $P564, $P565, $P566, $P567, $P568, $P569, $P570, $P571, $P572, $P573, $P574, $P575, $P576, $P577, $P578, $P579, $P580, $P581, $P582, $P583, $P584, $P585, $P586, $P587, $P588, $P589, $P590, $P591, $P592, $P593, $P594, $P595, $P596, $P597, $P598, $P599, $P600, $P601, $P602, $P603, $P604, $P605, $P606, $P607, $P608, $P609, $P610, $P611, $P612, $P613, $P614, $P615, $P616, $P617, $P618, $P619, $P620, $P621, $P622, $P623, $P624, $P625, $P626, $P627, $P628, $P629, $P630, $P631, $P632, $P633, $P634, $P635, $P636, $P637, $P638, $P639, $P640, $P641, $P642, $P643, $P644, $P645, $P646, $P647, $P648, $P649, $P650, $P651, $P652, $P653, $P654, $P655, $P656, $P657, $P658, $P659, $P660, $P661, $P662, $P663, $P664, $P665, $P666, $P667, $P668, $P669, $P670, $P671, $P672, $P673, $P674, $P675, $P676, $P677, $P678, $P679, $P680, $P681, $P682, $P683, $P684, $P685, $P686, $P687, $P688, $P689, $P690, $P691, $P692, $P693, $P694, $P695, $P696, $P697, $P698, $P699, $P700, $P701, $P702, $P703, $P704, $P705, $P706, $P707, $P708, $P709, $P710, $P711, $P712, $P713, $P714, $P715, $P716, $P717, $P718, $P719, $P720, $P721, $P722, $P723, $P724, $P725, $P726, $P727, $P728, $P729, $P730, $P731, $P732, $P733, $P734, $P735, $P736, $P737, $P738, $P739, $P740, $P741, $P742, $P743, $P744, $P745, $P746, $P747, $P748, $P749, $P750, $P751, $P752, $P753, $P754, $P755, $P756, $P757, $P758, $P759, $P760, $P761, $P762, $P763, $P764, $P765, $P766, $P767, $P768, $P769, $P770, $P771, $P772, $P773, $P774, $P775, $P776, $P777, $P778, $P779, $P780, $P781, $P782, $P783, $P784, $P785, $P786, $P787, $P788, $P789, $P790, $P791, $P792, $P793, $P794, $P795, $P796, $P797, $P798, $P799, $P800, $P801, $P802, $P803, $P804, $P805, $P806, $P807, $P808, $P809, $P810, $P811, $P812, $P813, $P814, $P815, $P816, $P817, $P818, $P819, $P820, $P821, $P822, $P823, $P824, $P825, $P826, $P827, $P828, $P829, $P830, $P831, $P832, $P833, $P834, $P835, $P836, $P837, $P838, $P839, $P840, $P841, $P842, $P843, $P844, $P845, $P846, $P847, $P848, $P849, $P850, $P851, $P852, $P853, $P854, $P855, $P856, $P857, $P858, $P859, $P860, $P861, $P862, $P863, $P864, $P865, $P866, $P867, $P868, $P869, $P870, $P871, $P872, $P873, $P874, $P875, $P876, $P877, $P878, $P879, $P880, $P881, $P882, $P883, $P884, $P885, $P886, $P887, $P888, $P889, $P890, $P891, $P892, $P893, $P894, $P895, $P896, $P897, $P898, $P899, $P900, $P901, $P902, $P903, $P904, $P905, $P906, $P907, $P908, $P909, $P910, $P911, $P912, $P913, $P914, $P915, $P916, $P917, $P918, $P919, $P920, $P921, $P922, $P923, $P924, $P925, $P926, $P927, $P928, $P929, $P930, $P931, $P932, $P933, $P934, $P935, $P936, $P937, $P938, $P939, $P940, $P941, $P942, $P943, $P944, $P945, $P946, $P947, $P948, $P949, $P950, $P951, $P952, $P953, $P954, $P955, $P956, $P957, $P958, $P959, $P960, $P961, $P962, $P963, $P964, $P965, $P966, $P967, $P968, $P969, $P970, $P971, $P972, $P973, $P974, $P975, $P976, $P977, $P978, $P979, $P980, $P981, $P982, $P983, $P984, $P985, $P986, $P987, $P988, $P989, $P990, $P991, $P992, $P993, $P994, $P995, $P996, $P997, $P998, $P999, $P1000, $P1001, $P1002, $P1003, $P1004, $P1005, $P1006, $P1007, $P1008, $P1009, $P1010, $P1011, $P1012, $P1013, $P1014, $P1015, $P1016, $P1017, $P1018, $P1019, $P1020, $P1021, $P1022, $P1023, $P1024, $P1025, $P1026, $P1027, $P1028, $P1029, $P1030, $P1031, $P1032, $P1033, $P1034, $P1035, $P1036, $P1037, $P1038, $P1039, $P1040, $P1041, $P1042, $P1043, $P1044, $P1045, $P1046];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -6643,6 +6648,9 @@ export function mentionFranchise(mentionFranchiseIn: MentionFranchiseIn): Mentio
   if (code1__1.tag === "AucunTexte") {
     code1 = true;
   }
+  else if (code1__1.tag === "Cgi293e1999_03_31") {
+    code1 = false;
+  }
   else if (code1__1.tag === "Cgi293e2025_01_01") {
     code1 = false;
   }
@@ -11173,6 +11181,10 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   let result__7!: MentionFranchise;
   let result1__7!: MentionFranchise;
   let mention2024__1!: R.Option<readonly [MentionFranchise, R.SourcePosition]>;
+  let mention1999!: MentionFranchise;
+  let result__8!: MentionFranchise;
+  let result1__8!: MentionFranchise;
+  let mention1999__1!: R.Option<readonly [MentionFranchise, R.SourcePosition]>;
   let testFranchiseMontants__1!: boolean;
   let testFranchiseMontants1!: CodeApplicable;
   let testFranchiseMontants__2!: boolean;
@@ -11187,9 +11199,13 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   let testFranchiseMontants6!: cgi293E.Mention;
   let testFranchiseMontants__7!: boolean;
   let testFranchiseMontants7!: CodeApplicable;
+  let testFranchiseMontants__8!: boolean;
+  let testFranchiseMontants8!: cgi293E.Mention;
+  let testFranchiseMontants__9!: boolean;
+  let testFranchiseMontants9!: CodeApplicable;
   result = plafondAjusteFranchise({ dateAppreciationIn: R.date(2026, 12, 31), anneeIn: BigInt(2026), debutActiviteIn: R.date(2026, 7, 1), plafondIn: BigInt(3680000) });
   result1 = { code: result.code, plafondAjuste: result.plafondAjuste };
-  ajusteVeille__1 = R.present([result1, loc[845]] as const);
+  ajusteVeille__1 = R.present([result1, loc[846]] as const);
   if (ajusteVeille__1.tag === "Absent") {
     R.error("NoValue", loc[837]);
   }
@@ -11199,7 +11215,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   result__1 = plafondAjusteFranchise({ dateAppreciationIn: R.date(2027, 1, 1), anneeIn: BigInt(2027), debutActiviteIn: R.date(2027, 7, 1), plafondIn: BigInt(3680000) });
   result1__1 = { code: result__1.code, plafondAjuste: result__1.plafondAjuste };
-  ajusteJanvier__1 = R.present([result1__1, loc[846]] as const);
+  ajusteJanvier__1 = R.present([result1__1, loc[847]] as const);
   if (ajusteJanvier__1.tag === "Absent") {
     R.error("NoValue", loc[838]);
   }
@@ -11209,7 +11225,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   result__2 = montantCompareAuPlafondFrancais({ dateAppreciationIn: R.date(2024, 12, 31), operationsNationalesIn: BigInt(3000000), operationsAutresEtatsMembresIn: BigInt(500000) });
   result1__2 = { code: result__2.code, defini: result__2.defini, montant: result__2.montant };
-  montant2024__1 = R.present([result1__2, loc[847]] as const);
+  montant2024__1 = R.present([result1__2, loc[848]] as const);
   if (montant2024__1.tag === "Absent") {
     R.error("NoValue", loc[839]);
   }
@@ -11219,7 +11235,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   result__3 = montantCompareAuPlafondFrancais({ dateAppreciationIn: R.date(2026, 12, 31), operationsNationalesIn: BigInt(3000000), operationsAutresEtatsMembresIn: BigInt(500000) });
   result1__3 = { code: result__3.code, defini: result__3.defini, montant: result__3.montant };
-  montantVeille__1 = R.present([result1__3, loc[848]] as const);
+  montantVeille__1 = R.present([result1__3, loc[849]] as const);
   if (montantVeille__1.tag === "Absent") {
     R.error("NoValue", loc[840]);
   }
@@ -11229,7 +11245,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   result__4 = montantCompareAuPlafondFrancais({ dateAppreciationIn: R.date(2027, 1, 1), operationsNationalesIn: BigInt(3000000), operationsAutresEtatsMembresIn: BigInt(500000) });
   result1__4 = { code: result__4.code, defini: result__4.defini, montant: result__4.montant };
-  montantJanvier__1 = R.present([result1__4, loc[849]] as const);
+  montantJanvier__1 = R.present([result1__4, loc[850]] as const);
   if (montantJanvier__1.tag === "Absent") {
     R.error("NoValue", loc[841]);
   }
@@ -11239,7 +11255,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   result__5 = mentionFranchise({ dateAppreciationIn: R.date(2026, 12, 31), baseIn: R.inj("Article293B", R.UNIT, 0) });
   result1__5 = { code: result__5.code, taxeSurFactureInterdite: result__5.taxeSurFactureInterdite, mention: result__5.mention, referenceArticle284DirectiveAdmise: result__5.referenceArticle284DirectiveAdmise };
-  mentionVeille__1 = R.present([result1__5, loc[850]] as const);
+  mentionVeille__1 = R.present([result1__5, loc[851]] as const);
   if (mentionVeille__1.tag === "Absent") {
     R.error("NoValue", loc[842]);
   }
@@ -11249,7 +11265,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   result__6 = mentionFranchise({ dateAppreciationIn: R.date(2027, 1, 1), baseIn: R.inj("Article293B", R.UNIT, 0) });
   result1__6 = { code: result__6.code, taxeSurFactureInterdite: result__6.taxeSurFactureInterdite, mention: result__6.mention, referenceArticle284DirectiveAdmise: result__6.referenceArticle284DirectiveAdmise };
-  mentionJanvier__1 = R.present([result1__6, loc[851]] as const);
+  mentionJanvier__1 = R.present([result1__6, loc[852]] as const);
   if (mentionJanvier__1.tag === "Absent") {
     R.error("NoValue", loc[843]);
   }
@@ -11259,13 +11275,23 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   result__7 = mentionFranchise({ dateAppreciationIn: R.date(2024, 12, 31), baseIn: R.inj("Article293B", R.UNIT, 0) });
   result1__7 = { code: result__7.code, taxeSurFactureInterdite: result__7.taxeSurFactureInterdite, mention: result__7.mention, referenceArticle284DirectiveAdmise: result__7.referenceArticle284DirectiveAdmise };
-  mention2024__1 = R.present([result1__7, loc[852]] as const);
+  mention2024__1 = R.present([result1__7, loc[853]] as const);
   if (mention2024__1.tag === "Absent") {
     R.error("NoValue", loc[844]);
   }
   else if (mention2024__1.tag === "Present") {
     arg = mention2024__1.value;
     mention2024 = arg[0];
+  }
+  result__8 = mentionFranchise({ dateAppreciationIn: R.date(1999, 3, 30), baseIn: R.inj("Article293B", R.UNIT, 0) });
+  result1__8 = { code: result__8.code, taxeSurFactureInterdite: result__8.taxeSurFactureInterdite, mention: result__8.mention, referenceArticle284DirectiveAdmise: result__8.referenceArticle284DirectiveAdmise };
+  mention1999__1 = R.present([result1__8, loc[854]] as const);
+  if (mention1999__1.tag === "Absent") {
+    R.error("NoValue", loc[845]);
+  }
+  else if (mention1999__1.tag === "Present") {
+    arg = mention1999__1.value;
+    mention1999 = arg[0];
   }
   testFranchiseMontants1 = ajusteVeille.code;
   if (testFranchiseMontants1.tag === "AucunCode") {
@@ -11279,7 +11305,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   if ((!testFranchiseMontants__1)) {
     ajusteVeille;
-    R.error("AssertionFailed", loc[853]);
+    R.error("AssertionFailed", loc[855]);
   }
   testFranchiseMontants2 = ajusteJanvier.code;
   if (testFranchiseMontants2.tag === "AucunCode") {
@@ -11293,23 +11319,23 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   if ((!testFranchiseMontants__2)) {
     ajusteJanvier;
-    R.error("AssertionFailed", loc[854]);
+    R.error("AssertionFailed", loc[856]);
   }
   if ((!(ajusteJanvier.plafondAjuste < BigInt(3680000)))) {
     ajusteJanvier;
-    R.error("AssertionFailed", loc[855]);
+    R.error("AssertionFailed", loc[857]);
   }
   if ((!(!montant2024.defini))) {
     montant2024;
-    R.error("AssertionFailed", loc[856]);
+    R.error("AssertionFailed", loc[858]);
   }
   if ((!(montantVeille.defini && (montantVeille.montant === BigInt(3000000))))) {
     montantVeille;
-    R.error("AssertionFailed", loc[857]);
+    R.error("AssertionFailed", loc[859]);
   }
   if ((!montantJanvier.defini)) {
     montantJanvier;
-    R.error("AssertionFailed", loc[858]);
+    R.error("AssertionFailed", loc[860]);
   }
   testFranchiseMontants3 = montantJanvier.code;
   if (testFranchiseMontants3.tag === "AucunCode") {
@@ -11323,7 +11349,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   if ((!testFranchiseMontants__3)) {
     montantJanvier;
-    R.error("AssertionFailed", loc[859]);
+    R.error("AssertionFailed", loc[861]);
   }
   testFranchiseMontants4 = mentionVeille.mention;
   if (testFranchiseMontants4.tag === "AucuneMention") {
@@ -11337,7 +11363,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   if ((!testFranchiseMontants__4)) {
     mentionVeille;
-    R.error("AssertionFailed", loc[860]);
+    R.error("AssertionFailed", loc[862]);
   }
   testFranchiseMontants5 = mentionJanvier.code;
   if (testFranchiseMontants5.tag === "AucunCode") {
@@ -11351,7 +11377,7 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   if ((!testFranchiseMontants__5)) {
     mentionJanvier;
-    R.error("AssertionFailed", loc[861]);
+    R.error("AssertionFailed", loc[863]);
   }
   testFranchiseMontants6 = mentionJanvier.mention;
   if (testFranchiseMontants6.tag === "AucuneMention") {
@@ -11365,27 +11391,55 @@ export function testFranchiseMontants(testFranchiseMontantsIn: TestFranchiseMont
   }
   if ((!testFranchiseMontants__6)) {
     mentionJanvier;
-    R.error("AssertionFailed", loc[862]);
+    R.error("AssertionFailed", loc[864]);
   }
   if ((!mentionJanvier.taxeSurFactureInterdite)) {
     mentionJanvier;
-    R.error("AssertionFailed", loc[863]);
+    R.error("AssertionFailed", loc[865]);
   }
   testFranchiseMontants7 = mention2024.code;
   if (testFranchiseMontants7.tag === "AucunCode") {
-    testFranchiseMontants__7 = true;
+    testFranchiseMontants__7 = false;
   }
   else if (testFranchiseMontants7.tag === "CodeGeneralDesImpots") {
-    testFranchiseMontants__7 = false;
+    testFranchiseMontants__7 = true;
   }
   else if (testFranchiseMontants7.tag === "CodeDesImpositionsSurLesBiensEtServices") {
     testFranchiseMontants__7 = false;
   }
   if ((!testFranchiseMontants__7)) {
     mention2024;
-    R.error("AssertionFailed", loc[864]);
+    R.error("AssertionFailed", loc[866]);
   }
-  return { ajusteVeille: ajusteVeille, ajusteJanvier: ajusteJanvier, montant2024: montant2024, montantVeille: montantVeille, montantJanvier: montantJanvier, mentionVeille: mentionVeille, mentionJanvier: mentionJanvier, mention2024: mention2024 };
+  testFranchiseMontants8 = mention2024.mention;
+  if (testFranchiseMontants8.tag === "AucuneMention") {
+    testFranchiseMontants__8 = false;
+  }
+  else if (testFranchiseMontants8.tag === "TvaNonApplicableArticle293B") {
+    testFranchiseMontants__8 = true;
+  }
+  else if (testFranchiseMontants8.tag === "TvaNonApplicableArticle293BBis") {
+    testFranchiseMontants__8 = false;
+  }
+  if ((!testFranchiseMontants__8)) {
+    mention2024;
+    R.error("AssertionFailed", loc[867]);
+  }
+  testFranchiseMontants9 = mention1999.code;
+  if (testFranchiseMontants9.tag === "AucunCode") {
+    testFranchiseMontants__9 = true;
+  }
+  else if (testFranchiseMontants9.tag === "CodeGeneralDesImpots") {
+    testFranchiseMontants__9 = false;
+  }
+  else if (testFranchiseMontants9.tag === "CodeDesImpositionsSurLesBiensEtServices") {
+    testFranchiseMontants__9 = false;
+  }
+  if ((!testFranchiseMontants__9)) {
+    mention1999;
+    R.error("AssertionFailed", loc[868]);
+  }
+  return { ajusteVeille: ajusteVeille, ajusteJanvier: ajusteJanvier, montant2024: montant2024, montantVeille: montantVeille, montantJanvier: montantJanvier, mentionVeille: mentionVeille, mentionJanvier: mentionJanvier, mention2024: mention2024, mention1999: mention1999 };
 }
 
 export function testRegularisation(testRegularisationIn: TestRegularisationIn): TestRegularisation {
@@ -11439,9 +11493,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   let testRegularisation5!: CodeApplicable;
   result = regularisationAutresBiens({ dateAppreciationIn: R.date(2026, 12, 31), evenementIn: R.inj("Disparition", R.UNIT, 0), causeIn: R.inj("Vol", R.UNIT, 2), causeEtablieIn: true, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1 = { code: result.code, applicable: result.applicable, livraisonAssimilee: result.livraisonAssimilee, dispense: result.dispense, reversement: result.reversement, deduction: result.deduction, exigible: result.exigible, dateLimite: result.dateLimite };
-  volVeille__1 = R.present([result1, loc[892]] as const);
+  volVeille__1 = R.present([result1, loc[896]] as const);
   if (volVeille__1.tag === "Absent") {
-    R.error("NoValue", loc[865]);
+    R.error("NoValue", loc[869]);
   }
   else if (volVeille__1.tag === "Present") {
     arg = volVeille__1.value;
@@ -11449,9 +11503,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__1 = regularisationAutresBiens({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("Disparition", R.UNIT, 0), causeIn: R.inj("Vol", R.UNIT, 2), causeEtablieIn: true, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__1 = { code: result__1.code, applicable: result__1.applicable, livraisonAssimilee: result__1.livraisonAssimilee, dispense: result__1.dispense, reversement: result__1.reversement, deduction: result__1.deduction, exigible: result__1.exigible, dateLimite: result__1.dateLimite };
-  volJanvier__1 = R.present([result1__1, loc[893]] as const);
+  volJanvier__1 = R.present([result1__1, loc[897]] as const);
   if (volJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[866]);
+    R.error("NoValue", loc[870]);
   }
   else if (volJanvier__1.tag === "Present") {
     arg = volJanvier__1.value;
@@ -11459,9 +11513,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__2 = regularisationAutresBiens({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("Disparition", R.UNIT, 0), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: false, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__2 = { code: result__2.code, applicable: result__2.applicable, livraisonAssimilee: result__2.livraisonAssimilee, dispense: result__2.dispense, reversement: result__2.reversement, deduction: result__2.deduction, exigible: result__2.exigible, dateLimite: result__2.dateLimite };
-  perteJanvier__1 = R.present([result1__2, loc[894]] as const);
+  perteJanvier__1 = R.present([result1__2, loc[898]] as const);
   if (perteJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[867]);
+    R.error("NoValue", loc[871]);
   }
   else if (perteJanvier__1.tag === "Present") {
     arg = perteJanvier__1.value;
@@ -11469,9 +11523,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__3 = regularisationAutresBiens({ dateAppreciationIn: R.date(2026, 12, 31), evenementIn: R.inj("UtilisationNonTaxee", R.UNIT, 1), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__3 = { code: result__3.code, applicable: result__3.applicable, livraisonAssimilee: result__3.livraisonAssimilee, dispense: result__3.dispense, reversement: result__3.reversement, deduction: result__3.deduction, exigible: result__3.exigible, dateLimite: result__3.dateLimite };
-  nonTaxeeVeille__1 = R.present([result1__3, loc[895]] as const);
+  nonTaxeeVeille__1 = R.present([result1__3, loc[899]] as const);
   if (nonTaxeeVeille__1.tag === "Absent") {
-    R.error("NoValue", loc[868]);
+    R.error("NoValue", loc[872]);
   }
   else if (nonTaxeeVeille__1.tag === "Present") {
     arg = nonTaxeeVeille__1.value;
@@ -11479,9 +11533,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__4 = regularisationAutresBiens({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("UtilisationNonTaxee", R.UNIT, 1), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__4 = { code: result__4.code, applicable: result__4.applicable, livraisonAssimilee: result__4.livraisonAssimilee, dispense: result__4.dispense, reversement: result__4.reversement, deduction: result__4.deduction, exigible: result__4.exigible, dateLimite: result__4.dateLimite };
-  nonTaxeeJanvier__1 = R.present([result1__4, loc[896]] as const);
+  nonTaxeeJanvier__1 = R.present([result1__4, loc[900]] as const);
   if (nonTaxeeJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[869]);
+    R.error("NoValue", loc[873]);
   }
   else if (nonTaxeeJanvier__1.tag === "Present") {
     arg = nonTaxeeJanvier__1.value;
@@ -11489,9 +11543,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__5 = regularisationAutresBiens({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("UtilisationTaxee", R.Decimal.of("1"), 2), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__5 = { code: result__5.code, applicable: result__5.applicable, livraisonAssimilee: result__5.livraisonAssimilee, dispense: result__5.dispense, reversement: result__5.reversement, deduction: result__5.deduction, exigible: result__5.exigible, dateLimite: result__5.dateLimite };
-  taxeeJanvier__1 = R.present([result1__5, loc[897]] as const);
+  taxeeJanvier__1 = R.present([result1__5, loc[901]] as const);
   if (taxeeJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[870]);
+    R.error("NoValue", loc[874]);
   }
   else if (taxeeJanvier__1.tag === "Present") {
     arg = taxeeJanvier__1.value;
@@ -11499,9 +11553,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__6 = regularisationAutresBiens({ dateAppreciationIn: R.date(2026, 12, 31), evenementIn: R.inj("Cessation", R.UNIT, 3), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__6 = { code: result__6.code, applicable: result__6.applicable, livraisonAssimilee: result__6.livraisonAssimilee, dispense: result__6.dispense, reversement: result__6.reversement, deduction: result__6.deduction, exigible: result__6.exigible, dateLimite: result__6.dateLimite };
-  cessationVeille__1 = R.present([result1__6, loc[874]] as const);
+  cessationVeille__1 = R.present([result1__6, loc[878]] as const);
   if (cessationVeille__1.tag === "Absent") {
-    R.error("NoValue", loc[871]);
+    R.error("NoValue", loc[875]);
   }
   else if (cessationVeille__1.tag === "Present") {
     arg = cessationVeille__1.value;
@@ -11509,9 +11563,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__7 = regularisationAutresBiens({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("Cessation", R.UNIT, 3), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__7 = { code: result__7.code, applicable: result__7.applicable, livraisonAssimilee: result__7.livraisonAssimilee, dispense: result__7.dispense, reversement: result__7.reversement, deduction: result__7.deduction, exigible: result__7.exigible, dateLimite: result__7.dateLimite };
-  cessationJanvier__1 = R.present([result1__7, loc[875]] as const);
+  cessationJanvier__1 = R.present([result1__7, loc[879]] as const);
   if (cessationJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[872]);
+    R.error("NoValue", loc[876]);
   }
   else if (cessationJanvier__1.tag === "Present") {
     arg = cessationJanvier__1.value;
@@ -11519,9 +11573,9 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   result__8 = regularisationAutresBiens({ dateAppreciationIn: R.date(2027, 1, 1), evenementIn: R.inj("Cessation", R.UNIT, 3), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(0) });
   result1__8 = { code: result__8.code, applicable: result__8.applicable, livraisonAssimilee: result__8.livraisonAssimilee, dispense: result__8.dispense, reversement: result__8.reversement, deduction: result__8.deduction, exigible: result__8.exigible, dateLimite: result__8.dateLimite };
-  cessationSansDeduction__1 = R.present([result1__8, loc[876]] as const);
+  cessationSansDeduction__1 = R.present([result1__8, loc[880]] as const);
   if (cessationSansDeduction__1.tag === "Absent") {
-    R.error("NoValue", loc[873]);
+    R.error("NoValue", loc[877]);
   }
   else if (cessationSansDeduction__1.tag === "Present") {
     arg = cessationSansDeduction__1.value;
@@ -11539,15 +11593,15 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   if ((!testRegularisation__1)) {
     cessationVeille;
-    R.error("AssertionFailed", loc[877]);
+    R.error("AssertionFailed", loc[881]);
   }
   if ((!(cessationVeille.applicable && cessationVeille.livraisonAssimilee))) {
     cessationVeille;
-    R.error("AssertionFailed", loc[878]);
+    R.error("AssertionFailed", loc[882]);
   }
   if ((!((cessationVeille.reversement === BigInt(0)) && (cessationVeille.deduction === BigInt(0))))) {
     cessationVeille;
-    R.error("AssertionFailed", loc[879]);
+    R.error("AssertionFailed", loc[883]);
   }
   testRegularisation2 = cessationJanvier.code;
   if (testRegularisation2.tag === "AucunCode") {
@@ -11561,31 +11615,31 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   if ((!testRegularisation__2)) {
     cessationJanvier;
-    R.error("AssertionFailed", loc[880]);
+    R.error("AssertionFailed", loc[884]);
   }
   if ((!(cessationJanvier.applicable && cessationJanvier.livraisonAssimilee))) {
     cessationJanvier;
-    R.error("AssertionFailed", loc[881]);
+    R.error("AssertionFailed", loc[885]);
   }
   if ((!(!cessationJanvier.dispense))) {
     cessationJanvier;
-    R.error("AssertionFailed", loc[882]);
+    R.error("AssertionFailed", loc[886]);
   }
   if ((!(!cessationSansDeduction.livraisonAssimilee))) {
     cessationSansDeduction;
-    R.error("AssertionFailed", loc[883]);
+    R.error("AssertionFailed", loc[887]);
   }
   if ((!(!volJanvier.livraisonAssimilee))) {
     volJanvier;
-    R.error("AssertionFailed", loc[884]);
+    R.error("AssertionFailed", loc[888]);
   }
   if ((!nonTaxeeJanvier.exigible)) {
     nonTaxeeJanvier;
-    R.error("AssertionFailed", loc[885]);
+    R.error("AssertionFailed", loc[889]);
   }
-  if ((!R.eq(loc[887], nonTaxeeJanvier.dateLimite, R.absent))) {
+  if ((!R.eq(loc[891], nonTaxeeJanvier.dateLimite, R.absent))) {
     nonTaxeeJanvier;
-    R.error("AssertionFailed", loc[886]);
+    R.error("AssertionFailed", loc[890]);
   }
   testRegularisation3 = nonTaxeeVeille.dateLimite;
   if (testRegularisation3.tag === "Absent") {
@@ -11597,16 +11651,16 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   if ((!testRegularisation__3)) {
     nonTaxeeVeille;
-    R.error("AssertionFailed", loc[888]);
+    R.error("AssertionFailed", loc[892]);
   }
   if ((!(!nonTaxeeVeille.exigible))) {
     nonTaxeeVeille;
-    R.error("AssertionFailed", loc[889]);
+    R.error("AssertionFailed", loc[893]);
   }
-  if ((!((!cessationJanvier.exigible) && R.eq(loc[891], cessationVeille.dateLimite, R.absent)))) {
+  if ((!((!cessationJanvier.exigible) && R.eq(loc[895], cessationVeille.dateLimite, R.absent)))) {
     cessationJanvier;
     cessationVeille;
-    R.error("AssertionFailed", loc[890]);
+    R.error("AssertionFailed", loc[894]);
   }
   testRegularisation4 = volVeille.code;
   if (testRegularisation4.tag === "AucunCode") {
@@ -11620,11 +11674,11 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   if ((!testRegularisation__4)) {
     volVeille;
-    R.error("AssertionFailed", loc[898]);
+    R.error("AssertionFailed", loc[902]);
   }
   if ((!(volVeille.dispense && (volVeille.reversement === BigInt(0))))) {
     volVeille;
-    R.error("AssertionFailed", loc[899]);
+    R.error("AssertionFailed", loc[903]);
   }
   testRegularisation5 = volJanvier.code;
   if (testRegularisation5.tag === "AucunCode") {
@@ -11638,27 +11692,27 @@ export function testRegularisation(testRegularisationIn: TestRegularisationIn): 
   }
   if ((!testRegularisation__5)) {
     volJanvier;
-    R.error("AssertionFailed", loc[900]);
+    R.error("AssertionFailed", loc[904]);
   }
   if ((!(volJanvier.dispense && (volJanvier.reversement === BigInt(0))))) {
     volJanvier;
-    R.error("AssertionFailed", loc[901]);
+    R.error("AssertionFailed", loc[905]);
   }
   if ((!((!perteJanvier.dispense) && (perteJanvier.reversement === BigInt(20000))))) {
     perteJanvier;
-    R.error("AssertionFailed", loc[902]);
+    R.error("AssertionFailed", loc[906]);
   }
   if ((!(nonTaxeeVeille.reversement === BigInt(20000)))) {
     nonTaxeeVeille;
-    R.error("AssertionFailed", loc[903]);
+    R.error("AssertionFailed", loc[907]);
   }
   if ((!(nonTaxeeJanvier.reversement === BigInt(20000)))) {
     nonTaxeeJanvier;
-    R.error("AssertionFailed", loc[904]);
+    R.error("AssertionFailed", loc[908]);
   }
   if ((!(taxeeJanvier.deduction === BigInt(20000)))) {
     taxeeJanvier;
-    R.error("AssertionFailed", loc[905]);
+    R.error("AssertionFailed", loc[909]);
   }
   return { volVeille: volVeille, volJanvier: volJanvier, perteJanvier: perteJanvier, nonTaxeeVeille: nonTaxeeVeille, nonTaxeeJanvier: nonTaxeeJanvier, taxeeJanvier: taxeeJanvier, cessationVeille: cessationVeille, cessationJanvier: cessationJanvier, cessationSansDeduction: cessationSansDeduction };
 }
@@ -11683,9 +11737,9 @@ export function testLogicielDeCaisse(testLogicielDeCaisseIn: TestLogicielDeCaiss
   let testLogicielDeCaisse2!: CodeApplicable;
   result = logicielDeCaisse({ dateAppreciationIn: R.date(2026, 12, 31), operationsSansFactureIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false, discothequeOuSpectacleSurBilletIn: false });
   result1 = { code: result.code, dispense: result.dispense, obligation: result.obligation, conditions: result.conditions, certificatAdmis: result.certificatAdmis, attestationDeLEditeurAdmise: result.attestationDeLEditeurAdmise };
-  veille__1 = R.present([result1, loc[909]] as const);
+  veille__1 = R.present([result1, loc[913]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[906]);
+    R.error("NoValue", loc[910]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -11693,9 +11747,9 @@ export function testLogicielDeCaisse(testLogicielDeCaisseIn: TestLogicielDeCaiss
   }
   result__1 = logicielDeCaisse({ dateAppreciationIn: R.date(2027, 1, 1), operationsSansFactureIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false, discothequeOuSpectacleSurBilletIn: false });
   result1__1 = { code: result__1.code, dispense: result__1.dispense, obligation: result__1.obligation, conditions: result__1.conditions, certificatAdmis: result__1.certificatAdmis, attestationDeLEditeurAdmise: result__1.attestationDeLEditeurAdmise };
-  janvier__1 = R.present([result1__1, loc[910]] as const);
+  janvier__1 = R.present([result1__1, loc[914]] as const);
   if (janvier__1.tag === "Absent") {
-    R.error("NoValue", loc[907]);
+    R.error("NoValue", loc[911]);
   }
   else if (janvier__1.tag === "Present") {
     arg = janvier__1.value;
@@ -11703,9 +11757,9 @@ export function testLogicielDeCaisse(testLogicielDeCaisseIn: TestLogicielDeCaiss
   }
   result__2 = logicielDeCaisse({ dateAppreciationIn: R.date(2027, 1, 1), operationsSansFactureIn: true, franchise293BIn: true, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false, discothequeOuSpectacleSurBilletIn: false });
   result1__2 = { code: result__2.code, dispense: result__2.dispense, obligation: result__2.obligation, conditions: result__2.conditions, certificatAdmis: result__2.certificatAdmis, attestationDeLEditeurAdmise: result__2.attestationDeLEditeurAdmise };
-  franchiseJanvier__1 = R.present([result1__2, loc[911]] as const);
+  franchiseJanvier__1 = R.present([result1__2, loc[915]] as const);
   if (franchiseJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[908]);
+    R.error("NoValue", loc[912]);
   }
   else if (franchiseJanvier__1.tag === "Present") {
     arg = franchiseJanvier__1.value;
@@ -11723,7 +11777,7 @@ export function testLogicielDeCaisse(testLogicielDeCaisseIn: TestLogicielDeCaiss
   }
   if ((!testLogicielDeCaisse__1)) {
     veille;
-    R.error("AssertionFailed", loc[912]);
+    R.error("AssertionFailed", loc[916]);
   }
   testLogicielDeCaisse2 = janvier.code;
   if (testLogicielDeCaisse2.tag === "AucunCode") {
@@ -11737,31 +11791,31 @@ export function testLogicielDeCaisse(testLogicielDeCaisseIn: TestLogicielDeCaiss
   }
   if ((!testLogicielDeCaisse__2)) {
     janvier;
-    R.error("AssertionFailed", loc[913]);
+    R.error("AssertionFailed", loc[917]);
   }
   if ((!(janvier.obligation && (!janvier.dispense)))) {
     janvier;
-    R.error("AssertionFailed", loc[914]);
-  }
-  if ((!R.eq(loc[916], janvier.conditions, [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)]))) {
-    janvier;
-    R.error("AssertionFailed", loc[915]);
-  }
-  if ((!janvier.certificatAdmis)) {
-    janvier;
-    R.error("AssertionFailed", loc[917]);
-  }
-  if ((!veille.attestationDeLEditeurAdmise)) {
-    veille;
     R.error("AssertionFailed", loc[918]);
   }
-  if ((!(!janvier.attestationDeLEditeurAdmise))) {
+  if ((!R.eq(loc[920], janvier.conditions, [R.inj("Inalterabilite", R.UNIT, 0), R.inj("Securisation", R.UNIT, 1), R.inj("Conservation", R.UNIT, 2), R.inj("Archivage", R.UNIT, 3)]))) {
     janvier;
     R.error("AssertionFailed", loc[919]);
   }
+  if ((!janvier.certificatAdmis)) {
+    janvier;
+    R.error("AssertionFailed", loc[921]);
+  }
+  if ((!veille.attestationDeLEditeurAdmise)) {
+    veille;
+    R.error("AssertionFailed", loc[922]);
+  }
+  if ((!(!janvier.attestationDeLEditeurAdmise))) {
+    janvier;
+    R.error("AssertionFailed", loc[923]);
+  }
   if ((!(franchiseJanvier.dispense && (!franchiseJanvier.obligation)))) {
     franchiseJanvier;
-    R.error("AssertionFailed", loc[920]);
+    R.error("AssertionFailed", loc[924]);
   }
   return { veille: veille, janvier: janvier, franchiseJanvier: franchiseJanvier };
 }
@@ -11866,9 +11920,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   let testAvantPremiereRedaction16!: CodeApplicable;
   result = tauxPresse({ dateAppreciationIn: R.date(1990, 1, 1), territoireIn: R.inj("Metropole", R.UNIT, 0), conditionsRempliesIn: true });
   result1 = { code: result.code, eligible: result.eligible, taux: result.taux };
-  presse__1 = R.present([result1, loc[937]] as const);
+  presse__1 = R.present([result1, loc[941]] as const);
   if (presse__1.tag === "Absent") {
-    R.error("NoValue", loc[921]);
+    R.error("NoValue", loc[925]);
   }
   else if (presse__1.tag === "Present") {
     arg = presse__1.value;
@@ -11876,9 +11930,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__1 = tauxRestauration({ dateAppreciationIn: R.date(1990, 1, 1), venteIn: R.inj("AConsommerSurPlace", R.UNIT, 0), boissonAlcooliqueIn: false });
   result1__1 = { code: result__1.code, applicable: result__1.applicable, tauxNormal: result__1.tauxNormal, taux: result__1.taux };
-  restauration__1 = R.present([result1__1, loc[938]] as const);
+  restauration__1 = R.present([result1__1, loc[942]] as const);
   if (restauration__1.tag === "Absent") {
-    R.error("NoValue", loc[922]);
+    R.error("NoValue", loc[926]);
   }
   else if (restauration__1.tag === "Present") {
     arg = restauration__1.value;
@@ -11886,9 +11940,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__2 = tauxAbonnementEnergie({ dateAppreciationIn: R.date(1990, 1, 1), energieIn: R.inj("EnergieCalorifique", R.UNIT, 2) });
   result1__2 = { code: result__2.code, tauxReduit: result__2.tauxReduit, taux: result__2.taux };
-  abonnement__1 = R.present([result1__2, loc[939]] as const);
+  abonnement__1 = R.present([result1__2, loc[943]] as const);
   if (abonnement__1.tag === "Absent") {
-    R.error("NoValue", loc[923]);
+    R.error("NoValue", loc[927]);
   }
   else if (abonnement__1.tag === "Present") {
     arg = abonnement__1.value;
@@ -11896,9 +11950,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__3 = lieuPrestationAUnAssujetti({ dateAppreciationIn: R.date(1990, 1, 1), siegeIn: R.inj("SurLeTerritoireDeTaxation", R.UNIT, 1), etablissementStableIn: R.inj("Aucune", R.UNIT, 0), residenceSurLeTerritoireIn: false });
   result1__3 = { code: result__3.code, situeEnFrance: result__3.situeEnFrance };
-  lieu__1 = R.present([result1__3, loc[940]] as const);
+  lieu__1 = R.present([result1__3, loc[944]] as const);
   if (lieu__1.tag === "Absent") {
-    R.error("NoValue", loc[924]);
+    R.error("NoValue", loc[928]);
   }
   else if (lieu__1.tag === "Present") {
     arg = lieu__1.value;
@@ -11906,9 +11960,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__4 = venteADistance({ dateAppreciationIn: R.date(1990, 1, 1), natureIn: R.inj("Biens", R.UNIT, 0), etabliDansUnSeulEtatMembreIn: true, valeurAnneePrecedenteIn: BigInt(0), valeurAnneeEnCoursIn: BigInt(0), optionIn: false });
   result1__4 = { code: result__4.code, seuilPrevu: result__4.seuilPrevu, seuil: result__4.seuil, seuilDepasse: result__4.seuilDepasse, situeeEnFrance: result__4.situeeEnFrance };
-  distance__1 = R.present([result1__4, loc[941]] as const);
+  distance__1 = R.present([result1__4, loc[945]] as const);
   if (distance__1.tag === "Absent") {
-    R.error("NoValue", loc[925]);
+    R.error("NoValue", loc[929]);
   }
   else if (distance__1.tag === "Present") {
     arg = distance__1.value;
@@ -11916,9 +11970,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__5 = redevableFournisseurNonEtabli({ dateAppreciationIn: R.date(1990, 1, 1), operationIn: R.inj("LivraisonDeBiens", R.UNIT, 0), destinataireIn: R.inj("Assujetti", R.UNIT, 0), destinataireIdentifieEnFranceIn: true });
   result1__5 = { code: result__5.code, destinataireRedevable: result__5.destinataireRedevable };
-  redevable__1 = R.present([result1__5, loc[942]] as const);
+  redevable__1 = R.present([result1__5, loc[946]] as const);
   if (redevable__1.tag === "Absent") {
-    R.error("NoValue", loc[926]);
+    R.error("NoValue", loc[930]);
   }
   else if (redevable__1.tag === "Present") {
     arg = redevable__1.value;
@@ -11926,9 +11980,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__6 = autoliquidationInterne({ dateAppreciationIn: R.date(1990, 1, 1), operationIn: R.inj("TravauxImmobiliersSousTraites", R.UNIT, 15), destinataireAssujettiIn: true });
   result1__6 = { code: result__6.code, destinataireRedevable: result__6.destinataireRedevable };
-  autoliquidation__1 = R.present([result1__6, loc[943]] as const);
+  autoliquidation__1 = R.present([result1__6, loc[947]] as const);
   if (autoliquidation__1.tag === "Absent") {
-    R.error("NoValue", loc[927]);
+    R.error("NoValue", loc[931]);
   }
   else if (autoliquidation__1.tag === "Present") {
     arg = autoliquidation__1.value;
@@ -11936,9 +11990,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__7 = deductionCarburant({ dateAppreciationIn: R.date(1990, 1, 1), categorieIn: R.inj("Essences", R.UNIT, 2), vehiculeExcluIn: true, horsLimitationIn: false, taxeIn: BigInt(10000) });
   result1__7 = { code: result__7.code, fractionNonDeductible: result__7.fractionNonDeductible, taxeDeductible: result__7.taxeDeductible };
-  carburant__1 = R.present([result1__7, loc[944]] as const);
+  carburant__1 = R.present([result1__7, loc[948]] as const);
   if (carburant__1.tag === "Absent") {
-    R.error("NoValue", loc[928]);
+    R.error("NoValue", loc[932]);
   }
   else if (carburant__1.tag === "Present") {
     arg = carburant__1.value;
@@ -11946,9 +12000,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__8 = exigibilite({ dateAppreciationIn: R.date(1990, 1, 1), operationIn: R.inj("Prestation", R.UNIT, 1), optionDebitsIn: false });
   result1__8 = { code: result__8.code, moment: result__8.moment, acompteExigible: result__8.acompteExigible };
-  exigibilite1__1 = R.present([result1__8, loc[945]] as const);
+  exigibilite1__1 = R.present([result1__8, loc[949]] as const);
   if (exigibilite1__1.tag === "Absent") {
-    R.error("NoValue", loc[929]);
+    R.error("NoValue", loc[933]);
   }
   else if (exigibilite1__1.tag === "Present") {
     arg = exigibilite1__1.value;
@@ -11956,9 +12010,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__9 = naissanceDroitDeduction({ dateAppreciationIn: R.date(1990, 1, 1), operationIn: R.inj("Prestation", R.UNIT, 1), optionDebitsDuFournisseurIn: false });
   result1__9 = { code: result__9.code, moment: result__9.moment, acompteOuvreDroit: result__9.acompteOuvreDroit };
-  deduction__1 = R.present([result1__9, loc[946]] as const);
+  deduction__1 = R.present([result1__9, loc[950]] as const);
   if (deduction__1.tag === "Absent") {
-    R.error("NoValue", loc[930]);
+    R.error("NoValue", loc[934]);
   }
   else if (deduction__1.tag === "Present") {
     arg = deduction__1.value;
@@ -11966,9 +12020,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__10 = taxeDUnEncaissement({ dateAppreciationIn: R.date(1990, 1, 1), taxeIn: BigInt(20000), prixIn: BigInt(120000), encaissementIn: BigInt(60000) });
   result1__10 = { code: result__10.code, taxeExigible: result__10.taxeExigible };
-  encaissement__1 = R.present([result1__10, loc[947]] as const);
+  encaissement__1 = R.present([result1__10, loc[951]] as const);
   if (encaissement__1.tag === "Absent") {
-    R.error("NoValue", loc[931]);
+    R.error("NoValue", loc[935]);
   }
   else if (encaissement__1.tag === "Present") {
     arg = encaissement__1.value;
@@ -11976,9 +12030,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__11 = recuperationTaxeImpaye({ dateAppreciationIn: R.date(1990, 1, 1), evenementIn: R.inj("VenteResilieeOuAnnulee", R.UNIT, 1), factureRectifieeIn: true, accordDesPartiesIn: true, constatDuJugeIn: false, taxeIn: BigInt(20000) });
   result1__11 = { code: result__11.code, recuperable: result__11.recuperable, taxeRecuperable: result__11.taxeRecuperable };
-  impaye__1 = R.present([result1__11, loc[948]] as const);
+  impaye__1 = R.present([result1__11, loc[952]] as const);
   if (impaye__1.tag === "Absent") {
-    R.error("NoValue", loc[932]);
+    R.error("NoValue", loc[936]);
   }
   else if (impaye__1.tag === "Present") {
     arg = impaye__1.value;
@@ -11986,9 +12040,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__12 = plafondAjusteFranchise({ dateAppreciationIn: R.date(1990, 1, 1), anneeIn: BigInt(1990), debutActiviteIn: R.date(1990, 1, 1), plafondIn: BigInt(3680000) });
   result1__12 = { code: result__12.code, plafondAjuste: result__12.plafondAjuste };
-  ajuste__1 = R.present([result1__12, loc[949]] as const);
+  ajuste__1 = R.present([result1__12, loc[953]] as const);
   if (ajuste__1.tag === "Absent") {
-    R.error("NoValue", loc[933]);
+    R.error("NoValue", loc[937]);
   }
   else if (ajuste__1.tag === "Present") {
     arg = ajuste__1.value;
@@ -11996,9 +12050,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__13 = montantCompareAuPlafondFrancais({ dateAppreciationIn: R.date(1990, 1, 1), operationsNationalesIn: BigInt(3000000), operationsAutresEtatsMembresIn: BigInt(0) });
   result1__13 = { code: result__13.code, defini: result__13.defini, montant: result__13.montant };
-  montant__1 = R.present([result1__13, loc[950]] as const);
+  montant__1 = R.present([result1__13, loc[954]] as const);
   if (montant__1.tag === "Absent") {
-    R.error("NoValue", loc[934]);
+    R.error("NoValue", loc[938]);
   }
   else if (montant__1.tag === "Present") {
     arg = montant__1.value;
@@ -12006,9 +12060,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__14 = regularisationAutresBiens({ dateAppreciationIn: R.date(1990, 1, 1), evenementIn: R.inj("UtilisationNonTaxee", R.UNIT, 1), causeIn: R.inj("AutreCause", R.UNIT, 3), causeEtablieIn: false, lieeAuxActivitesEconomiquesIn: true, utiliseOuCedeAvantIn: false, taxeIn: BigInt(20000) });
   result1__14 = { code: result__14.code, applicable: result__14.applicable, livraisonAssimilee: result__14.livraisonAssimilee, dispense: result__14.dispense, reversement: result__14.reversement, deduction: result__14.deduction, exigible: result__14.exigible, dateLimite: result__14.dateLimite };
-  regularisation__1 = R.present([result1__14, loc[951]] as const);
+  regularisation__1 = R.present([result1__14, loc[955]] as const);
   if (regularisation__1.tag === "Absent") {
-    R.error("NoValue", loc[935]);
+    R.error("NoValue", loc[939]);
   }
   else if (regularisation__1.tag === "Present") {
     arg = regularisation__1.value;
@@ -12016,9 +12070,9 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   result__15 = logicielDeCaisse({ dateAppreciationIn: R.date(1990, 1, 1), operationsSansFactureIn: true, franchise293BIn: false, franchise293BBisIn: false, remboursementForfaitaireIn: false, exclusivementExonereesIn: false, discothequeOuSpectacleSurBilletIn: false });
   result1__15 = { code: result__15.code, dispense: result__15.dispense, obligation: result__15.obligation, conditions: result__15.conditions, certificatAdmis: result__15.certificatAdmis, attestationDeLEditeurAdmise: result__15.attestationDeLEditeurAdmise };
-  caisse__1 = R.present([result1__15, loc[952]] as const);
+  caisse__1 = R.present([result1__15, loc[956]] as const);
   if (caisse__1.tag === "Absent") {
-    R.error("NoValue", loc[936]);
+    R.error("NoValue", loc[940]);
   }
   else if (caisse__1.tag === "Present") {
     arg = caisse__1.value;
@@ -12036,7 +12090,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__1)) {
     presse;
-    R.error("AssertionFailed", loc[953]);
+    R.error("AssertionFailed", loc[957]);
   }
   testAvantPremiereRedaction2 = restauration.code;
   if (testAvantPremiereRedaction2.tag === "AucunCode") {
@@ -12050,7 +12104,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__2)) {
     restauration;
-    R.error("AssertionFailed", loc[954]);
+    R.error("AssertionFailed", loc[958]);
   }
   testAvantPremiereRedaction3 = abonnement.code;
   if (testAvantPremiereRedaction3.tag === "AucunCode") {
@@ -12064,7 +12118,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__3)) {
     abonnement;
-    R.error("AssertionFailed", loc[955]);
+    R.error("AssertionFailed", loc[959]);
   }
   testAvantPremiereRedaction4 = lieu.code;
   if (testAvantPremiereRedaction4.tag === "AucunCode") {
@@ -12078,7 +12132,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__4)) {
     lieu;
-    R.error("AssertionFailed", loc[956]);
+    R.error("AssertionFailed", loc[960]);
   }
   testAvantPremiereRedaction5 = distance.code;
   if (testAvantPremiereRedaction5.tag === "AucunCode") {
@@ -12092,7 +12146,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__5)) {
     distance;
-    R.error("AssertionFailed", loc[957]);
+    R.error("AssertionFailed", loc[961]);
   }
   testAvantPremiereRedaction6 = redevable.code;
   if (testAvantPremiereRedaction6.tag === "AucunCode") {
@@ -12106,7 +12160,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__6)) {
     redevable;
-    R.error("AssertionFailed", loc[958]);
+    R.error("AssertionFailed", loc[962]);
   }
   testAvantPremiereRedaction7 = autoliquidation.code;
   if (testAvantPremiereRedaction7.tag === "AucunCode") {
@@ -12120,7 +12174,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__7)) {
     autoliquidation;
-    R.error("AssertionFailed", loc[959]);
+    R.error("AssertionFailed", loc[963]);
   }
   testAvantPremiereRedaction8 = carburant.code;
   if (testAvantPremiereRedaction8.tag === "AucunCode") {
@@ -12134,7 +12188,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__8)) {
     carburant;
-    R.error("AssertionFailed", loc[960]);
+    R.error("AssertionFailed", loc[964]);
   }
   testAvantPremiereRedaction9 = exigibilite1.code;
   if (testAvantPremiereRedaction9.tag === "AucunCode") {
@@ -12148,7 +12202,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__9)) {
     exigibilite1;
-    R.error("AssertionFailed", loc[961]);
+    R.error("AssertionFailed", loc[965]);
   }
   testAvantPremiereRedaction10 = deduction.code;
   if (testAvantPremiereRedaction10.tag === "AucunCode") {
@@ -12162,7 +12216,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__10)) {
     deduction;
-    R.error("AssertionFailed", loc[962]);
+    R.error("AssertionFailed", loc[966]);
   }
   testAvantPremiereRedaction11 = encaissement.code;
   if (testAvantPremiereRedaction11.tag === "AucunCode") {
@@ -12176,7 +12230,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__11)) {
     encaissement;
-    R.error("AssertionFailed", loc[963]);
+    R.error("AssertionFailed", loc[967]);
   }
   testAvantPremiereRedaction12 = impaye.code;
   if (testAvantPremiereRedaction12.tag === "AucunCode") {
@@ -12190,7 +12244,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__12)) {
     impaye;
-    R.error("AssertionFailed", loc[964]);
+    R.error("AssertionFailed", loc[968]);
   }
   testAvantPremiereRedaction13 = ajuste.code;
   if (testAvantPremiereRedaction13.tag === "AucunCode") {
@@ -12204,7 +12258,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__13)) {
     ajuste;
-    R.error("AssertionFailed", loc[965]);
+    R.error("AssertionFailed", loc[969]);
   }
   testAvantPremiereRedaction14 = montant.code;
   if (testAvantPremiereRedaction14.tag === "AucunCode") {
@@ -12218,7 +12272,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__14)) {
     montant;
-    R.error("AssertionFailed", loc[966]);
+    R.error("AssertionFailed", loc[970]);
   }
   testAvantPremiereRedaction15 = regularisation.code;
   if (testAvantPremiereRedaction15.tag === "AucunCode") {
@@ -12232,11 +12286,11 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__15)) {
     regularisation;
-    R.error("AssertionFailed", loc[967]);
+    R.error("AssertionFailed", loc[971]);
   }
   if ((!(!regularisation.applicable))) {
     regularisation;
-    R.error("AssertionFailed", loc[968]);
+    R.error("AssertionFailed", loc[972]);
   }
   testAvantPremiereRedaction16 = caisse.code;
   if (testAvantPremiereRedaction16.tag === "AucunCode") {
@@ -12250,7 +12304,7 @@ export function testAvantPremiereRedaction(testAvantPremiereRedactionIn: TestAva
   }
   if ((!testAvantPremiereRedaction__16)) {
     caisse;
-    R.error("AssertionFailed", loc[969]);
+    R.error("AssertionFailed", loc[973]);
   }
   return { presse: presse, restauration: restauration, abonnement: abonnement, lieu: lieu, distance: distance, redevable: redevable, autoliquidation: autoliquidation, carburant: carburant, exigibilite: exigibilite1, deduction: deduction, encaissement: encaissement, impaye: impaye, ajuste: ajuste, montant: montant, regularisation: regularisation, caisse: caisse };
 }
@@ -12277,9 +12331,9 @@ export function testPaiementAuDepot(testPaiementAuDepotIn: TestPaiementAuDepotIn
   let testPaiementAuDepot3!: CodeApplicable;
   result = paiementAuDepot({ dateAppreciationIn: R.date(2026, 12, 31), dateDepotDeclarationIn: R.date(2026, 12, 19) });
   result1 = { code: result.code, paiementAuDepot: result.paiementAuDepot, datePaiement: result.datePaiement };
-  veille__1 = R.present([result1, loc[973]] as const);
+  veille__1 = R.present([result1, loc[977]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[970]);
+    R.error("NoValue", loc[974]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -12287,9 +12341,9 @@ export function testPaiementAuDepot(testPaiementAuDepotIn: TestPaiementAuDepotIn
   }
   result__1 = paiementAuDepot({ dateAppreciationIn: R.date(2027, 1, 1), dateDepotDeclarationIn: R.date(2027, 1, 19) });
   result1__1 = { code: result__1.code, paiementAuDepot: result__1.paiementAuDepot, datePaiement: result__1.datePaiement };
-  janvier__1 = R.present([result1__1, loc[974]] as const);
+  janvier__1 = R.present([result1__1, loc[978]] as const);
   if (janvier__1.tag === "Absent") {
-    R.error("NoValue", loc[971]);
+    R.error("NoValue", loc[975]);
   }
   else if (janvier__1.tag === "Present") {
     arg = janvier__1.value;
@@ -12297,9 +12351,9 @@ export function testPaiementAuDepot(testPaiementAuDepotIn: TestPaiementAuDepotIn
   }
   result__2 = paiementAuDepot({ dateAppreciationIn: R.date(2009, 1, 1), dateDepotDeclarationIn: R.date(2009, 1, 19) });
   result1__2 = { code: result__2.code, paiementAuDepot: result__2.paiementAuDepot, datePaiement: result__2.datePaiement };
-  avant__1 = R.present([result1__2, loc[975]] as const);
+  avant__1 = R.present([result1__2, loc[979]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[972]);
+    R.error("NoValue", loc[976]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -12317,15 +12371,15 @@ export function testPaiementAuDepot(testPaiementAuDepotIn: TestPaiementAuDepotIn
   }
   if ((!testPaiementAuDepot__1)) {
     veille;
-    R.error("AssertionFailed", loc[976]);
+    R.error("AssertionFailed", loc[980]);
   }
   if ((!veille.paiementAuDepot)) {
     veille;
-    R.error("AssertionFailed", loc[977]);
+    R.error("AssertionFailed", loc[981]);
   }
-  if ((!R.eq(loc[979], veille.datePaiement, R.present(R.date(2026, 12, 19))))) {
+  if ((!R.eq(loc[983], veille.datePaiement, R.present(R.date(2026, 12, 19))))) {
     veille;
-    R.error("AssertionFailed", loc[978]);
+    R.error("AssertionFailed", loc[982]);
   }
   testPaiementAuDepot2 = janvier.code;
   if (testPaiementAuDepot2.tag === "AucunCode") {
@@ -12339,15 +12393,15 @@ export function testPaiementAuDepot(testPaiementAuDepotIn: TestPaiementAuDepotIn
   }
   if ((!testPaiementAuDepot__2)) {
     janvier;
-    R.error("AssertionFailed", loc[980]);
+    R.error("AssertionFailed", loc[984]);
   }
   if ((!janvier.paiementAuDepot)) {
     janvier;
-    R.error("AssertionFailed", loc[981]);
+    R.error("AssertionFailed", loc[985]);
   }
-  if ((!R.eq(loc[983], janvier.datePaiement, R.present(R.date(2027, 1, 19))))) {
+  if ((!R.eq(loc[987], janvier.datePaiement, R.present(R.date(2027, 1, 19))))) {
     janvier;
-    R.error("AssertionFailed", loc[982]);
+    R.error("AssertionFailed", loc[986]);
   }
   testPaiementAuDepot3 = avant.code;
   if (testPaiementAuDepot3.tag === "AucunCode") {
@@ -12361,11 +12415,11 @@ export function testPaiementAuDepot(testPaiementAuDepotIn: TestPaiementAuDepotIn
   }
   if ((!testPaiementAuDepot__3)) {
     avant;
-    R.error("AssertionFailed", loc[984]);
+    R.error("AssertionFailed", loc[988]);
   }
-  if ((!((!avant.paiementAuDepot) && R.eq(loc[986], avant.datePaiement, R.absent)))) {
+  if ((!((!avant.paiementAuDepot) && R.eq(loc[990], avant.datePaiement, R.absent)))) {
     avant;
-    R.error("AssertionFailed", loc[985]);
+    R.error("AssertionFailed", loc[989]);
   }
   return { veille: veille, janvier: janvier, avant: avant };
 }
@@ -12400,9 +12454,9 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   let testTransmissionUniversalite3!: CodeApplicable;
   result = transmissionUniversalite({ dateAppreciationIn: R.date(2026, 12, 31), poursuiteActiviteIn: true, ensembleSuffisantIn: true, entreRedevablesIn: true });
   result1 = { code: result.code, aucuneLivraison: result.aucuneLivraison, beneficiaireContinue: result.beneficiaireContinue };
-  veille__1 = R.present([result1, loc[992]] as const);
+  veille__1 = R.present([result1, loc[996]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[987]);
+    R.error("NoValue", loc[991]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
@@ -12410,9 +12464,9 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   }
   result__1 = transmissionUniversalite({ dateAppreciationIn: R.date(2027, 1, 1), poursuiteActiviteIn: true, ensembleSuffisantIn: true, entreRedevablesIn: true });
   result1__1 = { code: result__1.code, aucuneLivraison: result__1.aucuneLivraison, beneficiaireContinue: result__1.beneficiaireContinue };
-  janvier__1 = R.present([result1__1, loc[993]] as const);
+  janvier__1 = R.present([result1__1, loc[997]] as const);
   if (janvier__1.tag === "Absent") {
-    R.error("NoValue", loc[988]);
+    R.error("NoValue", loc[992]);
   }
   else if (janvier__1.tag === "Present") {
     arg = janvier__1.value;
@@ -12420,9 +12474,9 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   }
   result__2 = transmissionUniversalite({ dateAppreciationIn: R.date(2027, 1, 1), poursuiteActiviteIn: true, ensembleSuffisantIn: true, entreRedevablesIn: false });
   result1__2 = { code: result__2.code, aucuneLivraison: result__2.aucuneLivraison, beneficiaireContinue: result__2.beneficiaireContinue };
-  janvierNonRedevables__1 = R.present([result1__2, loc[994]] as const);
+  janvierNonRedevables__1 = R.present([result1__2, loc[998]] as const);
   if (janvierNonRedevables__1.tag === "Absent") {
-    R.error("NoValue", loc[989]);
+    R.error("NoValue", loc[993]);
   }
   else if (janvierNonRedevables__1.tag === "Present") {
     arg = janvierNonRedevables__1.value;
@@ -12430,9 +12484,9 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   }
   result__3 = transmissionUniversalite({ dateAppreciationIn: R.date(2027, 1, 1), poursuiteActiviteIn: true, ensembleSuffisantIn: false, entreRedevablesIn: true });
   result1__3 = { code: result__3.code, aucuneLivraison: result__3.aucuneLivraison, beneficiaireContinue: result__3.beneficiaireContinue };
-  insuffisantJanvier__1 = R.present([result1__3, loc[995]] as const);
+  insuffisantJanvier__1 = R.present([result1__3, loc[999]] as const);
   if (insuffisantJanvier__1.tag === "Absent") {
-    R.error("NoValue", loc[990]);
+    R.error("NoValue", loc[994]);
   }
   else if (insuffisantJanvier__1.tag === "Present") {
     arg = insuffisantJanvier__1.value;
@@ -12440,9 +12494,9 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   }
   result__4 = transmissionUniversalite({ dateAppreciationIn: R.date(2022, 12, 31), poursuiteActiviteIn: true, ensembleSuffisantIn: true, entreRedevablesIn: true });
   result1__4 = { code: result__4.code, aucuneLivraison: result__4.aucuneLivraison, beneficiaireContinue: result__4.beneficiaireContinue };
-  avant__1 = R.present([result1__4, loc[996]] as const);
+  avant__1 = R.present([result1__4, loc[1000]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[991]);
+    R.error("NoValue", loc[995]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -12460,11 +12514,11 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   }
   if ((!testTransmissionUniversalite__1)) {
     veille;
-    R.error("AssertionFailed", loc[997]);
+    R.error("AssertionFailed", loc[1001]);
   }
   if ((!(veille.aucuneLivraison && veille.beneficiaireContinue))) {
     veille;
-    R.error("AssertionFailed", loc[998]);
+    R.error("AssertionFailed", loc[1002]);
   }
   testTransmissionUniversalite2 = janvier.code;
   if (testTransmissionUniversalite2.tag === "AucunCode") {
@@ -12478,19 +12532,19 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   }
   if ((!testTransmissionUniversalite__2)) {
     janvier;
-    R.error("AssertionFailed", loc[999]);
+    R.error("AssertionFailed", loc[1003]);
   }
   if ((!(janvier.aucuneLivraison && janvier.beneficiaireContinue))) {
     janvier;
-    R.error("AssertionFailed", loc[1000]);
+    R.error("AssertionFailed", loc[1004]);
   }
   if ((!janvierNonRedevables.aucuneLivraison)) {
     janvierNonRedevables;
-    R.error("AssertionFailed", loc[1001]);
+    R.error("AssertionFailed", loc[1005]);
   }
   if ((!(!insuffisantJanvier.aucuneLivraison))) {
     insuffisantJanvier;
-    R.error("AssertionFailed", loc[1002]);
+    R.error("AssertionFailed", loc[1006]);
   }
   testTransmissionUniversalite3 = avant.code;
   if (testTransmissionUniversalite3.tag === "AucunCode") {
@@ -12504,7 +12558,7 @@ export function testTransmissionUniversalite(testTransmissionUniversaliteIn: Tes
   }
   if ((!testTransmissionUniversalite__3)) {
     avant;
-    R.error("AssertionFailed", loc[1003]);
+    R.error("AssertionFailed", loc[1007]);
   }
   return { veille: veille, janvier: janvier, janvierNonRedevables: janvierNonRedevables, insuffisantJanvier: insuffisantJanvier, avant: avant };
 }
@@ -12531,9 +12585,9 @@ export function testPaiementGuichetUnique(testPaiementGuichetUniqueIn: TestPaiem
   let testPaiementGuichetUnique3!: CodeApplicable;
   result = paiementGuichetUnique({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { code: result.code, dernierJour: result.dernierJour };
-  t4_2026__1 = R.present([result1, loc[1007]] as const);
+  t4_2026__1 = R.present([result1, loc[1011]] as const);
   if (t4_2026__1.tag === "Absent") {
-    R.error("NoValue", loc[1004]);
+    R.error("NoValue", loc[1008]);
   }
   else if (t4_2026__1.tag === "Present") {
     arg = t4_2026__1.value;
@@ -12541,9 +12595,9 @@ export function testPaiementGuichetUnique(testPaiementGuichetUniqueIn: TestPaiem
   }
   result__1 = paiementGuichetUnique({ dateAppreciationIn: R.date(2027, 3, 31) });
   result1__1 = { code: result__1.code, dernierJour: result__1.dernierJour };
-  t1_2027__1 = R.present([result1__1, loc[1008]] as const);
+  t1_2027__1 = R.present([result1__1, loc[1012]] as const);
   if (t1_2027__1.tag === "Absent") {
-    R.error("NoValue", loc[1005]);
+    R.error("NoValue", loc[1009]);
   }
   else if (t1_2027__1.tag === "Present") {
     arg = t1_2027__1.value;
@@ -12551,9 +12605,9 @@ export function testPaiementGuichetUnique(testPaiementGuichetUniqueIn: TestPaiem
   }
   result__2 = paiementGuichetUnique({ dateAppreciationIn: R.date(2014, 12, 31) });
   result1__2 = { code: result__2.code, dernierJour: result__2.dernierJour };
-  avant__1 = R.present([result1__2, loc[1009]] as const);
+  avant__1 = R.present([result1__2, loc[1013]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[1006]);
+    R.error("NoValue", loc[1010]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -12571,11 +12625,11 @@ export function testPaiementGuichetUnique(testPaiementGuichetUniqueIn: TestPaiem
   }
   if ((!testPaiementGuichetUnique__1)) {
     t4_2026;
-    R.error("AssertionFailed", loc[1010]);
+    R.error("AssertionFailed", loc[1014]);
   }
-  if ((!R.eq(loc[1012], t4_2026.dernierJour, R.present(R.date(2027, 1, 31))))) {
+  if ((!R.eq(loc[1016], t4_2026.dernierJour, R.present(R.date(2027, 1, 31))))) {
     t4_2026;
-    R.error("AssertionFailed", loc[1011]);
+    R.error("AssertionFailed", loc[1015]);
   }
   testPaiementGuichetUnique2 = t1_2027.code;
   if (testPaiementGuichetUnique2.tag === "AucunCode") {
@@ -12589,15 +12643,15 @@ export function testPaiementGuichetUnique(testPaiementGuichetUniqueIn: TestPaiem
   }
   if ((!testPaiementGuichetUnique__2)) {
     t1_2027;
-    R.error("AssertionFailed", loc[1013]);
+    R.error("AssertionFailed", loc[1017]);
   }
-  if ((!R.eq(loc[1015], t1_2027.dernierJour, R.present(R.date(2027, 4, 30))))) {
+  if ((!R.eq(loc[1019], t1_2027.dernierJour, R.present(R.date(2027, 4, 30))))) {
     t1_2027;
-    R.error("AssertionFailed", loc[1014]);
+    R.error("AssertionFailed", loc[1018]);
   }
   testPaiementGuichetUnique3 = avant.code;
   if (testPaiementGuichetUnique3.tag === "AucunCode") {
-    testPaiementGuichetUnique__3 = R.eq(loc[1017], avant.dernierJour, R.absent);
+    testPaiementGuichetUnique__3 = R.eq(loc[1021], avant.dernierJour, R.absent);
   }
   else if (testPaiementGuichetUnique3.tag === "CodeGeneralDesImpots") {
     testPaiementGuichetUnique__3 = false;
@@ -12607,7 +12661,7 @@ export function testPaiementGuichetUnique(testPaiementGuichetUniqueIn: TestPaiem
   }
   if ((!testPaiementGuichetUnique__3)) {
     avant;
-    R.error("AssertionFailed", loc[1016]);
+    R.error("AssertionFailed", loc[1020]);
   }
   return { t4_2026: t4_2026, t1_2027: t1_2027, avant: avant };
 }
@@ -12650,9 +12704,9 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   let result1__7!: cibsL216_43.Registre;
   result = registreDesBiensCirculant({ dateAppreciationIn: R.date(2019, 12, 31), situationIn: R.inj("Faconnier", R.UNIT, 3) });
   result1 = { code: result.code, du: result.du, duArticle286Quater: result.duArticle286Quater, duArticleL216_42: result.duArticleL216_42, duArticleL216_43: result.duArticleL216_43 };
-  avant__1 = R.present([result1, loc[1024]] as const);
+  avant__1 = R.present([result1, loc[1028]] as const);
   if (avant__1.tag === "Absent") {
-    R.error("NoValue", loc[1018]);
+    R.error("NoValue", loc[1022]);
   }
   else if (avant__1.tag === "Present") {
     arg = avant__1.value;
@@ -12660,9 +12714,9 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   result__1 = registreDesBiensCirculant({ dateAppreciationIn: R.date(2026, 12, 31), situationIn: R.inj("StocksSousContratDeDepotTransferes", R.UNIT, 1) });
   result1__1 = { code: result__1.code, du: result__1.du, duArticle286Quater: result__1.duArticle286Quater, duArticleL216_42: result__1.duArticleL216_42, duArticleL216_43: result__1.duArticleL216_43 };
-  stock2026__1 = R.present([result1__1, loc[1027]] as const);
+  stock2026__1 = R.present([result1__1, loc[1031]] as const);
   if (stock2026__1.tag === "Absent") {
-    R.error("NoValue", loc[1019]);
+    R.error("NoValue", loc[1023]);
   }
   else if (stock2026__1.tag === "Present") {
     arg = stock2026__1.value;
@@ -12670,9 +12724,9 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   result__2 = registreDesBiensCirculant({ dateAppreciationIn: R.date(2027, 1, 1), situationIn: R.inj("StocksSousContratDeDepotTransferes", R.UNIT, 1) });
   result1__2 = { code: result__2.code, du: result__2.du, duArticle286Quater: result__2.duArticle286Quater, duArticleL216_42: result__2.duArticleL216_42, duArticleL216_43: result__2.duArticleL216_43 };
-  stock2027__1 = R.present([result1__2, loc[1031]] as const);
+  stock2027__1 = R.present([result1__2, loc[1035]] as const);
   if (stock2027__1.tag === "Absent") {
-    R.error("NoValue", loc[1020]);
+    R.error("NoValue", loc[1024]);
   }
   else if (stock2027__1.tag === "Present") {
     arg = stock2027__1.value;
@@ -12680,9 +12734,9 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   result__3 = registreDesBiensCirculant({ dateAppreciationIn: R.date(2026, 12, 31), situationIn: R.inj("Faconnier", R.UNIT, 3) });
   result1__3 = { code: result__3.code, du: result__3.du, duArticle286Quater: result__3.duArticle286Quater, duArticleL216_42: result__3.duArticleL216_42, duArticleL216_43: result__3.duArticleL216_43 };
-  facon2026__1 = R.present([result1__3, loc[1035]] as const);
+  facon2026__1 = R.present([result1__3, loc[1039]] as const);
   if (facon2026__1.tag === "Absent") {
-    R.error("NoValue", loc[1021]);
+    R.error("NoValue", loc[1025]);
   }
   else if (facon2026__1.tag === "Present") {
     arg = facon2026__1.value;
@@ -12690,9 +12744,9 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   result__4 = registreDesBiensCirculant({ dateAppreciationIn: R.date(2027, 1, 1), situationIn: R.inj("Faconnier", R.UNIT, 3) });
   result1__4 = { code: result__4.code, du: result__4.du, duArticle286Quater: result__4.duArticle286Quater, duArticleL216_42: result__4.duArticleL216_42, duArticleL216_43: result__4.duArticleL216_43 };
-  facon2027__1 = R.present([result1__4, loc[1037]] as const);
+  facon2027__1 = R.present([result1__4, loc[1041]] as const);
   if (facon2027__1.tag === "Absent") {
-    R.error("NoValue", loc[1022]);
+    R.error("NoValue", loc[1026]);
   }
   else if (facon2027__1.tag === "Present") {
     arg = facon2027__1.value;
@@ -12700,9 +12754,9 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   result__5 = registreDesBiensCirculant({ dateAppreciationIn: R.date(2027, 7, 1), situationIn: R.inj("StocksSousContratDeDepotRecus", R.UNIT, 2) });
   result1__5 = { code: result__5.code, du: result__5.du, duArticle286Quater: result__5.duArticle286Quater, duArticleL216_42: result__5.duArticleL216_42, duArticleL216_43: result__5.duArticleL216_43 };
-  stockRecu2027_07__1 = R.present([result1__5, loc[1041]] as const);
+  stockRecu2027_07__1 = R.present([result1__5, loc[1045]] as const);
   if (stockRecu2027_07__1.tag === "Absent") {
-    R.error("NoValue", loc[1023]);
+    R.error("NoValue", loc[1027]);
   }
   else if (stockRecu2027_07__1.tag === "Present") {
     arg = stockRecu2027_07__1.value;
@@ -12720,11 +12774,11 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   if ((!testRegistreDesBiensCirculant__1)) {
     avant;
-    R.error("AssertionFailed", loc[1025]);
+    R.error("AssertionFailed", loc[1029]);
   }
   if ((!(!avant.du))) {
     avant;
-    R.error("AssertionFailed", loc[1026]);
+    R.error("AssertionFailed", loc[1030]);
   }
   testRegistreDesBiensCirculant2 = stock2026.code;
   if (testRegistreDesBiensCirculant2.tag === "AucunCode") {
@@ -12738,15 +12792,15 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   if ((!testRegistreDesBiensCirculant__2)) {
     stock2026;
-    R.error("AssertionFailed", loc[1028]);
+    R.error("AssertionFailed", loc[1032]);
   }
   if ((!(stock2026.du && stock2026.duArticle286Quater))) {
     stock2026;
-    R.error("AssertionFailed", loc[1029]);
+    R.error("AssertionFailed", loc[1033]);
   }
   if ((!(!stock2026.duArticleL216_42))) {
     stock2026;
-    R.error("AssertionFailed", loc[1030]);
+    R.error("AssertionFailed", loc[1034]);
   }
   testRegistreDesBiensCirculant3 = stock2027.code;
   if (testRegistreDesBiensCirculant3.tag === "AucunCode") {
@@ -12760,39 +12814,39 @@ export function testRegistreDesBiensCirculant(testRegistreDesBiensCirculantIn: T
   }
   if ((!testRegistreDesBiensCirculant__3)) {
     stock2027;
-    R.error("AssertionFailed", loc[1032]);
+    R.error("AssertionFailed", loc[1036]);
   }
   if ((!(stock2027.du && stock2027.duArticleL216_42))) {
     stock2027;
-    R.error("AssertionFailed", loc[1033]);
+    R.error("AssertionFailed", loc[1037]);
   }
   if ((!(!stock2027.duArticle286Quater))) {
     stock2027;
-    R.error("AssertionFailed", loc[1034]);
+    R.error("AssertionFailed", loc[1038]);
   }
   if ((!(facon2026.duArticle286Quater && (!facon2026.duArticleL216_43)))) {
     facon2026;
-    R.error("AssertionFailed", loc[1036]);
+    R.error("AssertionFailed", loc[1040]);
   }
   if ((!facon2027.du)) {
     facon2027;
-    R.error("AssertionFailed", loc[1038]);
+    R.error("AssertionFailed", loc[1042]);
   }
   if ((!facon2027.duArticleL216_43)) {
     facon2027;
-    R.error("AssertionFailed", loc[1039]);
+    R.error("AssertionFailed", loc[1043]);
   }
   result__6 = cgi286Quater.registre({ dateAppreciationIn: R.date(2027, 1, 1), situationIn: R.inj("Faconnier", R.UNIT, 3) });
   result1__6 = { du: result__6.du };
   if ((!(facon2027.duArticle286Quater === result1__6.du))) {
     facon2027;
-    R.error("AssertionFailed", loc[1040]);
+    R.error("AssertionFailed", loc[1044]);
   }
   result__7 = cibsL216_43.registre({ dateAppreciationIn: R.date(2027, 7, 1), biensIn: R.inj("StocksSousContratDeDepot", R.UNIT, 2) });
   result1__7 = { du: result__7.du };
   if ((!(stockRecu2027_07.du === result1__7.du))) {
     stockRecu2027_07;
-    R.error("AssertionFailed", loc[1042]);
+    R.error("AssertionFailed", loc[1046]);
   }
   return { avant: avant, stock2026: stock2026, stock2027: stock2027, facon2026: facon2026, facon2027: facon2027, stockRecu2027_07: stockRecu2027_07 };
 }
@@ -14384,19 +14438,35 @@ export const __tests: Record<string, () => unknown> = {
       testFranchiseMontants1;
       R.error("AssertionFailed", loc[74], "Automatic test for référence_article_284_directive_admise: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[71], testFranchiseMontants1.mention2024.code, R.inj("AucunCode", R.UNIT, 0)))) {
+    if ((!R.eq(loc[71], testFranchiseMontants1.mention2024.code, R.inj("CodeGeneralDesImpots", R.UNIT, 1)))) {
       testFranchiseMontants1;
       R.error("AssertionFailed", loc[71], "Automatic test for code: inconsistency between interpreter and runtime detected");
     }
-    if ((!(testFranchiseMontants1.mention2024.taxeSurFactureInterdite === false))) {
+    if ((!(testFranchiseMontants1.mention2024.taxeSurFactureInterdite === true))) {
       testFranchiseMontants1;
       R.error("AssertionFailed", loc[72], "Automatic test for taxe_sur_facture_interdite: inconsistency between interpreter and runtime detected");
     }
-    if ((!R.eq(loc[73], testFranchiseMontants1.mention2024.mention, R.inj("AucuneMention", R.UNIT, 0)))) {
+    if ((!R.eq(loc[73], testFranchiseMontants1.mention2024.mention, R.inj("TvaNonApplicableArticle293B", R.UNIT, 1)))) {
       testFranchiseMontants1;
       R.error("AssertionFailed", loc[73], "Automatic test for mention: inconsistency between interpreter and runtime detected");
     }
     if ((!(testFranchiseMontants1.mention2024.referenceArticle284DirectiveAdmise === false))) {
+      testFranchiseMontants1;
+      R.error("AssertionFailed", loc[74], "Automatic test for référence_article_284_directive_admise: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[71], testFranchiseMontants1.mention1999.code, R.inj("AucunCode", R.UNIT, 0)))) {
+      testFranchiseMontants1;
+      R.error("AssertionFailed", loc[71], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseMontants1.mention1999.taxeSurFactureInterdite === false))) {
+      testFranchiseMontants1;
+      R.error("AssertionFailed", loc[72], "Automatic test for taxe_sur_facture_interdite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[73], testFranchiseMontants1.mention1999.mention, R.inj("AucuneMention", R.UNIT, 0)))) {
+      testFranchiseMontants1;
+      R.error("AssertionFailed", loc[73], "Automatic test for mention: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFranchiseMontants1.mention1999.referenceArticle284DirectiveAdmise === false))) {
       testFranchiseMontants1;
       R.error("AssertionFailed", loc[74], "Automatic test for référence_article_284_directive_admise: inconsistency between interpreter and runtime detected");
     }

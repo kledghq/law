@@ -39,8 +39,9 @@ describe('consequences of the franchise (CGI art. 293 E)', () => {
     expect(r).toMatchObject({ deductionInterdite: true, taxeSurFactureInterdite: false })
     expect(r.mention.tag).toBe('AucuneMention')
   })
-  it('has no rule before 2025', () => {
-    expect(textInForce(Cgi_293_e, '2024-12-31')).toBeNull()
+  it('holds the version of 31 March 1999, then that of 2025, and no rule before', () => {
+    expect(textInForce(Cgi_293_e, '1999-03-30')).toBeNull()
+    expect(textInForce(Cgi_293_e, '2024-12-31')?.version).toBe('Cgi293e1999_03_31')
     expect(textInForce(Cgi_293_e, '2025-01-01')?.version).toBe('Cgi293e2025_01_01')
   })
 })

@@ -3347,6 +3347,7 @@ déclaration champ d'application TestFranchiseMontants:
   résultat mention_veille contenu MentionFranchise
   résultat mention_janvier contenu MentionFranchise
   résultat mention_2024 contenu MentionFranchise
+  résultat mention_1999 contenu MentionFranchise
 
 champ d'application TestFranchiseMontants:
   définition ajusté_veille égal à résultat de PlafondAjustéFranchise avec {
@@ -3370,6 +3371,8 @@ champ d'application TestFranchiseMontants:
     -- date_appréciation: |2027-01-01| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
   définition mention_2024 égal à résultat de MentionFranchise avec {
     -- date_appréciation: |2024-12-31| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
+  définition mention_1999 égal à résultat de MentionFranchise avec {
+    -- date_appréciation: |1999-03-30| -- base: Cgi_293_e.BaseDeLaFranchise.Article293B }
   assertion ajusté_veille.code sous forme CodeGénéralDesImpôts
   assertion ajusté_janvier.code sous forme CodeDesImpositionsSurLesBiensEtServices
   assertion ajusté_janvier.plafond_ajusté < 36 800 €
@@ -3381,7 +3384,10 @@ champ d'application TestFranchiseMontants:
   assertion mention_janvier.code sous forme CodeGénéralDesImpôts
   assertion mention_janvier.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
   assertion mention_janvier.taxe_sur_facture_interdite
-  assertion mention_2024.code sous forme AucunCode
+  # Rédaction du 31 mars 1999 de l'article 293 E.
+  assertion mention_2024.code sous forme CodeGénéralDesImpôts
+  assertion mention_2024.mention sous forme Cgi_293_e.Mention.TvaNonApplicableArticle293B
+  assertion mention_1999.code sous forme AucunCode
 ```
 
 ```catala
