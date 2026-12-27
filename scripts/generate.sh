@@ -7,7 +7,7 @@
 # Needs a checkout of the fork (CATALA_REPO, default ../catala next to this
 # repository) built in its dev image (kledg/README.md there). Modules are
 # compiled with --autotest: the Catala interpreter runs each #[test] scope and
-# its results become assertions in the generated code (test/law.test.ts).
+# its results become assertions in the generated code (test/package/law.test.ts).
 set -eu
 . "$(dirname "$0")/catala.sh"
 out=$root/src/generated
